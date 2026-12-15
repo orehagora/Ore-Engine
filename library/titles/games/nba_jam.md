@@ -71,7 +71,7 @@ Two players per side on a half-size court, a few seconds of play per possession,
 
 ## 5. Everything with AI
 
-Multiplayer rule: the AI plays every other player. Health class: nobody dies. Everything is shot chance, speed and knock-downs.
+Multiplayer rule: The AI plays every other player. Health class: nobody dies. Everything is shot chance, speed and knock-downs.
 
 | # | In the original | Behaviour mechanics | Our replacement |
 |---|---|---|---|

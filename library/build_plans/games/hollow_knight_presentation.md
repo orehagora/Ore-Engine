@@ -39,7 +39,7 @@ Every active verb has start, contact and recovery cues. Run has three contact va
 
 ## Scene and dialogue schedule
 
-Each voiced cue is an original line by the production sound worker. Timings are planning targets pending installed WAV. Maintain a 0.5–0.7 s reaction gap between voices. Measure actual PCM per region before final scheduling and use normal, idle, early completion and autoplay acceptance. Use listed VelvetVoice roles and sign off on voice distinctness and reading manually before approving final playback.
+Each voiced cue is an original line by the production sound worker. Timings are planning targets pending installed WAV. Maintain a 0.5–0.7 s reaction gap between voices. Measure actual PCM per region before final scheduling and use normal, idle, early completion and autoplay acceptance. Use listed Voice Tool roles and sign off on voice distinctness and reading manually before approving final playback.
 
 | ID / room | Trigger and input | Shots and cue targets | Recovery and save behavior |
 |---|---|---|---|

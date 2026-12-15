@@ -38,7 +38,7 @@ You adopt a puppy, name it and care for it on a small home screen: pet it, feed 
 - **Contests (new mechanic)**: three kinds (Disc, Agility, Obedience), five classes each (Beginner, Open, Expert, Master, Championship). Third or better advances the dog; a worse result drops it back one level (Wikipedia).
 - **Disc (throwing)**: throw a disc and the dog catches it, scored on distance and catches (memory).
 - **Agility (new mechanic)**: guide the dog through jumps, tunnels and hoops by pointing, against the clock (memory).
-- **Obedience (new mechanic)**: the judge asks for tricks; the dog's coat and manners count too (a fan summary said grooming is part of the score).
+- **Obedience (new mechanic)**: The judge asks for tricks; the dog's coat and manners count too (a fan summary said grooming is part of the score).
 - **Bark Mode (new mechanic)**: the DS in sleep mode senses another player's dog nearby, you exchange a present and a name (Wikipedia plus official text in a fan summary). Here: remove; replace with a scheduled "visiting dog" event run by the game.
 
 ### Survival and time

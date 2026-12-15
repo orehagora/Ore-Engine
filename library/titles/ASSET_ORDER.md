@@ -63,7 +63,7 @@ Not meshes, but asked for in the same lists (build once, reuse everywhere):
 
 ## Table 3. 2D art (HUD, cards, icons, tiles)
 
-All 2D art is made with local ComfyUI FLUX ([local FLUX](../../AGENTS.md#local-flux-image-generation-for-all-2d-art)).
+All 2D art is made with Picture Maker ([Picture Maker](../../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art)).
 
 | Kind | Games | What it must look like | Example games |
 |---|---|---|---|

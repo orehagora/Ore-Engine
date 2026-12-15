@@ -1,6 +1,6 @@
 # Breakdown: Ultima IV: Quest of the Avatar (1985, original computer release, single player)
 
-Facts looked up on Wikipedia (virtues, classes, companions, travel, shrines, ending), the Ultima Codex wiki and a web-search summary (party size, monster-spawn stages, castles, eights, Abyss levels). Our side comes from `library/titles/WHAT_WE_HAVE.md`.
+Facts looked up on Wikipedia (virtues, classes, companions, travel, shrines, ending), the Ultima Picture Maker wiki and a web-search summary (party size, monster-spawn stages, castles, eights, Abyss levels). Our side comes from `library/titles/WHAT_WE_HAVE.md`.
 Anything marked "(memory)" was not confirmed. The NES port (party of four) was not used for numbers.
 
 ## 1. Core idea
@@ -25,7 +25,7 @@ An overland role-playing game with no evil lord to kill. The goal is to become a
 **Virtues and progress**
 - **Eight virtues**: Honesty, Compassion, Valor, Justice, Sacrifice, Honor, Spirituality, Humility, drawn from three principles: Truth, Love, Courage (looked up).
 - **Class**: the starting class comes from a short opening story that uses a set of virtue choices (looked up: your highest virtue sets it, e.g. compassion gives a bard, honor a paladin, sacrifice a tinker; the full list of eight classes is memory).
-- **Companions**: seven recruitable, each tied to one virtue (looked up); party size limit eight (looked up on the Ultima Codex, original release).
+- **Companions**: seven recruitable, each tied to one virtue (looked up); party size limit eight (looked up on the Ultima Picture Maker, original release).
 - **Shrines**: eight; each needs the matching rune; you meditate and say the virtue's mantra three times to gain a step of enlightenment (looked up).
 - **Stones, key, bell, book, candle**: eight coloured stones, one per dungeon, are used to find a three-part key; further artefacts open the final vault (looked up in part; bell, book, candle are memory).
 - **Hawkwind**: a seer in the king's castle comments on your virtue state (looked up).
@@ -49,7 +49,7 @@ An overland role-playing game with no evil lord to kill. The goal is to become a
 
 ## 4. Level layout and count
 - Overland: one large tile map (looked up as sixteen times the size of the previous game; the exact tile size is memory), wrapping edges (memory).
-- Four castles looked up (Ultima Codex). Towns: seven listed by one source, a full count of virtue towns plus villages is memory.
+- Four castles looked up (Ultima Picture Maker). Towns: seven listed by one source, a full count of virtue towns plus villages is memory.
 - Eight shrines, eight moongates, eight dungeons including the deepest vault (looked up).
 - The deepest vault has eight levels reached only after the three-part key (looked up).
 - Progression: no fixed order, but gates are: runes (for shrines), stones (for the key), key and artefacts (for the vault), and eight virtue-enlightenments before the final descent.
@@ -93,7 +93,7 @@ Goal: show all eight virtues in practice, finish the eight shrines, gather the s
 ## 7. What must be renamed or redesigned
 | The original's own | Our replacement (where it lives) |
 |---|---|
-| The names "Ultima", "Britannia", "Avatar", "Codex", "Lord British", Hawkwind, the Abyss and all character names | Our own world name, hero title, keep, seer, vault (new, one line each in the build brief) |
+| The names "Ultima", "Britannia", "Avatar", "Picture Maker", "Lord British", Hawkwind, the Abyss and all character names | Our own world name, hero title, keep, seer, vault (new, one line each in the build brief) |
 | The eight virtue names, principles, mantras, runes and stone colours | Our own eight virtues with our own words and glyphs; generic words kept only where common |
 | The overland map, every town, castle, shrine, dungeon map and its place on the map | Newly generated layouts (rules and counts only recorded here) |
 | The specific companions, their names and classes | Our companions (section 5 row 22) |
@@ -189,7 +189,7 @@ Counts: 19 + 24 + 8 = 51 rows. At 80 or more: 0 of 51 (0%).
 - picture wanted: a top-down tile sheet for the overland and a keyword-dialogue panel.
 
 ## 10. Not verified
-- Looked up: Wikipedia (virtues, principles, classes by virtue, companions, travel modes, shrines, ending), Ultima Codex (party of eight, spawn stages, castle names), a web-search summary (eights, Abyss levels, towns).
+- Looked up: Wikipedia (virtues, principles, classes by virtue, companions, travel modes, shrines, ending), Ultima Picture Maker (party of eight, spawn stages, castle names), a web-search summary (eights, Abyss levels, towns).
 - From memory: map size, town count, battle rules, spell and reagent counts, health values, per-action virtue points, class list, run length, how many tiles per step.
 - Our side from WHAT_WE_HAVE only; no code read.
 - Flag for owner: the virtue-and-shrine structure is the core mechanic; kept in mechanics, renamed and reskinned. Platform differences (NES party of four) not used.

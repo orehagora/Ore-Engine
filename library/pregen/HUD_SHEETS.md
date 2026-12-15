@@ -1,4 +1,4 @@
-# HUD and menu picture sheets (ChatGPT)
+# HUD and menu picture sheets (Picture Maker)
 
 This guide covers the icon workflow for each game variation and the shared icon sheets in the picture queue.
 
@@ -31,7 +31,7 @@ Already in the game as shapes: arrow, axe, bow, bread, cloth, fibre, fruit, gem,
 
 | id | Status | File | Grid | Icons, row by row | Needed by |
 |---|---|---|---|---|---|
-| vitals | IN PROGRESS 29 Nov 2026 (main session, Codex) | hud_vitals_ref.png | 5 x 4 | full heart, half heart, empty heart, armour shield, broken shield; stamina lightning bolt, hunger drumstick, thirst water drop, air bubble, thermometer; poison drop, flame, snowflake, stun stars, bleeding drop; skull, extra-life head, energy crystal, sleep moon, healing cross | health bar, lives, status-effects, damage-types, temperature, survival (hunger, thirst, air), death group |
+| vitals | IN PROGRESS 29 Nov 2026 (main session, Picture Maker) | hud_vitals_ref.png | 5 x 4 | full heart, half heart, empty heart, armour shield, broken shield; stamina lightning bolt, hunger drumstick, thirst water drop, air bubble, thermometer; poison drop, flame, snowflake, stun stars, bleeding drop; skull, extra-life head, energy crystal, sleep moon, healing cross | health bar, lives, status-effects, damage-types, temperature, survival (hunger, thirst, air), death group |
 | combat | TODO | hud_combat_ref.png | 5 x 4 | pistol, rifle, shotgun, bullet, ammo box; grenade, bomb, sword, bow, arrow; round shield, fist, cross crosshair, dot crosshair, circle crosshair; hit marker, reload arrows, target lock brackets, double-damage power-up, boss skull with horns | ammo counter, guns, aiming, power-ups, boss bar, combat group (61 mechanics) |
 | menu | TODO | hud_menu_ref.png | 5 x 5 | play triangle, pause bars, settings cog, save disk, load folder; bin, exit door, back arrow, confirm tick, cancel cross; speaker, muted speaker, music note, globe, subtitles speech box; gamepad, keyboard, mouse, padlock, open padlock; info mark, warning triangle, question mark, new-game sparkle, continue arrow | title menu, main menu, pause menu, settings menu, save slots, subtitles and language, character customiser |
 | map | TODO | hud_map_ref.png | 5 x 4 | compass, folded map, map pin, objective diamond, quest exclamation mark; up arrow, right arrow, down arrow, left arrow, home house; checkpoint flag, player dot arrow, enemy red dot, friend green dot, door; stairs, teleport swirl, treasure chest, camp fire, security camera | goal and plan line, realms, teleport, security cameras, checkpoints, world group |
@@ -43,6 +43,6 @@ Already in the game as shapes: arrow, axe, bow, bread, cloth, fibre, fruit, gem,
 
 ## Log
 
-- 29 Nov 2026: list written. docs/KNOWN_ISSUES.md says the ChatGPT free picture limit was reached 29 Nov 2026 and returns 30 Nov 2026 19:17.
-- 29 Nov 2026: vitals prompt sent in the built-in browser (chatgpt.com, signed in); ChatGPT answered "You're out of images". No sheet made. Start again at vitals after 30 Nov 2026 19:17.
-- 30 Nov 2026: these 9 sheets are now items of `library/pregen/PICTURE_QUEUE.json` (stage 3: hud_vitals ... hud_frames; stage 4: hud_menu), made by `tools/picture_queue.py run`. Status is kept there, not in the table above. hud_vitals_ref.png was on disk (Codex, 29 Nov), so the queue marks it DONE.
+- 29 Nov 2026: list written. docs/KNOWN_ISSUES.md says the Picture Maker free picture limit was reached 29 Nov 2026 and returns 30 Nov 2026 19:17.
+- 29 Nov 2026: vitals prompt sent in the built-in browser (chatgpt.com, signed in); Picture Maker answered "You're out of images". No sheet made. Start again at vitals after 30 Nov 2026 19:17.
+- 30 Nov 2026: these 9 sheets are now items of `library/pregen/PICTURE_QUEUE.json` (stage 3: hud_vitals ... hud_frames; stage 4: hud_menu), made by `tools/picture_queue.py run`. Status is kept there, not in the table above. hud_vitals_ref.png was on disk (Picture Maker, 29 Nov), so the queue marks it DONE.

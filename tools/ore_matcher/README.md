@@ -20,7 +20,7 @@ Use the project venv (torch + CUDA): `work/local-ai/venv/Scripts/python.exe`.
 ## Output of match.py
 
 - `known`, `known_as`, `known_title`: the prompt matches a key title or alias, a title in `title_mechanic_requirements.json`, a Steam title or a Steam alias. Matching ignores case and punctuation and allows one character changed, added, dropped or two neighbours swapped (names of 4+ characters).
-- `route`: `known` (Fable's own knowledge of the game is used and the passed result later trains the keys) or `unseen` (vector route).
+- `route`: `known` (Judge's own knowledge of the game is used and the passed result later trains the keys) or `unseen` (vector route).
 - `closest_keys`: top 3 keyed titles by embedding cosine, with scores. These are the worked examples to hand the matcher.
 - `mechanics`: weighted ids. Weight 3/2/1 from the probability bands 0.5/0.25/0.1, with at least 28 catalogue ids (rank 1-10 at least 3, 11-20 at least 2). Ids not in `library/mechanics.json` are written `new:<id>`, as the matcher does. Up to 40 catalogue and 15 new ids.
 - `groups`: the top 8 mechanic groups with probabilities.

@@ -64,7 +64,7 @@ Numbers are the original's as checked in section 10.
 - Free-to-play with cosmetics, battle pass; no pay-to-win loot boxes after removal.
 - Single hunt feel: telegraphed attacks (a glow, a wind-up, a roar), distinct sounds per attack.
 - Weapon feel: each weapon is a different rhythm (fast chains vs slow hammer vs ranged repeaters).
-- Co-op feel: the AI partners we will add must make the hunt feel shared.
+- Co-op feel: The AI partners we will add must make the hunt feel shared.
 
 ## 4. Level layout and count
 
@@ -123,7 +123,7 @@ How an AI hunter must play:
 3. Call parts: attack the part the player last damaged; break the currently weak part before switching.
 4. Stagger help: land a hit at the moment of a charge when it is within reach.
 5. Stay alive: back off when under 40% health and drink; revive within 6 s of a downed ally if safe.
-6. Do not steal the kill: the AI deals about 60% of what a good player does, so the player is the main damage dealer.
+6. Do not steal the kill: The AI deals about 60% of what a good player does, so the player is the main damage dealer.
 
 ## 6. Goals and achievements
 

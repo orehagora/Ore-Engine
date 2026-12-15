@@ -1,12 +1,12 @@
 # Streamer prompt -> avatar
 
-The avatar sits in the room and streams: while the auto-player plays it talks (VelvetVoice lines) and its hands follow the auto-player's inputs; when the human takes over (numpad +) the voice stops and it follows the human (see motion-sound-voice.md).
+The avatar sits in the room and streams: while the auto-player plays it talks (Voice Tool lines) and its hands follow the auto-player's inputs; when the human takes over (numpad +) the voice stops and it follows the human (see motion-sound-voice.md).
 Use everything you know about streamers, games, films, television and other pop culture to work out what the prompt means, then build an **original** avatar with the traits that read. The prompt is shown under the avatar and stored, so the same prompt always loads the same avatar (only the Refresh button builds it again).
 
 ## What a streamer is
 
 A ps1kit character exported as an **actor**: `assets/actors/<name>/<name>.glb` (unposed, rigid parts with joints), `<name>_grey.png` (colour-neutral texture) and `<name>.json` (parts with default colours, mouth frames, tags). `engine/core/actor.cpp` loads it, tints each part, animates it with the shared clips and IK.
-Record in `library/prompts.json` under `streamer`: `{"prompt": "...", "actor": "res://assets/actors/<name>/<name>.glb", "tints": {"torso": "#a8302a", "hair": "#2f55a8"}, "swap": {...}, "persona": "cosy", "voice": "cosy streamer"}` (`tints` lists only the parts recoloured; `voice` is a VelvetVoice voice name, see personas.md).
+Record in `library/prompts.json` under `streamer`: `{"prompt": "...", "actor": "res://assets/actors/<name>/<name>.glb", "tints": {"torso": "#a8302a", "hair": "#2f55a8"}, "swap": {...}, "persona": "cosy", "voice": "cosy streamer"}` (`tints` lists only the parts recoloured; `voice` is a Voice Tool voice name, see personas.md).
 
 When the streamer is made, render its lines in its voice right away (the engine only plays lines already rendered): `$VELVETVOICE_DIR/venv/Scripts/python tools/voice_server.py --once --persona <persona> --voice "<voice>"` from `tools/`, about 5 minutes for one personality. Skip it when the voice is empty (the owner's own voice, `assets/voice/cache/`). Voices are rendered only when a streamer or game that uses them is made, never in bulk (owner, 7 Dec 2026).
 
@@ -59,21 +59,21 @@ Every character is a body plus a head, hair and headwear, and those can be worn 
 - Held props: only children of `hand_*` in a body's own build; hidden in the stream while seated and in the pregen bust
   shots. There is no prop swap yet.
 
-## What the game does alone (no Claude)
+## What the game does alone (no AI)
 
 In play (owner, 8 Dec 2026) an unseen streamer prompt builds nothing: the current streamer stays, the prompt is listed
-once in `library/requests.json`, and in a real play the shell starts the Refresh route (local FLUX picture, then a Mellum model;
+once in `library/requests.json`, and in a real play the shell starts the Refresh route (Picture Maker picture, then a Local Modeller model;
 see SKILL.md "What happens to a prompt"). The keyword engine below only runs for `--judge model "streamer:<prompt>"`,
 Studio's simulator and its checks.
 
-`engine/core/library.cpp` `Lib::compose`: picks the library actor whose `tags` match the most words of the prompt (the body), swaps in hair, headwear and face named in the prompt from other characters, applies colour words to part groups ("red jacket", "blue hair", "black boots": tables `COLOURS` and `GROUPS`), and chooses the personality and the VelvetVoice voice that suit the character (`Lib::voice_for`). No tag matches -> the prompt is queued.
+`engine/core/library.cpp` `Lib::compose`: picks the library actor whose `tags` match the most words of the prompt (the body), swaps in hair, headwear and face named in the prompt from other characters, applies colour words to part groups ("red jacket", "blue hair", "black boots": tables `COLOURS` and `GROUPS`), and chooses the personality and the Voice Tool voice that suit the character (`Lib::voice_for`). No tag matches -> the prompt is queued.
 
 ## Steps when a prompt reaches you
 
 1. **Resolve the prompt.** Follow [webcam prompt resolution](../../../AGENTS.md#streamer-and-room-prompt-resolution). Load the existing actor for an exact saved prompt or a linked prompt. Continue below only for an unmatched, unlinked prompt. The kit, compose and swap sections describe existing assets and customisation.
 2. **Picture.** Have Ore request a quick, simple front view using the build, hair, face, clothes, accessories and colours. For Streamer Refresh, follow the temporary image cleanup rule in AGENTS.md. First run `python tools/chatters.py guide "<prompt>"`: if it prints a path, the prompt names a chatter, so attach that profile picture and add `chatters.GUIDE_TEXT` (the picture always becomes a character).
-3. **Map the reference.** Inspect the local FLUX image at full resolution. Trace facial landmarks, hairline, outer silhouette, clothing seams, accessories, shoulders, elbows and hands. Supply the coordinates, observations and sampled pixel map to Mellum. Record which depths and hidden surfaces are inferred.
-4. **Model the actor.** Mellum authors the section widths, front and rear depths and part profiles. Fit custom vertices and faces to the traced contours. Give raised details such as the hat fold, moustache, overlapping beard locks, jacket placket, cuffs and fingers their own geometry where visible. Export an unposed actor with joint-local translations for `hips, torso, neck, head, uparm_L/R, forearm_L/R, hand_L/R, thigh_L/R, shin_L/R, foot_L/R`. Parent extras to the moving parts. Start with empty swaps and tints.
+3. **Map the reference.** Inspect the Picture Maker image at full resolution. Trace facial landmarks, hairline, outer silhouette, clothing seams, accessories, shoulders, elbows and hands. Supply the coordinates, observations and sampled pixel map to Local Modeller. Record which depths and hidden surfaces are inferred.
+4. **Model the actor.** Local Modeller authors the section widths, front and rear depths and part profiles. Fit custom vertices and faces to the traced contours. Give raised details such as the hat fold, moustache, overlapping beard locks, jacket placket, cuffs and fingers their own geometry where visible. Export an unposed actor with joint-local translations for `hips, torso, neck, head, uparm_L/R, forearm_L/R, hand_L/R, thigh_L/R, shin_L/R, foot_L/R`. Parent extras to the moving parts. Start with empty swaps and tints.
 5. **Paint and verify.** Check solid front, three-quarter and profile views in Ore. Lock the accepted shape and [map the reference pixels](../../../AGENTS.md#reference-colours-on-3d-meshes) onto padded surface patches. Check for doubled features, strand loss and colour leaking across cuffs. Compare a matched pose, then test the unposed export with Ore's typing animation and wrist targets in an isolated library. Inspect the face, sleeves and hand contact at native webcam resolution.
 6. **Save the reviewed actor.** Correct the weakest differences and repeat the affected checks. Index the new actor with its sidecar and save the approved streamer record with its persona and voice. The [lighthouse keeper](../../../work/local-ai/lighthouse-webcam/custom/close/webcam.png) illustrates the finish.
 
@@ -97,7 +97,7 @@ Pattern to copy: `tools/blender/actors/build_s_*.py` with the shared limb builde
 - Upper arm: second ring no wider than the first plus 1 cm. A tube's ring multiplier list has exactly `n` entries. With `gap=(cols, step)` the opening runs from `step` to the end of the tube.
 - **Hair donors (`p_*`, 25 Nov 2026):** a new hair shape is a donor actor = `_p_hair_donor.py` (plain body, bare head)
   + ONLY the hair; sidecar `tags` EMPTY (never picked as a body), words in `hair_tags` (set by `tools/_p_hair_side.py`;
-  first tag = the name Claude's vocabulary offers, so make it distinctive: "big spiky", "short messy", "long ponytail",
+  first tag = the name the AI's vocabulary offers, so make it distinctive: "big spiky", "short messy", "long ponytail",
   "thick braid", "twin braids", "long straight", "long messy"). A tag longer than 5 letters matches anywhere in the
   prompt, so never give a donor a tag another kind of hair says ("spiky hair" also matched gordon ramsay's short spikes).
 - **Spikes and tufts:** pull them out of the shell (`K.hair_spike`, sub=3 + width=2 for small tousled tufts). A
@@ -156,4 +156,4 @@ Tools: bust shots with `OreEngine.exe --judge model <preset>` or `--judge side <
   may also be renamed after painting by renaming it in the build script AND in `islands.json` (layout kept).
 - **Brims and visors vs the bust camera**: the shot looks slightly up at the face; a wide brim must lift at the front
   (`+ .03 * max(0, -cos a)`), and anything on a crown slope must sit on the slope or the overhang hides it.
-- Assign atlas painting and review to Claude texture workers. Keep Blender jobs serial.
+- Assign atlas painting and review to AI texture workers. Keep Blender jobs serial.

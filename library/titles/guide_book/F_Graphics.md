@@ -83,7 +83,7 @@ Source: video 016, 12:43 to 15:48.
 
 **F05.1 Give art feedback as a quick retouched picture, not as words.**
 - Why: colour and contrast changes are almost impossible to explain in text; his retouches took about 5 minutes, 10 at most, so they are cheaper than a long explanation.
-- Planning: art reviews (Fable, owner) include a paint-over or reference image for every visual note.
+- Planning: art reviews (Judge, owner) include a paint-over or reference image for every visual note.
 - Scope: team/process (not scored)
 - Example retouch steps on a dull cave: duplicate the layer, boost contrast, shift the hue, erase where the light hits so a glow appears, then balance colours. A single-hue background becomes a richer colour mix.
 ![Retouch steps](images/016_s00894.jpg)

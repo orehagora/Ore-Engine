@@ -75,8 +75,8 @@ Room records give the targets: `keyboard`, `mouse` (wrist positions), `look_scre
 
 ## Voice
 
-- **Streamer commentary.** See [personas](personas.md) for the VelvetVoice server, cache in `assets/voice/cache/`, and requests in `library/voice_queue/`. Voices come only from VelvetVoice (`tools/velvet_say.py`).
-- **Scripted game dialogue.** Use the [VelvetVoice and audio acceptance workflow](../../../docs/PLAN_FAST_GAMES.md#write-and-produce-cutscene-dialogue-in-the-build-brief) for saved character identities, directed takes, staged WAV checks, listening and builder handoff.
+- **Streamer commentary.** See [personas](personas.md) for the Voice Tool server, cache in `assets/voice/cache/`, and requests in `library/voice_queue/`. Voices come only from Voice Tool (`tools/velvet_say.py`).
+- **Scripted game dialogue.** Use the [Voice Tool and audio acceptance workflow](../../../docs/PLAN_FAST_GAMES.md#write-and-produce-cutscene-dialogue-in-the-build-brief) for saved character identities, directed takes, staged WAV checks, listening and builder handoff.
 
 ## Fonts
 

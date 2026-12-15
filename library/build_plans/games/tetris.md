@@ -311,7 +311,7 @@ Layout from V15 at 2/3: blue double frame x 65-575, y 37-460, mode box `ENDLESS`
 ## 7. Art
 
 ### 7.1 Is a modeller needed? No.
-The board, HUD, menus and endings are a 2D screen on the ui (`"screen": true`); the engine says there is no body, camera or walking. Blocks are drawn from recipes in code, which is the one place a block game's cells are flat primitives; this is the block-game exception to the no-primitives modelling rule and no mesh is built. No actor, prop, weapon, character or 3D asset exists (roster NA, section 10.2). Images are made by Codex (2D only, section 7.3); the logo, stats icons, tile styles, curtain, skyline and arrows are code-drawn; everything with words is native text.
+The board, HUD, menus and endings are a 2D screen on the ui (`"screen": true`); the engine says there is no body, camera or walking. Blocks are drawn from recipes in code, which is the one place a block game's cells are flat primitives; this is the block-game exception to the no-primitives modelling rule and no mesh is built. No actor, prop, weapon, character or 3D asset exists (roster NA, section 10.2). Images are made by Picture Maker (2D only, section 7.3); the logo, stats icons, tile styles, curtain, skyline and arrows are code-drawn; everything with words is native text.
 
 ### 7.2 Tile recipe and palettes (original colours of ours, ten sets, cycling by level mod 10)
 Cell 20 x 18 px. Colours per level: black `#07080C`, white `#FFFFFF`, c1 (light), c2 (dark). Three styles, assigned to pieces as the original does (T, O, I / Z, L / J, S [S C37]):
@@ -662,12 +662,12 @@ Rules overridden for accuracy, and what the original does:
 | ID | Owner | Inputs | Outputs | Acceptance checks |
 |---|---|---|---|---|
 | AB01 | coding: ore-game-programmer | sections 3, 4, 11; `gridboard.h/.cpp/_checks.cpp`; KEYS.md | EA01-EA14, EA18, EA19 in `GridBoard` (one board, no second copy); EA10/EA15 vars and table state; the record `tetris` in `prompts.json` replacing the old one; new `board_checks` cases named `tetris_*` | every check column of 4.2 passes in `--sim board_checks`; the Kilnfall-style and match/word boards still pass their checks; `--sim checks` key table passes; title is exactly `tetris` in record, window and Game box |
-| AB02 | HUD art: ore-codex (images only) | section 7.4, palette, captures V05, V03, V04, V10 as layout references | AR01-AR05, AR08-AR14, AR16 PNGs in `assets/games/tetris/` with insets recorded | each asset opened at 640x480: no text in any image, seams invisible on AR01, 9-slice stretches without distortion, craft readable at 32 px height, Fable judge >= 8/10 against the plan |
-| AB03 | UI implementation: Claude UI worker (PS1 style) | section 6 boxes and text, 7.2-7.3 recipes, AB02 images, vars of EA10 | EA16, EA17: screens SC01-SC11, HUD, tile and logo drawing, curtain, endings, key help, native text | per-screen capture at 640x480 beside its original capture; every string fits and reads at 16 px; focus visible; same bounds for draw and click; the route in section 5 runs by keys only |
+| AB02 | HUD art: ore-codex (images only) | section 7.4, palette, captures V05, V03, V04, V10 as layout references | AR01-AR05, AR08-AR14, AR16 PNGs in `assets/games/tetris/` with insets recorded | each asset opened at 640x480: no text in any image, seams invisible on AR01, 9-slice stretches without distortion, craft readable at 32 px height, the judge >= 8/10 against the plan |
+| AB03 | UI implementation: AI UI worker (PS1 style) | section 6 boxes and text, 7.2-7.3 recipes, AB02 images, vars of EA10 | EA16, EA17: screens SC01-SC11, HUD, tile and logo drawing, curtain, endings, key help, native text | per-screen capture at 640x480 beside its original capture; every string fits and reads at 16 px; focus visible; same bounds for draw and click; the route in section 5 runs by keys only |
 | AB04 | sound: ore-sound | section 9, mood and BPM table | the five tracks (and 3 fast variants) and 15 effects, WAV/OGG, named by the IDs, plus a loudness note | lengths within 5% of the table, loops seamless, fast variant restarts the track, no quoted melody, priority ladder mixed on three setups (headphones, laptop, small speaker) |
-| AB05 | stitching: Fable directs | all outputs | linked game: keys, vars to HUD, danger event to music and tint, level to palette, route | owner decision 7 route: NEW GAME > play > game over > ending (>= 30,000 seed) or not > name entry > SC04 > title, by keys and by the auto-player |
+| AB05 | stitching: Judge directs | all outputs | linked game: keys, vars to HUD, danger event to music and tint, level to palette, route | owner decision 7 route: NEW GAME > play > game over > ending (>= 30,000 seed) or not > name entry > SC04 > title, by keys and by the auto-player |
 | AB06 | fun and clean-up: the fun monitor and the coder | stitched build | sped-up auto-player runs; fixes | see below; also (B29.1) a run at `bot_skill` "novice" from level 0 that reaches 100 lines (the plan has no human tester); (N11.4, N11.2) a frame-time check for the four-row clear with the ending background and the full HUD, and a capture at level 29 showing the piece readable at 640x480; (D10.2, N07.4) the difficulty checks (EA05, EA06, balance json, section 11 tables) re-run after the last performance change |
-| AB07 | sound judge pass: Fable (N05.1) | AB04 tracks and effects | a judge score for sound, same bar as art | Fable sound judge >= 8/10 against section 9, as AB02 does for art |
+| AB07 | sound judge pass: Judge (N05.1) | AB04 tracks and effects | a judge score for sound, same bar as art | Judge sound judge >= 8/10 against section 9, as AB02 does for art |
 
 Jitter replacement (a board game has no spatial gates to jitter): the checks randomise what a human varies: seeds 1..20 (and `"run"`), input delays of 0-3 frames on every key press and release, `bot_think` between 20 and 40 frames, `bot_skill` at three levels, and start levels 0, 9, 19. Fixed seeds remain for the frame-log checks of 4.2. Sped-up run: the auto-player at 8 frames per tick for 200,000 frames on 5 seeds must show no refused action, no stuck state, correct counters (stats sum, level table, score cap) and always arrive at SC04.
 
@@ -678,7 +678,7 @@ Jitter replacement (a board game has no spatial gates to jitter): the checks ran
 | Reference study and planning | 12 | the pack and this brief exist; remaining: plan review and the fun monitor's score |
 | Coding | 28 | EA01-EA14, EA18, EA19 in one base file plus checks; compile and check runs included; critical path |
 | UI implementation | 25 | SC01-SC11 and skin draw; runs parallel with coding after the vars of EA10 exist (starts at minute 8 with the layouts) |
-| HUD art (Codex) | 12 | 11 images, parallel with coding |
+| HUD art (Picture Maker) | 12 | 11 images, parallel with coding |
 | Sound | 20 | 5 tracks + 3 fast variants + 15 effects, parallel |
 | World generation and Ore assembly | 0 | single playfield, no levels, no WFC |
 | Modelling and materials | 0 | none needed (7.1) |
@@ -762,6 +762,6 @@ Open evidence gaps carried as choices, from the pack: U01-U03 (audio), U04 (fast
 7. J13.1 / J14.1: one help line per SC03 item and per SC09 item.
 8. C23.2: the capture sheets V07b and V08c are well-only crops and do not show the score, so the override is marked UNVERIFIED; instant update kept.
 9. AC05 renamed "Ten Thousand" (condition unchanged, fixed 10,000); production plan JSON condition text matched.
-10. New 11.4 (run ends only by top-out, intended); section 14 AB06 gains the novice-bot run, frame-time and level-29 readability checks and the difficulty re-run; new AB07 Fable sound judge pass.
+10. New 11.4 (run ends only by top-out, intended); section 14 AB06 gains the novice-bot run, frame-time and level-29 readability checks and the difficulty re-run; new AB07 Judge sound judge pass.
 11. Section 13: B02.2, B02.3 (table under section 12), B05.1, B13.3, B17.3, C28.2 statements added.
 12. CH28: ENDLESS (build) = "endless marathon" (pre plan); preplan not edited.

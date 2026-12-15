@@ -12,7 +12,7 @@ The game-design rule book for Ore Engine games, taken from the owner's playlist 
 | **Stitching** (linking animations, HUD, mechanics, AI, physics) | Follow each rule's **Stitching** line: hit-stop, shake, effects, animation timing, camera, UI feedback, sound order. | G, H, F, J, I, K (K06 knockback), B |
 | **Fun and clean up** | Game feel pass: hit stop, screen shake, squash and stretch, effects, sound, quick retries. | H, G, B, D |
 | **Fun monitor** | Score the plan (Planning phase) and the stitched build (Stitching phase) with the checklists, as below. | All scored checklists |
-| **Fable (judge)** | Check each piece of work against the rules for its area and cite rule codes in judgements (e.g. "fails H04.2"). | The chapter for the work being judged |
+| **Judge (judge)** | Check each piece of work against the rules for its area and cite rule codes in judgements (e.g. "fails H04.2"). | The chapter for the work being judged |
 
 ## How the fun monitor scores
 
@@ -21,7 +21,7 @@ Each chapter ends with a **Fun-score checklist**: one yes/no question per scored
 1. For the plan or build being scored, answer every check: **yes = 1, partly = 0.5, no = 0**. Mark a check **n/a** when it cannot apply to this game (no combat, no music, etc.) or when accuracy to the original overrides it; give the reason.
 2. Chapter score = points / applicable checks, as a percentage. Overall score = all points / all applicable checks.
 3. Report the overall score, each chapter score, and every **no** with its rule code and a one-line fix, in a **Guide book score** section of the title's plan. Fixes for B (Game Essence) and H/G (effects and animation feel) come first.
-4. **Pass mark: 80% overall and no unfixed no in chapter B**, at both the Planning and the Stitching gate. Below that, Fable routes each failed check to its owner and the monitor re-scores those checks. Full procedure: [docs/PLAN_FAST_GAMES.md](../../docs/PLAN_FAST_GAMES.md#the-fun-monitor).
+4. **Pass mark: 80% overall and no unfixed no in chapter B**, at both the Planning and the Stitching gate. Below that, Judge routes each failed check to its owner and the monitor re-scores those checks. Full procedure: [docs/PLAN_FAST_GAMES.md](../../docs/PLAN_FAST_GAMES.md#the-fun-monitor).
 5. Rules tagged `Scope: team/process (not scored)` are left out of the checklists: they are how to work, not how the game plays.
 
 ## Chapters

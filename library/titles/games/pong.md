@@ -70,7 +70,7 @@ The ball is not a creature (a plain glowing round stone, original: a square dot)
 
 - **Goal**: win matches against harder AI settings and make longer rallies.
 - **Win**: first to 11.
-- **Lose**: the AI reaches 11 first.
+- **Lose**: The AI reaches 11 first.
 
 **Unit 1 must-complete** (each one a check can tell is done):
 - Score the first point against the easy AI.

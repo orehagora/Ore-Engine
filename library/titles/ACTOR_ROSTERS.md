@@ -5102,7 +5102,7 @@ Standalone tactical maps use the [VALORANT roster](#valorant).
 
 | Slot and role | Animation requirements | Mechanics | AI | Sections | Achievement IDs |
 | --- | --- | --- | --- | --- | --- |
-| source-01 · neutral · The other player in two-player face-off (the AI takes this seat) · `s_rocker` | idle, interaction response, available, collect, removed | `interact-use`, `collectibles` | NA | eligible, 1 | goal-16 |
+| source-01 · neutral · The other player in two-player face-off (The AI takes this seat) · `s_rocker` | idle, interaction response, available, collect, removed | `interact-use`, `collectibles` | NA | eligible, 1 | goal-16 |
 | source-02 · neutral · The crowd · `h_mascot` | idle, interaction response, climb, mount, dismount, drop or reward spawn | `interact-use`, `climbing`, `loot-drops` | NA | eligible | — |
 | source-03 · neutral · The band behind you (drummer, bassist, singer) · `s_robot` | idle, interaction response | `interact-use` | NA | eligible | — |
 | source-04 · player · The player's own stage character | idle, locomotion or input feedback, active interaction | `interact-use` | Player AI | eligible | — |
@@ -7920,7 +7920,7 @@ Standalone tactical maps use the [VALORANT roster](#valorant).
 | source-28 · boss · Final-hour rival duel | idle, phase tell, attack recovery, hit reaction, defeat | `bosses` | Select a telegraphed move, resolve it, recover, and check health or phase transitions. | eligible | goal-02 |
 | source-29 · ally · Party members (allies, 8 incl. the guide) · `h_adventurer` | idle, support action, recipient feedback, ability prepare, use, recover | `companions`, `special-abilities` | Respond to player or team state and execute the role's support or follow actions. | eligible | — |
 | source-30 · neutral · Confidants (21, guide): shopkeepers, teachers, a doctor, etc. · `s_chef` | idle, interaction response, talk, listen, offer, accept exchange | `interact-use`, `dialogue`, `shops` | NA | eligible | — |
-| source-31 · neutral · Velvet Room attendants · `s_gent` | idle, interaction response | `interact-use` | NA | eligible | — |
+| source-31 · neutral · Voice Tool Room attendants · `s_gent` | idle, interaction response | `interact-use` | NA | eligible | — |
 | source-32 · neutral · Palace guide in the field · `h_critter` | idle, interaction response, talk, listen | `interact-use`, `dialogue` | NA | eligible | — |
 | source-33 · neutral · Shopkeepers · `s_pirate` | idle, interaction response, offer, accept exchange | `interact-use`, `shops` | NA | eligible | — |
 | source-34 · system · Other players | NA | `scripted-triggers` | NA | eligible | — |

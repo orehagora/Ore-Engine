@@ -7,10 +7,10 @@ and entering a name or description. The launcher opens the finished splash
 and reuses the saved image when the same fighter is requested again. For
 example, enter “a silver-haired sky pirate with amber goggles and a teal coat.”
 
-In ComfyUI, open **New Fighter Splash**, edit **Fighter name or description**
+In Picture Maker, open **New Fighter Splash**, edit **Fighter name or description**
 and choose **Run**. The final node shows the generated image. The local
 [workflow](New%20Fighter%20Splash.json) also opens by dragging it onto the
-ComfyUI canvas. Use the instance with FLUX 3 Klein installed (currently port
+Picture Maker canvas. Use the instance with Picture Maker installed (currently port
 8189). The [preset](splash_preset.json) produces a 640 × 400 landscape splash
 with low-poly geometry, smooth vertex shading, soft face lighting and a
 cobalt-and-indigo striped background. [Mario](splashes/f01.png) is the approved
@@ -33,4 +33,4 @@ from this catalog.
 The grid and its blank wells come from the approved [Fighter Select assets](../ui/approved/manifest.json).
 The owner approved the [full-tile preview](../../../../work/roster-thumbnail-review/full-bleed-layout.png)
 with “yeah i approve that layout.” [Source records](sources.json) link each
-export to its FLUX source, sampling workflow, crop and ComfyUI job ID.
+export to its Picture Maker source, sampling workflow, crop and Picture Maker job ID.

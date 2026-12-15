@@ -4,7 +4,7 @@ Updated 14 Dec 2026. Three parts: things only you can do, things left out becaus
 
 ## A. Only you can do these
 
-- [ ] **Set the API key.** Paste it into `library/claude_key.txt` (git-ignored, read when the app starts) or set `ANTHROPIC_API_KEY` on the PC yourself (I never see or type it). Until then no live Claude call has ever been tested.
+- [ ] **Set the API key.** Paste it into `library/claude_key.txt` (git-ignored, read when the app starts) or set `ANTHROPIC_API_KEY` on the PC yourself (I never see or type it). Until then no live AI call has ever been tested.
 - [ ] **Play the block sandbox by hand** for ten minutes (type `minecraft` in the game box, numpad `+` to take over, numpad `-` for game only). Nothing has been played by a real hand yet. Check: mouse look, mining speed, the bag and chest screens, doors, sleeping in a bed.
 - [ ] **Play the walking sim by hand** (mouse look, `+` to free the mouse).
 - [ ] **Approve or reject new models** when I send a wanted list (dragon, bed, woolly animal, underworld creatures).
@@ -34,7 +34,7 @@ The data files below are where you would change things.
 ## C. Made or changed by the owner: the owner's version wins
 
 Write one line here when you make or change something by hand (file, and what it replaces). Every agent brief points here.
-Rules for Claude and its agents (owner, 25 Nov 2026):
+Rules for AI and its agents (owner, 25 Nov 2026):
 - The owner's code, level, area or art replaces ours: move it to where ours lived (same folder, name and data keys, so everything stays in one place), wire it in, delete our version, and update docs, index, catalog and memory to describe the owner's version. Say in the report what was replaced.
 - **Code is the exception: the better version stays** (owner: "it should just do the more optimal one"). Compare the two on the tests, frame rate and size; keep the one that is correct and faster or simpler, a tie goes to the owner's. Good parts of the other may be merged in. Report which was kept and the numbers. Levels, areas and art: the owner's always wins.
 - Never revert it to ours; warn before running a script that would regenerate the file.
@@ -42,8 +42,8 @@ Rules for Claude and its agents (owner, 25 Nov 2026):
 - One limit: where the owner's piece copies one specific game, we move it, wire it and fix bugs so it runs, but do not redraw, restyle or extend it, and do not build more pieces in that style (SKILL.md rule 6).
 
 - `game/sandbox/creatures.json` key `boomer` (owner's creature, seen 25 Nov 2026): keep as written.
-  - Wired by Claude (25 Nov 2026), nothing else changed: added `"model": "blocky_human"` (a built-in six-box humanoid made in code, now in `engine/game/creatures.cpp`; no model was called boomer, so it never appeared) and `"tint": "#3fae3f"`. The attacks nesting and the `breaks_blocks` spelling were already fixed by the owner. `gun_powder` now exists as an item (items.json, called "gunpowder", a plain material).
-- `game/sandbox/creatures.json` key `tallerman` (owner's creature, 25 Nov 2026): keep as written. A dark blocky_human (tint #101010, scale 1.2) that teleports, carries dirt or sand and hits for 4; neutral, night only. Loaded and spawn-tested by Claude, not changed.
-- `game/sandbox/creatures.json` key `zombie`, its `drops` (owner, 25 Nov 2026): rotten meat 1-2 and a 5% iron ingot. Claude made `rotten_meat` an item (items.json, food 2), added the optional fourth drop value (chance) the iron ingot uses, and removed one stray `],` after the drops list that stopped the whole file from loading (no other change). An earlier hand version read `["rotten_meat", "iron_ore", 0, 1]`; the loader now reads such an entry as both items 0-1 with a warning.
+  - Wired by the AI (25 Nov 2026), nothing else changed: added `"model": "blocky_human"` (a built-in six-box humanoid made in code, now in `engine/game/creatures.cpp`; no model was called boomer, so it never appeared) and `"tint": "#3fae3f"`. The attacks nesting and the `breaks_blocks` spelling were already fixed by the owner. `gun_powder` now exists as an item (items.json, called "gunpowder", a plain material).
+- `game/sandbox/creatures.json` key `tallerman` (owner's creature, 25 Nov 2026): keep as written. A dark blocky_human (tint #101010, scale 1.2) that teleports, carries dirt or sand and hits for 4; neutral, night only. Loaded and spawn-tested by the AI, not changed.
+- `game/sandbox/creatures.json` key `zombie`, its `drops` (owner, 25 Nov 2026): rotten meat 1-2 and a 5% iron ingot. The AI made `rotten_meat` an item (items.json, food 2), added the optional fourth drop value (chance) the iron ingot uses, and removed one stray `],` after the drops list that stopped the whole file from loading (no other change). An earlier hand version read `["rotten_meat", "iron_ore", 0, 1]`; the loader now reads such an entry as both items 0-1 with a warning.
 
 Colours are the easiest change by hand: most creatures and blocks take a tint from data, with no modelling needed.

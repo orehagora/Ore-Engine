@@ -1,9 +1,9 @@
-# Rooms built from Codex reference pictures (8 Dec 2026)
+# Rooms built from Picture Maker reference pictures (8 Dec 2026)
 
 Each room prompt has a record in `library/prompts.json` under `room` (and the same record here as `<slug>.json`),
 a reference picture `library/refs/room_<slug>.png`, the engine's own picture `<slug>.png` and a side-by-side
 `<slug>_side.png` (the side-by-sides were taken before the keyboard and mouse were set to one size). All twelve on one sheet: `_twelve_rooms.png`; seated checks: `_seated_nine.png`, `_seated_last_three.png`.
-The pass bar is 80 out of 100, judged by Fable against the reference picture; the reference's monitor is not counted
+The pass bar is 80 out of 100, judged by Judge against the reference picture; the reference's monitor is not counted
 (owner, 8 Dec 2026: rooms show no monitor, only keyboard, mouse and microphone, and the keyboard and mouse keep one
 relative size in every room: keyboard scale 1.5, mouse body 0.12 m wide).
 

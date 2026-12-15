@@ -1,10 +1,10 @@
 # Plug-and-play mechanics: the design
 
 30 Nov 2026. From a planning agent's read of the code, with the owner's decisions applied by the main session
-(Fable). Target, in the owner's words: "all the mechanics should be toggleable in any game and have no overlap with
+(Judge). Target, in the owner's words: "all the mechanics should be toggleable in any game and have no overlap with
 other mechanics ... the plug in plug out style of play ... the code as simple and as little overlap as possible."
 Decisions: clean first (old prompts' results may change where intended and explained); a mechanic works in every
-mode where it makes sense, else "does not apply"; agents on the Fable model write the core, Opus agents move
+mode where it makes sense, else "does not apply"; agents on the Judge's model write the core, Modeller agents move
 mechanics onto it; all other code work is frozen until the core lands.
 
 ## What the code is today (corrections to earlier summaries)
@@ -27,7 +27,7 @@ mechanics onto it; all other code work is frozen until the core lands.
   (`ore_tests` links no game code). Step order is guarded only by hand-written assertions in `--sim checks` and
   `--selftest`. A TRACE GATE must exist before any list is touched.
 
-## The core (written first, serially, by Fable-model agents)
+## The core (written first, serially, by Judge-model agents)
 
 ### 1. Trace gate
 `engine/game/trace.h`: `ORE_HOOK("name")` marks (a runtime flag, same binary). `--sim trace <dir>`: for every saved

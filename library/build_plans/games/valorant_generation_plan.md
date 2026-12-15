@@ -20,7 +20,7 @@ No user exceptions recorded.
 
 ## Accuracy to the original source
 
-Pending: Fable opens cited footage/captures after P1/P2 return. Claims checked, evidence, discrepancies and the
+Pending: Judge opens cited footage/captures after P1/P2 return. Claims checked, evidence, discrepancies and the
 reference workflow's confidence score go here.
 
 ## Assignment table
@@ -45,12 +45,12 @@ See `library/refs/valorant_study/FUN_MECHANICS.md`. Reviewed list is copied here
 - 2026-12-04 P1 return 1 (ore-sonnet): **no work delivered** — WebSearch and WebFetch were denied in its session; no
   files written, nothing filled from memory. Scores: accuracy 0/100, detail 0/100 (no claims, no observations).
   P1 stays open. Correction: P1's text sources must arrive as local files from a worker with sanctioned network
-  access (Codex), or web tools must be allowed for ore-sonnet. Decision waits on P2's report of whether Codex
+  access (Picture Maker), or web tools must be allowed for ore-sonnet. Decision waits on P2's report of whether Picture Maker
   downloads work in this run. Uncovered until then: modes, rules, economy, map text, menu flow, play-time,
   accolades, cues.
 - 2026-12-04 P2 return 1 (ore-codex): **not dispatched** — the permission system denied its Bash call to
   `python -B tools/ore_codex.py research`; nothing saved. Scores: accuracy 0/100, detail 0/100. P2 stays open.
-- **BLOCKER (planning cannot advance):** no worker in this run has web or Codex access. Needed from the operator:
+- **BLOCKER (planning cannot advance):** no worker in this run has web or Picture Maker access. Needed from the operator:
   allow `WebSearch` + `WebFetch` for ore-sonnet, and Bash `python -B tools/ore_codex.py ...` for ore-codex
   (which also needs network for yt-dlp/ffmpeg captures). No workaround was attempted. Phase file stays `planning`.
   On permission, re-dispatch P1 and P2 with their original briefs (in this run's transcript; coverage summarised in

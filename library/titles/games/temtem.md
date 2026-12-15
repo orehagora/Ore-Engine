@@ -153,7 +153,7 @@ across several patterns with a modifier (colour, part), as the owner's compose-n
 Total 165. Our roster is a smaller set of bases times colour and part modifiers (target: about 36 bases), not 165
 hand-made models; the owner decides the size (flagged in section 10).
 
-### C. Wild creature rules (the AI's own decisions)
+### C. Wild creature rules (The AI's own decisions)
 
 | # | In the original | Behaviour mechanics | Our replacement |
 |---|---|---|---|

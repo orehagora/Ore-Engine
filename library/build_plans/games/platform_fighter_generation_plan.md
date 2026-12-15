@@ -1,7 +1,7 @@
-# platform fighter: generation plan (Fable's ledger)
+# platform fighter: generation plan (Judge's ledger)
 
 Prompt and title for briefs: **platform fighter**. Display title (owner asked for its own): chosen in Planning.
-Run id: **pf-71207** (7 Dec 2026). Coordinator: ore-fable. Route: signed-in Claude Code (subagent of the main session).
+Run id: **pf-71207** (7 Dec 2026). Coordinator: ore-fable. Route: signed-in the coding agent (subagent of the main session).
 Pre plan: [platform_fighter_preplan.md](platform_fighter_preplan.md), one stock match vs AI, about 6 min (4-8).
 
 Elapsed estimate (prompt to playable, minutes; estimate): research 15, planning 20, coding 60 (one builder in
@@ -31,12 +31,12 @@ For each new fighter, first enter its name or visual description in [scripts/New
 
 | ID | Phase | Work | Owner | Inputs | Output | Acceptance | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| P1 | Pre plan | run length | ore-sonnet | prompt | platform_fighter_preplan.md | title, mode, run length with source | COMPLETE | 6 min (4-8), `library/title_playtimes.json` rivals_of_aether (HowLongToBeat source in that row). Approved by Fable 7 Dec 2026 |
+| P1 | Pre plan | run length | ore-sonnet | prompt | platform_fighter_preplan.md | title, mode, run length with source | COMPLETE | 6 min (4-8), `library/title_playtimes.json` rivals_of_aether (HowLongToBeat source in that row). Approved by AI model Dec 2026 |
 | S1 | Researching | genre rules and numbers: damage, knockback, hitstun, launch angles, DI, ledges, recovery, blast zones, stocks, movement | ore-sonnet A | repo refs, web | `library/refs/platform_fighter/study/MECHANICS_STUDY.md` | accuracy >= 90, detail >= 90 | COMPLETE | 93 / 90 after revision 1 (Research scores) |
 | S2 | Researching | structure and presentation: menu flow, character select, HUD, stage proportions, roster archetypes, CPU behaviour, sound cue kinds; plus engine facts (what `versus`, `percent_damage`, UI screens already do) | ore-sonnet B | repo refs, engine headers, web | `.../study/PRESENTATION_STUDY.md`, `.../study/ENGINE_FACTS.md` | accuracy >= 90, detail >= 90 | COMPLETE | 94 / 90 (Research scores) |
-| B1 | Planning | the Ore build brief (exact plan) | ore-sonnet (plan writer) | S1, S2, F1, Fable's decisions below | `library/build_plans/games/platform_fighter.md` | Fable approves; fun monitor Planning score >= 80%, no unfixed no in B | IN PROGRESS (pf-71207) | |
+| B1 | Planning | the Ore build brief (exact plan) | ore-sonnet (plan writer) | S1, S2, F1, Judge's decisions below | `library/build_plans/games/platform_fighter.md` | Judge approves; fun monitor Planning score >= 80%, no unfixed no in B | IN PROGRESS (pf-71207) | |
 
-## Fable's decisions for the plan (7 Dec 2026)
+## Judge's decisions for the plan (7 Dec 2026)
 
 - **One implementation.** The match is the existing `versus` base with a new rule set switched on by a record key inside `"versus"` (working name `"platform"`): percent in place of health, knockback from percent and weight, stocks, a blast box, soft platforms, ledges, air jump, shield/dodge. Percent and knockback numbers reuse the `percent_damage` idea; ledge, air jump and variable jump reuse the platformer / `air_jump` units where their code can be called for a versus fighter; no second copy of any of them. Old `versus` records keep playing unchanged.
 - **Seats.** Human in seat 1 against one AI fighter (1v1). `Versus` is hard-coded to two fighters (`f[2]`); 3-4 fighter free-for-all is recorded as wanted, not built, unless the coding owner finds it cheap.
@@ -48,13 +48,13 @@ For each new fighter, first enter its name or visual description in [scripts/New
 
 ## Source accuracy judgment
 
-Fable, 7 Dec 2026 (run pf-71207). This is an original game, so the sources set the genre's feel, not content to copy.
-Claims checked by Fable against the study text and its own knowledge of the published values (Fable has no web tool;
-no page was re-fetched by Fable): Melee knockback formula, launch speed 0.03 x KB and decay 0.051, hitstun 0.4 x KB,
+Judge, 7 Dec 2026 (run pf-71207). This is an original game, so the sources set the genre's feel, not content to copy.
+Claims checked by Judge against the study text and its own knowledge of the published values (Judge has no web tool;
+no page was re-fetched by Judge): Melee knockback formula, launch speed 0.03 x KB and decay 0.051, hitstun 0.4 x KB,
 hitlag floor(d/3+3), weights (117/104/100/87/75/60), Fox walk 1.6 / run 2.2 / fall 2.8 / gravity 0.23, Battlefield 136.8
 wide, blast 224 side / 200 top / 108.8 bottom, platforms 27.2 and 54.4, Melee shield 60 HP, respawn 2 s protection. All
-agree. Engine facts: the `versus.h` header read by Fable agrees with ENGINE_FACTS section 1 (f[2], ring_out, events);
-the stale U I J K L comment was caught by S2. Not checked by Fable: Rivals of Aether and Brawlhalla formulas, Ultimate
+agree. Engine facts: the `versus.h` header read by Judge agrees with ENGINE_FACTS section 1 (f[2], ring_out, events);
+the stale U I J K L comment was caught by S2. Not checked by Judge: Rivals of Aether and Brawlhalla formulas, Ultimate
 frame data in section 10 (taken from the researcher's citations). Reference confidence: 85/100 for Smash numbers, 60 for
 RoA/BH.
 

@@ -20,5 +20,5 @@ Sources:
 - https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/Celeste
 - https://celestegame.fandom.com/wiki/Chapter_1:_Forsaken_City
 
-## Fable's decision, 10 Dec 2026 (run celeste-91210)
-Approved with the gaps kept visible. Only search summaries were read, so 8.5 h is a quoted figure, not a page Fable or the worker opened; the time of one chapter and the rooms per chapter stay Unknown. The Ore build is cut down (see "What was cut down" in `celeste.md`): the ten chapters of `library/matching/out/celeste.json`, each a short chain of our own rooms, planned at about 4 minutes a chapter at human pace, about 45 minutes from the menu to the ending. That figure is a planning assumption, to be replaced by measured auto-player and human-pace times after Stitching.
+## Judge's decision, 10 Dec 2026 (run celeste-91210)
+Approved with the gaps kept visible. Only search summaries were read, so 8.5 h is a quoted figure, not a page Judge or the worker opened; the time of one chapter and the rooms per chapter stay Unknown. The Ore build is cut down (see "What was cut down" in `celeste.md`): the ten chapters of `library/matching/out/celeste.json`, each a short chain of our own rooms, planned at about 4 minutes a chapter at human pace, about 45 minutes from the menu to the ending. That figure is a planning assumption, to be replaced by measured auto-player and human-pace times after Stitching.

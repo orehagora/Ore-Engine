@@ -1,6 +1,6 @@
 # tetris: Fun mechanics (F1, Researching-phase part, run tetris-71207)
 
-Title (prompt, exact): tetris. Edition studied: NES Tetris (Nintendo, 1989, US), A-Type endless, NTSC (60.0988 fps; 1 frame = about 16.64 ms). Written 2026-12-07 by the game appeal researcher. Question owned: "What makes the player want to do this again or see what happens next?" Nothing here is a design decision; the planner and Fable decide. Accuracy to the original wins: an ADDED row never changes rules, timing or scoring.
+Title (prompt, exact): tetris. Edition studied: NES Tetris (Nintendo, 1989, US), A-Type endless, NTSC (60.0988 fps; 1 frame = about 16.64 ms). Written 2026-12-07 by the game appeal researcher. Question owned: "What makes the player want to do this again or see what happens next?" Nothing here is a design decision; the planner and Judge decide. Accuracy to the original wins: an ADDED row never changes rules, timing or scoring.
 
 ## 0. How to read the evidence (fetch honesty)
 
@@ -154,7 +154,7 @@ The planner should not "improve" these; they are the appeal (B21.1 faithfulness;
 
 [Reconciled 2026-12-07 with SOURCE_PACK: CLOSED by the pack are the flash count and period (5 x 1 frame), the curtain step period (4 frames a row), level screen keeps the last level, ghost absent (about 20 min), pause look (black, blue PAUSE). Still open: sound character and event mapping (U01-U03, U16), music trigger height and return (U04), turn buffering, NEXT-hidden look (U10).] Unknown (no source read stated it): the flash count and period of the Tetris flash; the music-speed trigger height and return behaviour; the curtain step period; the lock, move, rotate, pause and level-up sound character and event mapping (ids partly in the disassembly, unresolved); whether a failed turn is silent; whether input is buffered during entry delay for turns; whether the level screen keeps the last level; ghost piece (no source read mentions it, so absent is assumed from W1 only); pause screen look; the exact top of the stack at which the fast music starts; per-level palette colour names. Unverified: every web quote above is from a tool summary; a re-fetch of raw text of W1, W2, W6 would confirm wording. W9 and the CTWC interview pages were not read.
 
-Capture requests for Fable (to resolve the above): NES Tetris US NTSC, A-Type, level 0 and level 19, (1) a Tetris clear at 60 fps frame by frame for the flash and sound, (2) a stack rising to the top for the music change, (3) a top-out curtain with the START press, (4) a level-up line (10 lines) for colour and sound, (5) the level screen after game over. Candidate sources: the CTWC 2018 final and "NES Longplay - Tetris - 999999 Points" (https://www.youtube.com/watch?v=QwgGjHDBQwI, not viewed, no timestamps known). [Superseded: the captures now exist in `library/refs/tetris/run_71207/captures/`.]
+Capture requests for Judge (to resolve the above): NES Tetris US NTSC, A-Type, level 0 and level 19, (1) a Tetris clear at 60 fps frame by frame for the flash and sound, (2) a stack rising to the top for the music change, (3) a top-out curtain with the START press, (4) a level-up line (10 lines) for colour and sound, (5) the level screen after game over. Candidate sources: the CTWC 2018 final and "NES Longplay - Tetris - 999999 Points" (https://www.youtube.com/watch?v=QwgGjHDBQwI, not viewed, no timestamps known). [Superseded: the captures now exist in `library/refs/tetris/run_71207/captures/`.]
 
 ## 5. Plan acceptance status (reconciled with tetris.md section 12, 2026-12-07)
 
@@ -229,7 +229,7 @@ Scored 2026-12-07 by the fun monitor against `tetris.md` (718 lines, read in ful
 | J13.1 each menu item has a description when highlighted | SC09, SC03, SC04 | add one line of help per highlighted item in SC09 (RESUME, KEYS, QUIT TO TITLE), SC03 (track names) | UI |
 | J14.1 menu items guessable from pictures | SC09 text only | add small icons beside RESUME, KEYS, QUIT (code-drawn) | UI |
 | N01.3 stage start and end with a short cue and a clear celebration | section 9.2 | a level-up arpeggio exists; add a short cue when a run ends (the curtain noise only); optional | sound |
-| N05.1 same polish in every area | section 14 AB02 judges art only | give AB04 sound the same judge pass (Fable 8/10) | planner |
+| N05.1 same polish in every area | section 14 AB02 judges art only | give AB04 sound the same judge pass (Judge 8/10) | planner |
 | N07.4 balance tuned after final performance settings | section 14 AB06 | same as D10.2 | coder |
 | N11.2 fast pieces readable at the target resolution | section 6 | add a capture check at level 29 (1 frame a row) that the piece stays readable at 640x480; no change to speed (accuracy) | coder |
 | N11.4 holds the target frame rate in the busiest scene | section 13 N11.4 | add a frame-time check to AB05 for the four-row clear with the ending background and the full HUD | coder |

@@ -272,7 +272,7 @@ Counts: mechanics 36, AI 24, features 9, total 69. At 80 or more: 6 of 69 (about
 ## 10. Not verified
 
 - Looked up: Brawlhalla wiki.gg (weapons: 15, attacks per weapon, throws and pickup times; movement: jumps, dodge frames, wall slip, platform drop; stats 0-11 and total 22; stances 9 per legend; gadgets 16, despawn 15 s; maps about 55 plus 23; modes list of 20; stock rules 3 stocks, 8:00, sudden death; attack force formula, hit-stun rules); Wikipedia (release dates 17 Oct 2017, 70 legends, 15 weapons, crossovers Rayman and Ezio, platforms, crossplay).
-- From memory: camera zoom, ledge grab, kill zones, respawn, bot tiers, stage hazards, roster unlock costs, the behaviour of each legend group in section 5 (the AI patterns are my reading of the weapon descriptions, not wiki text), stage structure numbers.
+- From memory: camera zoom, ledge grab, kill zones, respawn, bot tiers, stage hazards, roster unlock costs, the behaviour of each legend group in section 5 (The AI patterns are my reading of the weapon descriptions, not wiki text), stage structure numbers.
 - Edition: current live version; legends count differs by page (70 or 71).
 - Read in our project: WHAT_WE_HAVE only.
 - Owner decision: the weapon-pair-per-legend system and stat blocks are the game's identity; mechanics kept.

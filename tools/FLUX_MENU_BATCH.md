@@ -22,6 +22,6 @@ Start from the exact approved screen. Describe all visible pieces in one manifes
 }
 ```
 
-Run `python tools/ore_flux.py batch manifest.json new-output-folder`. Each sheet uses a single local FLUX request with the approved screen as its visual reference. Omit `sheets` when the approved PNG contains every element. The output directory appears after all crops succeed and includes each source, export and its source coordinates. Inspect generated sheet placement before integrating the batch. Use a new directory for a revision.
+Run `python tools/ore_flux.py batch manifest.json new-output-folder`. Each sheet uses a single Picture Maker request with the approved screen as its visual reference. Omit `sheets` when the approved PNG contains every element. The output directory appears after all crops succeed and includes each source, export and its source coordinates. Inspect generated sheet placement before integrating the batch. Use a new directory for a revision.
 
 Generate text-free component skins. Ore supplies button labels at runtime. Use the approved reference for shape, material and color. Inspect the actual silhouettes before export, trim empty borders, preserve transparent corners, and reject stray reference artwork or generated lettering. Show the complete set beside the approved screen.

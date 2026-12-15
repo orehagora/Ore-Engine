@@ -1,6 +1,6 @@
 # portal 2 · generation plan (run 39348-40967578)
 
-Coordinator: Fable. Started 4 Dec 2026, about 19:39 (first worker timestamp). Phase file: `work/auto-generation/39348-40967578.phase` = `planning`.
+Coordinator: Judge. Started 4 Dec 2026, about 19:39 (first worker timestamp). Phase file: `work/auto-generation/39348-40967578.phase` = `planning`.
 
 **This file was rewritten from the coordinator's session.** The first copy, `portal_2_fun_mechanics.md` beside it and `work/auto-generation/asset-requests.md` were found missing from disk when the solo study returned. The coordinator did not delete them and the cause is unknown. The two study files under `library/refs/portal_2_clean/study/` were not affected.
 
@@ -11,17 +11,17 @@ Coordinator: Fable. Started 4 Dec 2026, about 19:39 (first worker timestamp). Ph
 - Prompt: `game_prompt: "portal 2"`. Display title everywhere: **portal 2**.
 - Named existing title, no narrower scope: full released game. Single Player (62 map loads), co-op with Art Therapy (50 loads, AI partner in the second seat), 19 motion-control chambers.
 - Fresh plan per the intake rule. Inputs reused: recordings, captures and ledgers under `library/refs/portal_2_clean` and `library/refs/portal_2_source`. The earlier shipped campaign (`tools/portal2`, 284/284 stages) is an existing Ore asset to check at integration, not the plan.
-- Carried risk: Codex Sol declined same-flow campaign production three times in the earlier checkpoint.
+- Carried risk: Picture Maker Sol declined same-flow campaign production three times in the earlier checkpoint.
 
 ## Requirement coverage (judgment 2)
 
 | # | Requested element | Acceptance check | Plan document / assignment | Delivered artifact and Ore evidence | Status |
 |---|---|---|---|---|---|
 | U1 | The game `portal 2`, full released scope | Every mode's route playable from menu to ending | R1, R2b; build brief B1 (not started) | | Open |
-| U2 | Exact title **portal 2** and saved main menu | Game box shows title and saved menu; New Game starts the route | R2b section C; Codex UI (blocked) | | Open |
+| U2 | Exact title **portal 2** and saved main menu | Game box shows title and saved menu; New Game starts the route | R2b section C; Picture Maker UI (blocked) | | Open |
 | U3 | Source order of chambers, puzzles, mechanic introductions, scene beats | Per-map input run plus matched source/Ore views | R1, R2b | | Open |
 | U4 | Original meshes, materials, fresh dialogue with audio and captions | Model reviews; every cue auditioned | Modelling, sound (not started) | | Open |
-| U5 | HUD, menus, loading transitions in PS1 style | Per-screen review at smallest viewport; transition captures | R2b section C; Codex UI (blocked) | | Open |
+| U5 | HUD, menus, loading transitions in PS1 style | Per-screen review at smallest viewport; transition captures | R2b section C; Picture Maker UI (blocked) | | Open |
 | U6 | Achievements earnable on route | Each unlocked in play | B1 (not started) | | Open |
 | U7 | Second seat is AI | Co-op completes with AI partner | B1 (not started) | | Open |
 | U8 | Fun mechanics list implemented and checked in play | Each accepted entry passes its check | R3 | | Open |
@@ -37,13 +37,13 @@ User exception on record: documented gaps in unseen geometry are accepted (CHECK
 | R2b | ore-sonnet, same coverage reassigned | `library/refs/portal_2_clean/study/COOP_UI_STUDY.md` | 93 | 55 | Returned, detail failed; revision needs frames |
 | R3 | ore-sonnet, game appeal | `portal_2_fun_mechanics.md` (30 rows, file now missing from disk) | 92 | 70 | Batch 1 returned, detail failed; file must be restored or redone in batch 2 |
 | C1 | ore-game-programmer, frame capture | `library/refs/portal_2_clean/study/captures/` | | | Not run: ffmpeg/ffprobe denied in Bash; 0 of 18 requests answered |
-| X1 | ore-codex, cross-review of R1 and R2b | | | | Pending the Codex permission |
+| X1 | ore-codex, cross-review of R1 and R2b | | | | Pending the Picture Maker permission |
 | R4 | ore-sonnet, consolidation and coverage check | | | | Waiting on R1, R2b revisions |
 | B1 | ore-sonnet, build brief and production_plan.json | | | | Waiting on R4 |
 
 ## Review log
 
-**R2 (Codex), 19:39.** Dispatch denied by the permission system. Nothing produced, unscored. Not worked around; coverage reassigned to ore-sonnet as R2b. Codex cross-review and all later Codex UI and image work remain blocked.
+**R2 (Picture Maker), 19:39.** Dispatch denied by the permission system. Nothing produced, unscored. Not worked around; coverage reassigned to ore-sonnet as R2b. Picture Maker cross-review and all later Picture Maker UI and image work remain blocked.
 
 **R3 batch 1, accuracy 92, detail 70.** Checked 16 citations: 7 quoted lines in `mechanics/map-mechanics.csv` (rows 3, 14, 18, 42, 49, 71, 106), 5 rule quotes in `mechanics/README.md`, scene IDs and time ranges SP-05, SP-10, SP-14, SP-42, SP-48, SP-50 to SP-53 in `scenes/SOLO.md`. All matched; interpretation labelled. Not checked: footage, co-op scene IDs, capture files, catalogue names. Detail failures: no attributed player reaction (web search denied), 22 rows with Unknown response timing, F29 and F30 thin, F02 (shot rejection) and F22 (death/respawn) without an observed moment. Corrections: fill timings from the two studies, add attributed reactions, rework F29/F30, captures for F02/F22, swap in Ore asset IDs after B1.
 
@@ -59,7 +59,7 @@ User exception on record: documented gaps in unseen geometry are accepted (CHECK
 
 | # | Blocked | Reason | What to supply |
 |---|---|---|---|
-| 1 | Codex cross-review, all HUD/menu work, PS1 production images | `python -B tools/ore_codex.py` denied for ore-codex | Allow it, or name another route |
+| 1 | Picture Maker cross-review, all HUD/menu work, PS1 production images | `python -B tools/ore_codex.py` denied for ore-codex | Allow it, or name another route |
 | 2 | 30 capture requests (18 co-op/UI, 12 solo) | `ffmpeg`/`ffprobe` denied in Bash | Allow them on `work/portal-2-research/*.mkv`, output to `library/refs/portal_2_clean/study/captures/` |
 | 3 | Attributed player reactions; web sources for both studies | WebSearch/WebFetch denied for ore-sonnet | Allow web access, or accept as Unknown |
 | 4 | Co-op overheads, hub map ID, pause menu, invite flow, achievement toast | Needs noclip views and a live game copy | Supply the views, or accept as gaps |

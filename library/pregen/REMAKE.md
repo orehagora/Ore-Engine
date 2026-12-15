@@ -1,6 +1,6 @@
 # Remake list (streamers)
 
-Judged 378 streamer presets side by side with a Codex PS1 reference (library/pregen/judge/streamer_judge_NN.png).
+Judged 378 streamer presets side by side with a Picture Maker PS1 reference (library/pregen/judge/streamer_judge_NN.png).
 Proposed resemblance scores: 9: 79, 8: 120, 7: 88, 6: 56, 5: 26, 4: 7, 3: 2.
 79 at 9+ (confirm). Everything under 9 is grouped below by the ONE part that would lift it, most presets first.
 `wording:` = no new model, the answer in answers/streamer.json was changed (re-shoot); `answer:` = no new model but needs a different body/head picked (untested); `colour:` = needs a colour word in
@@ -419,7 +419,7 @@ stream/library.gd COLOURS (not a model).
 
 Side-by-side sheets: library/pregen/judge/room_judge_01-02.png (the 10 rooms the makers scored 9) and
 game_judge_01.png (the 2 games scored 9 plus 4 scored 8). References: refs/room_ref_01-02.png, refs/game_ref_01.png
-(Codex drew these closer to pixel art than to 3D; read them for content, not rendering). Room shots: shots/room, taken
+(Picture Maker drew these closer to pixel art than to 3D; read them for content, not rendering). Room shots: shots/room, taken
 25 Nov 2026 09:41 (webcam view). Game shots: shots/game, taken 25 Nov 2026 11:59, already first person.
 
 ## Proposed scores for the 9s

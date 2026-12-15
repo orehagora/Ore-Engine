@@ -474,7 +474,7 @@ Source: video 010, 23:20 to 28:08.
 **C26.1 Build CPU decisions from data: distance and state of the opponent, and stored range and timing for every attack and move.**
 - Why: the computer has no eyes; it reads positions and status, its own attack/movement ranges as reach and timing data, and the opponent's attack data, then decides.
 - Planning: every character's moves have range and timing data the AI can read (one shared AI, fed by each character's data).
-- Stitching: the AI reads the same attack data the hitboxes use.
+- Stitching: The AI reads the same attack data the hitboxes use.
 - Check: Does the CPU choose moves from each move's real range and timing data?
 ![Attack/movement range stored as data for the CPU](images/010_s01547.jpg)
 

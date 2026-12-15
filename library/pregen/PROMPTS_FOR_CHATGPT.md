@@ -1,5 +1,5 @@
-# Prompts for ChatGPT (owner makes the picture, pastes it back)
-Paste one prompt into ChatGPT, then paste the picture into the Claude chat and say its number. Claude files it with `python tools/picture_queue.py made <id> <file> --by chatgpt`. Made 30 Nov 2026; more on request.
+# Prompts for Picture Maker (owner makes the picture, pastes it back)
+Paste one prompt into Picture Maker, then paste the picture into the AI chat and say its number. The AI files it with `python tools/picture_queue.py made <id> <file> --by chatgpt`. Made 30 Nov 2026; more on request.
 
 ## 1. `study_ratchet_and_clank`
 
@@ -123,7 +123,7 @@ A character turnaround sheet for an original late-1990s PlayStation 1 era low-po
 
 # models set B
 
-Codex hit its usage limit on 30 Nov 2026 16:43 (lifts 8:37 PM). Save each picture in `library/refs/` under the name in the heading; the set B agent judges against them.
+Picture Maker hit its usage limit on 30 Nov 2026 16:43 (lifts 8:37 PM). Save each picture in `library/refs/` under the name in the heading; the set B agent judges against them.
 
 ## `setb_outpost.png`
 

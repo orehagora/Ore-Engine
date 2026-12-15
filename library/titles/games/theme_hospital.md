@@ -81,7 +81,7 @@ room by the right staff, a budget, and the wait-queue pressure. Without them it 
 | E8 | Ghosts of dead patients (memory) | Float round the hospital and scare patients | `ghost` (finished model), already unlike the original |
 | E9 | Pests, vermin (memory) | Wander; handymen clear them | `rat` and `bird` |
 
-Behaviour a bot needs (the player is a manager, not a body): the AI "manager" must place a room set in a good order
+Behaviour a bot needs (the player is a manager, not a body): The AI "manager" must place a room set in a good order
 (reception, GP's office, diagnosis, cure rooms), hire the needed staff, pause on events, research next rooms, and keep
 queues short. There are no other players.
 

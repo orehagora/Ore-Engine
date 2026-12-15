@@ -11,22 +11,22 @@ Ours versus the original (C22.1): auto-player earns every achievement; 10 chapte
 ## 1. Scope, run length, what was cut down
 | Item | Value | Source |
 |---|---|---|
-| Main mode | Side-view platformer: ten chapters, each a chain of single-screen rooms of 32 x 24 tiles (1 tile = 1 m) | M level, C0, Fable |
-| Rooms | 60: chapter 1 has 4, chapters 2-9 have 6 each, chapter 10 has 8 | Fable |
+| Main mode | Side-view platformer: ten chapters, each a chain of single-screen rooms of 32 x 24 tiles (1 tile = 1 m) | M level, C0, Judge |
+| Rooms | 60: chapter 1 has 4, chapters 2-9 have 6 each, chapter 10 has 8 | Judge |
 | Human run | about 2.5 min chapter 1, about 4 min chapters 2-9, about 6 min chapter 10, plus 20 scenes (about 20 s each if read, skippable): about 45 min menu to ending | generated |
 | Auto-player run | one room at most 60 s (route_limit 120), whole game about 25 min of sim time | C0 route_limit |
-| Keys | move A/D, aim W/A/S/D, jump C, dash X, grab Z, pause 1, confirm E or mouse click, back Q. Left-hand set only (one hand on QWERT ASDFG ZXCVB 1-5, Shift/Alt/Ctrl) | Fable, memory player-keys |
-| Players | single; no second seat, no AI partner needed | Fable |
+| Keys | move A/D, aim W/A/S/D, jump C, dash X, grab Z, pause 1, confirm E or mouse click, back Q. Left-hand set only (one hand on QWERT ASDFG ZXCVB 1-5, Shift/Alt/Ctrl) | Judge, memory player-keys |
+| Players | single; no second seat, no AI partner needed | Judge |
 | Ending | chapter 10 end scene, then the complete card, then MENU back to the chapter grid with all ten tiles marked done | generated |
-| Save | one save file: unlocked chapters, best time, berries and deaths per chapter | Fable |
+| Save | one save file: unlocked chapters, best time, berries and deaths per chapter | Judge |
 
 ### What was cut down
 | Cut | Reason |
 |---|---|
-| Alternate harder chapters, their key items, the end-of-chapter collectible, the optional side chapter | Fable; M "missing" lists them as cut. Mechanic `unlockables` is CUT |
-| Three save slots | Fable: one save. `save-slots` is built as one slot |
-| Voice acting | Fable: text plus blip. Cue new:dialogue_blip covers it |
-| Second dash charge, assist options (slow, infinite dash, invincible, F16) | Fable: one charge. `difficulty` CUT, Wanted list |
+| Alternate harder chapters, their key items, the end-of-chapter collectible, the optional side chapter | Judge; M "missing" lists them as cut. Mechanic `unlockables` is CUT |
+| Three save slots | Judge: one save. `save-slots` is built as one slot |
+| Voice acting | Judge: text plus blip. Cue new:dialogue_blip covers it |
+| Second dash charge, assist options (slow, infinite dash, invincible, F16) | Judge: one charge. `difficulty` CUT, Wanted list |
 | Limited light (dark rooms with lantern radius) | no code and a dark overlay would hide hazards at 640 x 480 (F: effects never hide hazards). Replaced by lantern switch + state blocks (chapter 6) |
 | Fireball and ice orb hazards of "Cure" | no code; replaced by state blocks plus plain spikes, so hot and cold changes the route, not the hazards |
 | Chase by a cloud wall (F13) | the matcher names two pursuers (snow beast chapter 3, puppet fight chapter 7); F13's chapters 4 and 8 are dropped, its numbers kept for Oshiko |
@@ -51,7 +51,7 @@ Owner rule: AGENTS.md "Mechanic toggles and the mechanic tree", point 7. Record 
 | platformer.dash | aimed burst on X, 1 per air time | ON | signature move | n/a |
 | platformer.dash_aim | eight directions from W A S D | ON | M mechanic dash | n/a |
 | platformer.dash_freeze | 0.05 s freeze at dash start | ON | P DashBegin, F1 | n/a |
-| platformer.air_dashes | dash charges (1) | ON at 1 | Fable: one charge | check `air_dashes == 1` in the record |
+| platformer.air_dashes | dash charges (1) | ON at 1 | Judge: one charge | check `air_dashes == 1` in the record |
 | platformer.refills | refill crystal gives the dash back | ON | chapter 2 on | n/a |
 | platformer.dream_blocks | dash through dream blocks | ON | chapter 3 on | n/a |
 | platformer.grip | Z grab, W/S climb, grip meter, hop over top | ON | M climbing, stamina | n/a |
@@ -169,7 +169,7 @@ Units: metres and seconds, 8 px of the original = 1 m. Where C0's measured numbe
 | Wall jump | 3.0 m up, push 11 m/s, grace 0.1 s; one kick reaches 6.56 m out | C0 measured; P wall jump 16.25 m/s out is higher, not used |
 | Dash | 30 m/s for 0.15 s, wait 0.2 s, keep 0.67 of the speed after | P DashSpeed 240 px/s, DashTime, DashCooldown, EndDashSpeed 160/240 |
 | Dash freeze | 0.05 s | P DashBegin |
-| Dash charges | 1; refilled on ground, crystal, bumper, room entry | P, L; Fable |
+| Dash charges | 1; refilled on ground, crystal, bumper, room entry | P, L; Judge |
 | Reach (C0 measured, binding) | plain jump 3.25 m high, 6.94 m across at full run; jump then dash ahead 12.36 m; jump then dash up 11.45 m; one wall jump 3.0 m up, 6.56 m out; climb from floor on full grip 6.25 m | C0 reach table |
 | Tracer rules (binding) | plain jump gap at most 6 tiles; jump and dash gap at most 11; climb at most 5 tiles; step up at most 3 without a dash | C0 |
 | Extra move limits (generated) | spring rises 5.5 m (step up at most 5 with a spring); wall-jump shaft width at most 6, each kick gains 3 (a shaft of height h needs ceil(h/3) kicks); crystal chain: each hop at most 11, total at most 22; feather leg at most 14 (7 m/s x 2.5 s = 17.5 minus margin); glider leg at most 11 measured edge to edge; wind-assisted jump gap at most 8; bumper hop gap at most 9 with the bumper between two ledges each at most 5 away; dream block crossing at most 10 from edge to edge | generated, inside the C0 rule class (jump and dash at most 11) except feather |
@@ -425,7 +425,7 @@ The output lists 29 cues (the count asked for was 30; the file has 29). Events a
 Priority (I02.1): death and refill chime louder than footsteps; footsteps quietest; dialogue blip lowest so it never covers music.
 
 ## 11. Asset matches
-Searched with Grep over assets/index.json. EXISTS = an Ore asset; TO MAKE = within Fable's budget (4 new models, textures for 10 chapters as three small sheets, 8 portraits). The seven shared piece sheets and the three character sheets for new models are within texture budget.
+Searched with Grep over assets/index.json. EXISTS = an Ore asset; TO MAKE = within Judge's budget (4 new models, textures for 10 chapters as three small sheets, 8 portraits). The seven shared piece sheets and the three character sheets for new models are within texture budget.
 ### Models and piece kinds
 | Item | Match |
 |---|---|

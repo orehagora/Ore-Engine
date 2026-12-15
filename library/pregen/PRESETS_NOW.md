@@ -1,6 +1,6 @@
 # Presets now (25 Nov 2026)
 
-A preset passes at 8/10 and 9/10 counts as perfect (owner, 29 Nov 2026), judged against a Codex reference picture (`judge/`; `BAR` in `tools/pregen_build.gd`).
+A preset passes at 8/10 and 9/10 counts as perfect (owner, 29 Nov 2026), judged against a Picture Maker reference picture (`judge/`; `BAR` in `tools/pregen_build.gd`).
 Everything under 8 gets remade from `REMAKE.md`. The counts below were taken at the earlier 9 bar. `LIST.md` and `NOT_MADE.md` date from the 7+ bar. They were not
 regenerated because `tools/pregen_sheets.py` remakes the sheets from the shots and deletes other pictures in `sheets/`.
 

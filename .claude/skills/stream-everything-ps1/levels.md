@@ -120,7 +120,7 @@ the boss: front, side and back, flat colours). Models are made from it in the Mo
 
 ## Judging against the original: the difference report
 
-Owner, 30 Nov 2026: the judge (the main session) compares what we built with the original game and drives the
+Owner, 30 Nov 2026: The judge (the main session) compares what we built with the original game and drives the
 difference down as far as it can go without copying what belongs to that game. Every scored unit gets a difference
 report, `engine/judging/trials/<key>_<n>/DIFFERENCE.md`, written by the judge, never by the builder.
 

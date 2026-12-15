@@ -14,14 +14,14 @@ Then follow [game prompt intake](../../../docs/PLAN_FAST_GAMES.md#game-prompt-in
 - **Planning:** choose the world structure first and write its rules, the achievement route, the asset plan, the
   menus, and the elapsed-time estimate for the complete game, from the passed matcher output and its answer key.
   Where the key names part of a set, generate the rest from the same pattern. Every asset gets a labelled PS1-style
-  reference sheet from local ComfyUI FLUX, made from the key and the plan. Put the entire
+  reference sheet from Picture Maker, made from the key and the plan. Put the entire
   game, its play-time target and its achievement route in the build brief. Tools: `python tools/game_plan.py check
   <plan.json>`, `python tools/build_plan.py make <stem>`, `python tools/production_plan.py --planning <plan>`. Level
   layouts: `python tools/level_layout.py render|check <layout.json>`, then `python tools/layout_to_level.py
   <layout.json>` for the record keys.
 - **Modelling, HUD, Coding, Animation:** build exactly what the plan gives. Code the missing mechanics, model from the
-  plan's reference sheets, make HUD art with local ComfyUI FLUX (the ore-codex agent,
-  [AGENTS.md](../../../AGENTS.md#local-flux-image-generation-for-all-2d-art)), and generate animation rigs in parallel
+  plan's reference sheets, make HUD art with Picture Maker (the ore-codex agent,
+  [AGENTS.md](../../../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art)), and generate animation rigs in parallel
   with the models. Before coding, read `engine/judging/API_SHEET.md` (`python tools/api_sheet.py` rewrites it).
 - **Stitching:** link animations to models, HUD buttons to actions, mechanics and AI to characters, levels and the
   player, physics and collisions to items.
@@ -69,9 +69,9 @@ Choose from [fixed levels, procedural levels, finite open worlds, infinite proce
   model): pine forest, old pinewood, leafy wood, autumn wood, snowy pines (high ground), dead wood, mushroom hollow
   (low ground). Each has its own trees, props and notables.
 - **The walking sim is calm: no enemies, chill relaxing vibes** (owner, 25 Nov 2026). One rule, `engine/core/library.cpp`
-  `calm`: a `"genre": "Walking sim"` record never holds an `enemy`-kind model. It runs on Claude's adds and borrowed
+  `calm`: a `"genre": "Walking sim"` record never holds an `enemy`-kind model. It runs on the AI's adds and borrowed
   biomes (`from_claude`) and on every loaded record; the template tool refuses enemies, and `tools/claude_ask.py`
-  offers CRITTERS instead of ENEMIES and tells Claude a scary theme keeps its places and mood, not its creatures.
+  offers CRITTERS instead of ENEMIES and tells the AI a scary theme keeps its places and mood, not its creatures.
   Harmless wildlife is kind `critter` (bird, fish, snow_slider; the files stay in `assets/enemies`); it is allowed and
   wanders gently, never towards the player (motion-sound-voice.md "Creature animation categories"). Mood: `intensity`
   stays 0 (only combat code raises it), so the story never stops for `focus` lines; reactions come only from `see`,
@@ -95,7 +95,7 @@ Choose from [fixed levels, procedural levels, finite open worlds, infinite proce
   under their footprint minus 4 cm (they sink a little on slopes, never float). Steepest ground stays under 18 degrees
   (99% under 12), so the player never needs to jump. The path-finder treats boxes relative to the ground under them
   (anything over 8 cm is an obstacle).
-- **Old saved records** naming meadow, forest, ruins, village carry their own biomes. A Claude answer naming a biome
+- **Old saved records** naming meadow, forest, ruins, village carry their own biomes. An AI answer naming a biome
   the current game lacks takes that biome from any saved game that has it (`Lib::from_claude`).
 - **A walking sim has no goal.** No gates, no portals, no level clear (`"gate_every": 0`): walking around IS the game.
 - **The auto-player explores, it does not potter.** It keeps a heading, picks something worth a look that lies ahead (10 to 70 m off, never back the way it came), walks there without stopping at everything on the way, then turns a little and picks the next; with nothing ahead it walks on. It only pauses (under a second) while something opens.
@@ -352,7 +352,7 @@ mouse.
 
 ## Loading screen
 
-Every `load_record` (a new prompt, a saved one, a Claude or desk answer, the start) shows a loading screen on the TV
+Every `load_record` (a new prompt, a saved one, an AI or desk answer, the start) shows a loading screen on the TV
 (`engine/game/game.cpp` `Game::_loading_screen`): the record's sky colour darkened, the game's name large in its font,
 the record's title small under it when different, LOADING with dots and a bar, then a 0.3 s fade. The name is the
 prompt the owner typed (stored censored, max 150 characters) in title case, wrapped to three lines with the font
@@ -379,7 +379,7 @@ menu inside it as outside. The game's own HUD stays.
 
 ## The auto-player
 
-- Lives in `engine/game/game.cpp` (block world: `engine/game/sandbox_bot.cpp`). No machine learning, no Claude, and it moves through the same `Game::_move` the human uses. Second player is always AI.
+- Lives in `engine/game/game.cpp` (block world: `engine/game/sandbox_bot.cpp`). No machine learning, no AI, and it moves through the same `Game::_move` the human uses. Second player is always AI.
 - **It never follows a fixed route.** Three times a second it finds a path (`Game::_map`, a 1 m grid 96 m around the player) from where the player is NOW to the goal, round every solid box in the level. So it cannot be left facing a wall, and it carries on correctly after the human hands back anywhere in the world. The map is rebuilt when the player has moved far or chunks changed.
 - **Solid things need a collision box** (a model's sidecar `"solid": [w, h, d]`) or the path-finder cannot see them. Things you walk through have none.
 - **Safety net** (should never fire; `stuck_waits` counts it and the check demands 0): no progress for `stuck_timeout` -> tries `jump`, `left`, `right`, `back`, remembers what worked at that spot; after `max_tries` it steps to the next open cell on its path and writes the spot to `library/bot_log.json`.
@@ -411,7 +411,7 @@ menu inside it as outside. The game's own HUD stays.
 3. Fix with the smallest change, in this order: a number in `library/tune.json` (applies in a second, game still running) -> the record or the model's sidecar -> the generator spec -> new code.
 4. Write what failed and what fixed it in fixes.md. A fault that survives two correction rounds goes on the "Parked for the owner" list.
 
-## Mechanics and genres (keyword system, no Claude)
+## Mechanics and genres (keyword system, no AI)
 
 - **Where:** `library/mechanics.json` (every mechanic: `id`, `name`, `category`, clash `group`, `needs`, `status` done /
   partial / not done, `where` it is built, `bot` = can the auto-player use it, `notes`, extra prompt `words`, its
@@ -456,7 +456,7 @@ menu inside it as outside. The game's own HUD stays.
      is not built. No known word: the closest record, queued.
   A mechanic joins a base's `has` only once it plays there with the auto-player; `OreEngine.exe --sim checks` loads
   one game of each kind built from the genre words and lets the auto-player walk 4 s with no stuck wait.
-- **Claude is asked only for a word that is no genre, game name or mechanic** (`unknown`). Contract for
+- **The AI is asked only for a word that is no genre, game name or mechanic** (`unknown`). Contract for
   `tools/claude_ask.py`: system text = the genre words and mechanic ids with names; the answer is ONE of
   `{"means": "<genre word>"}`, `{"mechanics": ["<id>", ...]}` (at most 8), or
   `{"new": {"id": "kebab-case", "name": "plain words", "group": "<existing group or empty>", "notes": "one line"}}`.

@@ -20,5 +20,5 @@ Sources:
 - https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/PuyoPuyo1992
 - https://puyonexus.com/wiki/1
 
-## Fable's decision, 9 Dec 2026 (run puyo-91209)
+## Judge's decision, 9 Dec 2026 (run puyo-91209)
 Approved with the gap kept visible. No source gives a time for the original arcade ladder or for one bout: both stay Unknown. The 1.8 h figure above is rejected for planning: it scales a sequel's whole-game time by an unverified bout count. Planning uses 5 minutes a bout (the rate in `library/matching/READY_TO_BUILD.md`, an assumption) x 8 opponents = about 40 minutes from the menu to the ending, to be replaced by the measured auto-player and human-pace times after Stitching.

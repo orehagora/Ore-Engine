@@ -66,7 +66,7 @@ side-view brawler.
 |---|---|---|---|---|
 | 1 | Fight 1: raised square fighting ring, open edges | ring about 10 x 10 m (memory); best of three 30 s rounds | about 2 minutes | punch, kick, guard, throws, ring-out, the round rules |
 | 2 | Fights 2-4: a new ring floor and backdrop each | the same ring size | about 2 minutes each | faster AI reactions, more guarding (memory) |
-| 3 | Fights 5-8, one of them the mirror of the player's fighter | the same ring size | 2-3 minutes each | the AI punishes missed moves and throws more (memory) |
+| 3 | Fights 5-8, one of them the mirror of the player's fighter | the same ring size | 2-3 minutes each | The AI punishes missed moves and throws more (memory) |
 | 4 | Boss fight: a ring of its own (memory) | the same ring size | 2-3 minutes | an opponent with every style's moves |
 | 5 | Tie-break round, only after a draw | a very small ring | under 1 minute | one hit or one push decides the round |
 
@@ -76,7 +76,7 @@ A full run of eight fights and the boss takes about 15-20 minutes (memory).
 
 ## 5. Everything with AI
 
-Class: the AI opponent must fight under the same rules as the player: same move set, same ring, same timer.
+Class: The AI opponent must fight under the same rules as the player: same move set, same ring, same timer.
 
 Behaviour for the AI (memory for numbers, the sources give none): keeps a spacing of about one body length; approaches and
 retreats; mixes high, mid and low attacks; guards when you attack; throws at close range; punishes a missed move; harder
@@ -95,7 +95,7 @@ opponents react faster and guard more. Difficulty rises with each of the eight f
 | E1h | Kick and fist fighter (memory) | Fast punches and kicks, good at mid range | new model: wiry fighter in leather vest |
 | E2 | Mirror of the player's character | Uses the player's own move set | A recolour of the player's chosen body with a new name |
 | E3 | Final boss (silver body, mixes all styles) | Last fight after eight; uses every style's moves; hard AI | **Mirror golem** [`mech_walker` scaled down, brushed steel] with random picks from all eight move sets |
-| A1 | Other human player (versus mode) | Replaced by the same AI fighters | the AI above |
+| A1 | Other human player (versus mode) | Replaced by the same AI fighters | The AI above |
 
 ## 6. Goals and achievements
 

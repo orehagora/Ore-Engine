@@ -31,7 +31,7 @@ Futuristic anti-gravity ships race on narrow tracks at very high speed against s
 - **Turbo item**: a short burst on demand; best saved for a long straight; the most useful pickup (review).
 - **Speed-up chevrons (speed boost)**: blue arrow pads on the road give a brief boost when flown over; no item needed.
 - **Speed bar (new mechanic)**: lower-right strip of colour blocks, not a health bar; it turns yellow on a clean, well-braked run. There is no energy bar and ships are never destroyed in this game.
-- **No catch-up (bot racers)**: the AI does not slow down or speed up to keep the pack close (Push Square); falling behind stays behind, and no single pickup lifts you from last to first.
+- **No catch-up (bot racers)**: The AI does not slow down or speed up to keep the pack close (Push Square); falling behind stays behind, and no single pickup lifts you from last to first.
 - **Hover feel (hover craft)**: the ship bobs and feels heavy at first; D-pad steering only turns by a fixed rate (memory on numbers).
 - **Pilot choice (new mechanic)**: pick one of four teams, then one of its two pilots.
 - **Points (score)**: top three in a race score 9, 7 and 5 points toward the league (one guide via search summary; points for 4th and below not found).

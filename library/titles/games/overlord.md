@@ -103,7 +103,7 @@ Replacement look rules: nothing resembling a goblin, imp or horned lord. Models 
 | E21 | Desert creatures | Burrowers that ambush, scorpion-like stingers (memory) | `sand_worm`, `scorpion` |
 | E22 | Gluttony hero boss (halfling leader) | A big fight with food-thrown area attacks and summoned crowds (Wikipedia names him; moves memory) | New model **Pantry baron**, round chef-like; keep add-spawning |
 | E23 | Sloth hero boss (elf) | Mostly passive until woken; then slow strong swings and a dodge roll; attacked by blue minions only through a mechanic (memory) | New model **Drowsing warden** |
-| E24 | Lust hero boss (church ruler) | Summoned succubi adds, a charm that turns minions against you (memory) | New model **Velvet regent** |
+| E24 | Lust hero boss (church ruler) | Summoned succubi adds, a charm that turns minions against you (memory) | New model **Voice Tool regent** |
 | E25 | Greed hero boss (dwarf king) | Sits on a gold mound, wave attacks, summoned guards; you take gold to weaken him (Wikipedia: gold mission) | New model **Hoard king** |
 | E26 | Envy hero boss (thief) | Fast, steals your items, teleports; her protector (wrath) is the second form (Wikipedia names both) | New models **Quick-fingers** and **Anger bear** |
 | E27 | Pride boss (wizard, possessed) | The last fight: a phased spell caster, minions are blocked off for stretches (memory) | New model **Crowned shade** |
@@ -141,7 +141,7 @@ Patterns (behaviour groups): follower swarm, colour-gated hazard crosser, summon
 
 | The original's own | Our replacement (where it lives) |
 |---|---|
-| Name "Overlord", the lord, the minions' names (Brown, Red, Green, Blue as proper names), Gnarl, the jester, Rose and Velvet | Name **Dread Domain**; the lord is the **Cinder Regent**; minions as in section 5 (record in `library/prompts.json`) |
+| Name "Overlord", the lord, the minions' names (Brown, Red, Green, Blue as proper names), Gnarl, the jester, Rose and Voice Tool | Name **Dread Domain**; the lord is the **Cinder Regent**; minions as in section 5 (record in `library/prompts.json`) |
 | The seven heroes and their names, places and sin theme | Own set of seven villains tied to a theme that is not the deadly sins (e.g. seven appetites of a kingdom) |
 | Mellow Hills, Evernight Forest, Heaven's Peak, Golden Hills, Ruborian Desert | Own five regions of the same moods |
 | The tower and its rooms | **Ash keep**, own rooms |

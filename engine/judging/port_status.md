@@ -17,7 +17,7 @@ Date: 2026-11-27, end of the hardening pass. Every check listed as ported was ru
 Test checks (5, all Godot-only, nothing to port):
 - test_stream.gd "no script error in the ring checks", mechanics_test.gd "no script error while the games ran",
   sandbox_test.gd "no script error during the run": Godot's Logger error count.
-- test_stream.gd "all Claude checks finished", "all stages finished": the Godot harness's own stage counters.
+- test_stream.gd "all AI checks finished", "all stages finished": the Godot harness's own stage counters.
 
 Test checks ported with a difference (10): listed below as `[difference]`, each with what it leaves out.
 
@@ -227,7 +227,7 @@ _forest_checks
 - [ported] "no two solid things overlap; each pair leaves a 1.2 m gap" -> game/sim.cpp checks()
 - [ported] "the steepest ground in 400 x 400 m ... under the 18 degree cap" -> game/sim.cpp checks()
 - [ported] "an old saved game naming \"ruins\" still builds, on rolling ground" -> game/sim.cpp old_ruins (the ruins record written to the scratch prompts.json, as Godot does)
-- [ported] "a Claude answer naming an old biome the forest lacks takes it from a saved game" -> game/sim.cpp old_ruins
+- [ported] "an AI answer naming an old biome the forest lacks takes it from a saved game" -> game/sim.cpp old_ruins
 
 _takeover_checks
 - [ported] "numpad + hands control to the human and captures the mouse" -> shell/selftest.cpp check 9
@@ -247,10 +247,10 @@ _takeover_checks
 _censor_checks
 - [ported] "%d listed-word variants become asterisks of the same length ..." -> tests/ore_tests.cpp censor_checks
 - [ported] "%d ordinary words and sentences pass unchanged" -> tests/ore_tests.cpp censor_checks
-- [ported] "tools/censor.py gives the same result, and the Claude helper's user block is censored" -> tests/ore_tests.cpp censor_checks
+- [ported] "tools/censor.py gives the same result, and the AI helper's user block is censored" -> tests/ore_tests.cpp censor_checks
 - [ported] "a game prompt with a listed word is queued" -> tests/ore_tests.cpp censor_checks
-- [ported] "a prompt's listed word never reaches the saved key, the request queue or what is sent to Claude" -> tests/ore_tests.cpp censor_checks
-- [ported] "Claude's answer is censored too (titles, missing parts)" -> tests/ore_tests.cpp censor_checks
+- [ported] "a prompt's listed word never reaches the saved key, the request queue or what is sent to the AI" -> tests/ore_tests.cpp censor_checks
+- [ported] "the AI's answer is censored too (titles, missing parts)" -> tests/ore_tests.cpp censor_checks
 - [ported] "a chat message and viewer name with listed words are displayed censored, also while read out" -> tests/ore_tests.cpp stream_room_checks
 - [ported] "the text queued for the voice is censored ..." -> tests/ore_tests.cpp stream_room_checks
 
@@ -263,8 +263,8 @@ _creature_checks
 - [ported] "a static creature gets no motion node" -> game/sim.cpp creature_motion
 - [ported] "the creature motion script names no creature" -> game/sim.cpp creature_motion (the script is game/motion.cpp)
 - [ported] "no saved walking sim has an enemy in it" -> tests/ore_tests.cpp creature_and_answer_checks
-- [ported] "a Claude answer adding an enemy to the walking sim loses it; a critter stays" -> tests/ore_tests.cpp creature_and_answer_checks
-- [ported] "Claude's game vocabulary offers critters and no enemies" -> tests/ore_tests.cpp creature_and_answer_checks (runs tools/claude_ask.py, as Godot does)
+- [ported] "an AI answer adding an enemy to the walking sim loses it; a critter stays" -> tests/ore_tests.cpp creature_and_answer_checks
+- [ported] "the AI's game vocabulary offers critters and no enemies" -> tests/ore_tests.cpp creature_and_answer_checks (runs tools/claude_ask.py, as Godot does)
 
 _sandbox_checks
 - [difference] "the owner's \"minecraft\" prompt is a block sandbox (still the desk's record)" -> tests/ore_tests.cpp "\"minecraft\" still loads the saved block sandbox unchanged": the "by": "desk" mark is not checked
@@ -285,8 +285,8 @@ _sandbox_checks
 - [ported] "in its first minute the auto-player chopped %d logs and made %d planks" -> game/sandbox_checks.cpp stream_sandbox
 - [ported] "after five minutes it has a pick, dug stone, placed blocks ..." -> game/sandbox_checks.cpp stream_sandbox
 - [ported] "a game answer's genre and block colours are cleaned; unknown block names are dropped" -> tests/ore_tests.cpp creature_and_answer_checks
-- [ported] "a Claude answer choosing the block sandbox builds one ..." -> tests/ore_tests.cpp creature_and_answer_checks
-- [ported] "Claude is offered the genre choice, the sandbox biomes and the block names" -> tests/ore_tests.cpp creature_and_answer_checks (runs tools/claude_ask.py)
+- [ported] "an AI answer choosing the block sandbox builds one ..." -> tests/ore_tests.cpp creature_and_answer_checks
+- [ported] "the AI is offered the genre choice, the sandbox biomes and the block names" -> tests/ore_tests.cpp creature_and_answer_checks (runs tools/claude_ask.py)
 
 _talk_checks
 - [ported] "a chat message typed mid-sentence is read only after that sentence ends" -> tests/ore_tests.cpp talk_checks
@@ -365,11 +365,11 @@ _process (stages)
 - [ported] "a room answer may take out only furniture that is in the room, never the desk or chair" -> tests/ore_tests.cpp claude_checks
 - [ported] "the room is built without the removed furniture" -> tests/ore_tests.cpp claude_checks
 - [ported] "a desk answer is cleaned like any other and saved as \"by\": \"desk\"" -> tests/ore_tests.cpp claude_checks
-- [ported] "an injected Claude answer is cleaned" -> tests/ore_tests.cpp claude_checks
+- [ported] "an injected AI answer is cleaned" -> tests/ore_tests.cpp claude_checks
 - [ported] "a headless run with no canned answer never starts a call" -> tests/ore_tests.cpp "a run with no canned answer never starts a call"
 - [ported] "a prompt is understood only when the library acts on every word (synonyms count)" -> tests/ore_tests.cpp claude_checks
 - [ported] "an understood prompt and a template record make no call, and the understood one is final" -> tests/ore_tests.cpp claude_checks
-- [ported] "a prompt with no saved record asks Claude in the background, once for two quick submissions" -> tests/ore_tests.cpp claude_checks
+- [ported] "a prompt with no saved record asks the AI in the background, once for two quick submissions" -> tests/ore_tests.cpp claude_checks
 - [ported] "the answer teaches the words (a noun, an unknown part dropped), nothing is saved as a preset" -> tests/ore_tests.cpp claude_checks
 - [ported] "bearded face from the learned gear" -> tests/ore_tests.cpp claude_checks
 - [ported] "the answer is shown in the streamer area" -> tests/ore_tests.cpp claude_checks
@@ -388,7 +388,7 @@ _process (stages)
 - [ported] "old chunks are dropped behind the player" -> game/sim.cpp checks()
 - [ported] "a fixed level with a goal still works: reached round a wall, no stuck waits" -> game/sim.cpp checks()
 - [ported] "voice off: a game load still completes and plays (the fixed level ... was won)" -> game/sim.cpp checks() (after the fixed level)
-- [not ported] "all Claude checks finished": Godot-only (the harness's stage counter)
+- [not ported] "all AI checks finished": Godot-only (the harness's stage counter)
 - [not ported] "all stages finished": Godot-only (the harness's stage counter)
 - [ported] "a static creature's parts have not moved since the creature checks" -> game/sim.cpp checks() (at the end)
 - [ported] "the real %s is byte for byte as it was at the start" -> tests/ore_tests.cpp checks()
@@ -425,7 +425,7 @@ _process (stages)
 - [ported] "an unknown word is named and queued once, a not-built mechanic once" -> tests/ore_tests.cpp game_box_checks
 - [ported] "a prompt with no known word is queued as before" -> tests/ore_tests.cpp game_box_checks
 - [ported] "known words with nothing built load the closest and say what is missing" -> tests/ore_tests.cpp game_box_checks
-- [ported] "a Claude or desk answer builds while a word-built game is current" -> tests/ore_tests.cpp game_box_checks
+- [ported] "an AI or desk answer builds while a word-built game is current" -> tests/ore_tests.cpp game_box_checks
 - [ported] "genre words build three kinds of game, each named after its prompt" -> tests/ore_tests.cpp game_box_checks
 - [ported] "%s (%d words, e.g. %s): loads, the auto-player walks %.1f m in 4 s, %d stuck waits" -> game/sim.cpp mechanics_games
 
@@ -602,7 +602,7 @@ No check of its own: it extends tests/sandbox_test.gd and runs `_auto_player` an
 - [ported] "Escape with no screen open pauses: panel shown, mouse freed; time, hunger and a creature stand still ..." -> game/sandbox_checks.cpp mouse
 - [ported] "RESUME closes the pause menu and takes the mouse back; Escape with the bag open shuts the bag ..." -> game/sandbox_checks.cpp mouse
 - [ported] "numpad + hands back to the auto-player (mouse freed) and takes over again (captured)" -> shell/selftest.cpp check 13
-- [difference] "in a window: switch ON in a run that is not a real play, or a real play with it OFF, never asks Claude" -> tests/ore_tests.cpp "OFF: no call, even in a real play" + "ON, but not a real play ...": checked headless, not in a window
+- [difference] "in a window: switch ON in a run that is not a real play, or a real play with it OFF, never asks the AI" -> tests/ore_tests.cpp "OFF: no call, even in a real play" + "ON, but not a real play ...": checked headless, not in a window
 
 ## Totals
 
@@ -686,7 +686,7 @@ Stage 5b (2026-11-27): the prompt lists, the record editor and the prompt simula
   not; streamer: the base, the body, each word (its phrase and meaning, "not understood", filler, colour, a part word),
   a word with several meanings and the one chosen, parts swapped in and colours per part; game: each genre word and its
   mechanics, each clash (the mechanic left out, the one that came first and won), the base game; closest: the record and
-  its reuse score; queued; whether Claude would be asked. Runs in the shell (main thread, under g_lock): in-memory JSON
+  its reuse score; queued; whether the AI would be asked. Runs in the shell (main thread, under g_lock): in-memory JSON
   work, measured 31 ms for a composed streamer (resolve, build and understood each build it once), only when the prompt
   or area changes; an exception is shown in the panel, not a crash. Not moved into a worker: the workers' build thread
   owns their library state while a prompt builds, and the shell already holds the parsed files.

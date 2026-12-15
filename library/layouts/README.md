@@ -67,7 +67,7 @@ the kit pieces (`assets/level/kit_<floor|wall|corridor|ramp|platform|track>_<ski
 | `edge`, room `y`, `refs` (v2) | a room's (or the whole layout's) edge: `wall` (kit walls), `drop` (a cliff, no walls; a fall respawns at the last checkpoint, the engine's fixed fall height is 8 m under y 0) or `water`; a room's `y` is its plateau height in metres (links between heights become kit ramps); drop and water rooms may have corners on the 1 m half grid. Room kind `bridge` (rails drawn and built along its long sides). `refs`: the reference pictures the layout was traced from, shown with it |
 
 **Open air (traced):** `traced/<key>.json` is a layout traced by hand from its reference pictures (`library/refs/layout_<key>_top.png`
-and `_view.png`, made by Codex, our own invented level): plateau polygons, heights, edges, hand-placed props
+and `_view.png`, made by Picture Maker, our own invented level): plateau polygons, heights, edges, hand-placed props
 (`"hand": true`: buildings, pad, arch, outcrops). `level_layout.py v2 traced/<key>.json games/<key>.v2.json` keeps them
 and adds the generated props around them. **Open-air option:** `level_layout.py v2 games/<key>.json --open-air` turns
 any rect layout into cliff-edged plateaus (corners cut to diagonals, heights rising 4 m along the route, ramps where

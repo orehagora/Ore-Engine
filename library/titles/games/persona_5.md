@@ -39,7 +39,7 @@ A school-year life sim welded to a turn-based dungeon game. By day you go to cla
 - **Money**: yen; used for shopping, ammo, items and gifts (memory).
 
 **Fusion**
-- **Velvet Room**: fuse two or more Personas in an execution-themed fusion (Wikipedia); four fusion modes: normal, advanced, by result, network (search summary). A fusion alarm event raises odds of rare results (search summary). Fused Personas inherit skills and stats; strength depends on confidant rank (Wikipedia).
+- **Voice Tool Room**: fuse two or more Personas in an execution-themed fusion (Wikipedia); four fusion modes: normal, advanced, by result, network (search summary). A fusion alarm event raises odds of rare results (search summary). Fused Personas inherit skills and stats; strength depends on confidant rank (Wikipedia).
 
 **Dungeons**
 - **Palaces**: seven in the main story (Wikipedia), each a hand-designed multi-floor place with a puzzle, an item hunt, a treasure and a boss.
@@ -117,7 +117,7 @@ The roster has hundreds of Shadows, ~ 21 confidants and several bosses, so it is
 |---|---|---|---|
 | N1 | Party members (allies, 8 incl. the guide) | In battle act on AI or on your direct command; use skills by affinity; join at set story times; each has a rank 10 bond that unlocks abilities (Wikipedia) | **Crew** [`h_adventurer`, `h_swordsman`, `h_mage`, `h_rookie`, `h_trainer`, `s_astro`, `h_mascot` as a small animal guide]: they follow in line, use skills. |
 | N2 | Confidants (21, guide): shopkeepers, teachers, a doctor, etc. | Stand in a fixed place at fixed days; talk with choices; each has a request; some give discounts (memory) | **Townfolk** from `h_*` and `s_*` actors: `s_chef`, `s_granny`, `s_maid`, `s_worker`, `s_wizard`, `h_healer`, `h_civilian`, `h_farmer`. |
-| N3 | Velvet Room attendants | Offer fusion and requests; always at the same place | **Cellar tailors** [`s_gent`, `s_queen`]. |
+| N3 | Voice Tool Room attendants | Offer fusion and requests; always at the same place | **Cellar tailors** [`s_gent`, `s_queen`]. |
 | N4 | Palace guide in the field | A talking cat-like companion who tells where to go and what to do | **Pocket guide** [`h_critter`]. |
 | N5 | Shopkeepers | Sell items on a list; fixed stock by day | **Peddler** [`s_pirate`]. |
 | N6 | Other players | None. | n/a |
@@ -132,7 +132,7 @@ The roster has hundreds of Shadows, ~ 21 confidants and several bosses, so it is
 
 | The original's own | Our replacement (where it lives) |
 |---|---|
-| Title, "Persona", "Palace", "Mementos", "Velvet Room", "Phantom Thieves" | Our own: "Echoes", "Mind Keeps", "Underhall", "Tailor's cellar", "Night Crew" in the record. |
+| Title, "Persona", "Palace", "Mementos", "Voice Tool Room", "Phantom Thieves" | Our own: "Echoes", "Mind Keeps", "Underhall", "Tailor's cellar", "Night Crew" in the record. |
 | All characters (main, party, confidants, rivals, villains, the cat) | Our own named characters made from `h_*` and `s_*` actors. |
 | All Shadows and Personas (names, designs) and the Arcana list as exact | New creatures (section 5); our own set of "traits" instead of the tarot arcana. |
 | Palace layouts, puzzles, bosses, storylines, dialogue | Our own themes from kinds (a stage, a bank-like vault, a ship) and our own text. |

@@ -93,7 +93,7 @@ pacing, the teammates who must help each other up, the special infected that nee
 - **Items**: pick up health and ammo; heal themselves when low; share spare items.
 - **Never**: pass the human through a safe-room door without waiting for them.
 
-### Director (the AI that paces everything) — the AI that must be built
+### Director (The AI that paces everything) — the AI that must be built
 
 Inputs: per-survivor intensity from damage, kills, nearby infected, incapacitations, deaths, and special infected hits; team-wide average.
 Outputs: phase (build up, sustain peak, peak fade, relax); mob timer; special-infected spawn choices and caps; item placement.

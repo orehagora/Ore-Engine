@@ -49,7 +49,7 @@ Two teams of five each control one hero on a symmetric map with three lanes and 
 - Tone: competitive and silly; voice lines and taunts (not copied).
 - Modes: ranked, unranked, quick modes; Turbo is a faster variant (Wikipedia).
 - Game over: either Ancient falls.
-- Bots: the original has a bot mode and has been played against AI teams (Wikipedia: OpenAI Five). Our game is one human plus nine bots.
+- Bots: the original has a bot mode and has been played against AI teams (Wikipedia: another AI provider Five). Our game is one human plus nine bots.
 
 ## 4. Level layout and count
 

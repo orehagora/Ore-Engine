@@ -15,7 +15,7 @@ Everything is PS1 style (FF8 class), whatever the prompt says. The modelling rec
 
 Start a fresh context for each existing game title. Bring in the current game's prompt, the four prompts below, and any existing artwork, UI elements, and screen requirements for that title. Run prompts 1–4 together in that context so the assembly step has the three assets from the preceding prompts. Keep any follow-on screens in the same title's context so they can reuse its assets and style. Start a new context when moving to the next title.
 
-Take the game title from the user's prompt and substitute it for every `{game title}` in prompts 1–4, including both occurrences in prompt 4. Preserve the prompted title's spelling, punctuation, and subtitle. Use prompts 1–3 for separate FLUX assets, then use prompt 4 to assemble them in Ore Engine.
+Take the game title from the user's prompt and substitute it for every `{game title}` in prompts 1–4, including both occurrences in prompt 4. Preserve the prompted title's spelling, punctuation, and subtitle. Use prompts 1–3 for separate Picture Maker assets, then use prompt 4 to assemble them in Ore Engine.
 
 1. `{game title} ps1 main menu background image`
 2. `{game title} ps1 title logo`

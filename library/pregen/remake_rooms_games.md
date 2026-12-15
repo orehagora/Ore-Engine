@@ -2,7 +2,7 @@
 
 Side-by-side sheets: library/pregen/judge/room_judge_01-02.png (the 10 rooms the makers scored 9) and
 game_judge_01.png (the 2 games scored 9 plus 4 scored 8). References: refs/room_ref_01-02.png, refs/game_ref_01.png
-(Codex drew these closer to pixel art than to 3D; read them for content, not rendering). Room shots: shots/room, taken
+(Picture Maker drew these closer to pixel art than to 3D; read them for content, not rendering). Room shots: shots/room, taken
 25 Nov 2026 09:41 (webcam view). Game shots: shots/game, taken 25 Nov 2026 11:59, already first person.
 
 ## Proposed scores for the 9s

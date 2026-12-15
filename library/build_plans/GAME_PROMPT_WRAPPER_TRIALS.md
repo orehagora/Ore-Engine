@@ -73,11 +73,11 @@ rectangular profiles and inspect both approaches while closed and open.
 | Issue | Evidence | Required change |
 |---|---|---|
 | Signal Cistern showed open seams at the arch shoulders | Player screenshot, viewed head-on at the amber gate | Added a profile-cut spandrel and jamb infill to both gates. Retested closed and open Ore views and the complete achievement route. See [the structural fit rule](../../docs/PLAN_FAST_GAMES.md#terrain-and-structural-fit). |
-| Old trials reported a playable start | Earlier timing guide and the existing Claude stage-one planning prompt | Benchmark complete games and achievements. A stage-one planner draft is not completion evidence. |
+| Old trials reported a playable start | Earlier timing guide and the existing the AI stage-one planning prompt | Benchmark complete games and achievements. A stage-one planner draft is not completion evidence. |
 | A lock box floated in the open gate | First local run, reverse open view | Parent the lock to the moving panel at the shared pivot. Check the stationary frame and moving panel separately. |
 | Generated gate crashed the simulator in four runs | `fitted` run, C++ JSON exception in `Game::_creatures` while reading a missing sidecar | Generate the sidecar alongside the GLB and validate both before launching Ore. The rerun cleared all four levels. |
 | The archived publisher's initial comparison aborted before writing prompts | Registry-preservation check compared pre-existing JSON values using Python object equality | Verified unchanged records with serialized comparison and confirmed the same current selection before publishing. |
-| Live Claude requests refused before sending | `claude-guard` run, four fresh processes, Ore reported Ask Claude was off | Keep the existing live-play guard. The timing below measures the local placeholder and Ore build path. |
+| Live AI requests refused before sending | `claude-guard` run, four fresh processes, Ore reported Ask Claude was off | Keep the existing live-play guard. The timing below measures the local placeholder and Ore build path. |
 
 ## Results
 
@@ -108,8 +108,8 @@ head collision, and the moving panel remains solid until 85% of its downward tra
 offset puts the narrow passage center on a navigation sample.
 
 The rejection checks used a delimiter and role spoof, an injected output path, and a mismatched variant ID.
-The host rejected them before game generation. Claude-specific instruction-following and timing remain
+The host rejected them before game generation. The AI-specific instruction-following and timing remain
 unmeasured. The four local timings cannot rank the wrappers by model performance.
 
-Run `python tools/game_wrapper_trials.py all --run <new-run-id>` to repeat. The runner can request the Claude
+Run `python tools/game_wrapper_trials.py all --run <new-run-id>` to repeat. The runner can request the AI
 provider explicitly with `--provider claude` in an environment authorized by Ore's live-play check.

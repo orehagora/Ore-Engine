@@ -77,7 +77,7 @@ Push and pull check (B10.2):
 |---|---|---|
 | Offset | the maker: own tray shrinks first | the rival: only the surplus is sent |
 | Cap 30 | the receiver: 5 rows a turn at most | the rest waits in the tray, time to answer |
-| Counters (stages 3, 5, 7) | the AI fires at its tray threshold | the player's big chain can be cancelled |
+| Counters (stages 3, 5, 7) | The AI fires at its tray threshold | the player's big chain can be cancelled |
 | Margin time | both sides: target points fall 25 % per 16 s, small chains send | a trailing side gets garbage out sooner |
 | All clear | +30 garbage on the next chain | the player who wiped the well is back in |
 
@@ -227,7 +227,7 @@ Silence rules: paused = no music; bout end = music stops (a fault found in tetri
 | Portraits | 7 opponent squares 128x128 + Arlo = 8, from M portrait_icon prompts, 2D only |
 | Screens | menu, hud, game_over images from M code art and prompts (3) |
 | Music and sfx | 22 cues from M sound |
-Wanted, not built (Fable decision: token cost; HUD shows portraits only):
+Wanted, not built (Judge decision: token cost; HUD shows portraits only):
 | Item | Who needs it |
 |---|---|
 | 8 character body models (about 400 triangles each) and 8 body sheets (128x128) | the reveal and HUD side, if bodies are wanted later |

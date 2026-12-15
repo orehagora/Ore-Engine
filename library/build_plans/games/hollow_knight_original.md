@@ -96,13 +96,13 @@ Native frame 640×480 with all essential copy wrapped and outlines inside the sa
 - Clean Release, 16, complete all release stages without resetting a stage.
 - Field Report, 17, trigger either ending event and return to title. Give each outcome a persistent story flag.
 
-Coverage gates before dispatch. Attach precise room graph/layouts, measured traversal and recovery table, input acceptance, silhouettes or refs for each art category and timing for every dialogue cue. Review Guide Book checklist with the fun monitor. Build phase is gated by parent/Fable review. Final evidence comes from normal menu entry, player-input run through release and credits, a native independent autoplayer run if requested, save reload around the route choice, switch-on/off checks and native/widescreen captures. The unpublished runtime must pass both Stitching and Fun and clean up. Batch all corrections before the next private build.
+Coverage gates before dispatch. Attach precise room graph/layouts, measured traversal and recovery table, input acceptance, silhouettes or refs for each art category and timing for every dialogue cue. Review Guide Book checklist with the fun monitor. Build phase is gated by parent/Judge review. Final evidence comes from normal menu entry, player-input run through release and credits, a native independent autoplayer run if requested, save reload around the route choice, switch-on/off checks and native/widescreen captures. The unpublished runtime must pass both Stitching and Fun and clean up. Batch all corrections before the next private build.
 
 [Room sequence, transitions and recovery](hollow_knight_rooms.md)
 
 ## Provisional status and feasibility
 
-Fable approved functional source research. The independent fun review passed. This production proposal awaits the Planning gate. Existing Ore code supports side-plane camera bounds and room framing, jump and wall movement, one-way ledges, wind zones, fixtures, checkpoint saves, persistent flags, stage routing and melee. The source headers for Side, Plat, Progress and ClimbParts document these entry points. Retain them for the shared behavior they cover. The branch traversal, capability-unlock handoff, moving flags, release outcome and title routing still require normal-entry integration proof. The engine can represent the room graph and its state. Delivering the target of 1,620 minutes with 51 outlined rooms requires an average of 31.8 minutes per room including exploration, encounters, arrival, return trips, story and retries. A room table alone offers no evidence for that amount of authored play. The owner reaffirmed the 27-hour target. The screen packets retain 17 districts, with actual-play measurements separate from the authored time budgets.
+Judge approved functional source research. The independent fun review passed. This production proposal awaits the Planning gate. Existing Ore code supports side-plane camera bounds and room framing, jump and wall movement, one-way ledges, wind zones, fixtures, checkpoint saves, persistent flags, stage routing and melee. The source headers for Side, Plat, Progress and ClimbParts document these entry points. Retain them for the shared behavior they cover. The branch traversal, capability-unlock handoff, moving flags, release outcome and title routing still require normal-entry integration proof. The engine can represent the room graph and its state. Delivering the target of 1,620 minutes with 51 outlined rooms requires an average of 31.8 minutes per room including exploration, encounters, arrival, return trips, story and retries. A room table alone offers no evidence for that amount of authored play. The owner reaffirmed the 27-hour target. The screen packets retain 17 districts, with actual-play measurements separate from the authored time budgets.
 
 ## Normal-entry acceptance
 
@@ -116,7 +116,7 @@ Fable approved functional source research. The independent fun review passed. Th
 | Failure and sequence breaks | Attempt every gate before the appropriate ability or flag, then complete normally. Test hazards and a missed moving platform at the actual placements. Each failure recovers at the intended safe location. Jitter entry within reachable viewport positions and exercise fast and slow departures across room triggers. |
 | Time and clarity | Record from menu to ending with real input and no developer jump commands. Time per region and revisit, and measure pause/dialogue only once. Review both resolutions, independent native autoplayer when requested and verified switch-on/off behavior. |
 
-[Controller, balance, progression systems and Fable acceptance](hollow_knight_acceptance.md)
+[Controller, balance, progression systems and Judge acceptance](hollow_knight_acceptance.md)
 
 [Interface states, animation, audio and cutscene cues](hollow_knight_presentation.md)
 

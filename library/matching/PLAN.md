@@ -6,19 +6,19 @@ Goal: one word in ("tetris"), one JSON out with every mechanic, level system, sc
 
 ## What "training" means here
 
-For the Claude matcher we cannot change its weights, and we do not need to. Ore Matcher, our own local model, is the part whose weights are trained. For the Claude matcher, the same effect comes cheaper from three things:
+For the AI matcher we cannot change its weights, and we do not need to. Ore Matcher, our own local model, is the part whose weights are trained. For the AI matcher, the same effect comes cheaper from three things:
 
 1. **Vectors.** Every answer is a weighted vector over fixed ids: mechanic ids from `library/mechanics.json`, and the level, screen and fun words in [vocab.json](vocab.json). Weights 3 / 2 / 1 (core / important / nice) plus a forbidden list. That makes matches exact to score and lets us measure how close two games are.
-2. **Answer keys.** For each training title an answer key in `keys/<title>.json`, written by Fable from facts about the original and checked by the owner. The matcher never sees it.
+2. **Answer keys.** For each training title an answer key in `keys/<title>.json`, written by Judge from facts about the original and checked by the owner. The matcher never sees it.
 3. **Scorer + lessons.** [score.py](score.py) scores a blind match against its key (weighted recall, minus forbidden and extras). **Rule: a game passes only at 100 in every section; fun is the one exception (80 is enough).** Nothing goes to the owner below 100. Each miss becomes one line in [LESSONS.md](LESSONS.md), which the matcher reads first. Keep trying until 100; after three tries that gain little, change the brief or the technique, not the wording.
 
 **Retrieval.** Ore Matcher returns the closest keyed titles by vector; an unseen prompt hands them to the matcher as worked examples (a new falling-block game starts from Tetris's key).
 
 ## Per-title loop
 
-1. Fable writes `keys/<title>.json` (facts from the original; the owner may correct it). During key creation, record a top-level `aliases` array of known names for that specific game from Fable’s knowledge, including established abbreviations, alternate spellings and regional titles. Keep the prompt title exact, preserve native writing systems, and use an empty array when no confident alias is known. Keep ambiguous franchise terms and names of other installments separate from same-game aliases. An owner-approved shared project can route those prompts explicitly. When a distinct game is closely related to an existing project, propose the candidate title, destination project and reason during key review. Ask the owner whether to link them before enabling the redirect, unless the owner has already authorized that group. On an approved link, keep the submitted prompt as the displayed game title and use the shared project for gameplay.
+1. Judge writes `keys/<title>.json` (facts from the original; the owner may correct it). During key creation, record a top-level `aliases` array of known names for that specific game from Judge’s knowledge, including established abbreviations, alternate spellings and regional titles. Keep the prompt title exact, preserve native writing systems, and use an empty array when no confident alias is known. Keep ambiguous franchise terms and names of other installments separate from same-game aliases. An owner-approved shared project can route those prompts explicitly. When a distinct game is closely related to an existing project, propose the candidate title, destination project and reason during key review. Ask the owner whether to link them before enabling the redirect, unless the owner has already authorized that group. On an approved link, keep the submitted prompt as the displayed game title and use the shared project for gameplay.
 2. A fresh matcher agent gets only the word and [MATCHER.md](MATCHER.md); writes `out/<title>.json`.
-3. `python library/matching/score.py <title>`; Fable also reads the free text (code art, prompts, texture sheets) since the scorer only checks structure.
+3. `python library/matching/score.py <title>`; Judge also reads the free text (code art, prompts, texture sheets) since the scorer only checks structure.
 4. Under 100: add lessons, rerun. At 100: owner double-checks, then next title.
 
 ## The five titles, and what each one teaches

@@ -2,7 +2,7 @@
 
 Facts: Wikipedia (difficulty, objectives, weapons, health and armour, multiplayer modes, alerts), a Game Developer article on the game's AI (states, senses, sight check), web-search summaries of fan wikis (20 missions, 2 bonus levels, custom difficulty). Fandom, StrategyWiki, Giant Bomb and the Elite wiki refused or gave nothing. Many numbers are "(memory)".
 Our side: `library/titles/WHAT_WE_HAVE.md` only.
-Note: the original versus mode has no AI opponents (the AI "simulants" belong to its successor). The brief asks for AI opponents, so section 5 describes bots as our own addition.
+Note: the original versus mode has no AI opponents (The AI "simulants" belong to its successor). The brief asks for AI opponents, so section 5 describes bots as our own addition.
 
 ## 1. Core idea
 

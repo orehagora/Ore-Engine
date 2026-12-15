@@ -1,7 +1,7 @@
 # Plan: generate whole games quickly
 
 The method for one level is `.claude/skills/stream-everything-ps1/levels.md`; this plan is about making whole games fast.
-The gameplay viewport (640 × 480, 4:3) and the HD text layer follow [AGENTS.md](../AGENTS.md#local-flux-image-generation-for-all-2d-art).
+The gameplay viewport (640 × 480, 4:3) and the HD text layer follow [AGENTS.md](../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art).
 
 **The target** is to build, verify, and submit the full playable game within the first hour, with every planned
 achievement earnable. This applies to every kind of game. Generate each title on demand, including
@@ -18,8 +18,8 @@ passes its gate. The game is playable only after Stitching and Fun and clean up.
 | Phase | What it produces | Gate to the next phase | Sections of this file |
 |---|---|---|---|
 | 1. Pre plan | The run length of the main mode, and nothing else. The prompt is the title; one game; one mode (the single-player campaign unless the prompt asks for more). A skill-based endless run (Tetris) is `skill-based, not planned`. | The title, main mode and run length are written down with their source. | [Game prompt intake](#game-prompt-intake), [Pre plan: run length](#pre-plan-run-length) |
-| 2. Planning | The exact plan of the whole game, written from the passed matcher output and its answer key (the fact base). Every asset gets a labelled PS1-style reference sheet, generated with local ComfyUI FLUX from the key and the plan. Where the key knows a whole set but names only part of it (500 items, 20 named), the plan generates the rest from the same pattern. It sets rules for each chunk of an open world, when and where a procedural world makes each area, each level's layout, and which mechanic each level introduces, at the same point as the original. It also fixes the menu flow and a layout guide per menu, all narration, cutscenes, dialogue and text, every achievement and its requirements, rules for making new items, characters, levels and areas, every character's animations, every level's length, and every item's effect and uses. | Fable passes the plan, and the fun monitor has scored it against the guide book. | [Pre-production](#pre-production) and every section under it, from [Use the supplied game title and its saved main menu](#use-the-supplied-game-title-and-its-saved-main-menu) to [Estimate the elapsed time](#estimate-the-elapsed-time-to-a-complete-playable-game) |
-| 3. Modelling, HUD, Coding, Animation | Exactly what the plan gives, and nothing more. Coding writes the missing mechanics. ore-codex makes the HUD art from the plan with local ComfyUI FLUX. Modellers build every asset, character and layout from the plan's reference sheets. Animation rigs are generated in parallel with modelling and linked to each model when it is done. | Every planned part passes the Fable judge at 8/10 (Ore at 9/10). | [Schedule parallel work](#schedule-parallel-work-for-any-game), [Generate assets, textures, and levels in order](#generate-assets-textures-and-levels-in-order), [Generate from images in fresh contexts](#generate-from-images-in-fresh-contexts), [Design menu and HUD art](#design-menu-and-hud-art-before-implementation), [Delegate and approve generation](#delegate-and-approve-generation) |
+| 2. Planning | The exact plan of the whole game, written from the passed matcher output and its answer key (the fact base). Every asset gets a labelled PS1-style reference sheet, generated with Picture Maker from the key and the plan. Where the key knows a whole set but names only part of it (500 items, 20 named), the plan generates the rest from the same pattern. It sets rules for each chunk of an open world, when and where a procedural world makes each area, each level's layout, and which mechanic each level introduces, at the same point as the original. It also fixes the menu flow and a layout guide per menu, all narration, cutscenes, dialogue and text, every achievement and its requirements, rules for making new items, characters, levels and areas, every character's animations, every level's length, and every item's effect and uses. | Judge passes the plan, and the fun monitor has scored it against the guide book. | [Pre-production](#pre-production) and every section under it, from [Use the supplied game title and its saved main menu](#use-the-supplied-game-title-and-its-saved-main-menu) to [Estimate the elapsed time](#estimate-the-elapsed-time-to-a-complete-playable-game) |
+| 3. Modelling, HUD, Coding, Animation | Exactly what the plan gives, and nothing more. Coding writes the missing mechanics. ore-codex makes the HUD art from the plan with Picture Maker. Modellers build every asset, character and layout from the plan's reference sheets. Animation rigs are generated in parallel with modelling and linked to each model when it is done. | Every planned part passes the judge at 8/10 (Ore at 9/10). | [Schedule parallel work](#schedule-parallel-work-for-any-game), [Generate assets, textures, and levels in order](#generate-assets-textures-and-levels-in-order), [Generate from images in fresh contexts](#generate-from-images-in-fresh-contexts), [Design menu and HUD art](#design-menu-and-hud-art-before-implementation), [Delegate and approve generation](#delegate-and-approve-generation) |
 | 4. Stitching | Everything linked in the right place: animations to the models that need them, HUD buttons to what they do, mechanics and AI to characters, mechanics to levels, the player's and the AI player's mechanics, physics and collisions to items. | The game runs from the menu to its ending, and the fun monitor has scored it against the guide book. | [Finish the game from start to finish](#finish-the-game-from-start-to-finish), [Verify chamber transfers, equipment, and opening scenes](#verify-chamber-transfers-equipment-and-opening-scenes) |
 | 5. Fun and clean up | A sped-up AI player run that finds bugs. Triggers and level-end gates that still fire when the AI player's position is jittered a little: pixel-perfect jumps stay possible, but no gate is one tiny spot. A game a human can play, not only the AI. Visual and audio feedback, squash and stretch where the game needs it, screen shake, hit stun and pauses, using the guide book. | Every achievement is earned on its route and the human playability checks pass. | [The fun monitor](#the-fun-monitor) |
 
@@ -29,7 +29,7 @@ Phase 3 is four kinds of work that run side by side.
 written from the owner's YouTube playlist: 663 rules in 15 chapters, each rule with Planning and Stitching lines, a
 yes/no check and screenshots. The plan writer follows each rule's Planning line and the coding owner its Stitching
 line. One extra agent, the [fun monitor](#the-fun-monitor), watches the Planning and
-Stitching phases and scores how fun the game will be against it. The Fable judge checks work with it. Fun and clean up
+Stitching phases and scores how fun the game will be against it. The judge checks work with it. Fun and clean up
 uses it for game feel. Where the book and the original game disagree, accuracy to the original wins.
 
 ## Game prompt intake
@@ -43,7 +43,7 @@ This is the required way every new game starts. No Pre plan, planning or build b
    `work/local-ai/ore-matcher/`), a small model we made and trained ourselves on the answer keys and the per-title
    mechanic breakdowns. `match.py "<prompt>"` returns the route (known or unseen), the weighted mechanic vector,
    the closest answer keys and the closest titles.
-2. **Known prompt** (the title or an alias is in our lists): Fable writes or reuses the answer key
+2. **Known prompt** (the title or an alias is in our lists): Judge writes or reuses the answer key
    `library/matching/keys/<title>.json` from facts about the original. A fresh blind matcher writes
    `library/matching/out/<title>.json` without seeing the key, and `library/matching/score.py <title>` scores it.
    Every section must reach 100 (fun 80). Misses become lines in `library/matching/LESSONS.md` and the matcher runs again.
@@ -75,15 +75,15 @@ Portal 2 already has a playable Ore campaign. Open the saved campaign on normal 
 
 ### Reading agent usage in Ore
 
-Claude and Codex share one Ore coin counter. Every 10,000 tokens spends one coin, including usage split across providers or calls. The footer shows the total and the usage panel shows progress toward the next coin. The coin animation groups large reports into a burst of at most 1.5 seconds and labels it with the whole amount. Opening Ore loads the previous balance silently.
+AI and Picture Maker share one Ore coin counter. Every 10,000 tokens spends one coin, including usage split across providers or calls. The footer shows the total and the usage panel shows progress toward the next coin. The coin animation groups large reports into a burst of at most 1.5 seconds and labels it with the whole amount. Opening Ore loads the previous balance silently.
 
-The Claude and Codex counters beneath the game pane show tokens, USD and elapsed time for AI work launched by Ore. Click either counter for input, output, cache reads, cache writes and the most recent call's duration. The provider clock advances while any of its workers are busy. Parallel workers from the same provider share one clock. The detail view also shows provider-reported API time when available. A new token report lights the counter and plays a pickup sound at the shell's volume. Several reports arriving together share a sound.
+The AI and Picture Maker counters beneath the game pane show tokens, USD and elapsed time for AI work launched by Ore. Click either counter for input, output, cache reads, cache writes and the most recent call's duration. The provider clock advances while any of its workers are busy. Parallel workers from the same provider share one clock. The detail view also shows provider-reported API time when available. A new token report lights the counter and plays a pickup sound at the shell's volume. Several reports arriving together share a sound.
 
-Totals persist in the active Ore data folder under `work/auto-generation`. Direct Claude requests, Fable coordination and its delegated Claude usage feed the meter alongside historical Codex image calls. New local FLUX renders use the local GPU. Show provider-reported USD when available. Label estimates derived from token counts, and mark missing prices or usage as unavailable. Codex CLI estimates use standard short-context token rates when its cumulative report omits request-level billing details. Processing tiers, tool charges, long-context use and account-specific pricing can affect the invoice. [OpenAI pricing](https://developers.openai.com/api/docs/pricing) · [Claude pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+Totals persist in the active Ore data folder under `work/auto-generation`. Direct AI requests, Judge coordination and its delegated AI usage feed the meter alongside historical Picture Maker image calls. New Picture Maker renders use the local GPU. Show provider-reported USD when available. Label estimates derived from token counts, and mark missing prices or usage as unavailable. Picture Maker CLI estimates use standard short-context token rates when its cumulative report omits request-level billing details. Processing tiers, tool charges, long-context use and account-specific pricing can affect the invoice. [another AI provider pricing](https://developers.openai.com/api/docs/pricing) · [the AI pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 
 ### Agent billing and live engine checks
 
-The image rule (local ComfyUI FLUX for every generated image) and the Fable delegation and billing rule live in [AGENTS.md](../AGENTS.md#local-flux-image-generation-for-all-2d-art).
+The image rule (Picture Maker for every generated image) and the Judge delegation and billing rule live in [AGENTS.md](../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art).
 
 ### Timed planning rehearsal
 
@@ -110,7 +110,7 @@ runs, use the title or folder from the conversation to identify the intended run
 
 **Park what keeps tripping you up (owner, 8 Dec 2026).** When the same fault or the same area survives two correction rounds (it fails again, or its fix breaks something else), stop working on it. Write it into a `Parked for the owner` list in the title's plan with what was tried, the evidence and the failing check line, finish everything else, and bring the list to the owner at the end so he can help fix it. A parked item does not block approval of the rest; the report names it as open, and its check stays failing and visible, never removed or loosened. First case: the valorant bots (teleporter routing, one-sided matches), parked 8 Dec 2026.
 
-**Batch, then test once (owner, 7 Dec 2026).** In Stitching, in Fun and clean up and in every correction job, the builder first makes every change the job needs (its own fixes, Fable's corrections, the fun items that touch the same files), then builds once and runs every check and capture in a single pass. It rebuilds again only when that pass fails, and batches every fix again. Fable reviews interim captures early and sends one consolidated list. One fix per rebuild is not allowed: an engine rebuild costs minutes each time.
+**Batch, then test once (owner, 7 Dec 2026).** In Stitching, in Fun and clean up and in every correction job, the builder first makes every change the job needs (its own fixes, Judge's corrections, the fun items that touch the same files), then builds once and runs every check and capture in a single pass. It rebuilds again only when that pass fails, and batches every fix again. Judge reviews interim captures early and sends one consolidated list. One fix per rebuild is not allowed: an engine rebuild costs minutes each time.
 
 
 Start the one-hour timer when work on the game plan begins. A time checkpoint reports progress through the current phase. Follow this order, which is the [five phases](#the-five-phases) from Planning on.
@@ -162,7 +162,7 @@ changed (a denied tool, a busy route) before treating it as final; then proceed 
 |---|---|---|
 | Pre plan | Record the run length of the main mode. | Check the title is the prompt and the run length has a source (or is `skill-based, not planned`). |
 | Planning | The plan writer covers the whole route in play order from the answer key. The fun monitor scores the plan against the guide book. | Account for every section and reconcile what the player carries across each boundary. Validate the whole production plan before dispatch. A planning rehearsal ends with the prepared packets. |
-| Modelling, HUD, Coding, Animation | The coding owner builds shared behavior while modelers and material artists create approved assets with separate outputs. ore-codex makes the HUD art from the plan with local ComfyUI FLUX. Animation rigs are generated alongside the models and linked when each model is done. Group work by what a player can finish, such as a quest, match or encounter. Give a shared rig or mechanic one owner and link every section that uses it. | Follow the [asset dispatch order and live-play budget](#generate-assets-textures-and-levels-in-order). Give modelers the [fresh-context handoff](#generate-from-images-in-fresh-contexts). Approve assets against their references and test each shared behavior before binding it to dependent content. |
+| Modelling, HUD, Coding, Animation | The coding owner builds shared behavior while modelers and material artists create approved assets with separate outputs. ore-codex makes the HUD art from the plan with Picture Maker. Animation rigs are generated alongside the models and linked when each model is done. Group work by what a player can finish, such as a quest, match or encounter. Give a shared rig or mechanic one owner and link every section that uses it. | Follow the [asset dispatch order and live-play budget](#generate-assets-textures-and-levels-in-order). Give modelers the [fresh-context handoff](#generate-from-images-in-fresh-contexts). Approve assets against their references and test each shared behavior before binding it to dependent content. |
 | Stitching, then Fun and clean up | The coding owner connects ready sections in play order. Reviewers can score a finished section on a saved build while workers finish later assignments. Schedule access to the live editor and keep one writer on the shared scene. | Test the handoff from the preceding section, including equipment, objective state and event triggers. Compare the result against the section's checks, record each miss and return it to its owner. Finish with the normal menu-to-ending run for every required mode, its achievement routes and the sped-up AI player run of Fun and clean up. |
 
 For a full build, reserve one slot from intake until Fun and clean up for the [fun monitor](#the-fun-monitor).
@@ -185,7 +185,7 @@ title's plan, built from the answer key, the matcher output's `fun` section and 
 This agent is also the **fun monitor**. It scores how fun the game will be against the
 [guide book](../library/titles/GUIDE_BOOK.md) twice, using the scoring method on the book's front page:
 
-1. **Planning score.** When the game plan is ready for Fable, answer every check in the Fun-score checklists of
+1. **Planning score.** When the game plan is ready for Judge, answer every check in the Fun-score checklists of
    chapters B, C, D, N, J and I, plus any other chapter's check that applies to this game, against the written plan.
 2. **Stitching score.** When Stitching is done, answer the checklists of chapters G, H, F, J, I, K and B against the
    build as it plays in Ore (play it or watch the auto-player; cite the capture or log for each answer).
@@ -194,7 +194,7 @@ Each check is yes = 1, partly = 0.5, no = 0, or n/a with a reason (the mechanic 
 accuracy to the original overrides the rule: name what the original does). Write a **Guide book score** section in the
 title's plan: a table of chapter, applicable checks, points and percentage, the overall percentage, and every **no**
 or **partly** with its rule code, where it shows, and a one-line fix. A score passes at **80%** overall with no
-unfixed **no** in chapter B; below that, send the list to Fable, who routes each fix to its owner and has the
+unfixed **no** in chapter B; below that, send the list to Judge, who routes each fix to its owner and has the
 monitor re-score the changed checks. Also use the book's rules when writing the Fun mechanics list below; cite rule
 codes for entries that come from it.
 
@@ -262,7 +262,7 @@ The Pre plan records one thing: the **run length** of the main mode, with its so
 | Runs until the player fails and speeds up with skill (Tetris, endless arcade) | `skill-based, not planned`. Nothing is budgeted from it. |
 
 Write it to `library/build_plans/games/<title>_preplan.md`: the title, the main mode and the run length with its
-source. Fable approves it and Planning starts. Everything else (mechanics, size, art direction, input) is decided
+source. Judge approves it and Planning starts. Everything else (mechanics, size, art direction, input) is decided
 in Planning, from the passed matcher output and its answer key.
 
 ### Controller or keyboard
@@ -286,13 +286,13 @@ modelling. Complete the full-game time estimate before production starts.
 
 ### Use the supplied game title and its saved main menu
 
-Assign **in-game HUD and menu implementation to a Claude UI worker in PS1 style**. The worker owns typography,
+Assign **in-game HUD and menu implementation to an AI UI worker in PS1 style**. The worker owns typography,
 layout, screen states, input and navigation code for every mode and integrates the artwork and icons Ore requests. Include title and secondary menus, pause,
 settings, HUD indicators, prompts, captions and achievement overlays. Use the saved title screen where available.
 Carry its visual language through the interface with pixel-aligned art, a consistent palette, visible focus and
 text that reads at the smallest supported viewport. Give the UI worker each screen's reference, state IDs and gameplay
 events. The gameplay programmer supplies state and connects the completed screens to gameplay during stitching.
-Fable checks the rendered states and exercises the controls using the [per-screen review](#review-each-menu-in-ore).
+Judge checks the rendered states and exercises the controls using the [per-screen review](#review-each-menu-in-ore).
 
 Use the title exactly as the user wrote it in the prompt, including spelling, casing, spacing and punctuation.
 If the prompt gives a separate explicit title, use that title. Wherever the game is named, use this single title
@@ -325,7 +325,7 @@ with an icon, clear of the crosshair and dialogue.
 
 #### Design menu and HUD art before implementation
 
-Apply the [3D gameplay rule](../AGENTS.md#3d-gameplay-and-2d-artwork) when inventorying assets. Assign gameplay actors, their rigs and world geometry to 3D production. For HUD and supporting 2D artwork, request a [local ComfyUI FLUX source](../AGENTS.md#local-flux-image-generation-for-all-2d-art) for each asset or sheet. Include source-to-export mappings in the handoff and verify them before Stitching.
+Apply the [3D gameplay rule](../AGENTS.md#3d-gameplay-and-2d-artwork) when inventorying assets. Assign gameplay actors, their rigs and world geometry to 3D production. For HUD and supporting 2D artwork, request a [Picture Maker source](../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art) for each asset or sheet. Include source-to-export mappings in the handoff and verify them before Stitching.
 
 Use this workflow when creating or restyling the Ore Engine shell, Studio, game menus or in-game HUDs.
 Use the approved black-and-pink jelly panels and eye mark for Ore Engine and Studio surfaces. For a
@@ -336,15 +336,15 @@ game's own interface, use its approved visual direction and saved menu artwork.
    loading, empty, and error states. For game HUDs, include each player mode, relevant mechanic, overlapping
    overlays, split-screen where supported, and worst-case values and text. Record visible controls, their
    bounds, the intended focus and the live content behind them.
-2. **Full-screen owner review.** Generate the complete screen with local ComfyUI FLUX and show the owner
+2. **Full-screen owner review.** Generate the complete screen with Picture Maker and show the owner
    the actual image, fitted to the target viewport. Include realistic labels and values, selection, navigation,
    and the densest requested state. Honor intentionally empty portrait slots. Check contrast, type and safe-area fit.
    Wait for explicit visual approval of this screen version. Record the image path and the owner's approval together
    in the UI brief. If a change is requested, revise the full mockup and show it again before releasing element work.
-   A requirements decision, an earlier version, a different screen or Fable's review cannot stand in for this approval.
+   A requirements decision, an earlier version, a different screen or Judge's review cannot stand in for this approval.
 3. **Individual elements.** After the recorded approval, give the image itself to the asset worker.
-   Use one [batch manifest](../tools/FLUX_MENU_BATCH.md) for all approved-screen crops and group missing states on reference-conditioned FLUX sheets. Review the exports together.
-   Use local ComfyUI FLUX for the icons, borders, panel and button skins, focus states, and other modular artwork needed for
+   Use one [batch manifest](../tools/FLUX_MENU_BATCH.md) for all approved-screen crops and group missing states on reference-conditioned Picture Maker sheets. Review the exports together.
+   Use Picture Maker for the icons, borders, panel and button skins, focus states, and other modular artwork needed for
    the chosen designs. Export clean transparent layers without baked control labels or dynamic values.
    Give each asset its destination, size, padding or stretch insets, and state mapping. Use the shared style
    for controls with the same purpose and preserve title-specific artwork where the title calls for it.
@@ -366,7 +366,7 @@ indicator states, when control returns, and the arrival view. Track
 differences between chapters, modes, launch from the menu and transfers within a single map. When the
 reference keeps the player in the world, carry that passage through Ore without inserting a results card or
 loading plate. Measure recorded load time separately from the time Ore needs to prepare the destination.
-The Claude UI worker builds these screens with the rest of the UI. Fable reviews captures from the actual transition at departure,
+The AI UI worker builds these screens with the rest of the UI. Judge reviews captures from the actual transition at departure,
 mid-load and arrival before accepting it. The shell's generation notepad and wrench describe a separate process.
 
 Read every displayed word at the **smallest supported internal play viewport**, including text baked into art,
@@ -377,7 +377,7 @@ Fail the screen when a player has to enlarge the window to read a required actio
 
 Show spoken subtitles one short phrase at a time. Aim for two or three words and cap each cue at three visible words, counting any speaker label. Keep punctuation with its phrase and show every spoken word in order over the measured voice clip. In Ore scenes, mark each voiced `say` action with `"subtitle": true` and set `for` to the measured clip length. Keep interaction instructions independently readable for as long as the player needs them.
 
-Center each cue near the bottom and fit its high-contrast backing to the text. Including padding, the subtitle must fit within half the play viewport's width and half its height. Prefer one line. Use a smaller readable font when needed, then shorten the phrase before reducing type further. Fable checks the first, middle and final cues over actual gameplay at the smallest supported viewport, including a long line and a speaker change.
+Center each cue near the bottom and fit its high-contrast backing to the text. Including padding, the subtitle must fit within half the play viewport's width and half its height. Prefer one line. Use a smaller readable font when needed, then shorten the phrase before reducing type further. Judge checks the first, middle and final cues over actual gameplay at the smallest supported viewport, including a long line and a speaker change.
 
 Carry the exact display title from the game prompt into the game record, title manifest and visible lettering. For this project the prompt `portal 2` displays as **portal 2**. Inspect the rendered logo and any background art containing words. If a generated sheet invents a name, record the discrepancy and replace that artwork in production using the saved title menu or a correctly lettered layer. Launch using the prompt to verify the result.
 
@@ -518,12 +518,12 @@ For a reference title, use the scene's narrative beats and communicative purpose
 Ordinary words and short phrases may overlap. Write dialogue for the Ore game's own setting and characters
 with original exchanges and phrasing. Use a voice appropriate to the new speaker.
 
-After planning approval, the sound agent writes the full original script and captions, produces the voices, music and effects, and submits playable files to Fable. Check delivery, pronunciation, audibility, and timing
+After planning approval, the sound agent writes the full original script and captions, produces the voices, music and effects, and submits playable files to Judge. Check delivery, pronunciation, audibility, and timing
 against the scene. Save the working audio files with their matching captions and measure clip lengths before
 locking the cue sheet. Include the script, audio paths, and timing in the written plan for the coding agent to
 wire into Ore.
 
-Render game dialogue with VelvetVoice (`$VELVETVOICE_DIR/venv/Scripts/python`, see `tools/portal2/render_dialogue.py`). Pick every voice from `$VELVETVOICE_DIR/voices/voices.json`, the one voice list (the four old Voice Studio presets truth voice, truth clip voice, truth pure and sora voice, plus the designed voices, each with a description to choose by; names: `tools/velvet_say.py --list`). Speak any of them with `tools/velvet_say.py`. When no listed voice fits a speaker, add an entry with a `description` to that file and run `tools/velvet_say.py --design`; the new recording is saved beside the others.
+Render game dialogue with Voice Tool (`$VELVETVOICE_DIR/venv/Scripts/python`, see `tools/portal2/render_dialogue.py`). Pick every voice from `$VELVETVOICE_DIR/voices/voices.json`, the one voice list (the four old Voice Studio presets truth voice, truth clip voice, truth pure and sora voice, plus the designed voices, each with a description to choose by; names: `tools/velvet_say.py --list`). Speak any of them with `tools/velvet_say.py`. When no listed voice fits a speaker, add an entry with a `description` to that file and run `tools/velvet_say.py --design`; the new recording is saved beside the others.
 Voice Studio and Kokoro are obsolete for Ore game dialogue. Audition one in-context sample for each speaker before the batch. Use distinct original
 voices and retain each speaker's saved voice ID or synthetic reference WAV and hash across takes. Design
 synthetic references from descriptions and original sample lines. Put emotion, pace, emphasis and pauses in
@@ -566,7 +566,7 @@ hazards, furnishings, structural kits, materials, and visible effects. Give each
 and the levels and states that need it. Cross-check the list against the 100% walkthrough, actor roster, and map briefs.
 
 Make the visual references in Planning. Generate each asset's reference sheet as a labelled PS1-style image with
-[local ComfyUI FLUX](../AGENTS.md#local-flux-image-generation-for-all-2d-art) from the answer key and the plan. Keep
+[Picture Maker](../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art) from the answer key and the plan. Keep
 generating views until every required item, character, room, and level has coverage. Record any details that remain
 uncertain in the written plan.
 
@@ -641,9 +641,9 @@ The [playable Portal 2 build and replay procedure](../tools/portal2/README.md) s
 
 ### Generate from images in fresh contexts
 
-For each 3D mesh, follow [reference colours on 3D meshes](../AGENTS.md#reference-colours-on-3d-meshes). On a Claude or Codex modelling copyright refusal or weekly limit, hand the original reference, task and blocker reason to the local Mellum fallback with `tools/ore_model_fallback.py`. Keep the accepted shape for texture-only corrections.
+For each 3D mesh, follow [reference colours on 3D meshes](../AGENTS.md#reference-colours-on-3d-meshes). On an AI or Picture Maker modelling copyright refusal or weekly limit, hand the original reference, task and blocker reason to the local Local Modeller fallback with `tools/ore_model_fallback.py`. Keep the accepted shape for texture-only corrections.
 
-For Fable-led builds, use the [image handoff sequence and exact modeling prompt](../.claude/agents/ore-fable.md#image-handoffs-for-ore-models). It covers direct attachments, readable screenshots, the requested distinct PS1 production image and the user handoff when an asset is blocked. Fable keeps the review criteria and technical delivery details in the coordinator's records.
+For Judge-led builds, use the [image handoff sequence and exact modeling prompt](../.claude/agents/ore-fable.md#image-handoffs-for-ore-models). It covers direct attachments, readable screenshots, the requested distinct PS1 production image and the user handoff when an asset is blocked. Judge keeps the review criteria and technical delivery details in the coordinator's records.
 
 #### Screenshot prompt for a distinct PS1 production image
 
@@ -667,7 +667,7 @@ Keep the user's game prompt, the original game title, the answer key and the wri
 the main generation context. The fresh context gets the title and the sheet as its entire brief. Create the pictured object,
 character, or room geometry, apply its visual materials, and save the standalone model or room shell. Any code
 or scripts written by a modeling agent are for asset creation and export only. Use Ore to inspect the visual
-result. Give the Claude UI worker the menu flows and navigation, including co-op setup. Give the gameplay coding owner the mechanics and gameplay connections.
+result. Give the AI UI worker the menu flows and navigation, including co-op setup. Give the gameplay coding owner the mechanics and gameplay connections.
 The coding agent implements and tests those systems in parallel, then hooks them up to the finished assets
 during Stitching.
 
@@ -722,21 +722,21 @@ For every asset scoring below **80/100**, add a separate pink **X-shaped** objec
 the asset, with the visible X within its displayed bounds. Make it visible from normal player viewpoints and give
 it no collision or gameplay behavior. Record the asset, score, and marker in the build guide. Check the marker in
 Ore and remove it when a replacement or revised asset scores at least 80. Marked assets remain open quality items
-until they pass. The 80/100 line is the Fable judge's 8/10 pass bar (Ore, the owner's main character, needs 9/10).
+until they pass. The 80/100 line is the judge's 8/10 pass bar (Ore, the owner's main character, needs 9/10).
 
 ### Delegate and approve generation
 
-Start the [Fable coordinator](../.claude/agents/ore-fable.md) in Claude Code for a full generation request. Fable
-pairs Claude workers for planning and cross-review and scores every planning return for accuracy and detail.
-Every required assignment needs at least 90/100 on both measures before production. For engine-launched builds, Fable signals production approval through the run-specific phase file. Ore replaces the animated notepad with the animated wrench and displays **Building game** through production and final stitching. The coding owner starts core
-mechanics and the sound agent starts scripts, voices, music and effects while Fable prepares category sheets for fresh
-modeling workers. Fable directs Stitching after sign-off on the models, rooms, core mechanics and audio, then
-Fun and clean up. Bind character animations and apply the reviewed Fun mechanics list during these passes. Fable
+Start the [Judge coordinator](../.claude/agents/ore-fable.md) in the coding agent for a full generation request. Judge
+pairs AI workers for planning and cross-review and scores every planning return for accuracy and detail.
+Every required assignment needs at least 90/100 on both measures before production. For engine-launched builds, Judge signals production approval through the run-specific phase file. Ore replaces the animated notepad with the animated wrench and displays **Building game** through production and final stitching. The coding owner starts core
+mechanics and the sound agent starts scripts, voices, music and effects while Judge prepares category sheets for fresh
+modeling workers. Judge directs Stitching after sign-off on the models, rooms, core mechanics and audio, then
+Fun and clean up. Bind character animations and apply the reviewed Fun mechanics list during these passes. Judge
 judges work with the [guide book](../library/titles/GUIDE_BOOK.md), citing rule codes, and accuracy to the original
-wins where they disagree. Fable sends work back with evidence
+wins where they disagree. Judge sends work back with evidence
 when a check fails and folds validated fixes and successful techniques into the relevant workflow Markdown.
 
-Fable records separate decisions on accuracy to the answer key and coverage of the user's request in the title's plan.
+Judge records separate decisions on accuracy to the answer key and coverage of the user's request in the title's plan.
 Apply the [minimum-change review rule](../AGENTS.md#3d-gameplay-and-2d-artwork) to each rejected design detail. Record the rejection, the one small proposed adjustment and its result. Carry forward the accepted version and keep the original brief as the reference for every retry.
 At plan review it checks the plan against the answer key and the matcher output and traces each requested element to
 its assignment. At final review it traces each requirement and accepted Fun mechanics entry to the delivered
@@ -766,7 +766,7 @@ infinite world, verify the complete achievement route and sample reproducible se
 
 ### Hand off the finished plan in a new chat
 
-When the user requests a separate build chat, use the [final planning handoff](../library/titles/PRODUCTION_PLANNING_WORKFLOW.md#send-the-build-brief-in-a-new-claude-code-session) after the entire written plan is saved. Start the new Claude Code session with the inserted game prompt, the plan path, and the build deadline.
+When the user requests a separate build chat, use the [final planning handoff](../library/titles/PRODUCTION_PLANNING_WORKFLOW.md#send-the-build-brief-in-a-new-coding-agent-session) after the entire written plan is saved. Start the new coding agent session with the inserted game prompt, the plan path, and the build deadline.
 
 ## Prompt wrapper trials
 
@@ -794,5 +794,5 @@ Where the seven gaps of 30 Nov 2026 stand (checked 14 Dec 2026):
 | 3. Picture to level | `--sim pic "<prompt>" 1 1 top top.png 2048 2048` draws a whole fixed level straight down; `tools/grid_map_editor.py`, `tools/level_layout.py`, `tools/layout_to_level.py`. | A plan-sheet overlay in the level editor and a tool that reads zones and symbols from a sheet. Until then, place pieces on the picture; never build a level from the box script alone. |
 | 4. A wide kit per kind of place | Level kit pieces in `assets/level/`, the lookup `library/catalog/sheet_things.json`, the generated lists in `library/catalog/`. | A ranked list of place kinds and their kits, each judged at 80. |
 | 5. An auto-player that plays any level | `--sim walk ... until goal` and `pace human`; the shared path layer (`engine/game/paths.*`); soak runs for the fighter (`--sim mario_soak`, `kong_soak`). | Level lint before play; stuck reports written into the level record; a nightly soak over every library level. |
-| 6. A driver for production and Stitching jobs | Game jobs in `library/work/in/` and answers as record patches (`tools/desk.py`, `Lib::work_answer`); Fable dispatch (`tools/ore_fable.py`, `tools/ore_fable_dispatch.py`). | The stop rule is the [start-to-finish completion rule](#finish-the-game-from-start-to-finish); remaining assets below 80 keep their pink X. |
+| 6. A driver for production and Stitching jobs | Game jobs in `library/work/in/` and answers as record patches (`tools/desk.py`, `Lib::work_answer`); Judge dispatch (`tools/ore_fable.py`, `tools/ore_fable_dispatch.py`). | The stop rule is the [start-to-finish completion rule](#finish-the-game-from-start-to-finish); remaining assets below 80 keep their pink X. |
 | 7. Automatic judging against the sheet | The top view above; `OreEngine.exe --judge <model\|side\|sheet\|room\|game>` ([JUDGING_SHOT.md](../engine/judging/JUDGING_SHOT.md)). | A tool that lays a level's top view over its plan and scores overlap, distances and counts. |

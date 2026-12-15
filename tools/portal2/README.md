@@ -14,7 +14,7 @@ Portal 2's voiced lines use compact timed subtitles. Each cue shows up to three 
 
 1. Match each source map ID in the [study](../../library/refs/portal_2_clean/inventory/MAPS.md) to its puzzle stages in `solo_chambers.txt` or `coop_chambers.txt`. Give each stage a start, meaningful player actions and gated exit. Keep the normal campaign progression separate from its verification inputs.
 2. Update the geometry, operative props and inputs in the corresponding builder. The shipped meshes are ready to play. To regenerate the standalone assets after editing their sources, run the Python scripts in `tools/portal2` named `chamber_views.py`, `early_chambers.py`, `midgame_views.py`, `lift.py`, `robots.py` and `coop_facility.py`. Run `python tools/portal2/build_solo.py` and `python tools/portal2/build_coop.py` to assemble levels and ordinary input routes. Run `python tools/portal2/equipment.py` to rebuild the device's held model. The source image pack and standalone generated model pack are available for matched-view checks.
-3. Edit spoken text in `dialogue.tsv` and read directions in `dialogue_performance.json`. Render with VelvetVoice from PowerShell at the workspace root.
+3. Edit spoken text in `dialogue.tsv` and read directions in `dialogue_performance.json`. Render with Voice Tool from PowerShell at the workspace root.
 
    ```powershell
    & $VELVETVOICE_DIR/venv/Scripts/python.exe -B tools/portal2/render_dialogue.py

@@ -7,7 +7,7 @@ Every streamer has a personality from `library/personas.json`, chosen to suit th
 1. List the character's traits (age, build, clothes, job, mood of the face).
 2. Go through the reference table below and pick the top-streamer **style** those traits fit best: who would this character be if they streamed?
 3. Use the archetype for that style. If none fits above 90, write a new archetype (below) instead of forcing one.
-4. Store it on the streamer record: `"persona": "<id>"`. In the game with no Claude, `Lib::persona_for(tags)` picks the archetype whose `fits` words match the character's tags best.
+4. Store it on the streamer record: `"persona": "<id>"`. In the game with no AI, `Lib::persona_for(tags)` picks the archetype whose `fits` words match the character's tags best.
 
 ## Reference: what makes well-known streaming styles work
 
@@ -28,7 +28,7 @@ These are public on-stream styles, used only to decide which archetype suits a c
 ```json
 "cosy": {"name": "...", "style": "one paragraph: how they talk, calm / tense / when they die",
          "fits": ["woman", "librarian", "headset", ...],            // character tags it suits
-         "instruct": "delivery instruction (kept in the line id; VelvetVoice clones ignore it)",
+         "instruct": "delivery instruction (kept in the line id; Voice Tool clones ignore it)",
          "gap": {"calm": [1.2, 3.0], "focus": [4.0, 7.0]},          // seconds of quiet between lines
          "answers": [{"if": ["hi", "hello"], "say": ["Hello {name}! ..."]}, ...], "any": ["Thank you, {name}."],
          "lines": {"hello": [...], "calm": [...12+], "chat": [{"chat": "viewer message", "say": "the answer"}, ...10+],
@@ -84,7 +84,7 @@ A break only ever starts when a line has finished (every line is one file, so ne
 ### Scoring stories by chat
 
 When a story ends the game appends to `library/story_scores.json`: `{"id", "tags", "minutes", "messages", "questions", "score"}`, where score = (real chat messages + 2 x questions) per minute of that story. Only real viewers count (`chat_in(..., real = true)`: the chat box now, real chat and donations later); the scripted `asks` and the made-up chatter never do. A story nobody reacts to scores 0: it was not interesting. One that draws questions scores high.
-The game already leans towards what works: the next story is drawn with odds raised by the average score of its tags. Claude's part is to retire stories that keep scoring near 0 and write new ones in the style of the top scorers.
+The game already leans towards what works: the next story is drawn with odds raised by the average score of its tags. The AI's part is to retire stories that keep scoring near 0 and write new ones in the style of the top scorers.
 
 ## Bosses: never first try
 
@@ -94,10 +94,10 @@ Exception: when a first-try win is the honest outcome for that game. Either the 
 ## Voice: always the owner's voice, live
 
 - **The voice is OFF by default for now** (owner, 25 Nov 2026): the streamer says nothing until the voice switch `Sfx::voice` (`engine/core/sfx.h`) is set to `true` (fixes.md, 25 Nov 2026). Everything below describes the voice when it is on.
-- The voice is the owner's own, cloned by VelvetVoice from the owner's recording `$VELVETVOICE_DIR/voices/truth-voice.wav`, never another person's and never an imitation. `tools/voice_server.py` renders the lines into `assets/voice/`. Ore Engine never starts or asks the voice server: it plays only lines already rendered.
+- The voice is the owner's own, cloned by Voice Tool from the owner's recording `$VELVETVOICE_DIR/voices/truth-voice.wav`, never another person's and never an imitation. `tools/voice_server.py` renders the lines into `assets/voice/`. Ore Engine never starts or asks the voice server: it plays only lines already rendered.
 - **The streamer can say anything.** Every line is rendered once and kept in `assets/voice/cache/` (named by a hash of delivery + words), so text made on the spot works: a viewer's message read out, an answer by name, the thing just spotted. A line not rendered yet is not said.
 - Small talk only uses lines that are already rendered, so there is never a silent wait.
-- **The character changes the voice.** Delivery (bright, dry, fast) is the archetype's `instruct`. The voice itself is `"voice": "<name>"` on the streamer record, a VelvetVoice voice from `$VELVETVOICE_DIR/voices/voices.json` (`tools/velvet_say.py --list`); left out, `Lib::voice_for(tags)` picks it from the character's tags (robot: cheerful robot, monster/creature: monster, old woman: old woman, old: old wizard, girl: kid girl, boy/kid: kid boy, woman: cosy streamer, young/teen: hype streamer, ...; no match = the owner's own voice). Lines in a voice are kept in `assets/voice/voices/<name>/`. No pitch shifting any more (owner, 7 Dec 2026); records saved with the old `[Hz, formant]` pair play the voice that replaced it (`Sfx::set_voice`). A new voice: add a description to voices.json and run `tools/velvet_say.py --design`.
+- **The character changes the voice.** Delivery (bright, dry, fast) is the archetype's `instruct`. The voice itself is `"voice": "<name>"` on the streamer record, a Voice Tool voice from `$VELVETVOICE_DIR/voices/voices.json` (`tools/velvet_say.py --list`); left out, `Lib::voice_for(tags)` picks it from the character's tags (robot: cheerful robot, monster/creature: monster, old woman: old woman, old: old wizard, girl: kid girl, boy/kid: kid boy, woman: cosy streamer, young/teen: hype streamer, ...; no match = the owner's own voice). Lines in a voice are kept in `assets/voice/voices/<name>/`. No pitch shifting any more (owner, 7 Dec 2026); records saved with the old `[Hz, formant]` pair play the voice that replaced it (`Sfx::set_voice`). A new voice: add a description to voices.json and run `tools/velvet_say.py --design`.
 - The word being spoken is shown as a large caption on the webcam picture.
 
 ## Chat

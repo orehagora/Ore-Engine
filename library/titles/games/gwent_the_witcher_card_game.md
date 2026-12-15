@@ -101,7 +101,7 @@ Gwent has no creatures in the action sense. Three things act automatically: the 
 | A3 | Campaign opponents (story fights) | Hold rules set by the fight: extra rows, pre-placed units, a fixed deck order; not a normal match. | **Quest rival** [`h_soldier`]: same AI with a board preset and a scripted draw order. |
 
 How our AI must play (the plan a bot needs):
-1. Decide a round budget: the AI wants to win two rounds, so it estimates how many cards it needs to win each and picks one round to lose cheaply.
+1. Decide a round budget: The AI wants to win two rounds, so it estimates how many cards it needs to win each and picks one round to lose cheaply.
 2. Each turn, score each playable card = (power gained + expected effect value) / provisions-like cost; play the best card whose effect is not wasted.
 3. Pass when behind by more than the best remaining answer could cover, or when ahead and the opponent has fewer cards than needed to catch up.
 4. Hold hazard and order cards for when they hit the most power; use the leader once, on the first turn a profitable target exists.

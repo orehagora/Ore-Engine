@@ -1,6 +1,6 @@
 # Breakdown: Ultima Underworld: The Stygian Abyss (1992, single player, DOS original)
 
-Facts came from Wikipedia and the Ultima Codex wiki (game page, walkthrough, runic magic, skill system, character creation, training, creature data table).
+Facts came from Wikipedia and the Ultima Picture Maker wiki (game page, walkthrough, runic magic, skill system, character creation, training, creature data table).
 Our side comes from `library/titles/WHAT_WE_HAVE.md`. Numbers not found are marked "(memory)".
 
 ## 1. Core idea
@@ -39,7 +39,7 @@ A first-person dungeon crawl through a stack of eight huge underground levels, i
 ### Magic
 - **Runes (new mechanic)**: 24 rune stones; a spell is a combination of up to 3 (by hand gestures on a rune panel).
 - **Circles (magic spells)**: 8; a character can cast circles up to half their level, rounded up.
-- **Spells**: over forty, some undocumented in the manual; the Codex trivia says 6 per circle = 48 in this game.
+- **Spells**: over forty, some undocumented in the manual; the Picture Maker trivia says 6 per circle = 48 in this game.
 - **Mana cost**: 3 x circle number (3 to 24); spent even on a failed cast. A cast can succeed, fail or backfire and hurt the caster; the Casting skill sets the odds.
 - **Magic-blocked area**: on the lowest-but-one levels an orb in the villain's keep stops spellcasting, so potions matter.
 
@@ -59,12 +59,12 @@ A first-person dungeon crawl through a stack of eight huge underground levels, i
 - A mixed set of societies live on the levels: goblin tribes, outcasts, mountain folk, lizard people, knights, exiles, seers, a hostile mage, peacefully talkative people with their own wants.
 - Flooded caverns, tombs, mines, prisons, an academy, lava floors; a final hot level.
 - Tone: grim, curious, a little wry; many things to read and discover.
-- Eight levels plus one extra "other-dimension" ending zone (Codex lists 9 including it).
+- Eight levels plus one extra "other-dimension" ending zone (Picture Maker lists 9 including it).
 - No multiplayer; no online.
 
 ## 4. Level layout and count
 
-- **Count**: 8 numbered levels plus one ending zone (Codex). Level 1 starts the game; level 8 is the final and hardest.
+- **Count**: 8 numbered levels plus one ending zone (Picture Maker). Level 1 starts the game; level 8 is the final and hardest.
 - **Layout style**: each level is a single big tile grid made of rooms, caves, halls and corridors with sloped floors, water and lava, doors, secret doors and hidden stairs. Each level holds its own society's camp, with its own safe or friendly spot, so the pace goes "arrive, get your bearings, find the people, deal with them, find the way down". Tile-grid size (memory: 64 x 64 tiles per level).
 - **Connections**: stairs between neighbouring levels, plus a few unusual links: a hidden stair that skips levels, a gate-travel spell, a teleport wall, a potion of flight out of one chamber.
 - **Progression and gates**: a chain of eight collectable tokens must be gathered from the middle levels and used on the last level; some quest parts only complete after you visit a deeper level and return, so backtracking is built in. Keys and a sword assembled from pieces found on separate levels are also gates. Exact items go on the rename list in section 7.
@@ -75,7 +75,7 @@ A first-person dungeon crawl through a stack of eight huge underground levels, i
 
 | # | Unit (kind of place) | Rough size | First-time minutes | What it adds |
 |---|---|---|---|---|
-| 1 | Level 1: a dungeon level of caves and halls, two goblin tribes and an outcast camp | about 64 x 64 tiles (memory) | about 1-2 hours (memory; the Codex says it takes a lot of time to gather gear) | Movement, melee, the first runes, food, light, talking and barter, vermin and goblins |
+| 1 | Level 1: a dungeon level of caves and halls, two goblin tribes and an outcast camp | about 64 x 64 tiles (memory) | about 1-2 hours (memory; the Picture Maker says it takes a lot of time to gather gear) | Movement, melee, the first runes, food, light, talking and barter, vermin and goblins |
 | 2 | Level 2: mines and the mountain folk's halls | about 64 x 64 tiles (memory) | about 1-2 hours (memory) | A neutral people, a gazer in the mines, shrines for training |
 | 3 | Level 3: a flooded level of lakes and swamp | about 64 x 64 tiles (memory) | about 1-2 hours (memory) | Swimming, lurkers in the water, lizard folk, bandits |
 | 4 | Level 4: a knights' fortress | about 64 x 64 tiles (memory) | about 1-2 hours (memory) | Armoured fighters, a faction to join, a wisp in a closed part |
@@ -88,7 +88,7 @@ A first-person dungeon crawl through a stack of eight huge underground levels, i
 
 ## 5. Everything with AI
 
-Health from the Codex creature data dump (it warns that its reading may have errors). Format: hit points; speed number (higher is faster); attack number; defence number. Row groups are by behaviour. All replacements are new things.
+Health from the Picture Maker creature data dump (it warns that its reading may have errors). Format: hit points; speed number (higher is faster); attack number; defence number. Row groups are by behaviour. All replacements are new things.
 
 | # | In the original | Behaviour mechanics | Our replacement |
 |---|---|---|---|
@@ -277,9 +277,9 @@ Model / art
 
 ## 10. Not verified
 
-- Looked up: Wikipedia (release, view, combat, magic count, hunger and light), Ultima Codex wiki (runic magic: 24 runes, 8 circles, mana cost; skill system: 20 skills; character creation; training; walkthrough: 8 levels and their peoples; Abyssal Colony: 8 levels plus an ending zone; creature data table).
+- Looked up: Wikipedia (release, view, combat, magic count, hunger and light), Ultima Picture Maker wiki (runic magic: 24 runes, 8 circles, mana cost; skill system: 20 skills; character creation; training; walkthrough: 8 levels and their peoples; Abyssal Colony: 8 levels plus an ending zone; creature data table).
 - The creature table is a data dump and states it may contain errors; it gives no behaviours, so those are from general knowledge.
 - Still from memory: tile-grid size, walk/run speeds, hunger and light timings, number of armour slots, save-slot count, which creatures speak, cast, pass walls or flee, ghost mechanics, hits that harm weapons, whether the death rule is reload, run length.
 - Project: all from WHAT_WE_HAVE; no code read.
 - Flag for the owner: the boss mage and the final demon are the game's trademarks; mechanics kept, looks and names changed.
-- Deepen pass (30 Nov 2026): looked up the Ultima Codex walkthrough (each level's kind of place and peoples; level 1 takes a long time to gather gear). From memory: level sizes (64 x 64 tiles), every level's minutes, where the first token lies. Added the unit table, unit 1 line, a section 3 start line, a Goal line, unit 1 must-complete, row F15; tagged 19 section 2 names (14 mapped, 5 new mechanic). Rescored 23 stale rows against WHAT_WE_HAVE (swimming, character build, status effects, map, fly movers, boss phases, and the walking-sim-only bases capped at 50): 23% -> 27%.
+- Deepen pass (30 Nov 2026): looked up the Ultima Picture Maker walkthrough (each level's kind of place and peoples; level 1 takes a long time to gather gear). From memory: level sizes (64 x 64 tiles), every level's minutes, where the first token lies. Added the unit table, unit 1 line, a section 3 start line, a Goal line, unit 1 must-complete, row F15; tagged 19 section 2 names (14 mapped, 5 new mechanic). Rescored 23 stale rows against WHAT_WE_HAVE (swimming, character build, status effects, map, fly movers, boss phases, and the walking-sim-only bases capped at 50): 23% -> 27%.

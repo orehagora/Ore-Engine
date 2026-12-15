@@ -47,6 +47,6 @@ Reports land in `engine/crashes/open/` (not committed); when the cause is fixed,
 - The auto-player's hut night measured very dark in one windowed run; cause not found.
 - Village beds have no stored turn (head end north). `ember_ore` still uses the old rock texture.
 - `Lib.build` re-reads `prompts.json` on every call (about 0.5 s).
-- `tools/claude_ask.py` has no mechanic contract: Claude is not asked about unknown game words.
+- `tools/claude_ask.py` has no mechanic contract: The AI is not asked about unknown game words.
 - The rage reaction is assembled from the seated pose; a made rage clip is wanted.
 - The room box has no keyword engine yet (the streamer and game boxes do).

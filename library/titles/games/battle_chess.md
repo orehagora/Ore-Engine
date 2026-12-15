@@ -239,6 +239,6 @@ picture wanted: a still of two armies lined up on the board and a mid-fight fram
 ## 10. Not verified
 
 - **Looked up**: Wikipedia Battle Chess (Interplay, 1988 Amiga, ports, 35 animations, over 30,000 opening moves, 2D version, modes, Enhanced edition); Wikipedia Rules of chess (board, pieces, movement, castling, en passant, promotion, check rules, draws, fifty-move rule, threefold repetition, touch-move).
-- **From memory**: the AI difficulty levels and engine origin (the article does not give them), the piece values 1/3/3/5/9, evaluation terms, search details, think times, whether take-back and hints exist, castling and promotion animations, average game length, save feature, speed option.
+- **From memory**: The AI difficulty levels and engine origin (the article does not give them), the piece values 1/3/3/5/9, evaluation terms, search details, think times, whether take-back and hints exist, castling and promotion animations, average game length, save feature, speed option.
 - **Our project**: WHAT_WE_HAVE only; the model pairings for pieces are our choice and were not rendered.
 - **Owner decision flagged**: the capture-fight comedy is the game's trademark; we kept the idea (every capture plays a fight) and changed all look, jokes and names.
