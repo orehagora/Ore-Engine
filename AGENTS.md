@@ -1,6 +1,6 @@
 # Ore Engine: repository workflow
 
-At session start run `python tools/capabilities_check.py` (it only reads the owner's `Engine capabilites.md`; never edit that file). Where things stand is [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md); the owner's own list is docs/OWNER_TASKS.md.
+Start with [known issues](docs/KNOWN_ISSUES.md). If you have the owner's local vault, run `python tools/capabilities_check.py` to check for changes. Never edit `Engine capabilites.md`. The vault and owner task list are private and are not required for a fresh clone.
 
 **Roles first.** Who judges, plans, models, codes, makes sound, pictures and voices on this machine is in `roles.json` (git-ignored). If that file is missing, ask the person which agent or model they want for each role in [roles.example.json](roles.example.json) before any other work, save their answers to `roles.json`, then run `python tools/roles.py`. Roles are independent and any agent may be named; a blank role uses the program's own default.
 
@@ -48,7 +48,7 @@ During pre-making, follow the [answer-key workflow](library/matching/PLAN.md) to
 
 Local Modeller is Ore's local modelling agent. When the assigned AI or Picture Maker modelling worker declines an asset on copyright grounds or reaches its weekly usage limit, Judge reassigns that individual mesh to Local Modeller with the same brief, reference images, scale and accepted geometry. Record the original worker's reason and the Local Modeller handoff. Judge reviews the resulting mesh in Ore.
 
-**Standard for every new Ore model (owner approved, 11 Dec 2026).** Use the [retained writing desk](work/local-ai/writing-desk/RESULTS.md) as the worked example for the AI, Picture Maker and Local Modeller. The approved version is `drawer_shadow`. The [reference, Ore render and enlarged surface crops](work/local-ai/writing-desk/desk-final-comparison.png) show the finish to aim for.
+**Standard for every new Ore model.** Keep the reference, the Ore render and enlarged crops of the same surfaces together for review. The steps below use a writing desk as an example.
 
 1. **Build and lock the shape.** Model the silhouette and depth from the reference using custom contours and cross-sections, with a solid base colour for each material region. Check proportions, openings and attachments from two angles in Ore. Save the accepted editable mesh and keep its geometry fixed throughout paint revisions. Score geometry and texture separately.
 2. **Align the source pixels by hand.** Choose the clearest reference view for each visible surface. Mark corresponding corners in top-left, top-right, bottom-right, bottom-left order, following material boundaries and grain direction. Check and correct any automatically proposed corners. Split curved or irregular areas into UV patches where the surface turns. Rectify each patch in perspective and give it a padded atlas region sized to its visible width and height. Preserve the actual light and dark pixel clusters, plank seams, markings and edge highlights.
@@ -70,9 +70,9 @@ In Planning, list the 3D models and rigs separately from the 2D artwork and give
 
 ## Illustrated fighter move lists
 
-**All 89 fighters, including earlier previews, require at least 9.0/10 for moveset fidelity before rounding.** Compare each fighter with the [supplied moveset](library/refs/platform_fighter/movesets/ROSTER.md). Tell the owner before deviating. Require Astra Medium review, targeted Ore input checks, a match through results and recorded gameplay. Score geometry and paint separately at 8/10 or higher. Before marking a fighter complete or claiming the next one, run `python work/fighter-sheets/local-modeller-89/fidelity_gate.py <fighter-id>` for the current fighter and require PASS. Resolve any core gaps and repeat the review after changes. See the [roster report](work/fighter-sheets/local-modeller-89/FIDELITY.md).
+**All 89 fighters, including earlier previews, require at least 9.0/10 for moveset fidelity before rounding.** Compare each fighter with its supplied moveset. Identify any missing references before review and tell the owner before deviating. Require Astra Medium review, targeted Ore input checks, a match through results and recorded gameplay. Score geometry and paint separately at 8/10 or higher. Record the scores, evidence and any missing moves in the roster report. Resolve core gaps and repeat the review before marking a fighter complete or moving to the next one.
 
-For every platform fighter, including all 89 supplied character sheets, follow the [move capture checklist](work/fighter-sheets/local-modeller-89/MOVE_LISTS.md). Use the [owner's template](work/fighter-sheets/local-modeller-89/move-template.png). Capture each implemented move in Ore, fill the corresponding image slot, link the full-resolution frames and show the completed sheet inline with the fighter's delivery. Omit alternate costumes from these sheets. Update the sheet whenever a move, model, effect or animation changes. Mark missing captures pending and unsupported slots N/A. A text-only list does not complete the move-list step.
+For every platform fighter, capture each implemented move in Ore. Give each move a labelled image slot and link its full-resolution frame. Use the owner's template when supplied. Show the completed sheet inline with the fighter's delivery. Omit alternate costumes. Update the sheet whenever a move, model, effect or animation changes. Mark missing captures pending and unsupported slots N/A. A text-only list does not complete the move-list step.
 
 ## Local Picture Maker image generation for all 2D art
 

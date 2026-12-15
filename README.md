@@ -2,29 +2,24 @@
 
 [![build](https://github.com/orehagora/Ore-Engine/actions/workflows/build.yml/badge.svg)](https://github.com/orehagora/Ore-Engine/actions/workflows/build.yml)
 
-| | |
+Ore Engine puts a game, a virtual streamer and a room in one PS1-style scene. Pick a saved preset for each, then watch the auto-player or take over with **Numpad +**. You can try it offline without connecting a channel or setting up generation tools.
+
+| Valorant · Astronaut | Tetris · Frog wizard |
 |---|---|
-| ![valorant on the stream screen](docs/screenshots/valorant.png) | ![tetris on the stream screen](docs/screenshots/tetris.png) |
-| ![smash bros on the stream screen](docs/screenshots/smash.png) | ![portal on the stream screen](docs/screenshots/portal.png) |
+| ![Astronaut playing Valorant](docs/screenshots/valorant.png) | ![Frog wizard playing Tetris](docs/screenshots/tetris.png) |
+| **Smash Bros Ultimate · Paladin** | **Portal · Robot** |
+| ![Paladin playing Smash Bros Ultimate](docs/screenshots/smash.png) | ![Robot playing Portal](docs/screenshots/portal.png) |
 
-Ore Engine turns a prompt into a stream. Type who the streamer is, what their room looks like and what game they are playing, and the engine assembles all three in a low-poly PS1 look: the game runs on a television, chat scrolls beside it, and the streamer reacts in their room.
+## Build and run on Windows
 
-- **One engine, many games.** Every mechanic exists once and is switched on per game from data, so a new game is mostly a record, not new code.
-- **Plays itself.** An auto-player drives every game by logic; a human can take over at any time. Every other seat is AI.
-- **Built for live use.** Chat, channel-point redeems and tips can feed prompts into the running stream.
-- **Editor included.** F2 opens Ore Studio: prompts, a simulator, a level editor and a code editor with live rebuild.
+Install Git, CMake 3.24 or newer and Visual Studio 2022 with **Desktop development with C++** and a Windows SDK. Clone the repository and run these commands from its root in PowerShell. The first build downloads dependencies.
 
-Windows, C++ and CMake, with Python scripts for models, sounds and data. MIT licence ([LICENSE](LICENSE)).
-
-## Build and run
-
-Run `engine/build.cmd` once to configure, then build from Git Bash in `engine/`:
-
-```
-MSYS_NO_PATHCONV=1 cmake --build build --config RelWithDebInfo -- /m:6 /nodeReuse:false
+```powershell
+.\engine\build.cmd
+& ".\scripts\Start Ore Engine.cmd"
 ```
 
-Start the engine with `scripts/Start Ore Engine.cmd`.
+Use the dropdowns below the game and streamer to try different combinations. **F2** opens Ore Studio, where you can edit levels, inspect the simulation and change the stream layout.
 
 | Key | Does |
 |---|---|
@@ -35,7 +30,7 @@ Start the engine with `scripts/Start Ore Engine.cmd`.
 | F11 | Full screen |
 | Esc | Pause menu |
 
-The picture is always drawn at 1280 x 720 and scaled to the window with black bars where needed.
+Ore scales its 1280 × 720 play view to fit the window and adds black bars where needed.
 
 ## Prompts
 
@@ -47,32 +42,15 @@ Three prompt boxes build the streamer, the room and the game. **Enter** or the s
 
 Picture guides for games, characters, levels and the room are in [library/guide/](library/guide/).
 
-## Generating new content
+## Optional content generation
 
-A saved prompt needs nothing but the engine. A prompt the library has never seen has to be made: a reference picture, a model matched to it, sounds and voices, and for a game the plan, code and checks. Ore Engine does not care what makes them. Use any image generator, modelling tool, voice tool or coding agent you like, or make them by hand; the engine only reads the finished records and assets.
+Start with the saved library. To add new content, you can create assets by hand or connect tools for planning, modelling, artwork, voices and code. The included Python scripts are one example workflow.
 
-The documents name roles, not products, and nothing in the repository says which AI fills a role. That is set per machine in `roles.json`:
+1. If a tool needs an external program, copy [local_paths.example.json](local_paths.example.json) to `local_paths.json` and fill in the paths you use. You can also use environment variables.
+2. Run `python tools/roles.py --ask` to choose tools for your machine. Review [roles.example.json](roles.example.json) for the available roles. Leave a role blank to use that program's default. Keep your local settings and credentials out of Git.
+3. Turn on **Auto Generation** above the Streamer prompt when your tools are ready. New game requests queue in the background. Follow progress under the game or in `work/auto-generation/latest.log`. Turning it off clears waiting requests and lets the active job finish.
 
-| Role | Does |
-|---|---|
-| `judge` | Directs a generation, briefs the workers and approves each phase |
-| `planner` | Writes the game plan from the matched mechanics |
-| `modeller` | Builds one model from its reference sheet |
-| `game_programmer` | Codes missing mechanics and the final integration |
-| `sound` | Dialogue, voices, music and sound effects |
-| `worker` | Research, model and interface jobs handed out by the judge |
-| `ask`, `chat` | The optional run-time helpers for unknown prompts and chat replies |
-| `picture_maker`, `picture_maker_url` | Reference pictures, HUD art and textures |
-| `local_modeller`, `local_modeller_url` | A model server on your own machine that takes over a refused model |
-| `voice_tool` | Reads alerts and voice lines aloud |
-
-The first time you work in the engine you are asked who does each job: judging, planning (which also hands out the work), modelling, coding, sound, pictures and voices. Run a generation tool in a terminal and it asks for each role in turn, showing what it found on your machine (a local picture server, a local model server, an API key, a voice folder); Enter keeps that, `-` leaves the role blank. A coding agent opening the repository without a `roles.json` asks you the same questions before it starts. Roles are independent, so you can mix: one AI to judge, another to model, a local one for pictures. A blank role means "use that program's own default". `python tools/roles.py --ask` asks again, `--detect` looks at the machine again, and plain `python tools/roles.py` shows the roles and writes them into the agent briefs in `.claude/agents/`. You can also edit `roles.json` by hand ([roles.example.json](roles.example.json) lists the names).
-
-- The scripts in `tools/` and the launchers in `scripts/` are the author's own pipeline and are wired to one particular setup. Treat them as a worked example and swap in your own.
-- Outside programs are found through environment variables or `local_paths.json`: copy [local_paths.example.json](local_paths.example.json) and fill in the ones you use. A tool that needs a missing entry says so and stops.
-- **Auto Generation** (the switch above the Streamer prompt) hands a typed game prompt to the generation pipeline in the background. Progress shows under the game view and in `work/auto-generation/latest.log`. Extra requests wait their turn; switching it off clears the queue and lets the running one finish.
-- A new game follows the [game workflow](docs/PLAN_FAST_GAMES.md): match the request to existing mechanics first, then plan, build and verify. A new game is a new record first and one new module at most.
-- Optional AI helpers for live commentary, chat replies and game-plan drafts are switches in `library/tune.json`. They are off unless you set them up, and the prepared stories in `library/streamer_stories.json` work offline.
+The [game workflow](docs/PLAN_FAST_GAMES.md) explains how a prompt is matched to existing mechanics, planned, built and checked. You can enable optional commentary and chat helpers in `library/tune.json`. Prepared stories work offline.
 
 ## Stream modes
 
@@ -82,24 +60,25 @@ Switch with the three tabs on top of the TV frame or in Ore Studio. The choice i
 - **Game playing**: the game keeps running but is locked. Game requests wait and apply when you switch back.
 - **Hud engine**: you play your own game outside Ore. The TV area is solid key green (RGB 0, 255, 0) for a colour key filter in OBS; chat, tips and the streamer and room prompts keep working. In a 1920 x 1080 window the green area covers x 45-1286 and y 45-907.
 
-## Live chat, tips and channel points
+## Optional live chat and viewer requests
 
-Open **Tips** by the chat panel, paste your StreamElements **Account ID** and **JWT token** and click **Connect**. The token needs `overlays:read` for chat and `activities:read` for subscriptions and redeems. Both are saved encrypted for your Windows user in `%LOCALAPPDATA%\OreEngine\streamelements.bin`, outside the repository; **Forget saved login** deletes them.
+Open **Tips** beside chat to connect StreamElements. Enter your Account ID and JWT token, then choose **Connect**. Use `overlays:read` for chat and `activities:read` for subscriptions and redeems. **Forget saved login** removes the saved credentials from your Windows account.
 
-Viewers request a prompt by starting a tip message with a prefix. Allow at least 167 characters in tip messages so a 150-character prompt fits.
+Choose the request types and prices that fit your channel. These examples show what a viewer can type at the start of a tip message.
 
-| Start the tip message with | Minimum tip |
-|---|---:|
-| `game_prompt:` | 100 |
-| `room_prompt:` | 10 |
-| `streamer_prompt:` | 1 |
+| Example message | Changes |
+|---|---|
+| `game_prompt: tetris` | Game on the TV |
+| `room_prompt: cosy cottage` | Streamer's surroundings |
+| `streamer_prompt: cute frog wizard` | Streamer on camera |
 
-- **Channel points.** A Twitch reward whose name contains `prompt` and one of `streamer`, `room` or `game` sends the viewer's text to that prompt box. Turn on "Require viewer to enter text" for the reward.
-- **Alerts.** Tips, redeems and subscriptions get a pop-up and are read aloud in the voice named by `tip_voice` in `library/tune.json`, falling back to the Windows voice. Include Ore Engine audio in OBS to broadcast them.
-- **Chatters.** While chat is connected, `tools/chatters.py` records chatters and their nicknames, so a streamer prompt that names a viewer can use their profile picture as the reference.
-- **Testing.** Write one line `streamer prompt|room prompt` to `engine/run/fake_tip.txt` while Ore runs to fire a fake tip and redeem.
+**Set your own minimums.** The sample build routes requests from USD tips and uses separate minimums for games, rooms and streamers. To change them, edit the three amounts in `read_stream_tip` in [tip.cpp](engine/core/tip.cpp), update the matching expectations in `tip_checks` in [ore_tests.cpp](engine/tests/ore_tests.cpp) and rebuild with `engine/build.cmd`. If you use a different currency, update the currency check and tests too. Changing your tip page alone leaves the engine's minimums in place. A tip below the minimum still triggers an alert.
 
-Requests that arrive while Ore is closed are not replayed; check the StreamElements activity feed.
+- **Channel points** can trigger requests independently of tip amounts. Include `prompt` and one of `streamer`, `room` or `game` in the Twitch reward name and require viewer text.
+- **Alerts** use `tip_voice` in `library/tune.json` or the Windows voice. Include Ore audio in your broadcast to share them.
+- **Viewer names and nicknames** are recorded by `tools/chatters.py` while chat is connected. A streamer prompt naming a viewer can use their profile picture as a reference.
+
+Allow room for the prefix plus up to 150 prompt characters. Requests received while Ore is closed are not replayed.
 
 ## Where things are
 
@@ -134,7 +113,7 @@ Requests that arrive while Ore is closed are not replayed; check the StreamEleme
 
 ## `tests/`: the checks
 
-Run these after any change; each must pass.
+Run the checks relevant to your changes from the repository root.
 
 ```
 engine/build/bin/RelWithDebInfo/ore_tests.exe
@@ -155,6 +134,10 @@ engine/build/bin/RelWithDebInfo/OreEngine.exe --sim trace engine/build/trace-bef
 engine/build/bin/RelWithDebInfo/OreEngine.exe --sim trace engine/build/trace-after "game/valorant"
 python engine/tools/trace_diff.py engine/build/trace-before engine/build/trace-after
 ```
+
+## Licensing
+
+Ore Engine uses the [MIT license](LICENSE). The [bundled fonts](assets/fonts/README.md) have separate licenses and copyright notices.
 
 ## Take care
 
