@@ -1,0 +1,801 @@
+{
+ "moulds": {
+  "seams": {
+   "rows": [
+    "..########",
+    "########..",
+    "..########",
+    "########.."
+   ],
+   "cells": 32
+  },
+  "chimney": {
+   "rows": [
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "####.#####",
+    "####.#####"
+   ],
+   "cells": 54
+  },
+  "flat_rubble": {
+   "rows": [
+    "##.#######",
+    "######.###",
+    "####.#####"
+   ],
+   "cells": 27
+  },
+  "staircase": {
+   "rows": [
+    "##........",
+    "####......",
+    "######....",
+    "########..",
+    "#########."
+   ],
+   "cells": 29
+  },
+  "bowl": {
+   "rows": [
+    "#........#",
+    "##......##",
+    "###....###",
+    "####..####"
+   ],
+   "cells": 20
+  },
+  "pillars": {
+   "rows": [
+    "..#..#..#.",
+    "..#..#..#.",
+    "..#..#..#.",
+    "..#..#..#.",
+    "..#..#..#.",
+    "..#..#..#."
+   ],
+   "cells": 18
+  }
+ },
+ "orders": [
+  {
+   "id": "1.1",
+   "n": 1,
+   "goal": "rows",
+   "mould": "flat_rubble",
+   "mirror": true,
+   "params": {
+    "n": 5,
+    "pieces": 17
+   },
+   "stars": [
+    17,
+    13,
+    8
+   ],
+   "pmin": 6,
+   "seed": 7001,
+   "embers": []
+  },
+  {
+   "id": "1.2",
+   "n": 2,
+   "goal": "rows",
+   "mould": "staircase",
+   "mirror": false,
+   "params": {
+    "n": 5,
+    "pieces": 17
+   },
+   "stars": [
+    17,
+    13,
+    8
+   ],
+   "pmin": 6,
+   "seed": 7002,
+   "embers": []
+  },
+  {
+   "id": "1.3",
+   "n": 3,
+   "goal": "embers",
+   "mould": "bowl",
+   "mirror": true,
+   "params": {
+    "e": 4,
+    "pieces": 22
+   },
+   "stars": [
+    22,
+    17,
+    11
+   ],
+   "pmin": 1,
+   "seed": 7003,
+   "embers": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "1.4",
+   "n": 4,
+   "goal": "timer",
+   "mould": "pillars",
+   "mirror": false,
+   "params": {
+    "n": 5,
+    "seconds": 45
+   },
+   "stars": [
+    45,
+    33,
+    22
+   ],
+   "pmin": 8,
+   "seed": 7004,
+   "embers": []
+  },
+  {
+   "id": "1.5",
+   "n": 5,
+   "goal": "rows",
+   "mould": "seams",
+   "mirror": true,
+   "params": {
+    "n": 7,
+    "pieces": 24
+   },
+   "stars": [
+    24,
+    18,
+    12
+   ],
+   "pmin": 10,
+   "seed": 7005,
+   "embers": []
+  },
+  {
+   "id": "2.1",
+   "n": 6,
+   "goal": "rows",
+   "mould": "staircase",
+   "mirror": false,
+   "params": {
+    "n": 7,
+    "pieces": 23
+   },
+   "stars": [
+    23,
+    19,
+    14
+   ],
+   "pmin": 11,
+   "seed": 7006,
+   "embers": []
+  },
+  {
+   "id": "2.2",
+   "n": 7,
+   "goal": "embers",
+   "mould": "bowl",
+   "mirror": true,
+   "params": {
+    "e": 5,
+    "pieces": 23
+   },
+   "stars": [
+    23,
+    17,
+    11
+   ],
+   "pmin": 2,
+   "seed": 7007,
+   "embers": [
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "2.3",
+   "n": 8,
+   "goal": "timer",
+   "mould": "pillars",
+   "mirror": false,
+   "params": {
+    "n": 7,
+    "seconds": 56
+   },
+   "stars": [
+    56,
+    42,
+    28
+   ],
+   "pmin": 13,
+   "seed": 7008,
+   "embers": []
+  },
+  {
+   "id": "2.4",
+   "n": 9,
+   "goal": "flash",
+   "mould": "seams",
+   "mirror": true,
+   "params": {
+    "k": 3,
+    "pieces": 16
+   },
+   "stars": [
+    3,
+    4,
+    5
+   ],
+   "pmin": null,
+   "seed": 7009,
+   "embers": []
+  },
+  {
+   "id": "2.5",
+   "n": 10,
+   "goal": "cold",
+   "mould": "chimney",
+   "mirror": false,
+   "params": {
+    "n": 7,
+    "cold_every": 10,
+    "pieces": 21
+   },
+   "stars": [
+    21,
+    16,
+    10
+   ],
+   "pmin": 4,
+   "seed": 7011,
+   "embers": []
+  },
+  {
+   "id": "3.1",
+   "n": 11,
+   "goal": "rows",
+   "mould": "bowl",
+   "mirror": true,
+   "params": {
+    "n": 9,
+    "pieces": 27
+   },
+   "stars": [
+    27,
+    25,
+    22
+   ],
+   "pmin": 18,
+   "seed": 7011,
+   "embers": []
+  },
+  {
+   "id": "3.2",
+   "n": 12,
+   "goal": "embers",
+   "mould": "pillars",
+   "mirror": false,
+   "params": {
+    "e": 6,
+    "pieces": 24
+   },
+   "stars": [
+    24,
+    18,
+    12
+   ],
+   "pmin": 7,
+   "seed": 7012,
+   "embers": [
+    [
+     1,
+     5
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     8
+    ],
+    [
+     3,
+     5
+    ],
+    [
+     4,
+     2
+    ],
+    [
+     4,
+     8
+    ]
+   ]
+  },
+  {
+   "id": "3.3",
+   "n": 13,
+   "goal": "timer",
+   "mould": "seams",
+   "mirror": true,
+   "params": {
+    "n": 9,
+    "seconds": 63
+   },
+   "stars": [
+    63,
+    47,
+    31
+   ],
+   "pmin": 15,
+   "seed": 7013,
+   "embers": []
+  },
+  {
+   "id": "3.4",
+   "n": 14,
+   "goal": "flash",
+   "mould": "chimney",
+   "mirror": false,
+   "params": {
+    "k": 4,
+    "pieces": 18
+   },
+   "stars": [
+    4,
+    5,
+    6
+   ],
+   "pmin": null,
+   "seed": 7014,
+   "embers": []
+  },
+  {
+   "id": "3.5",
+   "n": 15,
+   "goal": "cold",
+   "mould": "flat_rubble",
+   "mirror": true,
+   "params": {
+    "n": 9,
+    "cold_every": 9,
+    "pieces": 27
+   },
+   "stars": [
+    27,
+    22,
+    17
+   ],
+   "pmin": 14,
+   "seed": 7015,
+   "embers": []
+  },
+  {
+   "id": "4.1",
+   "n": 16,
+   "goal": "rows",
+   "mould": "pillars",
+   "mirror": false,
+   "params": {
+    "n": 11,
+    "pieces": 31
+   },
+   "stars": [
+    31,
+    30,
+    28
+   ],
+   "pmin": 23,
+   "seed": 7016,
+   "embers": []
+  },
+  {
+   "id": "4.2",
+   "n": 17,
+   "goal": "embers",
+   "mould": "seams",
+   "mirror": true,
+   "params": {
+    "e": 7,
+    "pieces": 25
+   },
+   "stars": [
+    25,
+    19,
+    12
+   ],
+   "pmin": 2,
+   "seed": 7017,
+   "embers": [
+    [
+     1,
+     2
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     4
+    ],
+    [
+     2,
+     6
+    ]
+   ]
+  },
+  {
+   "id": "4.3",
+   "n": 18,
+   "goal": "timer",
+   "mould": "chimney",
+   "mirror": false,
+   "params": {
+    "n": 11,
+    "seconds": 66
+   },
+   "stars": [
+    66,
+    49,
+    33
+   ],
+   "pmin": 14,
+   "seed": 7018,
+   "embers": []
+  },
+  {
+   "id": "4.4",
+   "n": 19,
+   "goal": "flash",
+   "mould": "flat_rubble",
+   "mirror": true,
+   "params": {
+    "k": 4,
+    "pieces": 20
+   },
+   "stars": [
+    4,
+    5,
+    6
+   ],
+   "pmin": null,
+   "seed": 7019,
+   "embers": []
+  },
+  {
+   "id": "4.5",
+   "n": 20,
+   "goal": "cold",
+   "mould": "staircase",
+   "mirror": false,
+   "params": {
+    "n": 11,
+    "cold_every": 8,
+    "pieces": 33
+   },
+   "stars": [
+    33,
+    27,
+    20
+   ],
+   "pmin": 16,
+   "seed": 7020,
+   "embers": []
+  },
+  {
+   "id": "5.1",
+   "n": 21,
+   "goal": "rows",
+   "mould": "seams",
+   "mirror": true,
+   "params": {
+    "n": 13,
+    "pieces": 34
+   },
+   "stars": [
+    34,
+    32,
+    30
+   ],
+   "pmin": 25,
+   "seed": 7021,
+   "embers": []
+  },
+  {
+   "id": "5.2",
+   "n": 22,
+   "goal": "embers",
+   "mould": "chimney",
+   "mirror": false,
+   "params": {
+    "e": 8,
+    "pieces": 27
+   },
+   "stars": [
+    27,
+    20,
+    13
+   ],
+   "pmin": 1,
+   "seed": 7022,
+   "embers": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     7
+    ]
+   ]
+  },
+  {
+   "id": "5.3",
+   "n": 23,
+   "goal": "timer",
+   "mould": "flat_rubble",
+   "mirror": true,
+   "params": {
+    "n": 13,
+    "seconds": 65
+   },
+   "stars": [
+    65,
+    48,
+    32
+   ],
+   "pmin": 26,
+   "seed": 7023,
+   "embers": []
+  },
+  {
+   "id": "5.4",
+   "n": 24,
+   "goal": "flash",
+   "mould": "staircase",
+   "mirror": false,
+   "params": {
+    "k": 5,
+    "pieces": 22
+   },
+   "stars": [
+    5,
+    6,
+    7
+   ],
+   "pmin": null,
+   "seed": 7024,
+   "embers": []
+  },
+  {
+   "id": "5.5",
+   "n": 25,
+   "goal": "cold",
+   "mould": "bowl",
+   "mirror": true,
+   "params": {
+    "n": 13,
+    "cold_every": 7,
+    "pieces": 39
+   },
+   "stars": [
+    39,
+    33,
+    26
+   ],
+   "pmin": 21,
+   "seed": 7025,
+   "embers": []
+  },
+  {
+   "id": "6.1",
+   "n": 26,
+   "goal": "rows",
+   "mould": "chimney",
+   "mirror": false,
+   "params": {
+    "n": 15,
+    "pieces": 36
+   },
+   "stars": [
+    36,
+    33,
+    29
+   ],
+   "pmin": 24,
+   "seed": 7037,
+   "embers": []
+  },
+  {
+   "id": "6.2",
+   "n": 27,
+   "goal": "embers",
+   "mould": "flat_rubble",
+   "mirror": true,
+   "params": {
+    "e": 9,
+    "pieces": 28
+   },
+   "stars": [
+    28,
+    21,
+    14
+   ],
+   "pmin": 1,
+   "seed": 7027,
+   "embers": [
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     3
+    ],
+    [
+     1,
+     6
+    ],
+    [
+     1,
+     8
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     2
+    ],
+    [
+     2,
+     5
+    ],
+    [
+     2,
+     7
+    ],
+    [
+     2,
+     9
+    ]
+   ]
+  },
+  {
+   "id": "6.3",
+   "n": 28,
+   "goal": "timer",
+   "mould": "staircase",
+   "mirror": false,
+   "params": {
+    "n": 15,
+    "seconds": 60
+   },
+   "stars": [
+    60,
+    49,
+    38
+   ],
+   "pmin": 31,
+   "seed": 7028,
+   "embers": []
+  },
+  {
+   "id": "6.4",
+   "n": 29,
+   "goal": "flash",
+   "mould": "bowl",
+   "mirror": true,
+   "params": {
+    "k": 5,
+    "pieces": 24
+   },
+   "stars": [
+    5,
+    6,
+    7
+   ],
+   "pmin": null,
+   "seed": 7029,
+   "embers": []
+  },
+  {
+   "id": "6.5",
+   "n": 30,
+   "goal": "cold",
+   "mould": "pillars",
+   "mirror": false,
+   "params": {
+    "n": 15,
+    "cold_every": 6,
+    "pieces": 45
+   },
+   "stars": [
+    45,
+    37,
+    29
+   ],
+   "pmin": 24,
+   "seed": 7030,
+   "embers": []
+  }
+ ]
+}

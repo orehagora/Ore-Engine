@@ -1,0 +1,101 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "flux3-image-klein-base-int8-convrot.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_4b_int8_convrot.safetensors",
+      "type": "flux3",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "Make {fighter} in a PS1 style as if in my platform fighter game. Create the splash image for character select. Tight head-and-shoulders three-quarter portrait of the specified fighter rendered as a 1997 PlayStation 1 low-poly 3D character model. The expressive face and recognizable silhouette dominate the landscape rectangle. Use visibly angular contours, simple polygonal volumes with soft smoothly interpolated vertex shading across them, soft frontal fill under the brow, clearly readable eyes and facial features, low-resolution painted textures and subtle pixel dithering. Use the character's signature colors, proportions and costume. Matte surfaces, readable depth on the near cheek and nose, soft shadow transitions. Rich cobalt and indigo arcade backdrop with bold diagonal blue bands reaches every edge. Keep features recognizable at a tiny roster size. No border, captions or lettering except canonical costume emblems; Ore overlays the name."
+    }
+  },
+  "5": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "clip": [
+        "2",
+        0
+      ],
+      "text": "caption, lower third, nameplate, text overlay, interface, watermark, poster lettering, title card, wordmark"
+    }
+  },
+  "6": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 640,
+      "height": 400,
+      "batch_size": 1
+    }
+  },
+  "7": {
+    "class_type": "KSampler",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "positive": [
+        "4",
+        0
+      ],
+      "negative": [
+        "5",
+        0
+      ],
+      "latent_image": [
+        "6",
+        0
+      ],
+      "seed": 306041,
+      "steps": 30,
+      "cfg": 3.5,
+      "sampler_name": "euler",
+      "scheduler": "simple",
+      "denoise": 1.0
+    }
+  },
+  "8": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "7",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "8",
+        0
+      ],
+      "filename_prefix": "Ore_Fighter_Splash"
+    }
+  }
+}
