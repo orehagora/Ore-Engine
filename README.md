@@ -4,10 +4,9 @@
 
 Ore Engine puts a game, a virtual streamer and a room in one PS1-style scene. Pick a saved preset for each, then watch the auto-player or take over with **Numpad +**. You can try it offline without connecting a channel or setting up generation tools.
 
-| Valorant · Astronaut | Tetris · Frog wizard |
-|---|---|
+
 | ![Astronaut playing Valorant](docs/screenshots/valorant.png) | ![Frog wizard playing Tetris](docs/screenshots/tetris.png) |
-| **Smash Bros Ultimate · Paladin** | **Portal · Robot** |
+
 | ![Paladin playing Smash Bros Ultimate](docs/screenshots/smash.png) | ![Robot playing Portal](docs/screenshots/portal.png) |
 
 ## Build and run on Windows
