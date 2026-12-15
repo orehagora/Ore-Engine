@@ -32,7 +32,7 @@ class PlannerQueueTest(unittest.TestCase):
             root = Path(directory)
             for folder in ("library", "tools", "work/auto-generation"):
                 (root / folder).mkdir(parents=True)
-            (root / "tools/ore_fable.py").write_bytes(LAUNCHER.encode())
+            (root / "tools/ore_judge.py").write_bytes(LAUNCHER.encode())
             subprocess.run([SHELL, "--data", root, "--selftest", "planner-queue"],
                            check=True, timeout=30)
 

@@ -49,16 +49,16 @@ Started 10 Dec 2026 09:24.
 
 | Job | Phase | Owner | Input | Output | Done when | Status |
 |---|---|---|---|---|---|---|
-| A1 pre plan | 1 | ore-sonnet | title, output `level` | `celeste_preplan.md` | Title, main mode, run length with source | COMPLETE: approved with gaps 09:33 (8.5 h quoted from search summaries; chapter time and room counts Unknown) |
-| A2 rules research | 2 | ore-sonnet | output `missing`, key | `celeste_research.md` | Every number the mechanics need, each with a source; unknowns marked |IN PROGRESS (celeste-91210) |
-| A3 appeal research and fun monitor | 2-5 | ore-sonnet | output `fun`, guide book | `celeste_fun.md`, `celeste_guide_score.md` | Planning and Stitching score |IN PROGRESS (celeste-91210) |
+| A1 pre plan | 1 | ore-planner | title, output `level` | `celeste_preplan.md` | Title, main mode, run length with source | COMPLETE: approved with gaps 09:33 (8.5 h quoted from search summaries; chapter time and room counts Unknown) |
+| A2 rules research | 2 | ore-planner | output `missing`, key | `celeste_research.md` | Every number the mechanics need, each with a source; unknowns marked |IN PROGRESS (celeste-91210) |
+| A3 appeal research and fun monitor | 2-5 | ore-planner | output `fun`, guide book | `celeste_fun.md`, `celeste_guide_score.md` | Planning and Stitching score |IN PROGRESS (celeste-91210) |
 | C0 remaining mechanics (early coding continued) | 4, started early | ore-game-programmer | early report | dream blocks, grip-meter climbing, per-room respawn with room camera cuts, in `engine/game/*` | `climb_checks` passes with on and off lines; shared regressions pass |IN PROGRESS (celeste-91210) |
-| A4 build brief | 3 | ore-sonnet | A2, A3, output, code | `celeste_brief.md` | Feature switch table, chapter and room list with gaps, HUD, cues, cast, achievements, cut-down | |
-| P1 screens | 4 | ore-codex | output `screens` | `assets/games/celeste/ui/` | Judge 8/10 each | |
-| L1 chapter sheets | 4 | ore-codex | brief chapter list | `work/celeste/sheets/` | 10 sheets, Judge 8/10 | |
+| A4 build brief | 3 | ore-planner | A2, A3, output, code | `celeste_brief.md` | Feature switch table, chapter and room list with gaps, HUD, cues, cast, achievements, cut-down | |
+| P1 screens | 4 | ore-picture | output `screens` | `assets/games/celeste/ui/` | Judge 8/10 each | |
+| L1 chapter sheets | 4 | ore-picture | brief chapter list | `work/celeste/sheets/` | 10 sheets, Judge 8/10 | |
 | L2 room traces | 4 | AI workers | L1 sheets, room record format from C0 | chapter records | Every room traced, gap table, validated | |
-| T1 textures | 4 | ore-codex | output texture prompts | `assets/games/celeste/tex/` | Judge 8/10 | |
-| M1 models | 4 | ore-codex (reference), ore-opus | brief asset matches | `assets/games/celeste/` | Judge 8/10 on the Ore view | |
+| T1 textures | 4 | ore-picture | output texture prompts | `assets/games/celeste/tex/` | Judge 8/10 | |
+| M1 models | 4 | ore-picture (reference), ore-modeller | brief asset matches | `assets/games/celeste/` | Judge 8/10 on the Ore view | |
 | S1 sound | 4 | ore-sound | output `sound` | `assets/sounds/celeste/`, `sounds.json` | Measured against the cue sheet | |
 | C2 stitch + F1 fun and clean up | 5-6 | ore-game-programmer | all of the above | The playable game | Gates, captures, auto-player through all chapters | |
 

@@ -264,7 +264,7 @@ _creature_checks
 - [ported] "the creature motion script names no creature" -> game/sim.cpp creature_motion (the script is game/motion.cpp)
 - [ported] "no saved walking sim has an enemy in it" -> tests/ore_tests.cpp creature_and_answer_checks
 - [ported] "an AI answer adding an enemy to the walking sim loses it; a critter stays" -> tests/ore_tests.cpp creature_and_answer_checks
-- [ported] "the AI's game vocabulary offers critters and no enemies" -> tests/ore_tests.cpp creature_and_answer_checks (runs tools/claude_ask.py, as Godot does)
+- [ported] "the AI's game vocabulary offers critters and no enemies" -> tests/ore_tests.cpp creature_and_answer_checks (runs tools/ai_ask.py, as Godot does)
 
 _sandbox_checks
 - [difference] "the owner's \"minecraft\" prompt is a block sandbox (still the desk's record)" -> tests/ore_tests.cpp "\"minecraft\" still loads the saved block sandbox unchanged": the "by": "desk" mark is not checked
@@ -286,7 +286,7 @@ _sandbox_checks
 - [ported] "after five minutes it has a pick, dug stone, placed blocks ..." -> game/sandbox_checks.cpp stream_sandbox
 - [ported] "a game answer's genre and block colours are cleaned; unknown block names are dropped" -> tests/ore_tests.cpp creature_and_answer_checks
 - [ported] "an AI answer choosing the block sandbox builds one ..." -> tests/ore_tests.cpp creature_and_answer_checks
-- [ported] "the AI is offered the genre choice, the sandbox biomes and the block names" -> tests/ore_tests.cpp creature_and_answer_checks (runs tools/claude_ask.py)
+- [ported] "the AI is offered the genre choice, the sandbox biomes and the block names" -> tests/ore_tests.cpp creature_and_answer_checks (runs tools/ai_ask.py)
 
 _talk_checks
 - [ported] "a chat message typed mid-sentence is read only after that sentence ends" -> tests/ore_tests.cpp talk_checks
@@ -323,7 +323,7 @@ _keyword_checks
 - [ported] "20 mixed keyword prompts: deterministic, no ask, no saved preset" -> tests/ore_tests.cpp keyword_checks
 
 _ask_checks
-- [ported] "the Ask Claude switch is OFF by default" -> tests/ore_tests.cpp claude_checks
+- [ported] "the Ask AI switch is OFF by default" -> tests/ore_tests.cpp claude_checks
 - [ported] "OFF: no call, even with the stream as the current scene" -> tests/ore_tests.cpp "OFF: no call, even in a real play"
 - [difference] "ON is remembered in tune.json and says plainly when no key is set" -> tests/ore_tests.cpp "ON is remembered in tune.json": the no-key text (drawn by shell/main.cpp) is not checked
 - [ported] "ON, but not a real play ...: no call, no live marker for the helper" -> tests/ore_tests.cpp claude_checks
@@ -681,7 +681,7 @@ Stage 5b (2026-11-27): the prompt lists, the record editor and the prompt simula
   `found` (each dictionary phrase and the meaning it took); `Lib::_closest` can return its score (`hits`). Nothing else
   in their results changed (ore_tests and parity unchanged).
 - [new] Shared with the box -> core/explain.cpp `Lib::status_text` / `Lib::would_ask`, now what core/boxes.cpp
-  `Boxes::apply` calls (the status line and the ask-Claude test were inline there; same text, same rule).
+  `Boxes::apply` calls (the status line and the ask-AI test were inline there; same text, same rule).
 - [new] Prompt simulator -> core/explain.cpp `Lib::explain(area, prompt)`: `resolve` run dry, then why: exact record or
   not; streamer: the base, the body, each word (its phrase and meaning, "not understood", filler, colour, a part word),
   a word with several meanings and the one chosen, parts swapped in and colours per part; game: each genre word and its

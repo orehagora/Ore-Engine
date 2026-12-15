@@ -17,7 +17,7 @@ Portal 2's voiced lines use compact timed subtitles. Each cue shows up to three 
 3. Edit spoken text in `dialogue.tsv` and read directions in `dialogue_performance.json`. Render with Voice Tool from PowerShell at the workspace root.
 
    ```powershell
-   & $VELVETVOICE_DIR/venv/Scripts/python.exe -B tools/portal2/render_dialogue.py
+   & $VOICE_TOOL_DIR/venv/Scripts/python.exe -B tools/portal2/render_dialogue.py
    ```
 
    The renderer saves synthetic cast references, candidate WAVs and the sample-measured `render-manifest.json`

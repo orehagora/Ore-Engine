@@ -8,7 +8,7 @@ from uuid import uuid4
 import numpy as np
 from PIL import Image
 
-from ore_flux import generate as render_flux
+from ore_picture import generate as render_flux
 
 ROOT = Path(__file__).resolve().parents[1]
 

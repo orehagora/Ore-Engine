@@ -1,7 +1,6 @@
 ---
-name: ore-opus
+name: ore-modeller
 description: Builds and verifies one standalone Ore model from its neutral reference sheet.
-model: claude-opus-5-5
 omitClaudeMd: true
 ---
 

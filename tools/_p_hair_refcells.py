@@ -4,7 +4,7 @@ answers (rewrite), like tools/pregen_refs.py, plus an explicit "original, not re
 python tools/_p_hair_refcells.py "prompt 1" "prompt 2" ..."""
 import json, os, shutil, subprocess, sys
 from PIL import Image
-from ore_flux import generate
+from ore_picture import generate
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pregen_refs import slug, desc, REFS  # noqa: E402
 CELLS = os.path.join(REFS, "cells")

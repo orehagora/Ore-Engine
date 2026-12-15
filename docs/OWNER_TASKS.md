@@ -9,7 +9,7 @@ Updated 14 Dec 2026. Three parts: things only you can do, things left out becaus
 - [ ] **Play the walking sim by hand** (mouse look, `+` to free the mouse).
 - [ ] **Approve or reject new models** when I send a wanted list (dragon, bed, woolly animal, underworld creatures).
 - [ ] **Tallerman:** add `"angered_by": ["hit", "looked_at"],` to `tallerman` if wanted.
-- [ ] **Decide on the open pieces:** keyword engine for the room box (the streamer and game boxes are done); the open gear requests (`python tools/gear_requests.py`); live commentary (runs only with Ask Claude on, `tools/claude_talk.py`).
+- [ ] **Decide on the open pieces:** keyword engine for the room box (the streamer and game boxes are done); the open gear requests (`python tools/gear_requests.py`); live commentary (runs only with Ask AI on, `tools/ai_talk.py`).
 
 ## B. Left out because it copies one game: you would do these yourself
 

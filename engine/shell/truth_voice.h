@@ -21,9 +21,9 @@ public:
   void start() {
     if (server_) return;
     const auto script = res_path("res://tools/voice_server.py");
-    const char* env = std::getenv("VELVETVOICE_DIR");
+    const char* env = std::getenv("VOICE_TOOL_DIR");
     const Json paths = Json::parse(read_text(res_path("res://local_paths.json")), nullptr, false);
-    const std::string velvet = env ? env : paths.is_object() ? paths.value("VELVETVOICE_DIR", std::string()) : std::string();
+    const std::string velvet = env ? env : paths.is_object() ? paths.value("VOICE_TOOL_DIR", std::string()) : std::string();
     const std::string python = velvet.empty() ? "pythonw" : velvet + "/venv/Scripts/pythonw.exe";
     const char* args[] = {python.c_str(), script.c_str(), nullptr};
     server_ = SDL_CreateProcess(args, false);

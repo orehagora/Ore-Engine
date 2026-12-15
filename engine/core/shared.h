@@ -61,7 +61,7 @@ struct ShmHeader {
   uint32_t cmd;             // ShellCommand, one slot
   uint32_t cmd_seq;         // shell bumps it to issue a new command
   uint32_t cmd_done;        // the worker sets it to cmd_seq once that command is handled
-  char cmd_text[1024];      // state file path for save; "<area>\n<prompt>" for set-prompt ("ask\non|off": the Ask Claude switch)
+  char cmd_text[1024];      // state file path for save; "<area>\n<prompt>" for set-prompt ("ask\non|off": the Ask AI switch)
   char status[384];         // written by the worker every frame
   ShmPrompt prompts[2];     // written by the worker every frame
   char screen_status[1024]; // the stream's one status line (_status) as this worker last set it

@@ -3,7 +3,7 @@ python tools/_p_refs.py NN "desc 1" ... "desc 6"   -> library/pregen/judge/parts
 python tools/_p_refs.py --cut NN                     (only cut an existing image into cells)"""
 import json, os, subprocess, sys
 from PIL import Image
-from ore_flux import generate
+from ore_picture import generate
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 JUDGE = os.path.join(ROOT, "library", "pregen", "judge")
 CELLS = os.path.join(JUDGE, "p_cells")

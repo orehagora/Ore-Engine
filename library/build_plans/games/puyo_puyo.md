@@ -40,14 +40,14 @@ Started 9 Dec 2026 13:55. An earlier run the same day was stopped by the owner a
 
 | Job | Phase | Owner | Input | Output | Done when | Status |
 |---|---|---|---|---|---|---|
-| A1 pre plan | 1 | ore-sonnet | title, output `level` | `puyo_puyo_preplan.md` | Title, main mode, run length with source | COMPLETE: approved with gap (no source for the arcade ladder time; planning uses 5 min x 8 bouts = 40 min, an assumption) |
-| A2 rules research | 2 | ore-sonnet | output `missing`, key `_missing_mechanics` | `puyo_puyo_research.md` | Every number the new mechanics need, each with a source; unknowns marked | COMPLETE with accepted gap: accuracy 90, detail 78 after one revision |
-| A3 appeal research and fun monitor | 2-5 | ore-sonnet | output `fun`, guide book | Fun mechanics list and Guide book score in this file | Planning score and Stitching score at 80%, no unfixed no in B | COMPLETE: Planning 99.0 %, Stitching 82.9 % |
-| A4 build brief | 3 | ore-sonnet | A2, output | `puyo_puyo_brief.md` | Exact rules, tables, AI per opponent, ladder, HUD boxes, cue binding | COMPLETE: approved after revision 1; fun score 99.0 % |
+| A1 pre plan | 1 | ore-planner | title, output `level` | `puyo_puyo_preplan.md` | Title, main mode, run length with source | COMPLETE: approved with gap (no source for the arcade ladder time; planning uses 5 min x 8 bouts = 40 min, an assumption) |
+| A2 rules research | 2 | ore-planner | output `missing`, key `_missing_mechanics` | `puyo_puyo_research.md` | Every number the new mechanics need, each with a source; unknowns marked | COMPLETE with accepted gap: accuracy 90, detail 78 after one revision |
+| A3 appeal research and fun monitor | 2-5 | ore-planner | output `fun`, guide book | Fun mechanics list and Guide book score in this file | Planning score and Stitching score at 80%, no unfixed no in B | COMPLETE: Planning 99.0 %, Stitching 82.9 % |
+| A4 build brief | 3 | ore-planner | A2, output | `puyo_puyo_brief.md` | Exact rules, tables, AI per opponent, ladder, HUD boxes, cue binding | COMPLETE: approved after revision 1; fun score 99.0 % |
 | C1 mechanics | 4 | ore-game-programmer | brief | `engine/game/gridboard*`, the game record, checks | `--sim grid_board_checks` passes with a line per mechanic | COMPLETE: RESULT PASS, 41 puyo lines, rerun by Judge |
-| M1 blob model | 4 | ore-codex (reference), ore-opus | output `assets.models` | `assets/games/puyo_puyo/match/` | Judge 8/10 on the Ore view | COMPLETE: 8/10 |
-| P1 screens | 4 | ore-codex | output `screens`, brief HUD additions | `menu.png`, `hud.png`, `game_over.png`, `boxes.json` | Judge 8/10 each | COMPLETE: menu 9, hud 9 and game_over 9 as raws; boxes.json is C2's |
-| P2 textures and portraits | 4 | ore-codex | output `texture_sheets`, character prompts | 6 sheets, 8 portraits | Judge 8/10 | COMPLETE: textures 9, portraits 8 |
+| M1 blob model | 4 | ore-picture (reference), ore-modeller | output `assets.models` | `assets/games/puyo_puyo/match/` | Judge 8/10 on the Ore view | COMPLETE: 8/10 |
+| P1 screens | 4 | ore-picture | output `screens`, brief HUD additions | `menu.png`, `hud.png`, `game_over.png`, `boxes.json` | Judge 8/10 each | COMPLETE: menu 9, hud 9 and game_over 9 as raws; boxes.json is C2's |
+| P2 textures and portraits | 4 | ore-picture | output `texture_sheets`, character prompts | 6 sheets, 8 portraits | Judge 8/10 | COMPLETE: textures 9, portraits 8 |
 | S1 sound | 4 | ore-sound | output `sound` | `assets/sounds/puyo_puyo/`, `sounds.json` | Measured against the cue sheet | COMPLETE: measured pass, ear check pending |
 | C2 stitch + F1 fun and clean up | 5-6 | ore-game-programmer | all of the above, Fun mechanics list | The playable game | Gates, captures, auto-player ladder run | COMPLETE: 8.5/10, gates rerun by Judge, fun score 82.9 % |
 

@@ -2,7 +2,7 @@
 
 Author and review every new game at 640 × 480 (4:3). Check fixed-camera framing, aiming, HUD margins, menus and pointer hit areas in the embedded and game-only views. Fit the 4:3 scene on widescreen and measure text on the UI layer.
 
-**Ore research pack first.** `python tools/ore_rag.py "<prompt>"` retrieves what we already know: the 446 game breakdowns, the per-title mechanic lists, rosters, areas, play times, achievement plans, answer keys, passed matches, built Ore games and every researched mechanic (about 21,600: the catalogue, library/mechanic_needs games, new ids and as-built atoms) with its status, code location and the games that use it. `tools/ore_fable.py` puts the pack in front of every game prompt and the `UserPromptSubmit` hook adds it to chat `game_prompt:` messages. Read it before Ore Matcher's output, reuse the mechanics it lists, and pass it to the blind matcher (`--blind` drops the title's own key and passed match). The index rebuilds itself when a source file changes.
+**Ore research pack first.** `python tools/ore_rag.py "<prompt>"` retrieves what we already know: the 446 game breakdowns, the per-title mechanic lists, rosters, areas, play times, achievement plans, answer keys, passed matches, built Ore games and every researched mechanic (about 21,600: the catalogue, library/mechanic_needs games, new ids and as-built atoms) with its status, code location and the games that use it. `tools/ore_judge.py` puts the pack in front of every game prompt and the `UserPromptSubmit` hook adds it to chat `game_prompt:` messages. Read it before Ore Matcher's output, reuse the mechanics it lists, and pass it to the blind matcher (`--blind` drops the title's own key and passed match). The index rebuilds itself when a source file changes.
 
 Every new game starts with the [matching workflow](../../../docs/PLAN_FAST_GAMES.md#the-matching-workflow-comes-first-owner-14-dec-2026): Ore Matcher (tools/ore_matcher/) routes the prompt as known or unseen, then answer key, blind match, score 100 (fun 80); only the passed output is built and retrained into Ore Matcher. Score a match with `python library/matching/score.py <title>`.
 
@@ -20,7 +20,7 @@ Then follow [game prompt intake](../../../docs/PLAN_FAST_GAMES.md#game-prompt-in
   layouts: `python tools/level_layout.py render|check <layout.json>`, then `python tools/layout_to_level.py
   <layout.json>` for the record keys.
 - **Modelling, HUD, Coding, Animation:** build exactly what the plan gives. Code the missing mechanics, model from the
-  plan's reference sheets, make HUD art with Picture Maker (the ore-codex agent,
+  plan's reference sheets, make HUD art with Picture Maker (the ore-picture agent,
   [AGENTS.md](../../../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art)), and generate animation rigs in parallel
   with the models. Before coding, read `engine/judging/API_SHEET.md` (`python tools/api_sheet.py` rewrites it).
 - **Stitching:** link animations to models, HUD buttons to actions, mechanics and AI to characters, levels and the
@@ -70,7 +70,7 @@ Choose from [fixed levels, procedural levels, finite open worlds, infinite proce
   (low ground). Each has its own trees, props and notables.
 - **The walking sim is calm: no enemies, chill relaxing vibes** (owner, 25 Nov 2026). One rule, `engine/core/library.cpp`
   `calm`: a `"genre": "Walking sim"` record never holds an `enemy`-kind model. It runs on the AI's adds and borrowed
-  biomes (`from_claude`) and on every loaded record; the template tool refuses enemies, and `tools/claude_ask.py`
+  biomes (`from_claude`) and on every loaded record; the template tool refuses enemies, and `tools/ai_ask.py`
   offers CRITTERS instead of ENEMIES and tells the AI a scary theme keeps its places and mood, not its creatures.
   Harmless wildlife is kind `critter` (bird, fish, snow_slider; the files stay in `assets/enemies`); it is allowed and
   wanders gently, never towards the player (motion-sound-voice.md "Creature animation categories"). Mood: `intensity`
@@ -457,7 +457,7 @@ menu inside it as outside. The game's own HUD stays.
   A mechanic joins a base's `has` only once it plays there with the auto-player; `OreEngine.exe --sim checks` loads
   one game of each kind built from the genre words and lets the auto-player walk 4 s with no stuck wait.
 - **The AI is asked only for a word that is no genre, game name or mechanic** (`unknown`). Contract for
-  `tools/claude_ask.py`: system text = the genre words and mechanic ids with names; the answer is ONE of
+  `tools/ai_ask.py`: system text = the genre words and mechanic ids with names; the answer is ONE of
   `{"means": "<genre word>"}`, `{"mechanics": ["<id>", ...]}` (at most 8), or
   `{"new": {"id": "kebab-case", "name": "plain words", "group": "<existing group or empty>", "notes": "one line"}}`.
   `Mech::learn(word, answer)` refuses anything else, learns (a) into words_learned.json `"genres"`, and for (b)

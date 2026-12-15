@@ -44,20 +44,22 @@ Picture guides for games, characters, levels and the room are in [library/guide/
 
 A saved prompt needs nothing but the engine. A prompt the library has never seen has to be made: a reference picture, a model matched to it, sounds and voices, and for a game the plan, code and checks. Ore Engine does not care what makes them. Use any image generator, modelling tool, voice tool or coding agent you like, or make them by hand; the engine only reads the finished records and assets.
 
-The documents name roles, not products. Put whatever you like behind each one:
+The documents name roles, not products, and nothing in the repository says which AI fills a role. That is set per machine in `roles.json`:
 
-| Role | Does | Set yours in |
-|---|---|---|
-| Judge | Directs a generation, briefs the workers and approves each phase | `.claude/agents/ore-fable.md` |
-| Planner | Writes the game plan from the matched mechanics | `.claude/agents/ore-sonnet.md` |
-| Modeller | Builds one model from its reference sheet | `.claude/agents/ore-opus.md` |
-| Local Modeller | Takes over a model the Modeller could not finish | `tools/ore_model_fallback.py` |
-| Picture Maker | Makes reference pictures, HUD art and textures | `.claude/agents/ore-codex.md` |
-| Game programmer | Codes missing mechanics and the final integration | `.claude/agents/ore-game-programmer.md` |
-| Sound | Dialogue, voices, music and sound effects | `.claude/agents/ore-sound.md` |
-| Voice Tool | Reads alerts and voice lines aloud | `tip_voice` in `library/tune.json` |
+| Role | Does |
+|---|---|
+| `judge` | Directs a generation, briefs the workers and approves each phase |
+| `planner` | Writes the game plan from the matched mechanics |
+| `modeller` | Builds one model from its reference sheet |
+| `game_programmer` | Codes missing mechanics and the final integration |
+| `sound` | Dialogue, voices, music and sound effects |
+| `worker` | Research, model and interface jobs handed out by the judge |
+| `ask`, `chat` | The optional run-time helpers for unknown prompts and chat replies |
+| `picture_maker`, `picture_maker_url` | Reference pictures, HUD art and textures |
+| `local_modeller`, `local_modeller_url` | A model server on your own machine that takes over a refused model |
+| `voice_tool` | Reads alerts and voice lines aloud |
 
-Each agent file is a short brief with a `model:` line; change the model, or replace the brief with a call to your own tool. The file names are only labels.
+You do not have to write the file. The first time a generation tool runs, it looks at what is installed and running on your machine (a local picture server, a local model server, an API key, a voice folder), fills `roles.json` and prints what it chose. A blank role means "use that program's own default", so the agents simply run on whatever model your coding agent is using. Run `python tools/roles.py` to see the roles and write them into the agent briefs in `.claude/agents/`, `python tools/roles.py --detect` to look again, or edit `roles.json` by hand ([roles.example.json](roles.example.json) lists the names).
 
 - The scripts in `tools/` and the launchers in `scripts/` are the author's own pipeline and are wired to one particular setup. Treat them as a worked example and swap in your own.
 - Outside programs are found through environment variables or `local_paths.json`: copy [local_paths.example.json](local_paths.example.json) and fill in the ones you use. A tool that needs a missing entry says so and stops.

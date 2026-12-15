@@ -12,14 +12,18 @@ from PIL import Image
 import requests
 import trimesh
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from roles import role
+
 from contour_mesh import reference_map
 from prop_sections import FORMAT, GUIDE, convert, arr, pt, entry
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUTPUT = ROOT / "work/local-ai/outputs/props"
-MODELS = {"mellum": "mellum2.1-12b-a2.5b-instruct"}
-API = "http://127.0.0.1:1234"
+MODELS = {"mellum": role("local_modeller")}
+API = role("local_modeller_url") or "http://127.0.0.1:1234"
 FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 # A revision may move, resize or recolor an existing contour without regenerating its geometry.

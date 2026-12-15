@@ -41,7 +41,7 @@ These are public on-stream styles, used only to decide which archetype suits a c
                    "queued": [...], "handback": [...]}}
 ```
 
-Writing lines: 4 to 9 words a sentence, numbers as words, no brackets, no capitals for shouting, nothing that names a real game, person or brand. Lines must work in ANY game (they are reused for every prompt), so talk about the moment, the chat and the streamer, never a specific level. The engine only plays lines already rendered, so render a personality's lines before its first stream: `$VELVETVOICE_DIR/venv/Scripts/python tools/voice_server.py --persona <id> --once`.
+Writing lines: 4 to 9 words a sentence, numbers as words, no brackets, no capitals for shouting, nothing that names a real game, person or brand. Lines must work in ANY game (they are reused for every prompt), so talk about the moment, the chat and the streamer, never a specific level. The engine only plays lines already rendered, so render a personality's lines before its first stream: `$VOICE_TOOL_DIR/venv/Scripts/python tools/voice_server.py --persona <id> --once`.
 
 ## One continuous story (`library/stories.json`, `engine/core/stream.cpp` `Stream::_talk`)
 
@@ -94,10 +94,10 @@ Exception: when a first-try win is the honest outcome for that game. Either the 
 ## Voice: always the owner's voice, live
 
 - **The voice is OFF by default for now** (owner, 25 Nov 2026): the streamer says nothing until the voice switch `Sfx::voice` (`engine/core/sfx.h`) is set to `true` (fixes.md, 25 Nov 2026). Everything below describes the voice when it is on.
-- The voice is the owner's own, cloned by Voice Tool from the owner's recording `$VELVETVOICE_DIR/voices/truth-voice.wav`, never another person's and never an imitation. `tools/voice_server.py` renders the lines into `assets/voice/`. Ore Engine never starts or asks the voice server: it plays only lines already rendered.
+- The voice is the owner's own, cloned by Voice Tool from the owner's recording `$VOICE_TOOL_DIR/voices/truth-voice.wav`, never another person's and never an imitation. `tools/voice_server.py` renders the lines into `assets/voice/`. Ore Engine never starts or asks the voice server: it plays only lines already rendered.
 - **The streamer can say anything.** Every line is rendered once and kept in `assets/voice/cache/` (named by a hash of delivery + words), so text made on the spot works: a viewer's message read out, an answer by name, the thing just spotted. A line not rendered yet is not said.
 - Small talk only uses lines that are already rendered, so there is never a silent wait.
-- **The character changes the voice.** Delivery (bright, dry, fast) is the archetype's `instruct`. The voice itself is `"voice": "<name>"` on the streamer record, a Voice Tool voice from `$VELVETVOICE_DIR/voices/voices.json` (`tools/velvet_say.py --list`); left out, `Lib::voice_for(tags)` picks it from the character's tags (robot: cheerful robot, monster/creature: monster, old woman: old woman, old: old wizard, girl: kid girl, boy/kid: kid boy, woman: cosy streamer, young/teen: hype streamer, ...; no match = the owner's own voice). Lines in a voice are kept in `assets/voice/voices/<name>/`. No pitch shifting any more (owner, 7 Dec 2026); records saved with the old `[Hz, formant]` pair play the voice that replaced it (`Sfx::set_voice`). A new voice: add a description to voices.json and run `tools/velvet_say.py --design`.
+- **The character changes the voice.** Delivery (bright, dry, fast) is the archetype's `instruct`. The voice itself is `"voice": "<name>"` on the streamer record, a Voice Tool voice from `$VOICE_TOOL_DIR/voices/voices.json` (`tools/voice_say.py --list`); left out, `Lib::voice_for(tags)` picks it from the character's tags (robot: cheerful robot, monster/creature: monster, old woman: old woman, old: old wizard, girl: kid girl, boy/kid: kid boy, woman: cosy streamer, young/teen: hype streamer, ...; no match = the owner's own voice). Lines in a voice are kept in `assets/voice/voices/<name>/`. No pitch shifting any more (owner, 7 Dec 2026); records saved with the old `[Hz, formant]` pair play the voice that replaced it (`Sfx::set_voice`). A new voice: add a description to voices.json and run `tools/voice_say.py --design`.
 - The word being spoken is shown as a large caption on the webcam picture.
 
 ## Chat

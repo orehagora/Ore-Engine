@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-import ore_fable
+import ore_judge
 
 
 class RefreshPublicationTest(unittest.TestCase):
@@ -35,8 +35,8 @@ class RefreshPublicationTest(unittest.TestCase):
                 }))
                 return 0
 
-            with patch.object(ore_fable, "ROOT", root), patch.object(ore_fable, "launch", side_effect=publish):
-                return ore_fable.refresh_game("home", "home", library, run, "42-7", io.StringIO())
+            with patch.object(ore_judge, "ROOT", root), patch.object(ore_judge, "launch", side_effect=publish):
+                return ore_judge.refresh_game("home", "home", library, run, "42-7", io.StringIO())
 
     def test_downstream_campaign_edit_accepts_publication(self):
         self.assertEqual(self.review("second"), 0)
@@ -51,12 +51,12 @@ class ResumePlanTest(unittest.TestCase):
             plans = Path(temp) / "library/build_plans/games"
             plans.mkdir(parents=True)
             (plans / "space_race_generation_plan.md").write_text("| ID | Status |")
-            with patch.object(ore_fable, "ROOT", Path(temp)):
-                prompt = ore_fable.resume_prompt("Space  Race")
+            with patch.object(ore_judge, "ROOT", Path(temp)):
+                prompt = ore_judge.resume_prompt("Space  Race")
                 self.assertIn("space_race_generation_plan.md", prompt)
                 self.assertIn("IN PROGRESS", prompt)
                 self.assertIn("BLOCKED", prompt)
-                self.assertIsNone(ore_fable.resume_prompt("never planned"))
+                self.assertIsNone(ore_judge.resume_prompt("never planned"))
 
 
 if __name__ == "__main__":

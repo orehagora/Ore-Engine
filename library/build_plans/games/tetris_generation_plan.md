@@ -1,7 +1,7 @@
 # tetris: generation plan (run tetris-71207)
 
 Title: **tetris** (the prompt, exactly). Owner's end-to-end pipeline test, 7 Dec 2026, from scratch.
-Coordinator: ore-fable (signed-in the coding agent route). Elapsed estimate: filled in at the Planning gate.
+Coordinator: ore-judge (signed-in the coding agent route). Elapsed estimate: filled in at the Planning gate.
 
 Owner decisions for this run:
 1. Title = the prompt. Record saved in `library/prompts.json` under game key "tetris" with `"title": "tetris"`, replacing the existing record. If the "rule 6" check in `engine/game/sim.cpp` fails on this title, the check is changed so a record whose title is its own prompt passes; the game is not renamed. Pieces, art, music, menus and HUD are our own work.
@@ -31,18 +31,18 @@ Owner decisions for this run:
 
 | ID | Phase | Assignment | Owner | Inputs | Output path | Acceptance | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|
-| P1 | Pre plan | Run length of main mode | ore-sonnet | prompt | `library/build_plans/games/tetris_preplan.md` | Title is the prompt; run length sourced | COMPLETE | See Phase 1 gate |
-| S1 | Researching | Rules and timing source study | ore-sonnet | prompt, preplan | `library/refs/tetris/run_71207/RULES_SOURCE_STUDY.md` | accuracy and detail both 90+ | IN PROGRESS (tetris-71207) | |
-| S2 | Researching | Presentation source study (menus, HUD, screens, audio cues, transitions) | ore-sonnet | prompt, preplan | `library/refs/tetris/run_71207/PRESENTATION_SOURCE_STUDY.md` | accuracy and detail both 90+ | IN PROGRESS (tetris-71207) | |
+| P1 | Pre plan | Run length of main mode | ore-planner | prompt | `library/build_plans/games/tetris_preplan.md` | Title is the prompt; run length sourced | COMPLETE | See Phase 1 gate |
+| S1 | Researching | Rules and timing source study | ore-planner | prompt, preplan | `library/refs/tetris/run_71207/RULES_SOURCE_STUDY.md` | accuracy and detail both 90+ | IN PROGRESS (tetris-71207) | |
+| S2 | Researching | Presentation source study (menus, HUD, screens, audio cues, transitions) | ore-planner | prompt, preplan | `library/refs/tetris/run_71207/PRESENTATION_SOURCE_STUDY.md` | accuracy and detail both 90+ | IN PROGRESS (tetris-71207) | |
 | CAP1 | Researching | Save ledger images, capture missing screens from footage, copy to progress folder | ore-game-programmer (capture access) | S2 image ledger and capture requests | `library/refs/tetris/run_71207/captures/` + `CAPTURES.md` | every file opened and described; provenance per file | IN PROGRESS (tetris-71207) | |
-| PACK | Researching | S2 revision from captures; consolidated source pack and coverage check | ore-sonnet | S1, S2, CAP1 | `library/refs/tetris/run_71207/SOURCE_PACK.md` | 90+ both | COMPLETE | Round 2 gate |
-| B1 | Planning | Ore build brief (exact plan) | ore-sonnet | SOURCE_PACK, fun mechanics, genre card, guide book | `library/build_plans/games/tetris.md` | Judge approval; fun monitor 80%, no unfixed no in B | IN PROGRESS (tetris-71207) | |
+| PACK | Researching | S2 revision from captures; consolidated source pack and coverage check | ore-planner | S1, S2, CAP1 | `library/refs/tetris/run_71207/SOURCE_PACK.md` | 90+ both | COMPLETE | Round 2 gate |
+| B1 | Planning | Ore build brief (exact plan) | ore-planner | SOURCE_PACK, fun mechanics, genre card, guide book | `library/build_plans/games/tetris.md` | Judge approval; fun monitor 80%, no unfixed no in B | IN PROGRESS (tetris-71207) | |
 | K1 | Planning | Planning checker run; balance-check skill | ore-game-programmer | B1 | `tetris_balance_check.md` | checker passes; verdict per item | COMPLETE | Phase 3 gate |
 | C1 | Production | Rules core on the grid board (EA01-EA15, EA18, EA19), record "tetris", rule 6 exception, checks | ore-game-programmer | `tetris.md` 2-4, 11 | `engine/game/gridboard*`, `engine/game/sim.cpp`, `library/prompts.json` | build; ore_tests; `--sim board_checks`; `--sim checks` | IN PROGRESS (tetris-71207) | |
-| A1 | Production | HUD and menu art images | ore-codex (images only) | `tetris.md` art request list | `assets/games/tetris/` | The judge 8/10 each | IN PROGRESS (tetris-71207) | |
+| A1 | Production | HUD and menu art images | ore-picture (images only) | `tetris.md` art request list | `assets/games/tetris/` | The judge 8/10 each | IN PROGRESS (tetris-71207) | |
 | SND1 | Production | Music and sound effects | ore-sound | `tetris.md` sound cue sheet | `assets/sounds/` + cue sheet with measured lengths | every cue present, PCM valid; Judge sound pass | IN PROGRESS (tetris-71207) | |
 | U1 | Production | Screens and skin (EA16, EA17): every screen of the flow, HUD, pause, keys, sound page | AI UI worker (ore-game-programmer context) | C1, A1 | `engine/game/gridboard*`/ui, record `ui` | per-screen captures at 640x480; the judge 8/10 | OPEN (after C1) | |
-| F1 | Researching to Fun and clean up | Game appeal research and fun monitor | ore-sonnet | S1, S2, guide book | `library/build_plans/games/tetris_fun_mechanics.md` | reviewed list; Guide book scores | IN PROGRESS (tetris-71207) | |
+| F1 | Researching to Fun and clean up | Game appeal research and fun monitor | ore-planner | S1, S2, guide book | `library/build_plans/games/tetris_fun_mechanics.md` | reviewed list; Guide book scores | IN PROGRESS (tetris-71207) | |
 
 ## Phase gates
 

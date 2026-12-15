@@ -32,18 +32,18 @@ User exception on record: documented gaps in unseen geometry are accepted (CHECK
 
 | ID | Owner | Output | Accuracy | Detail | Status |
 |---|---|---|---:|---:|---|
-| R1 | ore-sonnet, solo source study | `library/refs/portal_2_clean/study/SOLO_STUDY.md` | 92 | 62 | Returned, detail failed; revision needs frames |
-| R2 | ore-codex, co-op/motion/UI/animation study | (none) | | | Not run: `python -B tools/ore_codex.py` denied by permissions |
-| R2b | ore-sonnet, same coverage reassigned | `library/refs/portal_2_clean/study/COOP_UI_STUDY.md` | 93 | 55 | Returned, detail failed; revision needs frames |
-| R3 | ore-sonnet, game appeal | `portal_2_fun_mechanics.md` (30 rows, file now missing from disk) | 92 | 70 | Batch 1 returned, detail failed; file must be restored or redone in batch 2 |
+| R1 | ore-planner, solo source study | `library/refs/portal_2_clean/study/SOLO_STUDY.md` | 92 | 62 | Returned, detail failed; revision needs frames |
+| R2 | ore-picture, co-op/motion/UI/animation study | (none) | | | Not run: `python -B tools/ore_worker.py` denied by permissions |
+| R2b | ore-planner, same coverage reassigned | `library/refs/portal_2_clean/study/COOP_UI_STUDY.md` | 93 | 55 | Returned, detail failed; revision needs frames |
+| R3 | ore-planner, game appeal | `portal_2_fun_mechanics.md` (30 rows, file now missing from disk) | 92 | 70 | Batch 1 returned, detail failed; file must be restored or redone in batch 2 |
 | C1 | ore-game-programmer, frame capture | `library/refs/portal_2_clean/study/captures/` | | | Not run: ffmpeg/ffprobe denied in Bash; 0 of 18 requests answered |
-| X1 | ore-codex, cross-review of R1 and R2b | | | | Pending the Picture Maker permission |
-| R4 | ore-sonnet, consolidation and coverage check | | | | Waiting on R1, R2b revisions |
-| B1 | ore-sonnet, build brief and production_plan.json | | | | Waiting on R4 |
+| X1 | ore-picture, cross-review of R1 and R2b | | | | Pending the Picture Maker permission |
+| R4 | ore-planner, consolidation and coverage check | | | | Waiting on R1, R2b revisions |
+| B1 | ore-planner, build brief and production_plan.json | | | | Waiting on R4 |
 
 ## Review log
 
-**R2 (Picture Maker), 19:39.** Dispatch denied by the permission system. Nothing produced, unscored. Not worked around; coverage reassigned to ore-sonnet as R2b. Picture Maker cross-review and all later Picture Maker UI and image work remain blocked.
+**R2 (Picture Maker), 19:39.** Dispatch denied by the permission system. Nothing produced, unscored. Not worked around; coverage reassigned to ore-planner as R2b. Picture Maker cross-review and all later Picture Maker UI and image work remain blocked.
 
 **R3 batch 1, accuracy 92, detail 70.** Checked 16 citations: 7 quoted lines in `mechanics/map-mechanics.csv` (rows 3, 14, 18, 42, 49, 71, 106), 5 rule quotes in `mechanics/README.md`, scene IDs and time ranges SP-05, SP-10, SP-14, SP-42, SP-48, SP-50 to SP-53 in `scenes/SOLO.md`. All matched; interpretation labelled. Not checked: footage, co-op scene IDs, capture files, catalogue names. Detail failures: no attributed player reaction (web search denied), 22 rows with Unknown response timing, F29 and F30 thin, F02 (shot rejection) and F22 (death/respawn) without an observed moment. Corrections: fill timings from the two studies, add attributed reactions, rework F29/F30, captures for F02/F22, swap in Ore asset IDs after B1.
 
@@ -59,9 +59,9 @@ User exception on record: documented gaps in unseen geometry are accepted (CHECK
 
 | # | Blocked | Reason | What to supply |
 |---|---|---|---|
-| 1 | Picture Maker cross-review, all HUD/menu work, PS1 production images | `python -B tools/ore_codex.py` denied for ore-codex | Allow it, or name another route |
+| 1 | Picture Maker cross-review, all HUD/menu work, PS1 production images | `python -B tools/ore_worker.py` denied for ore-picture | Allow it, or name another route |
 | 2 | 30 capture requests (18 co-op/UI, 12 solo) | `ffmpeg`/`ffprobe` denied in Bash | Allow them on `work/portal-2-research/*.mkv`, output to `library/refs/portal_2_clean/study/captures/` |
-| 3 | Attributed player reactions; web sources for both studies | WebSearch/WebFetch denied for ore-sonnet | Allow web access, or accept as Unknown |
+| 3 | Attributed player reactions; web sources for both studies | WebSearch/WebFetch denied for ore-planner | Allow web access, or accept as Unknown |
 | 4 | Co-op overheads, hub map ID, pause menu, invite flow, achievement toast | Needs noclip views and a live game copy | Supply the views, or accept as gaps |
 | 5 | Plan, Fun mechanics list and request file vanished from disk mid-run | Cause unknown | Say whether another process cleans these folders |
 

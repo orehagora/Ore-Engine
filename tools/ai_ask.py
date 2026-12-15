@@ -1,12 +1,12 @@
-"""Ask Claude Opus 5.5 what a prompt box's words describe, in the library's own words.
+"""Ask AI Opus 5.5 what a prompt box's words describe, in the library's own words.
 
-    python tools/claude_ask.py <area> <prompt...>      area: streamer | room | game | game_plan | chat_reply
+    python tools/ai_ask.py <area> <prompt...>      area: streamer | room | game | game_plan | chat_reply
 
 Prints one JSON object on stdout (exit 0), or a one-line reason on stderr: exit 3 = the call ran but gave nothing
 usable (refusal, cut short, not JSON: the game remembers the prompt and never pays for it again), exit 1 = no call
 was made or it failed on the way (no key, daily limit, network, key refused: worth trying again later).
 Needs ANTHROPIC_API_KEY, the `anthropic` package and STREAM_ASK_LIVE=1 (set by the game only in a real play with
-"Ask Claude" ON; a localhost ANTHROPIC_BASE_URL, the test mock, needs no marker). Every real call is logged in library/claude_usage.json and
+"Ask AI" ON; a localhost ANTHROPIC_BASE_URL, the test mock, needs no marker). Every real call is logged in library/claude_usage.json and
 refused once today's calls or cost reach the caps below. CLAUDE_ASK_FAKE=<json file> returns that file's content
 instead of calling out (tests). The game validates every answer again (stream/library.gd `clean`); nothing in it
 is ever run.
@@ -26,8 +26,9 @@ import urllib.parse
 
 from censor import censor
 from ore_usage import track_call
+from roles import role
 
-MAX_CALLS_PER_DAY = 300  # prompt-box asks only; live commentary (claude_talk.py, "kind": "talk") has its own limits
+MAX_CALLS_PER_DAY = 300  # prompt-box asks only; live commentary (ai_talk.py, "kind": "talk") has its own limits
 MAX_DOLLARS_PER_DAY = 5.00
 TIMEOUT = float(os.environ.get("CLAUDE_TIMEOUT_TEST") or 45)  # seconds a call may take (the env override is for tests only)
 DESK_WAIT = float(os.environ.get("DESK_WAIT_TEST") or 240)  # seconds the desk has to answer (the env override is for tests only)
@@ -37,12 +38,12 @@ LIBRARY = os.environ.get("STREAM_LIBRARY") or os.path.join(os.environ.get("ORE_D
 USAGE = os.path.join(LIBRARY, "claude_usage.json")
 DESK = os.path.join(LIBRARY, "desk")
 CHAT_USAGE = os.path.join(LIBRARY, "claude_chat_usage.json")
-MODEL = "claude-opus-5-5"
+MODEL = role("ask")
 # Answers are 40-250 tokens; thinking is always on, at low effort a few hundred more. 1024 leaves room for both
 # and caps the worst call at about $0.02 of output.
 MAX_TOKENS = 1024
 PRICE = {"input": 4.00, "output": 20.00, "cache_read": 0.20, "cache_write": 5.00}  # $ per million tokens (5-minute write = 1.25 x input)
-CHAT_MODEL = "claude-haiku-5-5"
+CHAT_MODEL = role("chat")
 CHAT_PRICE = {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write": 0.125}
 CHAT_MAX_TOKENS = 192
 CHAT_HOURLY_LIMIT = 40
@@ -353,17 +354,17 @@ def _mock_endpoint():
 
 
 def live_allowed():
-    """Only a real play with "Ask Claude" ON may reach the paid API (owner, 26 Nov 2026): the game sets
-    STREAM_ASK_LIVE=1 only then. The one other way is a local mock server (tests/claude_mock.py: ANTHROPIC_BASE_URL on
+    """Only a real play with "Ask AI" ON may reach the paid API (owner, 26 Nov 2026): the game sets
+    STREAM_ASK_LIVE=1 only then. The one other way is a local mock server (tests/ai_mock.py: ANTHROPIC_BASE_URL on
     localhost), which costs nothing. Tests, shots and tool runs never set it, so they can never spend money."""
     return os.environ.get("STREAM_ASK_LIVE") == "1" or _mock_endpoint()
 
 
 def _create(area, system, user, schema, max_tokens=MAX_TOKENS, kind="ask", *, model=MODEL, prices=PRICE, usage_file=None, timeout=TIMEOUT, **extra):
-    """One Messages API call (also used by claude_talk.py): logged when billed; returns the answer text or raises
+    """One Messages API call (also used by ai_talk.py): logged when billed; returns the answer text or raises
     NoAnswer (paid, nothing usable) or RuntimeError (one plain line: not asked or failed on the way)."""
     if not live_allowed():
-        raise RuntimeError("Not asking Claude: only a real play with Ask Claude ON may use the API (STREAM_ASK_LIVE is not set)")
+        raise RuntimeError("Not asking Claude: only a real play with Ask AI ON may use the API (STREAM_ASK_LIVE is not set)")
     try:
         import anthropic
     except ImportError:
@@ -476,7 +477,7 @@ def ask(area, prompt):
 if __name__ == "__main__":
     try:
         if len(sys.argv) < 3:
-            raise ValueError("usage: claude_ask.py <streamer|room|game|game_plan|chat_reply> <prompt>")
+            raise ValueError("usage: ai_ask.py <streamer|room|game|game_plan|chat_reply> <prompt>")
         print(json.dumps(ask(sys.argv[1], " ".join(sys.argv[2:]))))
     except Exception as e:  # one line for the game's status, never a traceback
         print(str(e).splitlines()[0][:300] if str(e) else type(e).__name__, file=sys.stderr)

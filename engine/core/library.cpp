@@ -74,7 +74,7 @@ const Json SYNONYMS = {{"specs", "glasses"}, {"spectacles", "glasses"}, {"shades
 const Json FACE_WORDS = {"beard", "bearded", "grey beard", "big beard", "old", "old woman", "stubble", "dark stubble"};
 const Json ROOM_KEEP = {"desk", "gaming_chair", "office_chair", "keyboard", "mouse_and_pad", "webcam", "flat_monitor", "crt_monitor"};
 const Json SLOTS = {"hat", "hair", "head", "glasses", "accessory", "prop", "clothing"};
-// A character's voice: the first row whose tags it all has names a VelvetVoice voice ($VELVETVOICE_DIR/voices/voices.json).
+// A character's voice: the first row whose tags it all has names a VelvetVoice voice ($VOICE_TOOL_DIR/voices/voices.json).
 // No row = the owner's own voice.
 static const Json VOICES = Json::parse(R"([
   [["robot"], "cheerful robot"], [["ghost"], "ghost"], [["goblin"], "goblin"], [["monster"], "monster"], [["creature"], "monster"],

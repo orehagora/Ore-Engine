@@ -12,7 +12,8 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
-from ore_fable import clean_claude_environment, local_claude_environment, ClaudeSubscriptionUnavailable
+from roles import model_flag
+from ore_judge import clean_claude_environment, local_claude_environment, ClaudeSubscriptionUnavailable
 
 def consult(prompt, images):
     cli = str(ROOT / "engine/build/ore-agent-tools/node_modules/@anthropic-ai/claude-code/bin/claude.exe")
@@ -35,7 +36,7 @@ def consult(prompt, images):
             env = clean_claude_environment(os.environ)
             env["ANTHROPIC_API_KEY"] = os.getenv("ANTHROPIC_API_KEY") or (ROOT / "library/claude_key.txt").read_text("utf-8-sig").strip()
             flags = ["--bare"]
-        args = [cli, *flags, "--setting-sources", "", "--strict-mcp-config", "--tools", "", "--model", "claude-fable-5-2",
+        args = [cli, *flags, "--setting-sources", "", "--strict-mcp-config", "--tools", "", *model_flag("judge"),
                 "--effort", "low", "--no-session-persistence", "--print", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose"]
         proc = subprocess.run(args, cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf-8", timeout=240,
                               input=json.dumps({"type": "user", "message": {"role": "user", "content": content}}) + "\n")

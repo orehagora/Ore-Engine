@@ -316,7 +316,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
 - Fixed levels now declare secret flags in `secrets`. HUD values, mission results and existing level bonuses read the same flags. Screen actions can mark a discovery by ID. Block worlds can read the same counter when their gameplay sets a flag.
 - The shell now keeps the reload overlay active until the replacement worker delivers its first frame and logs that interval. `--selftest reload` exercises a C++ rebuild during human-controlled movement, checks state restoration, and puts the original source back. The first run took 1.422 seconds from swap request to first frame and 1.515 seconds to confirmed playable status.
 
-## 26 Nov 2026: loading rings, the Ask Claude switch, the block-world save crash (building agent)
+## 26 Nov 2026: loading rings, the Ask AI switch, the block-world save crash (building agent)
 
 - **Loading ring (owner: "a loading circle ... how long until we can switch").** Beside each prompt box a small ring
   fills clockwise while that area is busy and is a quiet full ring when a prompt can go in (engine/shell/main.cpp
@@ -325,12 +325,12 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
   while busy waits (the latest per area only) and goes in once; the placeholder says "Loading... 60%, then your prompt
   goes in". Builds run off the worker's render thread. Rule: do slow work after showing that it started, never in the
   frame of the key press.
-- **Ask Claude switch (owner: "a toggle whether or not its on ... never use the api key when you test").** A switch
-  above the streamer prompt ("Ask Claude: OFF / ON / ON, but no API key is set"), default OFF, remembered in
+- **Ask AI switch (owner: "a toggle whether or not its on ... never use the api key when you test").** A switch
+  above the streamer prompt ("Ask AI: OFF / ON / ON, but no API key is set"), default OFF, remembered in
   `library/tune.json` `"ask_claude"` (engine/core/boxes.cpp `Boxes::ask_switch`). A real call (API or desk) needs the
   switch ON and a real play; `CLAUDE_ASK_FAKE` works as before. Only then does the engine set `STREAM_ASK_LIVE=1`, and
-  `tools/claude_ask.py` `_create` (also used by `claude_talk.py`) refuses the API without it (exit 1, reason on
-  stderr), except for a localhost `ANTHROPIC_BASE_URL` (the `tests/claude_mock.py` mock).
+  `tools/ai_ask.py` `_create` (also used by `ai_talk.py`) refuses the API without it (exit 1, reason on
+  stderr), except for a localhost `ANTHROPIC_BASE_URL` (the `tests/ai_mock.py` mock).
   Rule: anything that can spend money needs an explicit owner switch and a marker the paid path checks itself.
 - **Crash leaving the block world.** Loading a new record set it before the old level was freed; the block world,
   saving on leave, read the NEW record: a crash when switching to a walking sim, and a save written under the wrong
@@ -662,13 +662,13 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
 - **What happened:** an agent adding live AI commentary (The AI writing the streamer's lines in batches) was stopped
   half-way through the stream code; the code no longer ran and the test run died.
 - **Change:** the stream code went back exactly as it was before that work (every live-commentary constant,
-  variable, function, call and status text removed). `tools/claude_talk.py` and `library/trends.md` are kept on disk,
+  variable, function, call and status text removed). `tools/ai_talk.py` and `library/trends.md` are kept on disk,
   unused, for when the owner resumes it.
 - **Voice off (owner: "just have no voice for now"):** one switch, off by default. Off: no line is ever spoken, the
   voice server is not started, waiting lines are never played; so no story, reactions, answers or bridges, no
   captions, the mouth stays shut, no chat message is enlarged, and nothing waits on speech. Chat, sound effects,
   music, the streamer's sitting and hands, the prompt boxes, takeover and game-only work as before. Voices, when on,
-  come from Voice Tool (tools/velvet_say.py).
+  come from Voice Tool (tools/voice_say.py).
 - **Rule:** an unfinished feature never stays half-wired in shared code: finish it to inert or take it out.
 
 ## 25 Nov 2026: owner lowered the pass bar from 9/10 to 8/10
@@ -713,7 +713,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
   and buttons go to the block world (engine/game/main.cpp), with `made` / `night` chat reactions (personas.json lines
   too). `Lib::clean` / `from_claude` take `genre` and `blocks` (unknown block names dropped; `_game_base` builds a
   sandbox on a sandbox record, a walking sim on a walking sim, which also fixes an AI walking-sim answer arriving
-  while a sandbox is current). `claude_ask.py` offers the genre choice, SANDBOX BIOMES and BLOCKS. Template record
+  while a sandbox is current). `ai_ask.py` offers the genre choice, SANDBOX BIOMES and BLOCKS. Template record
   BLOCKWORKS; the desk's "minecraft" record is a block sandbox. Loading screen and game-only mode: game.md sections.
 - **Found on the way:** (1) "forest types blend along a 400 m line" failed on `biomes.size() >= 5`, not the step: the
   current game was the 3-biome desk "minecraft" record. The test now pins the template walking sim (the check is
@@ -779,7 +779,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
   oldwoman, pirate, chubby, headphones, sealhelm, racehelm, maidband, bull (also a body). Proposals in answers
   `_proposed`.
 - **Root changes:** glasses are their own swap slot (`swap.glasses` in engine/core/actor.cpp, sidecar `glasses_tags`,
-  `make_index.py` part "glasses", `make_actors.py` keeps the key, `claude_ask.py` offers them with the hats);
+  `make_index.py` part "glasses", `make_actors.py` keeps the key, `ai_ask.py` offers them with the hats);
   `"glasses"` left `FACE_WORDS` (it borrowed a whole face just for glasses and dropped the hat), and `"big beard"`,
   `"old woman"`, `"dark stubble"` joined it (a new face could never win against a body's own face tag).
 - **Found on the way:** hats sat on the gremlin's spikes (they were named `hair`, and headwear fits head + hair);
@@ -862,7 +862,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
   overalls) picked worse bodies (valkyrae on the bunny, van gogh on the wizard). Those presets need a face without
   glasses / a body without the scarf, or a way to drop a body's accessory.
 - **Rule:** colours on actors go through `Lib::paint`; a garment piece's name decides which colour words reach it; a
-  repaint (now Picture Maker, the ore-codex agent) never touches anything but the listed islands (copy the rest
+  repaint (now Picture Maker, the ore-picture agent) never touches anything but the listed islands (copy the rest
   back).
 
 ## 25 Nov 2026: creatures move by category; the walking sim is calm (no enemies)
@@ -878,7 +878,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
   is within 4 m.
   Calm: `Lib::calm` (engine/core/library.cpp) strips enemy-kind models from any walking-sim record in `from_claude`
   and on load; the template tool refuses them and updates its three records in prompts.json instead of overwriting
-  the whole file (it used to wipe the 250+ saved games); `claude_ask.py` offers CRITTERS, not ENEMIES. Template
+  the whole file (it used to wipe the 250+ saved games); `ai_ask.py` offers CRITTERS, not ENEMIES. Template
   creatures replaced by beehive, old signpost, hay bale, snow bird (critter), old statue, mossy bench, wildflowers.
   Pregen game answers lost every enemy; answers whose whole point was the monsters were re-judged under 7 and their
   saved records taken out of prompts.json (they no longer read as their prompt). Checks: `ore_tests.exe`
@@ -904,7 +904,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
 ## 25 Nov 2026: the desk, the AI answers without an API key
 
 - **Owner:** a typed prompt should go straight to a coding agent session on this PC, so play can go on while it builds.
-- **Change:** `tools/claude_ask.py` falls back to a file desk (`library/desk/in|out/<id>.json`) when there is no key
+- **Change:** `tools/ai_ask.py` falls back to a file desk (`library/desk/in|out/<id>.json`) when there is no key
   and `desk/alive` is under 90 s old. It waits 240 s (`DESK_WAIT`), and the answer goes through the same checks.
   `tools/desk.py` is the answering agent's side. `Boxes::_can_ask` (engine/core/boxes.cpp) also counts a live desk,
   the status line says "Sent to the desk..." / "The desk answered...", and `Boxes::withdraw` withdraws the requests on
@@ -920,7 +920,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
   Several agents run it at once; an overlapping or killed run put back another run's half-changed copy.
 - **Change:** the library has one root for saved data; `Lib::set_root(dir)` (engine/core/library.cpp) moves every
   library read and write there (read-only data such as censor.json, personas.json, stories.json and tune.json stays
-  shared) and sets `STREAM_LIBRARY` for the Python tools (`tools/claude_ask.py` reads prompts.json and writes
+  shared) and sets `STREAM_LIBRARY` for the Python tools (`tools/ai_ask.py` reads prompts.json and writes
   claude_usage.json there); a worker started with `STREAM_LIBRARY` uses that root (engine/core/worker.cpp). No
   backup-and-restore any more.
 - **Rule:** tests never write real library data. A test sets a scratch root before anything loads and writes only
@@ -1070,13 +1070,13 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
   colours reach swapped-in parts; "robe", "dress" and "beard" take colours; compose reports the words it did not use
   (`missed`).
 - **Spending guard:** `library/claude_usage.json`, 300 calls or $5.00 a day.
-- **Rule:** never spend a call to check a fix: `tests/claude_mock.py` proves the request path against a local mock,
+- **Rule:** never spend a call to check a fix: `tests/ai_mock.py` proves the request path against a local mock,
   and canned answers (`CLAUDE_ASK_FAKE`) prove what the game builds.
 
 ## 24 Nov 2026: "bob ross" gave a streamer that looked nothing like him
 
 - **Cause:** `compose` only matches the literal words against tags, so a name matches nothing useful (it picked a random agent body and saved it, so it stuck).
-- **Fix:** every prompt with no exact record now also asks AI model in the background (`tools/claude_ask.py`, SKILL.md "Asking the AI at run time"); the AI rewrites the name into library words (curly mop hair, beard, blue shirt) and the record is rebuilt with `compose`. The bad saved "bob ross" record was deleted so it is asked again.
+- **Fix:** every prompt with no exact record now also asks AI model in the background (`tools/ai_ask.py`, SKILL.md "Asking the AI at run time"); the AI rewrites the name into library words (curly mop hair, beard, blue shirt) and the record is rebuilt with `compose`. The bad saved "bob ross" record was deleted so it is asked again.
 - **Rule:** the AI's answer is data like the prompt: `Lib::clean` keeps only the expected keys, cuts strings, checks models against the index and clamps numbers before anything is built. Known people come out as generic traits only. Check the type of anything from outside before comparing it.
 
 ## 24 Nov 2026: growing the library while the owner is away
@@ -1111,7 +1111,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
 ## 24 Nov 2026: second play-test by the user
 
 - **Goal gates removed from the walking sim.** The user: a walking simulator has no goal; you walk around and the streamer reacts to what happens. The glow in the arch also still showed gaps. Rule: no gates, portals or level-clear in a walking sim; things worth a look and things to use instead (game.md "Worlds").
-- **The voice must be able to say anything** (read chat, answer, react). The pre-rendered batch could not, and system text-to-speech was not wanted. Voices now come from Voice Tool (tools/velvet_say.py).
+- **The voice must be able to say anything** (read chat, answer, react). The pre-rendered batch could not, and system text-to-speech was not wanted. Voices now come from Voice Tool (tools/voice_say.py).
 - **Lingering looked like being stuck** to the stuck detector, and a big building's centre can never be reached. Fix: the detector is reset while standing to look; big things are met at their wall; a target not reached in 20 seconds is skipped.
 - **State that outlives a level** (`_linger`) froze the next level. Rule: every per-level timer is cleared in `Game::_reset` (engine/game/game.cpp).
 - **Fonts:** the default font did not suit the games. Fix: open-licence game fonts in `assets/fonts`, picked per game (motion-sound-voice.md "Fonts").
@@ -1180,7 +1180,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
   - A small painted patch on a 64 px texture reads as a pixel square: raise the pickup texture to 128.
   - A tiling piece can have broken ends: give both ends the SAME jagged profile 6 m apart (x = -3 + e(z) and 3 + e(z)) so neighbours interlock. Pass no `tile=` (that assert needs straight ends), remove the end faces by testing points against e(z), and drop the slivers the boolean leaves on the ends (they render as long sticks).
   - A rim that will not union is rebuilt with fresh random breaks, up to 5 tries.
-- **What blocks tunnel_wall:** a stack of jittered rock layers made from a grid, painted by facing, reads as planks or logs, not the reference's cracked, blocky rock. The reference's look is mostly painted detail (cracks, block edges, warm-grey mottling) on irregular blocks. To reach 90 it needs either a hand-sculpted block layout (separate rock chunks in different sizes, not grid rows) or a painted texture (Picture Maker, the ore-codex agent) made colour-neutral like the characters. Both are beyond the grid-and-boolean recipe.
+- **What blocks tunnel_wall:** a stack of jittered rock layers made from a grid, painted by facing, reads as planks or logs, not the reference's cracked, blocky rock. The reference's look is mostly painted detail (cracks, block edges, warm-grey mottling) on irregular blocks. To reach 90 it needs either a hand-sculpted block layout (separate rock chunks in different sizes, not grid rows) or a painted texture (Picture Maker, the ore-picture agent) made colour-neutral like the characters. Both are beyond the grid-and-boolean recipe.
 - **A highlight can cover the whole view and look flat** (waterskin, 25 Nov 2026): the belly ellipse spanned the whole front, so every visible texel was equally bright and the render came out one flat brown, though the texture had strong contrast. Rule: sample the render, not the texture. Keep a highlight to about a third of the visible side, with the rest darker.
 - **A lighter region on a tube without new geometry:** let `tube()` draw into a recorder object (any class with `face(pts, uvs)`). Send the chosen faces to their own lighter-tinted part, rescale their UVs to the new island, and redraw the parent's Sheet ops in the new island's coordinates so seams and patches carry across (`waterskin.py`).
 
@@ -1200,15 +1200,15 @@ Added opt-in stage-one draft generation to the Game prompt and rate-limited view
 - The `relay_route` and `relay_autoplay` sims follow all transitions and assert required events, achievements and the ending. See the Saltglass build guide for exact commands and evidence.
 - Scrub volumes check cargo separately from players. Relay plates can use the optional `ballast_only` field to keep player weight from opening a bulkhead.
 - Auto Generation of a never-built game (not Refresh): when Judge exits 0 and the title now has a saved record, the shell submits it as a game prompt so the television switches to it; with no saved record the status reads "Finished without a playable game (see log)" and nothing switches (engine/shell/main.cpp tick_generation).
-- 5 Dec 2026, usage meter: an AI session on the coding agent sign-in (no `ANTHROPIC_API_KEY` in its environment) now records tokens only, no dollars (`tools/ore_usage.py` `UsageCall.subscription`, set in `tools/ore_fable_events.py` `run_session`); before, every AI call was priced at list rates, so the footer rose during subscription work. Rows written earlier keep their old dollar estimate. Check: `tests/ore_usage_test.py`.
+- 5 Dec 2026, usage meter: an AI session on the coding agent sign-in (no `ANTHROPIC_API_KEY` in its environment) now records tokens only, no dollars (`tools/ore_usage.py` `UsageCall.subscription`, set in `tools/ore_judge_events.py` `run_session`); before, every AI call was priced at list rates, so the footer rose during subscription work. Rows written earlier keep their old dollar estimate. Check: `tests/ore_usage_test.py`.
 - 5 Dec 2026, room background work: a judged answer that swaps a room part's glb renames the part (`_item_name`); `Lib::work_answer` now stores the score under the new name and drops the old key unless duplicates of the old model remain, so `plan()` no longer sees an unscored part and re-queues a finished room (check in `ore_tests` work_checks).
 - 5 Dec 2026, `tools/make_index.py`: skips non-dict JSON (menus' prompts.json lists), reads and writes utf-8 (no PYTHONUTF8 needed), writes LF, and keeps existing index entries for sidecars deeper than `assets/<kind>/<name>/` (portal2 `*_prop`/`*_vfx`, `ry_*` pickups, added by hand) while their .glb exists; `make_catalog.py` writes LF so a run no longer churns every catalog line on Windows.
 - 5 Dec 2026, Portal 2 collision (note game_portal2_collision_20261205): floor props were ghost placements, so the player walked through them. Builders now pass `solid=True` (build_solo `prop`, early_chambers `add_prop`, first_device/laser_chambers `prop`, late_solutions `part(..., solid=1)`); the placement keeps `ghost` plus a `solid` mark through the dress passes (they strip ghost dressing) and `build_solo.save` drops both, so it collides through its sidecar `solid` box. Solid now: vault furniture, planters, floor tripods, switch posts (sidecar box 1.05 m so line-of-sight use of the cap still reaches it), coop box displays, arched grilles, guide strips, the low instrument housing in sp_a1_intro3, the floodlight tower (its existing collider). Kept ghost with reason: finale target sentries (moved by scenes), stop_the_box hybrid tripods (route stands there), the bts1 ledge post (in the first shot line), the tb_wall_button post (breaks the timed funnel ride). Routes step around solid posts (intro2 press, catapult_intro plate drop). Probe: `work/portal2-collision-repair/class_probe.py`. Combined architecture meshes still have walk-through gaps (`gap_check.py`, `gap_probe.py`), not fixed.
 - 6 Dec 2026, claim and complete marks, readable at start-up (nothing repeated or lost):
-  - Unbuilt titles in the work queue: a game job with prio "new" in library/work/in is a whole unbuilt title. At engine start (not automated), `title_jobs(true)` in engine/shell/main.cpp puts each one whose prompt has no saved game on the generation queue through `queue_generation` (the same dedupe a typed title uses, so it never starts twice; notepad/wrench and the TV switch as for a typed title). Nothing retired such jobs before: now a built title's jobs move to library/work/done (at start, and in tick_generation right after a successful build), so they never restart. `ore_fable.py --parts` skips them (the generation session owns them). Check: `tests/planner_queue_test.py` (`--selftest title-jobs`).
-  - Resuming a title: `ore_fable.py --game` for a title with `library/build_plans/games/<slug>_generation_plan.md` sends `resume_prompt` (continue, keep COMPLETE rows whose output exists, redo IN PROGRESS rows from an earlier run, retry BLOCKED rows whose blocker was a denied tool). The claim/complete rule is in docs/PLAN_FAST_GAMES.md#schedule-parallel-work-for-any-game, linked from ore-fable.md; the run id is in Judge's appended system prompt. Check: `tests/ore_refresh_test.py` ResumePlanTest.
-  - Desk jobs: `desk.py take` writes `claim {pid: ORE_CLAIM_PID, at}` into taken/<id>.json; `ore_fable.py --parts` sets ORE_CLAIM_PID to its own pid and first runs `desk.recover()` (under the session lock): a claim whose owner is gone goes back to in/, one with made/<id>.json stays taken and is listed for judging only (not remade). The engine launches `--parts` for taken jobs too (count is in + taken). Check: `tests/desk_test.py`.
-  - Note repairs: `.repair` (text being repaired) was both claim and completion, so a repair cut off (engine closed, crash, failure) was skipped forever. Now `start_repair` also writes `.repairing`; `ore_fable.py --fix-note` deletes it on exit 0; a note with `.repairing` is rerun (once per engine start after a failure, retried after a busy 75).
+  - Unbuilt titles in the work queue: a game job with prio "new" in library/work/in is a whole unbuilt title. At engine start (not automated), `title_jobs(true)` in engine/shell/main.cpp puts each one whose prompt has no saved game on the generation queue through `queue_generation` (the same dedupe a typed title uses, so it never starts twice; notepad/wrench and the TV switch as for a typed title). Nothing retired such jobs before: now a built title's jobs move to library/work/done (at start, and in tick_generation right after a successful build), so they never restart. `ore_judge.py --parts` skips them (the generation session owns them). Check: `tests/planner_queue_test.py` (`--selftest title-jobs`).
+  - Resuming a title: `ore_judge.py --game` for a title with `library/build_plans/games/<slug>_generation_plan.md` sends `resume_prompt` (continue, keep COMPLETE rows whose output exists, redo IN PROGRESS rows from an earlier run, retry BLOCKED rows whose blocker was a denied tool). The claim/complete rule is in docs/PLAN_FAST_GAMES.md#schedule-parallel-work-for-any-game, linked from ore-judge.md; the run id is in Judge's appended system prompt. Check: `tests/ore_refresh_test.py` ResumePlanTest.
+  - Desk jobs: `desk.py take` writes `claim {pid: ORE_CLAIM_PID, at}` into taken/<id>.json; `ore_judge.py --parts` sets ORE_CLAIM_PID to its own pid and first runs `desk.recover()` (under the session lock): a claim whose owner is gone goes back to in/, one with made/<id>.json stays taken and is listed for judging only (not remade). The engine launches `--parts` for taken jobs too (count is in + taken). Check: `tests/desk_test.py`.
+  - Note repairs: `.repair` (text being repaired) was both claim and completion, so a repair cut off (engine closed, crash, failure) was skipped forever. Now `start_repair` also writes `.repairing`; `ore_judge.py --fix-note` deletes it on exit 0; a note with `.repairing` is rerun (once per engine start after a failure, retried after a busy 75).
   - Start-up log lines: "Unfinished desk jobs: waiting [...], claimed [...], claimed-and-interrupted [...], made-awaiting-judging [...]", "Unfinished title build: '<title>' (<job>), queued for generation", "Unfinished note repairs: waiting [...], claimed-and-interrupted [...]".
 
 ## 7 Dec 2026: pvstelblu showed the old spiky sunburst hair

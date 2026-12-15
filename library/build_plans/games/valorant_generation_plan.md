@@ -27,10 +27,10 @@ reference workflow's confidence score go here.
 
 | ID | Owner | Work | Output | Status | Accuracy | Detail | Evidence / corrections |
 |---|---|---|---|---|---|---|---|
-| P1 | ore-sonnet | Source study A: rules, modes, economy, match flow, menus/HUD/loading, maps; later consolidates pack + coverage check | `library/refs/valorant_study/sonnet/` | IN PROGRESS | — | — | — |
-| P2 | ore-codex (Sol medium) | Source study B: guns, agents + every ability, animations, obstacles; 360p footage + direct frame captures | `library/refs/valorant_study/codex/` | IN PROGRESS | — | — | — |
-| P3 | ore-sonnet (appeal researcher) | Fun mechanics list, active through production | `library/refs/valorant_study/FUN_MECHANICS.md` | IN PROGRESS | — | — | — |
-| P4 | ore-sonnet | Ore build brief (after pack approved) | `library/build_plans/games/valorant_build_brief.md` | not started | — | — | — |
+| P1 | ore-planner | Source study A: rules, modes, economy, match flow, menus/HUD/loading, maps; later consolidates pack + coverage check | `library/refs/valorant_study/sonnet/` | IN PROGRESS | — | — | — |
+| P2 | ore-picture (Sol medium) | Source study B: guns, agents + every ability, animations, obstacles; 360p footage + direct frame captures | `library/refs/valorant_study/codex/` | IN PROGRESS | — | — | — |
+| P3 | ore-planner (appeal researcher) | Fun mechanics list, active through production | `library/refs/valorant_study/FUN_MECHANICS.md` | IN PROGRESS | — | — | — |
+| P4 | ore-planner | Ore build brief (after pack approved) | `library/build_plans/games/valorant_build_brief.md` | not started | — | — | — |
 
 Gate: every required planning assignment ≥ 90/100 on both scores, planning checker passes, then write `production`
 to `work/auto-generation/50764-39322843.phase`.
@@ -42,20 +42,20 @@ See `library/refs/valorant_study/FUN_MECHANICS.md`. Reviewed list is copied here
 ## Handoff log (image handoffs, reviews, reassignments)
 
 - 2026-12-04 intake: P1, P2, P3 dispatched in parallel.
-- 2026-12-04 P1 return 1 (ore-sonnet): **no work delivered** — WebSearch and WebFetch were denied in its session; no
+- 2026-12-04 P1 return 1 (ore-planner): **no work delivered** — WebSearch and WebFetch were denied in its session; no
   files written, nothing filled from memory. Scores: accuracy 0/100, detail 0/100 (no claims, no observations).
   P1 stays open. Correction: P1's text sources must arrive as local files from a worker with sanctioned network
-  access (Picture Maker), or web tools must be allowed for ore-sonnet. Decision waits on P2's report of whether Picture Maker
+  access (Picture Maker), or web tools must be allowed for ore-planner. Decision waits on P2's report of whether Picture Maker
   downloads work in this run. Uncovered until then: modes, rules, economy, map text, menu flow, play-time,
   accolades, cues.
-- 2026-12-04 P2 return 1 (ore-codex): **not dispatched** — the permission system denied its Bash call to
-  `python -B tools/ore_codex.py research`; nothing saved. Scores: accuracy 0/100, detail 0/100. P2 stays open.
+- 2026-12-04 P2 return 1 (ore-picture): **not dispatched** — the permission system denied its Bash call to
+  `python -B tools/ore_worker.py research`; nothing saved. Scores: accuracy 0/100, detail 0/100. P2 stays open.
 - **BLOCKER (planning cannot advance):** no worker in this run has web or Picture Maker access. Needed from the operator:
-  allow `WebSearch` + `WebFetch` for ore-sonnet, and Bash `python -B tools/ore_codex.py ...` for ore-codex
+  allow `WebSearch` + `WebFetch` for ore-planner, and Bash `python -B tools/ore_worker.py ...` for ore-picture
   (which also needs network for yt-dlp/ffmpeg captures). No workaround was attempted. Phase file stays `planning`.
   On permission, re-dispatch P1 and P2 with their original briefs (in this run's transcript; coverage summarised in
   the assignment table).
-- 2026-12-04 P3 return 1 (ore-sonnet, appeal): **no list delivered** — same WebSearch/WebFetch denial;
+- 2026-12-04 P3 return 1 (ore-planner, appeal): **no list delivered** — same WebSearch/WebFetch denial;
   `FUN_MECHANICS.md` not written, 0 rows. Scores: accuracy 0/100, detail 0/100. P3 stays open. It named catalogue
   candidates needing source moments (unverified, not rows): distinct hit feedback, finishing-hit accent, rising
   streak notes, hold progress at the action (plant/defuse), short hush + important sounds forward (post-plant),

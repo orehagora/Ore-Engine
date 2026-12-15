@@ -72,7 +72,7 @@ void Commentary::request(uint64_t now, const std::string& title) {
                   {"want", std::max<size_t>(1, chat.size())}};
   requested_ = now;
   next_request_ = now + (chat.empty() ? 14000 : 7000);
-  auto args = quote_arg(Lib::path_of("res://tools/claude_talk.py")) + " --context " + quote_arg(context.dump(-1, ' ', true));
+  auto args = quote_arg(Lib::path_of("res://tools/ai_talk.py")) + " --context " + quote_arg(context.dump(-1, ' ', true));
   SetEnvironmentVariableA("STREAM_ASK_LIVE", "1");
   request_ = std::async(std::launch::async, [args] {
     std::string output;

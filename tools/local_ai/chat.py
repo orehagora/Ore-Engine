@@ -14,6 +14,11 @@ import requests
 import psutil
 from mcp.server.fastmcp import FastMCP
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from roles import role
+
+LOCAL = role("local_modeller_url") or "http://127.0.0.1:1234"
+
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "work/local-ai"
 COMFY = DATA / "ComfyUI"
@@ -81,15 +86,15 @@ def save_code_draft(filename: str, content: str) -> str:
 
 def load_worker(identifier):
     """Keep the coordinator and the requested local worker within desktop memory."""
-    key = "mellum2.1-12b-a2.5b-instruct"
-    api = requests.get("http://127.0.0.1:1234/api/v1/models", timeout=15)
+    key = role("local_modeller")
+    api = requests.get(LOCAL + "/api/v1/models", timeout=15)
     api.raise_for_status()
     active = {model["key"]: [inst["id"] for inst in model.get("loaded_instances", [])]
               for model in api.json()["models"]}
     for instance in active.get(key, []):
         if instance in {identifier, key}:
             return instance
-    loaded = requests.post("http://127.0.0.1:1234/api/v1/models/load",
+    loaded = requests.post(LOCAL + "/api/v1/models/load",
                            json={"model": key, "context_length": 6144}, timeout=240)
     loaded.raise_for_status()
     return loaded.json()["instance_id"]
@@ -104,7 +109,7 @@ def delegate_coding(task: str, filename: str, source_file: str = "") -> str:
     context = read_source(source_file) if source_file else ""
     with GPU:
         worker = load_worker("ore-local-mellum")
-        result = requests.post("http://127.0.0.1:1234/v1/chat/completions", json={
+        result = requests.post(LOCAL + "/v1/chat/completions", json={
             "model": worker, "temperature": 0, "max_tokens": 1400,
             "messages": [{"role": "system", "content": "Write the requested file. Return only its contents, without Markdown fences."},
                          {"role": "user", "content": f"File: {filename}\nTask: {task}\nSource excerpt:\n{context}"}],

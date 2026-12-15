@@ -10,7 +10,7 @@ The answering agent runs this loop (from the project folder):
        (the game gives up after 240 s: answer quickly, one request at a time)
     3. go to 1. Prompts typed before the desk was up: python tools/desk.py sweep lists them; answer those with the
        bulk path (stream/library.gd from_claude), not with `answer`.
-The game (tools/claude_ask.py) only uses the desk while `alive` is under 90 s old. Stdlib only.
+The game (tools/ai_ask.py) only uses the desk while `alive` is under 90 s old. Stdlib only.
 
 Background work (library/work/): the engine writes in/<id>.json = {id, area, prompt, part, old: {value, score}, prio}
 and reads out/<id>.json (a re-queued part's job also has try: 2 or 3, passed on to out/). An agent: `jobs` (high, new, low; oldest first), `take <id>` (in -> taken),

@@ -1,7 +1,6 @@
 ---
-name: ore-sonnet
+name: ore-planner
 description: Writes the Pre plan and the full Ore game plan from the passed matcher output and its answer key for Judge review.
-model: claude-sonnet-5-5
 tools: Read, Grep, Glob, WebSearch, WebFetch, Write, Edit
 ---
 

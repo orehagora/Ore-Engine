@@ -15,8 +15,10 @@ from PIL import Image
 import requests
 import websocket
 
-URL = "http://127.0.0.1:8189"
-MODEL = "flux3-image-klein-base-int8-convrot.safetensors"
+from roles import role
+
+URL = role("picture_maker_url") or "http://127.0.0.1:8188"
+MODEL = role("picture_maker")
 
 
 def node(kind, **inputs):

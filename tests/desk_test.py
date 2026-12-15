@@ -1,4 +1,4 @@
-"""The desk path of tools/claude_ask.py with tools/desk.py, in a scratch library (STREAM_LIBRARY), no network.
+"""The desk path of tools/ai_ask.py with tools/desk.py, in a scratch library (STREAM_LIBRARY), no network.
 
     py -3.9 tests/desk_test.py          (prints ok/FAIL lines and RESULT PASS / FAIL)
 
@@ -16,10 +16,10 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import claude_ask  # noqa: E402  (for the exact system prompt the API path would send)
+import ai_ask  # noqa: E402  (for the exact system prompt the API path would send)
 import desk as desk_py  # noqa: E402
 
-HELPER, DESK_PY = os.path.join(ROOT, "tools", "claude_ask.py"), os.path.join(ROOT, "tools", "desk.py")
+HELPER, DESK_PY = os.path.join(ROOT, "tools", "ai_ask.py"), os.path.join(ROOT, "tools", "desk.py")
 ANSWER = {"rewrite": "friendly man, curly mop hair, beard, blue shirt, blue jeans", "missing": []}
 fails = 0
 
@@ -69,9 +69,9 @@ try:
     pend, req = seen.get("pending"), seen.get("request", {})
     check(code == 0 and json.loads(out) == dict(ANSWER, by="desk") and took >= 1.0, "a live desk answers after 1 s: passed through, marked by desk (%s %s, %.1f s)" % (code, err, took))
     check(files() == [], "both request and answer files are removed: %s" % files())
-    check(isinstance(pend, list) and len(pend) == 1 and pend[0]["area"] == "streamer" and open(pend[0]["rules"], encoding="utf-8").read().startswith(claude_ask._system("streamer")),
+    check(isinstance(pend, list) and len(pend) == 1 and pend[0]["area"] == "streamer" and open(pend[0]["rules"], encoding="utf-8").read().startswith(ai_ask._system("streamer")),
           "desk.py wait lists the request with a rules file holding the system prompt: %s" % pend)
-    check(req.get("system") == claude_ask._system("streamer") and req.get("schema") == claude_ask.SCHEMAS["streamer"] and req.get("prompt") == "Old (b)pirate(/b) captain"
+    check(req.get("system") == ai_ask._system("streamer") and req.get("schema") == ai_ask.SCHEMAS["streamer"] and req.get("prompt") == "Old (b)pirate(/b) captain"
           and set(req) == {"id", "area", "prompt", "system", "schema", "time"} and seen.get("answered") == 0, "the request holds the API's system text, schema and the prompt as sent: %r" % req.get("prompt"))
     check(not os.path.exists(os.path.join(lib, "claude_usage.json")), "a desk answer is not logged as a paid call")
     stale = time.time() - 100

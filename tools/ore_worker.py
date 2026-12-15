@@ -12,12 +12,13 @@ import tempfile
 import time
 from urllib.error import HTTPError
 
-from ore_flux import generate
+from ore_picture import generate
 from ore_usage import track_call
 from ore_background import background_console
+from roles import role
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_MODEL = "gpt-6.2-sol"
+DEFAULT_MODEL = role("worker")
 MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}")
 CREDIT_EXHAUSTED = re.compile(r"\bcredit_balance_exhausted\b|\bcredit balance exhausted\b", re.I)
 
@@ -239,7 +240,7 @@ def subscription_environment(command):
 def dispatch(mode, prompt, reference, model=DEFAULT_MODEL, effort="medium", *, directory=ROOT, output=None, on_thread=None, log=None):
     if mode == "image":
         if output is None:
-            raise ValueError("Image jobs require an explicit PNG output. Use tools/ore_flux.py image --out PATH.")
+            raise ValueError("Image jobs require an explicit PNG output. Use tools/ore_picture.py image --out PATH.")
         generate(prompt, output, reference, log=log)
         return 0
     js = Path(os.getenv("APPDATA", "")) / "npm/node_modules/@openai/codex/bin/codex.js"
@@ -251,7 +252,7 @@ def dispatch(mode, prompt, reference, model=DEFAULT_MODEL, effort="medium", *, d
     else:
         raise RuntimeError("Codex CLI was not found")
     sandbox = "read-only" if mode == "research" else "workspace-write"
-    args = ["-a", "never", "exec", "--json", "--ephemeral", "-m", model,
+    args = ["-a", "never", "exec", "--json", "--ephemeral", *(["-m", model] if model else []),
                 "-c", "model_reasoning_effort=" + json.dumps(effort),
                 "-s", sandbox, "-C", str(directory), "-c", 'web_search="live"',
                 "-c", 'shell_environment_policy.exclude=["OPENAI_API_KEY","CODEX_API_KEY","ANTHROPIC_API_KEY"]']
@@ -262,7 +263,7 @@ def dispatch(mode, prompt, reference, model=DEFAULT_MODEL, effort="medium", *, d
     if output:
         args += ["--output-last-message", str(output)]
     env = subscription_environment(command)
-    options = dict(model=model, input=prompt.encode("utf-8"), cwd=ROOT, timeout=1800, log=log)
+    options = dict(model=model or "unknown", input=prompt.encode("utf-8"), cwd=ROOT, timeout=1800, log=log)
     invocation = command + ["-c", 'model_provider="openai"'] + args + ["-"]
     if mode != "model" or reference is None:
         return run_codex(invocation, env=env, on_thread=on_thread, **options)
@@ -282,7 +283,7 @@ def dispatch(mode, prompt, reference, model=DEFAULT_MODEL, effort="medium", *, d
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("research", "image", "model", "ui"))
-    parser.add_argument("--model", choices=(DEFAULT_MODEL,), help="Codex worker model for Fable assignments")
+    parser.add_argument("--model", choices=(DEFAULT_MODEL,) if DEFAULT_MODEL else None, help="Codex worker model for Fable assignments")
     parser.add_argument("--effort", choices=("low", "medium", "high", "xhigh", "max", "ultra"),
                         help="Codex reasoning effort for this assignment (default: medium)")
     parser.add_argument("--prompt-file", type=Path, help="UTF-8 assignment, or pipe it on stdin")

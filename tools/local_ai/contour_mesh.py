@@ -9,10 +9,14 @@ import numpy as np
 import requests
 import trimesh
 
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from roles import role
+
 SYSTEM = """Design a standalone low-poly PS1 mesh using custom contours and cross-sections.
 Reply with one JSON object {"parts":[...]} and no explanation. Each part has:
 name (string), color (six-digit hex), axis ("y","z" or "x"), outline (ordered list of [u,v] points forming a convex polygon), rings (ordered list of [depth, scaleU, scaleV, offsetU, offsetV]), copies (list of [x,y,z] translations, usually [[0,0,0]]). For each ring u and v are scaled then offset. For axis y, u=x,v=z; axis z, u=x,v=y; axis x, u=y,v=z. Corresponding points on consecutive rings are connected. Ends capped by default; set cap_start or cap_end false for open ends. Y is UP, +Z faces viewer, X horizontal. Use actual numeric literals for all numbers. Use sensible scale, distinct part names, clean silhouettes, no ground or staging. Design all outlines yourself. Color and name each part. Return compact JSON."""
-URL = "http://127.0.0.1:1234/v1"
+URL = (role("local_modeller_url") or "http://127.0.0.1:1234") + "/v1"
 
 def vector(size):
     return {"type":"array", "items":{"type":"number"}, "minItems":size, "maxItems":size}

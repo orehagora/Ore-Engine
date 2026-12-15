@@ -523,15 +523,15 @@ bool fake_moment(const Sim& sim, const std::string& scene) { // the court pictur
 
 void fake_jobs(Inputs& in, unsigned long long now_ms, const std::string& scene) {
   if (scene == "carry" || scene == "deny") {
-    in.jobs = {{"webcam-streamer", "ore-codex", "New streamer picture: a frog knight", false, JobState::Live,
+    in.jobs = {{"webcam-streamer", "ore-picture", "New streamer picture: a frog knight", false, JobState::Live,
                 scene == "carry" ? Hand::In : Hand::Denied}};
     in.cam_x = 1078 - 12, in.cam_y = 462 - 642; // the stream layout's webcam centre less the court's corner (main.cpp)
     return;
   }
   static const char* sample[][2] = {
-      {"ore-sonnet", "Valorant source study A"}, {"ore-codex", "Tetris title screen picture"}, {"ore-sonnet", "Writing the build brief"},
-      {"ore-game-programmer", "Coding the grapple hook"}, {"ore-opus", "Stitching animations to models"},
-      {"ore-game-programmer", "Fixing bug #3"}, {"ore-builder", "Building streamer: pvstelblu"}, {"ore-sonnet", "Pre plan for tetris"}};
+      {"ore-planner", "Valorant source study A"}, {"ore-picture", "Tetris title screen picture"}, {"ore-planner", "Writing the build brief"},
+      {"ore-game-programmer", "Coding the grapple hook"}, {"ore-modeller", "Stitching animations to models"},
+      {"ore-game-programmer", "Fixing bug #3"}, {"ore-builder", "Building streamer: pvstelblu"}, {"ore-planner", "Pre plan for tetris"}};
   const unsigned long long s = now_ms / 1000;
   in.jobs.clear();
   for (int i = 0; i < 8; ++i) {
@@ -568,12 +568,12 @@ int selftest() {
     ok &= rows.size() == 1 && rows[0].state == JobState::Ok;
     std::istringstream failed(sent + "\n" + R"({"event":"worker_tool_returned","id":"a","error":true})");
     ok &= parse_journal(failed)[0].state == JobState::Error;
-    std::istringstream background(R"({"event":"worker_dispatched","worker":"ore-codex","id":"b","description":"x","background":true})"
+    std::istringstream background(R"({"event":"worker_dispatched","worker":"ore-picture","id":"b","description":"x","background":true})"
                                   "\n" R"({"event":"worker_tool_returned","id":"b"})" "\n"
                                   R"({"event":"task_started","task":"t","tool":"b"})");
     rows = parse_journal(background);
-    ok &= rows.size() == 1 && rows[0].state == JobState::Live && rows[0].worker == "ore-codex";
-    std::istringstream notified(R"({"event":"worker_dispatched","worker":"ore-codex","id":"b","description":"x","background":true})"
+    ok &= rows.size() == 1 && rows[0].state == JobState::Live && rows[0].worker == "ore-picture";
+    std::istringstream notified(R"({"event":"worker_dispatched","worker":"ore-picture","id":"b","description":"x","background":true})"
                                 "\n" R"({"event":"task_started","task":"t","tool":"b"})" "\n"
                                 R"({"event":"task_notification","task":"t","status":"failed"})");
     ok &= parse_journal(notified)[0].state == JobState::Error;
@@ -587,7 +587,7 @@ int selftest() {
     check(ok, "journal rows (dispatch, return, error, background, task notification)");
   }
   { // the station table, with real Fable wording
-    const struct { const char* text; Phase phase; bool repair; Station want; const char* worker = "ore-opus"; } cases[] = {
+    const struct { const char* text; Phase phase; bool repair; Station want; const char* worker = "ore-modeller"; } cases[] = {
         {"Valorant source study B", Phase::Planning, false, Station::Research},
         {"Game appeal research", Phase::Planning, false, Station::Research},
         {"Pre plan for tetris", Phase::Planning, false, Station::PrePlan},
@@ -605,9 +605,9 @@ int selftest() {
         {"Mushroom forest props", Phase::Planning, false, Station::Planning}, // "room" inside a word does not count
         {"Something unknown", Phase::Building, false, Station::Coding},
         {"Something unknown", Phase::Idle, false, Station::Coding},
-        {"Fixing bug #1", Phase::Building, true, Station::Draw, "ore-codex"}, // Codex draws, whatever the words say
-        {"New streamer picture", Phase::Idle, false, Station::Draw, "ore-codex"},
-        {"Valorant source study B", Phase::Planning, false, Station::Draw, "ore-codex"},
+        {"Fixing bug #1", Phase::Building, true, Station::Draw, "ore-picture"}, // Codex draws, whatever the words say
+        {"New streamer picture", Phase::Idle, false, Station::Draw, "ore-picture"},
+        {"Valorant source study B", Phase::Planning, false, Station::Draw, "ore-picture"},
     };
     bool ok = true;
     for (const auto& c : cases)
@@ -623,7 +623,7 @@ int selftest() {
     Sim s;
     Inputs in;
     in.phase = Phase::Planning;
-    for (const char* id : {"r1", "r2", "r3"}) in.jobs.push_back({id, "ore-sonnet", "Tetris source study"});
+    for (const char* id : {"r1", "r2", "r3"}) in.jobs.push_back({id, "ore-planner", "Tetris source study"});
     in.jobs.push_back({"c1", "ore-game-programmer", "Coding the board"});
     std::vector<float> stops;
     bool sparkle = false, walked = false, coder_still = true, in_zone = true;
@@ -678,7 +678,7 @@ int selftest() {
   { // a Codex job: a blue agent draws at the drawing station, and is judged like the others
     Sim s;
     Inputs in;
-    in.jobs.push_back({"c1", "ore-codex", "Coding the grapple hook"});
+    in.jobs.push_back({"c1", "ore-picture", "Coding the grapple hook"});
     run(s, in, 20, [](const Sim&) {});
     const auto it = std::find_if(s.agents.begin(), s.agents.end(), [](const Agent& a) { return a.has_job; });
     bool ok = it != s.agents.end() && it->codex && it->act == Agent::Work && it->station == Station::Draw;
@@ -691,7 +691,7 @@ int selftest() {
     Sim s;
     Inputs in;
     for (int i = 0; i < 12; ++i)
-      in.jobs.push_back({"k" + std::to_string(i), i % 3 ? "ore-opus" : "ore-codex", "Coding part " + std::to_string(i)});
+      in.jobs.push_back({"k" + std::to_string(i), i % 3 ? "ore-modeller" : "ore-picture", "Coding part " + std::to_string(i)});
     size_t most = 0;
     run(s, in, 30, [&](const Sim& sim) { most = std::max(most, sim.agents.size()); });
     int working = 0;
@@ -712,7 +712,7 @@ int selftest() {
     Sim s;
     Inputs in;
     in.cam_x = 1066, in.cam_y = -200;
-    in.jobs.push_back({"webcam-streamer", "ore-codex", "New streamer picture"});
+    in.jobs.push_back({"webcam-streamer", "ore-picture", "New streamer picture"});
     run(s, in, 20, [](const Sim&) {});
     in.jobs[0].hand = Hand::In;
     bool carried = false, judged_early = false;
@@ -740,7 +740,7 @@ int selftest() {
   { // (a) denied: the model breaks apart, no swap, the worker goes back to modelling; a new hand-in is carried again
     Sim s;
     Inputs in;
-    in.jobs.push_back({"webcam-room", "ore-codex", "New room picture"});
+    in.jobs.push_back({"webcam-room", "ore-picture", "New room picture"});
     run(s, in, 20, [](const Sim&) {});
     in.jobs[0].hand = Hand::In;
     run(s, in, 15, [](const Sim&) {});
@@ -761,7 +761,7 @@ int selftest() {
   { // not assessed: no verdict, so no stamp; "?" over the throne, the model waits there, and goes home when the job ends
     Sim s;
     Inputs in;
-    in.jobs.push_back({"webcam-streamer", "ore-codex", "New streamer picture"});
+    in.jobs.push_back({"webcam-streamer", "ore-picture", "New streamer picture"});
     run(s, in, 20, [](const Sim&) {});
     in.jobs[0].hand = Hand::In;
     run(s, in, 15, [](const Sim&) {});
@@ -778,7 +778,7 @@ int selftest() {
     // a denied one shows Fable's score over the throne
     Sim d;
     Inputs din;
-    din.jobs.push_back({"webcam-room", "ore-codex", "New room picture"});
+    din.jobs.push_back({"webcam-room", "ore-picture", "New room picture"});
     run(d, din, 20, [](const Sim&) {});
     din.jobs[0].hand = Hand::In;
     run(d, din, 15, [](const Sim&) {});

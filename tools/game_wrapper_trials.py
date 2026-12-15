@@ -102,7 +102,7 @@ def trusted_request(label, description):
 def ask_provider(provider, request):
     if provider == "offline":
         return local_placeholder(json.loads(request["messages"][0]["content"])["description"])
-    from claude_ask import NoAnswer, _check_cap, _create
+    from ai_ask import NoAnswer, _check_cap, _create
     _check_cap()
     try:
         answer = _create("game_wrapper_trial", request["system"], request["messages"][0]["content"],

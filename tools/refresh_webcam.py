@@ -15,7 +15,8 @@ from uuid import uuid4
 
 from PIL import Image
 import chatters
-from ore_flux import generate
+from ore_picture import generate
+from roles import model_flag
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT/"engine/build/bin/RelWithDebInfo/OreEngine.exe"
@@ -74,7 +75,7 @@ def worker(mode, prompt, reference, *, directory=ROOT, output=None, on_thread=No
     picture = Path(directory)/Path(reference).name
     if not picture.exists():
         shutil.copyfile(reference, picture)
-    done = subprocess.run([cli, "--setting-sources", "", "--strict-mcp-config", "--tools", "Read", "--model", "claude-opus-5-5",
+    done = subprocess.run([cli, "--setting-sources", "", "--strict-mcp-config", "--tools", "Read", *model_flag("modeller"),
                            "--effort", "medium", "--no-session-persistence", "--print", "--output-format", "json"],
                           input=f"Read the picture {Path(reference).name} in this folder with the Read tool first. {prompt}",
                           cwd=directory, capture_output=True, text=True, encoding="utf-8", timeout=900,

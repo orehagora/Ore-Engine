@@ -1,6 +1,6 @@
 #pragma once
-// stream/stream.gd's prompt boxes: apply() (resolve, the status line, set `current`, show), the "Ask Claude" switch
-// and _ask_claude (tools/claude_ask.py in a background thread; the answer is taken in on the worker's own frame).
+// stream/stream.gd's prompt boxes: apply() (resolve, the status line, set `current`, show), the "Ask AI" switch
+// and _ask_claude (tools/ai_ask.py in a background thread; the answer is taken in on the worker's own frame).
 #include "library.h"
 #include "shared.h"
 #include <atomic>
@@ -11,7 +11,7 @@
 struct Boxes {
   std::function<std::string(const std::string& area, const Json& rec)> show; // returns a note for the status line ("" none)
   bool live = false;     // a real play: the shell's window, never --selftest, --shot or a test
-  bool headless = true;  // Godot's DisplayServer "headless": the "; Ask Claude is OFF" note is left out
+  bool headless = true;  // Godot's DisplayServer "headless": the "; Ask AI is OFF" note is left out
   bool keyword = false;  // the old keyword engine answers an unseen prompt (compose, closest, genre build): its own checks only, never play
   // an unseen prompt in play: nothing changes on screen; the shell shows NEW_MAKING* while its generator runs
   static constexpr const char* NEW_SAVED = "New prompt saved to the list: it is made the next time the list is processed.";

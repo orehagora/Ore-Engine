@@ -7,7 +7,7 @@ from contextlib import closing
 from urllib.request import Request, urlopen
 
 from censor import censor
-from ore_codex import key
+from ore_worker import key
 from ore_credit_balances import credit_balance
 from ore_usage import data_root, track_call
 

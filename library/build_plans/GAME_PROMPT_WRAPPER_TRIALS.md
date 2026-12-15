@@ -77,7 +77,7 @@ rectangular profiles and inspect both approaches while closed and open.
 | A lock box floated in the open gate | First local run, reverse open view | Parent the lock to the moving panel at the shared pivot. Check the stationary frame and moving panel separately. |
 | Generated gate crashed the simulator in four runs | `fitted` run, C++ JSON exception in `Game::_creatures` while reading a missing sidecar | Generate the sidecar alongside the GLB and validate both before launching Ore. The rerun cleared all four levels. |
 | The archived publisher's initial comparison aborted before writing prompts | Registry-preservation check compared pre-existing JSON values using Python object equality | Verified unchanged records with serialized comparison and confirmed the same current selection before publishing. |
-| Live AI requests refused before sending | `claude-guard` run, four fresh processes, Ore reported Ask Claude was off | Keep the existing live-play guard. The timing below measures the local placeholder and Ore build path. |
+| Live AI requests refused before sending | `claude-guard` run, four fresh processes, Ore reported Ask AI was off | Keep the existing live-play guard. The timing below measures the local placeholder and Ore build path. |
 
 ## Results
 

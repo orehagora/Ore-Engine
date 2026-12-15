@@ -32,7 +32,7 @@ struct WorkerScene {
   bool (*compose)(uint8_t* scene, PictureSize native, PictureSize output, std::vector<uint8_t>& frame) = nullptr;
 };
 
-Boxes& worker_boxes(); // the worker's prompt boxes (stream.gd apply, the Ask Claude switch)
+Boxes& worker_boxes(); // the worker's prompt boxes (stream.gd apply, the Ask AI switch)
 ShmHeader& worker_shm();
 void worker_post(const std::string& name, const std::string& what); // an event to the shell (copied to the other worker)
 void worker_status(const std::string& text); // the stream's status line (_status.text = ...)

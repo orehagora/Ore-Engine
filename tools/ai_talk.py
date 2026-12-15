@@ -1,15 +1,15 @@
 """Live commentary: the next spoken lines of the streamer, written by Claude Opus 5.5 under the owner's personality
 prompt (library/persona_prompt.md, sent verbatim) and what is happening in the stream right now.
 
-    python tools/claude_talk.py <context.json>
-    python tools/claude_talk.py --context <json>     (used by the Ore shell)
-    python tools/claude_talk.py --prepare-stories
+    python tools/ai_talk.py <context.json>
+    python tools/ai_talk.py --context <json>     (used by the Ore shell)
+    python tools/ai_talk.py --prepare-stories
 
 Prints {"lines": [{"text", "kind": talk | react | chat, "to", "about"}], "callbacks": [...]} as the LAST line of stdout
 (exit 0), or a one-line reason: exit 3 = the call ran but gave nothing usable (refusal, cut short, not JSON), exit 4 =
 not asked: the live commentary budget is used (hourly or daily), exit 1 = not asked or failed on the way (no key, no
 package, network). Ore checks the lines again and falls back to saved dialogue or a local chat acknowledgment.
-CLAUDE_TALK_FAKE=<json file> returns that file instead of calling out (tests). Reuses claude_ask.py's call, errors and
+CLAUDE_TALK_FAKE=<json file> returns that file instead of calling out (tests). Reuses ai_ask.py's call, errors and
 usage log (library/claude_usage.json, "kind": "talk"); the prompt-box daily cap does not apply to talk calls.
 """
 import datetime
@@ -19,7 +19,7 @@ from pathlib import Path
 import re
 import sys
 
-import claude_ask as ca
+import ai_ask as ca
 from censor import censor
 
 HOURLY_USD = 1.00  # live commentary may spend at most this in any 60 minutes (rolling); then written lines until it frees up
@@ -192,7 +192,7 @@ if __name__ == "__main__":
             with open(sys.argv[1], encoding="utf-8") as source:
                 context = json.load(source)
         else:
-            raise ValueError("usage: claude_talk.py <context.json> or --context <json>")
+            raise ValueError("usage: ai_talk.py <context.json> or --context <json>")
         print(json.dumps(talk(context)))
     except Exception as e:  # one line for the game's status, never a traceback
         print(str(e).splitlines()[0][:300] if str(e) else type(e).__name__, file=sys.stderr)

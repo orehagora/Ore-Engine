@@ -17,7 +17,7 @@ import time
 
 from PIL import Image
 
-from ore_flux import generate
+from ore_picture import generate
 from ore_usage import data_root
 
 LIBRARY = os.environ.get("STREAM_LIBRARY") or data_root() / "library"

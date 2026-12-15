@@ -8,7 +8,7 @@ Use everything you know about streamers, games, films, television and other pop 
 A ps1kit character exported as an **actor**: `assets/actors/<name>/<name>.glb` (unposed, rigid parts with joints), `<name>_grey.png` (colour-neutral texture) and `<name>.json` (parts with default colours, mouth frames, tags). `engine/core/actor.cpp` loads it, tints each part, animates it with the shared clips and IK.
 Record in `library/prompts.json` under `streamer`: `{"prompt": "...", "actor": "res://assets/actors/<name>/<name>.glb", "tints": {"torso": "#a8302a", "hair": "#2f55a8"}, "swap": {...}, "persona": "cosy", "voice": "cosy streamer"}` (`tints` lists only the parts recoloured; `voice` is a Voice Tool voice name, see personas.md).
 
-When the streamer is made, render its lines in its voice right away (the engine only plays lines already rendered): `$VELVETVOICE_DIR/venv/Scripts/python tools/voice_server.py --once --persona <persona> --voice "<voice>"` from `tools/`, about 5 minutes for one personality. Skip it when the voice is empty (the owner's own voice, `assets/voice/cache/`). Voices are rendered only when a streamer or game that uses them is made, never in bulk (owner, 7 Dec 2026).
+When the streamer is made, render its lines in its voice right away (the engine only plays lines already rendered): `$VOICE_TOOL_DIR/venv/Scripts/python tools/voice_server.py --once --persona <persona> --voice "<voice>"` from `tools/`, about 5 minutes for one personality. Skip it when the voice is empty (the owner's own voice, `assets/voice/cache/`). Voices are rendered only when a streamer or game that uses them is made, never in bulk (owner, 7 Dec 2026).
 
 ## Mixing parts between characters (customisation)
 

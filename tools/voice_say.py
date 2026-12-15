@@ -1,15 +1,15 @@
 """Speak text in any saved voice with VelvetVoice. The voices (Voice Studio's four presets, moved over) are listed in
-$VELVETVOICE_DIR/voices/voices.json; a voice with an "effect" gets tools/truth_effect.py applied after the clone.
+$VOICE_TOOL_DIR/voices/voices.json; a voice with an "effect" gets tools/truth_effect.py applied after the clone.
 
-    $VELVETVOICE_DIR/venv/Scripts/python tools/velvet_say.py "<voice>" "<text>" <out.wav>
-    $VELVETVOICE_DIR/venv/Scripts/python tools/velvet_say.py --list
-    $VELVETVOICE_DIR/venv/Scripts/python tools/velvet_say.py --design   make recordings for new described voices"""
+    $VOICE_TOOL_DIR/venv/Scripts/python tools/voice_say.py "<voice>" "<text>" <out.wav>
+    $VOICE_TOOL_DIR/venv/Scripts/python tools/voice_say.py --list
+    $VOICE_TOOL_DIR/venv/Scripts/python tools/voice_say.py --design   make recordings for new described voices"""
 import json, sys
 from pathlib import Path
 
 from local_paths import local_path
 
-VOICES = Path(local_path("VELVETVOICE_DIR", "velvetvoice")) / "voices"
+VOICES = Path(local_path("VOICE_TOOL_DIR", "velvetvoice")) / "voices"
 registry = json.loads((VOICES / "voices.json").read_text(encoding="utf-8-sig"))
 
 

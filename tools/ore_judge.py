@@ -9,9 +9,10 @@ import shutil
 import subprocess
 import sys
 
-from ore_fable_events import FABLE_START_UNAVAILABLE, run_session
+from ore_judge_events import FABLE_START_UNAVAILABLE, run_session
 from ore_usage import data_root
-from ore_fable_dispatch import coordinate
+from ore_judge_dispatch import coordinate
+from roles import model_flag
 
 ROOT = data_root()
 
@@ -84,10 +85,10 @@ def launch(game, log=None, run_id=None, refresh_prompt=None, repair=False):
         print("Starting Fable through your Claude Code sign-in.", file=log, flush=True)
     except ClaudeSubscriptionUnavailable:
         env = token_route()
-    agent, model = "ore-fable", "claude-fable-5-2"
+    agent = "ore-judge"
     if repair:
         prompt = "Delegate this repair to ore-game-programmer and review its verification.\n" + prompt
-    command = [cli, "--agent", agent, "--model", model, "--effort", "medium"]
+    command = [cli, "--agent", agent, *model_flag("judge"), "--effort", "medium"]
     if game is None:
         if "ANTHROPIC_API_KEY" in env:
             raise RuntimeError("Interactive Fable requires Claude Code sign-in. Submit a task for token-funded delegation.")

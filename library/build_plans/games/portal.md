@@ -45,16 +45,16 @@ Owner order of 10 Dec: get the game built first, bug fixing is a separate pass. 
 
 | Job | Phase | Owner | Input | Output | Done when | Status |
 |---|---|---|---|---|---|---|
-| A1 pre plan | 1 | ore-sonnet | title | `portal_preplan.md` | Title, main mode, run length with source | COMPLETE: approved with gap (run length unverified) |
-| A2 source research | 2 | ore-sonnet | output, key | `portal_research.md` | Per-chamber facts, boss and getaway facts, timings, each with a source; unknowns marked | COMPLETE with accepted gap: accuracy 80, detail 55 |
-| A3 appeal research and fun monitor | 2-5 | ore-sonnet | output `fun`, guide book | `portal_fun.md`, `portal_guide_score.md` | Planning and Stitching score at 80 %, no unfixed no in B | IN PROGRESS portal-91210: list accepted, Planning 93.8 %; Stitching score open |
+| A1 pre plan | 1 | ore-planner | title | `portal_preplan.md` | Title, main mode, run length with source | COMPLETE: approved with gap (run length unverified) |
+| A2 source research | 2 | ore-planner | output, key | `portal_research.md` | Per-chamber facts, boss and getaway facts, timings, each with a source; unknowns marked | COMPLETE with accepted gap: accuracy 80, detail 55 |
+| A3 appeal research and fun monitor | 2-5 | ore-planner | output `fun`, guide book | `portal_fun.md`, `portal_guide_score.md` | Planning and Stitching score at 80 %, no unfixed no in B | IN PROGRESS portal-91210: list accepted, Planning 93.8 %; Stitching score open |
 | X1 Relay and campaign feature inventory | 2 | ore-game-programmer (read only) | `relay.*`, `tools/portal2/` | `work/portal/relay_inventory.md` | Every feature, its record key, what the 22 chambers need that is missing | COMPLETE: accepted |
-| A4 build brief | 3 | ore-sonnet | A2, A3, X1, output | `portal_brief.md` | 22 solved chambers, switch table, screens, cue binding, voice purpose and timing | COMPLETE: approved after revision 1 |
-| L0 chamber sheets | 4 | ore-codex | brief chamber prompts | `work/portal/sheets/` | Judge 8/10 per sheet | COMPLETE: 8/10 |
-| P1 screens | 4 | ore-codex | output `screens` | `assets/games/portal/` menu, hud, game_over | Judge 8/10 each | COMPLETE |
+| A4 build brief | 3 | ore-planner | A2, A3, X1, output | `portal_brief.md` | 22 solved chambers, switch table, screens, cue binding, voice purpose and timing | COMPLETE: approved after revision 1 |
+| L0 chamber sheets | 4 | ore-picture | brief chamber prompts | `work/portal/sheets/` | Judge 8/10 per sheet | COMPLETE: 8/10 |
+| P1 screens | 4 | ore-picture | output `screens` | `assets/games/portal/` menu, hud, game_over | Judge 8/10 each | COMPLETE |
 | S1 sound and voice | 4 | ore-sound | output `sound`, brief | `assets/sounds/portal/`, `sounds.json` | Measured against the cue sheet | COMPLETE |
 | C1 mechanics | 4 | ore-game-programmer | brief | Relay additions, auto-player for incinerator and catcher, switches, checks | `--sim relay_early_checks` and new lines pass in `engine/build_portal` | COMPLETE |
-| M1 models | 4 | ore-opus | output `assets.models`, portal 2 models | reuse list; new models only where no portal 2 model fits | Judge 8/10 | IN PROGRESS portal-91210 |
+| M1 models | 4 | ore-modeller | output `assets.models`, portal 2 models | reuse list; new models only where no portal 2 model fits | Judge 8/10 | IN PROGRESS portal-91210 |
 | L1 chamber traces | 4 | ore-game-programmer | sheets, brief | 22 stage records through the campaign builders | each stage has start, actions, gated exit | COMPLETE |
 | C2 stitch + F1 fun and clean up | 5-6 | ore-game-programmer | all of the above | The playable game | route through 22 stages, captures, one correction round | IN PROGRESS portal-91210 |
 
@@ -100,4 +100,4 @@ The full 66-row table is `portal_brief.md` section 2. OFF for "portal" (key abse
 ## Choices made on the owner's behalf
 
 ## Resume here
-10 Dec 10:20: phases 1 to 4 PASSED. Stitching dispatched: C2 (one ore-game-programmer owning engine and tools, building in `engine/build_portal`), three ore-opus models beside it (`assets/props/portal/{ball_launcher,ball_catcher,rocket_sentri,overseer}/`). State on disk: 34 `portal` records published in `library/prompts.json` from `tools/portal2/portal_stages.json`; rebuild and test with `ORE_ENGINE` set to the engine binary in `engine/build_portal/bin/RelWithDebInfo`, `python tools/portal2/build_solo.py --campaign portal`, `python tools/portal2/campaign.py --campaign portal publish`, `... test --branch solo [--autoplay] --output <dir>`. If the session is interrupted: look for `work/portal/c2/` (captures, route output, `status.txt`); rerun the route; untested at this point were `getaway__glass` and `boss`. One correction round at most, then set the READY_TO_BUILD row and fill the Bugs list.
+10 Dec 10:20: phases 1 to 4 PASSED. Stitching dispatched: C2 (one ore-game-programmer owning engine and tools, building in `engine/build_portal`), three ore-modeller models beside it (`assets/props/portal/{ball_launcher,ball_catcher,rocket_sentri,overseer}/`). State on disk: 34 `portal` records published in `library/prompts.json` from `tools/portal2/portal_stages.json`; rebuild and test with `ORE_ENGINE` set to the engine binary in `engine/build_portal/bin/RelWithDebInfo`, `python tools/portal2/build_solo.py --campaign portal`, `python tools/portal2/campaign.py --campaign portal publish`, `... test --branch solo [--autoplay] --output <dir>`. If the session is interrupted: look for `work/portal/c2/` (captures, route output, `status.txt`); rerun the route; untested at this point were `getaway__glass` and `boss`. One correction round at most, then set the READY_TO_BUILD row and fill the Bugs list.

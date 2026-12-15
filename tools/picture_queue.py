@@ -30,7 +30,7 @@ import level_layout  # noqa: E402  (banned_words, breakdown)
 import title_playtime  # noqa: E402
 from build_title_achievements import lookup as title_achievements  # noqa: E402
 from build_title_rosters import lookup as title_roster, section_roles  # noqa: E402
-from ore_flux import generate  # noqa: E402
+from ore_picture import generate  # noqa: E402
 
 LIB = level_layout.LIBRARY
 PRE = os.path.join(LIB, "pregen")

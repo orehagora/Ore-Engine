@@ -1,6 +1,6 @@
-"""Proves tools/claude_ask.py's real request path with zero cost: a local mock of the Messages API on 127.0.0.1.
+"""Proves tools/ai_ask.py's real request path with zero cost: a local mock of the Messages API on 127.0.0.1.
 
-    py -3.9 tests/claude_mock.py          (prints ok/FAIL lines and RESULT PASS / FAIL)
+    py -3.9 tests/ai_mock.py          (prints ok/FAIL lines and RESULT PASS / FAIL)
 
 The helper runs as a subprocess with ANTHROPIC_BASE_URL pointed here and a dummy key ("test") set only in that
 subprocess. The mock checks each request body and answers with a canned response, a 401, a 429 or a refusal.
@@ -16,9 +16,12 @@ import subprocess
 import sys
 import threading
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+from roles import role
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HELPER = os.path.join(ROOT, "tools", "claude_ask.py")
-SCRATCH = tempfile.TemporaryDirectory(dir=os.path.join(ROOT, "engine", "run"), prefix="claude_mock_")
+HELPER = os.path.join(ROOT, "tools", "ai_ask.py")
+SCRATCH = tempfile.TemporaryDirectory(dir=os.path.join(ROOT, "engine", "run"), prefix="ai_mock_")
 USAGE = os.path.join(SCRATCH.name, "claude_usage.json")
 CHAT_USAGE = os.path.join(SCRATCH.name, "claude_chat_usage.json")
 shutil.copyfile(os.path.join(ROOT, "library", "prompts.json"), os.path.join(SCRATCH.name, "prompts.json"))
@@ -49,7 +52,7 @@ def inspect(body):
     system_text = system if isinstance(system, str) else system[0]["text"]
     chat = "CHAT_REPLY (" in system_text
     plan = "GAME_PLAN (" in system_text
-    if body.get("model") != ("claude-haiku-5-5" if chat else "claude-opus-5-5"):
+    if body.get("model") != role("chat" if chat else "ask"):
         bad.append("model %r" % body.get("model"))
     bad += ["forbidden field %s" % k for k in FORBIDDEN if k in body or k in json.dumps(body.get("output_config", {}))]
     if body.get("max_tokens") != (192 if chat else 1024):
@@ -161,21 +164,21 @@ try:
     code, out, err = run("ok", "streamer", "astronaut")
     check(code == 0 and len(state["requests"]) == 1, "yesterday's calls do not count against today")
     # The helper never reaches a non-local API without the game's live marker (STREAM_ASK_LIVE=1: a real play with
-    # Ask Claude ON). The host here is a reserved name that can never resolve, so even a broken guard reaches nothing.
+    # Ask AI ON). The host here is a reserved name that can never resolve, so even a broken guard reaches nothing.
     if os.path.exists(USAGE):
         os.remove(USAGE)
     code, out, err = run("ok", "streamer", "astronaut", base="http://claude-mock.invalid")
     check(code == 1 and "STREAM_ASK_LIVE" in err and not usage(), "no live marker, not the local mock: refused before any request, exit 1: " + err)
     sys.path.insert(0, os.path.dirname(HELPER))
-    import claude_ask  # noqa: E402  (only its guard is called: no request)
+    import ai_ask  # noqa: E402  (only its guard is called: no request)
     keep = {k: os.environ.pop(k) for k in ("ANTHROPIC_BASE_URL", "STREAM_ASK_LIVE") if k in os.environ}
     try:
-        no_marker = claude_ask.live_allowed()  # the real endpoint (no base URL), no marker
+        no_marker = ai_ask.live_allowed()  # the real endpoint (no base URL), no marker
         os.environ["ANTHROPIC_BASE_URL"] = "http://localhost:9"
-        local = claude_ask.live_allowed()
+        local = ai_ask.live_allowed()
         os.environ["ANTHROPIC_BASE_URL"] = "https://api.anthropic.com"
         os.environ["STREAM_ASK_LIVE"] = "1"
-        marked = claude_ask.live_allowed()
+        marked = ai_ask.live_allowed()
     finally:
         for k in ("ANTHROPIC_BASE_URL", "STREAM_ASK_LIVE"):
             os.environ.pop(k, None)

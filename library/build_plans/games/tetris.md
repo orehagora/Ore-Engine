@@ -349,7 +349,7 @@ t       e       t       r       i     s
 ```
 Width 5+1+5+1+5+1+5+1+3+1+5 = 33 cells at 14 x 12 px = 462 x 84 px. Bands by row: rows 0-1 amber, 2-3 coral, 4-5 magenta, 6 teal (c1 fill, style B). The inspector checks the rendered word reads `tetris` (PLAN_FAST_GAMES "inspect the rendered logo"). This is the only title lettering; no generated image contains the word.
 
-### 7.4 HUD art request list for the image worker (ore-codex; images only, no text in any image, transparent where noted, PS1-flat-colour pixel look, our palette: slate `#2B2F3A`, steel `#3C4252`, amber `#FFC145`, ink `#F4F1E8`, black `#07080C`)
+### 7.4 HUD art request list for the image worker (ore-picture; images only, no text in any image, transparent where noted, PS1-flat-colour pixel look, our palette: slate `#2B2F3A`, steel `#3C4252`, amber `#FFC145`, ink `#F4F1E8`, black `#07080C`)
 
 | ID | Purpose | Size | States | Padding / 9-slice insets | Destination |
 |---|---|---|---|---|---|
@@ -662,7 +662,7 @@ Rules overridden for accuracy, and what the original does:
 | ID | Owner | Inputs | Outputs | Acceptance checks |
 |---|---|---|---|---|
 | AB01 | coding: ore-game-programmer | sections 3, 4, 11; `gridboard.h/.cpp/_checks.cpp`; KEYS.md | EA01-EA14, EA18, EA19 in `GridBoard` (one board, no second copy); EA10/EA15 vars and table state; the record `tetris` in `prompts.json` replacing the old one; new `board_checks` cases named `tetris_*` | every check column of 4.2 passes in `--sim board_checks`; the Kilnfall-style and match/word boards still pass their checks; `--sim checks` key table passes; title is exactly `tetris` in record, window and Game box |
-| AB02 | HUD art: ore-codex (images only) | section 7.4, palette, captures V05, V03, V04, V10 as layout references | AR01-AR05, AR08-AR14, AR16 PNGs in `assets/games/tetris/` with insets recorded | each asset opened at 640x480: no text in any image, seams invisible on AR01, 9-slice stretches without distortion, craft readable at 32 px height, the judge >= 8/10 against the plan |
+| AB02 | HUD art: ore-picture (images only) | section 7.4, palette, captures V05, V03, V04, V10 as layout references | AR01-AR05, AR08-AR14, AR16 PNGs in `assets/games/tetris/` with insets recorded | each asset opened at 640x480: no text in any image, seams invisible on AR01, 9-slice stretches without distortion, craft readable at 32 px height, the judge >= 8/10 against the plan |
 | AB03 | UI implementation: AI UI worker (PS1 style) | section 6 boxes and text, 7.2-7.3 recipes, AB02 images, vars of EA10 | EA16, EA17: screens SC01-SC11, HUD, tile and logo drawing, curtain, endings, key help, native text | per-screen capture at 640x480 beside its original capture; every string fits and reads at 16 px; focus visible; same bounds for draw and click; the route in section 5 runs by keys only |
 | AB04 | sound: ore-sound | section 9, mood and BPM table | the five tracks (and 3 fast variants) and 15 effects, WAV/OGG, named by the IDs, plus a loudness note | lengths within 5% of the table, loops seamless, fast variant restarts the track, no quoted melody, priority ladder mixed on three setups (headphones, laptop, small speaker) |
 | AB05 | stitching: Judge directs | all outputs | linked game: keys, vars to HUD, danger event to music and tint, level to palette, route | owner decision 7 route: NEW GAME > play > game over > ending (>= 30,000 seed) or not > name entry > SC04 > title, by keys and by the auto-player |

@@ -125,7 +125,7 @@ std::string quote_arg(const std::string& arg) {
 
 std::shared_ptr<Boxes::Ask> Boxes::start_ask(const std::string& area, const std::string& message) {
   auto a = std::make_shared<Ask>();
-  std::string args = quote_arg(Lib::path_of("res://tools/claude_ask.py")) + " " + area + " " + quote_arg(message);
+  std::string args = quote_arg(Lib::path_of("res://tools/ai_ask.py")) + " " + area + " " + quote_arg(message);
   a->thread = std::thread([a, args] {
     a->code = run_process(claude_python() + " " + args, &a->out);
     a->done = true;

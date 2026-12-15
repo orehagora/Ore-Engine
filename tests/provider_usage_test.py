@@ -14,9 +14,9 @@ from unittest.mock import Mock, patch
 
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-import claude_ask
-import ore_codex
-import ore_fable
+import ai_ask
+import ore_worker
+import ore_judge
 
 
 class ProviderUsageTest(unittest.TestCase):
@@ -48,8 +48,8 @@ class ProviderUsageTest(unittest.TestCase):
             {"type": "turn.failed", "error": {"message": "usage limit"}},
         ], "raise SystemExit(7)")
         with tempfile.TemporaryFile(mode="w+", encoding="utf-8") as log:
-            with patch.object(ore_codex, "track_call", side_effect=self.track):
-                self.assertEqual(ore_codex.run_codex(command, model="sol-test", log=log, timeout=5), 7)
+            with patch.object(ore_worker, "track_call", side_effect=self.track):
+                self.assertEqual(ore_worker.run_codex(command, model="sol-test", log=log, timeout=5), 7)
             log.seek(0)
             log_text = log.read()
         self.assertIn("usage limit", log_text)
@@ -81,8 +81,8 @@ class ProviderUsageTest(unittest.TestCase):
             command = self.codex_process([
                 {"type": "turn.completed", "usage": {"input_tokens": 1, "output_tokens": 2}},
             ], tail)
-            with patch.object(ore_codex, "track_call", side_effect=tracked):
-                self.assertEqual(ore_codex.run_codex(command, timeout=5), 0)
+            with patch.object(ore_worker, "track_call", side_effect=tracked):
+                self.assertEqual(ore_worker.run_codex(command, timeout=5), 0)
             usage.set_totals.assert_called_once()
 
     def test_codex_model_metadata_and_mixed_usage(self):
@@ -93,27 +93,27 @@ class ProviderUsageTest(unittest.TestCase):
         ]
         usage = Mock()
         rows = (json.dumps(row).encode() for row in events)
-        ore_codex._codex_events(rows, StringIO(), StringIO(), usage, "unknown")
+        ore_worker._codex_events(rows, StringIO(), StringIO(), usage, "unknown")
         self.assertEqual([record.args[0] for record in usage.set_model.call_args_list],
                          ["gpt-6.2-sol", "gpt-6.2-sol", "unknown"])
 
     def test_legacy_config_model_only_when_unambiguous(self):
-        with tempfile.TemporaryDirectory(dir=ore_codex.ROOT / "work") as scratch, patch.dict(os.environ, CODEX_HOME=scratch):
+        with tempfile.TemporaryDirectory(dir=ore_worker.ROOT / "work") as scratch, patch.dict(os.environ, CODEX_HOME=scratch):
             directory = Path(scratch) / "pictures"
             directory.mkdir()
             (Path(scratch) / "config.toml").write_text('model = "gpt-6.2-sol"\n', encoding="utf-8")
-            self.assertEqual(ore_codex.configured_cli_model(directory), "gpt-6.2-sol")
+            self.assertEqual(ore_worker.configured_cli_model(directory), "gpt-6.2-sol")
             (directory / ".codex").mkdir()
             (directory / ".codex/config.toml").write_text('model = "other"\n', encoding="utf-8")
-            self.assertEqual(ore_codex.configured_cli_model(directory), "unknown")
+            self.assertEqual(ore_worker.configured_cli_model(directory), "unknown")
 
     def test_codex_timeout_keeps_emitted_usage(self):
         command = self.codex_process([
             {"type": "turn.completed", "usage": {"input_tokens": 5, "output_tokens": 6}},
         ], "import time\ntime.sleep(9)")
-        with patch.object(ore_codex, "track_call", side_effect=self.track):
+        with patch.object(ore_worker, "track_call", side_effect=self.track):
             with self.assertRaises(subprocess.TimeoutExpired):
-                ore_codex.run_codex(command, timeout=1)
+                ore_worker.run_codex(command, timeout=1)
         self.tracked[0][2].set_totals.assert_called_once_with(input_tokens=5, output_tokens=6,
                                                               cache_read_tokens=None, cache_write_tokens=None,
                                                               cost_usd=None)
@@ -121,21 +121,21 @@ class ProviderUsageTest(unittest.TestCase):
     def test_credit_exhaustion_does_not_replay_started_work(self):
         exhausted = {"type": "turn.failed", "error": {"message": "credit_balance_exhausted"}}
         command = self.codex_process([exhausted], "raise SystemExit(1)")
-        with patch.object(ore_codex, "track_call", side_effect=self.track):
-            with self.assertRaises(ore_codex.CreditBalanceExhausted):
-                ore_codex.run_codex(command, timeout=5, fallback_on_exhaustion=True)
+        with patch.object(ore_worker, "track_call", side_effect=self.track):
+            with self.assertRaises(ore_worker.CreditBalanceExhausted):
+                ore_worker.run_codex(command, timeout=5, fallback_on_exhaustion=True)
             started = {"type": "item.started", "item": {"type": "command_execution"}}
             command = self.codex_process([started, exhausted], "raise SystemExit(1)")
-            self.assertEqual(ore_codex.run_codex(command, timeout=5, fallback_on_exhaustion=True), 1)
+            self.assertEqual(ore_worker.run_codex(command, timeout=5, fallback_on_exhaustion=True), 1)
 
     def test_codex_uses_chatgpt_at_zero(self):
         auth = SimpleNamespace(returncode=0, stdout="Logged in using ChatGPT", stderr="")
         with (patch.dict(os.environ, CODEX_API_KEY="old-key"),
-              patch.object(ore_codex.shutil, "which", return_value="codex"),
-              patch.object(ore_codex, "key") as key,
-              patch.object(ore_codex.subprocess, "run", return_value=auth) as probe,
-              patch.object(ore_codex, "run_codex", return_value=0) as run):
-            self.assertEqual(ore_codex.dispatch("research", "test", None), 0)
+              patch.object(ore_worker.shutil, "which", return_value="codex"),
+              patch.object(ore_worker, "key") as key,
+              patch.object(ore_worker.subprocess, "run", return_value=auth) as probe,
+              patch.object(ore_worker, "run_codex", return_value=0) as run):
+            self.assertEqual(ore_worker.dispatch("research", "test", None), 0)
             key.assert_not_called()
             self.assertNotIn("CODEX_API_KEY", probe.call_args.kwargs["env"])
             self.assertNotIn("CODEX_API_KEY", run.call_args.kwargs["env"])
@@ -143,11 +143,11 @@ class ProviderUsageTest(unittest.TestCase):
 
     def test_codex_limit_does_not_retry_with_key(self):
         auth = SimpleNamespace(returncode=0, stdout="Logged in using ChatGPT", stderr="")
-        with (patch.object(ore_codex.shutil, "which", return_value="codex"),
-              patch.object(ore_codex, "key") as key,
-              patch.object(ore_codex.subprocess, "run", return_value=auth),
-              patch.object(ore_codex, "run_codex", return_value=1) as run):
-            self.assertEqual(ore_codex.dispatch("research", "test", None), 1)
+        with (patch.object(ore_worker.shutil, "which", return_value="codex"),
+              patch.object(ore_worker, "key") as key,
+              patch.object(ore_worker.subprocess, "run", return_value=auth),
+              patch.object(ore_worker, "run_codex", return_value=1) as run):
+            self.assertEqual(ore_worker.dispatch("research", "test", None), 1)
             run.assert_called_once()
             key.assert_not_called()
 
@@ -155,51 +155,51 @@ class ProviderUsageTest(unittest.TestCase):
         status = {"loggedIn": True, "authMethod": "claude.ai", "apiProvider": "firstParty"}
         auth = SimpleNamespace(returncode=0, stdout=json.dumps(status).encode())
         with (patch.dict(os.environ, ANTHROPIC_API_KEY="api-key", CLAUDE_CODE_EFFORT_LEVEL="high"),
-              patch.object(ore_fable.shutil, "which", return_value="claude"),
-              patch.object(ore_fable.subprocess, "run", return_value=auth),
-              patch.object(ore_fable, "run_session", return_value=0) as run):
+              patch.object(ore_judge.shutil, "which", return_value="claude"),
+              patch.object(ore_judge.subprocess, "run", return_value=auth),
+              patch.object(ore_judge, "run_session", return_value=0) as run):
             for repair in (False, True):
-                self.assertEqual(ore_fable.launch("test", log=StringIO(), repair=repair), 0)
+                self.assertEqual(ore_judge.launch("test", log=StringIO(), repair=repair), 0)
                 self.assertNotIn("ANTHROPIC_API_KEY", run.call_args.args[2])
                 self.assertNotIn("CLAUDE_CODE_EFFORT_LEVEL", run.call_args.args[2])
                 self.assertIn("medium", run.call_args.args[0])
             auth.stdout = b'{"loggedIn": false}'
             run.reset_mock()
-            with patch.object(ore_fable, "coordinate", return_value=0) as paid:
-                self.assertEqual(ore_fable.launch("test", log=StringIO()), 0)
+            with patch.object(ore_judge, "coordinate", return_value=0) as paid:
+                self.assertEqual(ore_judge.launch("test", log=StringIO()), 0)
                 run.assert_not_called()
                 self.assertEqual(paid.call_args.args[2]["ANTHROPIC_API_KEY"], "api-key")
                 auth.stdout = json.dumps(status).encode()
-                run.return_value = ore_fable.FABLE_START_UNAVAILABLE
-                self.assertEqual(ore_fable.launch("test", log=StringIO()), 0)
+                run.return_value = ore_judge.FABLE_START_UNAVAILABLE
+                self.assertEqual(ore_judge.launch("test", log=StringIO()), 0)
                 self.assertNotIn("ANTHROPIC_API_KEY", run.call_args.args[2])
                 self.assertEqual(paid.call_count, 2)
 
     def test_paid_fable_has_no_tools_and_delegates_to_separate_sol(self):
-        import ore_fable_dispatch as broker
+        import ore_judge_dispatch as broker
         decisions = [
             {"status": "delegate", "assignments": [{"description": "Review part", "prompt": "Review"}]},
             {"status": "complete", "summary": "Reviewed"},
         ]
         def fable(command, root, env, prompt, log, journal, report_out):
-            self.assertEqual(command[command.index("--model") + 1], "claude-fable-5-2")
+            self.assertEqual(command[command.index("--model") + 1], "judge-model")
             self.assertEqual(command[command.index("--tools") + 1], "")
             self.assertIn("--strict-mcp-config", command)
             self.assertIn("--bare", command)
             report_out["result"] = json.dumps(decisions.pop(0))
             return 0
-        with patch.object(broker, "run_session", side_effect=fable), patch.object(broker, "dispatch", return_value=0) as sol:
-            self.assertEqual(broker.coordinate("claude", ore_fable.ROOT, {"ANTHROPIC_API_KEY": "test"},
+        with patch.object(broker, "run_session", side_effect=fable), patch.object(broker, "dispatch", return_value=0) as sol, \
+                patch.dict(os.environ, {"ORE_ROLE_JUDGE": "judge-model"}):
+            self.assertEqual(broker.coordinate("claude", ore_judge.ROOT, {"ANTHROPIC_API_KEY": "test"},
                                                "test", StringIO(), None), 0)
             self.assertEqual(sol.call_count, 1)
             self.assertNotIn("env", sol.call_args.kwargs)
-            self.assertEqual(ore_codex.DEFAULT_MODEL, "gpt-6.2-sol")
 
     def test_legacy_image_entry_uses_local_flux(self):
         with tempfile.TemporaryDirectory() as scratch:
             path = Path(scratch) / "image.png"
-            with patch.object(ore_codex, "generate") as flux, redirect_stdout(StringIO()):
-                ore_codex.image("fixture", path)
+            with patch.object(ore_worker, "generate") as flux, redirect_stdout(StringIO()):
+                ore_worker.image("fixture", path)
             flux.assert_called_once_with("fixture", path, None, width=1536, height=1024)
 
     def test_claude_usage_survives_refusal_and_skips_local_mock(self):
@@ -209,15 +209,15 @@ class ProviderUsageTest(unittest.TestCase):
         create = Mock(return_value=response)
         sdk = SimpleNamespace(Anthropic=Mock(return_value=SimpleNamespace(messages=SimpleNamespace(create=create))))
         with patch.dict(sys.modules, anthropic=sdk), patch.dict(os.environ, STREAM_ASK_LIVE="1"), \
-                patch.object(claude_ask, "track_call", side_effect=self.track), patch.object(claude_ask, "_record"):
+                patch.object(ai_ask, "track_call", side_effect=self.track), patch.object(ai_ask, "_record"):
             for url in ("https://api.anthropic.com", "http://127.0.0.1:8000"):
                 with patch.dict(os.environ, ANTHROPIC_BASE_URL=url):
-                    with self.assertRaises(claude_ask.NoAnswer):
-                        claude_ask._create("talk", "system", "prompt", {}, kind="talk")
+                    with self.assertRaises(ai_ask.NoAnswer):
+                        ai_ask._create("talk", "system", "prompt", {}, kind="talk")
         self.assertEqual(create.call_count, 2)
         self.assertEqual(len(self.tracked), 1)
         provider, model, usage = self.tracked[0]
-        self.assertEqual((provider, model), ("claude", claude_ask.MODEL))
+        self.assertEqual((provider, model), ("claude", ai_ask.MODEL))
         logged = usage.record.call_args.kwargs
         cost = logged.pop("cost_usd")
         self.assertAlmostEqual(cost, (50 * 4 + 150 * 20 + 227 * 0.2 + 400 * 5) / 1_000_000)

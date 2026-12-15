@@ -368,10 +368,10 @@ static void creature_and_answer_checks() {
   check(!contains(props, "/wolf/") && contains(props, "/bird/"), "a Claude answer adding an enemy to the walking sim loses it; a critter stays");
   auto python = [](const char* code) { // OS.execute of the Claude helper's own code
     std::string out;
-    run_process(std::string("python -c \"import sys; sys.path.insert(0, sys.argv[1]); import claude_ask; ") + code + "\" \"" + Lib::path_of("res://tools") + "\"", &out);
+    run_process(std::string("python -c \"import sys; sys.path.insert(0, sys.argv[1]); import ai_ask; ") + code + "\" \"" + Lib::path_of("res://tools") + "\"", &out);
     return out;
   };
-  std::string vocab = python("print(claude_ask.vocabulary('game'))");
+  std::string vocab = python("print(ai_ask.vocabulary('game'))");
   check(contains(vocab, "CRITTERS: bird") && !contains(vocab, "wolf"), "Claude's game vocabulary offers critters and no enemies");
   Json cl = Lib::clean("game", {{"genre", "block sandbox"}, {"blocks", {{{"name", "unobtainium"}, {"c", "red"}}, {{"name", "grass"}, {"c", "#112233"}}, {{"name", "../x"}, {"c", "blue"}}, "x"}}});
   check(cl.value("genre", "") == "Block sandbox" && json_eq(json_get(cl, "palette", Json()), {{"grass", "#112233"}}) && Lib::clean("game", {{"genre", "chess"}}).value("genre", "") == "Walking sim",
@@ -381,7 +381,7 @@ static void creature_and_answer_checks() {
   check(box.value("genre", "") == "Block sandbox" && json_get(json_get(box, "sandbox", Json::object()), "biomes", Json::array()).size() == 1 &&
             json_get(json_get(box["sandbox"], "palette", Json::object()), "grass", "").get<std::string>() == "#3a7a2a" && box.value("title", "") == "CUBE TEST" && !box.contains("world"),
         "a Claude answer choosing the block sandbox builds one, with its biome and block colours");
-  vocab = python("print(claude_ask.vocabulary('game')); print(claude_ask.TASK['game'])");
+  vocab = python("print(ai_ask.vocabulary('game')); print(ai_ask.TASK['game'])");
   check(contains(vocab, "SANDBOX BIOMES: ") && contains(vocab, "copper_ore") && contains(vocab, "block sandbox"), "Claude is offered the genre choice, the sandbox biomes and the block names");
 }
 
@@ -410,7 +410,7 @@ static void censor_checks(Boxes& scene, const std::string& scratch) {
   std::string file = fs::absolute(Lib::path_of(scratch + "/censor_table.json")).string();
   write_atomic(file, json_text(table));
   std::string out;
-  int code = run_process("python -c \"import json, sys; sys.path.insert(0, sys.argv[1]); import claude_ask as c; t = json.load(open(sys.argv[2], encoding='utf-8')); "
+  int code = run_process("python -c \"import json, sys; sys.path.insert(0, sys.argv[1]); import ai_ask as c; t = json.load(open(sys.argv[2], encoding='utf-8')); "
                          "print(json.dumps([c.censor(s) for s in t[:-1]] + [c._user(t[-1])]))\" \"" + Lib::path_of("res://tools") + "\" \"" + file + "\"", &out);
   Json py = json_parse(out), mine = Json::array();
   for (size_t i = 0; i + 1 < table.size(); i++) mine.push_back(Lib::censor(table[i]));
@@ -590,9 +590,9 @@ static void claude_checks(Boxes& scene, const std::string& scratch) {
   wait_asks(scene);
   set_env("CLAUDE_ASK_FAKE", nullptr);
   check(Lib::no_answer("streamer", "a man holding a parrot") && !scene._can_ask(), "an answer that builds nothing is remembered too; no canned answer, no calls");
-  // the "Ask Claude" switch: OFF by default (this run's tune.json copy has no "ask_claude"), remembered, and no call
+  // the "Ask AI" switch: OFF by default (this run's tune.json copy has no "ask_claude"), remembered, and no call
   // unless it is ON in a real play
-  check(!scene.ask_on(), "the Ask Claude switch is OFF by default");
+  check(!scene.ask_on(), "the Ask AI switch is OFF by default");
   scene.live = true; // as in a real play
   scene.apply("streamer", "zorgleflap with a quibbly hat");
   check(!scene._live() && scene.asking() == 0 && !getenv("STREAM_ASK_LIVE"), "OFF: no call, even in a real play");
@@ -673,7 +673,7 @@ static void claude_checks(Boxes& scene, const std::string& scratch) {
   write_atomic(fake, R"({"reply":"Try the lantern path."})");
   scene.live = true;
   scene.ask_chat("where is the exit?");
-  check(scene.take_chat_reply().empty(), "Claude chat: Ask Claude off skips viewer replies");
+  check(scene.take_chat_reply().empty(), "Claude chat: Ask AI off skips viewer replies");
   scene.ask_switch(true);
   scene.ask_chat("where is the exit?");
   std::string reply;

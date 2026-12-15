@@ -334,9 +334,9 @@ bool note_repair_active() { return repair_session != nullptr; }
 std::string active_repair_note() { return repair_label; }
 
 static void start_repair(const std::string& path, const std::string& report) {
-  const std::string launcher = res_path("res://tools/ore_fable.py");
+  const std::string launcher = res_path("res://tools/ore_judge.py");
   const char* args[] = {"pythonw.exe", launcher.c_str(), "--fix-note", path.c_str(), nullptr};
-  // claim marks: .repair = the text being repaired; .repairing = unfinished (ore_fable.py removes it on success)
+  // claim marks: .repair = the text being repaired; .repairing = unfinished (ore_judge.py removes it on success)
   if (!write_atomic(path + ".repairing", report) || !write_atomic(path + ".repair", report)) {
     repair_status = "Could not save repair request.";
     return;

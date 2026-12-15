@@ -61,7 +61,7 @@ The judging session scores models, pictures and presets (80 out of 100; Ore 90) 
 | `library/mechanics.json`, `genres.json`, `engine/core/mechanics.cpp` | Every mechanic with its clash group and status; genre words and game names -> mechanics; the left-to-right rule (game.md "Mechanics and genres") |
 | `assets/actors, props, level, enemies, pickups` | Blender models (`.glb`), built by scripts in `tools/blender/` |
 | `assets/anims, sounds, voice` | Shared animation clips, original sounds, Voice Tool lines |
-| `tools/` | `make_actors.py`, `make_anims.py`, `make_sounds.py`, `voice_server.py`, `velvet_say.py`, `make_index.py`, `make_template_library.py`, `desk.py` (desk answers and background parts) |
+| `tools/` | `make_actors.py`, `make_anims.py`, `make_sounds.py`, `voice_server.py`, `voice_say.py`, `make_index.py`, `make_template_library.py`, `desk.py` (desk answers and background parts) |
 | `tools/capabilities_check.py` | Run at session start; the owner's capabilities file is read-only |
 | `library/titles/MECHANICS_LEFT.md`, `library/MECHANIC_TREE.md` | What is left to build (`python tools/mechanics_left.py`) and the mechanic tree (`python tools/mechanic_tree.py --check`) |
 | `engine/tests/ore_tests.cpp`, `engine/game/sandbox_checks.cpp`, `engine/shell/selftest.cpp`, `tests/*.py` | The checks (below) |
@@ -158,7 +158,7 @@ With you (the user pastes a prompt, or says to process the requests):
 
 ## Asking the AI at run time
 
-A prompt shows today's result at once. AI model is asked (background thread, `tools/claude_ask.py <area>
+A prompt shows today's result at once. AI model is asked (background thread, `tools/ai_ask.py <area>
 <prompt>`, `engine/core/boxes.cpp` `_ask_claude`) only when all of these hold, so tokens are spent once per new wording at most:
 - no exact saved record, or only a streamer `compose` made from words it did not all use (`"by": "local"`);
   records `"by": "claude"`, `"by": "library"` and template records never call;
@@ -168,19 +168,19 @@ A prompt shows today's result at once. AI model is asked (background thread, `to
 - the prompt is not in `prompts.json` `"no_answer"` (a paid call that gave nothing usable: refusal, cut short, not
   JSON, or an answer that builds nothing; the local record stays);
 - no call for the same prompt is already running (two quick submissions = one call);
-- the **"Ask Claude" switch** (above the streamer prompt; `engine/core/boxes.cpp` `ask_switch`) is ON. It is OFF unless the owner
-  turns it on and is remembered in `library/tune.json` `"ask_claude"`. It reads "Ask Claude: OFF", "ON", or "ON, but no
+- the **"Ask AI" switch** (above the streamer prompt; `engine/core/boxes.cpp` `ask_switch`) is ON. It is OFF unless the owner
+  turns it on and is remembered in `library/tune.json` `"ask_claude"`. It reads "Ask AI: OFF", "ON", or "ON, but no
   API key is set";
 - this is a **real play** (`Boxes::_live`): the shell started the worker with `--live`. `--selftest`, `--shot`,
   `--sim` and tests never call, whatever the switch says;
 - `ANTHROPIC_API_KEY` is set in the game's environment, or a desk is waiting (else no process starts; the status line
   says so). `CLAUDE_ASK_FAKE=<json file>` (a canned answer, no network) works in tests whatever the switch says.
-Only when all of this holds does the game set `STREAM_ASK_LIVE=1` for the helper. `tools/claude_ask.py` `_create`
-(also used by `claude_talk.py`) refuses the paid API without it (exit 1, "Not asking the AI: ... STREAM_ASK_LIVE is not
-set"); a localhost `ANTHROPIC_BASE_URL` (the `tests/claude_mock.py` mock) needs no marker. The desk costs nothing and
+Only when all of this holds does the game set `STREAM_ASK_LIVE=1` for the helper. `tools/ai_ask.py` `_create`
+(also used by `ai_talk.py`) refuses the paid API without it (exit 1, "Not asking the AI: ... STREAM_ASK_LIVE is not
+set"); a localhost `ANTHROPIC_BASE_URL` (the `tests/ai_mock.py` mock) needs no marker. The desk costs nothing and
 is not guarded in the helper, only in the game. Tests also unset `ANTHROPIC_API_KEY` in their own process.
 
-The request (checked by `tests/claude_mock.py`, a local mock server, no cost): model `claude-opus-5-5`, effort low,
+The request (checked by `tests/ai_mock.py`, a local mock server, no cost): model `claude-opus-5-5`, effort low,
 JSON-schema output, `max_tokens` 1024, one cached system block (rules + the vocabulary for that area only, sorted, the
 same bytes every call), the prompt last as `<description>...</description>` with `<` `>` replaced. No thinking,
 sampling, prefill or tool_choice parameters. 45 s timeout, at most one retry. A refusal is simply "no answer".
@@ -221,18 +221,18 @@ Setup (once, by the owner):
    **New...** -> name `ANTHROPIC_API_KEY`, value: the key from console.anthropic.com -> OK, OK. (This keeps the key out
    of any command history.)
 3. Close Ore Engine completely and open it again (a running program never sees a new variable).
-4. In the game, click **Ask Claude: OFF** (above the streamer prompt) so it reads "Ask Claude: ON". If it reads "ON,
+4. In the game, click **Ask AI: OFF** (above the streamer prompt) so it reads "Ask AI: ON". If it reads "ON,
    but no API key is set", go back to step 2 and 3. Click it again to stop all calls; it is remembered.
 5. Type a new prompt: the status line shows "asking the AI..." then "Asked the AI: built ...". Check
    `library/claude_usage.json` after the first few.
-Tests: `py -3.9 tests/claude_mock.py` (request path, errors, caps).
+Tests: `py -3.9 tests/ai_mock.py` (request path, errors, caps).
 
 ### The desk (answers without an API key)
 
 With no `ANTHROPIC_API_KEY`, a coding agent session on this PC can answer instead, while the owner plays. The key,
 when set, always wins. The desk counts as alive while `library/desk/alive` is under 90 s old (`tools/desk.py wait`
 touches it every 20 s). The game checks it once per prompt sent (`Lib::desk_alive`), not every frame.
-- `claude_ask.py` writes `library/desk/in/<id>.json` = {id (12 hex of area + prompt + time), area, prompt (censored,
+- `ai_ask.py` writes `library/desk/in/<id>.json` = {id (12 hex of area + prompt + time), area, prompt (censored,
   `<>` replaced, exactly what the API gets), system (the API's exact system text for that area), schema, time}. It then
   polls for `desk/out/<id>.json` 4 times a second for up to `DESK_WAIT` (240 s, top of the helper), deletes both files
   and returns the answer through the same checks as an API answer (then `clean` in the game). Timeout: exit 1 "the
@@ -255,7 +255,7 @@ look-alike letters and the separators the filter sees through. Each listed word 
 (`engine/core/library.cpp` `Lib::censor`; the same rule in `tools/censor.py` for the Python tools). Applied: `resolve`,
 `from_claude` and `norm` (so keys, saved records, `requests.json`, `current` and what is sent to the AI), `_text`
 (every string of the AI's answer), chat lines and viewer names (`engine/core/stream.cpp` `_chat_line`), the prompt label, the
-voice (`engine/core/sfx.cpp` `_file`, `_job` = the queue request, `_play` = what is said and captioned), `claude_ask.py` `_user`
+voice (`engine/core/sfx.cpp` `_file`, `_job` = the queue request, `_play` = what is said and captioned), `ai_ask.py` `_user`
 and `voice_server.py` (which says "bleep" for the asterisks). Whole words only: a run of letters, look-alikes and
 joiners (`w.o.r.d`, `w0rd`) or of single spaced letters (`w o r d`) must be exactly a listed word (letters may
 repeat, then s/z/h), so Niger, snigger, Scunthorpe or "sing in German" pass; a word split by a space into longer
@@ -284,7 +284,7 @@ library before the 9 bar. Rebuild after new meshes:
 
 ## Reference pictures
 
-All generated pictures come from [Picture Maker](../../../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art) (the ore-codex agent, `tools/ore_flux.py`). Submit the image request through Ore, using the [main-menu prompts](level-art.md#main-menu-references) for menu artwork.
+All generated pictures come from [Picture Maker](../../../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art) (the ore-picture agent, `tools/ore_picture.py`). Submit the image request through Ore, using the [main-menu prompts](level-art.md#main-menu-references) for menu artwork.
 
 
 ## Scoring (the pass bar is 8 out of 10: 80 or more out of 100; 9 out of 10 is perfect; reusing an existing part still needs above 90)

@@ -24,10 +24,10 @@ Judge has no shell and no clock in this run: scores from scripts are run by work
 
 | Job | Phase | Owner | Input | Output | Done when | Status |
 |---|---|---|---|---|---|---|
-| PP1 pre plan | 1 | ore-sonnet | prompt | `library/build_plans/games/hollow_knight_preplan.md` | title, main mode, run length with source | COMPLETE: approved by Judge, about 27 h main story (second-hand: HowLongToBeat refused the read; svg.com article of 3 May 2021 quotes it), completionist 65.15 h stored |
-| RS-A world research | 2 | ore-sonnet | web sources | `work/hollow_knight/research/world.md` | areas, links, gates, order, benches, stations, NPCs, shops, map system, menus, HUD, transitions, endings, achievements; each claim cited | IN PROGRESS (hollow-knight-81208) |
-| RS-B mechanics and actors research | 2 | ore-sonnet | web sources | `work/hollow_knight/research/mechanics_actors.md` | player moves with numbers, charms, spells, items, every enemy and boss with behaviour and animations, sound facts; each claim cited | IN PROGRESS (hollow-knight-81208) |
-| FM1 appeal researcher / fun monitor | 2-6 | ore-sonnet | web sources, guide book, each batch | `work/hollow_knight/research/appeal.md`, later the Guide book score here | Fun mechanics list with cited moments; Planning and Stitching scores | IN PROGRESS (hollow-knight-81208) |
+| PP1 pre plan | 1 | ore-planner | prompt | `library/build_plans/games/hollow_knight_preplan.md` | title, main mode, run length with source | COMPLETE: approved by Judge, about 27 h main story (second-hand: HowLongToBeat refused the read; svg.com article of 3 May 2021 quotes it), completionist 65.15 h stored |
+| RS-A world research | 2 | ore-planner | web sources | `work/hollow_knight/research/world.md` | areas, links, gates, order, benches, stations, NPCs, shops, map system, menus, HUD, transitions, endings, achievements; each claim cited | IN PROGRESS (hollow-knight-81208) |
+| RS-B mechanics and actors research | 2 | ore-planner | web sources | `work/hollow_knight/research/mechanics_actors.md` | player moves with numbers, charms, spells, items, every enemy and boss with behaviour and animations, sound facts; each claim cited | IN PROGRESS (hollow-knight-81208) |
+| FM1 appeal researcher / fun monitor | 2-6 | ore-planner | web sources, guide book, each batch | `work/hollow_knight/research/appeal.md`, later the Guide book score here | Fun mechanics list with cited moments; Planning and Stitching scores | IN PROGRESS (hollow-knight-81208) |
 | CAP1 direct captures | 2 | general worker (opus) | published source images | `work/hollow_knight/research/captures/` + `LEDGER.md` | menu, HUD, inventory, map, areas, actors saved unedited with provenance; gaps listed | IN PROGRESS (hollow-knight-81208) |
 
 ## Progress log (run hollow-knight-81208)

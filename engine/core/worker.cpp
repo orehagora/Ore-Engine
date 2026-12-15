@@ -300,7 +300,7 @@ int worker_start(WorkerRun& r, const WorkerScene& s) {
     else if (!strcmp(r.argv[i], "--restore") && !resumed) restore = r.argv[++i];
   }
   for (int i = 1; i < r.argc; i++) g_boxes.live |= !strcmp(r.argv[i], "--live"); // a real play: only then may Claude be asked
-  g_boxes.headless = false; // stream.gd in a window: "; Ask Claude is OFF" goes on the status line
+  g_boxes.headless = false; // stream.gd in a window: "; Ask AI is OFF" goes on the status line
   g_boxes.show = s.show;
   if (const char* lib = getenv("STREAM_LIBRARY"); lib && *lib) Lib::set_root(lib); // a test's or shot's scratch copy
   log_init(s.section);

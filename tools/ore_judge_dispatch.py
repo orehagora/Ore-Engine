@@ -5,15 +5,16 @@ from pathlib import Path
 import tempfile
 import uuid
 
-from ore_codex import dispatch
-from ore_fable_events import record_event, run_session
+from ore_worker import dispatch
+from roles import model_flag
+from ore_judge_events import record_event, run_session
 
 
 def coordinate(cli, root, env, prompt, log, journal):
     command = [cli, "--bare", "--setting-sources", "", "--strict-mcp-config", "--tools", "",
-               "--model", "claude-fable-5-2", "--effort", "medium", "--no-session-persistence",
+               *model_flag("judge"), "--effort", "medium", "--no-session-persistence",
                "--print", "--output-format", "stream-json", "--verbose"]
-    lead = (root / ".claude/agents/ore-fable.md").read_text(encoding="utf-8")
+    lead = (root / ".claude/agents/ore-judge.md").read_text(encoding="utf-8")
     rules = (lead + "\nYou are the API-funded delegation agent. The host executes your assignments with "
              "separate signed-in GPT-6.2 Sol workers. Reply with a single JSON object, without fences. "
              "Use status delegate, complete or blocked, a brief summary, and an assignments array. "
@@ -27,7 +28,7 @@ def coordinate(cli, root, env, prompt, log, journal):
 
     def work(item):
         ident = uuid.uuid4().hex
-        record_event(journal, "worker_dispatched", id=ident, worker="ore-codex", description=item["description"])
+        record_event(journal, "worker_dispatched", id=ident, worker="ore-picture", description=item["description"])
         try:
             with tempfile.TemporaryDirectory() as tmp:
                 output = Path(tmp) / "result.txt"

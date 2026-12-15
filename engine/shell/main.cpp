@@ -985,7 +985,7 @@ static void log_unfinished_work() {
 }
 
 static bool launch_generation(const std::string& title, const std::string& refresh_key, ULONGLONG now) {
-  const std::string launcher = res_path("res://tools/ore_fable.py");
+  const std::string launcher = res_path("res://tools/ore_judge.py");
   const std::string request = "--game=" + title;
   const std::string run_id = std::to_string(GetCurrentProcessId()) + "-" + std::to_string(now);
   g_generation_phase_file = res_path("res://work/auto-generation/" + run_id + ".phase");
@@ -1820,7 +1820,7 @@ static bool is_checkout_coordinator(HANDLE proc) {
       (!_wcsicmp(fs::path(image).filename().c_str(), L"pythonw.exe") ||
        !_wcsicmp(fs::path(image).filename().c_str(), L"python.exe"));
   const bool owned = python && argc >= 3 &&
-      fs::equivalent(argv[1], fs::u8path(res_path("res://tools/ore_fable.py")), ec);
+      fs::equivalent(argv[1], fs::u8path(res_path("res://tools/ore_judge.py")), ec);
   LocalFree(argv);
   return owned;
 }
@@ -2600,7 +2600,7 @@ static void draw_ui() {
     if (!g_automated && g_auto_generation && waiting + making > 0 && (waiting + making != parts_attempted || GetTickCount64() >= parts_stall) &&
         !g_parts_session && !g_generation_session && g_generation_queue.empty() && !game_refreshing() &&
         !note_repair_active() && GetTickCount64() >= parts_retry) {
-      const auto script = res_path("res://tools/ore_fable.py");
+      const auto script = res_path("res://tools/ore_judge.py");
       const char* args[] = {"pythonw.exe", script.c_str(), "--parts", nullptr};
       parts_attempted = waiting + making; // taken jobs too: --parts returns interrupted claims and judges made ones
       g_parts_session = start_agent(args);
@@ -2638,12 +2638,12 @@ static void draw_ui() {
       bool codex_job = false;
       for (const auto& [area, job] : webcam_jobs) { // Codex streamer and room pictures
         if (!job.process && job.status.empty()) continue;
-        court_in.jobs.push_back({"webcam-" + area, "ore-codex", "New " + area + " picture: " + job.status, false,
+        court_in.jobs.push_back({"webcam-" + area, "ore-picture", "New " + area + " picture: " + job.status, false,
                                  job.process ? court::JobState::Live : job.status.starts_with("Saved ") ? court::JobState::Ok : court::JobState::Error, job.hand, job.score});
         codex_job |= job.process != nullptr;
       }
       if (platform_fighter_title_process) {
-        court_in.jobs.push_back({"platform-fighter-title", "ore-codex",
+        court_in.jobs.push_back({"platform-fighter-title", "ore-picture",
                                  "Title art: " + platform_fighter_titles.front().title});
         codex_job = true;
       }
@@ -2652,7 +2652,7 @@ static void draw_ui() {
           court_in.jobs.push_back({std::string("build-") + pr.area, "ore-builder", std::string("Loading ") + pr.area + ": " + pr.current});
       for (const auto& j : court_in.jobs) codex_job |= court::is_codex(j.worker) && j.state == court::JobState::Live;
       if (g_auto_generation && !codex_job && g_usage_display.codex_live())
-        court_in.jobs.push_back({"codex-live", "ore-codex", "Creating artwork"});
+        court_in.jobs.push_back({"codex-live", "ore-picture", "Creating artwork"});
       court_in.cam_x = 1078 - left_x, court_in.cam_y = cam_mid - court_y;
       if (court_fake) court::fake_jobs(court_in, court_now, court_scene);
     }
@@ -2765,7 +2765,7 @@ static void draw_ui() {
       chrome::window_bezel(3);
       auto settings = read_library("tune.json");
       bool helper = json_get(settings, "ask_claude") == true;
-      if (ImGui::Checkbox("Ask Claude for prompt help (uses API or desk)", &helper) && settings.is_object()) {
+      if (ImGui::Checkbox("Ask AI for prompt help (uses API or desk)", &helper) && settings.is_object()) {
         settings["ask_claude"] = helper;
         if (!write_atomic(g_library + "/tune.json", settings.dump(2))) g_generation_status = "Could not save setting";
       }
@@ -3155,7 +3155,7 @@ int main(int argc, char** argv) {
   }
   if (selftest && argc == 3 && !strcmp(argv[2], "planner-queue")) {
     // Use only the isolated test launcher written by planner_queue_test.py.
-    const auto launcher = fs::path(res_path("res://tools/ore_fable.py"));
+    const auto launcher = fs::path(res_path("res://tools/ore_judge.py"));
     if (read_text(launcher.string()).find("# Ore planner queue fixture\n") != 0) return 2;
     g_auto_generation = true;
     box_enter("game", "portal");

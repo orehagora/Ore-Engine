@@ -93,7 +93,7 @@ def record_event(journal, event, **fields):
             stream.write(json.dumps(row, ensure_ascii=False) + "\n")
 
 
-def run_session(command, directory, env, prompt, log, journal, agent="ore-fable", report_out=None):
+def run_session(command, directory, env, prompt, log, journal, agent="ore-judge", report_out=None):
     with track_call("claude", agent, root=directory) as meter:
         meter.subscription = "ANTHROPIC_API_KEY" not in env
         return _run(command, directory, env, prompt, log, journal, SessionUsage(meter), report_out)

@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from ore_fable_events import SessionUsage
+from ore_judge_events import SessionUsage
 from ore_usage import refresh_display, track_call
 
 
@@ -24,7 +24,7 @@ class LedgerTest(unittest.TestCase):
         return json.loads((self.root / "work/auto-generation/usage-display.json").read_text())[provider]
 
     def test_subscription_claude_shows_no_tokens_or_dollars(self):
-        with track_call("claude", "ore-fable", root=self.root) as meter:
+        with track_call("claude", "ore-judge", root=self.root) as meter:
             meter.subscription = True
             meter.set_totals(input_tokens=100, output_tokens=5, cost_usd=1.5, estimated=True)
         got = self.view("claude")
@@ -80,7 +80,7 @@ class LedgerTest(unittest.TestCase):
         self.assertFalse(got["last_estimated"] or got["unknown_cost"])
 
     def test_claude_deduplicates_stream_and_prefers_final_usage(self):
-        with track_call("claude", "ore-fable", root=self.root) as call:
+        with track_call("claude", "ore-judge", root=self.root) as call:
             stream = SessionUsage(call)
             msg = {"type": "assistant", "message": {"id": "msg1", "model": "claude-fable-5-2",
                    "usage": {"input_tokens": 12, "cache_read_input_tokens": 32, "output_tokens": 10}}}

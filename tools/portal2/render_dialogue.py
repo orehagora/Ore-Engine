@@ -1,4 +1,4 @@
-"""Stage Portal 2 dialogue with VelvetVoice (run with $VELVETVOICE_DIR/venv/Scripts/python).
+"""Stage Portal 2 dialogue with VelvetVoice (run with $VOICE_TOOL_DIR/venv/Scripts/python).
 Each speaker's reference is a VelvetVoice designed voice (description) saying its sample; cues are cloned from it."""
 
 import argparse
@@ -51,13 +51,13 @@ def audio_metrics(path):
 
 
 def render(velvet, target, request):
-    import time, velvet_say
+    import time, voice_say
     import torch; torch.manual_seed(request.get("seed", 0))  # same seed, same take
     start = time.time()
     temporary = target.with_suffix(".part.wav")
     try:
         voice = request["ref_audio"] if "ref_audio" in request else velvet.generate_voice(description=request["description"], save_path=str(target.with_suffix(".voice.wav")))
-        velvet_say.gen(velvet, request["text"], voice, temporary)
+        voice_say.gen(velvet, request["text"], voice, temporary)
         metrics = audio_metrics(temporary)
         if metrics["channels"] != 1:
             raise ValueError("Expected mono VelvetVoice WAV")
@@ -138,8 +138,8 @@ def run(args):
         print(f"{key}: {record['seconds']:.3f} s", flush=True)
 
     sys.path.insert(0, str(HERE.parent))
-    import velvet_say
-    velvet = velvet_say.load("voice_gen")
+    import voice_say
+    velvet = voice_say.load("voice_gen")
     for speaker, voice in voices.items():
         take("references", speaker, references / f"{speaker}.wav",
              {"text": voice["sample"], "description": voice["description"],
