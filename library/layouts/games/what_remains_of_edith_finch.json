@@ -1,0 +1,233 @@
+{
+ "key": "what_remains_of_edith_finch",
+ "title": "Minimum playable area: one exterior path then a house of about 18 rooms with sealed bedrooms, one scene each (8 sealed rooms, 6-8 hidden ways)",
+ "archetype": "house_chain",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "EXTERIOR PATH",
+   "rect": [
+    0,
+    0,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ENTRY HALL",
+   "rect": [
+    12,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LIVING ROOM",
+   "rect": [
+    20,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "PASSAGE",
+   "rect": [
+    30,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SEALED BEDROOM 1",
+   "rect": [
+    40,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LADDER ROOM",
+   "rect": [
+    42,
+    8,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SEALED BEDROOM 2",
+   "rect": [
+    34,
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ATTIC",
+   "rect": [
+    24,
+    8,
+    10,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    12,
+    4
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    20,
+    4
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    30,
+    4
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    40,
+    4
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    43,
+    8
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    42,
+    12
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    34,
+    12
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    6,
+    4
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    25,
+    4
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "switch",
+   "at": [
+    44,
+    4
+   ],
+   "label": "SWITCH",
+   "id": "sw4"
+  },
+  {
+   "kind": "switch",
+   "at": [
+    38,
+    12
+   ],
+   "label": "SWITCH",
+   "id": "sw6"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    30,
+    13
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ]
+}

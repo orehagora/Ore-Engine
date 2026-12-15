@@ -1,0 +1,263 @@
+{
+ "key": "sid_meier_s_pirates",
+ "title": "One sea map: mainland coast, gulf, island chain, about 30 ports; first career area",
+ "archetype": "sea_map",
+ "grid": 2,
+ "speed": 10.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HOME PORT",
+   "rect": [
+    0,
+    0,
+    16,
+    14
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "water",
+   "label": "COAST SEA",
+   "rect": [
+    16,
+    0,
+    24,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "PORT 2",
+   "rect": [
+    40,
+    0,
+    16,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "water",
+   "label": "GULF",
+   "rect": [
+    56,
+    0,
+    24,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FORT PORT",
+   "rect": [
+    56,
+    14,
+    16,
+    14
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "water",
+   "label": "ISLAND SEA",
+   "rect": [
+    32,
+    14,
+    24,
+    14
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND PORT",
+   "rect": [
+    16,
+    14,
+    16,
+    14
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    56,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    71,
+    14
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    56,
+    15
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    32,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    7
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    7,
+    7
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    8,
+    7
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    47,
+    7
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    63,
+    21
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    43,
+    21
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "shop",
+   "at": [
+    23,
+    21
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    25,
+    21
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "optional": [],
+ "notes": []
+}

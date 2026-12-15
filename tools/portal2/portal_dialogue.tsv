@@ -1,0 +1,61 @@
+id	stage	position	when	speaker	line
+01	chamber_00	entry	{"timer": 1.0}	GLaD0S	Welcome to the test. Please stay calm and follow the floor lights.
+02	chamber_00	pickup	{"flag": "projector_acquired"}	GLaD0S	That tool is yours now. It is perfectly safe, mostly.
+03	chamber_00	exit		GLaD0S	Well done. The lift is waiting, and so is the next room.
+04	chamber_01	entry	{"timer": 1.0}	GLaD0S	A second colour has been prepared for you. Please enjoy it.
+05	chamber_01	pickup	{"flag": "projector_upgraded"}	GLaD0S	Both ends of the tool now work. Try not to fall.
+06	chamber_01	exit		GLaD0S	You are doing very well. We are quietly impressed.
+07	chamber_02	entry	{"timer": 1.0}	GLaD0S	This room contains a crate. Treat it kindly.
+08	chamber_02	exit		GLaD0S	The crate felt nothing. Please continue to the lift.
+09	chamber_03	entry	{"timer": 1.0}	GLaD0S	Some floors are deliberately missing. Think in doorways.
+10	chamber_03	exit		GLaD0S	Your hopping was noted and approved.
+11	chamber_04	entry	{"timer": 1.0}	GLaD0S	The pool below is not water. It only looks friendly.
+12	chamber_04	exit		GLaD0S	Dry and intact. That is the best outcome.
+13	chamber_05	entry	{"timer": 1.0}	GLaD0S	Please avoid the glowing ball. It is not sociable.
+14	chamber_05	exit		GLaD0S	The catcher is satisfied. So am I.
+15	chamber_06	entry	{"timer": 1.0}	GLaD0S	Gravity is generous here. Please accept its speed.
+16	chamber_06	exit		GLaD0S	That was a very fast way to travel.
+17	chamber_07	entry	{"timer": 1.0}	GLaD0S	The violet curtain ahead erases doors and crates alike.
+18	chamber_07	exit		GLaD0S	You have learned to arrive before your belongings.
+19	chamber_08	entry	{"timer": 1.0}	GLaD0S	Tall rooms need a long run-up. Fall responsibly.
+20	chamber_08	exit		GLaD0S	You landed beautifully. We checked twice.
+21	chamber_09	entry	{"timer": 1.0}	GLaD0S	The platform only moves while the crate is heavy enough.
+22	chamber_09	exit		GLaD0S	Crossing complete. The pool was disappointed.
+23	chamber_10	entry	{"timer": 1.0}	GLaD0S	Two catchers, one launcher, and very little patience.
+24	chamber_10__ball	exit		GLaD0S	Both catchers are pleased. Please move along.
+25	chamber_11	entry	{"timer": 1.0}	GLaD0S	Two rooms, two chores. Ball first, crate second.
+26	chamber_11__ballast	exit		GLaD0S	Chores complete. You are an excellent employee.
+27	chamber_12	entry	{"timer": 1.0}	GLaD0S	This gap is wider than it looks. Fall further.
+28	chamber_12	exit		GLaD0S	Distance achieved. The pit sends its regards.
+29	chamber_13	entry	{"timer": 1.0}	GLaD0S	The button is timed. Unlike me, it is impatient.
+30	chamber_13	exit		GLaD0S	Punctual. We will mention it in your file.
+31	chamber_14	entry	{"timer": 1.0}	GLaD0S	Please aim down. The ball already is.
+32	chamber_14	exit		GLaD0S	Catch confirmed. Do not look so pleased.
+33	chamber_15	entry	{"timer": 1.0}	GLaD0S	A guard lamp is on duty ahead. Please be rude to it.
+34	chamber_15	exit		GLaD0S	The guard has fallen. Do give it my regards.
+35	chamber_16	entry	{"timer": 1.0}	GLaD0S	Your crate wishes to be delivered. Then it wishes to be burned.
+36	chamber_16__burn	exit		GLaD0S	Cuba has been recycled. Please do not write about it.
+37	chamber_17	entry	{"timer": 1.0}	GLaD0S	Three small tasks. Several long falls. No rush.
+38	chamber_17__ball	exit		GLaD0S	Your survival rate is higher than projected.
+39	chamber_18	entry	{"timer": 1.0}	GLaD0S	The upper ledges are stacked for your convenience.
+40	chamber_18__ball	exit		GLaD0S	Only one chamber remains. I will miss you.
+41	chamber_19	entry	{"timer": 1.0}	GLaD0S	The last room. Please jump far and think less.
+42	chamber_19__fling	exit		GLaD0S	The lift will now take you somewhere private.
+43	getaway	entry	{"timer": 1.0}	GLaD0S	You were not meant to see this corridor.
+44	getaway	exit		GLaD0S	Those guards were expensive. You will be billed.
+45	getaway__ball	entry	{"timer": 1.0}	GLaD0S	The crawl space is for pipes, not people.
+46	getaway__glass	entry	{"timer": 1.0}	GLaD0S	A rocket is aimed at you. This is not a test.
+47	getaway__ballast	entry	{"timer": 1.0}	GLaD0S	The tunnel climbs. So does my temper.
+48	getaway__ballast	exit		GLaD0S	The hall is open. Please come in. I insist.
+49	boss	entry	{"timer": 1.0}	GLaD0S	Take the blue sphere to the furnace. Everything will be fine.
+50	boss	event	{"flag": "incinerated_1"}	GLaD0S	Gas is rising. Please use your remaining minutes wisely.
+51	boss	aside	{"timer": 59, "since": "incinerated_1"}	GLaD0S	Five minutes remain. I would hurry, wouldn't you?
+52	boss	event	{"flag": "incinerated_2"}	GLaD0S	That was my curiosity. You are being very thorough.
+53	boss	aside	{"timer": 179, "since": "incinerated_1"}	GLaD0S	Three minutes. Your breathing sounds expensive.
+54	boss	event	{"flag": "incinerated_3"}	GLaD0S	Two bulbs gone. I am becoming almost honest.
+55	boss	aside	{"timer": 299, "since": "incinerated_1"}	GLaD0S	One minute. Please keep calm. It will not help.
+56	boss	event	{"flag": "incinerated_4"}	GLaD0S	No, wait. I can be very rea--
+57	boss	event	{"timer": 11.5, "since": "incinerated_4"}	GLaD0S	Final report: you escaped. Nobody is more surprised than me.
+58	boss	event	{"timer": 18.5, "since": "incinerated_4"}	GLaD0S	Thank you for testing. Please do not return.
+59	chamber_00,chamber_01,chamber_02,chamber_03,chamber_04,chamber_05,chamber_06,chamber_07,chamber_08,chamber_09	aside	{"event": "relay", "what": "reset"}	GLaD0S	That was educational. Please try again, slightly differently.
+60	chamber_10,chamber_10__ball,chamber_11,chamber_11__ballast,chamber_12,chamber_13,chamber_14,chamber_15,chamber_16,chamber_16__burn,chamber_17,chamber_17__fling,chamber_17__ball,chamber_18,chamber_18__platform,chamber_18__ball,chamber_19,chamber_19__ballast,chamber_19__fling,getaway,getaway__ball,getaway__glass,getaway__ballast,boss	aside	{"event": "relay", "what": "reset"}	GLaD0S	Again. I do enjoy watching.

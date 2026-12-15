@@ -1,0 +1,178 @@
+{
+ "key": "larax_and_zaco",
+ "title": "level 1 as a tile map 60x33 tiles (7 levels)",
+ "archetype": "tile_level",
+ "grid": 2,
+ "speed": 5,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ENTRY",
+   "rect": [
+    0,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BONUS NOOK",
+   "rect": [
+    20,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "DESTRUCTION FIELD",
+   "rect": [
+    28,
+    0,
+    40,
+    30
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TARGET ZONE",
+   "rect": [
+    38,
+    30,
+    30,
+    20
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "EXIT",
+   "rect": [
+    26,
+    30,
+    12,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    28,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    67,
+    30
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    38,
+    31
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    21,
+    1
+   ],
+   "count": 1
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    29,
+    1
+   ],
+   "count": 3
+  },
+  {
+   "kind": "goal",
+   "at": [
+    27,
+    31
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 10
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "notes": [
+  "destruction targets of 50 in level 1",
+  "layout is our own"
+ ],
+ "mechanics": []
+}

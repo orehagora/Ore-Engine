@@ -1,0 +1,249 @@
+{
+ "key": "the_elder_scrolls_iii_morrowind",
+ "title": "Minimum playable area: starting town, road, a cave, an ash waste (nine regions, many dungeons listed)",
+ "archetype": "open_world_strip",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "START TOWN",
+   "rect": [
+    0,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROAD",
+   "rect": [
+    12,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FARMLAND",
+   "rect": [
+    24,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CAVE",
+   "rect": [
+    38,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ASH WASTE",
+   "rect": [
+    34,
+    10,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TOMB",
+   "rect": [
+    24,
+    10,
+    10,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    12,
+    5
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    24,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    38,
+    5
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    39,
+    10
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    34,
+    15
+   ],
+   "key": "A"
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    6,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    6,
+    5
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    5,
+    4
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    7,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    31,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 3
+  },
+  {
+   "kind": "npc",
+   "at": [
+    30,
+    4
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "key",
+   "at": [
+    43,
+    5
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    29,
+    15
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    30,
+    16
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ]
+}

@@ -1,0 +1,1128 @@
+{
+ "key": "theme_hospital",
+ "world": "other: one hospital floor plot per level",
+ "camera": [
+  "fixed",
+  "top-down"
+ ],
+ "unit": "level (hospital)",
+ "atoms": [
+  {
+   "id": "isometric",
+   "group": "camera",
+   "what": "A fixed angled view of the hospital floor that scrolls; no avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "isometric",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "free-pan",
+   "group": "camera",
+   "what": "The view scrolls by mouse at the edge or keys.",
+   "input": "mouse edge",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "free-pan",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "camera-zoom",
+   "group": "camera",
+   "what": "The view can zoom in steps.",
+   "input": "wheel",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "isometric"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "camera-zoom",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "no-avatar",
+   "group": "movement",
+   "what": "The player has no body and acts with the cursor.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "no-avatar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cursor-picking",
+   "group": "interaction",
+   "what": "Clicking a patient, staff member or room selects it and opens its panel.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "panel",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cursor-picking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "time-speed",
+   "group": "time",
+   "what": "The game can be paused and its speed changed; building works while paused.",
+   "input": "speed buttons",
+   "numbers": {},
+   "feedback": "speed indicator",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-speed",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "room-blueprint",
+   "group": "building",
+   "what": "A room is placed as a resizable blueprint, then doors and windows are set, then required furniture added.",
+   "input": "drag blueprint",
+   "numbers": {},
+   "feedback": "blueprint outline",
+   "needs": [
+    "cursor-picking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "room-required-furniture",
+   "group": "building",
+   "what": "Each room kind needs set furniture before it opens; extra items can be added.",
+   "input": "place items",
+   "numbers": {},
+   "feedback": "checklist",
+   "needs": [
+    "room-blueprint"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "place-object-free",
+   "group": "building",
+   "what": "Benches, plants, radiators and machines are placed in corridors and rooms.",
+   "input": "pick and place",
+   "numbers": {},
+   "feedback": "object",
+   "needs": [
+    "cursor-picking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pre-open-build-time",
+   "group": "time",
+   "what": "Each level gives time to build before patients arrive.",
+   "input": "",
+   "numbers": {},
+   "feedback": "countdown",
+   "needs": [
+    "room-blueprint"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "land-plot-buy",
+   "group": "building",
+   "what": "Walled-off parts of the plot can be bought later to build on.",
+   "input": "buy plot",
+   "numbers": {},
+   "feedback": "plot unlock",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "room-kinds-flow",
+   "group": "building",
+   "what": "Rooms fall into reception, general check, diagnosis, treatment, ward, staff room, toilets, research and training.",
+   "input": "",
+   "numbers": {
+    "rooms": "23"
+   },
+   "feedback": "room list",
+   "needs": [
+    "room-blueprint"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-hire",
+   "group": "economy",
+   "what": "Doctors, nurses, receptionists and handymen are hired from a list of candidates with stats and wages.",
+   "input": "hire screen",
+   "numbers": {
+    "kinds": "4"
+   },
+   "feedback": "candidate cards",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-stats-skill",
+   "group": "allies",
+   "what": "Each staff member has skill and other stats that set work speed and success.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stat bars",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-specialty-qualify",
+   "group": "allies",
+   "what": "A doctor may qualify as surgeon, psychiatrist or researcher; rooms need the matching one.",
+   "input": "",
+   "numbers": {},
+   "feedback": "badge icons",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-training-room",
+   "group": "progression",
+   "what": "Doctors are trained in a training room by a skilled consultant to raise skill and gain qualifications.",
+   "input": "assign to room",
+   "numbers": {},
+   "feedback": "skill rises",
+   "needs": [
+    "staff-specialty-qualify"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-tiredness-rest",
+   "group": "allies",
+   "what": "Staff tire with work and rest in the staff room; overtired staff work badly or quit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tired icon",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "staff-wage-demand",
+   "group": "economy",
+   "what": "Staff ask for pay rises and quit if refused.",
+   "input": "accept or refuse",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "staff-pick-up-drop",
+   "group": "interaction",
+   "what": "A staff member can be picked up and dropped into a room to assign them.",
+   "input": "drag staff",
+   "numbers": {},
+   "feedback": "dangling figure",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "staff-doctor-treat",
+   "group": "allies",
+   "what": "Doctors walk to rooms needing them and treat the patient there.",
+   "input": "",
+   "numbers": {},
+   "feedback": "work animation",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-nurse-ward",
+   "group": "allies",
+   "what": "Nurses staff the pharmacy and ward.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-receptionist-desk",
+   "group": "allies",
+   "what": "A receptionist at the desk sends arriving patients on; at least one is needed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "desk queue",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-handyman-tasks",
+   "group": "allies",
+   "what": "Handymen water plants, sweep litter and repair machines; tasks can be prioritised.",
+   "input": "priority sliders",
+   "numbers": {},
+   "feedback": "work animation",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "patient-arrival-stream",
+   "group": "enemies",
+   "what": "Patients arrive at the door in a stream set by reputation.",
+   "input": "",
+   "numbers": {},
+   "feedback": "patients enter",
+   "needs": [
+    "reputation"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "patient-queue-patience",
+   "group": "enemies",
+   "what": "Patients wait in queues and their patience falls; they leave if kept too long.",
+   "input": "",
+   "numbers": {},
+   "feedback": "angry icon",
+   "needs": [
+    "patient-arrival-stream"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "patient-needs-comfort",
+   "group": "enemies",
+   "what": "Patients get thirsty, hot or cold and need toilets, benches and drink machines.",
+   "input": "",
+   "numbers": {},
+   "feedback": "thought icons",
+   "needs": [
+    "patient-arrival-stream"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "disease-diagnose-then-cure",
+   "group": "puzzles",
+   "what": "A patient visits diagnosis rooms until the illness is known, then goes to its one cure room.",
+   "input": "",
+   "numbers": {
+    "diseases": "34"
+   },
+   "feedback": "diagnosis percent",
+   "needs": [
+    "room-kinds-flow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "diagnosis-certainty",
+   "group": "puzzles",
+   "what": "Each diagnosis room adds certainty; the player can send a patient on early with a guess.",
+   "input": "choose treat now",
+   "numbers": {},
+   "feedback": "percentage bar",
+   "needs": [
+    "disease-diagnose-then-cure"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cure-needs-staff-kind",
+   "group": "puzzles",
+   "what": "Some cures need a specific specialist or two surgeons at once.",
+   "input": "",
+   "numbers": {},
+   "feedback": "waiting message",
+   "needs": [
+    "staff-specialty-qualify",
+    "disease-diagnose-then-cure"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "patient-death",
+   "group": "enemies",
+   "what": "Untreated or badly treated patients can die.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death animation",
+   "needs": [
+    "disease-diagnose-then-cure"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "treatment-success-chance",
+   "group": "puzzles",
+   "what": "Cure success depends on staff skill and room level; failure can kill.",
+   "input": "",
+   "numbers": {},
+   "feedback": "outcome",
+   "needs": [
+    "cure-needs-staff-kind"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ghost-wander-scare",
+   "group": "enemies",
+   "what": "The dead return as ghosts that float around and scare patients.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ghost",
+   "needs": [
+    "patient-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "machine-wear-explode",
+   "group": "hazards",
+   "what": "Machines wear with use, need handyman repair and explode if neglected, closing the room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "smoke, warning",
+   "needs": [
+    "staff-handyman-tasks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "litter-drop",
+   "group": "world",
+   "what": "Patients drop litter that lowers the hospital's look.",
+   "input": "",
+   "numbers": {},
+   "feedback": "litter",
+   "needs": [
+    "patient-arrival-stream"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "vermin-wander",
+   "group": "enemies",
+   "what": "Rats and pests wander and must be cleared.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rat",
+   "needs": [
+    "litter-drop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "currency-gold",
+   "group": "economy",
+   "what": "Money pays building, wages and research and comes from cures.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cure-price-set",
+   "group": "economy",
+   "what": "The price of each cure can be changed.",
+   "input": "price panel",
+   "numbers": {},
+   "feedback": "price list",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "loans",
+   "group": "economy",
+   "what": "A bank loan can be taken and repaid.",
+   "input": "bank screen",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loans",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "budget-ledger",
+   "group": "economy",
+   "what": "A finance screen shows income and costs.",
+   "input": "open screen",
+   "numbers": {},
+   "feedback": "ledger",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "budget-ledger",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hospital-value",
+   "group": "scoring",
+   "what": "The hospital has a value from its rooms and contents.",
+   "input": "",
+   "numbers": {},
+   "feedback": "value number",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "reputation",
+   "group": "scoring",
+   "what": "Reputation goes up with cures and down with deaths and bad conditions; it sets how many patients come.",
+   "input": "",
+   "numbers": {},
+   "feedback": "reputation bar",
+   "needs": [
+    "patient-arrival-stream"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tech-tree",
+   "group": "progression",
+   "what": "A research room with researchers unlocks rooms, cures and machine improvements.",
+   "input": "set research focus",
+   "numbers": {},
+   "feedback": "research screen",
+   "needs": [
+    "staff-specialty-qualify"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "tech-tree",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "research-focus-sliders",
+   "group": "progression",
+   "what": "Research effort is split by area with sliders.",
+   "input": "sliders",
+   "numbers": {},
+   "feedback": "percentages",
+   "needs": [
+    "tech-tree"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "event-epidemic",
+   "group": "quests",
+   "what": "A disease spreads; curing all infected before an inspector arrives avoids a fine and reputation loss.",
+   "input": "",
+   "numbers": {},
+   "feedback": "warning, inspector",
+   "needs": [
+    "disease-diagnose-then-cure"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "event-emergency-batch",
+   "group": "quests",
+   "what": "A batch of patients must be cured within a time limit or they die.",
+   "input": "",
+   "numbers": {},
+   "feedback": "emergency timer",
+   "needs": [
+    "disease-diagnose-then-cure"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "event-vip-visit",
+   "group": "quests",
+   "what": "A visitor rates the hospital and gives a bonus for a good visit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rating message",
+   "needs": [
+    "reputation"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "event-earthquake",
+   "group": "hazards",
+   "what": "An earthquake damages machines.",
+   "input": "",
+   "numbers": {},
+   "feedback": "screen shake",
+   "needs": [
+    "machine-wear-explode"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "advisor-messages",
+   "group": "ui-hud",
+   "what": "An advisor pops up tips and warnings.",
+   "input": "",
+   "numbers": {},
+   "feedback": "message line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "fax-message-choice",
+   "group": "ui-menus",
+   "what": "Events arrive as messages with accept or refuse buttons.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "fax panel",
+   "needs": [
+    "advisor-messages"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "level-win-criteria",
+   "group": "match-rules",
+   "what": "Each level is won by meeting three to five goals from bank balance, value, cures, cure percentage and reputation.",
+   "input": "",
+   "numbers": {
+    "goals": "3-5"
+   },
+   "feedback": "goals screen",
+   "needs": [
+    "reputation",
+    "hospital-value"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-lose-limits",
+   "group": "match-rules",
+   "what": "A level is lost at a reputation floor, a negative bank floor or too many deaths.",
+   "input": "",
+   "numbers": {
+    "limits": "2-3"
+   },
+   "feedback": "warning",
+   "needs": [
+    "level-win-criteria"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "An easier and harder difficulty change the limits.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "level-lose-limits"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "level-unlock-next",
+   "group": "progression",
+   "what": "Winning a level opens the next, harder one with more diseases and events.",
+   "input": "",
+   "numbers": {
+    "levels": "12"
+   },
+   "feedback": "level map",
+   "needs": [
+    "level-win-criteria"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "year-end-awards",
+   "group": "scoring",
+   "what": "At year end awards and bonuses are given for good results.",
+   "input": "",
+   "numbers": {},
+   "feedback": "award screen",
+   "needs": [
+    "reputation"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-currency-counter",
+   "group": "ui-hud",
+   "what": "Cash is shown on the bottom bar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hud-date",
+   "group": "ui-hud",
+   "what": "The date is shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "date",
+   "needs": [
+    "time-speed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "charts-stats-screen",
+   "group": "ui-menus",
+   "what": "Charts, a town map, staff lists, policies and disease lists are screens on the bottom bar.",
+   "input": "open screen",
+   "numbers": {},
+   "feedback": "screens",
+   "needs": [
+    "budget-ledger"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "policy-settings",
+   "group": "ui-menus",
+   "what": "Policies set rules such as when to send a patient home or how tired staff must be to rest.",
+   "input": "sliders",
+   "numbers": {},
+   "feedback": "policy screen",
+   "needs": [
+    "staff-tiredness-rest"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "save-anywhere",
+   "group": "save",
+   "what": "Save and load anywhere.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "Title screen with campaign, load and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "tutorial-prompts",
+   "group": "ui-hud",
+   "what": "The advisor teaches the first level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popups",
+   "needs": [
+    "advisor-messages"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "tutorial-prompts",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and hospital tannoy announcements play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "isometric",
+  "free-pan",
+  "camera-zoom",
+  "no-avatar",
+  "cursor-picking",
+  "time-speed",
+  "room-blueprint",
+  "room-required-furniture",
+  "place-object-free",
+  "pre-open-build-time",
+  "land-plot-buy",
+  "room-kinds-flow",
+  "staff-hire",
+  "staff-stats-skill",
+  "staff-specialty-qualify",
+  "staff-training-room",
+  "staff-tiredness-rest",
+  "staff-wage-demand",
+  "staff-pick-up-drop",
+  "staff-doctor-treat",
+  "staff-nurse-ward",
+  "staff-receptionist-desk",
+  "staff-handyman-tasks",
+  "patient-arrival-stream",
+  "patient-queue-patience",
+  "patient-needs-comfort",
+  "disease-diagnose-then-cure",
+  "diagnosis-certainty",
+  "cure-needs-staff-kind",
+  "patient-death",
+  "treatment-success-chance",
+  "ghost-wander-scare",
+  "machine-wear-explode",
+  "litter-drop",
+  "vermin-wander",
+  "currency-gold",
+  "cure-price-set",
+  "loans",
+  "budget-ledger",
+  "hospital-value",
+  "reputation",
+  "tech-tree",
+  "research-focus-sliders",
+  "event-epidemic",
+  "event-emergency-batch",
+  "event-vip-visit",
+  "event-earthquake",
+  "advisor-messages",
+  "fax-message-choice",
+  "level-win-criteria",
+  "level-lose-limits",
+  "difficulty-select",
+  "level-unlock-next",
+  "year-end-awards",
+  "hud-currency-counter",
+  "hud-date",
+  "charts-stats-screen",
+  "policy-settings",
+  "save-anywhere",
+  "title-menu",
+  "tutorial-prompts",
+  "music-ambience"
+ ],
+ "not_sure": [
+  "Patient patience and death rules (leave or die after waiting) are from memory.",
+  "Whether the original has 12 or 13 hospitals is unsure.",
+  "Staff tiredness and staff room rest numbers are from memory."
+ ]
+}

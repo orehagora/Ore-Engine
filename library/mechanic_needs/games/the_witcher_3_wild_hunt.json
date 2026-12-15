@@ -1,0 +1,2652 @@
+{
+ "key": "the_witcher_3_wild_hunt",
+ "world": "large map",
+ "camera": [
+  "third person orbit"
+ ],
+ "unit": "region",
+ "atoms": [
+  {
+   "id": "third-person",
+   "group": "camera",
+   "what": "The camera sits behind the hero and orbits freely.",
+   "input": "right stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-orbit",
+   "group": "camera",
+   "what": "The camera orbits around the hero.",
+   "input": "right stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "third-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "camera-orbit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lock-on",
+   "group": "camera",
+   "what": "In a fight the player can lock the camera and attacks onto one enemy.",
+   "input": "press lock",
+   "numbers": {},
+   "feedback": "target marker",
+   "needs": [
+    "third-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lock-on",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-combat-wide",
+   "group": "camera",
+   "what": "In fights with groups the camera pulls back; single fights stay close.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wider view",
+   "needs": [
+    "third-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "walk-dash-run",
+   "group": "movement",
+   "what": "The hero walks, runs and sprints.",
+   "input": "stick and sprint",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sprint",
+   "group": "movement",
+   "what": "Sprinting is faster and used out of fights.",
+   "input": "hold sprint",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "walk-dash-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "sprint",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "A jump clears small gaps.",
+   "input": "press jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "climbing",
+   "group": "movement",
+   "what": "The hero climbs and vaults ledges at contact.",
+   "input": "move into ledge",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [
+    "walk-dash-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swimming",
+   "group": "movement",
+   "what": "The hero swims and dives with an air limit.",
+   "input": "move in water",
+   "numbers": {},
+   "feedback": "air bar",
+   "needs": [
+    "walk-dash-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "swimming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "oxygen",
+   "group": "health",
+   "what": "Under water air runs out, then health drains.",
+   "input": "",
+   "numbers": {},
+   "feedback": "air bar",
+   "needs": [
+    "swimming"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "oxygen",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "fall-damage",
+   "group": "health",
+   "what": "Long falls hurt or kill.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pain",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "mounts",
+   "group": "vehicles",
+   "what": "A horse is summoned by whistle and ridden across the world.",
+   "input": "press whistle",
+   "numbers": {
+    "gallop": "about 15 m/s (memory)"
+   },
+   "feedback": "horse arrives",
+   "needs": [
+    "walk-dash-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "mounts",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mount-fear-throw",
+   "group": "vehicles",
+   "what": "Monsters nearby frighten the horse, which can throw the rider; a fear meter fills.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fear bar",
+   "needs": [
+    "mounts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mount-road-follow",
+   "group": "vehicles",
+   "what": "On a road the horse follows it by itself.",
+   "input": "hold forward",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "mounts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mount-gallop-stamina",
+   "group": "vehicles",
+   "what": "Galloping uses the horse's stamina.",
+   "input": "hold sprint",
+   "numbers": {},
+   "feedback": "stamina bar",
+   "needs": [
+    "mounts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mounted-combat",
+   "group": "combat-melee",
+   "what": "The hero can swing a sword or fire the crossbow from the saddle.",
+   "input": "attack while riding",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "mounts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boats",
+   "group": "vehicles",
+   "what": "Boats carry the hero between islands and along rivers.",
+   "input": "board and steer",
+   "numbers": {},
+   "feedback": "boat",
+   "needs": [
+    "walk-dash-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "boats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fast-travel",
+   "group": "world",
+   "what": "Found signposts let the hero jump to another signpost.",
+   "input": "use signpost",
+   "numbers": {},
+   "feedback": "map",
+   "needs": [
+    "map-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fast-travel",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "Light attacks are fast and weak; heavy attacks are slow and strong.",
+   "input": "press light or heavy",
+   "numbers": {},
+   "feedback": "swing",
+   "needs": [
+    "walk-dash-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sword-two-kinds",
+   "group": "weapons",
+   "what": "Two swords: one for people, one for monsters; using the wrong one does less damage.",
+   "input": "switch swords",
+   "numbers": {},
+   "feedback": "sword on back",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blocking",
+   "group": "combat-melee",
+   "what": "Holding block reduces frontal damage.",
+   "input": "hold block",
+   "numbers": {},
+   "feedback": "guard pose",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "blocking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "parry",
+   "group": "combat-melee",
+   "what": "A block timed just before a hit parries and can counter.",
+   "input": "block on timing",
+   "numbers": {},
+   "feedback": "spark and stagger",
+   "needs": [
+    "blocking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "parry",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "counter-attack",
+   "group": "combat-melee",
+   "what": "After a parry the hero can strike back at once.",
+   "input": "attack after parry",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "parry"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "dodge-step",
+   "group": "combat-melee",
+   "what": "A short sidestep avoids a strike at close range.",
+   "input": "tap dodge",
+   "numbers": {},
+   "feedback": "step",
+   "needs": [
+    "walk-dash-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "roll-ground-dodge",
+   "group": "combat-melee",
+   "what": "A longer roll avoids area and charge attacks.",
+   "input": "press roll",
+   "numbers": {},
+   "feedback": "roll",
+   "needs": [
+    "walk-dash-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-hit-stagger",
+   "group": "enemies",
+   "what": "Strong hits stagger enemies and break their attacks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flinch",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "critical-hits",
+   "group": "damage",
+   "what": "Hits can roll critical damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "big number",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "critical-hits",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "sign-spells",
+   "group": "abilities",
+   "what": "Five short spells are cast from a selection: push wave, flame cone, mind daze, ground trap and protective shield.",
+   "input": "pick sign, press cast",
+   "numbers": {
+    "signs": "5"
+   },
+   "feedback": "sign icon",
+   "needs": [
+    "stamina"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sign-push-wave",
+   "group": "abilities",
+   "what": "A push wave knocks enemies back or down and breaks guards.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "blast",
+   "needs": [
+    "sign-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sign-flame-cone",
+   "group": "abilities",
+   "what": "A cone of fire burns enemies.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "fire",
+   "needs": [
+    "sign-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sign-mind-daze",
+   "group": "abilities",
+   "what": "A daze stuns an enemy, and can also sway people in talks.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "eye glow",
+   "needs": [
+    "sign-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sign-ground-trap",
+   "group": "abilities",
+   "what": "A trap on the ground slows enemies and forces certain spirits to take form.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "glowing circle",
+   "needs": [
+    "sign-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sign-shield-bubble",
+   "group": "abilities",
+   "what": "A shield absorbs a set amount of damage.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "bubble",
+   "needs": [
+    "sign-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sign-alternate-mode",
+   "group": "abilities",
+   "what": "With skill points, holding cast uses a stronger alternate form of each sign.",
+   "input": "hold cast",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "sign-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "stamina",
+   "group": "health",
+   "what": "A stamina bar is spent on signs and refills over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stamina bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stamina",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crossbow-ranged",
+   "group": "weapons",
+   "what": "A crossbow fires bolts, usable under water and from horseback, and knocks down flying enemies.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "bolt",
+   "needs": [
+    "walk-dash-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ammo",
+   "group": "weapons",
+   "what": "Crossbow bolts of several kinds; a basic kind is unlimited.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bolt count",
+   "needs": [
+    "crossbow-ranged"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ammo",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bomb-kinds",
+   "group": "weapons",
+   "what": "Bombs of several kinds (fire, freeze, poison cloud, scatter, spirit-revealing) are thrown at enemies.",
+   "input": "quick throw",
+   "numbers": {
+    "refill": "on rest"
+   },
+   "feedback": "blast",
+   "needs": [
+    "throwing"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "throwing",
+   "group": "weapons",
+   "what": "Bombs and items are thrown along an aim line.",
+   "input": "aim and release",
+   "numbers": {},
+   "feedback": "arc",
+   "needs": [
+    "walk-dash-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "throwing",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "adrenaline-meter",
+   "group": "abilities",
+   "what": "A meter filled by hitting enemies and lost when hit, spent for extra effects.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pips",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-pool",
+   "group": "health",
+   "what": "The hero has a health bar that does not refill by itself in combat; food and potions refill it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-regen-out-of-combat",
+   "group": "health",
+   "what": "On lower difficulties health refills slowly out of combat.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar refill",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "food-heal-over-time",
+   "group": "health",
+   "what": "Eating food heals over a short time.",
+   "input": "use food",
+   "numbers": {},
+   "feedback": "green tick",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "oil-monster-class",
+   "group": "weapons",
+   "what": "A coat of oil on the sword adds damage against one monster class for a number of hits.",
+   "input": "apply oil",
+   "numbers": {
+    "hits": "unknown"
+   },
+   "feedback": "oil shine on blade",
+   "needs": [
+    "monster-class-weakness"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "monster-class-weakness",
+   "group": "enemies",
+   "what": "Each monster class has weaknesses to an oil, a bomb and a sign listed in a bestiary.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bestiary entry",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bestiary",
+   "group": "ui-menus",
+   "what": "A bestiary lists monsters seen with their weaknesses once learned.",
+   "input": "open journal",
+   "numbers": {},
+   "feedback": "entries",
+   "needs": [
+    "monster-class-weakness"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "potion-buffs",
+   "group": "health",
+   "what": "Potions give temporary boosts such as health regen or night vision, refilled by meditating with alcohol.",
+   "input": "quick slot",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "healing-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "healing-items",
+   "group": "health",
+   "what": "Potions and food restore health.",
+   "input": "quick slot",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "healing-items",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "toxicity-meter",
+   "group": "health",
+   "what": "Each potion adds toxicity; above half the maximum health drains.",
+   "input": "",
+   "numbers": {
+    "max": "100"
+   },
+   "feedback": "toxicity bar",
+   "needs": [
+    "potion-buffs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "decoction-mutagen",
+   "group": "progression",
+   "what": "Strong potions from monster parts give long buffs; mutagens in skill slots add bonuses.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mutagen slots",
+   "needs": [
+    "potion-buffs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "meditation-pass-time",
+   "group": "time",
+   "what": "Meditating passes time an hour at a time and refills potions.",
+   "input": "meditate",
+   "numbers": {},
+   "feedback": "clock wheel",
+   "needs": [
+    "potion-buffs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "witcher-sense-track",
+   "group": "abilities",
+   "what": "A heightened sense shows clues, footprints and smells in a highlighted view.",
+   "input": "hold sense",
+   "numbers": {},
+   "feedback": "red highlights",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "track-follow-trail",
+   "group": "quests",
+   "what": "Investigations follow a highlighted trail of clues to the next spot.",
+   "input": "use sense",
+   "numbers": {},
+   "feedback": "trail",
+   "needs": [
+    "witcher-sense-track"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "day-night",
+   "group": "world",
+   "what": "Time of day changes, and some monsters grow stronger at night or on a full moon.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sky",
+   "needs": [
+    "time-speed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "day-night",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weather",
+   "group": "world",
+   "what": "Rain, fog and storms come and go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rain",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "weather",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "time-speed",
+   "group": "time",
+   "what": "Game time runs faster than real time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-speed",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "open-world",
+   "group": "world",
+   "what": "Several large regions linked on one map, with a small prologue area.",
+   "input": "",
+   "numbers": {
+    "regions": "several"
+   },
+   "feedback": "region banner",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "open-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interiors-enterable",
+   "group": "world",
+   "what": "Houses, caves and ruins are entered without loading.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "map-screen",
+   "group": "ui-menus",
+   "what": "A map shows regions, quest markers, signposts and points of interest.",
+   "input": "open map",
+   "numbers": {},
+   "feedback": "map",
+   "needs": [
+    "open-world"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "map-screen",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "waypoint",
+   "group": "ui-hud",
+   "what": "A chosen point or quest is marked on the minimap with a route.",
+   "input": "set on map",
+   "numbers": {},
+   "feedback": "marker",
+   "needs": [
+    "map-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "waypoint",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "minimap",
+   "group": "ui-hud",
+   "what": "A minimap shows nearby markers, roads and enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "minimap",
+   "needs": [
+    "map-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "minimap",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "point-of-interest-map",
+   "group": "quests",
+   "what": "Question marks on the map lead to camps, nests, treasure and places of power.",
+   "input": "",
+   "numbers": {},
+   "feedback": "? icons",
+   "needs": [
+    "map-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "quests",
+   "group": "quests",
+   "what": "Main quests, side quests, contracts and treasure hunts are taken and listed in a journal.",
+   "input": "",
+   "numbers": {},
+   "feedback": "journal",
+   "needs": [
+    "dialogue-npc-talk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "quests",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quest-log",
+   "group": "ui-menus",
+   "what": "A journal lists quests, steps and the tracked one.",
+   "input": "open journal",
+   "numbers": {},
+   "feedback": "list",
+   "needs": [
+    "quests"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "monster-contract",
+   "group": "quests",
+   "what": "A posted job to kill a monster: investigate, learn the beast, fight it and claim pay, with a haggle for the fee.",
+   "input": "take notice",
+   "numbers": {},
+   "feedback": "notice board",
+   "needs": [
+    "quests"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "notice-board",
+   "group": "interaction",
+   "what": "Boards in villages hold contracts and clear question marks nearby.",
+   "input": "read board",
+   "numbers": {},
+   "feedback": "notices",
+   "needs": [
+    "monster-contract"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "reward-haggle",
+   "group": "economy",
+   "what": "Before a contract the fee can be raised by haggling within a patience limit.",
+   "input": "slider",
+   "numbers": {},
+   "feedback": "patience meter",
+   "needs": [
+    "monster-contract"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "treasure-hunt-quest",
+   "group": "quests",
+   "what": "Treasure hunts follow notes to hidden gear diagrams.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "quests"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-npc-talk",
+   "group": "dialogue",
+   "what": "Talking opens a scene with the camera on the speakers.",
+   "input": "press talk",
+   "numbers": {},
+   "feedback": "cinematic shots",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-choice-timer",
+   "group": "dialogue",
+   "what": "Some choices must be picked within a short timer.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "timer bar",
+   "needs": [
+    "dialogue-npc-talk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dialogue-choice",
+   "group": "dialogue",
+   "what": "Talk choices change how events play out later.",
+   "input": "pick option",
+   "numbers": {},
+   "feedback": "options list",
+   "needs": [
+    "dialogue-npc-talk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "story-flags",
+   "group": "quests",
+   "what": "Earlier choices set flags that change later quests and the ending.",
+   "input": "endings=36 (3 main)",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "dialogue-choice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "endings-by-final-state",
+   "group": "quests",
+   "what": "The ending depends on choices made through the story.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ending scene",
+   "needs": [
+    "story-flags"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-tree",
+   "group": "progression",
+   "what": "Four skill trees (combat, signs, alchemy, general) are filled with points.",
+   "input": "spend point",
+   "numbers": {
+    "trees": "4"
+   },
+   "feedback": "skill screen",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "skill-tree",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-slots-limited",
+   "group": "progression",
+   "what": "Only a limited number of learned skills can be equipped in slots, unlocked by level.",
+   "input": "",
+   "numbers": {
+    "slots": "up to 12 (memory)"
+   },
+   "feedback": "slot grid",
+   "needs": [
+    "skill-tree"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "place-of-power",
+   "group": "pickups",
+   "what": "Special stones give a skill point the first time and a temporary buff.",
+   "input": "use stone",
+   "numbers": {},
+   "feedback": "glow",
+   "needs": [
+    "skill-tree"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "xp-levels",
+   "group": "progression",
+   "what": "Experience from quests and kills raises the hero's level.",
+   "input": "",
+   "numbers": {
+    "cap": "unknown"
+   },
+   "feedback": "level up",
+   "needs": [
+    "xp-bar"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "xp-bar",
+   "group": "ui-hud",
+   "what": "A bar shows experience to the next level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-level-shown",
+   "group": "ui-hud",
+   "what": "Enemy level is shown and does not scale with the hero; much stronger enemies show a skull.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level number, skull",
+   "needs": [
+    "enemy-health-bar-top"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-health-bar-top",
+   "group": "ui-hud",
+   "what": "Enemies show a health bar over them in fights.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "equipment-slots",
+   "group": "inventory",
+   "what": "Two swords, armour pieces, crossbow and trinkets are worn in slots.",
+   "input": "",
+   "numbers": {},
+   "feedback": "character screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "item-requirements",
+   "group": "inventory",
+   "what": "Gear has a level requirement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "red text",
+   "needs": [
+    "equipment-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "loot-rarity-tiers",
+   "group": "inventory",
+   "what": "Gear comes in grades from common to set gear.",
+   "input": "",
+   "numbers": {},
+   "feedback": "colour",
+   "needs": [
+    "equipment-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "item-set-bonus",
+   "group": "inventory",
+   "what": "Wearing set pieces gives bonuses at set counts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "set bonus line",
+   "needs": [
+    "equipment-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "durability",
+   "group": "inventory",
+   "what": "Swords and armour wear out and lose power until repaired.",
+   "input": "",
+   "numbers": {},
+   "feedback": "broken icon",
+   "needs": [
+    "equipment-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "durability",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "repair-kit",
+   "group": "crafting",
+   "what": "Smiths, armourers and repair kits fix worn gear.",
+   "input": "use kit or pay",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "durability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "crafting",
+   "group": "crafting",
+   "what": "Gear is made from diagrams and materials by a craftsman.",
+   "input": "pick diagram",
+   "numbers": {},
+   "feedback": "craft screen",
+   "needs": [
+    "materials-gather"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "crafting",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "alchemy-recipes",
+   "group": "crafting",
+   "what": "Potions, oils and bombs are made once from formulas and ingredients and then refilled.",
+   "input": "craft",
+   "numbers": {},
+   "feedback": "alchemy screen",
+   "needs": [
+    "materials-gather"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "materials-gather",
+   "group": "crafting",
+   "what": "Herbs are picked and parts are looted from monsters.",
+   "input": "pick up",
+   "numbers": {},
+   "feedback": "item popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "item-dismantle",
+   "group": "crafting",
+   "what": "Items can be broken into materials.",
+   "input": "dismantle",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "materials-gather"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "item-sockets",
+   "group": "inventory",
+   "what": "Gear can have sockets filled with runes or glyphs.",
+   "input": "insert",
+   "numbers": {},
+   "feedback": "socket icons",
+   "needs": [
+    "equipment-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "inventory",
+   "group": "inventory",
+   "what": "Items go into a bag with a weight limit; overload slows the hero.",
+   "input": "",
+   "numbers": {
+    "limit": "unknown"
+   },
+   "feedback": "weight number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "carry-weight",
+   "group": "inventory",
+   "what": "Over the weight limit the hero cannot sprint or fast travel.",
+   "input": "",
+   "numbers": {},
+   "feedback": "red weight",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "carry-weight",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "saddlebag-capacity",
+   "group": "inventory",
+   "what": "Saddlebags on the horse add carry capacity.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "inventory",
+    "mounts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "currency-gold",
+   "group": "economy",
+   "what": "Coins are earned from jobs and loot and spent at merchants.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coin counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-sell",
+   "group": "economy",
+   "what": "Merchants buy and sell; prices differ by place and kind of goods.",
+   "input": "trade screen",
+   "numbers": {},
+   "feedback": "trade screen",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loot-containers",
+   "group": "pickups",
+   "what": "Chests, barrels and bodies hold loot.",
+   "input": "interact",
+   "numbers": {},
+   "feedback": "loot window",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-containers",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loot-drops",
+   "group": "pickups",
+   "what": "Killed enemies drop loot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-drops",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "card-game-duel",
+   "group": "cards",
+   "what": "A best-of-three card duel: each player plays one card per turn into rows; higher total strength wins a round.",
+   "input": "pick card",
+   "numbers": {
+    "rounds": "best of 3"
+   },
+   "feedback": "card table",
+   "needs": [
+    "card-hand"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-hand",
+   "group": "cards",
+   "what": "A deck needs one leader and at least 22 unit cards with up to 10 special cards; 10 are drawn and up to 2 swapped at start.",
+   "input": "",
+   "numbers": {
+    "deck": "22+ units",
+    "draw": "10",
+    "swaps": "2"
+   },
+   "feedback": "hand",
+   "needs": [
+    "card-deck-build"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "card-hand",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-pass-round",
+   "group": "cards",
+   "what": "A player may pass to end their part of a round, keeping cards for later.",
+   "input": "press pass",
+   "numbers": {},
+   "feedback": "pass marker",
+   "needs": [
+    "card-game-duel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "card-weather-rows",
+   "group": "cards",
+   "what": "Weather cards cut all unit strength in a row to one until cleared.",
+   "input": "",
+   "numbers": {},
+   "feedback": "row frost",
+   "needs": [
+    "card-game-duel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "card-deck-build",
+   "group": "cards",
+   "what": "The player builds decks from collected cards.",
+   "input": "deck screen",
+   "numbers": {},
+   "feedback": "deck builder",
+   "needs": [
+    "card-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "card-collect",
+   "group": "cards",
+   "what": "Cards are bought from merchants and won from opponents.",
+   "input": "",
+   "numbers": {},
+   "feedback": "card popup",
+   "needs": [
+    "card-game-duel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "card-ai-opponent",
+   "group": "cards",
+   "what": "Opponents pick cards by a simple scorer and sometimes pass.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-game-duel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "fistfight-mini",
+   "group": "combat-melee",
+   "what": "Fistfights use punches, blocks and dodges; win on knockout; money can be bet.",
+   "input": "attack and block",
+   "numbers": {},
+   "feedback": "fist pose",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "horse-race",
+   "group": "vehicles",
+   "what": "Races against riders along a marked course for a prize.",
+   "input": "ride",
+   "numbers": {},
+   "feedback": "checkpoints",
+   "needs": [
+    "mounts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-melee-group-surround",
+   "group": "enemies",
+   "what": "Human groups surround the hero and attack one or two at a time; they flee at low health.",
+   "input": "",
+   "numbers": {
+    "group": "3-6"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ranged-keep-distance",
+   "group": "enemies",
+   "what": "Archers keep distance and shoot every few seconds, backing off when approached.",
+   "input": "",
+   "numbers": {
+    "range": "10-25 m",
+    "every": "2-3 s"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-shielded",
+   "group": "enemies",
+   "what": "Shield carriers block frontal hits; only heavy hits or attacks from behind work.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shield",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-water-ambush",
+   "group": "enemies",
+   "what": "Water creatures hide under water near shores and burst out in groups.",
+   "input": "",
+   "numbers": {},
+   "feedback": "splash",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-scavenge-heal",
+   "group": "enemies",
+   "what": "Corpse eaters heal by feeding on bodies; a bloated kind bursts on death.",
+   "input": "",
+   "numbers": {},
+   "feedback": "feeding",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-pack-circle-lunge",
+   "group": "enemies",
+   "what": "Wolves circle at a distance and lunge one at a time.",
+   "input": "",
+   "numbers": {
+    "circle": "5-8 m"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-charge-maul",
+   "group": "enemies",
+   "what": "Big beasts charge from range, maul and stagger on hits.",
+   "input": "",
+   "numbers": {
+    "charge": "8-10 m"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-spirit-phase",
+   "group": "enemies",
+   "what": "Spirits float, blink short hops and cannot be hurt until forced to take form by the trap sign.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ghostly form",
+   "needs": [
+    "sign-ground-trap"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-invisible-stalker",
+   "group": "enemies",
+   "what": "Some vampires turn invisible, scream to knock back and heal unless the right oil is used.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shimmer",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-flier-swoop",
+   "group": "enemies",
+   "what": "Fliers swoop at the hero's back, spit or breathe and land when hit by the right bomb or bolt.",
+   "input": "",
+   "numbers": {},
+   "feedback": "screech",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-heavy-slam",
+   "group": "enemies",
+   "what": "Large brutes swing big slow arcs that stagger and throw rocks at range.",
+   "input": "",
+   "numbers": {},
+   "feedback": "windup",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-burrow-ambush",
+   "group": "enemies",
+   "what": "Small burrowing packs pop out of the ground in swarms.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dirt burst",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-night-stronger",
+   "group": "enemies",
+   "what": "Cursed beasts are stronger at night or on a full moon.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "day-night"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-totem-summoner",
+   "group": "enemies",
+   "what": "A forest spirit summons crows and roots and regrows unless its totem is broken.",
+   "input": "",
+   "numbers": {},
+   "feedback": "roots",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-wall-climber",
+   "group": "enemies",
+   "what": "Insect monsters climb walls and spit acid; a queen summons small ones.",
+   "input": "",
+   "numbers": {},
+   "feedback": "acid",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-dormant-statue-wake",
+   "group": "enemies",
+   "what": "Stone figures stay still until the hero is close, then strike.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crack",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-nest-spawner",
+   "group": "enemies",
+   "what": "Monster nests spawn enemies until destroyed with a bomb.",
+   "input": "throw bomb into nest",
+   "numbers": {},
+   "feedback": "nest",
+   "needs": [
+    "bomb-kinds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ai",
+   "group": "enemies",
+   "what": "Enemies notice the hero by sight and attack in groups.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "wildlife-flee-player",
+   "group": "enemies",
+   "what": "Deer, goats and birds wander and flee when the hero comes near.",
+   "input": "",
+   "numbers": {
+    "range": "10-15 m"
+   },
+   "feedback": "",
+   "needs": [
+    "ambient-wildlife"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ambient-wildlife",
+   "group": "enemies",
+   "what": "Animals roam the wild.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ambient-wildlife",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "npc-schedules",
+   "group": "enemies",
+   "what": "Townsfolk walk daily routines, sleep at night and flee from fights.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "npc-schedules",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "crime-guards-react",
+   "group": "enemies",
+   "what": "Guards attack after a crime or hostile act, warning first.",
+   "input": "",
+   "numbers": {},
+   "feedback": "warning shout",
+   "needs": [
+    "npc-schedules"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "vendor-stall-npc",
+   "group": "allies",
+   "what": "Merchants, smiths and innkeepers stand at a post and open trade on talk.",
+   "input": "talk",
+   "numbers": {},
+   "feedback": "trade",
+   "needs": [
+    "shop-buy-sell"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "companions",
+   "group": "allies",
+   "what": "Story companions follow and fight alongside in some quests and cannot die.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "companions",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bosses",
+   "group": "bosses",
+   "what": "Story bosses are long fights with big health bars.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "boss-multi-phase",
+   "group": "bosses",
+   "what": "Bosses change phases, enrage at low health and summon adds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-teleport-caster",
+   "group": "bosses",
+   "what": "Some bosses teleport, cast ice orbs and are immune while casting.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-boss-health-bar",
+   "group": "ui-hud",
+   "what": "A boss has a named bar at the top or bottom of the screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar",
+   "group": "ui-hud",
+   "what": "Health, stamina, toxicity and adrenaline bars sit in a corner.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bars",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hud-quickslots",
+   "group": "ui-hud",
+   "what": "Quick slot icons show selected sign, bomb, crossbow and potions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icons",
+   "needs": [
+    "sign-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-menu-pause",
+   "group": "ui-menus",
+   "what": "A radial menu slows time to pick signs, bombs and quick items.",
+   "input": "hold menu",
+   "numbers": {},
+   "feedback": "radial wheel",
+   "needs": [
+    "sign-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "death-reload-save",
+   "group": "save",
+   "what": "At zero health the game shows a death screen and loads the last save.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death screen",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "The game autosaves at events and on area change.",
+   "input": "",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "save-manual-slots",
+   "group": "save",
+   "what": "Quick saves and manual saves fill many slots, but not in combat.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "Four difficulty levels change damage and healing.",
+   "input": "pick",
+   "numbers": {
+    "levels": "4"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cutscenes",
+   "group": "dialogue",
+   "what": "Story scenes play with a cinematic camera.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loading-screen",
+   "group": "ui-menus",
+   "what": "Loading screens show a recap of the story so far.",
+   "input": "",
+   "numbers": {},
+   "feedback": "recap voice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loading-screen",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "Title screen with continue, new game, load and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A pause menu holds inventory, map, journal, character, alchemy, crafting and bestiary tabs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "subtitles",
+   "group": "ui-menus",
+   "what": "Lines are shown as subtitles.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Music changes between exploring and fighting.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "third-person",
+  "camera-orbit",
+  "lock-on",
+  "camera-combat-wide",
+  "walk-dash-run",
+  "sprint",
+  "jump",
+  "climbing",
+  "swimming",
+  "oxygen",
+  "fall-damage",
+  "mounts",
+  "mount-fear-throw",
+  "mount-road-follow",
+  "mount-gallop-stamina",
+  "mounted-combat",
+  "boats",
+  "fast-travel",
+  "melee-attack",
+  "sword-two-kinds",
+  "blocking",
+  "parry",
+  "counter-attack",
+  "dodge-step",
+  "roll-ground-dodge",
+  "enemy-hit-stagger",
+  "critical-hits",
+  "sign-spells",
+  "sign-push-wave",
+  "sign-flame-cone",
+  "sign-mind-daze",
+  "sign-ground-trap",
+  "sign-shield-bubble",
+  "sign-alternate-mode",
+  "stamina",
+  "crossbow-ranged",
+  "ammo",
+  "bomb-kinds",
+  "throwing",
+  "adrenaline-meter",
+  "health-pool",
+  "health-regen-out-of-combat",
+  "food-heal-over-time",
+  "oil-monster-class",
+  "monster-class-weakness",
+  "bestiary",
+  "potion-buffs",
+  "healing-items",
+  "toxicity-meter",
+  "decoction-mutagen",
+  "meditation-pass-time",
+  "witcher-sense-track",
+  "track-follow-trail",
+  "day-night",
+  "weather",
+  "time-speed",
+  "open-world",
+  "interiors-enterable",
+  "map-screen",
+  "waypoint",
+  "minimap",
+  "point-of-interest-map",
+  "quests",
+  "quest-log",
+  "monster-contract",
+  "notice-board",
+  "reward-haggle",
+  "treasure-hunt-quest",
+  "dialogue-npc-talk",
+  "dialogue-choice-timer",
+  "dialogue-choice",
+  "story-flags",
+  "endings-by-final-state",
+  "skill-tree",
+  "skill-slots-limited",
+  "place-of-power",
+  "xp-levels",
+  "xp-bar",
+  "enemy-level-shown",
+  "enemy-health-bar-top",
+  "equipment-slots",
+  "item-requirements",
+  "loot-rarity-tiers",
+  "item-set-bonus",
+  "durability",
+  "repair-kit",
+  "crafting",
+  "alchemy-recipes",
+  "materials-gather",
+  "item-dismantle",
+  "item-sockets",
+  "inventory",
+  "carry-weight",
+  "saddlebag-capacity",
+  "currency-gold",
+  "shop-buy-sell",
+  "loot-containers",
+  "loot-drops",
+  "card-game-duel",
+  "card-hand",
+  "card-pass-round",
+  "card-weather-rows",
+  "card-deck-build",
+  "card-collect",
+  "card-ai-opponent",
+  "fistfight-mini",
+  "horse-race",
+  "enemy-melee-group-surround",
+  "enemy-ranged-keep-distance",
+  "enemy-shielded",
+  "enemy-water-ambush",
+  "enemy-scavenge-heal",
+  "enemy-pack-circle-lunge",
+  "enemy-charge-maul",
+  "enemy-spirit-phase",
+  "enemy-invisible-stalker",
+  "enemy-flier-swoop",
+  "enemy-heavy-slam",
+  "enemy-burrow-ambush",
+  "enemy-night-stronger",
+  "enemy-totem-summoner",
+  "enemy-wall-climber",
+  "enemy-dormant-statue-wake",
+  "enemy-nest-spawner",
+  "enemy-ai",
+  "wildlife-flee-player",
+  "ambient-wildlife",
+  "npc-schedules",
+  "crime-guards-react",
+  "vendor-stall-npc",
+  "companions",
+  "bosses",
+  "boss-multi-phase",
+  "boss-teleport-caster",
+  "hud-boss-health-bar",
+  "health-bar",
+  "hud-quickslots",
+  "weapon-menu-pause",
+  "death-reload-save",
+  "autosave",
+  "save-manual-slots",
+  "difficulty-select",
+  "cutscenes",
+  "loading-screen",
+  "title-menu",
+  "pause-menu",
+  "subtitles",
+  "music-ambience"
+ ],
+ "not_sure": [
+  "The level cap (about 70, or 100 with expansions, or none) differs between sources.",
+  "Oil hit counts, sign alternate modes and meditation rules are from memory.",
+  "Card game redraw count (2 or 3) differs between sources.",
+  "Most monster behaviour numbers are from memory."
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "key": "kerbal_space_program",
+ "title": "launch site and first hop (open system, no levels)",
+ "archetype": "open_space",
+ "grid": 2,
+ "speed": 8,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "building",
+   "label": "BUILD HALL",
+   "rect": [
+    0,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LAUNCH PAD",
+   "rect": [
+    16,
+    0,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "building",
+   "label": "FACILITY ROW",
+   "rect": [
+    32,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "track",
+   "label": "RUNWAY",
+   "rect": [
+    12,
+    16,
+    40,
+    6
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HOP ZONE",
+   "rect": [
+    -28,
+    16,
+    40,
+    30
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    32,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    51,
+    16
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    12,
+    17
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    17,
+    1
+   ]
+  },
+  {
+   "kind": "npc",
+   "at": [
+    33,
+    1
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    34,
+    2
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    -27,
+    17
+   ],
+   "count": 1
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -26,
+    18
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "notes": [
+  "about 8 buildings on a fixed small site",
+  "soft gates by physics and tech"
+ ],
+ "mechanics": []
+}

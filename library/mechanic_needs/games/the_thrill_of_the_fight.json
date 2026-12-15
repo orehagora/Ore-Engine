@@ -1,0 +1,846 @@
+{
+ "key": "the_thrill_of_the_fight",
+ "world": "tactical arena",
+ "camera": [
+  "first person"
+ ],
+ "unit": "fight (opponent)",
+ "atoms": [
+  {
+   "id": "cam-head-tracked-standing",
+   "group": "camera",
+   "what": "The view is the boxer's own head; leaning and ducking move it.",
+   "input": "move head",
+   "numbers": {},
+   "feedback": "own gloves in view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "The player sees the opponent at ring distance with own gloves in view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "room-scale-footwork",
+   "group": "movement",
+   "what": "The player steps around inside the ring with real or WASD steps; no stick locomotion.",
+   "input": "step",
+   "numbers": {
+    "space": "2 x 2 m"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "player-bounds-clamp",
+   "group": "movement",
+   "what": "The player cannot leave the ring area.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ropes",
+   "needs": [
+    "room-scale-footwork"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hands-tracked-pair",
+   "group": "combat-melee",
+   "what": "Each glove follows a controller or a mouse flick; speed, direction and contact come from the swing.",
+   "input": "swing hand",
+   "numbers": {},
+   "feedback": "gloves move",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "punch-swing-judged",
+   "group": "combat-melee",
+   "what": "Every punch is judged alone for speed, direction and contact point; no punch buttons or combo lists.",
+   "input": "swing",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hands-tracked-pair"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "punch-kinds-by-direction",
+   "group": "combat-melee",
+   "what": "Jabs, crosses, hooks, uppercuts and body shots are told apart only by swing direction.",
+   "input": "",
+   "numbers": {
+    "kinds": "8"
+   },
+   "feedback": "",
+   "needs": [
+    "punch-swing-judged"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "punch-light-no-damage",
+   "group": "damage",
+   "what": "A weak touch deals no damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "light blue flash",
+   "needs": [
+    "punch-swing-judged"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-colour-band",
+   "group": "ui-hud",
+   "what": "A damaging hit flashes blue, then yellow, then red as damage rises; red is knockdown class.",
+   "input": "",
+   "numbers": {
+    "bands": "blue yellow red"
+   },
+   "feedback": "impact flash colour",
+   "needs": [
+    "punch-swing-judged"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weak-point-bonus",
+   "group": "damage",
+   "what": "Temples, chin sides and underside, solar plexus and liver add bonus damage when hit in the right direction.",
+   "input": "",
+   "numbers": {
+    "chin hook bonus": "14 %"
+   },
+   "feedback": "stronger flash",
+   "needs": [
+    "punch-swing-judged"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blocking",
+   "group": "combat-melee",
+   "what": "Gloves held over head or body stop punches there and leave the other area open.",
+   "input": "hold hands up",
+   "numbers": {},
+   "feedback": "glove block thud",
+   "needs": [
+    "hands-tracked-pair"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "blocking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "slip-duck-dodge",
+   "group": "combat-melee",
+   "what": "Moving the head or body avoids a punch entirely.",
+   "input": "lean or duck",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-head-tracked-standing"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clinch-hold",
+   "group": "combat-melee",
+   "what": "Stepping in and holding the opponent stops punches and buys recovery; holding too long gets a warning and disqualification.",
+   "input": "hold close",
+   "numbers": {},
+   "feedback": "referee break",
+   "needs": [
+    "room-scale-footwork"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-health",
+   "group": "health",
+   "what": "There are no health bars; state is read from sound, impact colour, stance and a vignette.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "damage-dizzy-state",
+   "group": "status",
+   "what": "A very damaging hit dizzies the target, cutting its damage; more hits before recovery drop it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wobble",
+   "needs": [
+    "punch-swing-judged"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "knockdown-one-punch",
+   "group": "damage",
+   "what": "A red-band punch knocks the target down; floor time scales with the hit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fall",
+   "needs": [
+    "hit-colour-band"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "count-eight-mandatory",
+   "group": "match-rules",
+   "what": "Every knockdown gets at least an eight count even if the boxer stands at once.",
+   "input": "",
+   "numbers": {
+    "count": "8"
+   },
+   "feedback": "referee count",
+   "needs": [
+    "knockdown-one-punch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "count-ten-knockout",
+   "group": "match-rules",
+   "what": "If the count reaches ten before the boxer is fully up, the fight ends by knockout.",
+   "input": "",
+   "numbers": {
+    "count": "10"
+   },
+   "feedback": "KO",
+   "needs": [
+    "count-eight-mandatory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "neutral-corner-wait",
+   "group": "match-rules",
+   "what": "The boxer who scored the knockdown must go to a far neutral corner during the count.",
+   "input": "walk to corner",
+   "numbers": {},
+   "feedback": "corner marker",
+   "needs": [
+    "count-eight-mandatory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trauma-buildup-region",
+   "group": "damage",
+   "what": "Damaging hits add trauma to the head or body region, raising later damage there and floor time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "punch-swing-judged"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vignette-player-trauma",
+   "group": "ui-hud",
+   "what": "A dark screen edge shows the player's accumulated trauma even between hits.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dark edges",
+   "needs": [
+    "trauma-buildup-region"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stamina-body-drain",
+   "group": "status",
+   "what": "Body shots drain the opponent's hidden stamina; a winded boxer backs off and stops throwing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "winded stance",
+   "needs": [
+    "punch-swing-judged"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "player-real-fatigue",
+   "group": "health",
+   "what": "The player has no stamina bar; arm tiredness is the only cost.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fighting-rounds",
+   "group": "match-rules",
+   "what": "Rounds last three minutes with a one-minute break; the count can be set up to twelve.",
+   "input": "",
+   "numbers": {
+    "round": "3 min",
+    "break": "1 min",
+    "max rounds": "12"
+   },
+   "feedback": "bell",
+   "needs": [
+    "team-match"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fighting-rounds",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "team-match",
+   "group": "match-rules",
+   "what": "One player fights one opponent.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "team-match",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "round-count-setting",
+   "group": "ui-menus",
+   "what": "The number of rounds is chosen before a fight.",
+   "input": "pick",
+   "numbers": {
+    "default": "3 (memory)"
+   },
+   "feedback": "",
+   "needs": [
+    "fighting-rounds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "judges-scorecard",
+   "group": "scoring",
+   "what": "Without a knockout, judges score each round and decide the winner.",
+   "input": "",
+   "numbers": {},
+   "feedback": "scorecard",
+   "needs": [
+    "fighting-rounds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-details-panel",
+   "group": "ui-menus",
+   "what": "After the fight a panel shows damage per round and landed and damaging punch counts and percentages.",
+   "input": "",
+   "numbers": {},
+   "feedback": "table",
+   "needs": [
+    "judges-scorecard"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "referee-ai",
+   "group": "allies",
+   "what": "A referee stays out of the way, counts knockdowns, breaks clinches and may disqualify.",
+   "input": "",
+   "numbers": {},
+   "feedback": "referee",
+   "needs": [
+    "count-eight-mandatory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bell-sound",
+   "group": "audio-feedback",
+   "what": "A bell starts and ends each round.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bell",
+   "needs": [
+    "fighting-rounds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hit-sound-feedback",
+   "group": "audio-feedback",
+   "what": "Punch thuds tell how hard a hit landed and the crowd reacts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "thuds, crowd",
+   "needs": [
+    "punch-swing-judged"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crowd-react",
+   "group": "audio-feedback",
+   "what": "Crowd sound rises with the action.",
+   "input": "",
+   "numbers": {},
+   "feedback": "murmur and cheers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "Easy, Medium and harder levels; custom settings make opponents stronger, faster or tougher.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "opponent-unlock-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "opponent-unlock-chain",
+   "group": "progression",
+   "what": "Beating an opponent unlocks the next one and the same one at a harder difficulty.",
+   "input": "",
+   "numbers": {},
+   "feedback": "new opponent card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-select-roster",
+   "group": "ui-menus",
+   "what": "The player picks an unlocked opponent to fight.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "roster",
+   "needs": [
+    "opponent-unlock-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "practice-dummies",
+   "group": "ui-menus",
+   "what": "A training dummy shows each hit's place, force and bonus and highlights weak points.",
+   "input": "hit dummy",
+   "numbers": {},
+   "feedback": "readout board",
+   "needs": [
+    "weak-point-bonus"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "practice-dummies",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-fighter-brain",
+   "group": "enemies",
+   "what": "Computer boxers throw few punches, each hard and aimed at the player's weak points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "punch-swing-judged"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-guard-adapt",
+   "group": "enemies",
+   "what": "After a temple hit the opponent raises its guard; after a body hit it tucks its elbows.",
+   "input": "",
+   "numbers": {},
+   "feedback": "guard shift",
+   "needs": [
+    "bot-fighter-brain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-retreat-recover",
+   "group": "enemies",
+   "what": "A hurt opponent backs off for a few seconds to recover.",
+   "input": "",
+   "numbers": {},
+   "feedback": "backs away",
+   "needs": [
+    "bot-fighter-brain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-counter-miss",
+   "group": "enemies",
+   "what": "A counter-puncher waits behind a high guard and answers a missed swing with a hook.",
+   "input": "",
+   "numbers": {
+    "delay": "0.5 s"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-fighter-brain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-style-archetypes",
+   "group": "enemies",
+   "what": "Opponents differ in style: steady, counter-puncher, brawler, mover, heavy hitter, champion.",
+   "input": "",
+   "numbers": {
+    "styles": "6"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-fighter-brain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-get-up-before-ten",
+   "group": "enemies",
+   "what": "A downed opponent gets up before ten unless badly hurt.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stand up",
+   "needs": [
+    "count-ten-knockout",
+    "bot-fighter-brain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "results-screen",
+   "group": "ui-menus",
+   "what": "A win or loss screen names the method: knockout, decision or disqualification.",
+   "input": "",
+   "numbers": {},
+   "feedback": "result",
+   "needs": [
+    "judges-scorecard"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "instant-retry",
+   "group": "ui-menus",
+   "what": "After a loss the fight can be restarted; there is no game over.",
+   "input": "press retry",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "results-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "instant-retry",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A menu in the gym to pick fights, settings and practice.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Settings for height, play space and comfort.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-head-tracked-standing",
+  "first-person",
+  "room-scale-footwork",
+  "player-bounds-clamp",
+  "hands-tracked-pair",
+  "punch-swing-judged",
+  "punch-kinds-by-direction",
+  "punch-light-no-damage",
+  "hit-colour-band",
+  "weak-point-bonus",
+  "blocking",
+  "slip-duck-dodge",
+  "clinch-hold",
+  "no-health",
+  "damage-dizzy-state",
+  "knockdown-one-punch",
+  "count-eight-mandatory",
+  "count-ten-knockout",
+  "neutral-corner-wait",
+  "trauma-buildup-region",
+  "vignette-player-trauma",
+  "stamina-body-drain",
+  "player-real-fatigue",
+  "fighting-rounds",
+  "team-match",
+  "round-count-setting",
+  "judges-scorecard",
+  "score-details-panel",
+  "referee-ai",
+  "bell-sound",
+  "hit-sound-feedback",
+  "crowd-react",
+  "difficulty-select",
+  "opponent-unlock-chain",
+  "character-select-roster",
+  "practice-dummies",
+  "bot-fighter-brain",
+  "bot-guard-adapt",
+  "bot-retreat-recover",
+  "bot-counter-miss",
+  "bot-style-archetypes",
+  "bot-get-up-before-ten",
+  "results-screen",
+  "instant-retry",
+  "title-menu",
+  "settings-menu"
+ ],
+ "not_sure": [
+  "Opponent count (6, 9 or 10) differs between sources; opponent styles are our design.",
+  "Default round count (3) and stamina numbers are from memory.",
+  "What multiplayer means in the original is not confirmed and is left out."
+ ]
+}

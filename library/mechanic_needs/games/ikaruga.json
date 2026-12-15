@@ -1,0 +1,1292 @@
+{
+ "key": "ikaruga",
+ "world": "fixed levels",
+ "camera": [
+  "top-down"
+ ],
+ "unit": "chapter",
+ "atoms": [
+  {
+   "id": "cam-top-down",
+   "group": "camera",
+   "what": "The camera looks straight down or steeply down on the play area and follows the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "top-down",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "auto-scroll-vertical",
+   "group": "camera",
+   "what": "The screen scrolls up the stage on its own at a set pace; the ship stays inside the screen.",
+   "input": "",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "scenery scrolls",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "on-rails",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scroll-stops-boss",
+   "group": "camera",
+   "what": "The scroll halts while a boss is fought.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "auto-scroll-vertical"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "screen-bounds-clamp",
+   "group": "movement",
+   "what": "The ship cannot leave the visible screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "auto-scroll-vertical"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ship-move-eight-way",
+   "group": "movement",
+   "what": "The ship flies freely in eight directions at one speed with no acceleration.",
+   "input": "stick or keys",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "flight-only",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-core-tiny",
+   "group": "damage",
+   "what": "Only a tiny core at the ship's centre can be hit by bullets.",
+   "input": "",
+   "numbers": {
+    "size": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "health-one-hit-death",
+   "group": "health",
+   "what": "Any single hit kills the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death effect",
+   "needs": [],
+   "excludes": [
+    "health-points"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "one-hit-death",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-body-contact-kills",
+   "group": "damage",
+   "what": "Touching an enemy body kills the ship.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "health-one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shoot-rapid-hold",
+   "group": "combat-ranged",
+   "what": "Holding fire sends a steady stream of shots straight ahead.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "shot stream",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "auto-fire",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "polarity-switch",
+   "group": "abilities",
+   "what": "One button flips the ship between two colours at once.",
+   "input": "switch button",
+   "numbers": {
+    "colours": "2"
+   },
+   "feedback": "ship changes colour",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "polarity-flip-lock",
+   "group": "abilities",
+   "what": "Right after a flip there is a very short moment where the change is still taking hold.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "flip animation",
+   "needs": [
+    "polarity-switch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "polarity-absorb-same",
+   "group": "abilities",
+   "what": "Bullets of the ship's own colour are absorbed on touch instead of killing.",
+   "input": "",
+   "numbers": {
+    "score": "100 each"
+   },
+   "feedback": "bullet vanishes with a spark",
+   "needs": [
+    "polarity-switch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "polarity-opposite-kills",
+   "group": "damage",
+   "what": "Bullets of the other colour kill the ship on one touch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "polarity-switch",
+    "health-one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "polarity-double-damage",
+   "group": "damage",
+   "what": "Shots do double damage to enemies of the opposite colour.",
+   "input": "",
+   "numbers": {
+    "same": "2 HP",
+    "opposite": "4 HP"
+   },
+   "feedback": "",
+   "needs": [
+    "polarity-switch",
+    "shoot-rapid-hold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "energy-gauge-blocks",
+   "group": "abilities",
+   "what": "Absorbed bullets fill a gauge of blocks.",
+   "input": "",
+   "numbers": {
+    "blocks": "12",
+    "per_block": "10 bullets"
+   },
+   "feedback": "gauge bar",
+   "needs": [
+    "polarity-absorb-same"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "homing-laser-release",
+   "group": "combat-ranged",
+   "what": "A second button spends the gauge to fire homing lasers that seek enemies; no invulnerability or screen clear.",
+   "input": "release button",
+   "numbers": {
+    "lasers": "up to 12",
+    "damage": "10 HP same colour"
+   },
+   "feedback": "lasers curve to targets",
+   "needs": [
+    "energy-gauge-blocks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "projectiles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "laser-beam-sit-score",
+   "group": "scoring",
+   "what": "Staying inside an enemy laser beam of the ship's colour scores every frame.",
+   "input": "stay in beam",
+   "numbers": {
+    "score": "100 per frame"
+   },
+   "feedback": "",
+   "needs": [
+    "polarity-absorb-same"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-colour-fixed",
+   "group": "enemies",
+   "what": "Every enemy and bullet has one of the two colours.",
+   "input": "",
+   "numbers": {},
+   "feedback": "colour tint",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-revenge-bullets",
+   "group": "enemies",
+   "what": "A destroyed enemy may throw bullets back; how many and when depends on difficulty and the colour of the last hit.",
+   "input": "",
+   "numbers": {
+    "easy": "none",
+    "normal": "matching colour only",
+    "hard": "always"
+   },
+   "feedback": "burst on death",
+   "needs": [
+    "enemy-colour-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bullet-patterns",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-formation-fly-in",
+   "group": "enemies",
+   "what": "Small ships enter from an edge in a line or arc, fire a bullet and leave off the other edge.",
+   "input": "",
+   "numbers": {
+    "group": "3 to 8",
+    "health": "1 to 2 shots"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-colour-alternating-row",
+   "group": "enemies",
+   "what": "Formations alternate colours so the player must flip between kills to keep the chain.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-formation-fly-in"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-sweep-fan",
+   "group": "enemies",
+   "what": "A ship crosses the screen sideways while firing fans of bullets.",
+   "input": "",
+   "numbers": {
+    "fan": "3 to 5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-dive-column",
+   "group": "enemies",
+   "what": "A ship rushes straight down the ship's column, then leaves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-turret-fixed-aimed",
+   "group": "enemies",
+   "what": "A turret fixed to the ground or a wall scrolls with the stage and fires short aimed bursts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-turret-colour-change",
+   "group": "enemies",
+   "what": "Some turrets change their colour over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-turret-fixed-aimed"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-rail-cannon",
+   "group": "enemies",
+   "what": "A cannon slides along a rail or wall edge, firing lines of bullets as it passes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-generator-sponge",
+   "group": "enemies",
+   "what": "A still block soaks many hits and may release bullets when destroyed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-barricade-lane",
+   "group": "level-pieces",
+   "what": "A block in a lane must be shot through or flown around.",
+   "input": "shoot it",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-homing-bullet",
+   "group": "enemies",
+   "what": "Some enemies fire slow bullets that turn toward the ship for a short time, then fly straight.",
+   "input": "",
+   "numbers": {
+    "turn": "1 to 2 s",
+    "absorb_score": "500 to 1000"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-heavy-ring-curtain",
+   "group": "enemies",
+   "what": "A big slow gunship fires rings of many bullets and throws revenge bullets on death.",
+   "input": "",
+   "numbers": {
+    "ring": "12 to 24",
+    "health": "100 plus"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-bullet-straight",
+   "group": "enemies",
+   "what": "Ordinary bullets fly in a straight line at a set speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-colour-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stage-wave-timeline",
+   "group": "world",
+   "what": "Enemies arrive at set moments of the scroll whether or not the player is ready.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "auto-scroll-vertical"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "colour-sections",
+   "group": "world",
+   "what": "Some stretches hold all one colour, others mix colours in rows.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stage-wave-timeline"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "moving-wall-lanes",
+   "group": "level-pieces",
+   "what": "Walls and moving blocks scroll by and force the ship into lanes; touching them kills.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "auto-scroll-vertical"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "hazards",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "no-powerups-no-bombs",
+   "group": "match-rules",
+   "what": "There are no pickups, power-ups or bombs; the ship never changes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "power-ups"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mid-boss-fight",
+   "group": "bosses",
+   "what": "Some chapters have a mid-boss with its own pattern and a weak point.",
+   "input": "",
+   "numbers": {
+    "fight": "20 to 60 s"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-phases",
+   "group": "bosses",
+   "what": "When the boss's health falls past set points it changes to new attacks or speeds up.",
+   "input": "",
+   "numbers": {
+    "phases": "unknown"
+   },
+   "feedback": "change effect",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "boss-phases",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-multi-part-core",
+   "group": "bosses",
+   "what": "A boss is a body of parts around a core; parts can be shot off.",
+   "input": "",
+   "numbers": {},
+   "feedback": "parts break off",
+   "needs": [
+    "boss-phases"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-pattern-per-phase",
+   "group": "bosses",
+   "what": "Each boss phase fires its own bullet pattern: aimed fans, spirals, lane sweeps, homing.",
+   "input": "",
+   "numbers": {
+    "phases": "3 to 4"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-phases"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bullet-patterns",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-timer-bonus",
+   "group": "bosses",
+   "what": "A boss has a countdown; if it runs out the boss leaves; each second left scores a bonus.",
+   "input": "",
+   "numbers": {
+    "start": "100 s",
+    "bonus": "10000 per s"
+   },
+   "feedback": "timer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "time-limit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-rush-final",
+   "group": "bosses",
+   "what": "The last chapter repeats earlier bosses in short slots before the final boss.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-phases"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-health-bar",
+   "group": "ui-hud",
+   "what": "A large health bar for the boss is shown while the boss fight lasts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at the top or bottom of the screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "bosses",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "score-damage-points",
+   "group": "scoring",
+   "what": "Each point of damage to an enemy scores points.",
+   "input": "",
+   "numbers": {
+    "per_hp": "10"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chain-three-same-colour",
+   "group": "scoring",
+   "what": "Killing three enemies of one colour in a row makes a chain; each next chain doubles the bonus.",
+   "input": "",
+   "numbers": {
+    "bonus": "100 doubling to 25600"
+   },
+   "feedback": "chain counter",
+   "needs": [
+    "enemy-colour-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chain-break-rules",
+   "group": "scoring",
+   "what": "A kill of the other colour mid-set breaks the chain; it also resets at a chapter start and on death.",
+   "input": "",
+   "numbers": {},
+   "feedback": "chain reset",
+   "needs": [
+    "chain-three-same-colour"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives-counter",
+   "group": "health",
+   "what": "The player has a number of lives; dying spends one; at zero the game is over.",
+   "input": "",
+   "numbers": {
+    "start": "unknown"
+   },
+   "feedback": "lives icon and number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives-start-two-spare",
+   "group": "health",
+   "what": "The game starts with two spare lives.",
+   "input": "",
+   "numbers": {
+    "spare": "2"
+   },
+   "feedback": "lives icons",
+   "needs": [
+    "lives-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "extend-by-score",
+   "group": "progression",
+   "what": "Extra lives are earned at set score points.",
+   "input": "",
+   "numbers": {
+    "first": "3000000",
+    "then": "every 5000000"
+   },
+   "feedback": "life up jingle",
+   "needs": [
+    "lives-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives-left-bonus",
+   "group": "scoring",
+   "what": "Each life left at the end scores a bonus.",
+   "input": "",
+   "numbers": {
+    "bonus": "500000"
+   },
+   "feedback": "",
+   "needs": [
+    "lives-counter"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chapter-rank-grade",
+   "group": "scoring",
+   "what": "A chapter ends with a grade from C up to S++ by score cut-offs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rank screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-clear",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "continue-resets-score",
+   "group": "match-rules",
+   "what": "Continuing after the last life is lost resets the score.",
+   "input": "continue",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "game-over-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "game-over-screen",
+   "group": "ui-menus",
+   "what": "When the run or the last life ends a game-over screen offers retry or quit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chapter-chain-fixed",
+   "group": "progression",
+   "what": "Five chapters are played in a fixed order with no branches.",
+   "input": "",
+   "numbers": {
+    "chapters": "5",
+    "length": "about 5 min each"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chapter-story-screens",
+   "group": "dialogue",
+   "what": "Short text screens tell the story between chapters.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "Three difficulties change bullet counts and revenge bullets.",
+   "input": "menu",
+   "numbers": {
+    "levels": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "prototype-ammo-mode",
+   "group": "match-rules",
+   "what": "A mode replaces the gauge with an ammo stock that shots and releases spend and absorbs refill.",
+   "input": "",
+   "numbers": {
+    "max": "999",
+    "start": "500/300/100",
+    "per_absorb": "3",
+    "per_shot": "2",
+    "per_release": "10"
+   },
+   "feedback": "ammo number",
+   "needs": [
+    "polarity-absorb-same"
+   ],
+   "excludes": [
+    "energy-gauge-blocks"
+   ],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bullet-eater-mode",
+   "group": "match-rules",
+   "what": "A mode where the ship never fires and must get through by absorbing only.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "polarity-absorb-same"
+   ],
+   "excludes": [
+    "shoot-rapid-hold"
+   ],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "coop-wingmate-ship",
+   "group": "allies",
+   "what": "A second ship flies beside the leader with its own colour; as an AI it stays near, flips to the nearest threat, fires and releases when full.",
+   "input": "",
+   "numbers": {
+    "distance": "3 to 5 m"
+   },
+   "feedback": "",
+   "needs": [
+    "polarity-switch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "co-op-bot",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "practice-chapter-select",
+   "group": "ui-menus",
+   "what": "Any reached chapter can be practised alone, optionally slowed down.",
+   "input": "menu",
+   "numbers": {
+    "speeds": "normal and slow"
+   },
+   "feedback": "chapter list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-table",
+   "group": "scoring",
+   "what": "A table keeps the best scores with initials.",
+   "input": "enter initials",
+   "numbers": {
+    "entries": "unknown"
+   },
+   "feedback": "table",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "leaderboards",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "score-counter-hud",
+   "group": "ui-hud",
+   "what": "The current score is shown as a number.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chain-counter-hud",
+   "group": "ui-hud",
+   "what": "The HUD shows the chain count and its current bonus.",
+   "input": "",
+   "numbers": {},
+   "feedback": "chain number",
+   "needs": [
+    "chain-three-same-colour"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gauge-hud",
+   "group": "ui-hud",
+   "what": "The gauge blocks show on screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blocks",
+   "needs": [
+    "energy-gauge-blocks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-timer-hud",
+   "group": "ui-hud",
+   "what": "The boss countdown shows during boss fights.",
+   "input": "",
+   "numbers": {},
+   "feedback": "timer",
+   "needs": [
+    "boss-timer-bonus"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "absorb-sound-chime",
+   "group": "audio-feedback",
+   "what": "Absorbing bullets makes a soft repeating sound.",
+   "input": "",
+   "numbers": {},
+   "feedback": "chime",
+   "needs": [
+    "polarity-absorb-same"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "explosion-effects",
+   "group": "audio-feedback",
+   "what": "Destroyed enemies burst with a flash and a boom.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "enemy-death-effect",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "low"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-top-down",
+  "auto-scroll-vertical",
+  "scroll-stops-boss",
+  "screen-bounds-clamp",
+  "ship-move-eight-way",
+  "hit-core-tiny",
+  "health-one-hit-death",
+  "enemy-body-contact-kills",
+  "shoot-rapid-hold",
+  "polarity-switch",
+  "polarity-flip-lock",
+  "polarity-absorb-same",
+  "polarity-opposite-kills",
+  "polarity-double-damage",
+  "energy-gauge-blocks",
+  "homing-laser-release",
+  "enemy-colour-fixed",
+  "enemy-revenge-bullets",
+  "enemy-formation-fly-in",
+  "enemy-sweep-fan",
+  "enemy-dive-column",
+  "enemy-bullet-straight",
+  "stage-wave-timeline",
+  "no-powerups-no-bombs",
+  "boss-phases",
+  "boss-multi-part-core",
+  "boss-pattern-per-phase",
+  "boss-timer-bonus",
+  "boss-health-bar",
+  "score-damage-points",
+  "chain-three-same-colour",
+  "chain-break-rules",
+  "lives-counter",
+  "lives-start-two-spare",
+  "extend-by-score",
+  "chapter-rank-grade",
+  "continue-resets-score",
+  "game-over-screen",
+  "chapter-chain-fixed",
+  "chapter-story-screens",
+  "difficulty-select",
+  "coop-wingmate-ship",
+  "practice-chapter-select",
+  "high-score-table",
+  "score-counter-hud",
+  "chain-counter-hud",
+  "gauge-hud",
+  "boss-timer-hud",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "music-per-area",
+  "absorb-sound-chime",
+  "explosion-effects",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "The size of the ship's hit core is not given by the sources.",
+  "Whether flipping colour has a short lock or vulnerable moment is from memory.",
+  "How the bullet-eater mode clears a stage is from memory.",
+  "Homing bullet turn time and enemy and boss health ranges are from memory.",
+  "Whether the final chapter's boss rush is shortened is from memory."
+ ]
+}

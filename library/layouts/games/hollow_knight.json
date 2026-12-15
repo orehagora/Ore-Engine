@@ -1,0 +1,266 @@
+{
+ "key": "hollow_knight",
+ "title": "start region and two branches (about 12 big regions in a web)",
+ "archetype": "web_map",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TUTORIAL PATH",
+   "rect": [
+    0,
+    0,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "CROSSROADS HUB",
+   "rect": [
+    24,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "SHAFT DROP",
+   "rect": [
+    44,
+    0,
+    6,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BRANCH A ROOMS",
+   "rect": [
+    50,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BRANCH A BOSS",
+   "rect": [
+    54,
+    16,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BRANCH B ROOMS",
+   "rect": [
+    34,
+    16,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "SHORTCUT GATE",
+   "rect": [
+    22,
+    16,
+    12,
+    6
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BRANCH B BOSS",
+   "rect": [
+    6,
+    16,
+    16,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    44,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    50,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    69,
+    16
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    54,
+    17
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    34,
+    17
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    22,
+    17
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    25,
+    1
+   ]
+  },
+  {
+   "kind": "boss",
+   "at": [
+    55,
+    17
+   ]
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    56,
+    18
+   ]
+  },
+  {
+   "kind": "key",
+   "at": [
+    35,
+    17
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    7,
+    17
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    8,
+    18
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "boss rooms close on entry, one entrance",
+  "abilities open backtracking, soft order"
+ ],
+ "mechanics": []
+}

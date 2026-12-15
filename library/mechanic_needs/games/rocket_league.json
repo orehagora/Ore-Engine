@@ -1,0 +1,1679 @@
+{
+ "key": "rocket_league",
+ "world": "other: closed walled arena with curved floor-wall-ceiling joins",
+ "camera": [
+  "third person follow"
+ ],
+ "unit": "match",
+ "atoms": [
+  {
+   "id": "vehicle-only",
+   "group": "vehicles",
+   "what": "The player is always a vehicle; there is no on-foot body.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "vehicle-only",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "driving",
+   "group": "vehicles",
+   "what": "A van level to race or collect things.",
+   "input": "accelerate, brake, steer",
+   "numbers": {},
+   "feedback": "engine sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "driving",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-ball-cam",
+   "group": "camera",
+   "what": "The default camera sits behind and above the vehicle but turns to keep the ball in shot.",
+   "input": "",
+   "numbers": {
+    "fov": "110 deg (common setup)",
+    "distance": "270 uu",
+    "height": "100-110 uu"
+   },
+   "feedback": "view swings toward the ball",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "chase-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-chase-behind",
+   "group": "camera",
+   "what": "A toggle switches to a plain chase view looking where the vehicle points.",
+   "input": "camera toggle button",
+   "numbers": {},
+   "feedback": "smooth follow view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "chase-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-swivel-spring-back",
+   "group": "camera",
+   "what": "The right stick looks round the vehicle for a moment; letting go springs the view back.",
+   "input": "right stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "camera-chase-behind"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-settings-distance-height",
+   "group": "ui-menus",
+   "what": "Options set camera distance, height, angle, stiffness (lag) and swivel speed.",
+   "input": "settings",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "settings-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "field-of-view-option",
+   "group": "ui-menus",
+   "what": "A setting changes the view's field of view.",
+   "input": "settings",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "settings-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-throttle-brake-steer",
+   "group": "vehicles",
+   "what": "The vehicle accelerates on analogue throttle, brakes hard, coasts slowly down and reverses.",
+   "input": "throttle / brake",
+   "numbers": {
+    "top": "1410 uu/s",
+    "brake": "3500 uu/s2",
+    "coast": "525 uu/s2"
+   },
+   "feedback": "engine hum",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "driving",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drive-steer-speed-sensitive",
+   "group": "vehicles",
+   "what": "Steering turns the vehicle, less sharply at high speed.",
+   "input": "steer left or right",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "arcade-handling",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-handbrake-slide",
+   "group": "vehicles",
+   "what": "Holding a button cuts side grip so the vehicle swings round, for quick turns and turning on landing.",
+   "input": "hold powerslide",
+   "numbers": {},
+   "feedback": "wheel squeal",
+   "needs": [
+    "vehicle-throttle-brake-steer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "drifting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "supersonic-state",
+   "group": "vehicles",
+   "what": "Above a speed threshold the vehicle shows a trail and can demolish.",
+   "input": "",
+   "numbers": {
+    "threshold": "2200 uu/s",
+    "max": "2300 uu/s"
+   },
+   "feedback": "streaming trail",
+   "needs": [
+    "boost-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-fixed-hitbox",
+   "group": "vehicles",
+   "what": "All contact uses one fixed box per body type, not the drawn shape.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-bump",
+   "group": "vehicles",
+   "what": "Touching another vehicle below supersonic shoves it away, harder the faster the hitter is.",
+   "input": "drive into vehicle",
+   "numbers": {},
+   "feedback": "thud",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-jump-surface-normal",
+   "group": "movement",
+   "what": "A jump pushes the vehicle away along its roof direction, so jumping off a wall jumps away from the wall.",
+   "input": "jump",
+   "numbers": {
+    "impulse": "292 uu/s"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "variable-jump",
+   "group": "movement",
+   "what": "Holding jump up to a short time adds about as much push again.",
+   "input": "hold jump",
+   "numbers": {
+    "hold": "0.2 s"
+   },
+   "feedback": "",
+   "needs": [
+    "vehicle-jump-surface-normal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "variable-jump",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-double-jump",
+   "group": "vehicles",
+   "what": "A second jump in the air with no stick held gives one more push, allowed only for a short time after the first.",
+   "input": "jump in air",
+   "numbers": {
+    "impulse": "292 uu/s",
+    "window": "1.25 s"
+   },
+   "feedback": "",
+   "needs": [
+    "vehicle-jump-surface-normal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "double-jump",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-flip-dodge",
+   "group": "vehicles",
+   "what": "The second jump with the stick held spins the vehicle that way and kicks it sideways or forward; the main way to hit hard.",
+   "input": "jump in air + stick",
+   "numbers": {
+    "kick": "about 500 uu/s",
+    "spin": "0.65 s"
+   },
+   "feedback": "spin",
+   "needs": [
+    "vehicle-jump-surface-normal"
+   ],
+   "excludes": [
+    "vehicle-double-jump"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "flip-kept-after-edge",
+   "group": "movement",
+   "what": "A vehicle that leaves a surface without jumping keeps a jump or flip for a short time.",
+   "input": "",
+   "numbers": {
+    "window": "about 1.25 s"
+   },
+   "feedback": "",
+   "needs": [
+    "vehicle-flip-dodge"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jumps-restored-on-wheels",
+   "group": "movement",
+   "what": "Touching any surface with all wheels gives back the jump and flip, including the ball.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vehicle-jump-surface-normal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "self-right",
+   "group": "movement",
+   "what": "A vehicle on its roof or side presses jump to roll back onto its wheels.",
+   "input": "jump",
+   "numbers": {},
+   "feedback": "roll over",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boost-meter",
+   "group": "vehicles",
+   "what": "Held boost burns the meter and pushes forward on the ground and in the air.",
+   "input": "hold boost",
+   "numbers": {
+    "max": "100",
+    "burn": "33.3/s",
+    "ground": "992 uu/s2",
+    "air": "1058 uu/s2"
+   },
+   "feedback": "exhaust flame, roar",
+   "needs": [
+    "vehicle-throttle-brake-steer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "boost",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boost-start-amount",
+   "group": "economy",
+   "what": "Every vehicle starts each kickoff and respawn with a third of a tank.",
+   "input": "",
+   "numbers": {
+    "start": "33"
+   },
+   "feedback": "",
+   "needs": [
+    "boost-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boost-pad-small",
+   "group": "pickups",
+   "what": "Low floor pads give a little boost and come back after a few seconds.",
+   "input": "drive over",
+   "numbers": {
+    "amount": "12",
+    "respawn": "4 s"
+   },
+   "feedback": "puff",
+   "needs": [
+    "boost-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pickups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boost-capsule-full",
+   "group": "pickups",
+   "what": "Tall pads at the corners and halfway line fill the tank and come back after a longer wait.",
+   "input": "drive over",
+   "numbers": {
+    "amount": "100",
+    "respawn": "10 s",
+    "count": "6"
+   },
+   "feedback": "big flash",
+   "needs": [
+    "boost-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pickups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boost-pad-skip-when-full",
+   "group": "economy",
+   "what": "A vehicle with a full tank does not take a pad.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boost-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "wall-driving",
+   "group": "vehicles",
+   "what": "The floor curves into the walls; a vehicle drives up and stays stuck by its wheels, sliding down when slow.",
+   "input": "drive at wall",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vehicle-throttle-brake-steer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "surface-grip",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ceiling-driving",
+   "group": "movement",
+   "what": "Walls curve into the ceiling too; on the ceiling the vehicle falls off once it stops pushing.",
+   "input": "drive up wall onto ceiling",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "wall-driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-air-control",
+   "group": "vehicles",
+   "what": "In the air the stick pitches and turns the vehicle; a held button turns the stick into roll; control is weak.",
+   "input": "stick in air, hold roll",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vehicle-jump-surface-normal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "driving",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "air-roll-button",
+   "group": "movement",
+   "what": "A held button makes the stick roll the vehicle instead of turning it.",
+   "input": "hold air roll",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vehicle-air-control"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aerial-boost-flight",
+   "group": "movement",
+   "what": "Jumping, tilting back and holding boost flies the vehicle along its nose to reach high balls.",
+   "input": "jump, pitch, boost",
+   "numbers": {},
+   "feedback": "flame",
+   "needs": [
+    "boost-meter",
+    "vehicle-air-control"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "landing-wheels-keep-speed",
+   "group": "vehicles",
+   "what": "Landing on all four wheels keeps speed; landing on the side or roof loses it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "low-gravity",
+   "group": "world",
+   "what": "Gravity is two thirds of real, so the ball and vehicles float a little.",
+   "input": "",
+   "numbers": {
+    "gravity": "650 uu/s2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "low-gravity",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ball-big-bouncy",
+   "group": "world",
+   "what": "A sphere bigger than the vehicle is tall, a sixth of its mass, under the same gravity.",
+   "input": "",
+   "numbers": {
+    "radius": "about 92 uu",
+    "mass": "1/6 vehicle"
+   },
+   "feedback": "thud on bounce",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ball-physics",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ball-bounce-restitution",
+   "group": "world",
+   "what": "Each bounce returns about 60% of the ball's speed into the surface and keeps its spin; it rolls on the floor and slows little in the air.",
+   "input": "",
+   "numbers": {
+    "restitution": "0.6",
+    "spin cap": "6 rad/s"
+   },
+   "feedback": "",
+   "needs": [
+    "ball-big-bouncy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ball-hit-by-car",
+   "group": "world",
+   "what": "A vehicle hitting the ball passes on its own speed plus an extra push from the vehicle centre through the ball; the extra push is larger for gentle touches.",
+   "input": "drive into ball",
+   "numbers": {},
+   "feedback": "thud",
+   "needs": [
+    "ball-big-bouncy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ball-physics",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ball-speed-cap",
+   "group": "world",
+   "what": "The ball never moves faster than a cap.",
+   "input": "",
+   "numbers": {
+    "cap": "6000 uu/s"
+   },
+   "feedback": "",
+   "needs": [
+    "ball-big-bouncy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ball-shadow-marker",
+   "group": "ui-hud",
+   "what": "A dark spot straight below the ball shows where it is above the floor.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dark disc",
+   "needs": [
+    "ball-big-bouncy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "demolition-supersonic",
+   "group": "vehicles",
+   "what": "A supersonic vehicle that drives into an opponent destroys it; team-mates are only bumped.",
+   "input": "drive into opponent at supersonic",
+   "numbers": {},
+   "feedback": "small blast",
+   "needs": [
+    "supersonic-state"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-respawn-own-goal",
+   "group": "match-rules",
+   "what": "A destroyed vehicle returns after a short time at one of several spots along its own back wall.",
+   "input": "",
+   "numbers": {
+    "delay": "3 s",
+    "spots": "4"
+   },
+   "feedback": "car reappears",
+   "needs": [
+    "demolition-supersonic"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "fall-respawn",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kickoff-reset",
+   "group": "match-rules",
+   "what": "At the start and after each goal all vehicles go to fixed spots and the ball to the centre, frozen.",
+   "input": "",
+   "numbers": {
+    "spots per team": "5"
+   },
+   "feedback": "countdown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kickoff-countdown",
+   "group": "match-rules",
+   "what": "A 3-2-1 countdown holds every vehicle still; the ball waits until first touched.",
+   "input": "",
+   "numbers": {},
+   "feedback": "3, 2, 1, GO",
+   "needs": [
+    "kickoff-reset"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "goal-whole-ball-over-line",
+   "group": "match-rules",
+   "what": "A goal counts only when the whole ball crosses the line inside the goal mouth.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ball-big-bouncy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "goal-blast-push",
+   "group": "match-rules",
+   "what": "A scored ball bursts and pushes every vehicle nearby away.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst, horn",
+   "needs": [
+    "goal-whole-ball-over-line"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "replay-highlight",
+   "group": "camera",
+   "what": "After a goal a slow replay of the last seconds plays from set cameras, skippable, then the kickoff.",
+   "input": "skip button",
+   "numbers": {
+    "length": "about 5 s"
+   },
+   "feedback": "replay",
+   "needs": [
+    "goal-whole-ball-over-line"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scorer-callout",
+   "group": "ui-hud",
+   "what": "The screen names the scorer and the player who touched it last before (the assist).",
+   "input": "",
+   "numbers": {},
+   "feedback": "banner",
+   "needs": [
+    "goal-whole-ball-over-line"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "match-clock",
+   "group": "match-rules",
+   "what": "A match runs on a clock counting down from five minutes, paused for goals and replays.",
+   "input": "",
+   "numbers": {
+    "length": "5 min"
+   },
+   "feedback": "clock",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "match-clock",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ball-must-land-to-end",
+   "group": "match-rules",
+   "what": "At zero the match ends only when the ball next touches the floor.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "match-clock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "sudden-death",
+   "group": "match-rules",
+   "what": "A draw at zero goes to overtime with a kickoff; the next goal wins and the clock counts up with no limit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "+0:24 style clock",
+   "needs": [
+    "match-clock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "team-match",
+   "group": "match-rules",
+   "what": "Players are split into teams; the team result decides the winner.",
+   "input": "",
+   "numbers": {
+    "team size": "3 (1 to 4 possible)"
+   },
+   "feedback": "team colours, team score",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "team-match",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "team-colours",
+   "group": "match-rules",
+   "what": "Each team's vehicles, goal and half are in its own colour.",
+   "input": "",
+   "numbers": {},
+   "feedback": "team colour",
+   "needs": [
+    "team-match"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "team-play",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-opponents",
+   "group": "allies",
+   "what": "The other five vehicles are AI: two team-mates and three opponents, all on the same rules as the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-points-per-event",
+   "group": "scoring",
+   "what": "Personal points come from goals, assists, saves, shots, clears, centres and touches, with small bonuses for fancy goals and repeat feats.",
+   "input": "",
+   "numbers": {
+    "goal": "100",
+    "assist": "50",
+    "save": "50",
+    "epic save": "75",
+    "shot": "10",
+    "clear": "20",
+    "centre": "10",
+    "touch": "2"
+   },
+   "feedback": "point pop",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "assist-window",
+   "group": "scoring",
+   "what": "A touch counts as an assist if a team-mate scores within a short time after it.",
+   "input": "",
+   "numbers": {
+    "window": "about 3 s"
+   },
+   "feedback": "",
+   "needs": [
+    "score-points-per-event"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "best-player-award",
+   "group": "scoring",
+   "what": "The top scorer of the winning team is named best player at the end.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "score-points-per-event"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-team-score-clock",
+   "group": "ui-hud",
+   "what": "The two team scores and the clock sit top centre.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score bar",
+   "needs": [
+    "match-clock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-boost-gauge",
+   "group": "ui-hud",
+   "what": "A round meter with the boost number sits bottom right.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dial",
+   "needs": [
+    "boost-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "name-tags-over-vehicles",
+   "group": "ui-hud",
+   "what": "A small team-coloured name floats over each vehicle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "name tag",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "message-feed",
+   "group": "ui-hud",
+   "what": "Short side lines report goals, saves and demolitions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quick-chat-presets",
+   "group": "ui-hud",
+   "what": "Four sets of stock messages on the d-pad; the AI sends them too.",
+   "input": "d-pad",
+   "numbers": {
+    "sets": "4"
+   },
+   "feedback": "chat line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "results-screen",
+   "group": "ui-menus",
+   "what": "The end screen shows final score and each player's points, goals, assists, saves, shots and best player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "results screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "Offline the match can be paused.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-ball-prediction",
+   "group": "allies",
+   "what": "AI drivers simulate the ball's flight and bounces a few seconds ahead.",
+   "input": "",
+   "numbers": {
+    "lookahead": "a few seconds"
+   },
+   "feedback": "",
+   "needs": [
+    "ball-big-bouncy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-role-first-second-last",
+   "group": "allies",
+   "what": "Each AI team gives the best-placed vehicle the attack role, the next the follow role and the furthest the goal guard role.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-rotation",
+   "group": "allies",
+   "what": "After the attacker hits, it drives back round the outside, takes a big pad, becomes the guard and the others move up a role.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ai-role-first-second-last"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-challenge-behind-ball",
+   "group": "allies",
+   "what": "The attacker drives to a spot behind the ball on the line from the target goal and hits it, timing a jump or flip for air balls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ai-ball-prediction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-shadow-defence",
+   "group": "allies",
+   "what": "When an opponent has the ball, the AI drives back between ball and goal at about ball speed and only challenges on a bad touch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ai-ball-prediction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-clear",
+   "group": "allies",
+   "what": "In its own third the AI hits the ball to the side wall or up field, never across its own goal.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ai-challenge-behind-ball"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-shoot",
+   "group": "allies",
+   "what": "In the attacking half with a clear line, the AI lines the ball up toward the goal mouth; a flip adds power.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ai-challenge-behind-ball"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-pass-centre",
+   "group": "allies",
+   "what": "From a corner the AI hits the ball into the middle in front of goal for the follow-up man.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ai-challenge-behind-ball"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-collect-boost",
+   "group": "allies",
+   "what": "Below a boost threshold and not attacking, the AI routes over pads, or to a big pad when rotating back.",
+   "input": "",
+   "numbers": {
+    "threshold": "about 30"
+   },
+   "feedback": "",
+   "needs": [
+    "boost-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-kickoff-choice",
+   "group": "allies",
+   "what": "At kickoff the closest vehicle goes, one waits or grabs a corner pad, the last stays in goal.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "kickoff-reset"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-goalkeeper",
+   "group": "allies",
+   "what": "The guard sits in the goal mouth facing out, tracks across with the ball, jumps or flies to block, and leaves when the ball is far.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ai-role-first-second-last"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-demolish-target",
+   "group": "allies",
+   "what": "At supersonic with an opponent in line, the AI drives into it, mostly a defender in goal.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "demolition-supersonic"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-recover-wheels",
+   "group": "allies",
+   "what": "After a hit or fall the AI lands on its wheels, self-rights and drives down off walls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "self-right"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-skill-levels",
+   "group": "allies",
+   "what": "AI levels differ in reaction time, guess error and allowed moves (no aerials at the bottom, short aerials and shadowing at the top).",
+   "input": "menu",
+   "numbers": {
+    "low reaction": "about 0.5 s",
+    "levels": "3 (5 later)"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-deliberate-mistakes",
+   "group": "allies",
+   "what": "Low skill AI misjudges landing spots, jumps late, whiffs, turns wide, forgets boost, double-commits and scores own goals.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ai-skill-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "exhibition-match",
+   "group": "ui-menus",
+   "what": "A menu sets up one match against AI with team size and skill.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "season-league",
+   "group": "progression",
+   "what": "A season against AI teams: everyone plays everyone, a league table, then knock-out playoffs; length and playoff size chosen.",
+   "input": "menu",
+   "numbers": {
+    "playoff teams": "4 (example)"
+   },
+   "feedback": "table screen",
+   "needs": [
+    "exhibition-match"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "league-table",
+   "group": "ui-menus",
+   "what": "A table ranks the season's teams by results.",
+   "input": "",
+   "numbers": {},
+   "feedback": "table",
+   "needs": [
+    "season-league"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arena-closed-rectangle",
+   "group": "world",
+   "what": "A closed box with floor, walls and ceiling joined by smooth curves, corners cut at 45 degrees.",
+   "input": "",
+   "numbers": {
+    "size": "8192 x 10240 x 2044 uu"
+   },
+   "feedback": "arena edge visible as a border",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "arena",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arena-curved-joins",
+   "group": "level-pieces",
+   "what": "Every floor-wall, wall-ceiling and corner join is a smooth quarter-pipe curve, with no hard edge anywhere a vehicle drives.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "arena-closed-rectangle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "goal-recess-in-wall",
+   "group": "level-pieces",
+   "what": "A goal is sunk into the middle of each end wall with a curved back and a net.",
+   "input": "",
+   "numbers": {
+    "width": "1786 uu",
+    "height": "643 uu",
+    "depth": "880 uu"
+   },
+   "feedback": "",
+   "needs": [
+    "arena-closed-rectangle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "field-lines-team-halves",
+   "group": "level-pieces",
+   "what": "Centre line, centre circle and goal boxes are marked; each half is in its team's colour.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pads-mirrored-layout",
+   "group": "level-pieces",
+   "what": "Pads are laid out in a pattern mirrored between the halves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boost-pad-small"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arena-skins-same-shape",
+   "group": "world",
+   "what": "Many arenas share one driveable shape and differ only in looks and surroundings.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cosmetics-body-paint-trail",
+   "group": "meta",
+   "what": "Vehicle bodies, paint, wheels, trails, goal bursts, toppers and banners are cosmetic only.",
+   "input": "garage menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Doing set feats records an achievement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Music and ambient sound play under play and change by place or moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "engine-boost-sounds",
+   "group": "audio-feedback",
+   "what": "Engine hum rises with speed; boost roars; wheels squeal; ball hits thud; crowd swells on near misses; horn on goals.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "vehicle-only",
+  "driving",
+  "camera-ball-cam",
+  "camera-chase-behind",
+  "camera-swivel-spring-back",
+  "camera-settings-distance-height",
+  "field-of-view-option",
+  "vehicle-throttle-brake-steer",
+  "drive-steer-speed-sensitive",
+  "vehicle-handbrake-slide",
+  "supersonic-state",
+  "vehicle-fixed-hitbox",
+  "vehicle-bump",
+  "vehicle-jump-surface-normal",
+  "variable-jump",
+  "vehicle-double-jump",
+  "vehicle-flip-dodge",
+  "flip-kept-after-edge",
+  "jumps-restored-on-wheels",
+  "self-right",
+  "boost-meter",
+  "boost-start-amount",
+  "boost-pad-small",
+  "boost-capsule-full",
+  "boost-pad-skip-when-full",
+  "wall-driving",
+  "ceiling-driving",
+  "vehicle-air-control",
+  "air-roll-button",
+  "aerial-boost-flight",
+  "landing-wheels-keep-speed",
+  "low-gravity",
+  "ball-big-bouncy",
+  "ball-bounce-restitution",
+  "ball-hit-by-car",
+  "ball-speed-cap",
+  "ball-shadow-marker",
+  "demolition-supersonic",
+  "vehicle-respawn-own-goal",
+  "kickoff-reset",
+  "kickoff-countdown",
+  "goal-whole-ball-over-line",
+  "goal-blast-push",
+  "replay-highlight",
+  "scorer-callout",
+  "match-clock",
+  "ball-must-land-to-end",
+  "sudden-death",
+  "team-match",
+  "team-colours",
+  "bot-opponents",
+  "score-points-per-event",
+  "assist-window",
+  "best-player-award",
+  "hud-team-score-clock",
+  "hud-boost-gauge",
+  "name-tags-over-vehicles",
+  "message-feed",
+  "quick-chat-presets",
+  "results-screen",
+  "pause-menu",
+  "ai-ball-prediction",
+  "ai-role-first-second-last",
+  "ai-rotation",
+  "ai-challenge-behind-ball",
+  "ai-shadow-defence",
+  "ai-clear",
+  "ai-shoot",
+  "ai-pass-centre",
+  "ai-collect-boost",
+  "ai-kickoff-choice",
+  "ai-goalkeeper",
+  "ai-demolish-target",
+  "ai-recover-wheels",
+  "ai-skill-levels",
+  "ai-deliberate-mistakes",
+  "exhibition-match",
+  "arena-closed-rectangle",
+  "arena-curved-joins",
+  "goal-recess-in-wall",
+  "field-lines-team-halves",
+  "pads-mirrored-layout",
+  "achievements",
+  "music-ambience",
+  "engine-boost-sounds",
+  "title-menu",
+  "settings-menu"
+ ],
+ "not_sure": [
+  "Shipped camera defaults (field of view, distance, stiffness) were not found; only a common player setup.",
+  "Starting boost 33, reverse top speed and exact jump height are not verified.",
+  "How the extra push of a car-ball hit scales with relative speed is not verified.",
+  "Whether a full vehicle takes a big pad, the exact demolition speed rule and which three of five kickoff spots a 3-a-side team uses are not verified.",
+  "The ball-must-land rule at zero and the replay length (about 5 s) are not verified.",
+  "Rules of the two hardest AI levels are unknown."
+ ]
+}

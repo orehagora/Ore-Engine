@@ -1,0 +1,195 @@
+{
+ "key": "starsiege_tribes",
+ "title": "One outdoor map: two hill bases far apart (flag room, generator, turrets), valley fast route, vantage hills",
+ "archetype": "ctf_map",
+ "grid": 2,
+ "speed": 10.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BASE A HILL",
+   "rect": [
+    0,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SKI HILLS",
+   "rect": [
+    20,
+    0,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "VALLEY ROUTE",
+   "rect": [
+    44,
+    0,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "VANTAGE HILL",
+   "rect": [
+    68,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BASE B HILL",
+   "rect": [
+    88,
+    0,
+    20,
+    16
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    44,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    68,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    88,
+    1
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    9,
+    8
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    9,
+    8
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    10,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    77,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    97,
+    8
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    98,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "goal",
+   "at": [
+    99,
+    8
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [],
+ "notes": []
+}

@@ -1,0 +1,254 @@
+{
+ "key": "the_binding_of_isaac",
+ "title": "First floor: start room, rooms in a tree with loops, treasure, shop, secret, boss (seven more floors listed)",
+ "archetype": "room_graph",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "room",
+   "label": "START ROOM",
+   "rect": [
+    0,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM",
+   "rect": [
+    8,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM",
+   "rect": [
+    16,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TREASURE ROOM",
+   "rect": [
+    24,
+    0,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "shop",
+   "label": "SHOP",
+   "rect": [
+    30,
+    0,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM",
+   "rect": [
+    36,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS ROOM",
+   "rect": [
+    32,
+    8,
+    12,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    8,
+    4
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    16,
+    4
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    24,
+    4
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    30,
+    4
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    36,
+    4
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    37,
+    8
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    4,
+    4
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    4,
+    4
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "key",
+   "at": [
+    12,
+    4
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    27,
+    4
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    33,
+    4
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    38,
+    13
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    39,
+    14
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ]
+}

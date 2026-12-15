@@ -1,0 +1,1260 @@
+{
+ "key": "project_winter",
+ "world": "large map",
+ "camera": [
+  "top-down"
+ ],
+ "unit": "round",
+ "atoms": [
+  {
+   "id": "camera-top-down-follow",
+   "group": "camera",
+   "what": "A high overhead camera stays centred on the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "steady overhead view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "top-down",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "view-limited-sight",
+   "group": "camera",
+   "what": "Only a limited area round the player is shown; walls and trees block sight of other players.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dark beyond sight",
+   "needs": [
+    "camera-top-down-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The body walks on the ground in the direction pushed, at a set speed.",
+   "input": "stick or WASD",
+   "numbers": {},
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sprint",
+   "group": "movement",
+   "what": "Holding a key runs faster and spends a stamina bar.",
+   "input": "hold run key",
+   "numbers": {},
+   "feedback": "stamina bar",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "deep-snow-slow",
+   "group": "movement",
+   "what": "Walking through deep snow is slower.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "no-jump-ladders",
+   "group": "movement",
+   "what": "There is no jump; ladders and doors are used to cross.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "carry-part-slowed",
+   "group": "movement",
+   "what": "Big objective parts are carried in the hands and slow the carrier; nothing else can be used meanwhile.",
+   "input": "pick up",
+   "numbers": {},
+   "feedback": "part held overhead",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "Health is lost to cold, hunger, animals, traps and attacks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "heat-meter-cold",
+   "group": "status",
+   "what": "A heat bar falls outdoors and faster in storms; it refills near fires, indoors and with warm clothes; at zero health drains.",
+   "input": "",
+   "numbers": {},
+   "feedback": "heat bar, frost on screen",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hunger-meter",
+   "group": "status",
+   "what": "A hunger bar falls over time and refills by eating; at zero health drains.",
+   "input": "eat",
+   "numbers": {},
+   "feedback": "hunger bar",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "food-raw-cooked",
+   "group": "health",
+   "what": "Raw meat is cooked at a fire into safer, better food.",
+   "input": "use at fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hunger-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bandage-heal",
+   "group": "health",
+   "what": "Bandages restore health.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "blizzard-event",
+   "group": "world",
+   "what": "A storm sweeps the map at times: vision shrinks and heat falls fast outside, driving everyone to shelter.",
+   "input": "",
+   "numbers": {},
+   "feedback": "snow whiteout, wind",
+   "needs": [
+    "heat-meter-cold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "day-night",
+   "group": "time",
+   "what": "A round has darker, colder nights.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sky and light change",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "day-night",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "round-clock-limit",
+   "group": "match-rules",
+   "what": "Survivors must finish their goal within the round time.",
+   "input": "",
+   "numbers": {
+    "time": "30 min"
+   },
+   "feedback": "clock",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scavenge-loot-sites",
+   "group": "pickups",
+   "what": "Buildings, bunkers and crates scattered over the map are searched for parts and gear.",
+   "input": "use",
+   "numbers": {
+    "sites": "6 to 10"
+   },
+   "feedback": "search bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bunker-locked-key",
+   "group": "level-pieces",
+   "what": "Some bunkers and rooms need a key or code to open and hold the best loot.",
+   "input": "use with key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "scavenge-loot-sites"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "gather-chop-mine",
+   "group": "crafting",
+   "what": "Trees are chopped for wood and small rocks mined for ore and scrap with tools.",
+   "input": "hit",
+   "numbers": {},
+   "feedback": "chips fly",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "crafting-menu",
+   "group": "crafting",
+   "what": "A menu crafts tools, clothes, armour, weapons and barricades from gathered materials.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "craft list",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory",
+   "group": "inventory",
+   "what": "Collected items are kept in a list or grid the player can open.",
+   "input": "inventory key",
+   "numbers": {},
+   "feedback": "inventory screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hotbar",
+   "group": "inventory",
+   "what": "A short row of slots picks the item in hand with number keys.",
+   "input": "number keys / wheel",
+   "numbers": {},
+   "feedback": "highlighted slot",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hotbar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "campfire-build",
+   "group": "building",
+   "what": "A campfire can be built to give heat and light; the cabin's big fire is the meeting place.",
+   "input": "craft, place",
+   "numbers": {},
+   "feedback": "fire glow",
+   "needs": [
+    "heat-meter-cold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "melee-weapons-swing",
+   "group": "combat-melee",
+   "what": "Axes, knives, spears and clubs swing in an arc in front of the wielder, each with its own damage and swing time.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "swing",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ranged-bow-firearm",
+   "group": "combat-ranged",
+   "what": "Bows and rarer guns shoot along the ground aim with limited ammo.",
+   "input": "aim, fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo",
+   "group": "weapons",
+   "what": "Bows and guns use ammunition; at zero they cannot fire.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo count",
+   "needs": [
+    "ranged-bow-firearm"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour-cold-resist",
+   "group": "health",
+   "what": "Armour and clothes cut damage or cold loss.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "equipment",
+   "group": "inventory",
+   "what": "Worn or held gear in set slots changes the player's numbers.",
+   "input": "equip from inventory",
+   "numbers": {},
+   "feedback": "gear on body",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "equipment",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "downed-revive",
+   "group": "health",
+   "what": "A player at zero health falls down and can be helped up or finished off.",
+   "input": "use on downed",
+   "numbers": {},
+   "feedback": "downed pose",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "downed-revive",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hunting-drops",
+   "group": "pickups",
+   "what": "Killed animals drop meat and hides.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "repair-objectives-two",
+   "group": "quests",
+   "what": "Two objectives on the map must be found and repaired, each by a different method; some need parts.",
+   "input": "use, hold",
+   "numbers": {
+    "objectives": "2"
+   },
+   "feedback": "progress ring",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "repair-zone-random",
+   "group": "world",
+   "what": "Each round the key repair sites are picked from several possible zones.",
+   "input": "",
+   "numbers": {
+    "zones": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "repair-objectives-two"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "call-rescue-wait",
+   "group": "quests",
+   "what": "After both repairs a call for help goes out; survivors still alive and nearby when rescue arrives escape.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "rescue timer",
+   "needs": [
+    "repair-objectives-two"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "map-random-layout",
+   "group": "world",
+   "what": "The map is shuffled each round with a cabin near the middle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cabin-hub-meeting",
+   "group": "level-pieces",
+   "what": "A cabin near the middle has a big fire and the vote spot where everyone gathers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hidden-roles",
+   "group": "match-rules",
+   "what": "Each player is secretly a survivor or a traitor; nothing on a body shows which.",
+   "input": "",
+   "numbers": {
+    "traitors": "1 to 3"
+   },
+   "feedback": "role card at start",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "role-card-start",
+   "group": "ui-hud",
+   "what": "At round start each player sees their own role and goal.",
+   "input": "",
+   "numbers": {},
+   "feedback": "role card",
+   "needs": [
+    "hidden-roles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "traitor-crate-only",
+   "group": "level-pieces",
+   "what": "Special crates open only for traitors and hold strong items.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hidden-roles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "traitor-sabotage",
+   "group": "match-rules",
+   "what": "Traitors can wreck things to slow the survivors.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hidden-roles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "traitor-trap-place",
+   "group": "hazards",
+   "what": "Traitors place hidden traps that hurt or hold a survivor who steps on them.",
+   "input": "place",
+   "numbers": {},
+   "feedback": "snap",
+   "needs": [
+    "hidden-roles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "traitor-fake-work",
+   "group": "match-rules",
+   "what": "A traitor can act out gathering or repairing without the objective moving forward.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hidden-roles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "proximity-chat",
+   "group": "interaction",
+   "what": "Players only hear talk from those within about two screens.",
+   "input": "talk",
+   "numbers": {
+    "range": "2 screens"
+   },
+   "feedback": "speech lines over heads",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "banish-vote",
+   "group": "match-rules",
+   "what": "At the cabin players vote to exile one player; the most votes is exiled and a tie exiles nobody.",
+   "input": "vote menu",
+   "numbers": {
+    "votes": "1 each"
+   },
+   "feedback": "vote screen",
+   "needs": [
+    "cabin-hub-meeting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "banish-role-shown",
+   "group": "match-rules",
+   "what": "An exiled player's role is shown to all.",
+   "input": "",
+   "numbers": {},
+   "feedback": "role card",
+   "needs": [
+    "banish-vote"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "dead-spectate-chat",
+   "group": "ui-hud",
+   "what": "Dead and exiled players watch and may talk only to other dead.",
+   "input": "talk",
+   "numbers": {},
+   "feedback": "ghost view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "win-survivors-escape",
+   "group": "match-rules",
+   "what": "Survivors win by repairing both objectives and being rescued in time, or by exiling every traitor.",
+   "input": "",
+   "numbers": {},
+   "feedback": "win screen",
+   "needs": [
+    "repair-objectives-two"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "win-traitors-stop",
+   "group": "match-rules",
+   "what": "Traitors win if time runs out or every survivor is dead or exiled.",
+   "input": "",
+   "numbers": {},
+   "feedback": "win screen",
+   "needs": [
+    "round-clock-limit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wildlife-pack-hunter",
+   "group": "enemies",
+   "what": "Wolf-like beasts notice a player at short range, chase in a pack, bite and flee when hurt.",
+   "input": "",
+   "numbers": {},
+   "feedback": "howl",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "wildlife-big-charger",
+   "group": "enemies",
+   "what": "A big slow beast wanders, angers when approached or hit, charges and hits very hard.",
+   "input": "",
+   "numbers": {
+    "health": "30"
+   },
+   "feedback": "roar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "wildlife-small-flee",
+   "group": "enemies",
+   "what": "Small game wanders and flees when seen, dropping meat when killed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-bars-health-heat-hunger",
+   "group": "ui-hud",
+   "what": "Bars show health, heat and hunger with a row of carried items.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bars",
+   "needs": [
+    "heat-meter-cold",
+    "hunger-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-objective-list",
+   "group": "ui-hud",
+   "what": "A small list shows the round's objectives and their state.",
+   "input": "",
+   "numbers": {},
+   "feedback": "list",
+   "needs": [
+    "repair-objectives-two"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "lobby-bots-fill",
+   "group": "allies",
+   "what": "A round has 5 to 8 players; every other seat is filled by bots with random roles.",
+   "input": "menu",
+   "numbers": {
+    "players": "5 to 8"
+   },
+   "feedback": "lobby list",
+   "needs": [
+    "hidden-roles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-scavenge-route",
+   "group": "allies",
+   "what": "Bots visit the nearest unsearched loot site, return to the cabin with parts or at a storm warning, and keep their heat up at fires.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "scavenge-loot-sites"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-repair-escort",
+   "group": "allies",
+   "what": "Bots carry parts to an objective, repair for a set time, ask for guards and report broken repairs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "repair-objectives-two"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-hunt-cook",
+   "group": "allies",
+   "what": "Bots hunt animals when healthy enough and bring cooked food to camp.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-camp-guard",
+   "group": "allies",
+   "what": "A bot stays near the cabin fire, collects accusations and calls a vote when suspicion is high.",
+   "input": "",
+   "numbers": {
+    "range": "20 m"
+   },
+   "feedback": "",
+   "needs": [
+    "cabin-hub-meeting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-traitor-strike",
+   "group": "allies",
+   "what": "Traitor bots pick a lone survivor out of sight of others, attack or trap them and walk away calmly.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hidden-roles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-sighting-memory",
+   "group": "allies",
+   "what": "Each bot remembers who it saw where and when for the last few minutes and keeps a suspicion number per player.",
+   "input": "",
+   "numbers": {
+    "memory": "5 min"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-accuse-evidence",
+   "group": "allies",
+   "what": "Honest bots accuse players seen near the hurt, absent at sabotage, using traitor crates or faking work, with a confidence that can be wrong.",
+   "input": "",
+   "numbers": {
+    "confidence": "0.6 to 0.95"
+   },
+   "feedback": "speech line",
+   "needs": [
+    "bot-sighting-memory",
+    "proximity-chat"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-traitor-lie-alibi",
+   "group": "allies",
+   "what": "Traitor bots give believable routes, copy alibis, make up sightings that fit time and place, and drop a doomed partner when the vote is certain.",
+   "input": "",
+   "numbers": {},
+   "feedback": "speech line",
+   "needs": [
+    "bot-sighting-memory",
+    "proximity-chat"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-vote-suspicion",
+   "group": "allies",
+   "what": "At a meeting each bot votes its top suspect above a threshold or skips; votes come staggered, loud accusers draw pile-ons, trusted friends are spared, traitors vote with the crowd.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "banish-vote",
+    "bot-sighting-memory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-pair-cooperate",
+   "group": "allies",
+   "what": "Survivor bots form pairs, share routes, split loot and cover a repairer; traitor bots time their moves so one draws eyes while another strikes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cosmetic-outfits",
+   "group": "meta",
+   "what": "Outfits and emotes are cosmetic unlocks between rounds.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "no-saving-rounds",
+   "group": "save",
+   "what": "Each round starts fresh; nothing carries over except cosmetics.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "results-screen",
+   "group": "ui-menus",
+   "what": "At round end a screen reveals every role and who won.",
+   "input": "",
+   "numbers": {},
+   "feedback": "results screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Music and ambient sound play under play and change by place or moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sfx-wind-storm",
+   "group": "audio-feedback",
+   "what": "Wind and storm sounds rise with the blizzard.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Doing set feats records an achievement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "camera-top-down-follow",
+  "view-limited-sight",
+  "walking",
+  "sprint",
+  "deep-snow-slow",
+  "no-jump-ladders",
+  "carry-part-slowed",
+  "hit-points",
+  "heat-meter-cold",
+  "hunger-meter",
+  "food-raw-cooked",
+  "bandage-heal",
+  "blizzard-event",
+  "day-night",
+  "round-clock-limit",
+  "scavenge-loot-sites",
+  "bunker-locked-key",
+  "gather-chop-mine",
+  "crafting-menu",
+  "inventory",
+  "hotbar",
+  "campfire-build",
+  "melee-weapons-swing",
+  "ranged-bow-firearm",
+  "ammo",
+  "armour-cold-resist",
+  "equipment",
+  "downed-revive",
+  "hunting-drops",
+  "repair-objectives-two",
+  "repair-zone-random",
+  "call-rescue-wait",
+  "map-random-layout",
+  "cabin-hub-meeting",
+  "hidden-roles",
+  "role-card-start",
+  "traitor-crate-only",
+  "traitor-sabotage",
+  "traitor-trap-place",
+  "traitor-fake-work",
+  "proximity-chat",
+  "banish-vote",
+  "banish-role-shown",
+  "dead-spectate-chat",
+  "win-survivors-escape",
+  "win-traitors-stop",
+  "wildlife-pack-hunter",
+  "wildlife-big-charger",
+  "wildlife-small-flee",
+  "hud-bars-health-heat-hunger",
+  "hud-objective-list",
+  "lobby-bots-fill",
+  "bot-scavenge-route",
+  "bot-repair-escort",
+  "bot-hunt-cook",
+  "bot-camp-guard",
+  "bot-traitor-strike",
+  "bot-sighting-memory",
+  "bot-accuse-evidence",
+  "bot-traitor-lie-alibi",
+  "bot-vote-suspicion",
+  "bot-pair-cooperate",
+  "cosmetic-outfits",
+  "no-saving-rounds",
+  "results-screen",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "music-ambience",
+  "sfx-wind-storm",
+  "achievements"
+ ],
+ "not_sure": [
+  "Sprint and stamina, carry slowdown, day and night and blizzard effects are from memory.",
+  "Crafting and weapon lists, cooking, armour, knockout and revive are from memory.",
+  "Traitor count per lobby (1 to 3), whether a banished player's role is shown and the tie rule are from memory.",
+  "Wolf and bear kinds, number of maps, repair durations, trap details and fake repair work are from memory."
+ ]
+}

@@ -1,0 +1,1740 @@
+{
+ "key": "devil_may_cry",
+ "world": "fixed levels",
+ "camera": [
+  "third person follow",
+  "fixed"
+ ],
+ "unit": "mission",
+ "atoms": [
+  {
+   "id": "explosives",
+   "group": "weapons",
+   "what": "A charge or bomb deals area damage on detonation.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blast",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-burn",
+   "group": "status",
+   "what": "A burning target takes damage over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flames on target",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "status-effects",
+   "group": "status",
+   "what": "Timed conditions change what a target can do or how much it takes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "third-person",
+   "group": "camera",
+   "what": "The camera follows behind the player body at a set distance and height.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-dynamic-room-angles",
+   "group": "camera",
+   "what": "The camera follows from behind but switches to set angles by room; the player does not turn it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "camera cuts per room",
+   "needs": [
+    "third-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fixed-camera",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The player walks on the ground in the pressed direction at a set speed, following slopes.",
+   "input": "move keys or left stick",
+   "numbers": {},
+   "feedback": "footstep sounds, head bob",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk-run-analog-single",
+   "group": "movement",
+   "what": "The stick moves the hero at walk or run by tilt; there is no sprint button.",
+   "input": "left stick",
+   "numbers": {},
+   "feedback": "run animation",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jumping",
+   "group": "movement",
+   "what": "The player leaps upward and falls back under gravity.",
+   "input": "jump button",
+   "numbers": {},
+   "feedback": "jump animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "double-jump",
+   "group": "movement",
+   "what": "A second jump can be made in mid-air.",
+   "input": "jump in air",
+   "numbers": {},
+   "feedback": "air flip",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "double-jump",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wall-kick-jump",
+   "group": "movement",
+   "what": "Jumping against a wall kicks off it for extra height.",
+   "input": "jump at wall",
+   "numbers": {},
+   "feedback": "kick animation",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "wall-jump",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dodge-roll",
+   "group": "movement",
+   "what": "A quick roll or dash moves the player out of harm.",
+   "input": "dodge key",
+   "numbers": {},
+   "feedback": "roll animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "dodge-roll",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "A close strike hits what is in front.",
+   "input": "attack button",
+   "numbers": {},
+   "feedback": "swing",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-combo-string",
+   "group": "combat-melee",
+   "what": "Repeating attack presses chain into a set string of hits ending in a finisher.",
+   "input": "attack repeatedly",
+   "numbers": {
+    "string": "3 hits then finisher"
+   },
+   "feedback": "chained swings",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "combos",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "combos",
+   "group": "combat-melee",
+   "what": "Linked attacks in a set order make longer, stronger strings.",
+   "input": "button sequence",
+   "numbers": {},
+   "feedback": "combo counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "combos",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "launcher-air-juggle",
+   "group": "combat-melee",
+   "what": "An upward strike lifts an enemy and further hits keep it in the air.",
+   "input": "launcher input",
+   "numbers": {},
+   "feedback": "enemy flies up",
+   "needs": [
+    "melee-combo-string"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "air-combo",
+   "group": "combat-melee",
+   "what": "Attacks can be chained while airborne, slowing the fall.",
+   "input": "attack in air",
+   "numbers": {},
+   "feedback": "air swings",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooting",
+   "group": "combat-ranged",
+   "what": "The player fires a ranged weapon at where the aim points.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "muzzle flash, impact",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guns-unlimited-pistols",
+   "group": "weapons",
+   "what": "Twin pistols fire unlimited fast weak shots.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "rapid shots",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gun-juggle-keep-airborne",
+   "group": "combat-ranged",
+   "what": "Gun shots keep a lifted enemy floating.",
+   "input": "fire while enemy airborne",
+   "numbers": {},
+   "feedback": "enemy hovers",
+   "needs": [
+    "launcher-air-juggle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "auto-aim",
+   "group": "combat-ranged",
+   "what": "Shots go to the nearest enemy the player faces; no free aim.",
+   "input": "",
+   "numbers": {},
+   "feedback": "target lock",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "auto-aim",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "lock-on",
+   "group": "combat-ranged",
+   "what": "A held button locks facing onto one enemy so moves and shots go at it.",
+   "input": "hold lock",
+   "numbers": {},
+   "feedback": "target marker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "lock-on",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-shotgun-spread",
+   "group": "weapons",
+   "what": "A shot throws a cone of pellets that hit hard up close.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "pellet spread",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-grenade-launcher",
+   "group": "weapons",
+   "what": "Fires grenades on an arc that explode on impact.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "arc, blast",
+   "needs": [
+    "explosives"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-needle-underwater",
+   "group": "weapons",
+   "what": "An underwater gun fires bursts of needles.",
+   "input": "fire",
+   "numbers": {
+    "burst": "6"
+   },
+   "feedback": "needle burst",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-switching",
+   "group": "weapons",
+   "what": "The player changes between carried weapons and tools.",
+   "input": "number keys or wheel",
+   "numbers": {},
+   "feedback": "weapon swap animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "weapon-switching",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-weapon-switch-instant",
+   "group": "weapons",
+   "what": "Melee weapons swap at once, each with its own speed and move set.",
+   "input": "switch button",
+   "numbers": {},
+   "feedback": "weapon change",
+   "needs": [
+    "weapon-switching"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-sword-lightning",
+   "group": "weapons",
+   "what": "A sword that adds electric hits and new moves.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "sparks",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-gauntlet-fire",
+   "group": "weapons",
+   "what": "A fist weapon with slower hard blows and fire.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "fire punches",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-gauge-fed-launcher",
+   "group": "weapons",
+   "what": "A weapon that spends the power gauge as ammo for bouncing bolts.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "gauge falls",
+   "needs": [
+    "power-gauge-transform"
+   ],
+   "excludes": [],
+   "first_unit": 15,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "power-gauge-transform",
+   "group": "abilities",
+   "what": "A gauge filled by hitting and taunting lets the hero transform: stronger, tougher, slowly healing, with new moves, until the gauge drains.",
+   "input": "transform button",
+   "numbers": {},
+   "feedback": "form change, aura",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "transform-evolve",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "transform-flight",
+   "group": "abilities",
+   "what": "In the transformed form one weapon lets the hero fly.",
+   "input": "jump while transformed",
+   "numbers": {},
+   "feedback": "flight",
+   "needs": [
+    "power-gauge-transform"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "flying",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "special-abilities",
+   "group": "abilities",
+   "what": "Character powers used from keys with their own rules and cooldowns.",
+   "input": "ability keys",
+   "numbers": {},
+   "feedback": "ability icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "special-abilities",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "taunt",
+   "group": "combat-melee",
+   "what": "A taunt button adds style and fills the power gauge.",
+   "input": "taunt key",
+   "numbers": {},
+   "feedback": "taunt animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "taunt-aggro",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "style-rank-meter",
+   "group": "scoring",
+   "what": "A style meter rises through ranks with varied attacks; repeating one move stalls it and taking a hit drops it.",
+   "input": "",
+   "numbers": {
+    "ranks": "5"
+   },
+   "feedback": "rank letter on HUD",
+   "needs": [
+    "combos"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-grade-letter",
+   "group": "scoring",
+   "what": "Each mission ends with a letter grade from time, currency, style, items used and damage taken.",
+   "input": "",
+   "numbers": {
+    "grades": "D C B A S"
+   },
+   "feedback": "grade screen",
+   "needs": [
+    "style-rank-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-bonus-tally",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-results-screen",
+   "group": "ui-menus",
+   "what": "After a run a screen totals rewards, experience and objectives.",
+   "input": "",
+   "numbers": {},
+   "feedback": "results tally",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-bonus-tally",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "economy",
+   "group": "economy",
+   "what": "Money is earned and spent.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-orbs-from-kills",
+   "group": "economy",
+   "what": "Enemies and smashed props drop a currency that is gathered by touch.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "counter rises",
+   "needs": [
+    "economy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-drops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "orb-sealed-door",
+   "group": "level-pieces",
+   "what": "A door asks for a payment of currency to open.",
+   "input": "pay at door",
+   "numbers": {
+    "costs": "45 and 200 in two cases"
+   },
+   "feedback": "door opens",
+   "needs": [
+    "currency-orbs-from-kills"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shops",
+   "group": "economy",
+   "what": "A vendor sells items for currency.",
+   "input": "vendor menu",
+   "numbers": {},
+   "feedback": "item list",
+   "needs": [
+    "economy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-statue-buy-moves-items",
+   "group": "economy",
+   "what": "At statues currency buys healing items and new moves.",
+   "input": "use statue",
+   "numbers": {},
+   "feedback": "shop list",
+   "needs": [
+    "shops"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "moves-unlock-purchase",
+   "group": "progression",
+   "what": "New attacks and moves are bought and added to the move set.",
+   "input": "buy move",
+   "numbers": {},
+   "feedback": "move list",
+   "needs": [
+    "shop-statue-buy-moves-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "unlockables",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "Damage lowers a health number; at zero the owner dies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar",
+   "group": "ui-hud",
+   "what": "A bar shows current health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-max-fragments",
+   "group": "progression",
+   "what": "Collecting pieces of a rare item extends the health bar.",
+   "input": "collect pieces",
+   "numbers": {},
+   "feedback": "bar grows",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "upgrades",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gauge-max-extend",
+   "group": "progression",
+   "what": "Rare items extend the power gauge.",
+   "input": "collect",
+   "numbers": {},
+   "feedback": "gauge grows",
+   "needs": [
+    "power-gauge-transform"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "upgrades",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "healing-items",
+   "group": "health",
+   "what": "Picked up or used items restore health.",
+   "input": "pick up or use",
+   "numbers": {},
+   "feedback": "health rises",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "healing-items-sizes",
+   "group": "health",
+   "what": "Small, medium and large healing items restore different amounts.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "health rises",
+   "needs": [
+    "healing-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "revive-item-on-death",
+   "group": "health",
+   "what": "A carried revive item is used up automatically on death and restores the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "revive effect",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "continue-restart-checkpoint",
+   "group": "match-rules",
+   "what": "On death without a revive the player can continue from the last save room at a cost.",
+   "input": "continue screen",
+   "numbers": {},
+   "feedback": "continue screen",
+   "needs": [
+    "checkpoints"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "checkpoints",
+   "group": "save",
+   "what": "Progress is saved automatically at set points and resuming starts from the last one.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-statue",
+   "group": "save",
+   "what": "Saving happens at fixed statues or between missions.",
+   "input": "use statue",
+   "numbers": {},
+   "feedback": "save menu",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "Game state is written to disk and read back to continue later.",
+   "input": "menu or automatic",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keys-and-doors",
+   "group": "level-pieces",
+   "what": "A locked door opens only with its matching key.",
+   "input": "use with key",
+   "numbers": {},
+   "feedback": "unlock sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "keys-and-doors",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "key-items-locks",
+   "group": "level-pieces",
+   "what": "Special key items found in the world open matching doors or devices.",
+   "input": "use item at lock",
+   "numbers": {},
+   "feedback": "door opens",
+   "needs": [
+    "keys-and-doors"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "keys-and-doors",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pushing-blocks",
+   "group": "puzzles",
+   "what": "Blocks can be pushed along the ground to reach places or press switches.",
+   "input": "push into block",
+   "numbers": {},
+   "feedback": "block slides",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "pushing-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "switches",
+   "group": "level-pieces",
+   "what": "A switch changes something in the level when hit or used.",
+   "input": "hit or use",
+   "numbers": {},
+   "feedback": "click",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "switches",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arena-lock-until-clear",
+   "group": "level-pieces",
+   "what": "Doors seal when a fight starts and open only when all enemies are dead.",
+   "input": "",
+   "numbers": {},
+   "feedback": "doors sealed by a barrier",
+   "needs": [
+    "enemy-waves"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "arena",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-waves",
+   "group": "enemies",
+   "what": "Enemies come in timed or triggered groups.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "secret-missions",
+   "group": "quests",
+   "what": "Hidden optional challenges with a rule (kill all, time, no hit, one move) reward a health fragment.",
+   "input": "find and enter",
+   "numbers": {
+    "count": "12"
+   },
+   "feedback": "challenge rule card",
+   "needs": [
+    "level-flags"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "challenge-rule-variants",
+   "group": "quests",
+   "what": "A challenge sets one rule: kill all, beat a time, take no hit or use only one move.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rule shown",
+   "needs": [
+    "secret-missions"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "level-flags",
+   "group": "progression",
+   "what": "The game remembers per-level facts (secrets found, doors opened, bosses beaten) and uses them later.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-flags",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "underwater-section",
+   "group": "world",
+   "what": "Some areas are underwater with different movement and weapons.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bubbles, slower movement",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "n/a",
+   "existing_id": "underwater",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swimming",
+   "group": "movement",
+   "what": "The player moves in water in three dimensions.",
+   "input": "move keys in water",
+   "numbers": {},
+   "feedback": "swim animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "yes",
+   "existing_id": "swimming",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "destructible-props",
+   "group": "level-pieces",
+   "what": "Objects take damage and break.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "debris",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "destructible-props",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "destructible-props-loot",
+   "group": "level-pieces",
+   "what": "Candles, crates and statues break on hits and drop currency.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "prop breaks, orbs burst",
+   "needs": [
+    "destructible-props"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "destructible-props",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazards",
+   "group": "hazards",
+   "what": "Dangerous level spots harm the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hazards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-spikes",
+   "group": "hazards",
+   "what": "Spikes hurt whoever touches them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hurt flash",
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-fall-pit",
+   "group": "hazards",
+   "what": "Falling off a ledge into a pit hurts and returns the player to solid ground.",
+   "input": "",
+   "numbers": {},
+   "feedback": "respawn at edge",
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fall-respawn",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-fire-burning",
+   "group": "hazards",
+   "what": "Fire burns whoever walks into it and can spread to them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flames on body",
+   "needs": [
+    "status-burn"
+   ],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ai",
+   "group": "enemies",
+   "what": "Enemies sense, choose an action and move with their own rules.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-melee-rusher",
+   "group": "enemies",
+   "what": "A small fast enemy runs at the player and bites or strikes up close.",
+   "input": "",
+   "numbers": {
+    "group": "3 to 6"
+   },
+   "feedback": "screech, swarm",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flinch-light",
+   "group": "enemies",
+   "what": "Light enemies flinch from any hit, stopping their attack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stagger",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-scythe-teleport",
+   "group": "enemies",
+   "what": "A floating enemy swings wide arcs and teleports short hops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "vanish and reappear",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-lunge-pounce",
+   "group": "enemies",
+   "what": "An enemy crouches then leaps at the player in a straight pounce.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crouch then leap",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-breath-cone",
+   "group": "enemies",
+   "what": "An enemy breathes a cone of fire or frost in front of it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spray cone",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-wall-climber",
+   "group": "enemies",
+   "what": "Enemies walk on walls and ceilings to reach the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crawling sounds",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flying-dive-pack",
+   "group": "enemies",
+   "what": "Small flying enemies hover then dive at the player in groups.",
+   "input": "",
+   "numbers": {},
+   "feedback": "buzzing",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-rise-from-floor",
+   "group": "enemies",
+   "what": "An enemy rises out of the floor to attack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "floor bubbles",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 9,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-pass-through-ghost",
+   "group": "enemies",
+   "what": "A ghost floats through walls and hurts on touch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "transparent figure",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-swim-touch",
+   "group": "enemies",
+   "what": "Underwater creatures swim fast and hurt on touch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "swim",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-charge-straight",
+   "group": "enemies",
+   "what": "An enemy charges in a straight line and slams into the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "charging animation",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "yes",
+   "existing_id": "charge-tackle",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bosses",
+   "group": "bosses",
+   "what": "A large enemy with much health ends a section.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-health-bar",
+   "group": "ui-hud",
+   "what": "A large bar shows a boss's health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at top",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-phases",
+   "group": "bosses",
+   "what": "A boss changes behaviour at health thresholds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "phase change effect",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "boss-phases",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-weak-spot",
+   "group": "bosses",
+   "what": "A boss takes extra damage only at a marked weak point.",
+   "input": "",
+   "numbers": {},
+   "feedback": "weak spot glows",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-rematch",
+   "group": "bosses",
+   "what": "A boss returns later for a second fight with changed moves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-duel-swordsman",
+   "group": "bosses",
+   "what": "A rival duels with sword strings, a gun, a lunge and teleport steps.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clash sparks",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-flying-bolts",
+   "group": "bosses",
+   "what": "A flying boss dives and throws lightning, electrifies the floor and is open when it lands.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bolts",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-rise-from-pit",
+   "group": "bosses",
+   "what": "A huge boss rises from a pit, fires and slams, with weak spots to break.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lava splash",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 17,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty",
+   "group": "meta",
+   "what": "A chosen difficulty changes enemy strength and other tuning.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-unlock-after-clear",
+   "group": "meta",
+   "what": "Harder difficulties unlock after finishing the game on the one below.",
+   "input": "",
+   "numbers": {},
+   "feedback": "new mode on menu",
+   "needs": [
+    "difficulty"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-easy-offer-after-deaths",
+   "group": "meta",
+   "what": "After repeated deaths the game offers an easier mode.",
+   "input": "",
+   "numbers": {},
+   "feedback": "offer prompt",
+   "needs": [
+    "difficulty"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cutscenes",
+   "group": "meta",
+   "what": "Non-interactive scripted scenes play between parts.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "cinematic",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A start screen with new game, continue, settings and quit.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A screen to change controls, sound volumes, video and other options.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "settings screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key pauses play and opens a menu to resume, change settings or quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "game frozen, menu shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "inventory",
+   "group": "inventory",
+   "what": "The player holds a list of items to use, equip or drop.",
+   "input": "inventory screen",
+   "numbers": {},
+   "feedback": "item list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "game-over",
+   "group": "match-rules",
+   "what": "When the lose condition is met play stops and a fail screen shows.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fail screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound play and change with places and events.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Lasting awards are unlocked when the player meets set conditions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup with award name",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "third-person",
+  "camera-dynamic-room-angles",
+  "walking",
+  "walk-run-analog-single",
+  "jumping",
+  "wall-kick-jump",
+  "dodge-roll",
+  "melee-attack",
+  "melee-combo-string",
+  "combos",
+  "launcher-air-juggle",
+  "air-combo",
+  "shooting",
+  "guns-unlimited-pistols",
+  "gun-juggle-keep-airborne",
+  "auto-aim",
+  "lock-on",
+  "weapon-switching",
+  "melee-weapon-switch-instant",
+  "power-gauge-transform",
+  "special-abilities",
+  "taunt",
+  "style-rank-meter",
+  "mission-grade-letter",
+  "mission-results-screen",
+  "economy",
+  "currency-orbs-from-kills",
+  "shops",
+  "shop-statue-buy-moves-items",
+  "moves-unlock-purchase",
+  "hit-points",
+  "health-bar",
+  "health-max-fragments",
+  "gauge-max-extend",
+  "healing-items",
+  "healing-items-sizes",
+  "revive-item-on-death",
+  "continue-restart-checkpoint",
+  "checkpoints",
+  "save-statue",
+  "save-load",
+  "keys-and-doors",
+  "key-items-locks",
+  "switches",
+  "arena-lock-until-clear",
+  "enemy-waves",
+  "level-flags",
+  "destructible-props",
+  "destructible-props-loot",
+  "hazards",
+  "hazard-spikes",
+  "hazard-fall-pit",
+  "enemy-ai",
+  "enemy-melee-rusher",
+  "enemy-flinch-light",
+  "difficulty",
+  "difficulty-unlock-after-clear",
+  "difficulty-easy-offer-after-deaths",
+  "cutscenes",
+  "title-menu",
+  "settings-menu",
+  "pause-menu",
+  "inventory",
+  "game-over",
+  "music-ambience",
+  "achievements"
+ ],
+ "not_sure": [
+  "Exact grade thresholds for time, orbs and style",
+  "Whether the player can steer the camera at all",
+  "Rules of each secret challenge",
+  "Healing item amounts",
+  "Easy mode offer rule after repeated deaths",
+  "How long the transformed form lasts per gauge segment"
+ ]
+}

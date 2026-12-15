@@ -1,0 +1,173 @@
+{
+ "key": "the_sims",
+ "title": "Minimum playable area: one home plot with a street edge, a row of starter plots and one downtown plot (no levels)",
+ "archetype": "plot_row",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HOME PLOT",
+   "rect": [
+    0,
+    0,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "STREET",
+   "rect": [
+    14,
+    0,
+    6,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "STARTER PLOT 2",
+   "rect": [
+    20,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "STARTER PLOT 3",
+   "rect": [
+    32,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "DOWNTOWN PLOT",
+   "rect": [
+    30,
+    12,
+    14,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    14,
+    6
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    20,
+    6
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    32,
+    6
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    33,
+    12
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    7,
+    6
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    6,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "npc",
+   "at": [
+    26,
+    6
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    37,
+    18
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    38,
+    19
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ]
+}

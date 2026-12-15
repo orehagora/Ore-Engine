@@ -1,0 +1,937 @@
+{
+	"achievement_plan": [
+		{
+			"condition": "Craft one recipe with ingredients earned in play.",
+			"id": "first-recipe",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Starting resource source and crafting interface"
+				}
+			],
+			"mechanics": [
+				"crafting"
+			],
+			"scope": "objective",
+			"tier": "intro"
+		},
+		{
+			"condition": "Harvest one crop that you planted.",
+			"id": "first-field",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Starter plot and harvest station"
+				}
+			],
+			"mechanics": [
+				"farming"
+			],
+			"scope": "objective",
+			"tier": "intro"
+		},
+		{
+			"condition": "Defeat a boss and trigger the encounter clear.",
+			"id": "boss-clear",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "First playable boss arena and clear trigger"
+				}
+			],
+			"mechanics": [
+				"bosses"
+			],
+			"scope": "objective",
+			"tier": "mastery"
+		},
+		{
+			"condition": "Complete the required objective of the planned playable scope and trigger its result.",
+			"id": "first-objective",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Required objective and result or transition trigger"
+				}
+			],
+			"mechanics": [
+				"reach-goal"
+			],
+			"scope": "objective",
+			"tier": "completion"
+		}
+	],
+	"achievements": [
+		{
+			"at": "/ev/card_played",
+			"kind": "cards"
+		},
+		{
+			"at": "/killed",
+			"kind": "killed"
+		},
+		{
+			"at": "/ev/boss_down",
+			"kind": "boss_down"
+		},
+		{
+			"at": "/ev/biome",
+			"kind": "biome"
+		},
+		{
+			"at": "/ev/use",
+			"kind": "collected"
+		},
+		{
+			"at": "/level",
+			"kind": "level_up"
+		},
+		{
+			"at": "/ev/got",
+			"kind": "got"
+		},
+		{
+			"at": "/crafted",
+			"kind": "crafted"
+		},
+		{
+			"at": "/mined",
+			"kind": "mined"
+		},
+		{
+			"at": "/placed",
+			"kind": "placed"
+		},
+		{
+			"at": "/ev/bought",
+			"kind": "bought"
+		},
+		{
+			"at": "/tamed",
+			"kind": "tamed"
+		},
+		{
+			"at": "/eaten",
+			"kind": "eaten"
+		},
+		{
+			"at": "/slept",
+			"kind": "slept"
+		},
+		{
+			"at": "/shot",
+			"kind": "shot"
+		}
+	],
+	"actor_roster": {
+		"achievement_bindings": [
+			{
+				"achievement_id": "first-recipe",
+				"sections": [
+					"area1"
+				],
+				"slot_ids": [
+					"station"
+				]
+			},
+			{
+				"achievement_id": "first-field",
+				"sections": [
+					"area1"
+				],
+				"slot_ids": [
+					"farm"
+				]
+			},
+			{
+				"achievement_id": "boss-clear",
+				"sections": [
+					"area1"
+				],
+				"slot_ids": [
+					"boss"
+				]
+			},
+			{
+				"achievement_id": "first-objective",
+				"sections": [
+					"area1"
+				],
+				"slot_ids": [
+					"goal"
+				]
+			}
+		],
+		"actors": [
+			{
+				"achievement_ids": [],
+				"ai": "Player AI",
+				"animations": [
+					"idle or ready",
+					"primary input action",
+					"interaction or result feedback"
+				],
+				"autonomous": false,
+				"id": "player",
+				"label": "Player-controlled role",
+				"mechanics": [
+					"card-hand"
+				],
+				"role": "player",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Player-controlled role"
+			},
+			{
+				"achievement_ids": [],
+				"ai": "Notice the player, approach, attack when in range, and return or despawn.",
+				"animations": [
+					"idle",
+					"detect",
+					"move",
+					"attack tell",
+					"attack",
+					"recover",
+					"hit",
+					"defeat"
+				],
+				"autonomous": true,
+				"id": "hostile",
+				"label": "Hostile encounter actor",
+				"mechanics": [
+					"enemy-ai"
+				],
+				"role": "enemy",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Hostile encounter actor"
+			},
+			{
+				"achievement_ids": [
+					"boss-clear"
+				],
+				"ai": "Choose an eligible encounter move and advance the encounter at the configured health or objective thresholds.",
+				"animations": [
+					"idle",
+					"attack tell",
+					"attack",
+					"recover",
+					"hit",
+					"defeat"
+				],
+				"autonomous": true,
+				"id": "boss",
+				"label": "Boss encounter actor",
+				"mechanics": [
+					"bosses"
+				],
+				"role": "boss",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Boss encounter actor"
+			},
+			{
+				"achievement_ids": [],
+				"ai": "Follow or hold, react to the player or encounter, and assist when eligible.",
+				"animations": [
+					"idle",
+					"follow",
+					"wait",
+					"assist",
+					"reaction"
+				],
+				"autonomous": true,
+				"id": "companion",
+				"label": "Companion",
+				"mechanics": [
+					"companions"
+				],
+				"role": "ally",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Companion"
+			},
+			{
+				"achievement_ids": [],
+				"ai": "Respond to proximity and offers. Follow and wait after taming.",
+				"animations": [
+					"idle",
+					"walk",
+					"approach or flee",
+					"accept offer",
+					"follow"
+				],
+				"autonomous": true,
+				"id": "tameable",
+				"label": "Tameable creature",
+				"mechanics": [
+					"taming"
+				],
+				"role": "neutral",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Tameable creature"
+			},
+			{
+				"achievement_ids": [],
+				"ai": "NA",
+				"animations": [
+					"available",
+					"offer",
+					"accept or decline"
+				],
+				"autonomous": false,
+				"id": "trader",
+				"label": "Trader or trading interface",
+				"mechanics": [
+					"trading"
+				],
+				"role": "neutral",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Trader or trading interface"
+			},
+			{
+				"achievement_ids": [
+					"first-objective"
+				],
+				"ai": "NA",
+				"animations": [
+					"available",
+					"objective result",
+					"transition"
+				],
+				"autonomous": false,
+				"id": "goal",
+				"label": "Required goal and result trigger",
+				"mechanics": [
+					"reach-goal"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Required goal and result trigger"
+			},
+			{
+				"achievement_ids": [
+					"first-recipe"
+				],
+				"ai": "NA",
+				"animations": [
+					"available",
+					"craft action",
+					"craft result"
+				],
+				"autonomous": false,
+				"id": "station",
+				"label": "Crafting interface or station",
+				"mechanics": [
+					"crafting"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Crafting interface or station"
+			},
+			{
+				"achievement_ids": [
+					"first-field"
+				],
+				"ai": "NA",
+				"animations": [
+					"plant",
+					"growth stages",
+					"harvest"
+				],
+				"autonomous": false,
+				"id": "farm",
+				"label": "Farm plot and harvestable crop",
+				"mechanics": [
+					"farming"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Farm plot and harvestable crop"
+			},
+			{
+				"achievement_ids": [],
+				"ai": "NA",
+				"animations": [
+					"draw",
+					"select",
+					"play",
+					"resolve",
+					"discard"
+				],
+				"autonomous": false,
+				"id": "hand",
+				"label": "Cards, hand and piles",
+				"mechanics": [
+					"card-hand"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Cards, hand and piles"
+			}
+		],
+		"non_player_ai": "required"
+	},
+	"base_genre": "Block sandbox",
+	"features": [
+		"cards in hand",
+		"endless generated world",
+		"biomes that blend",
+		"day and night",
+		"owning a house",
+		"chests with loot",
+		"loot drops",
+		"inventory",
+		"crafting",
+		"crafting stations",
+		"tool tiers",
+		"smelting",
+		"mining blocks",
+		"placing blocks",
+		"building pieces (walls, ramps)",
+		"farming",
+		"cooking",
+		"upgrades",
+		"taming animals",
+		"tool durability",
+		"torches and light",
+		"farm animals",
+		"portals",
+		"spikes and hazards",
+		"companions that follow",
+		"people with daily routines",
+		"sleeping through the night",
+		"monsters at night",
+		"hiding in lockers and wardrobes",
+		"title menu",
+		"pause menu",
+		"save and load",
+		"loading screen",
+		"game-only mode",
+		"music and ambience",
+		"footstep sounds",
+		"title font by genre",
+		"streamer and chat react to the game",
+		"hand over between auto-player and human",
+		"frame-rate watchdog",
+		"creature animation sets",
+		"weather (rain, snow, fog)",
+		"seasons",
+		"calendar of dated events",
+		"time speed controls",
+		"time-away catch-up"
+	],
+	"key": "card game",
+	"layout": "",
+	"layout_style": "",
+	"level_count": 0,
+	"levels": [],
+	"mechanics": [
+		{
+			"from": "prompt",
+			"id": "card-hand",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "turn-based",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "hit-points",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "first-person",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "camera-orbit",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "lock-on",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "mouse-look",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "walking",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "jumping",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "climbing",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "fall-respawn",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "melee-attack",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "health-regen",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "healing-items",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "armour",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "knockback",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "enemy-ai",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "bosses",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "endless-world",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "biomes",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "day-night",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "housing",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "loot-containers",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "xp-levels",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "loot-drops",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "inventory",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "hotbar",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "crafting",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "crafting-stations",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "tool-tiers",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "smelting",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "mining",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "block-placing",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "building",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "farming",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "cooking",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "trading",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "upgrades",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "taming",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "durability",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "torches-light",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "farm-animals",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "portals",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "hazards",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "companions",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "npc-schedules",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "hunger",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "sleep",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "night-monsters",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "hiding",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "title-menu",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "pause-menu",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "save-load",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "loading-screen",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "game-only-mode",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "crosshair",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "health-bar",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "music-ambience",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "footsteps",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "genre-fonts",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "streamer-reactions",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "takeover",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "frame-rate-watchdog",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "creature-animation",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "bot-sandbox",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "bot-combat",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "bot-menus",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "bot-stuck-recovery",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "shooting",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "ammo",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "weapon-switching",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "throwing",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "explosives",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "weather",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "seasons",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "calendar-events",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "time-speed",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "time-away",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "creature-pathfinding",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "sprint",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "crouch",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "slide",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "ledge-grab",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "stamina",
+			"score": 100
+		}
+	],
+	"missing": [],
+	"passed": false,
+	"prompt": "card game",
+	"reference_studies": [
+		{
+			"checked_on": "2026-12-06",
+			"observations": [
+				{
+					"fact": "Cuphead has 3 hit points; the Heart charm adds 1 and Twin Heart adds 2, both reducing attack power.",
+					"mechanic": "hit-points",
+					"source": "https://cuphead.wiki.gg/wiki/Cuphead_(character)"
+				}
+			],
+			"scope": "Steam release, base game plus The Delicious Last Course DLC, single-player and 2-player local co-op",
+			"steam_appid": "268910",
+			"title": "Cuphead"
+		}
+	],
+	"removed": [],
+	"stage": 1,
+	"title": "",
+	"title_from": "",
+	"title_ref": "",
+	"ui": [
+		{
+			"kind": "bar",
+			"label": "HEALTH",
+			"mechanic": "hit-points"
+		},
+		{
+			"kind": "bar",
+			"label": "SHIELD",
+			"mechanic": "armour"
+		},
+		{
+			"kind": "bar",
+			"label": "XP",
+			"mechanic": "xp-levels"
+		},
+		{
+			"kind": "own",
+			"label": "HOTBAR",
+			"mechanic": "hotbar"
+		},
+		{
+			"kind": "counter",
+			"label": "MONEY",
+			"mechanic": "trading"
+		},
+		{
+			"kind": "bar",
+			"label": "FOOD",
+			"mechanic": "hunger"
+		},
+		{
+			"kind": "own",
+			"label": "CROSSHAIR",
+			"mechanic": "crosshair"
+		},
+		{
+			"kind": "counter",
+			"label": "AMMO",
+			"mechanic": "ammo"
+		},
+		{
+			"kind": "bar",
+			"label": "STAMINA",
+			"mechanic": "stamina"
+		}
+	]
+}

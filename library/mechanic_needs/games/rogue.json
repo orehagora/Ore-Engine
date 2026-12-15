@@ -1,0 +1,1879 @@
+{
+ "key": "rogue",
+ "world": "other: generated dungeon levels on a square grid, one per depth",
+ "camera": [
+  "top-down"
+ ],
+ "unit": "dungeon level",
+ "atoms": [
+  {
+   "id": "top-down",
+   "group": "camera",
+   "what": "The whole level is drawn from straight above on a fixed text-sized grid.",
+   "input": "",
+   "numbers": {
+    "grid": "80 x 24"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "top-down",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grid-map-fixed-size",
+   "group": "world",
+   "what": "Each level is a fixed rectangle of squares filling one screen.",
+   "input": "",
+   "numbers": {
+    "size": "80 x 24 squares"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fog-of-war",
+   "group": "world",
+   "what": "Only rooms lit or walked through are drawn; seen places stay drawn, out-of-sight monsters are hidden.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blank unseen map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fog-of-war",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-remembered",
+   "group": "world",
+   "what": "Squares once seen stay on the map for the rest of the level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "fog-of-war"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "room-dark-near-only",
+   "group": "world",
+   "what": "Some rooms are dark and only the squares next to the player can be seen inside them.",
+   "input": "",
+   "numbers": {
+    "chance": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "fog-of-war"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-based-player-acts",
+   "group": "time",
+   "what": "Time passes only when the player acts; every monster then gets its move.",
+   "input": "any action",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grid-step-8dir",
+   "group": "movement",
+   "what": "Each action steps one square in one of eight directions.",
+   "input": "direction keys",
+   "numbers": {
+    "directions": "8"
+   },
+   "feedback": "",
+   "needs": [
+    "turn-based-player-acts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run-until-interesting",
+   "group": "movement",
+   "what": "A held or prefixed direction runs square by square until a door, item, fork or monster is reached.",
+   "input": "shift + direction",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "grid-step-8dir"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stairs-down-hidden",
+   "group": "level-pieces",
+   "what": "Each level has one down stair on a random floor square, unseen until found.",
+   "input": "step on and press down",
+   "numbers": {
+    "per level": "1"
+   },
+   "feedback": "stair mark",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-return-until-quest-item",
+   "group": "progression",
+   "what": "Up stairs cannot be used until the quest item is held.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stairs-down-hidden"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "procedural-runs",
+   "group": "world",
+   "what": "Every run builds new levels: up to nine rooms in a 3 x 3 grid joined by corridors.",
+   "input": "",
+   "numbers": {
+    "rooms": "up to 9"
+   },
+   "feedback": "new layout",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "procedural-runs",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rooms-grid-3x3",
+   "group": "world",
+   "what": "One room per cell of a 3 x 3 grid; some cells hold no room but a corridor bend or dead end.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "procedural-runs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "corridors-with-doors",
+   "group": "world",
+   "what": "Rooms are joined to grid neighbours by corridors through doorways; every level is fully connected.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "rooms-grid-3x3"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "maze-room",
+   "group": "world",
+   "what": "On deeper levels a room cell can be a maze instead.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "rooms-grid-3x3"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "secret-door",
+   "group": "level-pieces",
+   "what": "Some doors and corridor squares are hidden until searched for.",
+   "input": "search",
+   "numbers": {
+    "chance": "unknown"
+   },
+   "feedback": "door appears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "search-hidden",
+   "group": "interaction",
+   "what": "Searching a turn may reveal hidden doors and traps next to the player.",
+   "input": "search key",
+   "numbers": {},
+   "feedback": "found message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trap-hidden-floor",
+   "group": "hazards",
+   "what": "Traps are hidden until stepped on or found by search; from level 2 there is a chance of some, certain from level 10.",
+   "input": "",
+   "numbers": {
+    "count": "rnd(level/4)+1, max 10",
+    "chance": "level/10"
+   },
+   "feedback": "trap message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trap-trapdoor",
+   "group": "hazards",
+   "what": "A trapdoor drops the player one level down.",
+   "input": "step on",
+   "numbers": {},
+   "feedback": "fall message",
+   "needs": [
+    "trap-hidden-floor"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trap-arrow",
+   "group": "hazards",
+   "what": "An arrow trap shoots the player for damage unless a save is made.",
+   "input": "step on",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "trap-hidden-floor"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trap-sleep-gas",
+   "group": "hazards",
+   "what": "Gas puts the player to sleep for some turns.",
+   "input": "step on",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "trap-hidden-floor"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trap-bear-hold",
+   "group": "hazards",
+   "what": "A bear trap holds the player in place for some turns.",
+   "input": "step on",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "trap-hidden-floor"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trap-teleport",
+   "group": "hazards",
+   "what": "A teleport trap moves the player to a random spot on the level.",
+   "input": "step on",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "trap-hidden-floor"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trap-poison-dart",
+   "group": "hazards",
+   "what": "A dart hurts and may lower strength unless saved.",
+   "input": "step on",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "trap-hidden-floor"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trap-rust",
+   "group": "hazards",
+   "what": "A water trap rusts worn armour, worsening it.",
+   "input": "step on",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "trap-hidden-floor"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trap-mystery",
+   "group": "hazards",
+   "what": "A harmless trap gives a strange message.",
+   "input": "step on",
+   "numbers": {},
+   "feedback": "odd message",
+   "needs": [
+    "trap-hidden-floor"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "Moving into a monster attacks it: a to-hit roll against its armour value, then the weapon's damage dice.",
+   "input": "move into monster",
+   "numbers": {},
+   "feedback": "hit or miss message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dice-damage",
+   "group": "combat-melee",
+   "what": "Every hit's damage is a roll of a number of dice, set per weapon and per monster attack.",
+   "input": "",
+   "numbers": {
+    "mace": "2d4",
+    "long sword": "3d4",
+    "two-handed sword": "4d4",
+    "dagger": "1d6"
+   },
+   "feedback": "",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "to-hit-vs-armour-class",
+   "group": "combat-melee",
+   "what": "A hit lands on a roll against the target's armour value; lower armour value is better.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-wield",
+   "group": "weapons",
+   "what": "One weapon is wielded at a time; swapping takes a turn.",
+   "input": "wield key",
+   "numbers": {},
+   "feedback": "message",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "throwing",
+   "group": "combat-ranged",
+   "what": "Any item can be thrown along a line; darts, daggers, throwing stars and spears hit harder thrown.",
+   "input": "throw key + direction",
+   "numbers": {},
+   "feedback": "flying item",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "throwing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bow-needs-wielded",
+   "group": "weapons",
+   "what": "Arrows only do full damage when the bow is wielded.",
+   "input": "throw arrows",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "throwing",
+    "weapon-wield"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "thrown-damage-dice",
+   "group": "combat-ranged",
+   "what": "Thrown weapons use their own dice, separate from melee dice.",
+   "input": "",
+   "numbers": {
+    "dagger": "1d4",
+    "spear": "1d6",
+    "arrow": "2d3"
+   },
+   "feedback": "",
+   "needs": [
+    "throwing"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "starting-kit",
+   "group": "inventory",
+   "what": "A run starts with armour, a melee weapon, a bow, a stack of arrows and one food ration.",
+   "input": "",
+   "numbers": {
+    "arrows": "25-39",
+    "food": "1"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "saving-throw",
+   "group": "combat-melee",
+   "what": "Traps, gazes and some attacks are resisted by a d20 roll whose need falls with the attacker's level; a protection ring helps.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour-suits-ac",
+   "group": "inventory",
+   "what": "Several armour suits each give an armour value; plate is best.",
+   "input": "wear key",
+   "numbers": {
+    "suits": "8",
+    "best": "3",
+    "worst": "8"
+   },
+   "feedback": "",
+   "needs": [
+    "equipment"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour-rust",
+   "group": "damage",
+   "what": "Rust from traps or monsters worsens worn armour's value.",
+   "input": "",
+   "numbers": {},
+   "feedback": "message",
+   "needs": [
+    "armour-suits-ac"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "xp-levels",
+   "group": "progression",
+   "what": "Killing monsters gives experience; levels come at doubling thresholds and raise health and hit chance.",
+   "input": "",
+   "numbers": {
+    "first": "10",
+    "second": "20",
+    "cap": "21 levels"
+   },
+   "feedback": "XP bar, level-up sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "The player has a health number; damage lowers it and death comes at zero.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stat-strength",
+   "group": "progression",
+   "what": "A strength number changes hit and damage; some attacks drain it and potions restore it.",
+   "input": "",
+   "numbers": {
+    "start": "16 (memory)"
+   },
+   "feedback": "strength on status line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "max-health-drain",
+   "group": "damage",
+   "what": "Some bites lower maximum health permanently.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-drain",
+   "group": "damage",
+   "what": "Some hits remove a whole experience level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-regen-slow-always",
+   "group": "health",
+   "what": "Health comes back slowly every so many turns, faster at higher levels.",
+   "input": "",
+   "numbers": {
+    "period": "about 30 turns (memory)"
+   },
+   "feedback": "",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hunger",
+   "group": "status",
+   "what": "The player has a food clock; it warns at hungry, weak and faint and starvation kills.",
+   "input": "",
+   "numbers": {
+    "ration": "1300 turns",
+    "stomach": "2000 turns"
+   },
+   "feedback": "status word",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hunger",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hunger-warning-stages",
+   "group": "ui-hud",
+   "what": "A word on the status line shows hungry, weak or faint as food runs low; faint loses turns.",
+   "input": "",
+   "numbers": {
+    "thresholds": "300/150/50 turns (memory)"
+   },
+   "feedback": "status word",
+   "needs": [
+    "hunger"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "food-eat",
+   "group": "inventory",
+   "what": "Eating a ration or fruit refills the food clock.",
+   "input": "eat key",
+   "numbers": {},
+   "feedback": "message",
+   "needs": [
+    "hunger"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loot-drops",
+   "group": "pickups",
+   "what": "Items are placed on the floor of each level by chance, from a weighted kind mix.",
+   "input": "",
+   "numbers": {
+    "place chance": "36%",
+    "potion": "26",
+    "scroll": "36",
+    "food": "16",
+    "weapon": "7",
+    "armour": "7",
+    "ring": "4",
+    "wand": "4"
+   },
+   "feedback": "item appears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-drops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gold-piles",
+   "group": "pickups",
+   "what": "Gold lies in rooms and is carried by some monsters; it counts toward the score.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "gold number rises",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "treasure-room",
+   "group": "level-pieces",
+   "what": "One level in twenty has a room of several treasures guarded by many monsters.",
+   "input": "",
+   "numbers": {
+    "chance": "1 in 20",
+    "treasures": "2-10"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "potions-unknown",
+   "group": "inventory",
+   "what": "Potions have many kinds, some helpful, some harmful, each with its own effect when drunk.",
+   "input": "quaff key",
+   "numbers": {
+    "kinds": "14"
+   },
+   "feedback": "effect message",
+   "needs": [
+    "item-identity-hidden"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scrolls-unknown",
+   "group": "inventory",
+   "what": "Scrolls have many kinds; reading one uses it up and fires its effect.",
+   "input": "read key",
+   "numbers": {
+    "kinds": "18"
+   },
+   "feedback": "effect message",
+   "needs": [
+    "item-identity-hidden"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scroll-identify",
+   "group": "inventory",
+   "what": "An identify scroll reveals the true name of one carried item; it is the most common scroll.",
+   "input": "read",
+   "numbers": {
+    "share": "about 43 of 100"
+   },
+   "feedback": "",
+   "needs": [
+    "scrolls-unknown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scroll-enchant",
+   "group": "inventory",
+   "what": "Enchant scrolls raise a weapon's or armour's bonus.",
+   "input": "read",
+   "numbers": {},
+   "feedback": "glow message",
+   "needs": [
+    "scrolls-unknown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ring-slots-two",
+   "group": "inventory",
+   "what": "Up to two rings are worn, one per hand, each with a lasting effect.",
+   "input": "put on key",
+   "numbers": {
+    "slots": "2",
+    "kinds": "14"
+   },
+   "feedback": "",
+   "needs": [
+    "equipment"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wand-charges",
+   "group": "inventory",
+   "what": "Wands and staves fire an effect in a direction and have a limited number of charges.",
+   "input": "zap key + direction",
+   "numbers": {
+    "kinds": "14"
+   },
+   "feedback": "bolt or effect",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-identity-hidden",
+   "group": "inventory",
+   "what": "Each run gives unknown kinds random labels (colour, nonsense title, stone, metal); the true name shows after use or identify.",
+   "input": "use or identify",
+   "numbers": {},
+   "feedback": "label becomes name",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-curse",
+   "group": "inventory",
+   "what": "Some items are cursed or negatively enchanted and cannot be removed until uncursed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cannot remove message",
+   "needs": [
+    "equipment"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scroll-remove-curse",
+   "group": "inventory",
+   "what": "A remove-curse scroll frees cursed worn items.",
+   "input": "read",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "item-curse"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory-grid-limited",
+   "group": "inventory",
+   "what": "The pack holds a fixed number of item kinds, letter-labelled.",
+   "input": "",
+   "numbers": {
+    "slots": "23"
+   },
+   "feedback": "full message",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-stack",
+   "group": "inventory",
+   "what": "Identical items stack in one slot up to a limit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stack count on slot",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "equipment",
+   "group": "inventory",
+   "what": "A suit, a weapon and two rings are worn or held and change the player's numbers.",
+   "input": "equip from inventory",
+   "numbers": {},
+   "feedback": "gear on body",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "equipment",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drop-item",
+   "group": "inventory",
+   "what": "Any carried item can be dropped on the floor square.",
+   "input": "drop key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-effects-basic",
+   "group": "status",
+   "what": "Blind, confused, hallucinating, hasted, levitating, held, asleep and frozen each last some turns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "status message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-confuse",
+   "group": "status",
+   "what": "Confusion makes moves go in random directions for some turns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spinning icon",
+   "needs": [
+    "status-effects-basic"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-blind",
+   "group": "status",
+   "what": "Blindness hides the map and monsters except by touch for some turns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "white screen",
+   "needs": [
+    "status-effects-basic"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-hallucinate",
+   "group": "status",
+   "what": "Monsters and items show as random wrong things for some turns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-effects-basic"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-haste",
+   "group": "status",
+   "what": "Haste gives two actions per turn for a while.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-effects-basic"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-levitate",
+   "group": "status",
+   "what": "Levitation floats over traps and stairs cannot be used for a while.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-effects-basic"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-sleep",
+   "group": "status",
+   "what": "A sleeping member cannot act until it wakes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-effects-basic"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-see-invisible",
+   "group": "status",
+   "what": "A potion or ring shows invisible monsters.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-effects-basic"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "monster-depth-table",
+   "group": "enemies",
+   "what": "Each new monster is picked from a depth list around the current depth, so deeper levels bring worse kinds.",
+   "input": "",
+   "numbers": {
+    "index": "depth + rnd(10) - 6"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "monster-hp-level-dice",
+   "group": "enemies",
+   "what": "A monster's health is its level in eight-sided dice.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "monster-depth-table"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-wander",
+   "group": "enemies",
+   "what": "Monsters marked as wanderers roam the level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wandering-spawn-out-of-room",
+   "group": "enemies",
+   "what": "New monsters appear over time on a floor square outside the player's room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-chase",
+   "group": "enemies",
+   "what": "An enemy that has noticed the player moves toward them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-mean-chance",
+   "group": "enemies",
+   "what": "Mean monsters start chasing when they notice the player, by chance.",
+   "input": "",
+   "numbers": {
+    "chance": "about 2 in 3"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-chase"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-sleep-wake",
+   "group": "enemies",
+   "what": "Some monsters start asleep and wake when the player comes near or makes noise.",
+   "input": "",
+   "numbers": {},
+   "feedback": "Z marks, wake jolt",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-flying-erratic",
+   "group": "enemies",
+   "what": "Some flyers move in random jerks rather than straight lines.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-freeze-touch",
+   "group": "enemies",
+   "what": "A stationary monster's touch freezes the player for some turns without damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-effects-basic"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-bite-drain-strength",
+   "group": "enemies",
+   "what": "A bite may lower strength unless saved.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stat-strength",
+    "saving-throw"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-greedy-gold",
+   "group": "enemies",
+   "what": "A greedy monster heads for gold in its room before the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "gold-piles"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-steal-gold",
+   "group": "enemies",
+   "what": "A thief takes gold on touch and vanishes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "gold-piles"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-steal-item",
+   "group": "enemies",
+   "what": "A thief takes one carried magic item on touch and vanishes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-multi-attack",
+   "group": "enemies",
+   "what": "Some monsters make two or three attacks each turn with different dice.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-rust-touch",
+   "group": "enemies",
+   "what": "A monster's touch rusts worn armour without hurting.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "armour-rust"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-grab-hold-rising",
+   "group": "enemies",
+   "what": "A stationary monster grabs and holds the player; damage rises each turn held.",
+   "input": "",
+   "numbers": {},
+   "feedback": "held message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-regenerate",
+   "group": "enemies",
+   "what": "Some monsters regain health each turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-level-drain",
+   "group": "enemies",
+   "what": "A hit drains one experience level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "level-drain"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-invisible",
+   "group": "enemies",
+   "what": "A monster cannot be seen without see-invisible.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-see-invisible"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-mimic-item",
+   "group": "enemies",
+   "what": "A monster shows as a random floor item until the player is next to it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-gaze-confuse",
+   "group": "enemies",
+   "what": "A monster's look confuses the player unless saved.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-confuse",
+    "saving-throw"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-max-health-drain",
+   "group": "enemies",
+   "what": "A bite lowers the player's maximum health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "max-health-drain"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-fire-breath-ranged",
+   "group": "enemies",
+   "what": "The deepest beast breathes a line of flame from range.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flame line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-carries-gold-chance",
+   "group": "enemies",
+   "what": "Each monster kind has a chance to carry treasure dropped on death.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "loot-drops"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "depth-scaling-past-bottom",
+   "group": "enemies",
+   "what": "Below the quest depth each extra level makes monsters stronger, tougher and worth more.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "monster-depth-table"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quest-item-bottom",
+   "group": "progression",
+   "what": "The quest item lies on the floor of the bottom level and must be carried back to the surface.",
+   "input": "pick up",
+   "numbers": {
+    "depth": "26"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "climb-out-win",
+   "group": "progression",
+   "what": "Reaching the top with the quest item wins the run.",
+   "input": "up stairs on level 1",
+   "numbers": {},
+   "feedback": "win screen",
+   "needs": [
+    "quest-item-bottom"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "permadeath",
+   "group": "save",
+   "what": "Death or starvation ends the run for good; the save is deleted when loaded.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "permadeath",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-single-slot",
+   "group": "save",
+   "what": "One saved game can be kept; loading it deletes the file.",
+   "input": "save key",
+   "numbers": {
+    "slots": "1"
+   },
+   "feedback": "",
+   "needs": [
+    "permadeath"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-gold-depth",
+   "group": "scoring",
+   "what": "The score is gold carried plus a bonus for depth; carrying the quest item out is worth most.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "gold-piles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-table",
+   "group": "scoring",
+   "what": "Finished runs are ranked with cause of death and depth.",
+   "input": "enter name",
+   "numbers": {},
+   "feedback": "ranking screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "message-line-top",
+   "group": "ui-hud",
+   "what": "A single message line at the top reports every event, with a pause for more.",
+   "input": "",
+   "numbers": {},
+   "feedback": "top line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-line-bottom",
+   "group": "ui-hud",
+   "what": "A bottom status line shows depth, gold, health, strength, armour and experience.",
+   "input": "",
+   "numbers": {},
+   "feedback": "status line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory",
+   "group": "inventory",
+   "what": "The pack lists every carried item by letter.",
+   "input": "inventory key",
+   "numbers": {},
+   "feedback": "list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-tombstone-screen",
+   "group": "ui-menus",
+   "what": "Death shows a gravestone screen with cause, gold and depth.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tombstone",
+   "needs": [
+    "permadeath"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "help-command-list",
+   "group": "ui-menus",
+   "what": "A help key lists every command.",
+   "input": "help key",
+   "numbers": {},
+   "feedback": "list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "top-down",
+  "grid-map-fixed-size",
+  "fog-of-war",
+  "map-remembered",
+  "room-dark-near-only",
+  "turn-based-player-acts",
+  "grid-step-8dir",
+  "run-until-interesting",
+  "stairs-down-hidden",
+  "no-return-until-quest-item",
+  "procedural-runs",
+  "rooms-grid-3x3",
+  "corridors-with-doors",
+  "secret-door",
+  "search-hidden",
+  "melee-attack",
+  "dice-damage",
+  "to-hit-vs-armour-class",
+  "weapon-wield",
+  "throwing",
+  "bow-needs-wielded",
+  "thrown-damage-dice",
+  "starting-kit",
+  "saving-throw",
+  "armour-suits-ac",
+  "armour-rust",
+  "xp-levels",
+  "hit-points",
+  "stat-strength",
+  "health-regen-slow-always",
+  "hunger",
+  "hunger-warning-stages",
+  "food-eat",
+  "loot-drops",
+  "gold-piles",
+  "potions-unknown",
+  "scrolls-unknown",
+  "scroll-identify",
+  "scroll-enchant",
+  "ring-slots-two",
+  "wand-charges",
+  "item-identity-hidden",
+  "item-curse",
+  "scroll-remove-curse",
+  "inventory-grid-limited",
+  "item-stack",
+  "equipment",
+  "drop-item",
+  "status-effects-basic",
+  "status-confuse",
+  "status-blind",
+  "status-hallucinate",
+  "status-haste",
+  "status-levitate",
+  "status-sleep",
+  "status-see-invisible",
+  "monster-depth-table",
+  "monster-hp-level-dice",
+  "enemy-wander",
+  "wandering-spawn-out-of-room",
+  "enemy-chase",
+  "enemy-mean-chance",
+  "enemy-sleep-wake",
+  "enemy-flying-erratic",
+  "enemy-freeze-touch",
+  "enemy-carries-gold-chance",
+  "permadeath",
+  "save-single-slot",
+  "score-gold-depth",
+  "high-score-table",
+  "message-line-top",
+  "status-line-bottom",
+  "inventory",
+  "death-tombstone-screen",
+  "help-command-list"
+ ],
+ "not_sure": [
+  "Start health 12 and strength 16 are from memory.",
+  "Hunger warning thresholds (300 / 150 / 50 turns) are from memory; only 150 matches a source constant.",
+  "The exact to-hit formula, the healing rate by level and the chance a room is dark are not known.",
+  "Whether thieves teleport away after stealing, whether monsters start asleep, the secret door chance and the item cap per level are from memory.",
+  "Whether levels are generated afresh on the climb back up is from memory."
+ ]
+}

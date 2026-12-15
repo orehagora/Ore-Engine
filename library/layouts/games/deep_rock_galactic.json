@@ -1,0 +1,365 @@
+{
+ "key": "deep_rock_galactic",
+ "title": "one generated cave (11 biomes)",
+ "archetype": "dungeon_floors",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "START",
+   "rect": [
+    0,
+    0,
+    18,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "",
+   "rect": [
+    26,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TREASURE",
+   "rect": [
+    26,
+    22,
+    16,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "",
+   "rect": [
+    52,
+    22,
+    18,
+    14
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STAIRS",
+   "rect": [
+    78,
+    22,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "",
+   "rect": [
+    26,
+    44,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "",
+   "rect": [
+    52,
+    44,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    18,
+    6,
+    8,
+    4
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    32,
+    16,
+    4,
+    6
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    42,
+    28,
+    10,
+    4
+   ]
+  },
+  {
+   "id": "r11",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    32,
+    36,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "r12",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    46,
+    50,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "r13",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    70,
+    28,
+    8,
+    4
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    18,
+    9
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    26,
+    9
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r9",
+   "kind": "door",
+   "at": [
+    35,
+    16
+   ]
+  },
+  {
+   "from": "r9",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    35,
+    22
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r10",
+   "kind": "door",
+   "at": [
+    42,
+    31
+   ]
+  },
+  {
+   "from": "r10",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    52,
+    31
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r11",
+   "kind": "door",
+   "at": [
+    35,
+    36
+   ]
+  },
+  {
+   "from": "r11",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    35,
+    44
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r12",
+   "kind": "door",
+   "at": [
+    46,
+    53
+   ]
+  },
+  {
+   "from": "r12",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    52,
+    53
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r13",
+   "kind": "door",
+   "at": [
+    70,
+    31
+   ]
+  },
+  {
+   "from": "r13",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    78,
+    31
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    11
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    37,
+    25
+   ],
+   "floor": "f0",
+   "label": "CHEST"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    89,
+    35
+   ],
+   "floor": "f0",
+   "label": "STAIRS DOWN"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r7",
+   "enemies": [
+    {
+     "kind": "bug swarm",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "bug swarm",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "bug swarm",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r8",
+  "r2",
+  "r9",
+  "r3",
+  "r10",
+  "r4",
+  "r13",
+  "r5"
+ ],
+ "optional": [],
+ "notes": [
+  "one floor shown; rooms are made again every run from this kind of grid"
+ ],
+ "mechanics": [
+  "permadeath",
+  "loot-drops"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

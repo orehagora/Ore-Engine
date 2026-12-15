@@ -1,0 +1,322 @@
+{
+ "key": "rust",
+ "title": "600x600 m island: safe trade hub in the middle, 3 loot places, one sea rig, roads between",
+ "archetype": "open_island",
+ "grid": 2,
+ "speed": 10.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SHORE SPAWN",
+   "rect": [
+    0,
+    0,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROADSIDE JUNK",
+   "rect": [
+    24,
+    0,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LOOT PLACE 1",
+   "rect": [
+    48,
+    0,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TRADE HUB",
+   "rect": [
+    48,
+    16,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CAVES",
+   "rect": [
+    24,
+    16,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LOOT PLACE 2",
+   "rect": [
+    0,
+    16,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SEA RIG",
+   "rect": [
+    0,
+    32,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LOOT PLACE 3",
+   "rect": [
+    24,
+    32,
+    24,
+    16
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    48,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    71,
+    16
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    48,
+    17
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    24,
+    17
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    23,
+    32
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    24,
+    33
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    11,
+    8
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    11,
+    8
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    35,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    59,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "shop",
+   "at": [
+    59,
+    24
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    60,
+    24
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    11,
+    24
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    11,
+    40
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "boss",
+   "at": [
+    35,
+    40
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    36,
+    40
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "goal",
+   "at": [
+    37,
+    40
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "optional": [],
+ "notes": []
+}

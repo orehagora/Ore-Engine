@@ -1,0 +1,107 @@
+{
+ "key": "puyo_puyo",
+ "title": "One well 6 columns x 12 rows; opponent ladder of 13",
+ "archetype": "well",
+ "grid": 2,
+ "speed": 2.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SPAWN ROW",
+   "rect": [
+    0,
+    0,
+    6,
+    4
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "WELL",
+   "rect": [
+    6,
+    0,
+    6,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FLOOR ROW",
+   "rect": [
+    12,
+    0,
+    6,
+    4
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    6,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    12,
+    1
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    2,
+    2
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    8,
+    6
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "goal",
+   "at": [
+    16,
+    2
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2"
+ ],
+ "optional": [],
+ "notes": []
+}

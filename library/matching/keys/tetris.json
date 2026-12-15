@@ -1,0 +1,206 @@
+{
+ "_about": "Answer key for the prompt \"tetris\". Weights: 3 core (the game breaks without it), 2 important (players notice it missing), 1 nice. forbidden = wrong for this game, costs points. The matcher never reads this file. sound.allowed = cues that are right either way: no gain, no cost. Mechanics have no allowed list.",
+ "title": "tetris",
+ "mechanics": {
+  "falling-blocks": 3,
+  "well-grid": 3,
+  "piece-shapes": 3,
+  "piece-spawn-top": 3,
+  "piece-slide-repeat": 3,
+  "piece-rotate": 3,
+  "line-clear": 3,
+  "randomiser-bag-seven": 3,
+  "hold-piece-swap": 3,
+  "hard-drop": 3,
+  "soft-drop": 3,
+  "gravity-by-level": 3,
+  "level-up-by-lines": 3,
+  "score-by-lines": 3,
+  "top-out-game-over": 3,
+  "next-piece-preview": 2,
+  "ghost-landing-outline": 2,
+  "rotate-wall-kick": 2,
+  "lock-delay": 2,
+  "game-over": 2,
+  "high-score-stats": 2,
+  "pause-menu": 1,
+  "line-clear-entry-delay": 1,
+  "title-menu": 2,
+  "t-spin-scoring": 2,
+  "back-to-back-bonus": 1,
+  "combo-chain-bonus": 1,
+  "perfect-clear-bonus": 1,
+  "no-avatar": 2,
+  "music-ambience": 2,
+  "danger-warning": 1
+ },
+ "mechanics_forbidden": [
+  "randomiser-reroll",
+  "score-counter",
+  "level-select",
+  "xp-levels",
+  "lives",
+  "health",
+  "third-person",
+  "first-person",
+  "combos",
+  "difficulty",
+  "instant-retry",
+  "level-clear",
+  "level-based"
+ ],
+ "level": {
+  "level_structure": "single_endless_run",
+  "difficulty_curve": "speed_by_lines",
+  "layout": "one_fixed_screen_well"
+ },
+ "screens": {
+  "menu": {
+   "title": 2,
+   "play_button": 3
+  },
+  "menu_forbidden": [
+   "options_button",
+   "level_select",
+   "mode_select",
+   "character_select",
+   "stage_select",
+   "multiplayer_button",
+   "shop_button",
+   "continue_button"
+  ],
+  "hud": {
+   "well_box": 3,
+   "hold_box": 3,
+   "next_box": 3,
+   "score": 3,
+   "level": 3,
+   "lines": 2,
+   "high_score": 1
+  },
+  "hud_forbidden": [
+   "health_bar",
+   "lives",
+   "ammo",
+   "minimap",
+   "crosshair",
+   "ability_icons",
+   "damage_percent",
+   "stock_icons",
+   "currency",
+   "map_button"
+  ],
+  "game_over": {
+   "final_score": 3,
+   "play_again_button": 3,
+   "high_score": 1
+  },
+  "empty_boxes": [
+   "well_box",
+   "hold_box",
+   "next_box"
+  ],
+  "grid_boxes": {
+   "WELL": 0.5
+  }
+ },
+ "assets": {
+  "models": {
+   "cube": 3
+  },
+  "models_forbidden_kinds": [
+   "character",
+   "creature",
+   "vehicle",
+   "weapon",
+   "building"
+  ],
+  "sheets": [
+   {
+    "for": "piece",
+    "need": 7,
+    "weight": 3
+   },
+   {
+    "for": "level",
+    "need": 5,
+    "weight": 2
+   },
+   {
+    "for": "ghost",
+    "need": 1,
+    "weight": 2
+   }
+  ]
+ },
+ "fun": {
+  "rising_speed_tension": 3,
+  "risk_reward_choice": 3,
+  "score_chasing": 3,
+  "quick_retry": 2,
+  "planning_ahead_info": 3,
+  "flow_state_loop": 3,
+  "big_moment_payoff": 2,
+  "rescue_tool": 2,
+  "near_failure_comeback": 2,
+  "instant_feedback_juice": 2,
+  "mastery_skill_ceiling": 1
+ },
+ "fun_forbidden": [
+  "story_progression",
+  "character_growth",
+  "exploration_discovery",
+  "collection_completion",
+  "combat_mastery",
+  "power_fantasy",
+  "team_coordination",
+  "information_warfare"
+ ],
+ "sound": {
+  "style": "chiptune_8bit",
+  "cues": {
+   "bgm_main": 3,
+   "line_clear": 3,
+   "line_clear_4": 3,
+   "tspin_clear": 3,
+   "piece_rotate": 3,
+   "hard_drop": 3,
+   "soft_drop": 3,
+   "level_up": 3,
+   "menu_select": 3,
+   "piece_move": 2,
+   "piece_lock": 2,
+   "hold_swap": 2,
+   "top_out": 2,
+   "jingle_game_over": 2,
+   "menu_move": 2,
+   "combo_tick": 2,
+   "back_to_back": 2,
+   "pause": 2,
+   "perfect_clear": 1,
+   "ready_go": 1,
+   "new_high_score": 1,
+   "danger_warning": 1,
+   "resume": 1,
+   "bgm_menu": 1
+  },
+  "forbidden": [
+   "footstep",
+   "jump",
+   "land",
+   "hurt",
+   "death",
+   "gunshot",
+   "reload",
+   "explosion",
+   "voice_line",
+   "ambience_area",
+   "melee_hit",
+   "bgm_boss"
+  ],
+  "allowed": [
+   "bgm_danger",
+   "rotate_blocked"
+  ]
+ }
+}

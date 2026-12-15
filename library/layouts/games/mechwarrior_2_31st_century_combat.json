@@ -1,0 +1,227 @@
+{
+ "key": "mechwarrior_2_31st_century_combat",
+ "title": "one mission open terrain (per clan 12 battles + 4 trials; 6 training)",
+ "archetype": "open_terrain",
+ "grid": 2,
+ "speed": 6,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "DROP ZONE",
+   "rect": [
+    0,
+    0,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OPEN TERRAIN A",
+   "rect": [
+    30,
+    0,
+    60,
+    40
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OBJECTIVE SITE 1",
+   "rect": [
+    90,
+    0,
+    30,
+    40
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OPEN TERRAIN B",
+   "rect": [
+    60,
+    40,
+    60,
+    40
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "track",
+   "label": "CONVOY ROUTE",
+   "rect": [
+    20,
+    40,
+    40,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "BASE TO STRIKE",
+   "rect": [
+    -20,
+    40,
+    40,
+    30
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    30,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    90,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    119,
+    40
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    60,
+    41
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    20,
+    41
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    91,
+    1
+   ]
+  },
+  {
+   "kind": "switch",
+   "at": [
+    -19,
+    41
+   ],
+   "id": "A",
+   "label": "SWITCH A"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -18,
+    42
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 8
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "notes": [
+  "objectives scattered at distances: a base to strike or a convoy to escort",
+  "10-20 min a mission"
+ ],
+ "mechanics": []
+}

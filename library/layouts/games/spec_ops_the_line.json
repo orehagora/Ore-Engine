@@ -1,0 +1,247 @@
+{
+ "key": "spec_ops_the_line",
+ "title": "Chapter 1: street, hotel, plaza arena with cover islands, tower, ladder; 14 more chapters",
+ "archetype": "linear_arenas",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "STREET",
+   "rect": [
+    0,
+    0,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HOTEL",
+   "rect": [
+    16,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "PLAZA ARENA",
+   "rect": [
+    28,
+    0,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TOWER FLOORS",
+   "rect": [
+    52,
+    0,
+    12,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ROOF ARENA",
+   "rect": [
+    52,
+    16,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SIDE ROUTE",
+   "rect": [
+    28,
+    -8,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    28,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    52,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    63,
+    16
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    29,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    21,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    57,
+    8
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    61,
+    23
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    31,
+    -4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "goal",
+   "at": [
+    63,
+    23
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r0",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [
+  [
+   "r2",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

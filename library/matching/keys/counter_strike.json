@@ -1,0 +1,715 @@
+{
+ "_about": "Answer key for the prompt \"counter-strike\": the 5v5 round-based bomb-defusal shooter. Same scoring rules as keys/valorant.json (weights 3 core / 2 important / 1 nice by the delete test; forbidden costs points; the _allowed lists are free). levels.rows holds one row per map of the chosen pool (real names as labels, for the owner only); the output must have one entry per row, matched by site count + feature ids, each under its own original name. characters holds the lone player row only, loosely (no kits). names_forbidden lists the original's real names: 'anywhere' words are checked in every section's text, 'as_names' (ordinary English words) only in names. The matcher never reads this file.",
+ "title": "counter-strike",
+ "facts": {
+  "pool": "Map pool chosen: Ancient, Anubis, Dust II, Inferno, Mirage, Nuke, Overpass (the active competitive pool, seven maps, every one with two bomb sites A and B). Vertigo and Train are left unkeyed.",
+  "match": "5 v 5, every seat but the player's an AI bot (team mates and enemies). Two sides: terrorists (attackers) and counter-terrorists (defenders). Halves of 12 rounds, sides swap after round 12, first team to 13 round wins takes the match.",
+  "overtime": "At 12-12 overtime: sides swap every 3 rounds, first to lead after a block wins; each player starts overtime with a fixed cash amount. No votes (every seat but the player's is a bot).",
+  "round": "One life per round, no respawn. Freeze/buy phase about 15 s, then 1 min 55 s. A round ends on a team wiped, the bomb exploding, the bomb defused, or the clock running out with no plant (defenders win).",
+  "bomb": "One attacker carries the bomb; it can be dropped and picked up. Plant about 3.2 s inside a site; it explodes after 40 s, beeping faster. Defuse 10 s, 5 s with a defuse kit (kit is bought).",
+  "economy": "Start 800 each half. Kill reward by weapon class (rifle 300, SMG 600, shotgun 900, knife 1500). Round win 3250 (bomb defused 3500). Loss bonus 1400 rising by 500 per consecutive loss to 3400, resetting after a win. Plant bonus 800 to the planting team's loser. Cap 16000. Survivors keep weapons; the dead lose them.",
+  "buy": "Buy menu by weapon class: pistols, mid-tier (SMGs, shotguns), rifles (incl. sniper), equipment (kevlar, helmet, defuse kit) and grenades (flash, smoke, high-explosive, fire, decoy). No hero abilities, no ultimates, no agent or hero select.",
+  "weapons": "Fixed spray patterns; accuracy needs standing still or walking; head shots do far more; armour reduces body damage; some bullets pass through thin walls.",
+  "chat": "The player guides four AI team mates through a team command chat (radio commands) and map pings; the bots obey, answer in the chat and call out what they see. No human multiplayer, matchmaking, ranked or voice chat."
+ },
+ "controls": {
+  "_about": "Player keys only Q W E R T, A S D F G, Z X C V B, 1-5, left Shift/Alt/Ctrl and the mouse.",
+  "move": "W A S D",
+  "walk_quietly": "left Shift (hold)",
+  "crouch": "left Ctrl (hold)",
+  "jump": "left Alt",
+  "fire": "left mouse",
+  "scope": "right mouse (scoped weapons)",
+  "reload": "R",
+  "use": "F (pick up, plant, defuse)",
+  "drop": "G",
+  "weapons": "1 primary, 2 sidearm, 3 knife, 4 grenades, 5 bomb",
+  "buy_menu": "B",
+  "scoreboard": "hold V",
+  "radio": "Z (command chat)",
+  "ping": "X"
+ },
+ "mechanics": {
+  "first-person": 3,
+  "mouse-look": 3,
+  "walking": 3,
+  "quiet-walk": 3,
+  "crouch": 3,
+  "jumping": 3,
+  "aiming": 3,
+  "shooting": 3,
+  "ammo-clip-reload": 3,
+  "weapon-switching": 3,
+  "melee-attack": 3,
+  "weapon-drop-pickup": 3,
+  "throwing": 3,
+  "movement-inaccuracy": 3,
+  "headshot-multiplier": 3,
+  "recoil-spray-pattern": 2,
+  "hit-points": 3,
+  "armour": 3,
+  "fall-damage": 1,
+  "team-match": 3,
+  "attack-defend-side-swap": 3,
+  "plant-defuse": 3,
+  "buy-phase": 3,
+  "currency": 3,
+  "round-credit-economy": 3,
+  "starting-loadout": 2,
+  "explosives": 3,
+  "smoke-vision-block": 3,
+  "flash-blind": 3,
+  "bot-opponents": 3,
+  "team-play": 3,
+  "overtime": 2,
+  "win-first-to-target-by-two": 2,
+  "spectator-camera": 2,
+  "minimap": 2,
+  "kill-feed": 2,
+  "scoreboard": 2,
+  "crosshair": 2,
+  "health-bar": 2,
+  "ammo-counter": 2,
+  "timer-hud": 2,
+  "title-menu": 2,
+  "game-over": 2,
+  "pause-menu": 1,
+  "footsteps": 3,
+  "music-ambience": 2,
+  "positional-audio": 3,
+  "team-command-chat": 3,
+  "ping-markers": 3,
+  "bot-callouts": 2,
+  "level-based": 3,
+  "time-limit": 3
+ },
+ "mechanics_same": {
+  "projectiles": "throwing",
+  "radar": "minimap"
+ },
+ "mechanics_allowed": [
+  "aim-down-sights",
+  "camera-zoom",
+  "area-denial-fire",
+  "ammo",
+  "hud-currency-counter",
+  "map-screen",
+  "area-names",
+  "interact-use",
+  "hit-feedback",
+  "difficulty",
+  "noise-detection",
+  "settings-menu",
+  "camera-shake",
+  "results-screen",
+  "air-control",
+  "ladder-climb",
+  "door-open",
+  "destructible-props",
+  "level-select",
+  "blood-gore-effects"
+ ],
+ "mechanics_forbidden": [
+  "third-person",
+  "over-the-shoulder",
+  "top-down",
+  "side-scroller",
+  "sprint",
+  "stamina",
+  "slide",
+  "wall-run",
+  "double-jump",
+  "lean-peek",
+  "prone",
+  "dodge-roll",
+  "cover",
+  "auto-aim",
+  "lock-on",
+  "ammo-unlimited",
+  "health-regen",
+  "healing-items",
+  "downed-revive",
+  "one-hit-death",
+  "percent-damage",
+  "lives",
+  "permadeath",
+  "instant-retry",
+  "checkpoints",
+  "save-slots",
+  "xp-levels",
+  "skill-tree",
+  "loot-drops",
+  "loot-containers",
+  "inventory",
+  "crafting",
+  "killstreaks",
+  "damage-numbers",
+  "pvp-arena",
+  "drop-in",
+  "shrinking-zone",
+  "local-multiplayer",
+  "split-screen",
+  "hot-seat",
+  "shared-camera",
+  "leaderboards",
+  "emotes-gestures",
+  "score-counter",
+  "endless-world",
+  "open-world",
+  "no-avatar",
+  "new:voice-chat",
+  "new:matchmaking",
+  "new:online-multiplayer",
+  "new:ranked-matchmaking",
+  "new:voice-chat-humans",
+  "special-abilities",
+  "ability-charges-bought",
+  "ultimate-charge-points",
+  "character-select",
+  "ability-weapon",
+  "teleport",
+  "dash",
+  "vertical-boost",
+  "deployable-wall",
+  "recon-drone",
+  "recon-reveal",
+  "revive-dead-ally",
+  "self-revive-return",
+  "energy-shield",
+  "ability-heal",
+  "new:agent-select",
+  "new:hero-ultimates"
+ ],
+ "_missing_mechanics": [
+  {
+   "id": "bullet-penetration",
+   "does": "shots pass through thin walls, crates and doors with reduced damage"
+  },
+  {
+   "id": "defuse-kit",
+   "does": "a bought kit that halves the defuse time"
+  },
+  {
+   "id": "bomb-carrier",
+   "does": "one attacker holds the bomb, can drop it, any attacker can pick it up, and it drops on death"
+  }
+ ],
+ "level": {
+  "level_structure": "match_rounds",
+  "difficulty_curve": "opponent_skill",
+  "layout": "competitive_map_lanes"
+ },
+ "levels": {
+  "count_is_rows": true,
+  "rows": [
+   {
+    "label": "Ancient",
+    "sites": 2,
+    "features": [],
+    "note": "jungle temple; mid with a water trench, B ramp, A main",
+    "optional": [
+     [
+      "ladder-climb",
+      "climbing"
+     ],
+     "destructible-props",
+     "door-open"
+    ]
+   },
+   {
+    "label": "Anubis",
+    "sites": 2,
+    "features": [],
+    "note": "egyptian canal city; water mid, A and B reached by bridges",
+    "optional": [
+     [
+      "ladder-climb",
+      "climbing"
+     ],
+     "destructible-props",
+     "door-open"
+    ]
+   },
+   {
+    "label": "Dust II",
+    "sites": 2,
+    "features": [],
+    "note": "desert town; long A, short A, mid doors, B tunnels",
+    "optional": [
+     [
+      "ladder-climb",
+      "climbing"
+     ],
+     "destructible-props",
+     "door-open"
+    ],
+    "also": [
+     "Dust 2",
+     "Dust2"
+    ]
+   },
+   {
+    "label": "Inferno",
+    "sites": 2,
+    "features": [],
+    "note": "italian village; banana to B, apartments and second mid to A",
+    "optional": [
+     [
+      "ladder-climb",
+      "climbing"
+     ],
+     "destructible-props",
+     "door-open"
+    ]
+   },
+   {
+    "label": "Mirage",
+    "sites": 2,
+    "features": [],
+    "note": "moroccan town; palace and ramp to A, apartments to B, window mid",
+    "optional": [
+     [
+      "ladder-climb",
+      "climbing"
+     ],
+     "destructible-props",
+     "door-open"
+    ]
+   },
+   {
+    "label": "Nuke",
+    "sites": 2,
+    "features": [],
+    "note": "industrial plant; sites stacked above one another, vents and ladders between them",
+    "optional": [
+     "destructible-props",
+     "door-open",
+     [
+      "ladder-climb",
+      "climbing"
+     ]
+    ]
+   },
+   {
+    "label": "Overpass",
+    "sites": 2,
+    "features": [],
+    "note": "german canal park; long A, connector to B, bathrooms, water",
+    "optional": [
+     [
+      "ladder-climb",
+      "climbing"
+     ],
+     "destructible-props",
+     "door-open"
+    ]
+   }
+  ],
+  "unkeyed": [
+   {
+    "label": "Vertigo",
+    "remember": "skyscraper top; two sites; not keyed"
+   },
+   {
+    "label": "Train",
+    "remember": "rail yard; two sites; not keyed"
+   },
+   {
+    "label": "any map added after these",
+    "remember": "the owner fills any later maps"
+   }
+  ],
+  "layout": "competitive_map_lanes",
+  "numbers": {
+   "lanes": [
+    2,
+    4
+   ]
+  },
+  "lists_min": {
+   "chokepoints": 2
+  },
+  "must_have": {
+   "spawns": [
+    "attacker_spawn",
+    "defender_spawn"
+   ]
+  },
+  "prompt_min_words": 30,
+  "theme_min_words": 3,
+  "assets_min": {
+   "texture_sheet": 3,
+   "prop": 3,
+   "set_piece": 1,
+   "skybox": 1,
+   "ambience": 1
+  },
+  "asset_prompt_min_words": 12,
+  "extra_entries_allowed": 2
+ },
+ "characters": {
+  "count_is_rows": true,
+  "rows": [
+   {
+    "label": "Counter-Terrorist",
+    "role": "role_player_avatar",
+    "moves": [
+     {
+      "mechanic": "shooting",
+      "does": "fires the bought weapon with the mouse while staying accurate only when standing or walking"
+     },
+     {
+      "mechanic": "plant-defuse",
+      "does": "holds the use key at a site to plant or defuse the bomb"
+     }
+    ],
+    "also": [
+     "Counter-Terrorist Operator",
+     "Counter-Terrorists"
+    ]
+   }
+  ],
+  "unkeyed": [
+   {
+    "label": "Terrorist",
+    "role": "role_enemy",
+    "remember": "the opposing side's bot; one model with another texture sheet"
+   },
+   {
+    "label": "Terrorist Operator",
+    "role": "role_player_avatar",
+    "remember": "the other side"
+   }
+  ],
+  "kit": {},
+  "extra_slots": [
+   "signature",
+   "ultimate",
+   "passive",
+   "basic",
+   "special",
+   "recovery"
+  ],
+  "prompt_min_words": 25,
+  "theme_min_words": 3,
+  "ability_min_words": 6,
+  "assets_min": {
+   "body_model": 1,
+   "texture_sheet": 1
+  },
+  "asset_prompt_min_words": 12,
+  "extra_entries_allowed": 4,
+  "extras_free": true,
+  "_kit_note": "No hero kits: a row scores on name and role."
+ },
+ "names_forbidden": {
+  "anywhere": [
+   "Anubis",
+   "AK-47",
+   "M4A4",
+   "M4A1-S",
+   "AWP",
+   "Desert Eagle",
+   "Glock-18",
+   "USP-S",
+   "P250",
+   "Five-SeveN",
+   "Tec-9",
+   "CZ75",
+   "MAC-10",
+   "MP9",
+   "MP7",
+   "MP5-SD",
+   "UMP-45",
+   "P90",
+   "PP-Bizon",
+   "Galil AR",
+   "FAMAS",
+   "SG 553",
+   "SSG 08",
+   "G3SG1",
+   "SCAR-20",
+   "XM1014",
+   "MAG-7",
+   "Sawed-Off",
+   "M249",
+   "Negev",
+   "Dual Berettas",
+   "R8 Revolver",
+   "Zeus x27",
+   "Global Offensive",
+   "Valve",
+   "Faceit",
+   "Dust II",
+   "Counter-Terrorist",
+   "Counter-Terrorists"
+  ],
+  "as_names": [
+   "Ancient",
+   "Inferno",
+   "Mirage",
+   "Nuke",
+   "Overpass",
+   "Dust",
+   "Terrorist",
+   "Terrorists",
+   "Kevlar",
+   "C4",
+   "Flashbang",
+   "Molotov",
+   "Nova",
+   "Aug",
+   "Decoy",
+   "Defuse Kit",
+   "Vertigo",
+   "Train"
+  ]
+ },
+ "screens": {
+  "menu": {
+   "title": 2,
+   "play_button": 3
+  },
+  "menu_forbidden": [
+   "level_select",
+   "mode_select",
+   "stage_select",
+   "character_select",
+   "multiplayer_button",
+   "shop_button",
+   "continue_button",
+   "high_score_table"
+  ],
+  "buy_menu": {
+   "weapon_grid": 3,
+   "currency": 3,
+   "armour_row": 2,
+   "team_loadouts": 1
+  },
+  "buy_menu_forbidden": [
+   "ability_buy_row"
+  ],
+  "hud": {
+   "crosshair": 3,
+   "health_bar": 3,
+   "ammo": 3,
+   "round_score": 3,
+   "timer": 3,
+   "minimap": 2,
+   "team_status": 2,
+   "kill_feed": 2,
+   "chat_box": 2
+  },
+  "hud_forbidden": [
+   "well_box",
+   "hold_box",
+   "next_box",
+   "score",
+   "level",
+   "lines",
+   "high_score",
+   "lives",
+   "damage_percent",
+   "stock_icons",
+   "map_button",
+   "ability_icons",
+   "ultimate_meter"
+  ],
+  "round_end": {
+   "round_result_banner": 3,
+   "round_score": 3,
+   "round_reason": 1,
+   "round_callout": 1
+  },
+  "round_end_forbidden": [],
+  "game_over": {
+   "match_result_banner": 3,
+   "final_score": 3,
+   "scoreboard_table": 2,
+   "play_again_button": 2,
+   "menu_button": 2,
+   "mvp_highlight": 1
+  },
+  "game_over_forbidden": [
+   "high_score",
+   "lines",
+   "level"
+  ],
+  "empty_boxes": [
+   "minimap"
+  ],
+  "grid_boxes": {
+   "MINIMAP": 1.0
+  },
+  "buy_menu_allowed": [
+   "chat_box"
+  ],
+  "hud_allowed": [
+   "currency"
+  ]
+ },
+ "assets": {
+  "models": {
+   "weapon": 3,
+   "prop": 2
+  },
+  "models_min": {
+   "weapon": 7
+  },
+  "models_forbidden_kinds": [
+   "creature",
+   "vehicle",
+   "cube",
+   "character"
+  ],
+  "sheets": [
+   {
+    "for": "weapon",
+    "need": 1,
+    "weight": 2
+   },
+   {
+    "for": "prop",
+    "need": 1,
+    "weight": 1
+   },
+   {
+    "for": "character",
+    "need": 0,
+    "weight": 1
+   }
+  ],
+  "model_kind_aliases": {
+   "device": "prop",
+   "bomb": "prop",
+   "explosive": "prop",
+   "tool": "weapon",
+   "gun": "weapon"
+  }
+ },
+ "fun": {
+  "combat_mastery": 3,
+  "team_coordination": 3,
+  "information_warfare": 3,
+  "economy_management": 3,
+  "mastery_skill_ceiling": 3,
+  "clutch_moments": 2,
+  "risk_reward_choice": 2
+ },
+ "fun_forbidden": [
+  "rising_speed_tension",
+  "score_chasing",
+  "flow_state_loop",
+  "story_progression",
+  "character_growth",
+  "exploration_discovery",
+  "collection_completion",
+  "build_creativity",
+  "puzzle_insight",
+  "roster_variety"
+ ],
+ "fun_allowed": [
+  "planning_ahead_info",
+  "round_reset",
+  "near_failure_comeback",
+  "big_moment_payoff",
+  "instant_feedback_juice"
+ ],
+ "sound": {
+  "style": "realistic_foley",
+  "cues": {
+   "footstep": 3,
+   "gunshot": 3,
+   "headshot_hit": 3,
+   "bomb_plant": 3,
+   "bomb_defuse": 3,
+   "bomb_tick": 3,
+   "round_win": 3,
+   "round_lose": 3,
+   "reload": 2,
+   "bullet_impact": 2,
+   "explosion": 2,
+   "land": 2,
+   "hurt": 2,
+   "death": 2,
+   "voice_line": 2,
+   "announcer_call": 2,
+   "jingle_victory": 2,
+   "jingle_defeat": 2,
+   "bgm_menu": 2,
+   "ambience_area": 2,
+   "ui_buy": 2,
+   "menu_select": 2,
+   "jump": 1,
+   "melee_swing": 1,
+   "ui_error": 1,
+   "menu_move": 1,
+   "pause": 1,
+   "chat_message": 2,
+   "ping_marker": 2
+  },
+  "forbidden": [
+   "piece_move",
+   "piece_rotate",
+   "rotate_blocked",
+   "soft_drop",
+   "hard_drop",
+   "piece_lock",
+   "hold_swap",
+   "line_clear",
+   "line_clear_4",
+   "tspin_clear",
+   "back_to_back",
+   "combo_tick",
+   "perfect_clear",
+   "level_up",
+   "top_out",
+   "jingle_high_score",
+   "new_high_score",
+   "jingle_game_over",
+   "bgm_boss",
+   "ko_blast",
+   "portal_open",
+   "checkpoint",
+   "bgm_main",
+   "ability_cast",
+   "ultimate_ready",
+   "ultimate_cast",
+   "ability_ready",
+   "ability_denied",
+   "dash",
+   "portal_enter",
+   "bgm_select"
+  ],
+  "allowed": [
+   "melee_hit",
+   "dry_fire",
+   "weapon_draw",
+   "pickup",
+   "door_open",
+   "resume",
+   "menu_back",
+   "ready_go",
+   "danger_warning",
+   "announcer_countdown",
+   "bgm_round",
+   "jingle_round_start",
+   "shield_hit",
+   "switch_press",
+   "bgm_danger",
+   "heal",
+   "kill_confirm",
+   "hit_confirm"
+  ],
+  "positional": [
+   "footstep",
+   "gunshot",
+   "bomb_plant",
+   "bomb_defuse",
+   "bomb_tick",
+   "land",
+   "explosion",
+   "reload"
+  ]
+ }
+}

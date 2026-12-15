@@ -1,0 +1,186 @@
+{
+ "key": "super_mario_galaxy",
+ "title": "Sector: 3 small bodies joined by launch arcs to a single star; hub with dome doors; 41 more sectors",
+ "archetype": "bodies",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HUB START",
+   "rect": [
+    0,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BODY 1",
+   "rect": [
+    16,
+    0,
+    16,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LAUNCH ARC",
+   "rect": [
+    32,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BODY 2",
+   "rect": [
+    40,
+    0,
+    16,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BODY 3",
+   "rect": [
+    40,
+    14,
+    16,
+    14
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    32,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    55,
+    14
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    7,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    23,
+    7
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    47,
+    7
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "boss",
+   "at": [
+    47,
+    21
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    49,
+    21
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [],
+ "notes": []
+}

@@ -1,0 +1,206 @@
+{
+ "key": "subway_surfers",
+ "title": "One endless track in chunks of 20-40 m: barrier rows, ramps, coin arcs; 30 chunks",
+ "archetype": "endless_track",
+ "grid": 2,
+ "speed": 12.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CHUNK START",
+   "rect": [
+    0,
+    0,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BARRIER ROW",
+   "rect": [
+    20,
+    0,
+    28,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TRAIN CORRIDOR",
+   "rect": [
+    48,
+    0,
+    36,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RAMP CHUNK",
+   "rect": [
+    84,
+    0,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COIN ARC",
+   "rect": [
+    108,
+    0,
+    28,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BARRIER ROW 2",
+   "rect": [
+    108,
+    12,
+    32,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    48,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    84,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    108,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    135,
+    12
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    9,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    33,
+    6
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    65,
+    6
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    95,
+    6
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    121,
+    6
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    123,
+    18
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    125,
+    18
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "optional": [],
+ "notes": []
+}

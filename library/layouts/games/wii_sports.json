@@ -1,0 +1,82 @@
+{
+ "key": "wii_sports",
+ "title": "First arena: a lawn with a net, one flat space from a fixed camera (five arenas, one per sport)",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "LAWN WITH NET",
+   "rect": [
+    0,
+    0,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "BENCH",
+   "rect": [
+    20,
+    0,
+    6,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    20,
+    6
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    10,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    10,
+    6
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    24,
+    7
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1"
+ ]
+}

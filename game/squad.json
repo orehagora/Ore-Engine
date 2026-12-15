@@ -1,0 +1,20 @@
+{
+	"_about": "Base squad_companions_and_revive (engine/game/squad.cpp): the numbers a record's \"squad\" merges over (objects merge, the rest replaces), and the achievements a game with a squad gains (\"needs\": \"heals\" only when an ally heals).",
+	"defaults": {
+		"allies": [{"kind": "wolf", "name": "REX"}],
+		"follow": 3.5,
+		"guard": 10,
+		"leash": 16,
+		"speed": 1.3,
+		"attack_range": 25,
+		"offsets": [[1.5, 0, 1.5], [-1.5, 0, 1.5], [0, 0, 2.2], [2.2, 0, 0], [-2.2, 0, 0]],
+		"fight": {"damage": 3, "every": 1.0, "reach": 1.8},
+		"heal": {"amount": 4, "every": 6, "below": 0.6, "reach": 4},
+		"downed": {"bleed": 25, "revive": 3, "reach": 1.8, "health": 0.3, "player": true, "allies": true}
+	},
+	"achievements": [
+		{"id": "back_on_your_feet", "name": "Back On Your Feet", "text": "Revive a downed teammate", "at": "/ev/revived", "n": 1, "plan": "revive a downed teammate"},
+		{"id": "squad_leader", "name": "Squad Leader", "text": "Give your squad three orders", "at": "/ev/squad_order", "n": 3, "plan": "give the squad orders"},
+		{"id": "patched_up", "name": "Patched Up", "text": "Be healed by a squad mate", "at": "/ev/healed", "n": 1, "plan": "stay near the healer when hurt", "needs": "heals"}
+	]
+}

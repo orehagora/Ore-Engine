@@ -1,0 +1,186 @@
+{
+ "key": "lemmings",
+ "title": "one level (12 in our version, 120 in the original)",
+ "archetype": "side_cut_level",
+ "grid": 2,
+ "speed": 2,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ENTRANCE CLIFF",
+   "rect": [
+    0,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "WALL AND PIT",
+   "rect": [
+    20,
+    0,
+    20,
+    20
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "water",
+   "label": "WATER GAP",
+   "rect": [
+    40,
+    0,
+    16,
+    20
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "STEEL STRIP",
+   "rect": [
+    36,
+    20,
+    20,
+    6
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TRAP ROOM",
+   "rect": [
+    20,
+    20,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "EXIT LOW",
+   "rect": [
+    4,
+    20,
+    16,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    55,
+    20
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    36,
+    21
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    20,
+    21
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    21,
+    1
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    41,
+    1
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    21,
+    21
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    5,
+    21
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "notes": [
+  "entrance high one side, exit low other",
+  "skills limited per level"
+ ],
+ "mechanics": []
+}

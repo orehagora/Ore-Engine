@@ -1,0 +1,13 @@
+{
+ "file": "engine/game/expect.cpp",
+ "lines": 146,
+ "summary": "Test infrastructure, not a mechanic: plays a record with the auto-player (time injected) and checks its \"expect\" block (goal reached, falls, stuck waits, achievements, plan words, min/max stats, within_s); also goal_time for fast vs human-paced runs and the --sim expect entry point.",
+ "atoms": [],
+ "overlaps": [],
+ "coupling": [
+  "view_of reads g.arena->stats / life, g.ach->tally, g.wins, g.falls, g.trav->falls, g.stuck_waits, g.discoveries, g.phys->bodies (broken), g.guns->carry / level, arena mobs' look.",
+  "Deletes user files levels.json and bot_memory.json before runs.",
+  "goal_time writes rec[\"bot\"] = {\"pace\": \"human\", \"seed\"} to switch on pace.h."
+ ],
+ "notes": "Record keys read: expect, expect.goal, expect.falls, expect.stuck, expect.achievements, expect.plans (alternatives split by '|'), expect.min, expect.max, expect.within_s, prompt, title; written: bot.pace, bot.seed. Default limit 300 s; plan sampled every 15 steps while in play. Run by --sim expect and from pieces_checks.cpp for every library record with the block."
+}

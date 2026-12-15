@@ -1,0 +1,261 @@
+{
+ "key": "minecraft",
+ "title": "minimum playable area: spawn meadow, forest, first cave and shelter spot (endless world, 3 realms)",
+ "archetype": "open_world",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SPAWN MEADOW",
+   "rect": [
+    0,
+    0,
+    40,
+    30
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FOREST TREES",
+   "rect": [
+    40,
+    0,
+    40,
+    30
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "FIRST SHELTER SPOT",
+   "rect": [
+    80,
+    0,
+    12,
+    30
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "STONE HILLSIDE",
+   "rect": [
+    62,
+    30,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "FIRST CAVE",
+   "rect": [
+    38,
+    30,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "IRON VEIN ROOM",
+   "rect": [
+    24,
+    30,
+    14,
+    24
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "DEEP CAVE LAVA",
+   "rect": [
+    24,
+    54,
+    20,
+    16
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    80,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    91,
+    30
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    62,
+    31
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    38,
+    31
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    25,
+    54
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    2,
+    2
+   ],
+   "count": 3
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    41,
+    1
+   ],
+   "count": 6
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    81,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    63,
+    31
+   ],
+   "count": 4
+  },
+  {
+   "kind": "key",
+   "at": [
+    64,
+    32
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    39,
+    31
+   ],
+   "count": 3
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    25,
+    31
+   ],
+   "count": 2
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    25,
+    55
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    26,
+    56
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "notes": [
+  "wood, stone tools, furnace, first shelter before night",
+  "no end, no gates but tools"
+ ],
+ "mechanics": []
+}

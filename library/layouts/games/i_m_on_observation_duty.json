@@ -1,0 +1,197 @@
+{
+ "key": "i_m_on_observation_duty",
+ "title": "one house of 6 rooms (night 1; a harder night 2)",
+ "archetype": "camera_rooms",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LIVING ROOM",
+   "rect": [
+    0,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "KITCHEN",
+   "rect": [
+    12,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "HALL",
+   "rect": [
+    22,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BEDROOM",
+   "rect": [
+    26,
+    10,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BATHROOM",
+   "rect": [
+    18,
+    10,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STAIRS",
+   "rect": [
+    10,
+    10,
+    8,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    12,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    22,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    35,
+    10
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    26,
+    11
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    18,
+    11
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    2,
+    2
+   ],
+   "count": 10
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    13,
+    1
+   ],
+   "count": 8
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    27,
+    11
+   ],
+   "count": 8
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    19,
+    11
+   ],
+   "count": 6
+  },
+  {
+   "kind": "goal",
+   "at": [
+    11,
+    11
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "notes": [
+  "one fixed camera per room",
+  "quiet start, rising anomaly rate, dawn"
+ ],
+ "mechanics": []
+}

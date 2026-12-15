@@ -1,0 +1,274 @@
+{
+ "key": "heroes_of_might_and_magic_iii",
+ "title": "one small map 36x36 cells (2 players, 2 towns, 6 mines, 10 stacks)",
+ "archetype": "adventure_map",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OWN TOWN CORNER",
+   "rect": [
+    0,
+    0,
+    24,
+    24
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MINE FIELD A",
+   "rect": [
+    24,
+    0,
+    24,
+    24
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "GUARDED PASS",
+   "rect": [
+    48,
+    0,
+    16,
+    24
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MIDDLE GROUND",
+   "rect": [
+    34,
+    24,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MINE FIELD B",
+   "rect": [
+    10,
+    24,
+    24,
+    24
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "ENEMY PASS",
+   "rect": [
+    -6,
+    24,
+    16,
+    24
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RIVAL TOWN CORNER",
+   "rect": [
+    -6,
+    48,
+    24,
+    24
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    48,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    63,
+    24
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    34,
+    25
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    10,
+    25
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    -5,
+    48
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    25,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    35,
+    25
+   ],
+   "count": 3
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    11,
+    25
+   ],
+   "count": 2
+  },
+  {
+   "kind": "key",
+   "at": [
+    12,
+    26
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -5,
+    49
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "boss",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "boss",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "room": "r7",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "notes": [
+  "guards at key passes, 6 mines, 10 neutral stacks",
+  "1-3 hour game"
+ ],
+ "mechanics": []
+}

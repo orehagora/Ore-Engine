@@ -1,0 +1,251 @@
+{
+ "key": "ico",
+ "title": "one of 8 areas (castle with towers and bridges)",
+ "archetype": "tower_castle",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COURTYARD",
+   "rect": [
+    0,
+    0,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SWITCH ROOM",
+   "rect": [
+    20,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "BRIDGE",
+   "rect": [
+    30,
+    0,
+    20,
+    4
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "water",
+   "label": "CISTERN",
+   "rect": [
+    50,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TOWER BASE",
+   "rect": [
+    54,
+    14,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "SHORTCUT DOOR",
+   "rect": [
+    46,
+    14,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TOWER TOP",
+   "rect": [
+    36,
+    14,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "AREA EXIT",
+   "rect": [
+    24,
+    14,
+    12,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    30,
+    1
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    50,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    63,
+    14
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    54,
+    15
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    46,
+    15
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    36,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "key",
+   "at": [
+    21,
+    1
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    51,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    55,
+    15
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    37,
+    15
+   ],
+   "count": 1
+  },
+  {
+   "kind": "goal",
+   "at": [
+    25,
+    15
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "one way on per area",
+  "short shadow fight when left in open"
+ ],
+ "mechanics": []
+}

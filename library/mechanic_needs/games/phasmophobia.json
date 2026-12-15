@@ -1,0 +1,2309 @@
+{
+ "key": "phasmophobia",
+ "world": "other: one enclosed building per contract with a van outside",
+ "camera": [
+  "first person",
+  "screen"
+ ],
+ "unit": "contract",
+ "atoms": [
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "Eye-height view with no body shown, only the held item.",
+   "input": "",
+   "numbers": {
+    "eye height": "about 1.6 m"
+   },
+   "feedback": "held item in view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "The mouse turns the head freely.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "Walk at one steady speed.",
+   "input": "move keys",
+   "numbers": {
+    "speed": "about 1.6 m/s"
+   },
+   "feedback": "footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sprint",
+   "group": "movement",
+   "what": "Sprint for a short time, then must rest before sprinting again.",
+   "input": "hold sprint",
+   "numbers": {
+    "speed": "about 3 m/s",
+    "duration": "about 3 s"
+   },
+   "feedback": "breathing sound",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crouch",
+   "group": "movement",
+   "what": "Crouching moves slower and makes less noise.",
+   "input": "crouch key",
+   "numbers": {},
+   "feedback": "lower view",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "door-open",
+   "group": "interaction",
+   "what": "Every door opens and closes by hand and can be pushed part way.",
+   "input": "grab or use on door",
+   "numbers": {},
+   "feedback": "creak",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "light-switch-toggle",
+   "group": "interaction",
+   "what": "Every room has a switch that turns its ceiling light on or off.",
+   "input": "use on switch",
+   "numbers": {},
+   "feedback": "click, light",
+   "needs": [
+    "fuse-box-power"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fuse-box-power",
+   "group": "interaction",
+   "what": "A fuse box turns the building's power on or off; off means no electric light and some tools stop.",
+   "input": "use on fuse box",
+   "numbers": {},
+   "feedback": "building lights die or return",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hiding",
+   "group": "stealth",
+   "what": "Stepping into a closet or locker and shutting it hides the player from sight, though the ghost may check it.",
+   "input": "walk in, close door",
+   "numbers": {
+    "hiding spots per map": "3-8 (memory)"
+   },
+   "feedback": "dark view through slats",
+   "needs": [
+    "door-open"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hiding",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stairs-multi-floor",
+   "group": "world",
+   "what": "Buildings have one to three floors joined by stairs.",
+   "input": "",
+   "numbers": {
+    "floors": "1-3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hotbar",
+   "group": "inventory",
+   "what": "A few item slots are carried; cycling picks the one in hand.",
+   "input": "scroll or number keys",
+   "numbers": {
+    "slots": "3 (memory)"
+   },
+   "feedback": "slot row",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hotbar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-place-floor",
+   "group": "interaction",
+   "what": "A held item can be put down anywhere or on a tripod and keeps working.",
+   "input": "place key",
+   "numbers": {},
+   "feedback": "item stays",
+   "needs": [
+    "hotbar"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-throw-drop",
+   "group": "interaction",
+   "what": "A held item can be dropped or thrown.",
+   "input": "drop key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hotbar"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "van-base",
+   "group": "world",
+   "what": "A van outside the door is the safe base with the item rack, screens and the exit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "van interior",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "van-camera-wall",
+   "group": "ui-hud",
+   "what": "The van shows a wall of feeds from head cameras and placed cameras.",
+   "input": "look at screens",
+   "numbers": {},
+   "feedback": "video feeds",
+   "needs": [
+    "van-base"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sanity-team-monitor",
+   "group": "ui-hud",
+   "what": "A van screen shows each player's sanity as a percent.",
+   "input": "",
+   "numbers": {},
+   "feedback": "percent list",
+   "needs": [
+    "sanity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "van-leave-ends-contract",
+   "group": "match-rules",
+   "what": "Pulling the van lever ends the contract and goes to results.",
+   "input": "use lever",
+   "numbers": {},
+   "feedback": "truck drives off",
+   "needs": [
+    "van-base"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-player-weapon",
+   "group": "combat-melee",
+   "what": "The player has no weapon; defence is only hiding, doors, line of sight and protective items.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-emf-reader",
+   "group": "weapons",
+   "what": "A meter shows magnetic levels 1 to 5 near ghost activity; level 5 is a sign.",
+   "input": "hold and switch on",
+   "numbers": {
+    "levels": "1-5",
+    "tiers": "3"
+   },
+   "feedback": "lights and beeps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-spirit-box",
+   "group": "weapons",
+   "what": "A radio that, in the dark in the ghost room, may answer a spoken question.",
+   "input": "switch on, ask question",
+   "numbers": {
+    "range": "3/4/5 m by tier"
+   },
+   "feedback": "static and a voice reply",
+   "needs": [
+    "ghost-favourite-room"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-uv-light",
+   "group": "weapons",
+   "what": "Ultraviolet light shows hand prints and footprints the ghost left.",
+   "input": "switch on, aim",
+   "numbers": {},
+   "feedback": "glowing prints",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-writing-book",
+   "group": "weapons",
+   "what": "A book placed in the ghost room may be written in by the ghost.",
+   "input": "place book",
+   "numbers": {},
+   "feedback": "scribbles appear",
+   "needs": [
+    "ghost-favourite-room"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-thermometer",
+   "group": "weapons",
+   "what": "Shows the temperature where aimed; under 0 degrees C is a sign.",
+   "input": "hold",
+   "numbers": {
+    "sign below": "0 C"
+   },
+   "feedback": "number readout",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-dots-projector",
+   "group": "weapons",
+   "what": "Projects green dots in which a ghost silhouette may briefly walk.",
+   "input": "place",
+   "numbers": {
+    "silhouette length": "up to 6 s"
+   },
+   "feedback": "silhouette",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-video-camera-orbs",
+   "group": "weapons",
+   "what": "A night-vision camera can show small floating orbs in the ghost room.",
+   "input": "hold or place on tripod",
+   "numbers": {},
+   "feedback": "orbs on screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-photo-camera",
+   "group": "weapons",
+   "what": "Takes photos of signs, the ghost and odd objects for money.",
+   "input": "click",
+   "numbers": {
+    "photos per contract": "up to 10 (memory)"
+   },
+   "feedback": "flash, photo count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-motion-sensor",
+   "group": "weapons",
+   "what": "A wall-mounted sensor lights when something walks past and shows on the van map.",
+   "input": "place on wall",
+   "numbers": {},
+   "feedback": "light, map blip",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-parabolic-mic",
+   "group": "weapons",
+   "what": "A microphone picks up distant sounds and shows their level.",
+   "input": "aim",
+   "numbers": {},
+   "feedback": "sound level readout",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-head-camera",
+   "group": "weapons",
+   "what": "A worn camera sends the wearer's view to the van screens.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "van feed",
+   "needs": [
+    "van-camera-wall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tool-glow-stick",
+   "group": "weapons",
+   "what": "A cheap light that also reveals ultraviolet prints.",
+   "input": "crack",
+   "numbers": {},
+   "feedback": "green glow",
+   "needs": [
+    "tool-uv-light"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tool-firelight",
+   "group": "weapons",
+   "what": "A candle or lighter gives light that slows sanity drain and can be blown out by the ghost.",
+   "input": "light",
+   "numbers": {},
+   "feedback": "flame",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "flashlight-toggle",
+   "group": "weapons",
+   "what": "A torch lights a cone in front and flickers when the ghost is near.",
+   "input": "toggle key",
+   "numbers": {},
+   "feedback": "light cone",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-tiers",
+   "group": "progression",
+   "what": "Every tool has three tiers with better range, time or effect, unlocked by rank and bought once.",
+   "input": "buy in van shop",
+   "numbers": {
+    "tiers": "3"
+   },
+   "feedback": "tier icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "tool-tiers",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crucifix-prevent-hunt",
+   "group": "abilities",
+   "what": "A crucifix on the floor stops a hunt from starting within its range and uses a charge.",
+   "input": "place",
+   "numbers": {
+    "range": "about 3 m",
+    "charges": "2"
+   },
+   "feedback": "crucifix burns",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "smudge-cleanse",
+   "group": "abilities",
+   "what": "Burning a smudge stick near the ghost stops it hunting for a while, and during a hunt makes it lose you.",
+   "input": "light and wave",
+   "numbers": {
+    "no hunt": "about 90 s"
+   },
+   "feedback": "smoke",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "salt-line-footprints",
+   "group": "abilities",
+   "what": "Salt on the floor shows ghost footprints when stepped in.",
+   "input": "place salt",
+   "numbers": {
+    "step limit": "once per 10 s"
+   },
+   "feedback": "footprints",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sanity-pills",
+   "group": "pickups",
+   "what": "Pills restore a share of sanity.",
+   "input": "use",
+   "numbers": {
+    "restore": "40% at easiest, 20% at hardest"
+   },
+   "feedback": "sanity rises",
+   "needs": [
+    "sanity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sanity",
+   "group": "health",
+   "what": "Each player has sanity from 100 percent that drains in darkness and near ghost events.",
+   "input": "",
+   "numbers": {
+    "start": "100%",
+    "drain scale": "1.0x to 2.0x by difficulty",
+    "solo": "half"
+   },
+   "feedback": "van monitor, blurred view at low",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sanity",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sanity-light-slows-drain",
+   "group": "health",
+   "what": "Standing in a lit room or near a flame slows the sanity drain.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "sanity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sanity-event-loss",
+   "group": "health",
+   "what": "Ghost events and touching the ghost remove a chunk of sanity.",
+   "input": "",
+   "numbers": {
+    "touch": "10%"
+   },
+   "feedback": "",
+   "needs": [
+    "sanity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "setup-phase-grace",
+   "group": "time",
+   "what": "At the start there is a no-hunt grace period and sanity cannot fall below half during it.",
+   "input": "",
+   "numbers": {
+    "grace": "5 min easiest, 2 min next, 0 above"
+   },
+   "feedback": "",
+   "needs": [
+    "sanity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-hidden-type",
+   "group": "puzzles",
+   "what": "One ghost of one hidden kind haunts the building; the job is to find which.",
+   "input": "",
+   "numbers": {
+    "kinds": "30"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-favourite-room",
+   "group": "puzzles",
+   "what": "The ghost has one favourite room chosen at random where signs appear.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ghost-hidden-type"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "evidence-three-signs",
+   "group": "puzzles",
+   "what": "Each ghost kind shows three of seven sign kinds; fewer are shown on hard settings.",
+   "input": "",
+   "numbers": {
+    "signs": "7 kinds",
+    "shown": "3/2/1/0 by difficulty"
+   },
+   "feedback": "",
+   "needs": [
+    "ghost-hidden-type"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "journal-evidence-tick",
+   "group": "ui-menus",
+   "what": "A journal lets the player tick seen signs, cross out ruled ones and filters the list of possible kinds.",
+   "input": "open journal",
+   "numbers": {},
+   "feedback": "ghost list narrows",
+   "needs": [
+    "evidence-three-signs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "journal-pick-ghost",
+   "group": "match-rules",
+   "what": "The kind picked in the journal when leaving decides if the main job is paid.",
+   "input": "pick kind",
+   "numbers": {},
+   "feedback": "correct or wrong on results",
+   "needs": [
+    "journal-evidence-tick"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stalker",
+   "group": "enemies",
+   "what": "When average team sanity drops under the ghost's threshold and its cooldown is over, it may start a hunt.",
+   "input": "",
+   "numbers": {
+    "threshold": "usually 50%",
+    "cooldown": "25 s"
+   },
+   "feedback": "lights flicker",
+   "needs": [
+    "sanity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stalker",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hunt-lock-exits",
+   "group": "enemies",
+   "what": "During a hunt the exit doors lock and electronics flicker.",
+   "input": "",
+   "numbers": {},
+   "feedback": "door rattle, flicker",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hunt-grace-start",
+   "group": "enemies",
+   "what": "The ghost appears and waits a short grace before moving in a hunt.",
+   "input": "",
+   "numbers": {
+    "grace": "5 s to 2 s by difficulty"
+   },
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hunt-seek-sight",
+   "group": "enemies",
+   "what": "A hunting ghost chases anyone it can see in line of sight and speeds up the longer it sees them.",
+   "input": "",
+   "numbers": {
+    "speed": "1.7 m/s",
+    "boost": "to 1.65x after about 13 s sight",
+    "sight": "75 m"
+   },
+   "feedback": "ghost visible, footsteps",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hunt-hear-voice",
+   "group": "enemies",
+   "what": "A hunting ghost hears voices and switched-on electronics near it and goes to them.",
+   "input": "",
+   "numbers": {
+    "voice": "9 m",
+    "electronics": "7.5 m same floor"
+   },
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hunt-check-hiding",
+   "group": "enemies",
+   "what": "A hunting ghost may stop at a closed hiding spot and check it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "door shakes",
+   "needs": [
+    "stalker",
+    "hiding"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hunt-end-timer",
+   "group": "enemies",
+   "what": "A hunt ends after a time based on map size, or if all players are lost.",
+   "input": "",
+   "numbers": {
+    "length": "unknown"
+   },
+   "feedback": "lights return",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hunt-roam-random",
+   "group": "enemies",
+   "what": "With no target, a hunting ghost roams to random rooms.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "one-hit-death-touch",
+   "group": "damage",
+   "what": "A hunting ghost that reaches a player kills them at once.",
+   "input": "",
+   "numbers": {
+    "reach": "about 1.5 m"
+   },
+   "feedback": "death scream, fall",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-team-sanity-loss",
+   "group": "health",
+   "what": "When a player dies the living lose sanity.",
+   "input": "",
+   "numbers": {
+    "loss": "15%"
+   },
+   "feedback": "",
+   "needs": [
+    "sanity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spectator-camera",
+   "group": "meta",
+   "what": "A dead player keeps walking as an invisible spirit that only the dead can hear.",
+   "input": "",
+   "numbers": {},
+   "feedback": "grey view",
+   "needs": [
+    "one-hit-death-touch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "spectator-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-roam-interact",
+   "group": "enemies",
+   "what": "Outside hunts the ghost throws or slides objects, opens or slams doors and flips switches.",
+   "input": "",
+   "numbers": {},
+   "feedback": "noise, moved props",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-event-appear",
+   "group": "enemies",
+   "what": "The ghost sometimes shows itself, sings, walks up to a player or makes a mist; no events in a hunt.",
+   "input": "",
+   "numbers": {
+    "length": "3-16 s"
+   },
+   "feedback": "figure, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-answer-voice",
+   "group": "enemies",
+   "what": "Saying certain words near the ghost can make it answer or act.",
+   "input": "key press for a stock line",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-breaker-trip",
+   "group": "enemies",
+   "what": "The ghost can switch the fuse box off.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lights die",
+   "needs": [
+    "fuse-box-power"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "jump-scares",
+   "group": "audio-feedback",
+   "what": "Sudden noises and appearances unsettle the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sting sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "jump-scares",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-kind-baseline",
+   "group": "enemies",
+   "what": "Baseline kind: shows magnetic, radio and writing signs; smudge holds it off longer.",
+   "input": "",
+   "numbers": {
+    "no hunt after smudge": "180 s"
+   },
+   "feedback": "",
+   "needs": [
+    "ghost-hidden-type"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-ignore-salt",
+   "group": "enemies",
+   "what": "A kind never leaves salt prints and can drift straight to a player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "salt-line-footprints"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-photo-vanish",
+   "group": "enemies",
+   "what": "A kind drains sanity when looked at and vanishes when photographed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tool-photo-camera"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-multi-throw",
+   "group": "enemies",
+   "what": "A kind throws several objects at once, each costing sanity.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ghost-roam-interact"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-single-target",
+   "group": "enemies",
+   "what": "A kind picks one player and uses only that player's sanity for hunting.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-fast-far-power-on",
+   "group": "enemies",
+   "what": "A kind moves faster when far from its target while the power is on.",
+   "input": "",
+   "numbers": {
+    "speed": "2.5 m/s"
+   },
+   "feedback": "",
+   "needs": [
+    "fuse-box-power"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-dark-threshold",
+   "group": "enemies",
+   "what": "A kind hunts earlier in darkness and later in light, and breaks lights.",
+   "input": "",
+   "numbers": {
+    "threshold": "60% dark, 40% lit"
+   },
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-slow-then-sprint",
+   "group": "enemies",
+   "what": "A kind walks slowly until it detects someone, then sprints.",
+   "input": "",
+   "numbers": {
+    "speed": "1.0 m/s then 3.0 m/s"
+   },
+   "feedback": "",
+   "needs": [
+    "hunt-seek-sight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-shy",
+   "group": "enemies",
+   "what": "A kind hunts only at low sanity and never while a player is in its room.",
+   "input": "",
+   "numbers": {
+    "threshold": "35%"
+   },
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-aggressive",
+   "group": "enemies",
+   "what": "A kind hunts at higher sanity, sometimes with no cause, and recovers sooner.",
+   "input": "",
+   "numbers": {
+    "threshold": "70%",
+    "cooldown": "20 s",
+    "smudge": "60 s"
+   },
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-door-drain",
+   "group": "enemies",
+   "what": "A kind shuts doors and drains the sanity of those nearby.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ghost-roam-interact"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-very-active",
+   "group": "enemies",
+   "what": "A kind shows itself often and touching it costs double sanity.",
+   "input": "",
+   "numbers": {
+    "touch": "20%"
+   },
+   "feedback": "",
+   "needs": [
+    "ghost-event-appear"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-voice-trigger",
+   "group": "enemies",
+   "what": "A kind hunts earlier when people talk near it, and hears only close by.",
+   "input": "",
+   "numbers": {
+    "threshold": "80% with voices",
+    "hearing": "2.5 m"
+   },
+   "feedback": "",
+   "needs": [
+    "hunt-hear-voice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-cold-speed",
+   "group": "enemies",
+   "what": "A kind moves faster in colder rooms.",
+   "input": "",
+   "numbers": {
+    "speed": "1.4-2.7 m/s"
+   },
+   "feedback": "",
+   "needs": [
+    "hunt-seek-sight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-camera-only-sign",
+   "group": "enemies",
+   "what": "A kind shows its silhouette sign only on camera with nobody in the room, and stays near home.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tool-dots-projector"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-quiet-steps",
+   "group": "enemies",
+   "what": "A kind's hunt footsteps can only be heard up close.",
+   "input": "",
+   "numbers": {
+    "heard within": "12 m"
+   },
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-flame-hunt",
+   "group": "enemies",
+   "what": "A kind blows out flames, and every third flame blown starts a hunt.",
+   "input": "",
+   "numbers": {
+    "threshold": "60%, 40% near flame"
+   },
+   "feedback": "",
+   "needs": [
+    "tool-firelight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-two-places",
+   "group": "enemies",
+   "what": "A kind acts from two places and varies speed each hunt.",
+   "input": "",
+   "numbers": {
+    "speed": "1.5 or 1.9 m/s"
+   },
+   "feedback": "",
+   "needs": [
+    "ghost-roam-interact"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-electric-speed",
+   "group": "enemies",
+   "what": "A kind moves faster and hunts earlier near live electronics.",
+   "input": "",
+   "numbers": {
+    "speed": "2.5 m/s",
+    "threshold": "65%"
+   },
+   "feedback": "",
+   "needs": [
+    "hunt-seek-sight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-shapeshift",
+   "group": "enemies",
+   "what": "A kind changes its look mid-hunt and sometimes leaves no print.",
+   "input": "",
+   "numbers": {
+    "print chance": "75%"
+   },
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-mimic",
+   "group": "enemies",
+   "what": "A kind copies another kind's traits, switches between them, and always shows false orbs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ghost-hidden-type"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-curse-speed",
+   "group": "enemies",
+   "what": "A kind curses players, doubling their drain, and speeds up at low sanity.",
+   "input": "",
+   "numbers": {
+    "speed": "1.5-3.7 m/s"
+   },
+   "feedback": "",
+   "needs": [
+    "sanity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-always-finds",
+   "group": "enemies",
+   "what": "A kind always knows where everyone is; fast far away, very slow up close.",
+   "input": "",
+   "numbers": {
+    "speed": "3.0 m/s far, 0.4 m/s close",
+    "threshold": "40%"
+   },
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-ages",
+   "group": "enemies",
+   "what": "A kind starts fast and eager and slows and calms with time spent near players.",
+   "input": "",
+   "numbers": {
+    "value": "from 75% and 2.75 m/s to 15% and 1.0 m/s"
+   },
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-no-locker-kill",
+   "group": "enemies",
+   "what": "A kind cannot kill a player hidden in a locker.",
+   "input": "",
+   "numbers": {
+    "speed": "1.53-2.53 m/s"
+   },
+   "feedback": "",
+   "needs": [
+    "hiding"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-motion-threshold",
+   "group": "enemies",
+   "what": "A kind's hunt threshold depends on whether nearby players are moving.",
+   "input": "",
+   "numbers": {
+    "still": "45%",
+    "moving": "65%"
+   },
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-props-moved-slow",
+   "group": "enemies",
+   "what": "A kind slows down as players move props, resetting each hunt.",
+   "input": "",
+   "numbers": {
+    "speed": "3.0 to 0.4 m/s"
+   },
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-mood-states",
+   "group": "enemies",
+   "what": "A kind becomes enraged or weakened when protective items are used on it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "crucifix-prevent-hunt"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-sound-hunter",
+   "group": "enemies",
+   "what": "A kind hunts by sound, hearing footsteps by gait.",
+   "input": "",
+   "numbers": {
+    "crouch": "10 m",
+    "walk": "15 m",
+    "sprint": "30 m"
+   },
+   "feedback": "",
+   "needs": [
+    "hunt-hear-voice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-trait-calm-aggro-cycle",
+   "group": "enemies",
+   "what": "A kind flips between calm and aggressive about every minute.",
+   "input": "",
+   "numbers": {
+    "calm": "10%",
+    "aggressive": "65%"
+   },
+   "feedback": "",
+   "needs": [
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cursed-item-use",
+   "group": "interaction",
+   "what": "One cursed object per map gives a strong effect at a sanity cost and may start a hunt.",
+   "input": "use object",
+   "numbers": {
+    "per map": "1"
+   },
+   "feedback": "effect, sanity drop",
+   "needs": [
+    "sanity",
+    "stalker"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cursed-mirror-view",
+   "group": "interaction",
+   "what": "A mirror shows the ghost room while draining sanity fast.",
+   "input": "hold up",
+   "numbers": {
+    "drain": "about 7.5%/s"
+   },
+   "feedback": "room view",
+   "needs": [
+    "cursed-item-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cursed-card-draw",
+   "group": "interaction",
+   "what": "A deck of cards each gives a random effect such as full or zero sanity or a hunt.",
+   "input": "draw",
+   "numbers": {},
+   "feedback": "card effect",
+   "needs": [
+    "cursed-item-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cursed-board-question",
+   "group": "interaction",
+   "what": "A board answers a question at a sanity cost.",
+   "input": "ask",
+   "numbers": {},
+   "feedback": "pointer moves",
+   "needs": [
+    "cursed-item-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cursed-circle-summon",
+   "group": "interaction",
+   "what": "Lighting candles in a circle costs sanity and summons the ghost there.",
+   "input": "light candles",
+   "numbers": {
+    "cost": "16% per candle"
+   },
+   "feedback": "ghost appears",
+   "needs": [
+    "cursed-item-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cursed-doll-pin",
+   "group": "interaction",
+   "what": "Pins in a doll each force a ghost action at a sanity cost.",
+   "input": "use",
+   "numbers": {
+    "pin": "5%",
+    "heart pin": "10%"
+   },
+   "feedback": "",
+   "needs": [
+    "cursed-item-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cursed-music-box",
+   "group": "interaction",
+   "what": "A music box lures the ghost and can trigger a hunt.",
+   "input": "wind",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [
+    "cursed-item-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cursed-wish",
+   "group": "interaction",
+   "what": "Granted wishes give a big effect each with a bad price.",
+   "input": "choose wish",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cursed-item-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "blood-moon-speed",
+   "group": "world",
+   "what": "Some contracts make the ghost faster.",
+   "input": "",
+   "numbers": {
+    "speed": "+15%"
+   },
+   "feedback": "red moon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weather",
+   "group": "world",
+   "what": "Rain, wind, fog and moon phase set a map's mood.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "weather",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "missions",
+   "group": "quests",
+   "what": "Each contract has one main job (name the ghost) and three optional jobs drawn from a pool.",
+   "input": "",
+   "numbers": {
+    "optional": "3"
+   },
+   "feedback": "whiteboard list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "optional-task-pool",
+   "group": "quests",
+   "what": "Optional jobs include photographing a sign, escaping a hunt, low team sanity, seeing an event, stopping a hunt with a crucifix and cleansing.",
+   "input": "",
+   "numbers": {
+    "pay": "25-30 each"
+   },
+   "feedback": "ticked list",
+   "needs": [
+    "missions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "media-capture-reward",
+   "group": "scoring",
+   "what": "Unique photos, videos and sounds are worth money; a full set counts as a perfect run.",
+   "input": "",
+   "numbers": {
+    "full set": "5 photos, 5 videos, 3 sounds"
+   },
+   "feedback": "media list",
+   "needs": [
+    "tool-photo-camera"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "contract-pay-by-size",
+   "group": "economy",
+   "what": "The main job pays more on bigger maps.",
+   "input": "",
+   "numbers": {
+    "small": "100",
+    "medium": "150",
+    "large": "200"
+   },
+   "feedback": "results money",
+   "needs": [
+    "missions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "Earned money buys tools and tiers in the van menu.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "shop list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "xp-levels",
+   "group": "progression",
+   "what": "XP raises a rank that unlocks tiers, maps and difficulties.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rank bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "prestige",
+   "group": "progression",
+   "what": "At top rank the player can reset rank for a badge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "prestige",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "Presets set sanity drain, grace, hunt grace, signs shown, start sanity and pay multipliers.",
+   "input": "menu",
+   "numbers": {
+    "presets": "5 plus custom"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-custom-rules",
+   "group": "ui-menus",
+   "what": "A custom setup sets ghost speed, weather, sign count, cursed items and start sanity.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "difficulty-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "results-screen",
+   "group": "ui-menus",
+   "what": "After the van leaves a screen shows correct ghost, jobs done, pay and XP.",
+   "input": "",
+   "numbers": {},
+   "feedback": "results",
+   "needs": [
+    "van-leave-ends-contract"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lobby-player-count",
+   "group": "ui-menus",
+   "what": "A lobby of up to four seats where the contract map and difficulty are chosen.",
+   "input": "menu",
+   "numbers": {
+    "seats": "4"
+   },
+   "feedback": "seats",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "co-op-bot",
+   "group": "allies",
+   "what": "Every other seat is an AI teammate.",
+   "input": "",
+   "numbers": {
+    "max": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "co-op-bot",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-van-operator",
+   "group": "allies",
+   "what": "One AI stays in the van, watches feeds and the sanity monitor and calls readings.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text lines",
+   "needs": [
+    "co-op-bot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-room-scout",
+   "group": "allies",
+   "what": "One AI walks the rooms, places sensors and salt, and reports readings.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text lines",
+   "needs": [
+    "co-op-bot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-evidence-taker",
+   "group": "allies",
+   "what": "One AI takes tools into the ghost room, asks questions on a timer and ticks signs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "co-op-bot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-hide-on-hunt",
+   "group": "allies",
+   "what": "At the first hunt sign AIs drop electronics and hide out of sight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "co-op-bot",
+    "hiding"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-panic-low-sanity",
+   "group": "allies",
+   "what": "Below a sanity level an AI may panic and run.",
+   "input": "",
+   "numbers": {
+    "panic below": "30%"
+   },
+   "feedback": "",
+   "needs": [
+    "co-op-bot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chat-key-lines",
+   "group": "dialogue",
+   "what": "Spoken lines are replaced by keys and typed lines; teammates reply in short templates.",
+   "input": "keys",
+   "numbers": {},
+   "feedback": "chat text",
+   "needs": [
+    "co-op-bot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-meta-progress",
+   "group": "save",
+   "what": "Money, rank and unlocks save to a profile; no mid-contract save.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "footstep-sounds",
+   "group": "audio-feedback",
+   "what": "Footsteps are heard by surface and by the ghost's gait during hunts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cosmetics-unlock",
+   "group": "meta",
+   "what": "Outfits and van looks are cosmetic unlocks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "first-person",
+  "mouse-look",
+  "walk",
+  "sprint",
+  "crouch",
+  "door-open",
+  "light-switch-toggle",
+  "fuse-box-power",
+  "hiding",
+  "stairs-multi-floor",
+  "hotbar",
+  "item-place-floor",
+  "item-throw-drop",
+  "van-base",
+  "van-camera-wall",
+  "sanity-team-monitor",
+  "van-leave-ends-contract",
+  "no-player-weapon",
+  "tool-emf-reader",
+  "tool-spirit-box",
+  "tool-uv-light",
+  "tool-writing-book",
+  "tool-thermometer",
+  "tool-dots-projector",
+  "tool-video-camera-orbs",
+  "tool-photo-camera",
+  "tool-motion-sensor",
+  "tool-parabolic-mic",
+  "tool-head-camera",
+  "tool-glow-stick",
+  "tool-firelight",
+  "flashlight-toggle",
+  "tool-tiers",
+  "crucifix-prevent-hunt",
+  "smudge-cleanse",
+  "salt-line-footprints",
+  "sanity-pills",
+  "sanity",
+  "sanity-light-slows-drain",
+  "sanity-event-loss",
+  "setup-phase-grace",
+  "ghost-hidden-type",
+  "ghost-favourite-room",
+  "evidence-three-signs",
+  "journal-evidence-tick",
+  "journal-pick-ghost",
+  "stalker",
+  "hunt-lock-exits",
+  "hunt-grace-start",
+  "hunt-seek-sight",
+  "hunt-hear-voice",
+  "hunt-check-hiding",
+  "hunt-end-timer",
+  "hunt-roam-random",
+  "one-hit-death-touch",
+  "death-team-sanity-loss",
+  "spectator-camera",
+  "ghost-roam-interact",
+  "ghost-event-appear",
+  "ghost-answer-voice",
+  "ghost-breaker-trip",
+  "jump-scares",
+  "ghost-kind-baseline",
+  "ghost-trait-ignore-salt",
+  "ghost-trait-photo-vanish",
+  "ghost-trait-multi-throw",
+  "ghost-trait-single-target",
+  "ghost-trait-fast-far-power-on",
+  "ghost-trait-dark-threshold",
+  "ghost-trait-slow-then-sprint",
+  "ghost-trait-shy",
+  "ghost-trait-aggressive",
+  "ghost-trait-door-drain",
+  "ghost-trait-very-active",
+  "ghost-trait-voice-trigger",
+  "ghost-trait-cold-speed",
+  "ghost-trait-camera-only-sign",
+  "ghost-trait-quiet-steps",
+  "ghost-trait-flame-hunt",
+  "ghost-trait-two-places",
+  "ghost-trait-electric-speed",
+  "ghost-trait-shapeshift",
+  "ghost-trait-mimic",
+  "ghost-trait-curse-speed",
+  "ghost-trait-always-finds",
+  "ghost-trait-ages",
+  "ghost-trait-no-locker-kill",
+  "ghost-trait-motion-threshold",
+  "ghost-trait-props-moved-slow",
+  "ghost-trait-mood-states",
+  "ghost-trait-sound-hunter",
+  "ghost-trait-calm-aggro-cycle",
+  "cursed-item-use",
+  "cursed-mirror-view",
+  "cursed-card-draw",
+  "cursed-board-question",
+  "cursed-circle-summon",
+  "cursed-doll-pin",
+  "cursed-music-box",
+  "cursed-wish",
+  "blood-moon-speed",
+  "weather",
+  "missions",
+  "optional-task-pool",
+  "media-capture-reward",
+  "contract-pay-by-size",
+  "shop-buy-with-currency",
+  "xp-levels",
+  "prestige",
+  "difficulty-select",
+  "difficulty-custom-rules",
+  "results-screen",
+  "lobby-player-count",
+  "co-op-bot",
+  "bot-van-operator",
+  "bot-room-scout",
+  "bot-evidence-taker",
+  "bot-hide-on-hunt",
+  "bot-panic-low-sanity",
+  "chat-key-lines",
+  "save-meta-progress",
+  "footstep-sounds",
+  "cosmetics-unlock"
+ ],
+ "not_sure": [
+  "Hunt length in seconds per map size is from memory",
+  "Sprint duration and rest are partly memory",
+  "Whether a wrong journal pick pays a reduced sum",
+  "Exact hotbar slot count (memory says 3)",
+  "Ghost-event cooldowns are unknown"
+ ]
+}

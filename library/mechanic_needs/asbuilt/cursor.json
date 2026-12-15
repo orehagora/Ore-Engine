@@ -1,0 +1,138 @@
+{
+ "file": "engine/game/cursor.cpp",
+ "lines": 427,
+ "summary": "A free mouse cursor over the 3D view with its own overhead/angled camera (pan by keys or edge, wheel zoom, Q/E turn, bounds), ray picking of ground/cell/thing/creature, hover, click and box selection, right-click orders queued for other bases, click-to-move with A*, and an auto-player hand on the mouse.",
+ "atoms": [
+  {
+   "id": "free-pan",
+   "what": "With no avatar under the keys, WASD/arrows pan the camera focus in picture directions at pan x dist/18 m/s, the pointer within 'edge' px of the picture's edge pans too, and the focus is clamped to 'bounds' and kept on the ground.",
+   "record_keys": ["cursor", "cursor.camera.pitch", "cursor.camera.yaw", "cursor.camera.dist", "cursor.camera.pan", "cursor.camera.edge", "cursor.camera.bounds", "cursor.camera.follow", "start"],
+   "data_files": [],
+   "functions": ["Cursor::setup", "Cursor::input", "steer", "Cursor::camera", "Cursor::proj"],
+   "hooks": {"build": "game.cpp:568 Cursor::setup", "step": "main.cpp:605 Cursor::input (every drawn frame, not the fixed step)", "draw": "main.cpp:569 camera() returns Cursor::camera", "save": "game.cpp:1627 / 1699 focus, yaw, pitch, dist"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "no", "side_view": "untested", "top_down": "yes", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g.fp (set false)", "g.keys raw scancodes W/A/S/D/arrows/shift", "g.gen.height", "g.rec start"],
+   "bot": "pans the focus straight toward its target until it is on screen",
+   "checked_by": ["cursor_checks.cpp: cursor: W pans the view 6 m forward in 0.5 s, the pointer at the picture's edge pans, ... the record's bounds hold the view; the body never moves", "cursor_checks.cpp: cursor: the camera from the record: pitch 90 looks straight down from 20 m, pitch 45 sits 10 m back and up"],
+   "hard_coded": ["pitch clamp 10..89.4 deg", "50 deg FOV, near 0.2, far 120", "picture 276 x 191 default", "pan speed scaled by dist/18"]
+  },
+  {
+   "id": "camera-zoom",
+   "what": "The mouse wheel scales the camera distance by zoom_step (1.15) per step, clamped to zoom [6, 60].",
+   "record_keys": ["cursor.camera.zoom", "cursor.camera.zoom_step"],
+   "data_files": [],
+   "functions": ["Cursor::wheel"],
+   "hooks": {"step": "main.cpp:470 Cursor::wheel"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "no", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": ["cursor_checks.cpp: cursor: ... the wheel zooms (x 1.15, held at 6..60 m)"],
+   "hard_coded": []
+  },
+  {
+   "id": "camera-rotate-keys",
+   "what": "turn_left / turn_right (Q / E) turn the camera's yaw at 'turn' (90) degrees a second unless camera.rotate is false.",
+   "record_keys": ["cursor.camera.rotate", "cursor.camera.turn", "keys"],
+   "data_files": [],
+   "functions": ["Cursor::input", "steer"],
+   "hooks": {"keys": "game.cpp:299-300 turn_left Q, turn_right E (while g.cursor)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "no", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g.held"],
+   "bot": "none",
+   "checked_by": ["cursor_checks.cpp: cursor: ... Q turns 90 degrees a second"],
+   "hard_coded": []
+  },
+  {
+   "id": "cursor-picking",
+   "what": "A ray through a pixel finds the nearest of: a placed model (thing, or creature if a wandering critter uses it), an arena creature, a solid box face, the endless ground sheet (marched then bisected) or the fixed level's floor plane, and returns its point and grid cell.",
+   "record_keys": ["cursor.grid", "cursor.grid_origin"],
+   "data_files": [],
+   "functions": ["Cursor::pick", "ray", "hit_world", "Cursor::screen", "Cursor::at", "Cursor::under"],
+   "hooks": {"step": "game.cpp:998 Cursor::tick (hover = pick under the pointer every step)"},
+   "modes": {"fixed_level": "yes", "endless_world": "yes", "block_world": "no", "first_person": "no", "third_person": "no", "side_view": "untested", "top_down": "yes", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g.level (solids, items)", "g.gen.chunks", "g.creatures", "g.arena->mobs.pick"],
+   "bot": "uses screen/pick for its own clicks",
+   "checked_by": ["cursor_checks.cpp: cursor: the middle pixel picks the ground point under it and its 2 m grid cell", "cursor_checks.cpp: cursor: a placed model is picked as a thing", "cursor_checks.cpp: cursor: a creature is picked by its box", "cursor_checks.cpp: cursor: in the endless world the ground sheet is picked where the ray meets it", "cursor_checks.cpp: cursor: one pick in the demo level takes at most N ms"],
+   "hard_coded": ["ground march 240 m / 160 steps, slope assumption 1 in 2, 10 bisections", "creature pick range 300 m", "thing wins within 0.05 m of the ground hit", "fixed level floor = start.y - 0.1"]
+  },
+  {
+   "id": "cursor-hover-label",
+   "what": "The pointer is drawn as a small arrow; the ground cell under it is outlined dotted in gold with its cell coordinates, a thing or creature shows its name.",
+   "record_keys": ["cursor.grid", "cursor.grid_origin"],
+   "data_files": [],
+   "functions": ["Cursor::draw"],
+   "hooks": {"draw": "hud.cpp:333 cursor_ui -> hud.cpp:1048 Cursor::draw"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "no", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": ["cursor_checks.cpp: cursor: the pointer over a creature hovers it", "cursor_checks.cpp: cursor_pic"],
+   "hard_coded": ["colours white/black/green/gold", "12 dots per cell edge"]
+  },
+  {
+   "id": "unit-selection",
+   "what": "A left click on a thing or creature selects it (shift adds), a click on bare ground clears; a drag over 4 px draws a box and selects everything inside whose kind is in 'select' (default creatures); dead creatures and unloaded things drop out; selected ones get corner marks.",
+   "record_keys": ["cursor.select"],
+   "data_files": [],
+   "functions": ["Cursor::tick", "choose", "in_box", "alive", "Cursor::selected", "Cursor::boxed", "Cursor::draw"],
+   "hooks": {"step": "game.cpp:998 Cursor::tick", "draw": "hud.cpp:1048 Cursor::draw", "events": "happened(\"select\", name)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "no", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g.arena->mobs.live", "g.creatures", "g.level.items / g.gen.chunks items"],
+   "bot": "drags a box round the nearest creature (else thing) not ordered last, checks it was selected",
+   "checked_by": ["cursor_checks.cpp: cursor: ... a click selects it; a click on bare ground clears the selection", "cursor_checks.cpp: cursor: a box-drag over the view selects every creature in it and no things", "cursor_checks.cpp: cursor: a creature that dies drops out of the selection"],
+   "hard_coded": ["4 px drag threshold", "box test at 0.5 m over the thing"]
+  },
+  {
+   "id": "right-click-order",
+   "what": "A right click on a picked point gives an order {point, cell, target (null for ground), the selection}; orders queue (32 newest) for other bases to read once with Cursor::orders, and a shrinking diamond marks the last one for 1.2 s.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["order", "Cursor::orders", "Cursor::draw"],
+   "hooks": {"step": "game.cpp:998 Cursor::tick; read by adventure.cpp:243, rts.cpp:339, towers.cpp:214", "events": "happened(\"order\", target kind or 'ground'); sfx ui_select"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "no", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": [],
+   "bot": "right-clicks the ground 5 m round its selected target, a sixth turn further each time",
+   "checked_by": ["cursor_checks.cpp: cursor: a right-click gives an order at the ground point with the 3 selected; Cursor::orders hands it over once; the stream hears \"order\"", "cursor_checks.cpp: cursor: the auto-player plays by the cursor ... earns \"Field Marshal\""],
+   "hard_coded": ["queue cap 32", "marker 1.2 s"]
+  },
+  {
+   "id": "click-to-move",
+   "what": "With \"move\": \"left\" or \"right\" that button sets a walk target (ground point or the thing's position) and the avatar follows an A* path on the auto-player's own map (re-planned every 0.33 s) until within 0.35 m; the keys do not walk it; the camera follows the avatar by default.",
+   "record_keys": ["cursor.move", "cursor.avatar", "cursor.camera.follow"],
+   "data_files": [],
+   "functions": ["walk", "Cursor::tick"],
+   "hooks": {"step": "game.cpp:998 want = Cursor::tick (replaces _human/_bot)", "draw": "game.cpp:1568 the body drawn only when cursor->avatar"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "no", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g._map / g._point_path / g._open_cell (game.cpp's auto-player path finder)", "g.player.position", "g.goal()"],
+   "bot": "clicks the ground toward g.goal() (the far edge when behind the camera) whenever the target is stale, every 0.5 s at most",
+   "checked_by": ["cursor_checks.cpp: cursor: click-to-move: the keys do not walk the avatar; a left click on the far side of the wall walks it round the wall", "cursor_checks.cpp: cursor: the auto-player clicks the ground toward the goal and the avatar walks round the wall to it"],
+   "hard_coded": ["path refresh 0.33 s", "arrive 0.35 m", "steer to path node 2"]
+  },
+  {
+   "id": "no-avatar",
+   "what": "Without 'move' (and avatar false) the body is not drawn and no keys move it; the walking sim's own movement is replaced by Cursor::tick's zero want.",
+   "record_keys": ["cursor.avatar", "cursor.move"],
+   "data_files": [],
+   "functions": ["Cursor::tick", "Cursor::setup"],
+   "hooks": {"step": "game.cpp:998", "draw": "game.cpp:1568"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "no", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["game.cpp _human / _bot / arena bots skipped when g.cursor (lines 999-1007)"],
+   "bot": "the cursor bot replaces the walking bot entirely",
+   "checked_by": ["cursor_checks.cpp: cursor: no avatar under the keys (W and D held a second move only the view); no body is drawn"],
+   "hard_coded": []
+  }
+ ],
+ "overlaps": [
+  {"with": "build.cpp", "what": "Both read and clear the same CursorState click bits; Build::tick runs first and swallows them while a tool is held. Both have their own reach() pointer slide and ground_y()."},
+  {"with": "adventure.cpp / rts.cpp / towers.cpp", "what": "All three drain Cursor::orders; with more than one on, the first caller each step takes every order and the others see none (the comment 'nobody reads them' is stale)."},
+  {"with": "cams.cpp", "what": "Both replace the game camera; cams refuses when 'cursor' is present. cursor's turn keys Q/E sit on the same keys as cam_prev/cam_next, build_next/build_prev, lean, ability keys (settle_keys moves later ones)."},
+  {"with": "orbit.cpp / extras_g.cpp camera-zoom", "what": "Another camera zoom (wheel) besides the camera_zoom atom in extras_g (keypad +/-)."},
+  {"with": "game.cpp _bot", "what": "Click-to-move reuses the auto-player's own grid map and A* (g._map, g._point_path) as a player-facing path finder."}
+ ],
+ "coupling": [
+  "Sets g.fp = false; game.cpp skips the arena / stealth / stalker / loot bots and passes ai && !cursor to cover when the cursor is on.",
+  "Skips its own bot while Build::driving(g).",
+  "Picks creatures through g.arena->mobs (combat) and wandering critters through g.creatures.",
+  "Input arrives per drawn frame from main.cpp, separate from the fixed step; Cursor::input ignores input when g.ai, not in play, or paused."
+ ],
+ "notes": "Saved only as the camera (focus, yaw, pitch, dist): selection, order queue, walk target and the bot's step are lost on a live rebuild. Header lists turn keys Q/E as fixed but they come from the key table. Cursor::input reads WASD/arrows/shift as raw scancodes."
+}

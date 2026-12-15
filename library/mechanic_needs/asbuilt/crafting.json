@@ -1,0 +1,148 @@
+{
+ "file": "engine/game/crafting.cpp",
+ "lines": 372,
+ "summary": "The block sandbox's crafting bench (struct Crafting in sandbox.h, owned as Sandbox::bench): shaped/shapeless recipe grid 2x2 or 3x3, repair by combining two worn tools, the cursor stack and slot clicks, furnaces that smelt with fuel, the recipe helper. Block sandbox only; no record keys of its own.",
+ "atoms": [
+  {
+   "id": "crafting",
+   "what": "Items laid in the 2x2 (or 3x3 at a workbench) grid match a shaped recipe anywhere in the grid and mirrored, or a shapeless recipe in any cells; clicking the result takes one making onto the cursor stack, shift-click makes as many as the grid allows into the bag.",
+   "record_keys": [],
+   "data_files": ["game/sandbox/recipes.json"],
+   "functions": ["Crafting::init", "Crafting::result", "Crafting::take", "Crafting::all"],
+   "hooks": {"build": "sandbox.cpp:89-92 bench.init(recipes.json), recipes = bench.all()", "draw": "hud.cpp sandbox screens (grid, result, helper)", "save": "sandbox.cpp:1080 / 1117 bench grid, size, hand, ghost, helper, fuel_left (sandbox live save)", "events": "happened(\"made\", item); sfx powerup / ui_select"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["Sandbox items (stack, uses, tool, armour)", "Sandbox inv / put / _room / drop / tell / stats.crafted / _ui_dirty", "box->game->happened, sfx"],
+   "bot": "the sandbox bot (sandbox_bot.cpp:452-454) lays items in the grid and calls take(true); mostly it uses Sandbox::craft straight from the bag with show_ghost first",
+   "checked_by": ["sandbox_checks.cpp:527 shaped recipes match anywhere in the grid and mirrored; shapeless in any cell; a broken pattern makes nothing", "sandbox_checks.cpp:552 the result: a click takes one making onto the cursor; shift+click makes all the grid allows", "sandbox_checks.cpp:638 every item is still made"],
+   "hard_coded": ["a recipe wider/taller than 2 or with more than 4 shapeless items needs the workbench", "stack limit 64 for an empty slot"]
+  },
+  {
+   "id": "crafting-stations",
+   "what": "Opening the bench at a workbench gives a 3x3 grid (else 2x2) and a furnace opens its three saved slots (input, fuel, result).",
+   "record_keys": [],
+   "data_files": ["game/sandbox/recipes.json"],
+   "functions": ["Crafting::furnace", "Crafting::close"],
+   "hooks": {"step": "sandbox.cpp:795-798 set_open sets bench.size, furnace_at, close"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["box->world.chests (furnace slots stored as a 3-slot chest)"],
+   "bot": "walks to a station before crafting a station recipe (sandbox_bot.cpp)",
+   "checked_by": ["sandbox_checks.cpp:540 bench size / needs a workbench", "sandbox_checks.cpp:1137 the furnace screen is gone after closing"],
+   "hard_coded": []
+  },
+  {
+   "id": "smelting",
+   "what": "Every furnace with an input that has a smelt recipe and room in its result slot burns one fuel item (worth fuel[item] smelts) and makes one output every SMELT_TIME (3 s), open or not, giving 1 xp per smelt.",
+   "record_keys": [],
+   "data_files": ["game/sandbox/recipes.json"],
+   "functions": ["Crafting::tick", "Crafting::smelt_of"],
+   "hooks": {"step": "sandbox.cpp:211 bench.tick (the sandbox's own tick)", "save": "sandbox_world.cpp:306 / 367 burn per furnace (t, left)"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["box->world.chests", "box->life.add_xp", "box->stats.crafted"],
+   "bot": "the sandbox bot smelts via Sandbox::craft with pay_fuel (only when has_fuel)",
+   "checked_by": ["sandbox_checks.cpp:1083 a furnace loads back mid-smelt", "sandbox_checks.cpp:955 xp from smelting"],
+   "hard_coded": ["SMELT_TIME 3 s (sandbox.h)", "1 xp per smelt", "1/60 delta snap for Godot double parity"]
+  },
+  {
+   "id": "crafting-fuel-from-bag",
+   "what": "A furnace recipe made from the list (Sandbox::craft) burns fuel straight from the bag: what is left of the last item, else one more of the first fuel the bag holds.",
+   "record_keys": [],
+   "data_files": ["game/sandbox/recipes.json"],
+   "functions": ["Crafting::pay_fuel", "Crafting::has_fuel"],
+   "hooks": {"step": "sandbox.cpp:743 / 767 craft checks has_fuel and calls pay_fuel"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["box->count / take"],
+   "bot": "will not pick a furnace recipe without fuel (sandbox_bot.cpp:330, sandbox_bot_realm.cpp:188 gathers a log)",
+   "checked_by": ["sandbox_checks.cpp:213 raw meat and a stick make cooked meat, only at a furnace"],
+   "hard_coded": []
+  },
+  {
+   "id": "inventory-cursor-stack",
+   "what": "Slot clicks in bag, chest, grid or furnace: left picks up / puts down / merges / swaps a stack on the cursor, right picks up half or puts down one, worn tools never merge, the furnace result slot can only be taken and its fuel slot only takes fuel.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Crafting::click", "Crafting::_moved"],
+   "hooks": {"step": "hud.cpp sandbox screen clicks call bench.click"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["box->items stack", "box->put"],
+   "bot": "none (bot uses craft directly)",
+   "checked_by": ["sandbox_checks.cpp:561 right click picks up half and puts down one; shift+click moves a stack"],
+   "hard_coded": ["sfx ui_move / ui_denied"]
+  },
+  {
+   "id": "inventory-shift-move",
+   "what": "Shift+left moves a stack: bag to an open chest or furnace (fuel to the fuel slot, smeltables to input), bag main to hotbar and back (merging first), anything else back into the bag.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Crafting::_shift"],
+   "hooks": {},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["box->inv (hotbar 0-8, bag 9-35)", "box->chest_at / store", "box->world.chests"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp:561 shift+click moves a stack from the bag to the hotbar"],
+   "hard_coded": ["hotbar 9 slots, bag 27 slots"]
+  },
+  {
+   "id": "crafting-close-returns-items",
+   "what": "Closing the screen returns the grid and cursor stack to the bag, dropping at the feet what does not fit, and resets grid size to 2.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Crafting::close"],
+   "hooks": {"step": "sandbox.cpp:798 set_open(false)"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["box->put / drop", "game->player.position"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp:571 closing the screen puts the grid and the cursor stack back in the bag; with the bag full they drop at the feet"],
+   "hard_coded": ["drop 0.5 m above the feet"]
+  },
+  {
+   "id": "durability-repair-combine",
+   "what": "Two worn copies of the same tool in the grid make one with their uses summed plus a bonus fraction (capped at full), costing experience levels; refused without the levels.",
+   "record_keys": [],
+   "data_files": ["game/sandbox data (box->repair: bonus, levels)"],
+   "functions": ["Crafting::_repair", "Crafting::take"],
+   "hooks": {"events": "box->tell REPAIRED ...; stats.repaired"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["box->repair", "box->life.level / spend_levels", "box->stats"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp:976 repair in the grid: two worn stone picks ... refused without the level, taken with it"],
+   "hard_coded": []
+  },
+  {
+   "id": "recipe-helper",
+   "what": "The helper lists the recipes whose ingredients have all been seen in the bag and shows a chosen one's pattern faintly in the grid; it says 'needs a workbench' or 'in a furnace' when the grid cannot hold it.",
+   "record_keys": [],
+   "data_files": ["game/sandbox/recipes.json"],
+   "functions": ["Crafting::known", "Crafting::show_ghost"],
+   "hooks": {"draw": "hud.cpp sandbox helper rows", "save": "sandbox_world.cpp:318 / 342 seen items"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["box->tell", "bench.seen filled by sandbox.cpp:684 / 699"],
+   "bot": "sandbox_bot.cpp:510 calls show_ghost before crafting so the pattern is visible",
+   "checked_by": ["sandbox_checks.cpp:615 the helper lists what has been seen and ghosts its pattern", "sandbox_checks.cpp:1270 helper, wheel, resume"],
+   "hard_coded": ["English tell strings"]
+  },
+  {
+   "id": "armour-slot",
+   "what": "Clicking the armour slot with a single armour item on the cursor swaps it with the worn suit; with nothing on the cursor it takes the suit off.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Crafting::_wear"],
+   "hooks": {},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["box->armour", "box->items armour"],
+   "bot": "none here",
+   "checked_by": ["sandbox_checks.cpp:771 hide armour worn"],
+   "hard_coded": []
+  }
+ ],
+ "overlaps": [
+  {"with": "sandbox.cpp", "what": "Sandbox::craft (sandbox.cpp:760) makes a recipe straight from the bag by its 'from' counts (the list/E-menu path) while Crafting::take makes it from the grid: two ways to apply one recipe, sharing stats.crafted."},
+  {"with": "pack.cpp", "what": "The walking sim's bag (pack.cpp) has its own inventory/slot rules; stack moving and merging exists twice."},
+  {"with": "economy.cpp / build.cpp", "what": "Furnace smelting over time is a producer-like conversion separate from the economy's producers."}
+ ],
+ "coupling": [
+  "Exists only inside Sandbox (box->bench); reaches into Sandbox inv, items, armour, life (xp, levels), world.chests, stats, tell, drop.",
+  "Furnace contents live in world.chests as 3-slot chests (a 3-slot chest is treated as a furnace by tick).",
+  "Item rules (stack, uses, tool, armour) come from the sandbox's items data, repair numbers from box->repair."
+ ],
+ "notes": "A Godot port (game/crafting.gd); tick snaps a 1/60 float delta to the double 1/60 for parity with the original. Saved inside the sandbox's own live save and world save, not Game::save. No record keys: recipes path is fixed res://game/sandbox/recipes.json."
+}

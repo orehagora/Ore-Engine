@@ -1,0 +1,208 @@
+{
+ "key": "wild_hearts",
+ "title": "First area: camp site, rope nodes, gathering and beast habitats with ledges, pillars, water and cliffs (4 seasonal areas plus a hub)",
+ "archetype": "open_region",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "HUB",
+   "rect": [
+    0,
+    0,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "CAMP SITE",
+   "rect": [
+    10,
+    0,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "GATHERING SLOPE",
+   "rect": [
+    20,
+    0,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "water",
+   "label": "POOL",
+   "rect": [
+    34,
+    0,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "CLIFF ARENA",
+   "rect": [
+    28,
+    12,
+    16,
+    14
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    10,
+    6
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    20,
+    6
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    34,
+    6
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    35,
+    12
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    5,
+    6
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    4,
+    5
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    15,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    27,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    39,
+    6
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    36,
+    19
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    37,
+    20
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "key": "swing_copters",
+ "title": "One endless tower: each row has one opening in a different place",
+ "archetype": "endless_tower",
+ "grid": 2,
+ "speed": 3.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROW 1",
+   "rect": [
+    0,
+    0,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROW 2",
+   "rect": [
+    0,
+    4,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROW 3",
+   "rect": [
+    0,
+    8,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROW 4",
+   "rect": [
+    0,
+    12,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROW 5",
+   "rect": [
+    0,
+    16,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROW 6",
+   "rect": [
+    0,
+    20,
+    16,
+    4
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    15,
+    4
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    15,
+    8
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    15,
+    12
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    15,
+    16
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    15,
+    20
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    2
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    7,
+    6
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    7,
+    10
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    7,
+    14
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    7,
+    18
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    7,
+    22
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    9,
+    22
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "optional": [],
+ "notes": []
+}

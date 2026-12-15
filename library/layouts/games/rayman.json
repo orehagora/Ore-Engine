@@ -1,0 +1,235 @@
+{
+ "key": "rayman",
+ "title": "World 1 level 1: one side-scroll stretch with branches, 6 cages on side routes; 17 more levels, 6 worlds",
+ "archetype": "sidescroll",
+ "grid": 2,
+ "speed": 5.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "START RUN",
+   "rect": [
+    0,
+    0,
+    16,
+    8
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BRANCH UPPER",
+   "rect": [
+    16,
+    0,
+    16,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HAZARD GAP",
+   "rect": [
+    32,
+    0,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CAGE SIDE ROUTE",
+   "rect": [
+    44,
+    0,
+    16,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LAST RUN",
+   "rect": [
+    60,
+    0,
+    16,
+    8
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "GOAL ROOM",
+   "rect": [
+    60,
+    8,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    32,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    44,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    60,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    67,
+    8
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    4
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    7,
+    4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    23,
+    4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    37,
+    4
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    38,
+    4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    51,
+    4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    52,
+    4
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    65,
+    12
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "optional": [],
+ "notes": []
+}

@@ -1,0 +1,869 @@
+{
+ "key": "puyo_puyo",
+ "world": "screen or cards",
+ "camera": [
+  "screen"
+ ],
+ "unit": "opponent",
+ "atoms": [
+  {
+   "id": "single-screen",
+   "group": "world",
+   "what": "One fixed 2D screen holds a well per player side by side, with a preview and portrait between.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "single-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "falling-blocks",
+   "group": "puzzles",
+   "what": "The game is a falling-piece puzzle: pieces drop into a well and are stacked and cleared.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "falling-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "play-well-grid",
+   "group": "puzzles",
+   "what": "Play happens in a narrow grid well of columns and rows that pieces fall into.",
+   "input": "",
+   "numbers": {
+    "size": "6 x 12 (memory)"
+   },
+   "feedback": "well frame",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "falling-pair-piece",
+   "group": "puzzles",
+   "what": "Pieces are a pair of coloured blobs that fall together from the top of the well.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "play-well-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "piece-move-left-right",
+   "group": "puzzles",
+   "what": "The falling piece moves one column left or right per press, blocked by walls and stacked blobs.",
+   "input": "left / right",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "falling-pair-piece"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "piece-rotate",
+   "group": "puzzles",
+   "what": "A button turns the pair a quarter turn around its pivot blob; a wall or stack nudges it aside if needed.",
+   "input": "rotate button",
+   "numbers": {
+    "direction": "clockwise"
+   },
+   "feedback": "piece turns",
+   "needs": [
+    "falling-pair-piece"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "piece-soft-drop",
+   "group": "puzzles",
+   "what": "Holding down makes the piece fall faster.",
+   "input": "hold down",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "falling-pair-piece"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "piece-gravity-fall",
+   "group": "puzzles",
+   "what": "The piece falls one step at a set interval; it locks when it rests on the stack or floor.",
+   "input": "",
+   "numbers": {
+    "interval": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "falling-pair-piece"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pair-split-on-land",
+   "group": "puzzles",
+   "what": "When one blob of a pair lands and the other has nothing under it, the free blob drops on down its own column.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blob falls",
+   "needs": [
+    "falling-pair-piece"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "next-piece-preview",
+   "group": "ui-hud",
+   "what": "The next pair to fall is shown beside the well.",
+   "input": "",
+   "numbers": {
+    "count": "1 (memory)"
+   },
+   "feedback": "preview box",
+   "needs": [
+    "falling-pair-piece"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "colour-count-set",
+   "group": "puzzles",
+   "what": "Pieces come in a set number of colours; more colours make groups harder.",
+   "input": "",
+   "numbers": {
+    "colours": "4 to 6"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "colour-count-rises",
+   "group": "puzzles",
+   "what": "Later opponents use more colours.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "colour-count-set"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "connect-four-pop",
+   "group": "puzzles",
+   "what": "Four or more same-colour blobs touching up, down, left or right (not diagonally) pop and vanish.",
+   "input": "",
+   "numbers": {
+    "min": "4"
+   },
+   "feedback": "squash and pop",
+   "needs": [
+    "play-well-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gravity-after-clear",
+   "group": "puzzles",
+   "what": "After a pop the blobs above fall straight down to fill the gaps.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blobs drop",
+   "needs": [
+    "connect-four-pop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chain-reaction",
+   "group": "puzzles",
+   "what": "A fall that makes a new group of four pops it as the next step of a chain, and so on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "chain count text",
+   "needs": [
+    "gravity-after-clear"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chain-count-display",
+   "group": "ui-hud",
+   "what": "Each chain step shows its number by the pop.",
+   "input": "",
+   "numbers": {},
+   "feedback": "big number",
+   "needs": [
+    "chain-reaction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "junk-blocks-send",
+   "group": "match-rules",
+   "what": "Pops and chains send grey junk blobs to the opponent; more per chain step.",
+   "input": "",
+   "numbers": {
+    "per_step": "unknown"
+   },
+   "feedback": "junk icons above the rival well",
+   "needs": [
+    "chain-reaction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "junk-wait-until-chain-ends",
+   "group": "match-rules",
+   "what": "Sent junk waits above the rival well and drops only after the sender's chain finishes and the rival's piece lands.",
+   "input": "",
+   "numbers": {},
+   "feedback": "waiting icons",
+   "needs": [
+    "junk-blocks-send"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "junk-cap-per-chain",
+   "group": "match-rules",
+   "what": "One chain sends at most a set number of junk blobs.",
+   "input": "",
+   "numbers": {
+    "cap": "30"
+   },
+   "feedback": "",
+   "needs": [
+    "junk-blocks-send"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "junk-overflow-columns",
+   "group": "match-rules",
+   "what": "Junk for a full column goes to another column.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "junk-blocks-send"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "junk-clear-by-adjacent-pop",
+   "group": "puzzles",
+   "what": "Junk blobs never pop by themselves; they clear when a colour group pops next to them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "junk breaks",
+   "needs": [
+    "junk-blocks-send",
+    "connect-four-pop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "junk-no-offset",
+   "group": "match-rules",
+   "what": "A player's own chain cannot cancel junk already waiting for them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "junk-blocks-send"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "top-out-lose",
+   "group": "match-rules",
+   "what": "When the stack reaches the top or a set spawn cell, that player loses.",
+   "input": "",
+   "numbers": {
+    "cell": "third column top (memory)"
+   },
+   "feedback": "well fills, defeat jingle",
+   "needs": [
+    "play-well-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vs-ai-well",
+   "group": "match-rules",
+   "what": "Two wells play at once; the first to top out loses.",
+   "input": "",
+   "numbers": {},
+   "feedback": "two wells",
+   "needs": [
+    "top-out-lose"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drop-speed-rises",
+   "group": "puzzles",
+   "what": "Pieces fall faster as a battle goes on and on higher difficulty.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "piece-gravity-fall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "score-per-pop",
+   "group": "scoring",
+   "what": "Points come for each pop with a bonus that grows by chain step and group size.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score number",
+   "needs": [
+    "connect-four-pop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "score-counter",
+   "group": "ui-hud",
+   "what": "A score number on screen rises with points earned.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-story-ladder",
+   "group": "progression",
+   "what": "Story play is a ladder of AI opponents in a fixed order ending in a final opponent.",
+   "input": "",
+   "numbers": {
+    "opponents": "13"
+   },
+   "feedback": "opponent intro",
+   "needs": [
+    "vs-ai-well"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "course-difficulty-start",
+   "group": "progression",
+   "what": "The chosen course sets where on the ladder play starts.",
+   "input": "menu",
+   "numbers": {
+    "courses": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "mode-story-ladder"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "opponent-portrait-reacts",
+   "group": "ui-hud",
+   "what": "The opponent's picture beside the well reacts to chains and junk.",
+   "input": "",
+   "numbers": {},
+   "feedback": "portrait changes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pre-battle-talk",
+   "group": "dialogue",
+   "what": "A short line of talk plays before each battle.",
+   "input": "press to go on",
+   "numbers": {},
+   "feedback": "text box",
+   "needs": [
+    "mode-story-ladder"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "continue-after-loss",
+   "group": "ui-menus",
+   "what": "Losing a story battle offers a continue to retry the same opponent.",
+   "input": "continue",
+   "numbers": {},
+   "feedback": "countdown",
+   "needs": [
+    "mode-story-ladder"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mode-endless-score",
+   "group": "match-rules",
+   "what": "A solo mode runs until the well fills, chasing a high score.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "top-out-lose"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "endless-helper-giant-piece",
+   "group": "pickups",
+   "what": "In the endless mode a giant helper piece sometimes falls and clears blobs under it when it lands.",
+   "input": "",
+   "numbers": {},
+   "feedback": "big piece lands",
+   "needs": [
+    "mode-endless-score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-mission-boards",
+   "group": "puzzles",
+   "what": "Preset boards each set a goal (make an N chain, clear N at once) within a limited number of pieces.",
+   "input": "menu",
+   "numbers": {
+    "boards": "52"
+   },
+   "feedback": "goal text, pieces left",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-piece-limit",
+   "group": "puzzles",
+   "what": "A mission fails when its pieces run out before the goal.",
+   "input": "",
+   "numbers": {},
+   "feedback": "piece count",
+   "needs": [
+    "mode-mission-boards"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-two-player-local",
+   "group": "match-rules",
+   "what": "Two people play side by side on one screen, each with their own well.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vs-ai-well"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "local-multiplayer",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty",
+   "group": "ui-menus",
+   "what": "A difficulty choice changes enemy numbers, damage or speed.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-table",
+   "group": "scoring",
+   "what": "The best scores are kept in a table with initials or names.",
+   "input": "enter name",
+   "numbers": {},
+   "feedback": "table screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pop-squash-animation",
+   "group": "audio-feedback",
+   "what": "Blobs squash on landing and pop with a rising sound for each chain step.",
+   "input": "",
+   "numbers": {},
+   "feedback": "squash, pop, rising pitch",
+   "needs": [
+    "connect-four-pop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-place-extend-group",
+   "group": "allies",
+   "what": "The AI opponent places each pair to extend a same-colour group.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vs-ai-well"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-chain-saver",
+   "group": "allies",
+   "what": "Stronger AI builds and holds a chain of a target length and fires it when ready.",
+   "input": "",
+   "numbers": {
+    "length": "2 to 6"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-place-extend-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-random-drop-weak",
+   "group": "allies",
+   "what": "Weak AI sometimes drops a pair with no plan.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-place-extend-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-drop-speed-by-tier",
+   "group": "allies",
+   "what": "Each AI tier drops its pieces at its own speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vs-ai-well"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-time-junk-release",
+   "group": "allies",
+   "what": "AI times its chain so its junk lands after the player's chain ends.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-chain-saver"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "single-screen",
+  "falling-blocks",
+  "play-well-grid",
+  "falling-pair-piece",
+  "piece-move-left-right",
+  "piece-rotate",
+  "piece-soft-drop",
+  "piece-gravity-fall",
+  "pair-split-on-land",
+  "next-piece-preview",
+  "colour-count-set",
+  "colour-count-rises",
+  "connect-four-pop",
+  "gravity-after-clear",
+  "chain-reaction",
+  "chain-count-display",
+  "junk-blocks-send",
+  "junk-wait-until-chain-ends",
+  "junk-cap-per-chain",
+  "junk-overflow-columns",
+  "junk-clear-by-adjacent-pop",
+  "junk-no-offset",
+  "top-out-lose",
+  "vs-ai-well",
+  "drop-speed-rises",
+  "score-per-pop",
+  "score-counter",
+  "mode-story-ladder",
+  "course-difficulty-start",
+  "opponent-portrait-reacts",
+  "pre-battle-talk",
+  "continue-after-loss",
+  "mode-endless-score",
+  "endless-helper-giant-piece",
+  "mode-mission-boards",
+  "mission-piece-limit",
+  "mode-two-player-local",
+  "difficulty",
+  "high-score-table",
+  "pause-menu",
+  "title-menu",
+  "pop-squash-animation",
+  "bot-place-extend-group",
+  "bot-chain-saver",
+  "bot-random-drop-weak",
+  "bot-drop-speed-by-tier",
+  "bot-time-junk-release"
+ ],
+ "not_sure": [
+  "Six colours (one source) vs four colours rising with progress (another source) is not settled.",
+  "Well size 6 by 12, junk amount per chain step, the losing cell and drop speeds are from memory.",
+  "Opponent skill per ladder position is guessed by position.",
+  "The 52-mission count is uncited in the source."
+ ]
+}

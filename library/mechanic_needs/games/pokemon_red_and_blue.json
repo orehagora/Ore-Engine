@@ -1,0 +1,2180 @@
+{
+ "key": "pokemon_red_and_blue",
+ "world": "large map",
+ "camera": [
+  "top-down",
+  "screen"
+ ],
+ "unit": "badge",
+ "atoms": [
+  {
+   "id": "camera-top-down-tile",
+   "group": "camera",
+   "what": "The world is seen straight from above on a grid of square tiles; the view stays centred on the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-scene-separate",
+   "group": "ui-menus",
+   "what": "A fight switches to its own screen: own creature from behind at bottom left, the foe front-on at top right, each with a health bar and level, and a menu below.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash transition into battle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "turn-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grid-step-walk",
+   "group": "movement",
+   "what": "The player walks one tile per step in four directions; a press in a new direction first turns on the spot.",
+   "input": "d-pad",
+   "numbers": {},
+   "feedback": "step animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bike-faster",
+   "group": "movement",
+   "what": "A bike item doubles walking speed outside.",
+   "input": "use bike",
+   "numbers": {
+    "speed": "2x"
+   },
+   "feedback": "riding sprite, bike music",
+   "needs": [
+    "grid-step-walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ledge-hop-one-way",
+   "group": "level-pieces",
+   "what": "A ledge can be hopped down one tile but never climbed back up.",
+   "input": "walk off",
+   "numbers": {},
+   "feedback": "hop and shadow",
+   "needs": [
+    "grid-step-walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "field-move-cut-tree",
+   "group": "level-pieces",
+   "what": "A small tree blocks the path until a creature that knows the cut move cuts it.",
+   "input": "use on tree",
+   "numbers": {},
+   "feedback": "tree vanishes",
+   "needs": [
+    "field-move-badge-gate"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "field-move-surf",
+   "group": "movement",
+   "what": "A creature with the surf move carries the player over water.",
+   "input": "use at water",
+   "numbers": {},
+   "feedback": "riding on water",
+   "needs": [
+    "field-move-badge-gate"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "field-move-push-boulder",
+   "group": "level-pieces",
+   "what": "Once the strength move is used, boulders can be pushed one tile at a time, including into holes.",
+   "input": "walk into boulder",
+   "numbers": {},
+   "feedback": "boulder slides",
+   "needs": [
+    "field-move-badge-gate"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "field-move-light-cave",
+   "group": "level-pieces",
+   "what": "A dark cave shows only a small area until the flash move lights it.",
+   "input": "use in cave",
+   "numbers": {},
+   "feedback": "screen brightens",
+   "needs": [
+    "field-move-badge-gate"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "field-move-fly-town",
+   "group": "movement",
+   "what": "The fly move jumps to any town already visited.",
+   "input": "pick town on map",
+   "numbers": {},
+   "feedback": "fly-off animation",
+   "needs": [
+    "field-move-badge-gate"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "field-move-badge-gate",
+   "group": "progression",
+   "what": "Each field move only works outside fights once a set badge is held.",
+   "input": "",
+   "numbers": {},
+   "feedback": "'badge needed' text",
+   "needs": [
+    "badges-gym"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "escape-rope-exit",
+   "group": "inventory",
+   "what": "A one-use item takes the player out of a cave to its entrance.",
+   "input": "use item",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "repel-step-timer",
+   "group": "inventory",
+   "what": "A repel item blocks wild fights with creatures below the lead's level for a number of steps.",
+   "input": "use item",
+   "numbers": {
+    "steps": "100, 200, 250"
+   },
+   "feedback": "'wore off' text",
+   "needs": [
+    "wild-encounter-step-roll"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wild-encounter-step-roll",
+   "group": "world",
+   "what": "Each step in grass, a cave or water rolls a per-area chance to start a wild fight.",
+   "input": "walk",
+   "numbers": {
+    "first route": "25 of 256"
+   },
+   "feedback": "screen flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "encounter-slot-table",
+   "group": "world",
+   "what": "A wild fight picks a creature from the area's table of 10 weighted slots, each a kind and level.",
+   "input": "",
+   "numbers": {
+    "slots": "10",
+    "weights": "51,51,39,25,25,25,13,13,11,3 of 256"
+   },
+   "feedback": "",
+   "needs": [
+    "wild-encounter-step-roll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fishing-rod-tables",
+   "group": "world",
+   "what": "Fishing at water with a rod starts a water fight; better rods use better tables.",
+   "input": "use rod facing water",
+   "numbers": {
+    "rods": "3"
+   },
+   "feedback": "bite text",
+   "needs": [
+    "encounter-slot-table"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "static-encounter-fixed",
+   "group": "world",
+   "what": "A fixed creature stands at a set place and the fight starts when the player uses it.",
+   "input": "interact",
+   "numbers": {
+    "legend level": "50 to 70"
+   },
+   "feedback": "cry",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "static-sleeper-blocker",
+   "group": "level-pieces",
+   "what": "A huge sleeping creature blocks a path until woken with an item, which starts a fight.",
+   "input": "use item",
+   "numbers": {},
+   "feedback": "wakes, fight starts",
+   "needs": [
+    "static-encounter-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "party-of-six",
+   "group": "allies",
+   "what": "The player carries up to six creatures; the first able one leads into each fight.",
+   "input": "",
+   "numbers": {
+    "size": "6"
+   },
+   "feedback": "party screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-moves-four",
+   "group": "combat-ranged",
+   "what": "Each creature knows up to four moves; each turn the player picks one.",
+   "input": "pick move",
+   "numbers": {
+    "moves": "4"
+   },
+   "feedback": "move list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-pp-uses",
+   "group": "combat-ranged",
+   "what": "Each move has a number of uses that drain per use and refill at healing; with none left in all moves a weak struggle move is forced that hurts the user.",
+   "input": "",
+   "numbers": {
+    "pp ups": "3"
+   },
+   "feedback": "PP shown",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-based-battle",
+   "group": "combat-ranged",
+   "what": "Both sides pick an action, then the actions play out one after the other in turn order.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "text lines",
+   "needs": [
+    "battle-scene-separate"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-menu-four",
+   "group": "ui-menus",
+   "what": "The fight menu has four choices: fight, items, party switch and run.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "buttons",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "turn-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-order-speed-priority",
+   "group": "combat-ranged",
+   "what": "Switching goes first, then higher-priority moves, then the higher speed stat; ties are random.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "damage-formula-stats",
+   "group": "damage",
+   "what": "Damage comes from the user's level, its attack stat and the move's power over the target's defence, plus a small random spread.",
+   "input": "",
+   "numbers": {
+    "random": "85 to 100 percent",
+    "min": "2",
+    "max": "999"
+   },
+   "feedback": "health bar drains",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "same-type-bonus",
+   "group": "damage",
+   "what": "A move of the same type as the user does half again more damage.",
+   "input": "",
+   "numbers": {
+    "bonus": "1.5x"
+   },
+   "feedback": "",
+   "needs": [
+    "damage-formula-stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "type-chart",
+   "group": "damage",
+   "what": "Each move type does double, normal, half or no damage to each target type; a two-type target multiplies both.",
+   "input": "",
+   "numbers": {
+    "types": "15"
+   },
+   "feedback": "'super effective' text",
+   "needs": [
+    "damage-formula-stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "damage-types-resist",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "special-by-type",
+   "group": "damage",
+   "what": "Whether a move uses physical or special stats is set by its type; one special stat serves both attack and defence.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "damage-formula-stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "critical-hit-speed-based",
+   "group": "damage",
+   "what": "Critical hit chance comes from the user's base speed; some moves raise it eightfold; a crit doubles damage and ignores stat stages.",
+   "input": "",
+   "numbers": {
+    "chance": "speed/2 of 256"
+   },
+   "feedback": "'critical hit' text",
+   "needs": [
+    "damage-formula-stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "accuracy-roll",
+   "group": "combat-ranged",
+   "what": "A move hits when a roll is under its accuracy; even full accuracy misses 1 time in 256.",
+   "input": "",
+   "numbers": {},
+   "feedback": "'missed' text",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stat-stages",
+   "group": "status",
+   "what": "In a fight each stat can be raised or lowered from -6 to +6 stages, each a set multiplier, reset on switching out.",
+   "input": "",
+   "numbers": {
+    "range": "-6 to +6",
+    "multipliers": "25 to 400 percent"
+   },
+   "feedback": "'rose' / 'fell' text",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-sleep",
+   "group": "status",
+   "what": "A sleeping creature cannot act for up to 6 turns.",
+   "input": "",
+   "numbers": {
+    "turns": "0 to 6"
+   },
+   "feedback": "ZZ mark, text",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-poison",
+   "group": "status",
+   "what": "A poisoned creature loses a sixteenth of its health each turn, and one step each walk outside.",
+   "input": "",
+   "numbers": {
+    "per turn": "1/16 max health"
+   },
+   "feedback": "PSN mark",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-bad-poison",
+   "group": "status",
+   "what": "Bad poison grows by a sixteenth each turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-poison"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-burn",
+   "group": "status",
+   "what": "A burned creature loses a sixteenth of health each turn and its physical attack is halved.",
+   "input": "",
+   "numbers": {},
+   "feedback": "BRN mark",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-paralysis",
+   "group": "status",
+   "what": "A paralysed creature's speed drops to a quarter and some turns are lost.",
+   "input": "",
+   "numbers": {
+    "lost turn": "25 percent"
+   },
+   "feedback": "PAR mark",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-freeze",
+   "group": "status",
+   "what": "A frozen creature cannot act until hit by a fire move or cured.",
+   "input": "",
+   "numbers": {},
+   "feedback": "FRZ mark",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-confusion",
+   "group": "status",
+   "what": "A confused creature has a half chance each turn to hit itself, for 1 to 4 turns; it ends on switching.",
+   "input": "",
+   "numbers": {
+    "turns": "1 to 4"
+   },
+   "feedback": "'confused' text",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-multi-hit",
+   "group": "combat-ranged",
+   "what": "Some moves hit 2 to 5 times in one turn.",
+   "input": "",
+   "numbers": {
+    "hits": "2 to 5"
+   },
+   "feedback": "hit count text",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-two-turn-charge",
+   "group": "combat-ranged",
+   "what": "Some moves charge for one turn (some hide the user underground or in the air, out of reach) and hit on the next.",
+   "input": "",
+   "numbers": {},
+   "feedback": "user vanishes",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-trap-bind",
+   "group": "combat-ranged",
+   "what": "Some moves hold the foe for 2 to 5 turns, hurting it each turn while neither side acts.",
+   "input": "",
+   "numbers": {
+    "turns": "2 to 5"
+   },
+   "feedback": "",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-rampage-confuse",
+   "group": "combat-ranged",
+   "what": "Some moves lock the user in for 2 to 3 turns and then confuse it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-confusion"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-recoil",
+   "group": "combat-ranged",
+   "what": "Some moves hurt the user by a quarter of the damage dealt.",
+   "input": "",
+   "numbers": {
+    "recoil": "1/4"
+   },
+   "feedback": "",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-drain-heal",
+   "group": "combat-ranged",
+   "what": "Some moves heal the user by half the damage dealt; a seed drains a sixteenth each turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-self-destruct",
+   "group": "combat-ranged",
+   "what": "Some moves faint the user to deal a huge hit.",
+   "input": "",
+   "numbers": {
+    "power": "130 or 170"
+   },
+   "feedback": "blast",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-one-hit-ko",
+   "group": "combat-ranged",
+   "what": "Some low-accuracy moves knock out at once if they hit and the user is not slower.",
+   "input": "",
+   "numbers": {
+    "accuracy": "30 percent"
+   },
+   "feedback": "",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-fixed-damage",
+   "group": "combat-ranged",
+   "what": "Some moves deal a fixed amount: the user's level, a flat number, or half the target's health.",
+   "input": "",
+   "numbers": {
+    "flat": "20 or 40"
+   },
+   "feedback": "",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-counter-return",
+   "group": "combat-ranged",
+   "what": "Some moves return double the damage taken, at once or after storing 2 to 3 turns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-copy-transform",
+   "group": "combat-ranged",
+   "what": "Some moves copy the foe's last move, turn into a copy of the foe or call a random move.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-screens-haze",
+   "group": "status",
+   "what": "Some moves halve incoming physical or special damage for some turns, block stat drops or reset all stages.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stat-stages"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-recharge-turn",
+   "group": "combat-ranged",
+   "what": "Some heavy moves need a skipped turn after unless they knock the target out.",
+   "input": "",
+   "numbers": {},
+   "feedback": "'must recharge' text",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-heal-self",
+   "group": "health",
+   "what": "Some moves heal half max health; one full-heals and puts the user to sleep 2 turns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-hit-points",
+   "group": "health",
+   "what": "Each creature has health; at zero it faints and cannot fight until healed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar colour",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "faint-switch-next",
+   "group": "combat-ranged",
+   "what": "When the lead faints the player picks the next creature; when all faint the fight is lost.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "party-of-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "switch-in-battle",
+   "group": "combat-ranged",
+   "what": "Switching a creature takes the turn.",
+   "input": "party menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "party-of-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "flee-wild-battle",
+   "group": "combat-ranged",
+   "what": "Wild fights can be run from with a chance from both speeds that rises each try; trainer fights cannot.",
+   "input": "run",
+   "numbers": {},
+   "feedback": "'got away' text",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "capture-ball-throw",
+   "group": "interaction",
+   "what": "Throwing a ball at a weakened wild creature may catch it; lower health, a status and a better ball raise the chance; trainer creatures cannot be caught.",
+   "input": "use ball",
+   "numbers": {
+    "sleep bonus": "25",
+    "other status": "12"
+   },
+   "feedback": "ball shakes 0 to 3 times",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ball-kinds-tiers",
+   "group": "inventory",
+   "what": "Balls come in tiers with better catch rolls; one tier always catches.",
+   "input": "",
+   "numbers": {
+    "tiers": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "capture-ball-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "capture-overflow-to-box",
+   "group": "inventory",
+   "what": "A creature caught with a full party goes to the storage boxes.",
+   "input": "",
+   "numbers": {
+    "boxes": "12",
+    "per box": "20"
+   },
+   "feedback": "text",
+   "needs": [
+    "party-of-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "xp-levels",
+   "group": "progression",
+   "what": "Beaten creatures give experience to those that fought; levels raise stats, up to level 100.",
+   "input": "",
+   "numbers": {
+    "cap": "100"
+   },
+   "feedback": "XP bar, level-up sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "growth-curves",
+   "group": "progression",
+   "what": "Each kind needs experience on one of six curves to reach each level.",
+   "input": "",
+   "numbers": {
+    "curves": "6"
+   },
+   "feedback": "",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "xp-share-participants",
+   "group": "progression",
+   "what": "Experience from a win is split between all creatures that took part; trainer wins give more.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stat-formula-hidden-values",
+   "group": "progression",
+   "what": "Each creature's stats come from its kind's base, hidden per-creature values and trained points from beaten foes, scaled by level.",
+   "input": "",
+   "numbers": {
+    "hidden": "0 to 15",
+    "trained cap": "65535"
+   },
+   "feedback": "stats page",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vitamin-items",
+   "group": "inventory",
+   "what": "Bought items raise a creature's trained points in one stat up to a cap.",
+   "input": "use item",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stat-formula-hidden-values"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "evolve-by-level",
+   "group": "progression",
+   "what": "Some kinds turn into a stronger kind at a set level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "evolve animation, can be cancelled",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "evolve-by-stone",
+   "group": "progression",
+   "what": "Some kinds evolve when a stone item is used on them.",
+   "input": "use stone",
+   "numbers": {
+    "stones": "5 kinds"
+   },
+   "feedback": "evolve animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "evolve-by-trade",
+   "group": "progression",
+   "what": "Some kinds evolve when traded.",
+   "input": "trade",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "trade-creatures"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "learn-move-on-level",
+   "group": "progression",
+   "what": "At set levels a creature learns a move; with four already, one must be forgotten or the new one skipped.",
+   "input": "pick move to forget",
+   "numbers": {},
+   "feedback": "text",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "teach-machine-single-use",
+   "group": "inventory",
+   "what": "Single-use move discs teach a move to a creature that can learn it.",
+   "input": "use disc",
+   "numbers": {
+    "discs": "50"
+   },
+   "feedback": "",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "teach-machine-reusable",
+   "group": "inventory",
+   "what": "Reusable discs teach field moves and are never used up.",
+   "input": "use disc",
+   "numbers": {
+    "discs": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "creature-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gift-creatures",
+   "group": "progression",
+   "what": "Some creatures are given by people, including a pick of three at the start.",
+   "input": "talk",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "party-of-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fossil-revive",
+   "group": "progression",
+   "what": "A fossil item is handed in and returned later as a living creature.",
+   "input": "talk, come back",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trade-creatures",
+   "group": "allies",
+   "what": "Fixed people swap one named kind for another; a link partner run by the computer offers trades too.",
+   "input": "talk",
+   "numbers": {
+    "in-game trades": "10"
+   },
+   "feedback": "trade animation",
+   "needs": [
+    "party-of-six"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "badges-gym",
+   "group": "progression",
+   "what": "Beating each gym leader gives a badge; eight are needed for the final league.",
+   "input": "win",
+   "numbers": {
+    "badges": "8"
+   },
+   "feedback": "badge shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "badge-stat-boost",
+   "group": "progression",
+   "what": "Some badges raise one stat of the player's creatures in fights by an eighth.",
+   "input": "",
+   "numbers": {
+    "boost": "12.5 percent"
+   },
+   "feedback": "",
+   "needs": [
+    "badges-gym"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "obedience-by-badge",
+   "group": "progression",
+   "what": "Traded creatures above a level set by badges may not obey orders.",
+   "input": "",
+   "numbers": {},
+   "feedback": "'ignored orders' text",
+   "needs": [
+    "badges-gym"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "creature-log-seen-owned",
+   "group": "ui-menus",
+   "what": "A log lists every kind with seen and owned marks; owned entries show more detail.",
+   "input": "menu",
+   "numbers": {
+    "entries": "151"
+   },
+   "feedback": "log screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "log-count-rewards",
+   "group": "progression",
+   "what": "Showing a helper a higher owned count earns item prizes.",
+   "input": "talk",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creature-log-seen-owned"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory-bag-kinds",
+   "group": "inventory",
+   "what": "The bag holds up to 20 kinds of item, each stacking to 99.",
+   "input": "menu",
+   "numbers": {
+    "kinds": "20",
+    "stack": "99"
+   },
+   "feedback": "bag list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "storage-pc",
+   "group": "inventory",
+   "what": "A computer in each healing house stores creatures and items.",
+   "input": "use PC",
+   "numbers": {},
+   "feedback": "box screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency",
+   "group": "economy",
+   "what": "Money is earned from trainer wins and spent in shops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "At a shop the player trades money for items or upgrades.",
+   "input": "pick item, confirm",
+   "numbers": {},
+   "feedback": "shop screen",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-sell-item",
+   "group": "economy",
+   "what": "Items sell back to a shop for half their price.",
+   "input": "pick item, confirm",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "healing-items",
+   "group": "health",
+   "what": "Potions restore set health; other items cure each status or both.",
+   "input": "use item",
+   "numbers": {
+    "potion kinds": "4"
+   },
+   "feedback": "bar rises, sound",
+   "needs": [
+    "creature-hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "healing-house-free",
+   "group": "level-pieces",
+   "what": "A healing house in each town fully restores the whole party for free.",
+   "input": "talk to nurse",
+   "numbers": {},
+   "feedback": "jingle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "whiteout-return",
+   "group": "save",
+   "what": "When every creature faints the player returns to the last healing house and loses half the money.",
+   "input": "",
+   "numbers": {
+    "money lost": "1/2"
+   },
+   "feedback": "black screen",
+   "needs": [
+    "healing-house-free"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trainer-line-of-sight",
+   "group": "enemies",
+   "what": "A trainer facing a line spots the player entering it, walks up and starts a fight; once beaten they stay beaten.",
+   "input": "",
+   "numbers": {
+    "range": "3 to 5 tiles"
+   },
+   "feedback": "! mark",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trainer-ai-move-pick",
+   "group": "enemies",
+   "what": "Trainer creatures prefer moves that are super effective and avoid useless status moves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wild-ai-random-move",
+   "group": "enemies",
+   "what": "Wild creatures pick one of their moves at random.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "turn-based-battle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trainer-ai-item-use",
+   "group": "enemies",
+   "what": "Some trainers use a healing or boost item on a chance roll when their creature is low.",
+   "input": "",
+   "numbers": {},
+   "feedback": "item text",
+   "needs": [
+    "trainer-ai-move-pick"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trainer-ai-switch",
+   "group": "enemies",
+   "what": "Some trainers switch creatures on a chance roll or at low health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "trainer-ai-move-pick"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trainer-prize-money",
+   "group": "economy",
+   "what": "Beating a trainer pays money.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money text",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rival-counter-pick",
+   "group": "enemies",
+   "what": "A rival picks the starter strong against the player's and fights at set story points with a growing team.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "trainer-line-of-sight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gym-leader-fight",
+   "group": "bosses",
+   "what": "Each town's gym leader fights with a themed team and item rules; beating them gives a badge and a disc.",
+   "input": "talk",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "badges-gym"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gym-puzzle-rooms",
+   "group": "puzzles",
+   "what": "Some gyms are puzzles: hidden switches, spin tiles, teleport pads or locked gates by quiz.",
+   "input": "walk on tiles",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "league-gauntlet",
+   "group": "bosses",
+   "what": "The final league is four trainers back to back and a champion, without leaving to heal.",
+   "input": "",
+   "numbers": {
+    "trainers": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "badges-gym"
+   ],
+   "excludes": [],
+   "first_unit": 9,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hall-of-fame",
+   "group": "save",
+   "what": "Beating the champion records the winning party in a hall of fame.",
+   "input": "",
+   "numbers": {
+    "records": "50"
+   },
+   "feedback": "credits",
+   "needs": [
+    "league-gauntlet"
+   ],
+   "excludes": [],
+   "first_unit": 9,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "key-item-gate",
+   "group": "level-pieces",
+   "what": "Guards or blockers let the player pass only when they hold a set item.",
+   "input": "talk",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "keys-and-doors",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-blocker-reveal",
+   "group": "level-pieces",
+   "what": "An unbeatable ghost blocks a stair until a seeing item is held.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "key-item-gate"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dungeon-multi-floor",
+   "group": "world",
+   "what": "Caves and towers have several floors joined by ladders and stairs.",
+   "input": "walk on stair",
+   "numbers": {
+    "floors": "2 to 7"
+   },
+   "feedback": "screen fade",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spin-tile-floor",
+   "group": "level-pieces",
+   "what": "Arrow tiles slide the player in a direction until a stop tile.",
+   "input": "step on",
+   "numbers": {},
+   "feedback": "spin",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "switch-flips-doors",
+   "group": "level-pieces",
+   "what": "A switch opens some gates and closes others across a building.",
+   "input": "use switch",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "safari-park",
+   "group": "match-rules",
+   "what": "A paid park gives special balls and a step budget; own creatures cannot be used; each turn: throw ball, bait, rock, or run.",
+   "input": "pay fee",
+   "numbers": {
+    "fee": "500",
+    "balls": "30",
+    "steps": "500"
+   },
+   "feedback": "ball and step counters",
+   "needs": [
+    "capture-ball-throw"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "safari-bait-rock",
+   "group": "status",
+   "what": "A rock doubles catch chance and makes the creature angry and likelier to flee; bait halves the chance and makes it calmer.",
+   "input": "throw",
+   "numbers": {
+    "turns": "1 to 5"
+   },
+   "feedback": "",
+   "needs": [
+    "safari-park"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "game-corner-slots",
+   "group": "economy",
+   "what": "Coins bought with money play slot machines; coins buy prizes including creatures.",
+   "input": "play",
+   "numbers": {
+    "coins": "50 per 1000 money"
+   },
+   "feedback": "slot reels",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-day-night",
+   "group": "time",
+   "what": "There is no clock, day, night or weather.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue",
+   "group": "dialogue",
+   "what": "Every person's lines and all fight text show in a box at the bottom, one line at a time.",
+   "input": "use on person",
+   "numbers": {},
+   "feedback": "text box",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "dialogue",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interact-use",
+   "group": "interaction",
+   "what": "A button uses what the body faces: doors, switches, people, items.",
+   "input": "use button",
+   "numbers": {},
+   "feedback": "prompt",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "interact-use",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-wander-stand",
+   "group": "world",
+   "what": "Town people stand or walk a few tiles and turn to face the player when spoken to.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "start-menu-entries",
+   "group": "ui-menus",
+   "what": "A start menu opens the log, party, bag, player card, save and options.",
+   "input": "start",
+   "numbers": {},
+   "feedback": "menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "party-screen-reorder",
+   "group": "ui-menus",
+   "what": "The party screen shows each creature's health and status and lets them be reordered or used for field moves.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "party-of-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "summary-stats-page",
+   "group": "ui-menus",
+   "what": "A page shows a creature's stats, moves, type and experience.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "options-text-battle",
+   "group": "ui-menus",
+   "what": "Options set text speed, fight animations on or off and whether to offer a switch after a foe faints.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-one-slot-manual",
+   "group": "save",
+   "what": "One save slot is written at will from the start menu.",
+   "input": "menu",
+   "numbers": {
+    "slots": "1"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Music and ambient sound play under play and change by place or moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-music-jingle",
+   "group": "audio-feedback",
+   "what": "Fights switch to fight music and back; wins play a jingle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "creature-cry",
+   "group": "audio-feedback",
+   "what": "Each creature kind has its own cry when it appears.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cry",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Doing set feats records an achievement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "auto-player-menu-bot",
+   "group": "allies",
+   "what": "An auto-player walks, fights by picking strong moves and switching, catches and heals.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "camera-top-down-tile",
+  "battle-scene-separate",
+  "grid-step-walk",
+  "bike-faster",
+  "ledge-hop-one-way",
+  "field-move-badge-gate",
+  "wild-encounter-step-roll",
+  "encounter-slot-table",
+  "party-of-six",
+  "creature-moves-four",
+  "move-pp-uses",
+  "turn-based-battle",
+  "battle-menu-four",
+  "turn-order-speed-priority",
+  "damage-formula-stats",
+  "same-type-bonus",
+  "type-chart",
+  "special-by-type",
+  "critical-hit-speed-based",
+  "accuracy-roll",
+  "stat-stages",
+  "status-sleep",
+  "status-poison",
+  "status-bad-poison",
+  "status-burn",
+  "status-paralysis",
+  "status-freeze",
+  "status-confusion",
+  "move-multi-hit",
+  "move-two-turn-charge",
+  "move-trap-bind",
+  "move-rampage-confuse",
+  "move-recoil",
+  "move-drain-heal",
+  "move-self-destruct",
+  "move-one-hit-ko",
+  "move-fixed-damage",
+  "move-counter-return",
+  "move-copy-transform",
+  "move-screens-haze",
+  "move-recharge-turn",
+  "move-heal-self",
+  "creature-hit-points",
+  "faint-switch-next",
+  "switch-in-battle",
+  "flee-wild-battle",
+  "capture-ball-throw",
+  "ball-kinds-tiers",
+  "capture-overflow-to-box",
+  "xp-levels",
+  "growth-curves",
+  "xp-share-participants",
+  "stat-formula-hidden-values",
+  "evolve-by-level",
+  "learn-move-on-level",
+  "gift-creatures",
+  "badges-gym",
+  "obedience-by-badge",
+  "creature-log-seen-owned",
+  "inventory-bag-kinds",
+  "storage-pc",
+  "currency",
+  "shop-buy-with-currency",
+  "shop-sell-item",
+  "healing-items",
+  "healing-house-free",
+  "whiteout-return",
+  "trainer-line-of-sight",
+  "trainer-ai-move-pick",
+  "wild-ai-random-move",
+  "trainer-ai-item-use",
+  "trainer-ai-switch",
+  "trainer-prize-money",
+  "rival-counter-pick",
+  "gym-leader-fight",
+  "key-item-gate",
+  "dungeon-multi-floor",
+  "safari-bait-rock",
+  "no-day-night",
+  "dialogue",
+  "interact-use",
+  "npc-wander-stand",
+  "start-menu-entries",
+  "party-screen-reorder",
+  "summary-stats-page",
+  "options-text-battle",
+  "save-one-slot-manual",
+  "title-menu",
+  "music-ambience",
+  "battle-music-jingle",
+  "creature-cry",
+  "achievements",
+  "auto-player-menu-bot"
+ ],
+ "not_sure": [
+  "Player and tile sizes, bike speed and fishing rod details are from memory.",
+  "The paralysis lost-turn chance (25 percent) and the experience gain formula are from memory.",
+  "Selling price (half) and obedience level limits per badge are from memory.",
+  "Trainer sight range (3 to 5 tiles) and trainers per route are from memory."
+ ]
+}

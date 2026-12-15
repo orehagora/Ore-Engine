@@ -1,0 +1,218 @@
+{
+ "key": "the_hitchhiker_s_guide_to_the_galaxy",
+ "title": "First chapters: short linked vignettes, each room small and object-filled, one hard timed spike (about 31 locations)",
+ "archetype": "vignette_chain",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BEDROOM",
+   "rect": [
+    0,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HALL",
+   "rect": [
+    8,
+    0,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FRONT YARD",
+   "rect": [
+    14,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "PUB",
+   "rect": [
+    24,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SHIP CORRIDOR",
+   "rect": [
+    32,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TIMED PUZZLE ROOM",
+   "rect": [
+    42,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CONTROL ROOM",
+   "rect": [
+    40,
+    8,
+    10,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    8,
+    4
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    14,
+    4
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    24,
+    4
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    32,
+    4
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    42,
+    4
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    43,
+    8
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    4,
+    4
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    4,
+    4
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "npc",
+   "at": [
+    19,
+    4
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    28,
+    4
+   ],
+   "label": "PICKUPS",
+   "count": 3
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    46,
+    4
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    46,
+    13
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ]
+}

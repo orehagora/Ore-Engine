@@ -1,0 +1,2413 @@
+{
+ "key": "grand_theft_auto_v",
+ "world": "large map",
+ "camera": [
+  "third person follow",
+  "first person"
+ ],
+ "unit": "region",
+ "atoms": [
+  {
+   "id": "third-person",
+   "group": "camera",
+   "what": "A camera behind the player on foot and in vehicles, freely rotated around.",
+   "input": "right stick",
+   "numbers": {},
+   "feedback": "none",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-orbit",
+   "group": "camera",
+   "what": "The player can turn the camera around the character or vehicle; it drifts back behind when idle.",
+   "input": "right stick",
+   "numbers": {},
+   "feedback": "none",
+   "needs": [
+    "third-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "camera-orbit",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "first-person-toggle",
+   "group": "camera",
+   "what": "An optional first-person view on foot and in vehicles.",
+   "input": "view button",
+   "numbers": {},
+   "feedback": "cockpit view",
+   "needs": [
+    "third-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-view-toggle",
+   "group": "camera",
+   "what": "Several camera distances can be cycled.",
+   "input": "view button",
+   "numbers": {},
+   "feedback": "camera distance changes",
+   "needs": [
+    "third-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "camera-character-switch-sky",
+   "group": "camera",
+   "what": "Switching character zooms the camera up to the sky and down onto the other person.",
+   "input": "switch",
+   "numbers": {},
+   "feedback": "sky zoom transition",
+   "needs": [
+    "character-switch-three"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "Walk and run with analog speed.",
+   "input": "left stick",
+   "numbers": {},
+   "feedback": "footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sprint-stamina",
+   "group": "movement",
+   "what": "Sprinting drains a stamina bar that rises with the stamina skill.",
+   "input": "tap or hold sprint",
+   "numbers": {},
+   "feedback": "stamina bar under radar",
+   "needs": [
+    "skill-level-by-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "A jump that can clear small gaps.",
+   "input": "jump",
+   "numbers": {},
+   "feedback": "jump animation",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "climb-ledge-pullup",
+   "group": "movement",
+   "what": "Jumping at low walls and fences climbs over them.",
+   "input": "jump at wall",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swim-surface-and-dive",
+   "group": "movement",
+   "what": "The player swims on the surface and dives under with a limited breath.",
+   "input": "dive button",
+   "numbers": {
+    "breath": "unknown"
+   },
+   "feedback": "breath bar",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "swimming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "breath-meter-underwater",
+   "group": "health",
+   "what": "Breath under water drains then drowning damage starts; lung skill extends it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "breath bar",
+   "needs": [
+    "swim-surface-and-dive"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "oxygen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scuba-gear-dive",
+   "group": "movement",
+   "what": "A diving kit removes the breath limit under water.",
+   "input": "wear from boat",
+   "numbers": {},
+   "feedback": "mask and tank",
+   "needs": [
+    "breath-meter-underwater"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fall-damage",
+   "group": "damage",
+   "what": "Long falls hurt or kill without a parachute; ragdoll on hard landings.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ragdoll",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "parachute-deploy",
+   "group": "movement",
+   "what": "A parachute opens on demand during falls from height and can be steered.",
+   "input": "press in air",
+   "numbers": {},
+   "feedback": "canopy",
+   "needs": [
+    "fall-damage"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "gliding",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ragdoll-physics",
+   "group": "movement",
+   "what": "Characters fall and tumble with physics when hit by cars, blasts or falls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tumbling body",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cover-snap-wall",
+   "group": "combat-ranged",
+   "what": "A cover button snaps the player to walls and objects; peek and blind fire from cover.",
+   "input": "cover button",
+   "numbers": {},
+   "feedback": "shoulder camera, crouched pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cover-blind-fire",
+   "group": "combat-ranged",
+   "what": "From cover the player can fire blindly without exposing.",
+   "input": "fire while in cover",
+   "numbers": {},
+   "feedback": "gun held over cover",
+   "needs": [
+    "cover-snap-wall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aim-auto-soft-lock",
+   "group": "combat-ranged",
+   "what": "Aiming snaps to the nearest enemy; a full free-aim option exists.",
+   "input": "hold aim",
+   "numbers": {},
+   "feedback": "reticle on target, hit marker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "auto-aim",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A dot reticle turns red over enemies; a hit marker shows hits.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dot, hit tick",
+   "needs": [
+    "aim-auto-soft-lock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "crosshair",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shooting",
+   "group": "combat-ranged",
+   "what": "Guns fire bullets with spread and recoil.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "muzzle flash, impacts",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "headshot-bonus",
+   "group": "damage",
+   "what": "Hits to the head deal far more damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "head snap",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "critical-hits",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-wheel-slowmo",
+   "group": "weapons",
+   "what": "A ring menu of weapon classes opens and slows time while picking.",
+   "input": "hold wheel button",
+   "numbers": {},
+   "feedback": "ring menu, slowed world",
+   "needs": [
+    "weapon-switching"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-switching",
+   "group": "weapons",
+   "what": "The player cycles weapons by class.",
+   "input": "wheel or tap",
+   "numbers": {},
+   "feedback": "draw animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "weapon-switching",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-classes-many",
+   "group": "weapons",
+   "what": "Weapons fall in classes: melee, pistols, SMGs, shotguns, rifles, machine guns, snipers, heavy launchers and thrown explosives.",
+   "input": "",
+   "numbers": {
+    "weapons": "50"
+   },
+   "feedback": "weapon icons",
+   "needs": [
+    "weapon-switching"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-clip-reload",
+   "group": "weapons",
+   "what": "Guns fire from a magazine and reload from a reserve.",
+   "input": "reload",
+   "numbers": {
+    "reserve_cap": "unknown"
+   },
+   "feedback": "ammo count by radar",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-attachments-upgrade",
+   "group": "weapons",
+   "what": "Weapons can be fitted with scopes, grips, silencers, bigger magazines and tints at a shop.",
+   "input": "buy at gun shop",
+   "numbers": {},
+   "feedback": "attachment visible",
+   "needs": [
+    "shop-buy-with-currency"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "silencer-stealth",
+   "group": "stealth",
+   "what": "A silenced weapon does not draw attention.",
+   "input": "",
+   "numbers": {},
+   "feedback": "quiet shots",
+   "needs": [
+    "weapon-attachments-upgrade"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "sniper-zoom-scope",
+   "group": "weapons",
+   "what": "Sniper rifles zoom through a scope.",
+   "input": "aim",
+   "numbers": {},
+   "feedback": "scope overlay",
+   "needs": [
+    "weapon-classes-many"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "aim-down-sights",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "grenade-throw-arc",
+   "group": "weapons",
+   "what": "Grenades, sticky bombs and fire bottles are thrown; sticky bombs are detonated by phone.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "arc, blast",
+   "needs": [
+    "explosion-area-damage"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "throwing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "explosion-area-damage",
+   "group": "damage",
+   "what": "Blasts hurt and fling everything near, and set vehicles on fire.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fireball",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-basic-attack",
+   "group": "combat-melee",
+   "what": "Punches and melee weapons with a light and heavy hit and a counter.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "punch sound",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-counter-dodge",
+   "group": "combat-melee",
+   "what": "A well-timed dodge and counter during melee.",
+   "input": "dodge then attack",
+   "numbers": {},
+   "feedback": "counter animation",
+   "needs": [
+    "melee-basic-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "stealth-crouch-move",
+   "group": "stealth",
+   "what": "Stealth mode crouches the player, quiets steps and shows noise on the radar.",
+   "input": "stealth button",
+   "numbers": {},
+   "feedback": "crouched walk, noise ring on radar",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stealth",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "stealth-takedown",
+   "group": "stealth",
+   "what": "Attacking an unaware enemy from behind in stealth mode takes them down at once.",
+   "input": "attack from behind",
+   "numbers": {},
+   "feedback": "takedown animation",
+   "needs": [
+    "stealth-crouch-move"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stealth-takedown",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "A health bar empties as damage is taken; empty means wasted.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar under radar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-regen-low-threshold",
+   "group": "health",
+   "what": "Health regenerates slowly up to half when not taking damage.",
+   "input": "avoid damage",
+   "numbers": {
+    "regen_cap": "50 %"
+   },
+   "feedback": "bar refills",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour-reduces-damage",
+   "group": "health",
+   "what": "Body armour is a separate bar that absorbs damage and does not regenerate.",
+   "input": "",
+   "numbers": {
+    "max": "100"
+   },
+   "feedback": "blue bar",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "armour",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pickup-health",
+   "group": "pickups",
+   "what": "Health packs and snacks restore health.",
+   "input": "walk over or eat",
+   "numbers": {},
+   "feedback": "bar fills",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "death-respawn-hospital",
+   "group": "meta",
+   "what": "When health is gone the player wakes at the nearest hospital, paying a fee and losing some weapons or ammo.",
+   "input": "",
+   "numbers": {},
+   "feedback": "WASTED screen, hospital",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arrest-respawn-station",
+   "group": "meta",
+   "what": "When arrested the player is released at a police station, losing cash and weapons.",
+   "input": "",
+   "numbers": {},
+   "feedback": "BUSTED screen",
+   "needs": [
+    "wanted-stars-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "arrest-jail",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-switch-three",
+   "group": "abilities",
+   "what": "The player switches at will between three people, each in their own place in the world.",
+   "input": "switch wheel",
+   "numbers": {},
+   "feedback": "face wheel, sky zoom",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-switch-mid-mission",
+   "group": "abilities",
+   "what": "In some missions the player switches between the three to control different roles.",
+   "input": "switch wheel",
+   "numbers": {},
+   "feedback": "highlighted faces",
+   "needs": [
+    "character-switch-three"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-idle-life",
+   "group": "allies",
+   "what": "Unplayed people live a scripted day (home, driving, hobby) and are found doing it when switched in.",
+   "input": "",
+   "numbers": {},
+   "feedback": "switch-in scene",
+   "needs": [
+    "character-switch-three"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "special-ability-meter",
+   "group": "abilities",
+   "what": "Each person has one special power on a meter that fills with skilled play and drains on use.",
+   "input": "press both sticks",
+   "numbers": {
+    "refill": "unknown"
+   },
+   "feedback": "bar beside health",
+   "needs": [
+    "character-switch-three"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-slow-time-aim",
+   "group": "abilities",
+   "what": "One person slows time while shooting.",
+   "input": "ability button",
+   "numbers": {},
+   "feedback": "slow motion, colour shift",
+   "needs": [
+    "special-ability-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "bullet-time",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-slow-time-drive",
+   "group": "abilities",
+   "what": "One person slows time while driving for precise turns.",
+   "input": "ability button",
+   "numbers": {},
+   "feedback": "slow motion in car",
+   "needs": [
+    "special-ability-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "bullet-time",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-rage-double-damage",
+   "group": "abilities",
+   "what": "One person deals double damage and takes half while the meter lasts.",
+   "input": "ability button",
+   "numbers": {},
+   "feedback": "red tint",
+   "needs": [
+    "special-ability-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-level-by-use",
+   "group": "progression",
+   "what": "Eight skills (stamina, shooting, strength, stealth, flying, driving, lung, special) rise with use.",
+   "input": "",
+   "numbers": {
+    "skills": "8"
+   },
+   "feedback": "skill bars in stats",
+   "needs": [
+    "character-switch-three"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enter-vehicle",
+   "group": "vehicles",
+   "what": "Any vehicle can be entered; occupied ones are taken by pulling the driver out.",
+   "input": "enter button",
+   "numbers": {},
+   "feedback": "jack animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enter-vehicle",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "car-stealing",
+   "group": "vehicles",
+   "what": "Parked cars may need the window broken; stealing in view adds wanted stars.",
+   "input": "enter locked car",
+   "numbers": {},
+   "feedback": "glass breaks",
+   "needs": [
+    "enter-vehicle",
+    "wanted-stars-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "car-stealing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "driving",
+   "group": "vehicles",
+   "what": "Cars accelerate, brake, reverse, handbrake and steer with arcade grip.",
+   "input": "throttle, brake, steer",
+   "numbers": {},
+   "feedback": "engine sound",
+   "needs": [
+    "enter-vehicle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "arcade-handling",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-handbrake-slide",
+   "group": "vehicles",
+   "what": "The handbrake makes the car slide around corners.",
+   "input": "handbrake",
+   "numbers": {},
+   "feedback": "tyre smoke",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "vehicle-damage",
+   "group": "vehicles",
+   "what": "Vehicles dent, lose parts, smoke, catch fire and explode.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dents, smoke, fire",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "vehicle-damage",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-flip-stuck",
+   "group": "vehicles",
+   "what": "An upside-down car can be rocked back over or burns.",
+   "input": "steer left right",
+   "numbers": {},
+   "feedback": "car rocks",
+   "needs": [
+    "vehicle-damage"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "motorbikes",
+   "group": "vehicles",
+   "what": "Motorbikes and bicycles with wheelies and falling off on crashes.",
+   "input": "lean",
+   "numbers": {},
+   "feedback": "rider thrown",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "motorbikes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "helicopters",
+   "group": "vehicles",
+   "what": "Helicopters fly with lift, yaw and tilt.",
+   "input": "stick and triggers",
+   "numbers": {},
+   "feedback": "rotor sound",
+   "needs": [
+    "enter-vehicle"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "helicopters",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "planes",
+   "group": "vehicles",
+   "what": "Planes take off, fly, roll and land; crashes destroy them.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "engine whine",
+   "needs": [
+    "enter-vehicle"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "planes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boats",
+   "group": "vehicles",
+   "what": "Boats and jet skis ride the water with waves.",
+   "input": "throttle steer",
+   "numbers": {},
+   "feedback": "spray",
+   "needs": [
+    "enter-vehicle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "boats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "submarine-small",
+   "group": "vehicles",
+   "what": "A small submarine dives and explores the sea bed.",
+   "input": "dive controls",
+   "numbers": {},
+   "feedback": "sonar",
+   "needs": [
+    "boats"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drive-by-shooting",
+   "group": "combat-ranged",
+   "what": "The player can fire side arms from a moving vehicle.",
+   "input": "aim and fire in car",
+   "numbers": {},
+   "feedback": "gun out of window",
+   "needs": [
+    "driving",
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "radio-stations",
+   "group": "audio-feedback",
+   "what": "Vehicles play radio stations that can be changed.",
+   "input": "radio button",
+   "numbers": {},
+   "feedback": "station name",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "traffic",
+   "group": "world",
+   "what": "Civilian traffic drives lanes, stops at lights and honks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cars on roads",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "traffic",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "traffic-react-crash",
+   "group": "enemies",
+   "what": "Civilian drivers swerve, flee when shot and may get out to fight when jacked.",
+   "input": "",
+   "numbers": {},
+   "feedback": "driver jumps out",
+   "needs": [
+    "traffic"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pedestrian-loop",
+   "group": "world",
+   "what": "Pedestrians walk, talk, jog, use phones and react to danger by fleeing, filming, calling police or fighting back.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crowd sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "npc-crowds",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pedestrian-call-police",
+   "group": "enemies",
+   "what": "A pedestrian who sees a crime may phone the police and raise the wanted level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "phone to ear",
+   "needs": [
+    "pedestrian-loop",
+    "wanted-stars-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "pedestrian-drop-cash",
+   "group": "pickups",
+   "what": "Defeated pedestrians drop small cash.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "cash bundle",
+   "needs": [
+    "pedestrian-loop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "wanted-stars-five",
+   "group": "enemies",
+   "what": "Crimes seen by police raise a wanted level of up to five stars, each bringing a stronger response.",
+   "input": "",
+   "numbers": {
+    "max": "5"
+   },
+   "feedback": "stars on HUD, sirens",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "wanted-level",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wanted-search-zone",
+   "group": "enemies",
+   "what": "While wanted out of sight, a search circle shows on the radar and the level drops when the player stays out of it until it cools.",
+   "input": "",
+   "numbers": {
+    "cooldown": "unknown"
+   },
+   "feedback": "flashing stars, circle on radar",
+   "needs": [
+    "wanted-stars-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wanted-lose-paint-shop",
+   "group": "enemies",
+   "what": "Repainting the vehicle at a garage while unseen clears the wanted level.",
+   "input": "drive into paint shop",
+   "numbers": {
+    "cost": "unknown"
+   },
+   "feedback": "stars vanish",
+   "needs": [
+    "wanted-search-zone"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "police-foot-arrest",
+   "group": "enemies",
+   "what": "At one star officers try to arrest; at more they shoot, take cover and call backup.",
+   "input": "",
+   "numbers": {
+    "hp": "medium"
+   },
+   "feedback": "officer shouts",
+   "needs": [
+    "wanted-stars-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "police-car-chase-ram",
+   "group": "enemies",
+   "what": "Police cars chase, ram and try to spin the player, setting roadblocks at higher stars.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sirens, rams",
+   "needs": [
+    "wanted-stars-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "police-helicopter-light",
+   "group": "enemies",
+   "what": "A police helicopter follows with a search light and gunfire.",
+   "input": "",
+   "numbers": {},
+   "feedback": "light cone",
+   "needs": [
+    "wanted-stars-five"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "special-armed-team",
+   "group": "enemies",
+   "what": "At four stars heavily armoured teams arrive in vans and rush the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "armoured units",
+   "needs": [
+    "wanted-stars-five"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "military-response",
+   "group": "enemies",
+   "what": "At top level armoured trucks, jets and attack helicopters join.",
+   "input": "",
+   "numbers": {},
+   "feedback": "military vehicles",
+   "needs": [
+    "wanted-stars-five"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "restricted-zone-military",
+   "group": "world",
+   "what": "Entering a military base raises wanted stars at once.",
+   "input": "",
+   "numbers": {},
+   "feedback": "alarm",
+   "needs": [
+    "wanted-stars-five"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "gang-turf-hostile",
+   "group": "enemies",
+   "what": "Rival crews stand in their turf and attack on sight or after a mission, in groups with drive-bys.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured clothes",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-chain",
+   "group": "quests",
+   "what": "Story missions are taken from contacts marked on the map and run in a set order.",
+   "input": "",
+   "numbers": {
+    "missions": "69"
+   },
+   "feedback": "mission marker letters on the map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-start-marker",
+   "group": "quests",
+   "what": "Walking into a marker starts a mission with a short scene.",
+   "input": "walk in",
+   "numbers": {},
+   "feedback": "glowing marker",
+   "needs": [
+    "mission-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "mission-objective-text",
+   "group": "ui-hud",
+   "what": "Objectives appear as short text lines at the bottom, with a yellow route on the radar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "subtitle text, route line",
+   "needs": [
+    "mission-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "objective-marker",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-checkpoints",
+   "group": "save",
+   "what": "Failed missions restart from a mid-mission checkpoint.",
+   "input": "",
+   "numbers": {},
+   "feedback": "retry prompt",
+   "needs": [
+    "mission-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mission-fail-reasons",
+   "group": "quests",
+   "what": "A mission fails if a target escapes, an ally dies or a vehicle is destroyed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "MISSION FAILED text",
+   "needs": [
+    "mission-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mission-replay-medals",
+   "group": "progression",
+   "what": "Missions can be replayed with bonus goals graded bronze, silver or gold.",
+   "input": "replay menu",
+   "numbers": {},
+   "feedback": "medal results",
+   "needs": [
+    "mission-chain"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "heist-plan-approach",
+   "group": "quests",
+   "what": "A heist starts with a planning board to choose an approach such as quiet or loud.",
+   "input": "choose on board",
+   "numbers": {
+    "approaches": "2"
+   },
+   "feedback": "planning board",
+   "needs": [
+    "mission-chain"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "heist-crew-pick",
+   "group": "allies",
+   "what": "For a heist the player picks crew specialists, each with a skill and a cut of the take.",
+   "input": "pick crew",
+   "numbers": {},
+   "feedback": "crew cards with cut percent",
+   "needs": [
+    "heist-plan-approach"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crew-skill-grows",
+   "group": "allies",
+   "what": "Crew members who survive a heist gain skill and ask for a larger cut.",
+   "input": "",
+   "numbers": {},
+   "feedback": "skill bar rises",
+   "needs": [
+    "heist-crew-pick"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crew-step-fail-by-skill",
+   "group": "allies",
+   "what": "A low-skill crew member may fail their step and lose part of the take.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lost loot bags",
+   "needs": [
+    "heist-crew-pick"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "heist-prep-missions",
+   "group": "quests",
+   "what": "Heists need set-up jobs to steal vehicles or gear before the finale.",
+   "input": "",
+   "numbers": {},
+   "feedback": "prep list",
+   "needs": [
+    "heist-plan-approach"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "heist-take-split",
+   "group": "economy",
+   "what": "The final take is split by the crew cuts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "payout screen",
+   "needs": [
+    "heist-crew-pick"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-ending-choice",
+   "group": "quests",
+   "what": "The last story choice picks one of three endings.",
+   "input": "choose",
+   "numbers": {},
+   "feedback": "ending",
+   "needs": [
+    "mission-chain"
+   ],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "side-strangers-stories",
+   "group": "quests",
+   "what": "Optional one-off characters give short side stories.",
+   "input": "",
+   "numbers": {
+    "count": "66"
+   },
+   "feedback": "blue question markers",
+   "needs": [
+    "mission-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "random-events-roadside",
+   "group": "quests",
+   "what": "Roadside scenes such as muggings or chases appear; helping gives a reward.",
+   "input": "",
+   "numbers": {
+    "count": "60"
+   },
+   "feedback": "flashing blips",
+   "needs": [
+    "pedestrian-loop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "random-events",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hobby-activities",
+   "group": "quests",
+   "what": "Many sports and pastimes (golf, tennis, darts, races, flight school, hunting) are side activities.",
+   "input": "",
+   "numbers": {
+    "count": "61"
+   },
+   "feedback": "activity icons",
+   "needs": [
+    "mission-chain"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "race-street-offroad",
+   "group": "quests",
+   "what": "Street, sea, air and off-road races against AI drivers with rubber-banding.",
+   "input": "",
+   "numbers": {},
+   "feedback": "checkpoints and position",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "racing-laps",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "stunt-jump-ramps",
+   "group": "level-pieces",
+   "what": "Marked ramps grant a bonus when the jump is landed cleanly, with a slow-motion camera.",
+   "input": "",
+   "numbers": {
+    "count": "50"
+   },
+   "feedback": "slow-motion cam, text",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "under-bridge-flights",
+   "group": "quests",
+   "what": "Flying under bridges and through narrow gaps counts as collectibles.",
+   "input": "",
+   "numbers": {
+    "bridges": "50",
+    "knife": "15"
+   },
+   "feedback": "text notice",
+   "needs": [
+    "planes"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "collectibles-hidden-sets",
+   "group": "pickups",
+   "what": "Hidden collectible sets such as parts, scraps, drums and plants are scattered.",
+   "input": "",
+   "numbers": {
+    "sets": "10"
+   },
+   "feedback": "counter notice",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooting-range",
+   "group": "quests",
+   "what": "A gun range challenges with medals unlock weapon rewards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hunting-wild-animals",
+   "group": "quests",
+   "what": "Animals in the countryside can be hunted for photos and rewards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "call sounds",
+   "needs": [
+    "ambient-wildlife"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "taxi-fare-missions",
+   "group": "quests",
+   "what": "Taxi fares give rides to destinations for pay.",
+   "input": "drive fare",
+   "numbers": {},
+   "feedback": "meter",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "tow-ambulance-jobs",
+   "group": "quests",
+   "what": "Service vehicles give side jobs such as towing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "job text",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "currency-cash",
+   "group": "economy",
+   "what": "Money is earned from missions, heists, events and sold goods, and spent in shops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cash count top right",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "Shops sell weapons, clothes, haircuts, tattoos and snacks.",
+   "input": "walk in, browse menu",
+   "numbers": {},
+   "feedback": "shop menu",
+   "needs": [
+    "currency-cash"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stock-market-trade",
+   "group": "economy",
+   "what": "A phone browser trades shares whose prices move with world events and missions.",
+   "input": "buy and sell",
+   "numbers": {},
+   "feedback": "price graph",
+   "needs": [
+    "currency-cash"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "market-prices",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "property-buy-income",
+   "group": "economy",
+   "what": "Businesses and garages can be bought for weekly income.",
+   "input": "buy at sign",
+   "numbers": {},
+   "feedback": "income message",
+   "needs": [
+    "currency-cash"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "vehicle-tuning",
+   "group": "vehicles",
+   "what": "A garage changes paint, engine, armour, brakes, wheels and more for money.",
+   "input": "drive in, menu",
+   "numbers": {},
+   "feedback": "car changes",
+   "needs": [
+    "currency-cash"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "vehicle-tuning",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wardrobe-clothes",
+   "group": "meta",
+   "what": "Clothes, hair and tattoos are bought and changed at home or in shops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "appearance changes",
+   "needs": [
+    "currency-cash"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "character-customiser",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "garage-store-vehicles",
+   "group": "vehicles",
+   "what": "Vehicles parked in a personal garage are kept.",
+   "input": "park",
+   "numbers": {},
+   "feedback": "saved car",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "phone-menu",
+   "group": "ui-menus",
+   "what": "A mobile phone has contacts, a camera, internet, quick save and mission calls.",
+   "input": "phone button",
+   "numbers": {},
+   "feedback": "phone on screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "phone-calls-missions",
+   "group": "dialogue",
+   "what": "Contacts call the player to start or follow missions; the player can call contacts.",
+   "input": "answer",
+   "numbers": {},
+   "feedback": "ringtone and subtitles",
+   "needs": [
+    "phone-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "phone-camera-photo",
+   "group": "interaction",
+   "what": "The phone camera takes photos and selfies.",
+   "input": "phone camera",
+   "numbers": {},
+   "feedback": "photo",
+   "needs": [
+    "phone-menu"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "photography",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "minimap",
+   "group": "ui-hud",
+   "what": "A round radar shows roads, blips, police, routes and the search zone.",
+   "input": "",
+   "numbers": {},
+   "feedback": "radar bottom left",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "radar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-screen-waypoint",
+   "group": "ui-menus",
+   "what": "The pause map lets the player place a waypoint that the radar routes to.",
+   "input": "pause map",
+   "numbers": {},
+   "feedback": "route line",
+   "needs": [
+    "minimap"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "waypoint",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gps-route-line",
+   "group": "ui-hud",
+   "what": "A coloured line on the radar shows the road route to the target.",
+   "input": "",
+   "numbers": {},
+   "feedback": "route line",
+   "needs": [
+    "map-screen-waypoint"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-cash-stars",
+   "group": "ui-hud",
+   "what": "The HUD shows cash, wanted stars, weapon and ammo.",
+   "input": "",
+   "numbers": {},
+   "feedback": "top right panel",
+   "needs": [
+    "currency-cash"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-health-armour-bars",
+   "group": "ui-hud",
+   "what": "Health, armour and special bars sit under the radar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bars",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "phase-day-night-cycle",
+   "group": "time",
+   "what": "A day and night clock changes light, crowds and traffic.",
+   "input": "",
+   "numbers": {
+    "minute": "2 s"
+   },
+   "feedback": "sky colour, street lights",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "day-night",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "weather",
+   "group": "world",
+   "what": "Weather changes between clear, cloud, rain, thunder and fog.",
+   "input": "",
+   "numbers": {},
+   "feedback": "weather effects",
+   "needs": [
+    "phase-day-night-cycle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "weather",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "world-open-from-start",
+   "group": "world",
+   "what": "After the prologue the whole map is open.",
+   "input": "",
+   "numbers": {},
+   "feedback": "none",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "open-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "world-large-mixed-terrain",
+   "group": "world",
+   "what": "One big map with a city, desert, countryside, mountains and sea.",
+   "input": "",
+   "numbers": {
+    "area": "75 km2"
+   },
+   "feedback": "varied areas",
+   "needs": [
+    "world-open-from-start"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "interiors-enterable",
+   "group": "world",
+   "what": "Some buildings such as safehouses, shops and mission places can be entered.",
+   "input": "",
+   "numbers": {},
+   "feedback": "interior",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ambient-wildlife",
+   "group": "world",
+   "what": "Wild animals graze, flee or attack: deer flee, cats and boars charge, sharks hunt swimmers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "animal sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "ambient-wildlife",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-water-predator",
+   "group": "enemies",
+   "what": "Sharks attack swimmers in deep water.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fin",
+   "needs": [
+    "ambient-wildlife"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "pet-dog-follow",
+   "group": "allies",
+   "what": "A pet dog follows one person and can do tricks and fetch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dog",
+   "needs": [
+    "character-switch-three"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "pets",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "emergency-services-ai",
+   "group": "allies",
+   "what": "Ambulances and fire trucks arrive at scenes, revive or extinguish, then drive away.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sirens",
+   "needs": [
+    "pedestrian-loop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ally-mission-ai",
+   "group": "allies",
+   "what": "Partners in missions drive, shoot and follow scripted paths.",
+   "input": "",
+   "numbers": {},
+   "feedback": "partner lines",
+   "needs": [
+    "mission-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cutscenes",
+   "group": "meta",
+   "what": "Scenes in the game engine tell the story before and after missions.",
+   "input": "skip",
+   "numbers": {},
+   "feedback": "letterbox",
+   "needs": [
+    "mission-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "save-at-bed",
+   "group": "save",
+   "what": "The game is saved by sleeping in a safehouse bed or by phone quick save.",
+   "input": "use bed or phone",
+   "numbers": {},
+   "feedback": "save menu",
+   "needs": [
+    "phone-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "autosave-on-mission-pass",
+   "group": "save",
+   "what": "The game autosaves after missions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spinner icon",
+   "needs": [
+    "mission-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "Pause opens the map, stats, brief log and settings.",
+   "input": "start",
+   "numbers": {},
+   "feedback": "tabs",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stats-progress-screen",
+   "group": "ui-menus",
+   "what": "A stats page shows skills, completion percentage and records.",
+   "input": "pause stats",
+   "numbers": {},
+   "feedback": "percent",
+   "needs": [
+    "pause-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "completion-percent",
+   "group": "meta",
+   "what": "A 100 percent checklist counts missions, side stories, events, hobbies and collectibles.",
+   "input": "",
+   "numbers": {
+    "items": "many"
+   },
+   "feedback": "completion percent",
+   "needs": [
+    "stats-progress-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-passed-screen",
+   "group": "ui-menus",
+   "what": "A results banner shows mission passed, medals and cash earned.",
+   "input": "",
+   "numbers": {},
+   "feedback": "big banner",
+   "needs": [
+    "mission-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "Title screen with load and settings.",
+   "input": "",
+   "numbers": {},
+   "feedback": "menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Settings for camera, controls, audio, display.",
+   "input": "",
+   "numbers": {},
+   "feedback": "menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "subtitles",
+   "group": "ui-hud",
+   "what": "Dialogue is shown as subtitles.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text",
+   "needs": [
+    "cutscenes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "third-person",
+  "camera-orbit",
+  "first-person-toggle",
+  "camera-view-toggle",
+  "camera-character-switch-sky",
+  "walking",
+  "sprint-stamina",
+  "jump",
+  "climb-ledge-pullup",
+  "swim-surface-and-dive",
+  "breath-meter-underwater",
+  "fall-damage",
+  "ragdoll-physics",
+  "cover-snap-wall",
+  "cover-blind-fire",
+  "aim-auto-soft-lock",
+  "crosshair",
+  "shooting",
+  "headshot-bonus",
+  "weapon-wheel-slowmo",
+  "weapon-switching",
+  "weapon-classes-many",
+  "ammo-clip-reload",
+  "explosion-area-damage",
+  "melee-basic-attack",
+  "melee-counter-dodge",
+  "stealth-crouch-move",
+  "stealth-takedown",
+  "hit-points",
+  "health-regen-low-threshold",
+  "armour-reduces-damage",
+  "pickup-health",
+  "death-respawn-hospital",
+  "arrest-respawn-station",
+  "character-switch-three",
+  "character-idle-life",
+  "special-ability-meter",
+  "ability-slow-time-aim",
+  "ability-slow-time-drive",
+  "ability-rage-double-damage",
+  "skill-level-by-use",
+  "enter-vehicle",
+  "car-stealing",
+  "driving",
+  "vehicle-handbrake-slide",
+  "vehicle-damage",
+  "vehicle-flip-stuck",
+  "motorbikes",
+  "boats",
+  "drive-by-shooting",
+  "radio-stations",
+  "traffic",
+  "traffic-react-crash",
+  "pedestrian-loop",
+  "pedestrian-call-police",
+  "pedestrian-drop-cash",
+  "wanted-stars-five",
+  "wanted-search-zone",
+  "wanted-lose-paint-shop",
+  "police-foot-arrest",
+  "police-car-chase-ram",
+  "gang-turf-hostile",
+  "mission-chain",
+  "mission-start-marker",
+  "mission-objective-text",
+  "mission-checkpoints",
+  "mission-fail-reasons",
+  "side-strangers-stories",
+  "random-events-roadside",
+  "stunt-jump-ramps",
+  "collectibles-hidden-sets",
+  "currency-cash",
+  "shop-buy-with-currency",
+  "vehicle-tuning",
+  "wardrobe-clothes",
+  "garage-store-vehicles",
+  "phone-menu",
+  "phone-calls-missions",
+  "minimap",
+  "map-screen-waypoint",
+  "gps-route-line",
+  "hud-cash-stars",
+  "hud-health-armour-bars",
+  "phase-day-night-cycle",
+  "weather",
+  "world-open-from-start",
+  "world-large-mixed-terrain",
+  "interiors-enterable",
+  "emergency-services-ai",
+  "ally-mission-ai",
+  "cutscenes",
+  "save-at-bed",
+  "autosave-on-mission-pass",
+  "pause-menu",
+  "stats-progress-screen",
+  "completion-percent",
+  "mission-passed-screen",
+  "title-menu",
+  "settings-menu",
+  "subtitles"
+ ],
+ "not_sure": [
+  "Wanted response per star is partly from memory.",
+  "Clock speed (1 game minute in 2 real seconds) is from memory.",
+  "Weapon count about 50 is from memory."
+ ]
+}

@@ -1,0 +1,454 @@
+{
+ "key": "archetype:open_world",
+ "title": "archetype example",
+ "archetype": "open_world",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FIELD",
+   "rect": [
+    0,
+    0,
+    60,
+    60
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    60,
+    0,
+    60,
+    60
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HILLS",
+   "rect": [
+    120,
+    0,
+    60,
+    60
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "TOWN",
+   "rect": [
+    180,
+    0,
+    60,
+    60
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    0,
+    60,
+    60,
+    60
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROCKS",
+   "rect": [
+    60,
+    60,
+    60,
+    60
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    120,
+    60,
+    60,
+    60
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COAST",
+   "rect": [
+    180,
+    60,
+    60,
+    60
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SNOWFIELD",
+   "rect": [
+    0,
+    120,
+    60,
+    60
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    60,
+    120,
+    60,
+    60
+   ]
+  },
+  {
+   "id": "r11",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RUINS",
+   "rect": [
+    120,
+    120,
+    60,
+    60
+   ]
+  },
+  {
+   "id": "r12",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    180,
+    120,
+    60,
+    60
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    120,
+    91
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r12",
+   "kind": "opening",
+   "at": [
+    211,
+    120
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r8",
+   "kind": "opening",
+   "at": [
+    211,
+    60
+   ]
+  },
+  {
+   "from": "r9",
+   "to": "r10",
+   "kind": "opening",
+   "at": [
+    60,
+    151
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    60,
+    31
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r11",
+   "kind": "opening",
+   "at": [
+    151,
+    120
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    91,
+    60
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r10",
+   "kind": "opening",
+   "at": [
+    91,
+    120
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    120,
+    31
+   ]
+  },
+  {
+   "from": "r11",
+   "to": "r12",
+   "kind": "opening",
+   "at": [
+    180,
+    151
+   ]
+  },
+  {
+   "from": "r10",
+   "to": "r11",
+   "kind": "opening",
+   "at": [
+    120,
+    151
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    151,
+    60
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    31,
+    60
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r9",
+   "kind": "opening",
+   "at": [
+    31,
+    120
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    180,
+    31
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "opening",
+   "at": [
+    180,
+    91
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    60,
+    91
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    19,
+    57
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    183,
+    133
+   ],
+   "floor": "f0",
+   "label": "LANDMARK 1"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    47,
+    5
+   ],
+   "floor": "f0",
+   "label": "LANDMARK 2"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    239,
+    13
+   ],
+   "floor": "f0",
+   "label": "LANDMARK 3"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    73,
+    55
+   ],
+   "floor": "f0",
+   "label": "LANDMARK 4"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    189,
+    3
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    45,
+    55
+   ],
+   "floor": "f0",
+   "label": "REST POINT"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    177,
+    129
+   ],
+   "floor": "f0",
+   "label": "REST POINT"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    85,
+    119
+   ],
+   "floor": "f0",
+   "label": "DUNGEON / BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    183,
+    153
+   ],
+   "floor": "f0"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r11",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r8",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r6",
+  "r7",
+  "r11",
+  "r12"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "open-world",
+  "biomes"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "key": "warcraft_iii_reign_of_chaos",
+ "title": "First skirmish map: symmetric two-start map, main base with one mine and ramp, expansion mine with guard camp, middle item and shop camps (about 40 maps, 37 chapters)",
+ "archetype": "symmetric_arena",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MAIN BASE A",
+   "rect": [
+    0,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "EXPANSION A",
+   "rect": [
+    14,
+    0,
+    12,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MID CAMPS",
+   "rect": [
+    26,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "EXPANSION B",
+   "rect": [
+    40,
+    0,
+    12,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MAIN BASE B",
+   "rect": [
+    38,
+    14,
+    14,
+    14
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "ramp",
+   "at": [
+    14,
+    7
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    26,
+    7
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    40,
+    7
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "ramp",
+   "at": [
+    41,
+    14
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    7
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    7,
+    7
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    6,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 1
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    20,
+    7
+   ],
+   "label": "PICKUPS",
+   "count": 1
+  },
+  {
+   "kind": "shop",
+   "at": [
+    33,
+    7
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    46,
+    7
+   ],
+   "label": "PICKUPS",
+   "count": 1
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    45,
+    21
+   ],
+   "label": "PICKUPS",
+   "count": 1
+  },
+  {
+   "kind": "goal",
+   "at": [
+    46,
+    22
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ]
+}

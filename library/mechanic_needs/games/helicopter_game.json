@@ -1,0 +1,628 @@
+{
+ "key": "helicopter_game",
+ "world": "endless world",
+ "camera": [
+  "side"
+ ],
+ "unit": "stage",
+ "atoms": [
+  {
+   "id": "cam-side-scroll",
+   "group": "camera",
+   "what": "The camera looks at the play plane from the side and scrolls to keep the avatar in view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "side-scroller",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-craft-fixed-column",
+   "group": "camera",
+   "what": "The craft stays at one fixed screen column while the world scrolls past it from right to left.",
+   "input": "",
+   "numbers": {
+    "column": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "cam-side-scroll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "auto-forward-scroll",
+   "group": "movement",
+   "what": "The craft moves forward by itself at a set speed; the player never controls forward motion.",
+   "input": "",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "scenery scrolls",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "auto-run",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hold-to-climb",
+   "group": "movement",
+   "what": "While one button is held the craft rises; when it is released the craft sinks.",
+   "input": "hold mouse button or key",
+   "numbers": {},
+   "feedback": "craft tilts up while rising",
+   "needs": [
+    "fall-gravity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "flapping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lift-speed-ramp",
+   "group": "movement",
+   "what": "Climb and fall speeds build up smoothly the longer the button is held or released, instead of jumping to a fixed speed.",
+   "input": "hold or release",
+   "numbers": {
+    "climb_accel": "unknown",
+    "fall_accel": "unknown",
+    "max_speed": "unknown"
+   },
+   "feedback": "craft tilts with its vertical speed",
+   "needs": [
+    "hold-to-climb"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "fall-gravity",
+   "group": "movement",
+   "what": "Without ground below, the avatar accelerates downward to a top fall speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fall pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "craft-tilt-visual",
+   "group": "movement",
+   "what": "The craft body tilts nose-up while climbing and nose-down while falling.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tilt",
+   "needs": [
+    "hold-to-climb"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "speed-rise-with-distance",
+   "group": "movement",
+   "what": "Forward speed grows slowly as the distance grows, up to a cap.",
+   "input": "",
+   "numbers": {
+    "rate": "unknown",
+    "max": "unknown"
+   },
+   "feedback": "faster scroll",
+   "needs": [
+    "auto-forward-scroll"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tunnel-wall-bands",
+   "group": "hazards",
+   "what": "The play strip has a rough ceiling and a rough floor; touching either ends the run.",
+   "input": "",
+   "numbers": {},
+   "feedback": "jagged wall lines",
+   "needs": [
+    "run-ends-on-touch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "hazards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tunnel-procedural",
+   "group": "world",
+   "what": "The tunnel is made endlessly ahead of the craft; wall heights drift up and down in random steps.",
+   "input": "",
+   "numbers": {
+    "step": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "tunnel-wall-bands"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "endless-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tunnel-gap-narrows",
+   "group": "world",
+   "what": "The gap between ceiling and floor closes slowly as distance grows, to a minimum.",
+   "input": "",
+   "numbers": {
+    "start_gap": "unknown",
+    "min_gap": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "tunnel-procedural"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "tunnel-drift-steepens",
+   "group": "world",
+   "what": "The wall drift between steps gets steeper with distance.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tunnel-procedural"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tunnel-calm-start",
+   "group": "world",
+   "what": "The first stretch is wide and gentle with no blocks so a new run can settle.",
+   "input": "",
+   "numbers": {
+    "length": "100-200 m"
+   },
+   "feedback": "",
+   "needs": [
+    "tunnel-procedural"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "obstacle-block-hanging",
+   "group": "hazards",
+   "what": "Blocks stand in the middle of the tunnel at a random height inside the gap; touching one ends the run.",
+   "input": "",
+   "numbers": {
+    "spacing": "unknown"
+   },
+   "feedback": "block shapes",
+   "needs": [
+    "run-ends-on-touch"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "hazards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "obstacle-spacing-tightens",
+   "group": "world",
+   "what": "Blocks come closer together as distance grows.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "obstacle-block-hanging"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "obstacle-gap-aware-height",
+   "group": "world",
+   "what": "A block's height is picked so a way past it always stays open inside the gap.",
+   "input": "",
+   "numbers": {
+    "min_clearance": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "obstacle-block-hanging"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "run-ends-on-touch",
+   "group": "health",
+   "what": "Any contact of the craft with a wall or block ends the run at once; there is no health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crash",
+   "needs": [],
+   "excludes": [
+    "health-points"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "one-hit-death",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crash-effect",
+   "group": "audio-feedback",
+   "what": "On contact the craft stops and falls or bursts in a short animation with a crash sound.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "burst or fall, crash sound",
+   "needs": [
+    "run-ends-on-touch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "instant-retry",
+   "group": "save",
+   "what": "After failure the player restarts the room or level at once with no menu wait.",
+   "input": "retry button or automatic",
+   "numbers": {
+    "delay": "unknown"
+   },
+   "feedback": "quick fade",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "instant-retry",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "click-to-start-prompt",
+   "group": "ui-menus",
+   "what": "Before each run the screen waits with a prompt; the first press starts flying.",
+   "input": "press",
+   "numbers": {},
+   "feedback": "prompt text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "distance-score",
+   "group": "scoring",
+   "what": "The score is the distance flown, counting up during the run.",
+   "input": "",
+   "numbers": {
+    "unit": "metres"
+   },
+   "feedback": "distance number",
+   "needs": [
+    "auto-forward-scroll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "distance-counter-hud",
+   "group": "ui-hud",
+   "what": "The current distance is shown on screen while flying.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number",
+   "needs": [
+    "distance-score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "best-score-kept",
+   "group": "scoring",
+   "what": "The highest distance is kept and shown beside the current one; beating it replaces it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "best number",
+   "needs": [
+    "distance-score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "high-score-stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "best-score-stored",
+   "group": "save",
+   "what": "The best distance is stored between visits.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "best-score-kept"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "run-summary-shown",
+   "group": "ui-menus",
+   "what": "After a crash the distance of that run and the best are shown before the retry.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text panel",
+   "needs": [
+    "best-score-kept"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "blocks-passed-count",
+   "group": "scoring",
+   "what": "The number of blocks passed in the current run is counted (used for goals).",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "obstacle-block-hanging"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "runs-played-count",
+   "group": "meta",
+   "what": "The number of runs played is counted.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "sound-rotor-loop",
+   "group": "audio-feedback",
+   "what": "A rotor sound loops while flying.",
+   "input": "",
+   "numbers": {},
+   "feedback": "loop",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "exhaust-trail",
+   "group": "audio-feedback",
+   "what": "A trail of puffs is left behind the craft.",
+   "input": "",
+   "numbers": {},
+   "feedback": "puffs",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "no-save-no-checkpoint",
+   "group": "save",
+   "what": "There are no checkpoints and no saved runs; every run starts from zero distance.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "checkpoint-touch"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "auto-player-gap-follow",
+   "group": "meta",
+   "what": "The auto-player holds or releases to steer toward the middle of the next gap or past the next block.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hold-to-climb"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-side-scroll",
+  "cam-craft-fixed-column",
+  "auto-forward-scroll",
+  "hold-to-climb",
+  "lift-speed-ramp",
+  "fall-gravity",
+  "craft-tilt-visual",
+  "tunnel-wall-bands",
+  "tunnel-procedural",
+  "tunnel-calm-start",
+  "run-ends-on-touch",
+  "crash-effect",
+  "instant-retry",
+  "click-to-start-prompt",
+  "distance-score",
+  "distance-counter-hud",
+  "best-score-kept",
+  "best-score-stored",
+  "run-summary-shown",
+  "runs-played-count",
+  "achievements-list",
+  "title-menu",
+  "pause-menu",
+  "sound-rotor-loop",
+  "exhaust-trail",
+  "no-save-no-checkpoint",
+  "auto-player-gap-follow"
+ ],
+ "not_sure": [
+  "Exact climb and fall speeds, forward speed and gap sizes of the original are unknown; every copy differs.",
+  "Whether the original kept a stored best between visits or only for the session is not settled.",
+  "Whether forward speed rises with distance in the original or only in later copies is not known."
+ ]
+}

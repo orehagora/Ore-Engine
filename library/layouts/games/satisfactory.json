@@ -1,0 +1,216 @@
+{
+ "key": "satisfactory",
+ "title": "Spawn area: landing, near resource nodes, first milestone site, far rich node and cave",
+ "archetype": "open_map",
+ "grid": 2,
+ "speed": 5.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LANDING",
+   "rect": [
+    0,
+    0,
+    16,
+    14
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "NEAR NODES",
+   "rect": [
+    16,
+    0,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MILESTONE SITE",
+   "rect": [
+    36,
+    0,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FOREST FLATS",
+   "rect": [
+    36,
+    14,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FAR RICH NODES",
+   "rect": [
+    16,
+    14,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CAVE",
+   "rect": [
+    4,
+    14,
+    12,
+    14
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    36,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    55,
+    14
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    36,
+    15
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    16,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    7
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    7,
+    7
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    25,
+    7
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "shop",
+   "at": [
+    45,
+    7
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    25,
+    21
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    9,
+    21
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    11,
+    21
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "optional": [],
+ "notes": []
+}

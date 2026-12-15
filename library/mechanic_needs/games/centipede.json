@@ -1,0 +1,518 @@
+{
+ "key": "centipede",
+ "world": "top-down",
+ "camera": [
+  "fixed"
+ ],
+ "unit": "wave",
+ "atoms": [
+  {
+   "id": "single-screen-fixed",
+   "group": "camera",
+   "what": "The whole game fits on one fixed screen with no scrolling.",
+   "input": "",
+   "numbers": {
+    "grid": "about 30 x 30 cells (memory)"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "single-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "player-zone-bottom-strip",
+   "group": "movement",
+   "what": "The player moves freely in two axes but only inside a strip at the bottom of the screen.",
+   "input": "stick or trackball",
+   "numbers": {
+    "strip": "bottom fifth"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shoot-up-single-shot",
+   "group": "combat-ranged",
+   "what": "One shot flies straight up; a new one can only fire once the last is gone, with fast repeat while held.",
+   "input": "hold fire",
+   "numbers": {
+    "on_screen": "1 (memory)"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chain-snake-row-step",
+   "group": "enemies",
+   "what": "A chain of linked pieces marches sideways along a row; meeting an obstacle or edge it drops a row and reverses.",
+   "input": "",
+   "numbers": {
+    "pieces": "10 or 12"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chain-split-new-head",
+   "group": "enemies",
+   "what": "Shooting a middle piece splits the chain in two; the rear half grows its own head.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "chain-snake-row-step"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chain-piece-to-obstacle",
+   "group": "enemies",
+   "what": "A shot chain piece turns into an obstacle on the spot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "chain-snake-row-step"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chain-bottom-bounce",
+   "group": "enemies",
+   "what": "A chain reaching the bottom turns back up inside the player's strip.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "chain-snake-row-step"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "chain-poison-dive",
+   "group": "enemies",
+   "what": "A chain touching a poisoned obstacle dives straight to the bottom.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "chain-snake-row-step"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "obstacle-multi-hit",
+   "group": "level-pieces",
+   "what": "Obstacles take several shots to remove and show damage by shape.",
+   "input": "shoot",
+   "numbers": {
+    "hits": "4"
+   },
+   "feedback": "shrinking shape",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "breakable-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "obstacle-field-random",
+   "group": "world",
+   "what": "Obstacles are scattered at random at the start of a game and persist between waves.",
+   "input": "",
+   "numbers": {
+    "start": "about 30 (memory)"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pest-dropper-trail",
+   "group": "enemies",
+   "what": "A pest falls straight down a random column leaving new obstacles, only while the player strip holds few obstacles; the first hit speeds it up.",
+   "input": "",
+   "numbers": {
+    "hits": "2",
+    "stop": "5 obstacles in strip"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pest-zigzag-eat",
+   "group": "enemies",
+   "what": "A pest bounces diagonally through the player strip, eating obstacles and killing the player on contact.",
+   "input": "",
+   "numbers": {
+    "points": "300, 600, 900 by distance"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pest-side-poison",
+   "group": "enemies",
+   "what": "A pest walks across the screen from a side, poisoning obstacles it crosses; it appears when the chain is short.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "contact-loses-life",
+   "group": "damage",
+   "what": "Touching any enemy costs a life.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death burst",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "one-hit-death",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives-stock",
+   "group": "match-rules",
+   "what": "The player has a few lives; losing the last ends the game.",
+   "input": "",
+   "numbers": {
+    "start": "3 (memory)"
+   },
+   "feedback": "spare icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "lives",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "extra-life-score",
+   "group": "scoring",
+   "what": "An extra life is given at each score step.",
+   "input": "",
+   "numbers": {
+    "every": "12000 points"
+   },
+   "feedback": "chime",
+   "needs": [
+    "lives-stock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "points-table-by-kind",
+   "group": "scoring",
+   "what": "Each kind of target gives fixed points; some give more the nearer they are.",
+   "input": "",
+   "numbers": {
+    "obstacle": "1",
+    "body": "10",
+    "head": "100",
+    "dropper": "200",
+    "crosser": "1000"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "restore-bonus-after-death",
+   "group": "scoring",
+   "what": "After a lost life, damaged and poisoned obstacles are restored for a few points each.",
+   "input": "",
+   "numbers": {
+    "points": "5 each"
+   },
+   "feedback": "tick sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-bonus-tally",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wave-chain-shorter-more-heads",
+   "group": "enemies",
+   "what": "Each wave the chain is one piece shorter with one more fast single head; then it starts over.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "chain-snake-row-step"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "speed-up-with-density",
+   "group": "enemies",
+   "what": "The chain moves faster as the field fills and everything speeds up by wave.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "endless-waves",
+   "group": "match-rules",
+   "what": "Waves go on forever; the goal is the highest score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alternate-two-player",
+   "group": "match-rules",
+   "what": "Two players take turns, one life at a time; the other seat is AI here.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hot-seat",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-score-lives",
+   "group": "ui-hud",
+   "what": "Score, high score and spare lives are shown in a row.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score-counter",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "high-score-table",
+   "group": "save",
+   "what": "The best scores are kept with initials.",
+   "input": "type initials",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "leaderboards",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen leads to play, settings and quit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "Pausing stops play and shows resume, settings and quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sfx-beat-march",
+   "group": "audio-feedback",
+   "what": "A steady beat sound plays as the chain marches; pests have their own buzzes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-aim-dodge",
+   "group": "allies",
+   "what": "The auto-player aims at the nearest chain piece and dodges pests in the strip.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "bot-combat",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Achievements are earned for goals like kills, wins and collections.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "single-screen-fixed",
+  "player-zone-bottom-strip",
+  "shoot-up-single-shot",
+  "chain-snake-row-step",
+  "chain-split-new-head",
+  "chain-piece-to-obstacle",
+  "chain-bottom-bounce",
+  "chain-poison-dive",
+  "obstacle-multi-hit",
+  "obstacle-field-random",
+  "pest-zigzag-eat",
+  "pest-side-poison",
+  "contact-loses-life",
+  "lives-stock",
+  "extra-life-score",
+  "points-table-by-kind",
+  "restore-bonus-after-death",
+  "speed-up-with-density",
+  "endless-waves",
+  "alternate-two-player",
+  "hud-score-lives",
+  "high-score-table",
+  "title-menu",
+  "pause-menu",
+  "sfx-beat-march",
+  "bot-aim-dodge",
+  "achievements"
+ ],
+ "not_sure": [
+  "Starting lives, grid size, starting obstacle count, one shot on screen, bottom bounce and speed rules are from memory."
+ ]
+}

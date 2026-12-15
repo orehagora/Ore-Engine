@@ -1,0 +1,291 @@
+{
+ "key": "hades",
+ "title": "first region (3 regions more; hub house not drawn)",
+ "archetype": "room_chain",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ENTRY ARENA",
+   "rect": [
+    0,
+    0,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "REWARD DOOR ARENA",
+   "rect": [
+    24,
+    0,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "shop",
+   "label": "SHOP",
+   "rect": [
+    48,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "MINI BOSS ARENA",
+   "rect": [
+    64,
+    0,
+    28,
+    20
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SECRET ROOM",
+   "rect": [
+    80,
+    20,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ARENA 5",
+   "rect": [
+    52,
+    20,
+    28,
+    20
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "REST HALL",
+   "rect": [
+    40,
+    20,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS ARENA",
+   "rect": [
+    8,
+    20,
+    32,
+    24
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    48,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    64,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    91,
+    20
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    80,
+    21
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    52,
+    21
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    40,
+    21
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    49,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    65,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    81,
+    21
+   ],
+   "count": 3
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    41,
+    21
+   ]
+  },
+  {
+   "kind": "boss",
+   "at": [
+    9,
+    21
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    10,
+    22
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "boss",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 8
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "12 rooms then boss per region (8 shown)",
+  "shop every few rooms, one entrance 1-4 reward doors"
+ ],
+ "mechanics": []
+}

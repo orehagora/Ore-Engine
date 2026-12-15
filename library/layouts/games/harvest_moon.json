@@ -1,0 +1,208 @@
+{
+ "key": "harvest_moon",
+ "title": "farm and village (one map, about 15 fixed places)",
+ "archetype": "village_hub",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FARM PLOT",
+   "rect": [
+    0,
+    0,
+    30,
+    20
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "building",
+   "label": "HOUSE",
+   "rect": [
+    30,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "building",
+   "label": "BARN",
+   "rect": [
+    40,
+    0,
+    10,
+    20
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "VILLAGE SQUARE",
+   "rect": [
+    26,
+    20,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "building",
+   "label": "SHOP ROW",
+   "rect": [
+    6,
+    20,
+    20,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SPRING AND BLUFF",
+   "rect": [
+    -18,
+    20,
+    24,
+    20
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    30,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    49,
+    20
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    26,
+    21
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    6,
+    21
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    2,
+    2
+   ],
+   "count": 3
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    31,
+    1
+   ]
+  },
+  {
+   "kind": "npc",
+   "at": [
+    27,
+    21
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    28,
+    22
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    7,
+    21
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    -17,
+    21
+   ],
+   "count": 2
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -16,
+    22
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "notes": [
+  "no gates, limits are money, season and stamina"
+ ],
+ "mechanics": []
+}

@@ -1,0 +1,75 @@
+{
+  "env": {
+    "CLAUDE_CODE_FORK_SUBAGENT": "0"
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python -B tools/ore_codex.py *)",
+      "WebSearch",
+      "WebFetch",
+      "Bash(python *)",
+      "Bash(py *)",
+      "Bash(cmake *)",
+      "Bash(MSYS_NO_PATHCONV=1 cmake *)",
+      "Bash(engine/build/bin/RelWithDebInfo/*)",
+      "Bash(ffmpeg *)",
+      "Bash(ffprobe *)",
+      "Bash(yt-dlp *)",
+      "Bash(blender *)"
+    ],
+    "deny": [
+      "Read(./library/codex_key.txt)",
+      "Read(./library/claude_key.txt)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/protect_ore.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/capabilities_check.py\"",
+            "timeout": 20,
+            "statusMessage": "Checking Engine capabilites.md for changes"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/vault_sync.py\" >/dev/null 2>&1 || true",
+            "timeout": 30,
+            "statusMessage": "Copying notes to the notes vault"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$CLAUDE_PROJECT_DIR/tools/ore_rag.py\" --hook",
+            "timeout": 120,
+            "statusMessage": "Checking Ore's researched games and mechanics"
+          }
+        ]
+      }
+    ]
+  }
+}

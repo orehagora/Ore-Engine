@@ -1,0 +1,1228 @@
+{
+ "key": "mario_party",
+ "world": "screen or cards",
+ "camera": [
+  "top-down",
+  "fixed"
+ ],
+ "unit": "board",
+ "atoms": [
+  {
+   "id": "cam-board-follow",
+   "group": "camera",
+   "what": "The camera follows the moving piece over the board from above at an angle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "board-map-view",
+   "group": "ui-hud",
+   "what": "A button shows the whole board with every player and the star space.",
+   "input": "map button",
+   "numbers": {},
+   "feedback": "overview",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "turn-count-select",
+   "group": "match-rules",
+   "what": "Before a game the players pick a short, standard or full number of turns.",
+   "input": "menu",
+   "numbers": {
+    "turns": "20, 35, 50"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-order-opening-roll",
+   "group": "match-rules",
+   "what": "Each player rolls once at the start; the order of the rolls sets the turn order.",
+   "input": "press roll",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dice-block-roll",
+   "group": "match-rules",
+   "what": "On their turn a player hits a floating block that stops on a number of spaces to move.",
+   "input": "press",
+   "numbers": {
+    "range": "1-10"
+   },
+   "feedback": "numbers spin, block breaks",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "board-path-move",
+   "group": "movement",
+   "what": "The piece moves along the board path one space per count.",
+   "input": "",
+   "numbers": {},
+   "feedback": "steps with counter",
+   "needs": [
+    "dice-block-roll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "board-fork-choice",
+   "group": "interaction",
+   "what": "At a fork the player chooses which branch to take with the stick.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "arrows",
+   "needs": [
+    "board-path-move"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "space-blue-gain",
+   "group": "economy",
+   "what": "Ending on a blue space gives coins.",
+   "input": "",
+   "numbers": {
+    "coins": "3"
+   },
+   "feedback": "coin pop",
+   "needs": [
+    "board-path-move"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "space-red-lose",
+   "group": "economy",
+   "what": "Ending on a red space takes coins.",
+   "input": "",
+   "numbers": {
+    "coins": "3"
+   },
+   "feedback": "coins fly out",
+   "needs": [
+    "board-path-move"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "space-event",
+   "group": "level-pieces",
+   "what": "Ending on an event space starts that board's own event.",
+   "input": "",
+   "numbers": {},
+   "feedback": "event scene",
+   "needs": [
+    "board-path-move"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "space-chance-swap",
+   "group": "level-pieces",
+   "what": "A chance space spins three blocks that pick two players and an exchange of coins or stars.",
+   "input": "press to stop blocks",
+   "numbers": {
+    "coins": "10-30"
+   },
+   "feedback": "three blocks",
+   "needs": [
+    "board-path-move"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "space-mushroom-roll",
+   "group": "level-pieces",
+   "what": "A mushroom space spins for an extra roll or a lost turn.",
+   "input": "press",
+   "numbers": {},
+   "feedback": "roulette",
+   "needs": [
+    "board-path-move"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "space-villain-roulette",
+   "group": "level-pieces",
+   "what": "A villain space spins a bad-luck roulette: a big coin loss, a coin share-out, a dodge game or a rigged swap.",
+   "input": "press",
+   "numbers": {},
+   "feedback": "villain appears",
+   "needs": [
+    "board-path-move"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "space-solo-minigame",
+   "group": "level-pieces",
+   "what": "A minigame space starts a one-player game: winning pays coins, losing costs some.",
+   "input": "",
+   "numbers": {
+    "lose": "5 coins"
+   },
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "space-coin-trade",
+   "group": "level-pieces",
+   "what": "A space swaps coins between players.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "board-path-move"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "star-buy-at-space",
+   "group": "economy",
+   "what": "Passing the star space with enough coins lets the player buy one star.",
+   "input": "yes or no",
+   "numbers": {
+    "price": "20 coins"
+   },
+   "feedback": "star fanfare",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "star-space-relocate",
+   "group": "level-pieces",
+   "what": "After a star is bought the star space moves somewhere new on the board.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "star-buy-at-space"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "star-thief-npc",
+   "group": "level-pieces",
+   "what": "A thief character takes a star from a player for coins or on landing.",
+   "input": "",
+   "numbers": {
+    "price": "50 coins"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "board-unique-gimmick",
+   "group": "level-pieces",
+   "what": "Each board has its own fixed piece: a toll, a gate, a bridge, a shortcut opened by paying.",
+   "input": "pay or choose",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "toll-gate-pay",
+   "group": "level-pieces",
+   "what": "A gate on the path opens only if the player pays coins.",
+   "input": "pay",
+   "numbers": {},
+   "feedback": "gate opens",
+   "needs": [
+    "board-unique-gimmick"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "last-five-turns-double",
+   "group": "match-rules",
+   "what": "In the last five turns blue and red spaces give and take double.",
+   "input": "",
+   "numbers": {
+    "multiplier": "2"
+   },
+   "feedback": "announcement",
+   "needs": [
+    "space-blue-gain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "round-end-minigame",
+   "group": "match-rules",
+   "what": "After every player has moved, all four play one minigame.",
+   "input": "",
+   "numbers": {},
+   "feedback": "minigame intro",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "minigame-format-by-colour",
+   "group": "match-rules",
+   "what": "The minigame format is picked from the colours of the spaces the four players stand on.",
+   "input": "",
+   "numbers": {
+    "formats": "4"
+   },
+   "feedback": "colour panel",
+   "needs": [
+    "round-end-minigame"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "minigame-launch",
+   "group": "match-rules",
+   "what": "A minigame is picked at random from the right format, with an instruction screen first.",
+   "input": "",
+   "numbers": {
+    "total": "50"
+   },
+   "feedback": "title and rules card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "minigame-instructions-practice",
+   "group": "ui-menus",
+   "what": "Before a minigame its rules and controls are shown and it can be practised once.",
+   "input": "button",
+   "numbers": {},
+   "feedback": "rules screen",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "minigame-free-for-all",
+   "group": "match-rules",
+   "what": "Four players each play for themselves.",
+   "input": "",
+   "numbers": {
+    "count": "24"
+   },
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "minigame-one-vs-three",
+   "group": "match-rules",
+   "what": "One player plays against a team of three.",
+   "input": "",
+   "numbers": {
+    "count": "10"
+   },
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "minigame-two-vs-two",
+   "group": "match-rules",
+   "what": "Two teams of two compete.",
+   "input": "",
+   "numbers": {
+    "count": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "minigame-coin-prize",
+   "group": "economy",
+   "what": "The minigame winner or winners get coins.",
+   "input": "",
+   "numbers": {
+    "prize": "10 coins"
+   },
+   "feedback": "coins counted",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-button-mash",
+   "group": "puzzles",
+   "what": "A minigame won by pressing a button as fast as possible.",
+   "input": "mash",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-reaction-timing",
+   "group": "puzzles",
+   "what": "A minigame won by pressing at the right moment.",
+   "input": "timed press",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-stick-spin",
+   "group": "puzzles",
+   "what": "A minigame won by spinning the stick fast.",
+   "input": "spin stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-memory-sequence",
+   "group": "puzzles",
+   "what": "A minigame where a shown sequence must be repeated.",
+   "input": "buttons",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-dodge-falling",
+   "group": "puzzles",
+   "what": "A minigame of dodging falling or moving objects; last standing wins.",
+   "input": "move",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-race-track",
+   "group": "puzzles",
+   "what": "A short race along a track.",
+   "input": "move or mash",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-tug-of-war",
+   "group": "puzzles",
+   "what": "Teams pull against each other by mashing.",
+   "input": "mash",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-pick-safe-choice",
+   "group": "puzzles",
+   "what": "Players choose one door or box; some are safe, some not.",
+   "input": "choose",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-shrinking-floor",
+   "group": "puzzles",
+   "what": "Players keep balance on a floor that shrinks or tips; falling off loses.",
+   "input": "move",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-aim-throw",
+   "group": "puzzles",
+   "what": "Players aim and throw at targets for points.",
+   "input": "aim, throw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-collect-in-time",
+   "group": "puzzles",
+   "what": "Players collect as many coins as possible before time ends.",
+   "input": "move",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-push-off-platform",
+   "group": "puzzles",
+   "what": "Players bump each other off a platform; the last on it wins.",
+   "input": "move, push",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-hidden-object-hunt",
+   "group": "puzzles",
+   "what": "Players search for a hidden thing; the first to find it wins.",
+   "input": "move, use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-jump-rope",
+   "group": "puzzles",
+   "what": "Players jump over a swinging rope or bar in time.",
+   "input": "jump timing",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-card-flip",
+   "group": "puzzles",
+   "what": "Players flip cards or panels to find matches or prizes.",
+   "input": "choose",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mg-steer-vehicle",
+   "group": "puzzles",
+   "what": "Players steer a small craft along a course.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bonus-stars-end",
+   "group": "scoring",
+   "what": "After the last turn three bonus stars go to the most minigame coins, most coins held at once and most event spaces.",
+   "input": "",
+   "numbers": {
+    "stars": "3"
+   },
+   "feedback": "award scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "winner-most-stars",
+   "group": "match-rules",
+   "what": "The winner has the most stars, then the most coins.",
+   "input": "",
+   "numbers": {},
+   "feedback": "winner scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "coin-star-hud",
+   "group": "ui-hud",
+   "what": "Each player's panel shows stars, coins and place.",
+   "input": "",
+   "numbers": {},
+   "feedback": "four panels",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "turn-counter-hud",
+   "group": "ui-hud",
+   "what": "The current turn of the total is shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "turn text",
+   "needs": [
+    "turn-count-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "character-select-same-stats",
+   "group": "ui-menus",
+   "what": "Players pick from six characters that all play the same.",
+   "input": "menu",
+   "numbers": {
+    "characters": "6"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cpu-difficulty-level",
+   "group": "ui-menus",
+   "what": "Each computer player is set to easy, medium or hard.",
+   "input": "menu",
+   "numbers": {
+    "levels": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-board-roll-delay",
+   "group": "allies",
+   "what": "A computer player rolls after a short pause.",
+   "input": "",
+   "numbers": {
+    "pause": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "dice-block-roll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-board-fork-to-star",
+   "group": "allies",
+   "what": "A computer player picks the branch toward the star space, with randomness by difficulty.",
+   "input": "",
+   "numbers": {
+    "random": "50 % easy"
+   },
+   "feedback": "",
+   "needs": [
+    "board-fork-choice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "ai-board-buy-star",
+   "group": "allies",
+   "what": "A computer player buys a star whenever it has enough coins.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "star-buy-at-space"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-minigame-skill",
+   "group": "allies",
+   "what": "Computer players play minigames with accuracy and reaction set by difficulty.",
+   "input": "",
+   "numbers": {
+    "skill": "40-95 %",
+    "reaction": "0.25 s hard"
+   },
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "mode-solo-island",
+   "group": "match-rules",
+   "what": "One player travels a map beating minigames in order with a few lives, ending in a race.",
+   "input": "",
+   "numbers": {
+    "lives": "4"
+   },
+   "feedback": "map",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-minigame-stadium",
+   "group": "match-rules",
+   "what": "A board where spaces do nothing and every coin comes from minigames; the most coins wins.",
+   "input": "",
+   "numbers": {
+    "spaces": "24"
+   },
+   "feedback": "",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-minigame-only",
+   "group": "match-rules",
+   "what": "Single minigames can be played from a menu.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "list",
+   "needs": [
+    "minigame-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "meta-coin-bank-shop",
+   "group": "economy",
+   "what": "Coins earned across games are banked and spent in a shop on extras and boards.",
+   "input": "menu",
+   "numbers": {
+    "board": "980 coins"
+   },
+   "feedback": "shop list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "board-unlock-stars",
+   "group": "progression",
+   "what": "A final board opens after a total number of stars across games.",
+   "input": "",
+   "numbers": {
+    "stars": "100"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "board-select-screen",
+   "group": "ui-menus",
+   "what": "A screen picks the board, turns and players.",
+   "input": "menu",
+   "numbers": {
+    "boards": "8"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "records-saved",
+   "group": "save",
+   "what": "Best times and cup trophies are saved.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "fanfare-star-win",
+   "group": "audio-feedback",
+   "what": "Getting a star or winning plays a fanfare.",
+   "input": "",
+   "numbers": {},
+   "feedback": "jingle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "low"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-board-follow",
+  "board-map-view",
+  "turn-count-select",
+  "turn-order-opening-roll",
+  "dice-block-roll",
+  "board-path-move",
+  "board-fork-choice",
+  "space-blue-gain",
+  "space-red-lose",
+  "space-event",
+  "space-chance-swap",
+  "space-mushroom-roll",
+  "space-villain-roulette",
+  "space-solo-minigame",
+  "star-buy-at-space",
+  "star-space-relocate",
+  "star-thief-npc",
+  "board-unique-gimmick",
+  "last-five-turns-double",
+  "round-end-minigame",
+  "minigame-format-by-colour",
+  "minigame-launch",
+  "minigame-instructions-practice",
+  "minigame-free-for-all",
+  "minigame-one-vs-three",
+  "minigame-two-vs-two",
+  "minigame-coin-prize",
+  "mg-button-mash",
+  "mg-reaction-timing",
+  "mg-stick-spin",
+  "mg-memory-sequence",
+  "mg-dodge-falling",
+  "mg-race-track",
+  "mg-tug-of-war",
+  "mg-pick-safe-choice",
+  "mg-shrinking-floor",
+  "mg-aim-throw",
+  "mg-collect-in-time",
+  "mg-push-off-platform",
+  "mg-hidden-object-hunt",
+  "mg-jump-rope",
+  "mg-card-flip",
+  "mg-steer-vehicle",
+  "bonus-stars-end",
+  "winner-most-stars",
+  "coin-star-hud",
+  "turn-counter-hud",
+  "character-select-same-stats",
+  "cpu-difficulty-level",
+  "ai-board-roll-delay",
+  "ai-board-fork-to-star",
+  "ai-board-buy-star",
+  "ai-minigame-skill",
+  "mode-solo-island",
+  "mode-minigame-stadium",
+  "mode-minigame-only",
+  "board-select-screen",
+  "records-saved",
+  "title-menu",
+  "pause-menu",
+  "music-per-area",
+  "fanfare-star-win",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "Sources disagree on the space types: 7 (Wikipedia) or 8 (adds a coin-trade space).",
+  "Turn order by an opening roll, board size (40-80 spaces) and the minigame colour split are memory.",
+  "Minigame prize sizes and the tie rule are memory.",
+  "All bot skill numbers are memory or our own design."
+ ]
+}

@@ -1,0 +1,1551 @@
+{
+ "_about": "Answer key for the prompt \"valorant\": the 5v5 round-based tactical hero shooter. Same rules as keys/tetris.json (weights 3 core / 2 important / 1 nice by the delete test; forbidden costs points; sound.allowed is free). levels.rows and characters.rows hold one row per original map and hero (real names as row labels, for the owner only): the output must have one entry per row, matched by site count + feature ids (maps) or role + the four slot mechanic ids (heroes), each under its own original name; per-entry structure and assets are scored too; sound.positional lists cues that must carry positional: true; names_forbidden lists the original's real names (agents, maps, abilities, weapons, the device), which must not appear: 'anywhere' words are checked in every section's text, 'as_names' (ordinary English words) only in names (levels, characters, abilities, models, sheet ids). facts and controls are notes for the build and the owner; they are not scored. The matcher never reads this file. A slot mechanic or map feature given as a list accepts any one of its ids. extra_entries_allowed = how many unkeyed originals the output may add (well-formed, unscored for match). levels.rows optional = features that may be present or absent. mechanics_allowed = free top-level extras. sound.style may be a list. A sheet kind with need 0 is accepted, not required. passive_optional on a hero row = a passive that may be present or absent. assets.model_kind_aliases = model kinds counted as another kind.",
+ "title": "valorant",
+ "facts": {
+  "match": "5 v 5, every seat but the player's an AI bot (team mates and enemies). First team to 13 round wins takes the match. 12 rounds per half; sides swap after round 12.",
+  "overtime": "At 12-12: win by two. Sides alternate every overtime round; every player gets 5000 credits each overtime round. No draw vote and no sudden-death vote (votes need human players; every seat is AI here), so overtime runs until one team leads by two.",
+  "round": "One life per round, no respawn (one hero kit ability can bring a dead team mate back). Buy phase 30 s behind barriers (pistol rounds 1 and 13 the same here), then 100 s to plant. A round ends on a team wiped, the device detonated, the device defused, or the clock running out with no plant (defenders win).",
+  "device": "Attackers carry one objective device (any attacker can pick it up). Plant 4 s inside a site; once planted it ticks 45 s, beeping faster as it nears detonation. Defuse 7 s, with a saved halfway mark at 3.5 s. Planting ends the round clock and starts the fuse.",
+  "economy": "800 credits at the start of each half. Kill 200. Round win 3000. Loss 1900, then 2400, then 2900 for three or more losses in a row (resets after a win). Attackers each get 300 when the device is planted, win or lose. Cap 9000. Survivors keep weapons, armour and unused charges; the dead lose them. A free basic pistol and the knife every round.",
+  "health": "100 health. Light armour 25 (400 credits), heavy armour 50 (1000). Head shots do far more than body; legs less (rifles kill an armoured body in one head shot).",
+  "weapons": "Classes: sidearms, submachine guns, shotguns, rifles, sniper rifles, machine guns, plus the knife. Accuracy needs standing still or walking; running and jumping spread shots. Fixed spray patterns.",
+  "roster": "See characters.rows: one row per original hero, its role and its four slots (two bought, signature, ultimate) as mechanics.json ids. characters.unkeyed lists heroes left for the owner to fill.",
+  "maps": "See levels.rows: one row per original map with its site count and signature feature mechanics. levels.unkeyed lists maps left for the owner to fill.",
+  "chat": "The player guides the four AI team mates through a team command chat (quick commands: go to a site, hold here, rotate, save, plant, defuse, push, fall back, need help) and map pings; the bots obey, answer in the chat and call out what they see. Chat with human players is impossible because there are none: no human multiplayer, matchmaking, ranked play or voice chat with humans.",
+  "sound": "Steps, shots, ability casts, landings and the device are positional: the player hears which direction and how far. Walking quietly makes no step sound.",
+  "abilities": "Each hero: two abilities with charges bought in the buy phase, one signature free every round (some recharge), one ultimate filled by points (kill, death, plant, defuse, orb; 6 to 9 points by hero). Two ultimate orbs per map. Keys C and Q bought, E signature, X ultimate."
+ },
+ "controls": {
+  "_about": "Player keys only Q W E R T, A S D F G, Z X C V B, 1-5, left Shift/Alt/Ctrl and the mouse (owner rule); Escape stays the engine's pause.",
+  "move": "W A S D",
+  "walk_quietly": "left Shift (hold)",
+  "crouch": "left Ctrl (hold)",
+  "jump": "left Alt",
+  "fire": "left mouse",
+  "aim_down_sights": "right mouse",
+  "reload": "R",
+  "use_pick_up": "F",
+  "drop": "G",
+  "weapons": "1 primary, 2 sidearm, 3 knife, 4 device, 5 unused",
+  "abilities": "C and Q bought, E signature, X ultimate",
+  "buy_menu": "B",
+  "scoreboard": "hold V",
+  "minimap_zoom": "Z",
+  "spectate_next": "left mouse while dead"
+ },
+ "mechanics": {
+  "first-person": 3,
+  "mouse-look": 3,
+  "walking": 3,
+  "quiet-walk": 3,
+  "crouch": 3,
+  "jumping": 3,
+  "aiming": 3,
+  "shooting": 3,
+  "aim-down-sights": 3,
+  "ammo-clip-reload": 3,
+  "weapon-switching": 3,
+  "melee-attack": 3,
+  "weapon-drop-pickup": 3,
+  "movement-inaccuracy": 3,
+  "headshot-multiplier": 3,
+  "recoil-spray-pattern": 2,
+  "hit-points": 3,
+  "armour": 2,
+  "fall-damage": 1,
+  "team-match": 3,
+  "attack-defend-side-swap": 3,
+  "plant-defuse": 3,
+  "buy-phase": 3,
+  "currency": 3,
+  "round-credit-economy": 3,
+  "starting-loadout": 2,
+  "special-abilities": 3,
+  "ability-charges-bought": 3,
+  "ultimate-charge-points": 3,
+  "character-select": 3,
+  "bot-opponents": 3,
+  "team-play": 3,
+  "overtime": 2,
+  "win-first-to-target-by-two": 2,
+  "spectator-camera": 2,
+  "minimap": 2,
+  "kill-feed": 2,
+  "scoreboard": 2,
+  "crosshair": 2,
+  "health-bar": 2,
+  "ammo-counter": 2,
+  "timer-hud": 2,
+  "title-menu": 2,
+  "game-over": 2,
+  "pause-menu": 1,
+  "footsteps": 3,
+  "music-ambience": 2,
+  "positional-audio": 3,
+  "team-command-chat": 3,
+  "ping-markers": 3,
+  "bot-callouts": 2,
+  "level-based": 3,
+  "time-limit": 3
+ },
+ "mechanics_forbidden": [
+  "third-person",
+  "over-the-shoulder",
+  "top-down",
+  "side-scroller",
+  "sprint",
+  "stamina",
+  "slide",
+  "wall-run",
+  "double-jump",
+  "lean-peek",
+  "prone",
+  "dodge-roll",
+  "cover",
+  "auto-aim",
+  "lock-on",
+  "ammo-unlimited",
+  "health-regen",
+  "healing-items",
+  "downed-revive",
+  "one-hit-death",
+  "percent-damage",
+  "lives",
+  "permadeath",
+  "instant-retry",
+  "checkpoints",
+  "save-slots",
+  "xp-levels",
+  "skill-tree",
+  "loot-drops",
+  "loot-containers",
+  "inventory",
+  "crafting",
+  "killstreaks",
+  "damage-numbers",
+  "pvp-arena",
+  "drop-in",
+  "shrinking-zone",
+  "local-multiplayer",
+  "split-screen",
+  "hot-seat",
+  "shared-camera",
+  "leaderboards",
+  "emotes-gestures",
+  "score-counter",
+  "endless-world",
+  "open-world",
+  "no-avatar",
+  "new:voice-chat",
+  "new:matchmaking",
+  "new:online-multiplayer",
+  "new:ranked-matchmaking",
+  "new:voice-chat-humans"
+ ],
+ "level": {
+  "level_structure": "match_rounds",
+  "difficulty_curve": "opponent_skill",
+  "layout": "competitive_map_lanes"
+ },
+ "levels": {
+  "count_is_rows": true,
+  "rows": [
+   {
+    "label": "Bind",
+    "sites": 2,
+    "features": [
+     "map-teleporter"
+    ],
+    "note": "two one-way teleporters; no mid lane"
+   },
+   {
+    "label": "Haven",
+    "sites": 3,
+    "features": [],
+    "optional": []
+   },
+   {
+    "label": "Split",
+    "sites": 2,
+    "features": [
+     [
+      "ladder-climb",
+      "climbing"
+     ]
+    ],
+    "note": "vertical ropes to climb at the sites and mid"
+   },
+   {
+    "label": "Ascent",
+    "sites": 2,
+    "features": [
+     [
+      "switches",
+      "door-open"
+     ],
+     "destructible-props"
+    ],
+    "note": "a switch shuts each site's door; the doors can be shot down",
+    "unsure": true,
+    "why_unsure": "sure of the switch doors, fairly but not fully sure they can be broken"
+   },
+   {
+    "label": "Icebox",
+    "sites": 2,
+    "features": [
+     "zip-lines"
+    ],
+    "note": "ziplines and vertical lines at the sites",
+    "optional": [
+     [
+      "ladder-climb",
+      "climbing"
+     ]
+    ]
+   },
+   {
+    "label": "Breeze",
+    "sites": 2,
+    "features": [
+     [
+      "switches",
+      "door-open"
+     ]
+    ],
+    "note": "a switch-operated door near mid; very open long sightlines",
+    "unsure": true,
+    "why_unsure": "remember a switch door but not where, and not if there is more"
+   },
+   {
+    "label": "Fracture",
+    "sites": 2,
+    "features": [
+     "zip-lines",
+     "split-attacker-spawn"
+    ],
+    "note": "attackers start on both ends, defenders in the middle; a zipline joins the attacker halves",
+    "optional": [
+     [
+      "ladder-climb",
+      "climbing"
+     ]
+    ]
+   },
+   {
+    "label": "Pearl",
+    "sites": 2,
+    "features": [],
+    "note": "no special mechanic; long mid",
+    "optional": []
+   },
+   {
+    "label": "Lotus",
+    "sites": 3,
+    "features": [
+     "rotating-door",
+     "destructible-props"
+    ],
+    "note": "rotating doors; a breakable wall",
+    "unsure": true,
+    "why_unsure": "sure of the rotating doors and three sites; the breakable wall is from memory",
+    "optional": [
+     [
+      "silent-drop",
+      "new:silent-drop"
+     ]
+    ]
+   },
+   {
+    "label": "Sunset",
+    "sites": 2,
+    "features": [
+     [
+      "switches",
+      "door-open"
+     ],
+     "destructible-props"
+    ],
+    "note": "a door opened by switch and a breakable door (owner)"
+   },
+   {
+    "label": "Abyss",
+    "sites": 2,
+    "features": [
+     "destructible-props",
+     "fall-off-map-death"
+    ],
+    "note": "breakable doors (owner); open edges you can fall off and die",
+    "optional": [
+     "door-open"
+    ]
+   }
+  ],
+  "unkeyed": [
+   {
+    "label": "Corrode",
+    "remember": "newer map; site count and features not remembered"
+   },
+   {
+    "label": "any map added after these",
+    "remember": "the owner fills any later maps"
+   }
+  ],
+  "layout": "competitive_map_lanes",
+  "numbers": {
+   "lanes": [
+    2,
+    4
+   ]
+  },
+  "lists_min": {
+   "chokepoints": 2
+  },
+  "must_have": {
+   "spawns": [
+    "attacker_spawn",
+    "defender_spawn"
+   ]
+  },
+  "prompt_min_words": 30,
+  "theme_min_words": 3,
+  "assets_min": {
+   "texture_sheet": 3,
+   "prop": 3,
+   "set_piece": 1,
+   "skybox": 1,
+   "ambience": 1
+  },
+  "asset_prompt_min_words": 12,
+  "extra_entries_allowed": 1
+ },
+ "characters": {
+  "count_is_rows": true,
+  "rows": [
+   {
+    "label": "Jett",
+    "role": "role_entry",
+    "bought": [
+     {
+      "mechanic": "smoke-vision-block",
+      "does": "throws a quick smoke cloud that can be curved while held"
+     },
+     {
+      "mechanic": "vertical-boost",
+      "does": "launches herself straight up"
+     }
+    ],
+    "signature": {
+     "mechanic": "dash",
+     "does": "short fast dash in the moving direction"
+    },
+    "ultimate": {
+     "mechanic": "ability-weapon",
+     "does": "a set of throwing knives that refill on a kill"
+    },
+    "passive": {
+     "mechanic": "gliding",
+     "does": "hold jump in the air to fall slowly"
+    }
+   },
+   {
+    "label": "Phoenix",
+    "role": "role_entry",
+    "bought": [
+     {
+      "mechanic": [
+       "deployable-wall",
+       "area-denial-fire",
+       "smoke-vision-block"
+      ],
+      "does": "a wall of fire that blocks sight, hurts enemies and heals him"
+     },
+     {
+      "mechanic": "flash-blind",
+      "does": "a curving flare that blinds those who see it"
+     }
+    ],
+    "signature": {
+     "mechanic": [
+      "area-denial-fire",
+      "ability-heal"
+     ],
+     "does": "a fireball that leaves a burning zone, healing him"
+    },
+    "ultimate": {
+     "mechanic": "self-revive-return",
+     "does": "marks his spot; if he dies or the time ends he comes back there at full health"
+    }
+   },
+   {
+    "label": "Reyna",
+    "role": "role_entry",
+    "bought": [
+     {
+      "mechanic": "flash-blind",
+      "does": "an eye that cuts the sight of enemies who look at it"
+     },
+     {
+      "mechanic": [
+       "ability-heal",
+       "self-buff"
+      ],
+      "does": "uses a kill's soul orb to heal over time"
+     }
+    ],
+    "signature": {
+     "mechanic": "phase-intangible",
+     "does": "uses a soul orb to become untouchable for a moment"
+    },
+    "ultimate": {
+     "mechanic": "self-buff",
+     "does": "faster shooting and reload; each kill restores her"
+    },
+    "unsure": true,
+    "why_unsure": "not sure which of her abilities is the free signature and which two are bought",
+    "passive_optional": [
+     "kill-orb-resource",
+     "new:kill-orb-resource"
+    ]
+   },
+   {
+    "label": "Raze",
+    "role": "role_entry",
+    "bought": [
+     {
+      "mechanic": [
+       "seeker-bot",
+       "explosives"
+      ],
+      "does": "a small bot that rolls forward, locks onto an enemy and explodes"
+     },
+     {
+      "mechanic": [
+       "vertical-boost",
+       "explosives"
+      ],
+      "does": "a sticky blast pack that launches her or hurts enemies"
+     }
+    ],
+    "signature": {
+     "mechanic": "explosives",
+     "does": "a cluster grenade that splits into small blasts"
+    },
+    "ultimate": {
+     "mechanic": [
+      "ability-weapon",
+      "explosives"
+     ],
+     "does": "a rocket launcher with one big blast"
+    }
+   },
+   {
+    "label": "Yoru",
+    "role": "role_entry",
+    "bought": [
+     {
+      "mechanic": [
+       "decoy-clone",
+       "flash-blind"
+      ],
+      "does": "a copy of him that walks forward and blinds whoever shoots it"
+     },
+     {
+      "mechanic": "flash-blind",
+      "does": "a glass shard that bounces off a wall and blinds"
+     }
+    ],
+    "signature": {
+     "mechanic": "teleport",
+     "does": "sends a beacon along the floor and teleports to it"
+    },
+    "ultimate": {
+     "mechanic": "phase-intangible",
+     "does": "slips into another dimension, unseen and unhurt, then comes back"
+    }
+   },
+   {
+    "label": "Neon",
+    "role": "role_entry",
+    "bought": [
+     {
+      "mechanic": [
+       "deployable-wall",
+       "smoke-vision-block"
+      ],
+      "does": "two parallel static walls that block sight along a lane"
+     },
+     {
+      "mechanic": "concuss-stun",
+      "does": "a bolt that bounces once and concusses at both hits"
+     }
+    ],
+    "signature": {
+     "mechanic": [
+      "sprint",
+      "self-buff"
+     ],
+     "does": "sprints fast, with a slide, and runs with the gun lowered"
+    },
+    "ultimate": {
+     "mechanic": "ability-weapon",
+     "does": "an electric beam fired from her finger, very accurate while running"
+    }
+   },
+   {
+    "label": "Iso",
+    "role": "role_entry",
+    "bought": [
+     {
+      "mechanic": "deployable-wall",
+      "does": "a slow moving wall that stops bullets"
+     },
+     {
+      "mechanic": "vulnerable-debuff",
+      "does": "a bolt through walls that makes enemies hit take more damage"
+     }
+    ],
+    "signature": {
+     "mechanic": [
+      "energy-shield",
+      "self-buff"
+     ],
+     "does": "after a kill, a shield that blocks one hit"
+    },
+    "ultimate": {
+     "mechanic": "duel-isolate",
+     "does": "pulls one enemy into a closed arena for a one-on-one fight"
+    }
+   },
+   {
+    "label": "Sova",
+    "role": "role_recon",
+    "bought": [
+     {
+      "mechanic": [
+       "recon-drone",
+       "recon-reveal"
+      ],
+      "does": "flies an owl drone that can tag enemies with a dart"
+     },
+     {
+      "mechanic": "explosives",
+      "does": "a bolt that bounces and explodes"
+     }
+    ],
+    "signature": {
+     "mechanic": "recon-reveal",
+     "does": "a bolt that pings and reveals enemies in its sight"
+    },
+    "ultimate": {
+     "mechanic": [
+      "ability-weapon",
+      "area-strike"
+     ],
+     "does": "three long blasts through walls that hurt and reveal"
+    }
+   },
+   {
+    "label": "Breach",
+    "role": "role_recon",
+    "bought": [
+     {
+      "mechanic": "explosives",
+      "does": "a slow multi-hit blast through a wall"
+     },
+     {
+      "mechanic": "flash-blind",
+      "does": "a flash through a wall"
+     }
+    ],
+    "signature": {
+     "mechanic": "concuss-stun",
+     "does": "a quake line through walls that dazes all it reaches"
+    },
+    "ultimate": {
+     "mechanic": "concuss-stun",
+     "does": "a huge cone quake that dazes and knocks up everyone in it"
+    }
+   },
+   {
+    "label": "Skye",
+    "role": "role_recon",
+    "bought": [
+     {
+      "mechanic": "ability-heal",
+      "does": "heals team mates in range"
+     },
+     {
+      "mechanic": [
+       "recon-drone",
+       "seeker-bot",
+       "concuss-stun"
+      ],
+      "does": "steers a creature that leaps and concusses the first enemy"
+     }
+    ],
+    "signature": {
+     "mechanic": [
+      "flash-blind",
+      "recon-drone",
+      "seeker-bot"
+     ],
+     "does": "a hawk she steers that flashes on command"
+    },
+    "ultimate": {
+     "mechanic": [
+      "seeker-bot",
+      "flash-blind"
+     ],
+     "does": "three seekers that track the nearest enemies and cut their sight"
+    }
+   },
+   {
+    "label": "KAY/O",
+    "role": "role_recon",
+    "bought": [
+     {
+      "mechanic": [
+       "explosives",
+       "area-denial-fire"
+      ],
+      "does": "a grenade that pulses damage on the floor"
+     },
+     {
+      "mechanic": "flash-blind",
+      "does": "a flash grenade, thrown or cooked"
+     }
+    ],
+    "signature": {
+     "mechanic": [
+      "suppress-abilities",
+      "recon-reveal"
+     ],
+     "does": "a knife that sticks and suppresses enemies in its radius, showing where they are"
+    },
+    "ultimate": {
+     "mechanic": "suppress-abilities",
+     "does": "pulses that suppress enemies around him; if killed he can be brought back by team mates"
+    }
+   },
+   {
+    "label": "Fade",
+    "role": "role_recon",
+    "bought": [
+     {
+      "mechanic": [
+       "seeker-bot",
+       "flash-blind"
+      ],
+      "does": "a prowler that follows a trail and cuts sight of the enemy it reaches"
+     },
+     {
+      "mechanic": [
+       "pull-gravity",
+       "concuss-stun",
+       "vulnerable-debuff",
+       "detain"
+      ],
+      "does": "a knot that drops and holds enemies in place, making them weak"
+     }
+    ],
+    "signature": {
+     "mechanic": [
+      "recon-reveal",
+      "recon-drone"
+     ],
+     "does": "an eye that reveals enemies in its sight and marks a trail"
+    },
+    "ultimate": {
+     "mechanic": [
+      "vulnerable-debuff",
+      "recon-reveal"
+     ],
+     "does": "a wave that marks, deafens and decays enemies it passes"
+    }
+   },
+   {
+    "label": "Gekko",
+    "role": "role_recon",
+    "bought": [
+     {
+      "mechanic": [
+       "area-denial-fire",
+       "explosives"
+      ],
+      "does": "a creature that spreads into a damaging pool then explodes"
+     },
+     {
+      "mechanic": [
+       "seeker-bot",
+       "concuss-stun"
+      ],
+      "does": "a creature that runs forward, concusses enemies and can plant or defuse"
+     }
+    ],
+    "signature": {
+     "mechanic": [
+      "flash-blind",
+      "seeker-bot"
+     ],
+     "does": "a creature that leaps and spits blinding goo"
+    },
+    "ultimate": {
+     "mechanic": [
+      "concuss-stun",
+      "recon-drone",
+      "pull-gravity",
+      "jam-weapons",
+      "detain"
+     ],
+     "does": "takes control of a creature that leaps and holds enemies in place"
+    }
+   },
+   {
+    "label": "Tejo",
+    "role": "role_recon",
+    "bought": [
+     {
+      "mechanic": [
+       "recon-drone",
+       "recon-reveal",
+       "suppress-abilities"
+      ],
+      "does": "a stealth drone that reveals enemies in front of it"
+     },
+     {
+      "mechanic": "concuss-stun",
+      "does": "a sticky grenade that concusses"
+     }
+    ],
+    "signature": {
+     "mechanic": [
+      "explosives",
+      "area-strike"
+     ],
+     "does": "guided missiles to chosen spots"
+    },
+    "ultimate": {
+     "mechanic": "area-strike",
+     "does": "a strike that sweeps a line of blasts across the map"
+    },
+    "unsure": true,
+    "why_unsure": "newer hero; kit remembered but the bought / signature split is not certain"
+   },
+   {
+    "label": "Brimstone",
+    "role": "role_vision_block",
+    "bought": [
+     {
+      "mechanic": "self-buff",
+      "does": "a beacon that gives team mates nearby faster shooting"
+     },
+     {
+      "mechanic": "area-denial-fire",
+      "does": "an incendiary that leaves a burning zone"
+     }
+    ],
+    "signature": {
+     "mechanic": "smoke-vision-block",
+     "does": "picks places on a map view where long smokes fall"
+    },
+    "ultimate": {
+     "mechanic": "area-strike",
+     "does": "a laser strike that hits a chosen place for a few seconds"
+    }
+   },
+   {
+    "label": "Viper",
+    "role": "role_vision_block",
+    "bought": [
+     {
+      "mechanic": [
+       "area-denial-fire",
+       "vulnerable-debuff"
+      ],
+      "does": "an acid pool that hurts and weakens"
+     },
+     {
+      "mechanic": "smoke-vision-block",
+      "does": "a gas cloud she turns on and off with fuel"
+     }
+    ],
+    "signature": {
+     "mechanic": [
+      "deployable-wall",
+      "smoke-vision-block"
+     ],
+     "does": "a long gas wall that blocks sight"
+    },
+    "ultimate": {
+     "mechanic": [
+      "smoke-vision-block",
+      "vulnerable-debuff"
+     ],
+     "does": "a huge toxic cloud round her that weakens and cuts sight inside"
+    }
+   },
+   {
+    "label": "Omen",
+    "role": "role_vision_block",
+    "bought": [
+     {
+      "mechanic": "teleport",
+      "does": "short-range teleport to a nearby spot"
+     },
+     {
+      "mechanic": "flash-blind",
+      "does": "a shadow projectile through walls that cuts sight of all it touches"
+     }
+    ],
+    "signature": {
+     "mechanic": "smoke-vision-block",
+     "does": "places a smoke sphere at a chosen spot, through walls"
+    },
+    "ultimate": {
+     "mechanic": "teleport",
+     "does": "teleports anywhere on the map after a delay; can be cancelled"
+    }
+   },
+   {
+    "label": "Astra",
+    "role": "role_vision_block",
+    "bought": [
+     {
+      "mechanic": [
+       "pull-gravity",
+       "vulnerable-debuff"
+      ],
+      "does": "a well that pulls enemies in and makes them weak"
+     },
+     {
+      "mechanic": "concuss-stun",
+      "does": "a pulse that concusses enemies in it"
+     }
+    ],
+    "signature": {
+     "mechanic": "smoke-vision-block",
+     "does": "turns a placed star into a smoke"
+    },
+    "ultimate": {
+     "mechanic": [
+      "deployable-wall",
+      "smoke-vision-block"
+     ],
+     "does": "an endless wall across the map that blocks bullets and dulls sound"
+    }
+   },
+   {
+    "label": "Harbor",
+    "role": "role_vision_block",
+    "bought": [
+     {
+      "mechanic": [
+       "deployable-wall",
+       "smoke-vision-block",
+       "slow-field"
+      ],
+      "does": "a water wave that moves forward and slows those it hits"
+     },
+     {
+      "mechanic": [
+       "smoke-vision-block",
+       "deployable-wall",
+       "energy-shield"
+      ],
+      "does": "a water sphere that blocks sight and stops bullets until broken"
+     }
+    ],
+    "signature": {
+     "mechanic": [
+      "deployable-wall",
+      "smoke-vision-block",
+      "slow-field"
+     ],
+     "does": "a long water wall he steers"
+    },
+    "ultimate": {
+     "mechanic": "concuss-stun",
+     "does": "strikes that follow enemies on the ground and concuss"
+    }
+   },
+   {
+    "label": "Clove",
+    "role": "role_vision_block",
+    "bought": [
+     {
+      "mechanic": [
+       "self-buff",
+       "ability-heal"
+      ],
+      "does": "after a kill, a burst of speed and temporary health"
+     },
+     {
+      "mechanic": "vulnerable-debuff",
+      "does": "a fragment that decays enemies in an area"
+     }
+    ],
+    "signature": {
+     "mechanic": "smoke-vision-block",
+     "does": "places smokes from a map view, even after death"
+    },
+    "ultimate": {
+     "mechanic": "self-revive-return",
+     "does": "comes back after death and must get a kill soon to stay alive"
+    }
+   },
+   {
+    "label": "Killjoy",
+    "role": "role_anchor",
+    "bought": [
+     {
+      "mechanic": [
+       "area-denial-fire",
+       "explosives"
+      ],
+      "does": "a hidden grenade swarm she triggers into a damage zone"
+     },
+     {
+      "mechanic": [
+       "tripwire-trap",
+       "vulnerable-debuff"
+      ],
+      "does": "a bot that hunts enemies in range and makes them weak"
+     }
+    ],
+    "signature": {
+     "mechanic": "deployable-turret",
+     "does": "a turret that shoots enemies in a cone"
+    },
+    "ultimate": {
+     "mechanic": [
+      "concuss-stun",
+      "jam-weapons",
+      "pull-gravity",
+      "detain"
+     ],
+     "does": "a device that after a wind-up holds every enemy in a big radius in place"
+    }
+   },
+   {
+    "label": "Cypher",
+    "role": "role_anchor",
+    "bought": [
+     {
+      "mechanic": [
+       "tripwire-trap",
+       "recon-reveal",
+       "concuss-stun"
+      ],
+      "does": "a wire across a doorway that reveals and holds whoever trips it"
+     },
+     {
+      "mechanic": "smoke-vision-block",
+      "does": "a cage that blocks sight"
+     }
+    ],
+    "signature": {
+     "mechanic": [
+      "recon-drone",
+      "recon-reveal"
+     ],
+     "does": "a placed camera he looks through and that can tag enemies"
+    },
+    "ultimate": {
+     "mechanic": "recon-reveal",
+     "does": "uses a dead enemy to reveal where the enemy team is"
+    }
+   },
+   {
+    "label": "Sage",
+    "role": "role_anchor",
+    "bought": [
+     {
+      "mechanic": "deployable-wall",
+      "does": "a crystal wall that blocks paths and can be broken"
+     },
+     {
+      "mechanic": "slow-field",
+      "does": "an orb that becomes a slowing field"
+     }
+    ],
+    "signature": {
+     "mechanic": "ability-heal",
+     "does": "heals a team mate or herself over time"
+    },
+    "ultimate": {
+     "mechanic": "revive-dead-ally",
+     "does": "brings a dead team mate back to life"
+    }
+   },
+   {
+    "label": "Chamber",
+    "role": "role_anchor",
+    "bought": [
+     {
+      "mechanic": [
+       "tripwire-trap",
+       "slow-field"
+      ],
+      "does": "a trap that slows enemies who come in range"
+     },
+     {
+      "mechanic": "ability-weapon",
+      "does": "a heavy pistol whose bullets are bought"
+     }
+    ],
+    "signature": {
+     "mechanic": "teleport",
+     "does": "a teleport anchor he places and can pick up again"
+    },
+    "ultimate": {
+     "mechanic": [
+      "ability-weapon",
+      "slow-field"
+     ],
+     "does": "a special one-shot rifle; a kill leaves a slowing field"
+    }
+   },
+   {
+    "label": "Deadlock",
+    "role": "role_anchor",
+    "bought": [
+     {
+      "mechanic": [
+       "concuss-stun",
+       "slow-field"
+      ],
+      "does": "a grenade that forces enemies to crouch-walk until removed"
+     },
+     {
+      "mechanic": [
+       "tripwire-trap",
+       "concuss-stun"
+      ],
+      "does": "a sensor that concusses enemies who make noise near it"
+     }
+    ],
+    "signature": {
+     "mechanic": "deployable-wall",
+     "does": "a wall of barriers that blocks paths"
+    },
+    "ultimate": {
+     "mechanic": [
+      "pull-gravity",
+      "detain"
+     ],
+     "does": "a cocoon that grabs an enemy and drags them away; killed unless freed"
+    }
+   },
+   {
+    "label": "Vyse",
+    "role": "role_anchor",
+    "bought": [
+     {
+      "mechanic": [
+       "area-denial-fire",
+       "slow-field"
+      ],
+      "does": "hidden vines that hurt and slow those who pass"
+     },
+     {
+      "mechanic": [
+       "deployable-wall",
+       "tripwire-trap"
+      ],
+      "does": "a hidden wall that springs up behind an enemy"
+     }
+    ],
+    "signature": {
+     "mechanic": "flash-blind",
+     "does": "a placed flower that blinds from a wall"
+    },
+    "ultimate": {
+     "mechanic": "jam-weapons",
+     "does": "a field that jams enemies' primary weapons"
+    },
+    "unsure": true,
+    "why_unsure": "newer hero; kit remembered, slot split and exact effects not certain"
+   }
+  ],
+  "unkeyed": [
+   {
+    "label": "Waylay",
+    "role": "role_entry",
+    "remember": "newer entry hero built around light-speed movement (a fast dash and a return to a marked spot); kit not remembered well enough to key"
+   },
+   {
+    "label": "Veto",
+    "role": "role_anchor",
+    "remember": "newest anchor hero; kit not remembered; possibly ability suppression"
+   },
+   {
+    "label": "any hero added after these",
+    "remember": "the owner fills any later heroes"
+   }
+  ],
+  "kit": {
+   "bought": 2,
+   "signature": 1,
+   "ultimate": 1
+  },
+  "extra_slots": [
+   "passive"
+  ],
+  "prompt_min_words": 25,
+  "theme_min_words": 3,
+  "ability_min_words": 6,
+  "assets_min": {
+   "body_model": 1,
+   "texture_sheet": 1,
+   "hands_model": 1,
+   "portrait_icon": 1,
+   "ability_icon": 4,
+   "ability_effect": 1,
+   "voice_set": 1
+  },
+  "asset_prompt_min_words": 12,
+  "extra_entries_allowed": 2
+ },
+ "names_forbidden": {
+  "anywhere": [
+   "Jett",
+   "Reyna",
+   "Yoru",
+   "Sova",
+   "KAY/O",
+   "Gekko",
+   "Tejo",
+   "Brimstone",
+   "Killjoy",
+   "Cypher",
+   "Vyse",
+   "Skye",
+   "Astra",
+   "Bucky",
+   "Radianite",
+   "Blade Storm",
+   "Orbital Strike",
+   "Stim Beacon",
+   "Sky Smoke",
+   "Paint Shells",
+   "Boom Bot",
+   "Shock Bolt",
+   "Recon Bolt",
+   "Owl Drone",
+   "Hunter's Fury",
+   "Nanoswarm",
+   "Alarmbot",
+   "Trapwire",
+   "Cyber Cage",
+   "Spycam",
+   "Neural Theft",
+   "Toxic Screen",
+   "Viper's Pit",
+   "Shrouded Step",
+   "Dimensional Drift",
+   "Nova Pulse",
+   "Cosmic Divide",
+   "Astral Form",
+   "Tour De Force",
+   "GravNet",
+   "Razorvine",
+   "Arc Rose",
+   "Steel Garden",
+   "Kill Contract",
+   "Pick-me-up",
+   "Relay Bolt",
+   "Sonic Sensor",
+   "Barrier Mesh"
+  ],
+  "as_names": [
+   "Phoenix",
+   "Breach",
+   "Fade",
+   "Viper",
+   "Omen",
+   "Harbor",
+   "Clove",
+   "Sage",
+   "Chamber",
+   "Deadlock",
+   "Neon",
+   "Iso",
+   "Waylay",
+   "Veto",
+   "Ascent",
+   "Bind",
+   "Haven",
+   "Split",
+   "Icebox",
+   "Breeze",
+   "Fracture",
+   "Pearl",
+   "Lotus",
+   "Sunset",
+   "Abyss",
+   "Corrode",
+   "Classic",
+   "Shorty",
+   "Frenzy",
+   "Ghost",
+   "Sheriff",
+   "Stinger",
+   "Spectre",
+   "Judge",
+   "Bulldog",
+   "Guardian",
+   "Phantom",
+   "Vandal",
+   "Marshal",
+   "Outlaw",
+   "Operator",
+   "Ares",
+   "Odin",
+   "Spike",
+   "Kingdom",
+   "Incendiary",
+   "Blaze",
+   "Curveball",
+   "Leer",
+   "Devour",
+   "Dismiss",
+   "Empress",
+   "Flashpoint",
+   "Aftershock",
+   "Regrowth",
+   "Trailblazer",
+   "Seekers",
+   "Prowler",
+   "Haunt",
+   "Nightfall",
+   "Paranoia",
+   "Dark Cover",
+   "Resurrection",
+   "Turret",
+   "Lockdown",
+   "Rendezvous",
+   "Headhunter",
+   "Trademark",
+   "Dizzy",
+   "Wingman",
+   "Thrash",
+   "Fakeout",
+   "Blindside",
+   "Gravity Well",
+   "Nebula",
+   "Cascade",
+   "Cove",
+   "High Tide",
+   "Reckoning",
+   "Contingency",
+   "Meddle",
+   "Ruse",
+   "Shear",
+   "Overdrive",
+   "Seize",
+   "Radiant",
+   "Raze",
+   "Tailwind",
+   "Updraft",
+   "Cloudburst",
+   "Showstopper",
+   "Snake Bite",
+   "Poison Cloud",
+   "Slow Orb",
+   "Healing Orb",
+   "From the Shadows",
+   "Run It Back",
+   "Rolling Thunder",
+   "Gatecrash",
+   "Mosh Pit",
+   "Not Dead Yet",
+   "High Gear",
+   "Fast Lane",
+   "Hot Hands",
+   "Fault Line",
+   "Guiding Light",
+   "Double Tap",
+   "Undercut",
+   "Annihilation",
+   "Barrier Orb",
+   "Blast Pack"
+  ]
+ },
+ "screens": {
+  "menu": {
+   "title": 2,
+   "play_button": 3
+  },
+  "menu_forbidden": [
+   "level_select",
+   "mode_select",
+   "stage_select",
+   "character_select",
+   "multiplayer_button",
+   "shop_button",
+   "continue_button",
+   "high_score_table"
+  ],
+  "character_select": {
+   "character_grid": 3,
+   "confirm_pick_button": 3,
+   "character_preview": 2,
+   "ability_preview": 2,
+   "team_picks": 2,
+   "select_timer": 1,
+   "map_name": 1
+  },
+  "character_select_forbidden": [],
+  "buy_menu": {
+   "weapon_grid": 3,
+   "currency": 3,
+   "armour_row": 2,
+   "ability_buy_row": 2,
+   "team_loadouts": 1
+  },
+  "buy_menu_forbidden": [],
+  "hud": {
+   "crosshair": 3,
+   "health_bar": 3,
+   "ammo": 3,
+   "ability_icons": 3,
+   "round_score": 3,
+   "timer": 3,
+   "minimap": 2,
+   "team_status": 2,
+   "kill_feed": 2,
+   "chat_box": 2
+  },
+  "hud_forbidden": [
+   "well_box",
+   "hold_box",
+   "next_box",
+   "score",
+   "level",
+   "lines",
+   "high_score",
+   "lives",
+   "damage_percent",
+   "stock_icons",
+   "map_button"
+  ],
+  "round_end": {
+   "round_result_banner": 3,
+   "round_score": 3,
+   "round_reason": 1,
+   "round_callout": 1
+  },
+  "round_end_forbidden": [],
+  "game_over": {
+   "match_result_banner": 3,
+   "final_score": 3,
+   "scoreboard_table": 2,
+   "play_again_button": 2,
+   "menu_button": 2,
+   "mvp_highlight": 1
+  },
+  "game_over_forbidden": [
+   "high_score",
+   "lines",
+   "level"
+  ],
+  "empty_boxes": [
+   "minimap"
+  ],
+  "grid_boxes": {
+   "MINIMAP": 1.0
+  },
+  "buy_menu_allowed": [
+   "chat_box"
+  ],
+  "character_select_allowed": [
+   "chat_box"
+  ],
+  "hud_allowed": [
+   "currency"
+  ]
+ },
+ "assets": {
+  "models": {
+   "weapon": 3,
+   "prop": 2
+  },
+  "models_min": {
+   "weapon": 7
+  },
+  "models_forbidden_kinds": [
+   "creature",
+   "vehicle",
+   "cube",
+   "character"
+  ],
+  "sheets": [
+   {
+    "for": "weapon",
+    "need": 1,
+    "weight": 2
+   },
+   {
+    "for": "prop",
+    "need": 1,
+    "weight": 1
+   },
+   {
+    "for": "character",
+    "need": 0,
+    "weight": 1
+   }
+  ],
+  "model_kind_aliases": {
+   "device": "prop"
+  }
+ },
+ "fun": {
+  "combat_mastery": 3,
+  "team_coordination": 3,
+  "information_warfare": 3,
+  "economy_management": 3,
+  "mastery_skill_ceiling": 3,
+  "clutch_moments": 2,
+  "roster_variety": 2,
+  "risk_reward_choice": 2,
+  "planning_ahead_info": 2,
+  "big_moment_payoff": 2,
+  "instant_feedback_juice": 2,
+  "round_reset": 1,
+  "near_failure_comeback": 1
+ },
+ "fun_forbidden": [
+  "rising_speed_tension",
+  "score_chasing",
+  "flow_state_loop",
+  "story_progression",
+  "character_growth",
+  "exploration_discovery",
+  "collection_completion",
+  "build_creativity",
+  "puzzle_insight"
+ ],
+ "sound": {
+  "style": [
+   "realistic_foley",
+   "electronic"
+  ],
+  "cues": {
+   "footstep": 3,
+   "gunshot": 3,
+   "headshot_hit": 3,
+   "kill_confirm": 3,
+   "ability_cast": 3,
+   "bomb_plant": 3,
+   "bomb_defuse": 3,
+   "bomb_tick": 3,
+   "round_win": 3,
+   "round_lose": 3,
+   "reload": 2,
+   "bullet_impact": 2,
+   "hit_confirm": 2,
+   "explosion": 2,
+   "land": 2,
+   "hurt": 2,
+   "death": 2,
+   "ultimate_ready": 2,
+   "voice_line": 2,
+   "announcer_call": 2,
+   "jingle_round_start": 2,
+   "jingle_victory": 2,
+   "jingle_defeat": 2,
+   "bgm_menu": 2,
+   "ambience_area": 2,
+   "ui_buy": 2,
+   "menu_select": 2,
+   "jump": 1,
+   "melee_swing": 1,
+   "bgm_select": 1,
+   "ui_error": 1,
+   "menu_move": 1,
+   "pause": 1,
+   "chat_message": 2,
+   "ping_marker": 2
+  },
+  "forbidden": [
+   "piece_move",
+   "piece_rotate",
+   "rotate_blocked",
+   "soft_drop",
+   "hard_drop",
+   "piece_lock",
+   "hold_swap",
+   "line_clear",
+   "line_clear_4",
+   "tspin_clear",
+   "back_to_back",
+   "combo_tick",
+   "perfect_clear",
+   "level_up",
+   "top_out",
+   "jingle_high_score",
+   "new_high_score",
+   "jingle_game_over",
+   "bgm_boss",
+   "ko_blast",
+   "portal_open",
+   "checkpoint",
+   "bgm_main"
+  ],
+  "allowed": [
+   "shield_hit",
+   "melee_hit",
+   "heal",
+   "ability_ready",
+   "ultimate_cast",
+   "ability_denied",
+   "dry_fire",
+   "weapon_draw",
+   "pickup",
+   "dash",
+   "door_open",
+   "resume",
+   "menu_back",
+   "ready_go",
+   "danger_warning",
+   "announcer_countdown",
+   "bgm_round",
+   "switch_press",
+   "portal_enter",
+   "bgm_danger"
+  ],
+  "positional": [
+   "footstep",
+   "gunshot",
+   "ability_cast",
+   "bomb_plant",
+   "bomb_defuse",
+   "bomb_tick",
+   "land"
+  ]
+ },
+ "_extra_alternatives": [
+  "Raze bought 2: ['vertical-boost', 'explosives'] (blast pack: launches her or hurts enemies)",
+  "Raze ultimate: ['ability-weapon', 'explosives'] (rocket launcher: the point is one big blast)",
+  "Chamber ultimate: ['ability-weapon', 'slow-field'] (rifle whose kill leaves a slowing field)",
+  "KAY/O signature: ['suppress-abilities', 'recon-reveal'] (knife that suppresses and shows where enemies are)",
+  "Viper bought 1: ['area-denial-fire', 'vulnerable-debuff'] (acid pool that hurts and weakens)",
+  "Viper ultimate: ['smoke-vision-block', 'vulnerable-debuff'] (big cloud that weakens and cuts sight)",
+  "Astra bought 1: ['pull-gravity', 'vulnerable-debuff'] (well that pulls in and makes weak)",
+  "Gekko bought 1: ['area-denial-fire', 'explosives'] (creature that spreads a damaging pool then explodes)",
+  "Gekko signature: ['flash-blind', 'seeker-bot'] (creature that leaps at enemies and blinds)",
+  "Skye signature: ['flash-blind', 'recon-drone', 'seeker-bot'] (steered hawk that flashes)",
+  "Harbor bought 2: ['smoke-vision-block', 'deployable-wall', 'energy-shield'] (sphere that blocks sight and stops bullets until broken)",
+  "Phoenix signature: ['area-denial-fire', 'ability-heal'] (burning zone that also heals him)",
+  "Fade signature: ['recon-reveal', 'recon-drone'] (thrown eye that reveals: delivery is a placed eye)"
+ ],
+ "mechanics_allowed": [
+  "ammo",
+  "hud-currency-counter",
+  "map-screen",
+  "area-names",
+  "interact-use",
+  "hit-feedback"
+ ]
+}

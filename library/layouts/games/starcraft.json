@@ -1,0 +1,230 @@
+{
+ "key": "starcraft",
+ "title": "Melee map: main base on high ground with one ramp, natural expansion, 3-5 more expansion spots, symmetric",
+ "archetype": "symmetric_map",
+ "grid": 2,
+ "speed": 6.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MAIN BASE A",
+   "rect": [
+    0,
+    0,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "RAMP A",
+   "rect": [
+    16,
+    0,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "NATURAL A",
+   "rect": [
+    20,
+    0,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CENTRE FIELD",
+   "rect": [
+    36,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "NATURAL B",
+   "rect": [
+    36,
+    16,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "RAMP B",
+   "rect": [
+    32,
+    16,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MAIN BASE B",
+   "rect": [
+    16,
+    16,
+    16,
+    16
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    36,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    51,
+    16
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    36,
+    17
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    32,
+    17
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    8
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    7,
+    8
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    27,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    43,
+    24
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    23,
+    24
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    25,
+    24
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "optional": [],
+ "notes": []
+}

@@ -1,0 +1,46 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Ore Engine build output
+/engine/build/
+/engine/build_log/
+/engine/run/
+/engine/crashes/selftest/
+/engine/build_*/
+/library/titles/raw/
+/.claude/worktrees/
+/library/titles/all_titles.jsonl
+/library/titles/games_trial/
+/library/claude_key.txt
+/library/codex_key.txt
+/library/agent_credit_balances.json
+/library/claude_chat_usage.json
+/library/chatters/
+
+# copies of a gated build for agents to run sims without compiling (engine/release/README.txt names the commit)
+engine/release/
+
+# scratch: rehearsal runs, research captures, checks
+/work/
+
+
+# Full Mixamo download (tools/mixamo_all.py): about 1 GB of FBX, rebuilt from the clips index
+assets/anims/mixamo_fbx_all/
+
+# local-only: model weights (over GitHub's 100 MB limit), Python caches, editor temp copies
+velvet_models/
+__pycache__/
+*.ore_tmp
+
+# machine-local output: tool logs and crash reports carry local paths
+*.log
+*_log*.txt
+/engine/crashes/open/
+/engine/crashes/fixed/
+*.repair
+/library/pregen/chatgpt_inbox/rec.py
+
+# this machine's folders for outside tools (copy local_paths.example.json)
+/local_paths.json
+/library/nicknames.json

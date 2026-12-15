@@ -1,0 +1,1526 @@
+{
+ "key": "mario_kart_64",
+ "world": "fixed levels",
+ "camera": [
+  "third person follow"
+ ],
+ "unit": "track",
+ "atoms": [
+  {
+   "id": "cam-kart-chase",
+   "group": "camera",
+   "what": "The camera sits behind and above the kart and swings with turns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-rear-view",
+   "group": "camera",
+   "what": "A button looks behind the kart.",
+   "input": "hold button",
+   "numbers": {},
+   "feedback": "rear view",
+   "needs": [
+    "cam-kart-chase"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "billboard-drivers",
+   "group": "world",
+   "what": "Drivers are flat pictures that always face the camera, with frames for each angle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "split-screen-local",
+   "group": "camera",
+   "what": "Two to four players share the screen in split views.",
+   "input": "",
+   "numbers": {
+    "players": "2-4"
+   },
+   "feedback": "split panes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kart-accelerate-brake",
+   "group": "vehicles",
+   "what": "One button drives forward, another brakes and then reverses.",
+   "input": "buttons",
+   "numbers": {},
+   "feedback": "engine sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "driving",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kart-analog-steer",
+   "group": "vehicles",
+   "what": "The stick steers through many angles; the turn rate depends on the kart.",
+   "input": "stick",
+   "numbers": {
+    "turn": "1.15-1.28"
+   },
+   "feedback": "wheels turn",
+   "needs": [
+    "kart-accelerate-brake"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kart-weight-class",
+   "group": "vehicles",
+   "what": "Light karts accelerate best but lose collisions; heavies win bumps but lose most off road; mediums handle best.",
+   "input": "",
+   "numbers": {
+    "classes": "3",
+    "weight": "0.7-2.3"
+   },
+   "feedback": "",
+   "needs": [
+    "kart-accelerate-brake"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "engine-class-speed",
+   "group": "match-rules",
+   "what": "Speed classes set top speed for all racers.",
+   "input": "menu",
+   "numbers": {
+    "classes": "3",
+    "top": "290-324"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kart-hop",
+   "group": "vehicles",
+   "what": "A button makes the kart hop a little.",
+   "input": "hop button",
+   "numbers": {},
+   "feedback": "small jump",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kart-power-slide",
+   "group": "vehicles",
+   "what": "Hopping into a turn starts a slide that takes the corner tighter and a little faster.",
+   "input": "hold hop and steer",
+   "numbers": {
+    "speed": "+10 %"
+   },
+   "feedback": "tyre smoke",
+   "needs": [
+    "kart-hop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "drifting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mini-turbo-charge",
+   "group": "vehicles",
+   "what": "Wiggling the stick in and out during a slide charges sparks; releasing gives a short speed burst.",
+   "input": "stick toggles",
+   "numbers": {
+    "burst": "14 frames"
+   },
+   "feedback": "spark colour changes",
+   "needs": [
+    "kart-power-slide"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "start-boost-timing",
+   "group": "vehicles",
+   "what": "Pressing accelerate at the right moment in the countdown gives a burst at the start; too early spins the wheels.",
+   "input": "press timing",
+   "numbers": {},
+   "feedback": "boost flame",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "slipstream-boost",
+   "group": "vehicles",
+   "what": "Driving close behind a rival for a few seconds gives a small boost.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "wind lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boost-pad",
+   "group": "level-pieces",
+   "what": "Driving over a pad gives a speed burst.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump-ramp",
+   "group": "level-pieces",
+   "what": "Ramps launch karts into the air.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "offroad-slowdown",
+   "group": "world",
+   "what": "Grass, sand and rough ground slow the kart.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dust",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kart-collision-bump",
+   "group": "vehicles",
+   "what": "Karts that touch push each other apart by weight; a light kart hit at speed spins out.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bump sound",
+   "needs": [
+    "kart-weight-class"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spin-out",
+   "group": "damage",
+   "what": "A hit makes the kart spin and stop for a moment, then drive on.",
+   "input": "",
+   "numbers": {
+    "time": "about 1 s"
+   },
+   "feedback": "spin animation, cry",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "launched-tumble",
+   "group": "damage",
+   "what": "Some hits throw the kart into the air; it lands and drives on after a delay.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "fall-off-rescue",
+   "group": "hazards",
+   "what": "A kart that falls off the track is picked up by a floating helper and put back.",
+   "input": "",
+   "numbers": {
+    "delay": "unknown"
+   },
+   "feedback": "helper with fishing line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rescue-boost",
+   "group": "vehicles",
+   "what": "Pressing accelerate the moment the helper lets go gives a small boost.",
+   "input": "press timing",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "fall-off-rescue"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "item-box",
+   "group": "pickups",
+   "what": "Floating boxes give one random item when driven through and come back after a while.",
+   "input": "drive through",
+   "numbers": {
+    "respawn": "unknown"
+   },
+   "feedback": "box breaks, roulette",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-roulette-by-rank",
+   "group": "pickups",
+   "what": "The item given depends on race position: the back gets strong items, the leader weak ones.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "item-box"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-hold-one",
+   "group": "inventory",
+   "what": "Only one item is held at a time; a new box gives nothing while one is held.",
+   "input": "",
+   "numbers": {},
+   "feedback": "item window",
+   "needs": [
+    "item-box"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "item-fire-forward-back",
+   "group": "combat-ranged",
+   "what": "An item can be thrown ahead or dropped behind by holding the stick.",
+   "input": "item button, stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "item-hold-one"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "item-drag-behind-shield",
+   "group": "combat-ranged",
+   "what": "Holding the item button keeps a shell or peel dragging behind as a shield against hits from behind.",
+   "input": "hold button",
+   "numbers": {},
+   "feedback": "item trails kart",
+   "needs": [
+    "item-hold-one"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "item-boost-single",
+   "group": "pickups",
+   "what": "A one-shot item gives a short speed burst.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "flame",
+   "needs": [
+    "item-hold-one"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-boost-triple",
+   "group": "pickups",
+   "what": "Three bursts used one at a time.",
+   "input": "use",
+   "numbers": {
+    "uses": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "item-boost-single"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-boost-timed",
+   "group": "pickups",
+   "what": "Unlimited bursts for a few seconds.",
+   "input": "use",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "item-boost-single"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-peel-trap",
+   "group": "pickups",
+   "what": "A dropped slippery trap spins out the next kart that drives over it.",
+   "input": "drop",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "item-fire-forward-back"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-peel-bunch",
+   "group": "pickups",
+   "what": "A trail of five slippery traps behind the kart, dropped one by one.",
+   "input": "drop",
+   "numbers": {
+    "count": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "item-peel-trap"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-fake-box",
+   "group": "pickups",
+   "what": "A dropped fake item box launches whoever touches it.",
+   "input": "drop",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "item-fire-forward-back"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-shell-bounce",
+   "group": "pickups",
+   "what": "A thrown shell travels straight and bounces off walls until it hits a kart or breaks.",
+   "input": "throw",
+   "numbers": {
+    "bounces": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "item-fire-forward-back"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-shell-triple-orbit",
+   "group": "pickups",
+   "what": "Three shells circle the kart as a shield and are fired one by one.",
+   "input": "fire",
+   "numbers": {
+    "count": "3"
+   },
+   "feedback": "orbiting shells",
+   "needs": [
+    "item-shell-bounce"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-shell-homing",
+   "group": "pickups",
+   "what": "A homing shell follows the road to the kart ahead and hits it.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "item-fire-forward-back"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-shell-target-leader",
+   "group": "pickups",
+   "what": "A spiked shell flies over the pack to the leader and hits anyone in its way.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "warning sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-invincible-star",
+   "group": "pickups",
+   "what": "For a few seconds the kart is faster, cannot be hurt and spins out anything it touches.",
+   "input": "use",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "flashing colours, music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-shrink-all",
+   "group": "pickups",
+   "what": "Every rival shrinks for a while, losing speed and getting crushed if driven over.",
+   "input": "use",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "flash, shrink",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-ghost-steal",
+   "group": "pickups",
+   "what": "The kart turns invisible and cannot be hit for a few seconds and steals a rival's item.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "see-through kart",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-feather-hop",
+   "group": "pickups",
+   "what": "In battle a feather gives a high jump.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "race-laps",
+   "group": "match-rules",
+   "what": "A race runs a set number of laps on a circuit; finishing place decides the reward.",
+   "input": "drive",
+   "numbers": {
+    "laps": "3",
+    "racers": "8"
+   },
+   "feedback": "lap counter, place",
+   "needs": [
+    "kart-accelerate-brake"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "racing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "race-start-countdown",
+   "group": "match-rules",
+   "what": "A countdown with lights starts each race.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lights and beeps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "race-position-rank",
+   "group": "match-rules",
+   "what": "Racers are ranked by progress along the track every moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "position number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grid-start-order",
+   "group": "match-rules",
+   "what": "Racers start in a grid, ordered by the last race's result.",
+   "input": "",
+   "numbers": {
+    "racers": "8"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cup-of-four-races",
+   "group": "match-rules",
+   "what": "A cup is four races; points per place add up; the highest total wins a trophy.",
+   "input": "",
+   "numbers": {
+    "races": "4",
+    "points": "9, 6, 3, 1"
+   },
+   "feedback": "standings screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "zero-points-retry",
+   "group": "match-rules",
+   "what": "Finishing a race without points forces a retry of that race.",
+   "input": "retry or quit",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cup-of-four-races"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cup-unlock-mirror",
+   "group": "progression",
+   "what": "Winning gold in every cup at the top class opens a mirrored set of tracks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "unlock message",
+   "needs": [
+    "cup-of-four-races"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-time-trial",
+   "group": "match-rules",
+   "what": "A lone run on a track with three boost items, best times saved.",
+   "input": "",
+   "numbers": {
+    "items": "3 boosts"
+   },
+   "feedback": "lap times",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-replay",
+   "group": "match-rules",
+   "what": "In time trial a see-through copy of the best run races alongside.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ghost kart",
+   "needs": [
+    "mode-time-trial"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-versus",
+   "group": "match-rules",
+   "what": "Two to four players race a chosen track with items and no CPU racers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "split-screen-local"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-battle-balloons",
+   "group": "match-rules",
+   "what": "In an arena each kart has three balloons; each hit pops one; the last with balloons wins.",
+   "input": "",
+   "numbers": {
+    "balloons": "3",
+    "arenas": "4"
+   },
+   "feedback": "balloons on kart",
+   "needs": [
+    "split-screen-local"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-bomb-kart",
+   "group": "match-rules",
+   "what": "A player out of balloons drives on as a bomb that pops a balloon by crashing into a rival.",
+   "input": "drive",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "mode-battle-balloons"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "racer-select-screen",
+   "group": "ui-menus",
+   "what": "A screen picks the driver from the roster, each linked to a weight class.",
+   "input": "menu",
+   "numbers": {
+    "drivers": "8"
+   },
+   "feedback": "portraits",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "track-select-screen",
+   "group": "ui-menus",
+   "what": "A screen picks the cup or track and the speed class.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-select-screen",
+   "group": "ui-menus",
+   "what": "A menu picks the mode: single game, season, playoffs, sudden death.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "mode list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "position-hud",
+   "group": "ui-hud",
+   "what": "The current place is shown in large numbers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "big number",
+   "needs": [
+    "race-position-rank"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lap-counter-hud",
+   "group": "ui-hud",
+   "what": "The current lap of the total is shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lap text",
+   "needs": [
+    "race-laps"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-window-hud",
+   "group": "ui-hud",
+   "what": "A box shows the held item and spins during the roulette.",
+   "input": "",
+   "numbers": {},
+   "feedback": "item window",
+   "needs": [
+    "item-hold-one"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lap-time-hud",
+   "group": "ui-hud",
+   "what": "Lap and total times are shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "timer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "track-minimap",
+   "group": "ui-hud",
+   "what": "A small outline of the track shows each racer's position.",
+   "input": "",
+   "numbers": {},
+   "feedback": "outline with dots",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "minimap",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "final-lap-cue",
+   "group": "audio-feedback",
+   "what": "The last lap plays a jingle and the music speeds up.",
+   "input": "",
+   "numbers": {},
+   "feedback": "jingle, faster music",
+   "needs": [
+    "race-laps"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "records-saved",
+   "group": "save",
+   "what": "Best times and cup trophies are saved.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-save-card",
+   "group": "save",
+   "what": "A best run can be saved to a memory card.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ghost-replay"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-racer-racing-line",
+   "group": "allies",
+   "what": "CPU racers follow a set line round the track at their class speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-racer-rubber-band",
+   "group": "allies",
+   "what": "CPU racers regain speed faster than the player after setbacks so the pack stays close.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ai-racer-racing-line"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-rival-handicap",
+   "group": "allies",
+   "what": "Two rival drivers chosen per cup get a speed handicap to keep pace with the player.",
+   "input": "",
+   "numbers": {
+    "rivals": "2"
+   },
+   "feedback": "",
+   "needs": [
+    "ai-racer-rubber-band"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-racer-item-use",
+   "group": "allies",
+   "what": "CPU racers fire and drop items from their own table.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "item-box"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hazard-pop-up-launcher",
+   "group": "hazards",
+   "what": "Creatures pop out of holes in the road and launch karts that touch them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "launched-tumble"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hazard-walking-spinner",
+   "group": "hazards",
+   "what": "Small creatures walk across the road and spin out karts they touch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "spin-out"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-train-crossing",
+   "group": "hazards",
+   "what": "A train circles the course and crosses the road; a kart in its way is launched.",
+   "input": "",
+   "numbers": {},
+   "feedback": "horn",
+   "needs": [
+    "launched-tumble"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-traffic-lanes",
+   "group": "hazards",
+   "what": "Road traffic drives in lanes; touching a vehicle launches the kart.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "launched-tumble"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-standing-obstacle",
+   "group": "hazards",
+   "what": "Fixed objects on the road launch karts that hit them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "launched-tumble"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-falling-rock",
+   "group": "hazards",
+   "what": "Rocks fall from a cliff edge on a timer and flatten karts.",
+   "input": "",
+   "numbers": {
+    "timer": "unknown"
+   },
+   "feedback": "rumble",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-slam-crusher",
+   "group": "hazards",
+   "what": "Heavy blocks slam down on the road and some slide side to side.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-thrower-offroad",
+   "group": "hazards",
+   "what": "Hidden throwers pelt karts that leave the road, slowing them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "offroad-slowdown"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hazard-rolling-boulder",
+   "group": "hazards",
+   "what": "Big round objects roll along the road and flatten karts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-swarm-slow",
+   "group": "hazards",
+   "what": "A swarm slows any kart that drives through it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hazard-lunging-trap",
+   "group": "hazards",
+   "what": "Fixed creatures lunge at random along the edge and launch karts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "launched-tumble"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hazard-water-ice-edge",
+   "group": "hazards",
+   "what": "Water, lava or edges beside the track lead to a fall and rescue.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "fall-off-rescue"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "forked-shortcut",
+   "group": "level-pieces",
+   "what": "Some tracks fork or have a risky shortcut.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "driver-voice-cries",
+   "group": "audio-feedback",
+   "what": "Drivers shout when hit, boosting or winning.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "podium-ceremony",
+   "group": "ui-menus",
+   "what": "After a cup the top three stand on a podium.",
+   "input": "",
+   "numbers": {},
+   "feedback": "podium scene",
+   "needs": [
+    "cup-of-four-races"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "low"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-kart-chase",
+  "cam-rear-view",
+  "billboard-drivers",
+  "split-screen-local",
+  "kart-accelerate-brake",
+  "kart-analog-steer",
+  "kart-weight-class",
+  "engine-class-speed",
+  "kart-hop",
+  "kart-power-slide",
+  "mini-turbo-charge",
+  "start-boost-timing",
+  "slipstream-boost",
+  "boost-pad",
+  "jump-ramp",
+  "offroad-slowdown",
+  "kart-collision-bump",
+  "spin-out",
+  "launched-tumble",
+  "fall-off-rescue",
+  "rescue-boost",
+  "item-box",
+  "item-roulette-by-rank",
+  "item-hold-one",
+  "item-fire-forward-back",
+  "item-drag-behind-shield",
+  "item-boost-single",
+  "item-boost-triple",
+  "item-boost-timed",
+  "item-peel-trap",
+  "item-peel-bunch",
+  "item-fake-box",
+  "item-shell-bounce",
+  "item-shell-triple-orbit",
+  "item-shell-homing",
+  "item-shell-target-leader",
+  "item-invincible-star",
+  "item-shrink-all",
+  "item-ghost-steal",
+  "item-feather-hop",
+  "race-laps",
+  "race-start-countdown",
+  "race-position-rank",
+  "grid-start-order",
+  "cup-of-four-races",
+  "zero-points-retry",
+  "mode-time-trial",
+  "ghost-replay",
+  "mode-versus",
+  "mode-battle-balloons",
+  "battle-bomb-kart",
+  "racer-select-screen",
+  "track-select-screen",
+  "mode-select-screen",
+  "title-menu",
+  "pause-menu",
+  "position-hud",
+  "lap-counter-hud",
+  "item-window-hud",
+  "lap-time-hud",
+  "track-minimap",
+  "final-lap-cue",
+  "records-saved",
+  "ghost-save-card",
+  "ai-racer-racing-line",
+  "ai-racer-rubber-band",
+  "ai-rival-handicap",
+  "ai-racer-item-use",
+  "hazard-pop-up-launcher",
+  "hazard-walking-spinner",
+  "hazard-water-ice-edge",
+  "driver-voice-cries",
+  "music-per-area",
+  "podium-ceremony",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "Item box respawn time, spin-out length and the CPU item table are memory.",
+  "Points for 5th to 8th place are not settled (sources agree only on 9, 6, 3, 1).",
+  "Whether roadside plants spin a racer out or are only decoration is in conflict between sources.",
+  "Exact item odds for middle places are not known."
+ ]
+}

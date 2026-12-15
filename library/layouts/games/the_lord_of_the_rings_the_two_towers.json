@@ -1,0 +1,262 @@
+{
+ "key": "the_lord_of_the_rings_the_two_towers",
+ "title": "First level: one-way path of rooms, bridge, corridor and field with fixed enemy groups, upgrade shop between levels (16 levels listed)",
+ "archetype": "linear_levels",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FIELD",
+   "rect": [
+    0,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "BRIDGE",
+   "rect": [
+    16,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HALL",
+   "rect": [
+    28,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "PASSAGE",
+   "rect": [
+    40,
+    0,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "COURTYARD",
+   "rect": [
+    36,
+    12,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS YARD",
+   "rect": [
+    24,
+    12,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "shop",
+   "label": "UPGRADE SHOP",
+   "rect": [
+    16,
+    12,
+    8,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    16,
+    6
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    28,
+    6
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    40,
+    6
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    41,
+    12
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    36,
+    18
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    24,
+    18
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    8,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    34,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    43,
+    18
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    30,
+    18
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    20,
+    18
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    21,
+    19
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r0",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ]
+}

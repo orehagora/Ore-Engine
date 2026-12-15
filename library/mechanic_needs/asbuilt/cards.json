@@ -1,0 +1,68 @@
+{
+ "file": "engine/game/cards.cpp",
+ "lines": 143,
+ "summary": "Base card_deck_engine: one battle unit's deck as effect-interpreter piles (draw, hand, discard, exhaust), seeded shuffles, energy refilled and a hand drawn each turn, cards played as effect defs, and deck-building rewards after a won battle.",
+ "atoms": [
+  {
+   "id": "card-hand",
+   "what": "At each of the card unit's turns its energy is set to \"energy\" and cards are drawn up to \"hand\"; at turn end the hand goes to the discard pile; in battle its commands are its hand plus END TURN.",
+   "record_keys": ["cards", "cards.unit", "cards.hand", "cards.energy", "cards.deck"],
+   "data_files": [],
+   "functions": ["Cards::setup", "Cards::owns", "Cards::begin", "Cards::end"],
+   "hooks": {"build": "battle.cpp:291 Cards::setup (inside Battle::setup, game.cpp:602)", "step": "battle.cpp next/tick: Cards::begin at turn start, Cards::end at turn end"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::cards", "Game::abil (unit piles, vals.energy)"],
+   "bot": "plays the hand through Battle::plan (each card simulated)",
+   "checked_by": ["battle_checks.cpp: cards: a hand of 5 and 3 energy each turn; ...; END TURN discards the hand", "battle_checks.cpp: cards: the auto-player plays its hand by simulating each card"],
+   "hard_coded": ["hand default 5", "energy default 3", "deck defaults to the unit's \"skills\" pile"]
+  },
+  {
+   "id": "deck-draw-reshuffle-seeded",
+   "what": "Drawing from an empty draw pile shuffles the discard pile back in with Fisher-Yates on the effect world's seeded generator.",
+   "record_keys": ["abilities.seed"],
+   "data_files": [],
+   "functions": ["Cards::draw", "Cards::shuffle"],
+   "hooks": {},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["AbWorld::rand01"],
+   "bot": "none",
+   "checked_by": ["battle_checks.cpp: cards: a shuffle is the seed's", "battle_checks.cpp: cards: ... the next hand reshuffles the discard"],
+   "hard_coded": []
+  },
+  {
+   "id": "card-play-cost-exhaust",
+   "what": "Playing a card takes it from the hand, pays its def cost and runs its steps through Abl::use, then puts it in the discard pile or the exhaust pile when the def has \"exhaust\"; counts cards_played and sends card_played.",
+   "record_keys": ["abilities.defs.<id>.exhaust", "abilities.defs.<id>.cost"],
+   "data_files": [],
+   "functions": ["Cards::play"],
+   "hooks": {"events": "Game::happened(\"card_played\", id); Ui var cards_played (achievement /vars/cards_played)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Abl::use", "Abl::resolve", "Ui::set", "Game::happened"],
+   "bot": "scored by Abl::score in Battle::plan",
+   "checked_by": ["battle_checks.cpp: cards: ... SURGE (2) is paid, hits and is exhausted; a card it cannot pay is grey"],
+   "hard_coded": []
+  },
+  {
+   "id": "deck-building",
+   "what": "With \"rewards\", each won battle adds the next reward card to the discard pile, removes \"remove\" of the starting deck's cards still held, updates deck_size and sends card_won; the next battle gathers every pile back into the draw pile, shuffled.",
+   "record_keys": ["cards.rewards", "cards.remove", "cards.deck"],
+   "data_files": [],
+   "functions": ["Cards::won", "Cards::gather"],
+   "hooks": {"events": "battle.cpp finish -> Cards::won; Battle::start -> Cards::gather; Game::happened(\"card_won\", id); Ui var deck_size"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::rec (cards.deck re-read at win time)", "Ui::set", "Game::happened"],
+   "bot": "wins battles; no choice of reward (rewards given in list order)",
+   "checked_by": ["battle_checks.cpp: cards deck-building: a won battle adds the reward SURGE ..."],
+   "hard_coded": ["reward picked in turn (won % size), no choice offered"]
+  }
+ ],
+ "overlaps": [
+  {"with": "abilities.cpp", "what": "the interpreter's own draw verb (card text {\"draw\": n}) does not reshuffle while Cards::draw does: two draw rules on the same piles (marked shortcut in cards.cpp)."},
+  {"with": "battle.cpp", "what": "turn start/end and the command list for a card unit live in battle.cpp branches (Cards::owns), so the card engine is split across both files."}
+ ],
+ "coupling": [
+  "Needs both g.abil and g.battle: set up only from Battle::setup; a deck outside battle is impossible.",
+  "One card unit per game (cards.unit)."
+ ],
+ "notes": "CardState (won, removed counts) and the piles live only in memory: not in Game::save/Game::load, lost on a live worker rebuild. Shuffle order depends on the shared effect world's rng stream, so any other rand01 user (random targets, party encounters) shifts the deck order."
+}

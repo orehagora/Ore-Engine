@@ -1,0 +1,252 @@
+{
+ "key": "kirby_s_adventure",
+ "title": "world 1 map and stages (8 worlds, 41-46 stages)",
+ "archetype": "hub_stage_doors",
+ "grid": 2,
+ "speed": 5,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "WORLD MAP HUB",
+   "rect": [
+    0,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STAGE DOOR 1",
+   "rect": [
+    16,
+    0,
+    20,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM",
+   "rect": [
+    36,
+    0,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "PIPE",
+   "rect": [
+    44,
+    12,
+    6,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STAGE DOOR 2",
+   "rect": [
+    24,
+    12,
+    20,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "MID BOSS ARENA",
+   "rect": [
+    8,
+    12,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "BIG SWITCH GATE",
+   "rect": [
+    8,
+    22,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "WORLD BOSS",
+   "rect": [
+    16,
+    22,
+    20,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    36,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    49,
+    12
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    44,
+    13
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    24,
+    13
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    9,
+    22
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    16,
+    23
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "key",
+   "at": [
+    25,
+    13
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    9,
+    13
+   ]
+  },
+  {
+   "kind": "boss",
+   "at": [
+    17,
+    23
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    18,
+    24
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "stage is a short run of rooms with a goal bonus",
+  "gate: previous world's boss"
+ ],
+ "mechanics": []
+}

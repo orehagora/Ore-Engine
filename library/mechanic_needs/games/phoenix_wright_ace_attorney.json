@@ -1,0 +1,935 @@
+{
+ "key": "phoenix_wright_ace_attorney",
+ "world": "screen or cards",
+ "camera": [
+  "screen",
+  "fixed"
+ ],
+ "unit": "case",
+ "atoms": [
+  {
+   "id": "cursor-picking",
+   "group": "interaction",
+   "what": "In investigation scenes a cursor moves over a still picture and picks spots.",
+   "input": "mouse, stylus or stick",
+   "numbers": {},
+   "feedback": "cursor changes over a spot",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "cursor-picking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "examine-object",
+   "group": "interaction",
+   "what": "Picking a spot shows a line of text about it and may add an item to the record.",
+   "input": "pick spot, confirm",
+   "numbers": {},
+   "feedback": "text box, item-added banner",
+   "needs": [
+    "cursor-picking"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "examine-spots-required",
+   "group": "puzzles",
+   "what": "Some spots must be examined before the day can move on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "nothing extra; story waits",
+   "needs": [
+    "examine-object",
+    "story-flags"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "place-move-menu",
+   "group": "world",
+   "what": "A list of linked places lets the player travel between them; new places open by story flags.",
+   "input": "choose place from list",
+   "numbers": {
+    "places per case": "4-8 (memory)"
+   },
+   "feedback": "scene swap",
+   "needs": [
+    "story-flags"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-topic-menu",
+   "group": "dialogue",
+   "what": "Talking to a person present shows a list of topics; each topic plays a scripted talk.",
+   "input": "choose topic",
+   "numbers": {},
+   "feedback": "topic list",
+   "needs": [
+    "dialogue-box-press"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-choice-used-hide",
+   "group": "dialogue",
+   "what": "A topic already heard gets a done mark so the player knows what is left.",
+   "input": "",
+   "numbers": {},
+   "feedback": "check mark on topic",
+   "needs": [
+    "dialogue-topic-menu"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "topic-unlock-by-item",
+   "group": "dialogue",
+   "what": "Showing a record item or hearing another topic adds new topics to a person.",
+   "input": "",
+   "numbers": {},
+   "feedback": "new topic appears",
+   "needs": [
+    "dialogue-topic-menu",
+    "present-evidence"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "present-evidence",
+   "group": "interaction",
+   "what": "Any record item can be shown to a person in investigation; no penalty for a wrong pick, a right pick moves the story.",
+   "input": "open record, pick item, present",
+   "numbers": {},
+   "feedback": "person reaction line",
+   "needs": [
+    "evidence-record-pages"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "present-evidence",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-refuse-until-item",
+   "group": "dialogue",
+   "what": "A person refuses to talk on a topic until shown one certain item.",
+   "input": "",
+   "numbers": {},
+   "feedback": "refusal line",
+   "needs": [
+    "present-evidence"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "day-end-by-flags",
+   "group": "progression",
+   "what": "An investigation day ends by itself once all needed steps are done and the next trial starts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fade to next day",
+   "needs": [
+    "story-flags"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-box-press",
+   "group": "dialogue",
+   "what": "Text appears in a box at the bottom and the player presses to go to the next line.",
+   "input": "confirm",
+   "numbers": {},
+   "feedback": "text box, arrow prompt",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-typewriter-text",
+   "group": "dialogue",
+   "what": "Each line types out letter by letter; pressing finishes it at once.",
+   "input": "confirm",
+   "numbers": {
+    "text speed": "about 40 letters/s"
+   },
+   "feedback": "letters appear with blip sounds",
+   "needs": [
+    "dialogue-box-press"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-speaker-nameplate",
+   "group": "ui-hud",
+   "what": "The speaker's name sits on a plate above the text box.",
+   "input": "",
+   "numbers": {},
+   "feedback": "name plate",
+   "needs": [
+    "dialogue-box-press"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-voice-blip",
+   "group": "audio-feedback",
+   "what": "Each letter plays a short blip; men and women have a different pitch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blip sound",
+   "needs": [
+    "dialogue-typewriter-text"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "portrait-expressions",
+   "group": "dialogue",
+   "what": "Characters are shown as large portraits that change pose and expression by line (nervous, angry, breakdown).",
+   "input": "",
+   "numbers": {
+    "expressions per character": "4-6 (memory)"
+   },
+   "feedback": "portrait swap",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-fixed-speaker-cut",
+   "group": "camera",
+   "what": "In court the view cuts between fixed shots of the bench, the defence, the prosecution and the witness by who speaks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hard cut, sideways swipe",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "testimony-statement-list",
+   "group": "puzzles",
+   "what": "A witness gives a testimony as a fixed list of short statements shown one at a time.",
+   "input": "",
+   "numbers": {
+    "statements per testimony": "3-8 (memory)"
+   },
+   "feedback": "statement counter, coloured text",
+   "needs": [
+    "dialogue-box-press"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "testimony-loop",
+   "group": "puzzles",
+   "what": "In cross-examination the statements loop back to the first after the last until a contradiction is found.",
+   "input": "left or right to step",
+   "numbers": {},
+   "feedback": "loop notice",
+   "needs": [
+    "testimony-statement-list"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "testimony-press",
+   "group": "puzzles",
+   "what": "Pressing a statement gets more detail from the witness; it never costs a mark and some presses are required.",
+   "input": "press button",
+   "numbers": {},
+   "feedback": "shout flash, extra lines",
+   "needs": [
+    "testimony-statement-list"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "testimony-press-adds-statement",
+   "group": "puzzles",
+   "what": "Some presses make the witness add a new statement to the testimony.",
+   "input": "",
+   "numbers": {},
+   "feedback": "new statement inserted",
+   "needs": [
+    "testimony-press"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "testimony-present-contradiction",
+   "group": "puzzles",
+   "what": "Presenting the right record item on the right statement exposes a lie and moves the trial on.",
+   "input": "open record on a statement, present",
+   "numbers": {},
+   "feedback": "big shout flash, music change",
+   "needs": [
+    "testimony-statement-list",
+    "evidence-record-pages"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "testimony-wrong-present-penalty",
+   "group": "puzzles",
+   "what": "Presenting a wrong item, or on a wrong statement, costs one mark.",
+   "input": "",
+   "numbers": {
+    "marks lost": "1"
+   },
+   "feedback": "judge scolds, a mark vanishes",
+   "needs": [
+    "testimony-present-contradiction",
+    "penalty-marks-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "testimony-new-round-on-break",
+   "group": "puzzles",
+   "what": "A broken testimony leads to scripted talk and a new testimony round from the same or another witness.",
+   "input": "",
+   "numbers": {},
+   "feedback": "witness breakdown animation",
+   "needs": [
+    "testimony-present-contradiction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "penalty-marks-five",
+   "group": "health",
+   "what": "The player has five marks in court; mistakes remove them one at a time.",
+   "input": "",
+   "numbers": {
+    "marks": "5"
+   },
+   "feedback": "five marks at top right",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "penalty-marks-carry-in-trial",
+   "group": "health",
+   "what": "Lost marks stay lost for the rest of that trial day.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "penalty-marks-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "verdict-guilty-game-over",
+   "group": "match-rules",
+   "what": "When the last mark is gone the judge gives a guilty verdict and the game is over.",
+   "input": "",
+   "numbers": {},
+   "feedback": "guilty screen, game over",
+   "needs": [
+    "penalty-marks-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "retry-from-save-or-day",
+   "group": "save",
+   "what": "After a game over the player restarts from the last save or the start of the day.",
+   "input": "choose continue",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "verdict-guilty-game-over"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "judge-question-choice",
+   "group": "puzzles",
+   "what": "At set points the judge or prosecutor asks a question answered from a short multiple-choice list; a wrong answer costs a mark.",
+   "input": "choose answer",
+   "numbers": {
+    "choices": "2-4"
+   },
+   "feedback": "choice list",
+   "needs": [
+    "penalty-marks-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "judge-question-present-item",
+   "group": "puzzles",
+   "what": "At set points the player must back a claim by presenting one record item or profile; a wrong one costs a mark.",
+   "input": "pick item, present",
+   "numbers": {},
+   "feedback": "record opens",
+   "needs": [
+    "evidence-record-pages",
+    "penalty-marks-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quiz-four-choice",
+   "group": "puzzles",
+   "what": "Multiple-choice questions show up to four answers.",
+   "input": "choose",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "evidence-record-pages",
+   "group": "inventory",
+   "what": "The record holds evidence items, eight to a page, openable at any time in court or investigation.",
+   "input": "record button",
+   "numbers": {
+    "per page": "8"
+   },
+   "feedback": "record pages",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "evidence-record-profiles",
+   "group": "inventory",
+   "what": "A second tab of the record holds people profiles that can also be presented.",
+   "input": "switch tab",
+   "numbers": {},
+   "feedback": "profile cards",
+   "needs": [
+    "evidence-record-pages"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "evidence-item-description",
+   "group": "inventory",
+   "what": "Each item has a short description that changes when new facts are learned.",
+   "input": "select item",
+   "numbers": {},
+   "feedback": "description text",
+   "needs": [
+    "evidence-record-pages"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "evidence-check-detail",
+   "group": "inventory",
+   "what": "Some items can be checked for a closer look at a picture or a document.",
+   "input": "check button",
+   "numbers": {},
+   "feedback": "zoomed page",
+   "needs": [
+    "evidence-record-pages"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "evidence-rotate-3d",
+   "group": "puzzles",
+   "what": "Some items can be turned and zoomed to find a hidden detail.",
+   "input": "drag to rotate",
+   "numbers": {},
+   "feedback": "3D item view",
+   "needs": [
+    "evidence-check-detail"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "forensic-spray-reveal",
+   "group": "puzzles",
+   "what": "A spray tool reveals hidden traces on a surface when sprayed.",
+   "input": "spray at spot",
+   "numbers": {},
+   "feedback": "glowing trace",
+   "needs": [
+    "cursor-picking"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "forensic-powder-print",
+   "group": "puzzles",
+   "what": "Dusting powder on an object reveals a print that can be compared to a profile.",
+   "input": "rub powder, blow",
+   "numbers": {},
+   "feedback": "print appears",
+   "needs": [
+    "cursor-picking"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "objection-shout-flash",
+   "group": "audio-feedback",
+   "what": "Pressing or presenting plays a shout with a big word bubble and screen shake.",
+   "input": "",
+   "numbers": {},
+   "feedback": "word bubble, shout, shake",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "breakdown-animation",
+   "group": "audio-feedback",
+   "what": "A witness caught out plays a long reaction animation with a sting.",
+   "input": "",
+   "numbers": {},
+   "feedback": "animation, sting",
+   "needs": [
+    "testimony-present-contradiction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-dynamic-intensity",
+   "group": "audio-feedback",
+   "what": "Music switches to a tense track when a contradiction lands and to a calm one in talks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music change",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hint-assistant-line",
+   "group": "dialogue",
+   "what": "A helper can be asked for a hint line about what to do next.",
+   "input": "ask helper",
+   "numbers": {},
+   "feedback": "hint text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "story-flags",
+   "group": "progression",
+   "what": "Found items, heard topics and broken statements set flags that open the next steps.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-clear",
+   "group": "progression",
+   "what": "A trial ends when its last contradiction falls; the case is cleared.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "testimony-present-contradiction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-clear",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "verdict-win-screen",
+   "group": "ui-menus",
+   "what": "The not-guilty verdict plays as a big screen with confetti.",
+   "input": "",
+   "numbers": {},
+   "feedback": "verdict screen",
+   "needs": [
+    "level-clear"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chapter-sequence",
+   "group": "progression",
+   "what": "A case is a chain of days alternating investigation and trial; the first case is trial only.",
+   "input": "",
+   "numbers": {
+    "days per case": "1-5 (memory)"
+   },
+   "feedback": "day title card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-title-card",
+   "group": "ui-hud",
+   "what": "Each day opens with a card showing date, time and place.",
+   "input": "",
+   "numbers": {},
+   "feedback": "title card",
+   "needs": [
+    "chapter-sequence"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "case-select-unlock",
+   "group": "ui-menus",
+   "what": "Finished cases can be replayed from a case list; a bonus case unlocks after the main game.",
+   "input": "choose case",
+   "numbers": {
+    "cases": "5"
+   },
+   "feedback": "case list",
+   "needs": [
+    "chapter-sequence"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-anywhere",
+   "group": "save",
+   "what": "The player can save at any time and at the end of each chapter.",
+   "input": "save button",
+   "numbers": {},
+   "feedback": "save prompt",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-chapter-end",
+   "group": "save",
+   "what": "At the end of each day the game offers to save.",
+   "input": "",
+   "numbers": {},
+   "feedback": "save prompt",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A menu pauses play and offers save, record and options.",
+   "input": "start",
+   "numbers": {},
+   "feedback": "menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-screen",
+   "group": "ui-menus",
+   "what": "Title with new game and continue.",
+   "input": "",
+   "numbers": {},
+   "feedback": "title",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "dialogue",
+   "what": "Each case opens with a short scene of the crime.",
+   "input": "press to advance",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "voice-command-input",
+   "group": "interaction",
+   "what": "Saying the shout words into a microphone works as press or present.",
+   "input": "speak",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "testimony-press"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "dialogue-box-press",
+  "dialogue-typewriter-text",
+  "dialogue-speaker-nameplate",
+  "portrait-expressions",
+  "cam-fixed-speaker-cut",
+  "testimony-statement-list",
+  "testimony-loop",
+  "testimony-press",
+  "testimony-present-contradiction",
+  "testimony-new-round-on-break",
+  "penalty-marks-five",
+  "verdict-guilty-game-over",
+  "evidence-record-pages",
+  "evidence-record-profiles",
+  "evidence-item-description",
+  "judge-question-choice",
+  "judge-question-present-item",
+  "quiz-four-choice",
+  "story-flags",
+  "level-clear",
+  "verdict-win-screen",
+  "objection-shout-flash",
+  "save-anywhere",
+  "pause-menu",
+  "title-screen"
+ ],
+ "not_sure": [
+  "Exact number of record entries a case can hold",
+  "Days and statements per case are from memory",
+  "Whether a wrong present during a judge question always costs a whole mark or sometimes more"
+ ]
+}

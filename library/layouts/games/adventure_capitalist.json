@@ -1,0 +1,264 @@
+{
+ "key": "adventure_capitalist",
+ "title": "the one list screen (2 more worlds)",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BUSINESS 10",
+   "rect": [
+    0,
+    0,
+    16,
+    2
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BUSINESS 9",
+   "rect": [
+    0,
+    2,
+    16,
+    2
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BUSINESS 8",
+   "rect": [
+    0,
+    4,
+    16,
+    2
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BUSINESS 7",
+   "rect": [
+    0,
+    6,
+    16,
+    2
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BUSINESS 6",
+   "rect": [
+    0,
+    8,
+    16,
+    2
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BUSINESS 5",
+   "rect": [
+    0,
+    10,
+    16,
+    2
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BUSINESS 4",
+   "rect": [
+    0,
+    12,
+    16,
+    2
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BUSINESS 3",
+   "rect": [
+    0,
+    14,
+    16,
+    2
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BUSINESS 2",
+   "rect": [
+    0,
+    16,
+    16,
+    2
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "BUSINESS 1",
+   "rect": [
+    0,
+    18,
+    16,
+    2
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    9,
+    2
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    9,
+    4
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    9,
+    6
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    9,
+    8
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    9,
+    10
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    9,
+    12
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "opening",
+   "at": [
+    9,
+    14
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r9",
+   "kind": "opening",
+   "at": [
+    9,
+    16
+   ]
+  },
+  {
+   "from": "r9",
+   "to": "r10",
+   "kind": "opening",
+   "at": [
+    9,
+    18
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    11,
+    19
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    11,
+    1
+   ],
+   "floor": "f0",
+   "label": "NEXT WORLD"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r10",
+  "r9",
+  "r8",
+  "r7",
+  "r6",
+  "r5",
+  "r4",
+  "r3",
+  "r2",
+  "r1"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "single-screen",
+  "score"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

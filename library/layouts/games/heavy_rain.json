@@ -1,0 +1,192 @@
+{
+ "key": "heavy_rain",
+ "title": "one scene chain (45 chapters in the full game)",
+ "archetype": "room_chain",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CALM ROOM",
+   "rect": [
+    0,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "HALL",
+   "rect": [
+    10,
+    0,
+    14,
+    4
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TENSION ROOM",
+   "rect": [
+    24,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "track",
+   "label": "ROAD SECTION",
+   "rect": [
+    12,
+    10,
+    24,
+    6
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "DECISION SCENE",
+   "rect": [
+    0,
+    10,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCENE EXIT",
+   "rect": [
+    -10,
+    10,
+    10,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    10,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    35,
+    10
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    12,
+    11
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    0,
+    11
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    2,
+    2
+   ],
+   "count": 2
+  },
+  {
+   "kind": "switch",
+   "at": [
+    1,
+    11
+   ],
+   "id": "A",
+   "label": "SWITCH A"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -9,
+    11
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "notes": [
+  "calm tasks, tension, hard prompt scene",
+  "gates depend on earlier choices"
+ ],
+ "mechanics": []
+}

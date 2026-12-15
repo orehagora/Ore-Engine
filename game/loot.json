@@ -1,0 +1,36 @@
+{
+	"_about": "Base loot_rarity_generator (engine/game/loot.h): the defaults a record's \"loot\" starts from; the record's keys replace these whole. Our own names and numbers.",
+	"defaults": {
+		"per_level": 0.1,
+		"follow_level": true,
+		"rarities": [
+			{"id": "common", "called": "", "weight": 60, "affixes": 0, "power": 1.0, "colour": "#b8b8b0"},
+			{"id": "magic", "called": "MAGIC", "weight": 28, "affixes": 1, "power": 1.15, "colour": "#4f8cff"},
+			{"id": "rare", "called": "RARE", "weight": 10, "affixes": 2, "power": 1.35, "colour": "#f0d040", "level": 2},
+			{"id": "legendary", "called": "LEGENDARY", "weight": 2, "affixes": 3, "power": 1.7, "colour": "#ff8a1e", "level": 5}
+		],
+		"bases": {
+			"blade": {"called": "BLADE", "shape": "sword", "slot": "hand", "feeds": {"damage": 0.2}, "price": 8},
+			"hatchet": {"called": "HATCHET", "shape": "axe", "slot": "hand", "feeds": {"damage": 0.3, "speed": -0.03}, "price": 9, "level": [2, 99]},
+			"vest": {"called": "VEST", "shape": "vest", "slot": "body", "feeds": {"taken": -0.06}, "price": 7},
+			"plate": {"called": "PLATE", "shape": "plate", "slot": "body", "feeds": {"taken": -0.12, "speed": -0.04}, "price": 12, "level": [3, 99]},
+			"charm": {"called": "CHARM", "shape": "gem", "slot": "neck", "feeds": {"health": 2}, "price": 6}
+		},
+		"affixes": {
+			"keen": {"called": "KEEN", "at": "before", "feeds": {"damage": 0.08}, "slots": ["hand"]},
+			"savage": {"called": "SAVAGE", "at": "before", "feeds": {"damage": 0.18}, "slots": ["hand"], "level": [4, 99]},
+			"sturdy": {"called": "STURDY", "at": "before", "feeds": {"health": 2}},
+			"hardened": {"called": "HARDENED", "at": "before", "feeds": {"taken": -0.04}, "slots": ["body", "neck"], "level": [2, 99]},
+			"of_wind": {"called": "OF WIND", "at": "after", "feeds": {"speed": 0.05}},
+			"of_vigour": {"called": "OF VIGOUR", "at": "after", "feeds": {"health": 3}},
+			"of_warding": {"called": "OF WARDING", "at": "after", "feeds": {"taken": -0.05}, "level": [3, 99]}
+		},
+		"tables": {
+			"any": {"chance": 0.35, "level": [1, 2], "money": [1, 4], "money_chance": 0.5}
+		}
+	},
+	"achievements": [
+		{"id": "lucky_find", "name": "Lucky Find", "text": "Pick up a magic item.", "at": "/ev/loot/magic", "n": 1, "plan": "fight creatures and walk over what they drop until a magic item turns up"},
+		{"id": "rare_find", "name": "Rare Find", "text": "Pick up a rare item.", "at": "/ev/loot/rare", "n": 1, "plan": "fight creatures and walk over what they drop until a rare item turns up"}
+	]
+}

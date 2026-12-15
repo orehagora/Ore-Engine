@@ -1,0 +1,364 @@
+{
+ "key": "ace_combat_04_shattered_skies",
+ "title": "mission 1 of 18",
+ "archetype": "mission_field",
+ "grid": 2,
+ "speed": 80,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COAST",
+   "rect": [
+    0,
+    0,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    200,
+    0,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CANYON",
+   "rect": [
+    400,
+    0,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    0,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CITY",
+   "rect": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    400,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HILLS",
+   "rect": [
+    0,
+    400,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    200,
+    400,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MOUNTAIN",
+   "rect": [
+    400,
+    400,
+    200,
+    200
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r3",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    501,
+    200
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    400,
+    101
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    200,
+    101
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    101,
+    400
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "opening",
+   "at": [
+    200,
+    501
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r9",
+   "kind": "opening",
+   "at": [
+    400,
+    501
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r9",
+   "kind": "opening",
+   "at": [
+    501,
+    400
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    400,
+    301
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r8",
+   "kind": "opening",
+   "at": [
+    301,
+    400
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    301,
+    200
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    101,
+    200
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    200,
+    301
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    123,
+    113
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    79,
+    541
+   ],
+   "floor": "f0",
+   "label": "LANDMARK 1"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    483,
+    487
+   ],
+   "floor": "f0",
+   "label": "LANDMARK 2"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    401,
+    61
+   ],
+   "floor": "f0",
+   "label": "LANDMARK 3"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    463,
+    417
+   ],
+   "floor": "f0",
+   "label": "REST POINT"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    31,
+    343
+   ],
+   "floor": "f0",
+   "label": "REST POINT"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    69,
+    319
+   ],
+   "floor": "f0",
+   "label": "DUNGEON / BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    515,
+    563
+   ],
+   "floor": "f0"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "fighter",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "fighter",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "fighter",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "fighter",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r6",
+  "r9"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "flight-only",
+  "missions"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

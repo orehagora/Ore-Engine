@@ -1,0 +1,298 @@
+{
+ "key": "sly_cooper_and_the_thievius_raccoonus",
+ "title": "One platform job: start platform, vertical stages, side branches, guard yard with key, safe; 39 more jobs",
+ "archetype": "job_layout",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "START PLATFORM",
+   "rect": [
+    0,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "VERTICAL STAGE 1",
+   "rect": [
+    10,
+    0,
+    10,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "VERTICAL STAGE 2",
+   "rect": [
+    20,
+    0,
+    10,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "GUARD YARD",
+   "rect": [
+    30,
+    0,
+    16,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "EXIT GATE",
+   "rect": [
+    30,
+    14,
+    8,
+    14
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SIDE BRANCH 1",
+   "rect": [
+    10,
+    -8,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "b1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SIDE BRANCH 2",
+   "rect": [
+    20,
+    -8,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "b2",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "SAFE",
+   "rect": [
+    30,
+    -6,
+    6,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    10,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    30,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    37,
+    14
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r1",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    11,
+    0
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "b1",
+   "kind": "door",
+   "at": [
+    21,
+    0
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "b2",
+   "kind": "door",
+   "at": [
+    31,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    4,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    4,
+    5
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    14,
+    7
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    24,
+    7
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    25,
+    7
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "key",
+   "at": [
+    37,
+    7
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    13,
+    -4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    23,
+    -4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    32,
+    -3
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    35,
+    21
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [
+  [
+   "r1",
+   "b0"
+  ],
+  [
+   "r2",
+   "b1"
+  ],
+  [
+   "r3",
+   "b2"
+  ]
+ ],
+ "notes": []
+}

@@ -1,0 +1,642 @@
+{
+ "key": "temple_run",
+ "world": "endless world",
+ "camera": [
+  "third person follow"
+ ],
+ "unit": "speed stage",
+ "atoms": [
+  {
+   "id": "third-person",
+   "group": "camera",
+   "what": "The camera follows behind the avatar at a set offset.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-corner-pivot",
+   "group": "camera",
+   "what": "At each corner the camera swings 90 degrees with the runner.",
+   "input": "",
+   "numbers": {},
+   "feedback": "camera swings",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "auto-run",
+   "group": "movement",
+   "what": "The runner moves forward on its own and never stops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "auto-run",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "speed-ramp-over-run",
+   "group": "movement",
+   "what": "Forward speed rises as the run goes on, up to a top speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "faster scenery",
+   "needs": [
+    "auto-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-at-corner",
+   "group": "movement",
+   "what": "At a corner the player swipes left or right to turn 90 degrees onto the next path; missing it runs off the path.",
+   "input": "swipe left or right",
+   "numbers": {},
+   "feedback": "runner turns",
+   "needs": [
+    "auto-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "path-fork-choice",
+   "group": "level-pieces",
+   "what": "Some corners fork both ways and either turn is safe.",
+   "input": "swipe either way",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "turn-at-corner"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "jumping",
+   "group": "movement",
+   "what": "Swipe up jumps over roots and gaps.",
+   "input": "jump button",
+   "numbers": {},
+   "feedback": "jump animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "slide-under",
+   "group": "movement",
+   "what": "Swipe down slides low under branches and beams.",
+   "input": "swipe down",
+   "numbers": {},
+   "feedback": "slide pose",
+   "needs": [
+    "auto-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "slide",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lean-tilt-sideways",
+   "group": "movement",
+   "what": "Tilting the device moves the runner sideways within the path to line up coins and avoid obstacles.",
+   "input": "tilt or side keys",
+   "numbers": {},
+   "feedback": "runner shifts",
+   "needs": [
+    "auto-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "lane-switching",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "coins-value-tiers",
+   "group": "pickups",
+   "what": "Coins of three colours are worth different amounts.",
+   "input": "run through",
+   "numbers": {
+    "gold": "1",
+    "red": "2",
+    "blue": "3"
+   },
+   "feedback": "coin sound",
+   "needs": [
+    "currency-pickup"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "coin-meter-fill",
+   "group": "ui-hud",
+   "what": "Collected coins fill a meter that triggers a power-up when full.",
+   "input": "",
+   "numbers": {},
+   "feedback": "meter top left",
+   "needs": [
+    "coins-value-tiers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "powerup-coin-magnet",
+   "group": "status",
+   "what": "For a while nearby coins fly to the runner.",
+   "input": "pickup or meter",
+   "numbers": {},
+   "feedback": "coins stream in",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "power-ups",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "powerup-invisible-save",
+   "group": "status",
+   "what": "For a while the runner is protected from obstacles or the pursuers.",
+   "input": "pickup or meter",
+   "numbers": {},
+   "feedback": "glow",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "power-ups",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "powerup-speed-boost",
+   "group": "status",
+   "what": "For a while the runner sprints ahead safely.",
+   "input": "pickup or meter",
+   "numbers": {},
+   "feedback": "speed lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "power-ups",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "powerup-upgrade-duration",
+   "group": "progression",
+   "what": "Coins spent in the shop make power-ups last longer.",
+   "input": "shop",
+   "numbers": {},
+   "feedback": "level pips",
+   "needs": [
+    "upgrades"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "upgrades",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "character-unlock-coins",
+   "group": "progression",
+   "what": "More runner characters are bought with coins.",
+   "input": "shop",
+   "numbers": {},
+   "feedback": "new runner",
+   "needs": [
+    "unlockables"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "unlockables",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "obstacle-barrier-big",
+   "group": "hazards",
+   "what": "Large barriers and walls end the run on contact.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crash",
+   "needs": [
+    "one-hit-death-touch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hazards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "obstacle-root-jump",
+   "group": "hazards",
+   "what": "Low roots must be jumped or the runner stumbles.",
+   "input": "",
+   "numbers": {},
+   "feedback": "trip",
+   "needs": [
+    "stumble-two-strike"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hazards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "obstacle-branch-slide",
+   "group": "hazards",
+   "what": "Low branches and beams must be slid under.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hit",
+   "needs": [
+    "slide-under"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hazards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "obstacle-fire-trap",
+   "group": "hazards",
+   "what": "Fire jets cross the path and must be jumped or slid past.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flames",
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "hazards",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "gap-water-fall",
+   "group": "hazards",
+   "what": "Gaps over water kill if the runner falls in.",
+   "input": "",
+   "numbers": {},
+   "feedback": "splash",
+   "needs": [
+    "hazard-pit"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "hazard-pit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stumble-two-strike",
+   "group": "health",
+   "what": "Hitting a small obstacle makes the runner trip and the pursuers close in; a second trip soon after ends the run.",
+   "input": "",
+   "numbers": {},
+   "feedback": "trip animation, pursuers near",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pursuer-pack-chase",
+   "group": "enemies",
+   "what": "A pack of pursuers runs just behind the runner at its speed; it closes in after a stumble and catches on a second.",
+   "input": "",
+   "numbers": {
+    "count": "three (memory)"
+   },
+   "feedback": "pack behind",
+   "needs": [
+    "stumble-two-strike"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "chase-sequences",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "segment-path-generator",
+   "group": "world",
+   "what": "The path is built from straight segments, corners, forks and bridges stitched at random with obstacle patterns placed at a rising rate.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "procedural-runs",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "run-ends-game-over",
+   "group": "meta",
+   "what": "Hitting a big obstacle, falling, or being caught ends the run and shows results.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over panel",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "instant-retry",
+   "group": "meta",
+   "what": "After failing, the player retries at once from the start or last checkpoint.",
+   "input": "retry button",
+   "numbers": {},
+   "feedback": "quick fade",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "instant-retry",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "score-distance",
+   "group": "scoring",
+   "what": "Score grows with distance run, with coin bonuses.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score top right",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "score-counter",
+   "group": "ui-hud",
+   "what": "Score at top right with the run's coins beneath.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score number",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-best",
+   "group": "scoring",
+   "what": "The best score is kept between runs and shown at game over.",
+   "input": "",
+   "numbers": {},
+   "feedback": "best score on game over",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "high-score-stats",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shops",
+   "group": "economy",
+   "what": "Between runs a shop sells power-up upgrades and characters for coins.",
+   "input": "talk to trader",
+   "numbers": {},
+   "feedback": "shop screen",
+   "needs": [
+    "economy"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "coins-persist-between-runs",
+   "group": "save",
+   "what": "Coins, unlocks and upgrades are kept between runs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-auto",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Achievements are awarded for set feats.",
+   "input": "",
+   "numbers": {},
+   "feedback": "achievement pop-up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "leaderboards",
+   "group": "scoring",
+   "what": "Scores are ranked against others.",
+   "input": "",
+   "numbers": {},
+   "feedback": "table",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "leaderboards",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "The game stops and a menu opens with resume, options and quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen with start, continue and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound set the mood.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swipe-gesture-input",
+   "group": "interaction",
+   "what": "Swipes in four directions are the main controls.",
+   "input": "swipe",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "third-person",
+  "camera-corner-pivot",
+  "auto-run",
+  "speed-ramp-over-run",
+  "turn-at-corner",
+  "jumping",
+  "slide-under",
+  "lean-tilt-sideways",
+  "coins-value-tiers",
+  "coin-meter-fill",
+  "obstacle-barrier-big",
+  "obstacle-root-jump",
+  "obstacle-branch-slide",
+  "stumble-two-strike",
+  "pursuer-pack-chase",
+  "segment-path-generator",
+  "run-ends-game-over",
+  "instant-retry",
+  "score-distance",
+  "score-counter",
+  "high-score-best",
+  "coins-persist-between-runs",
+  "pause-menu",
+  "title-menu",
+  "music-ambience",
+  "swipe-gesture-input"
+ ],
+ "not_sure": [
+  "Speed curve, lane width, camera distance and number of pursuers are memory.",
+  "Exact stumble rule (how soon a second stumble kills) is memory.",
+  "Exact power-up list, durations and prices are memory."
+ ]
+}

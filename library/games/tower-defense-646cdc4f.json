@@ -1,0 +1,309 @@
+{
+	"achievement_plan": [
+		{
+			"condition": "Clear the final wave in the planned sequence and trigger the arena result.",
+			"id": "wave-milestone",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Wave arena and final result trigger"
+				}
+			],
+			"mechanics": [
+				"enemy-waves"
+			],
+			"scope": "objective",
+			"tier": "completion"
+		}
+	],
+	"achievements": [
+		{
+			"at": "/killed",
+			"kind": "killed"
+		},
+		{
+			"at": "/money",
+			"kind": "money"
+		},
+		{
+			"at": "/ev/boss_down",
+			"kind": "boss_down"
+		},
+		{
+			"at": "/ev/level",
+			"kind": "level_clear"
+		},
+		{
+			"at": "/placed",
+			"kind": "placed"
+		},
+		{
+			"at": "/wins",
+			"kind": "wins"
+		}
+	],
+	"actor_roster": {
+		"achievement_bindings": [],
+		"actors": [
+			{
+				"achievement_ids": [],
+				"ai": "Player AI",
+				"animations": [
+					"idle or ready",
+					"primary input action",
+					"interaction or result feedback"
+				],
+				"autonomous": false,
+				"id": "player",
+				"label": "Player-controlled role",
+				"mechanics": [
+					"free-pan"
+				],
+				"role": "player",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Player-controlled role"
+			}
+		],
+		"non_player_ai": "NA"
+	},
+	"base_genre": "Walking sim",
+	"features": [
+		"placing towers",
+		"enemies along a path",
+		"roads and junctions",
+		"time speed controls",
+		"upgrades",
+		"unit orders",
+		"gathered resources",
+		"commanding a squad",
+		"trick scoring",
+		"difficulty levels",
+		"music and ambience",
+		"slipstream drafting",
+		"end of level bonus count",
+		"levels",
+		"save slots and save rules",
+		"building pieces (walls, ramps)",
+		"achievements"
+	],
+	"key": "tower defense",
+	"layout": "res://library/layouts/games/kingdom_rush.json",
+	"layout_style": "lanes_map",
+	"level_count": 0,
+	"levels": [
+		{
+			"id": "area1",
+			"level": "res://library/layouts/levels/kingdom_rush.json",
+			"level_from": "kingdom_rush",
+			"match": 0,
+			"name": "Area 1",
+			"needs": []
+		}
+	],
+	"mechanics": [
+		{
+			"from": "prompt",
+			"id": "free-pan",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "tower-placement",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "creep-paths",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "enemy-waves",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "economy",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "lives",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "camera-zoom",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "teleport",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "throwing",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "blocking",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "status-effects",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "magic-spells",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "summons",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "road-network",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "time-speed",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "upgrades",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "unit-commands",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "resources",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "squad-command",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "tricks",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "difficulty",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "music-ambience",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "cursor-picking",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "slipstream",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "level-bonus-tally",
+			"score": 100
+		}
+	],
+	"missing": [
+		"armour",
+		"bosses",
+		"level-based",
+		"save-slots",
+		"building",
+		"achievements",
+		"model: Ash-lord",
+		"model: Pale marchers",
+		"model: Sack scouts",
+		"model: Hire-yeti"
+	],
+	"passed": false,
+	"prompt": "tower defense",
+	"reference_studies": [
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "Lane creeps have path objectives. Neutral camps have a distinct behavior set that includes sleeping, target selection and reacting when attacked.",
+					"mechanic": "enemy-waves",
+					"source": "https://www.dota2.com/newsentry/689774670193362169"
+				}
+			],
+			"scope": "Standard match, with behavior checked against Valve patch 7.42a",
+			"steam_appid": "570",
+			"title": "Dota 2"
+		},
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "The AI Director responds to the players' performance. Its adjustments include enemy population, audiovisual cues, weather, world objects and routes.",
+					"mechanic": "enemy-waves",
+					"source": "https://store.steampowered.com/oldnews/2916"
+				}
+			],
+			"scope": "Valve's launch campaigns and Scavenge rules, with post-release updates called out separately",
+			"steam_appid": "550",
+			"title": "Left 4 Dead 2"
+		},
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "Ground Assault is a cooperative mode where players defend a capture zone against repeated waves of AI-controlled vehicles. Gaijin's mode index identifies seven layouts for this mode.",
+					"mechanic": "enemy-waves",
+					"source": "https://wiki.warthunder.com/gamemode"
+				}
+			],
+			"scope": "Published mode rules, with separate observations for Ground Assault and Naval Enduring Confrontation",
+			"steam_appid": "236390",
+			"title": "War Thunder"
+		}
+	],
+	"removed": [],
+	"stage": 1,
+	"title": "kingdom_rush",
+	"title_from": "mechanics",
+	"title_ref": "kingdom_rush",
+	"ui": [
+		{
+			"kind": "counter",
+			"label": "MONEY",
+			"mechanic": "economy"
+		},
+		{
+			"kind": "icons",
+			"label": "LIVES",
+			"mechanic": "lives"
+		},
+		{
+			"kind": "bar",
+			"label": "SHIELD",
+			"mechanic": "armour"
+		}
+	]
+}

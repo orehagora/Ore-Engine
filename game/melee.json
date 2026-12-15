@@ -1,0 +1,54 @@
+{
+	"_about": "third_person_melee_combat (engine/game/melee.h has every field). Read only when a record has \"melee\"; the record's \"melee\" is merged over this (objects merge). Times in seconds, angles in degrees. Our own names and numbers.",
+	"weapon": "sword",
+	"stamina": {"max": 100, "regen": 45, "wait": 0.6, "guarding": 0.3},
+	"poise": {"max": 30, "regen": 8, "stagger": 0.7},
+	"guard": {"max": 40, "regen": 14, "wait": 0.8, "arc": 120, "chip": 0.1, "per_damage": 4, "walk": 0.4, "break": 1.4, "back_at": 0.3},
+	"parry": {"window": 0.2, "stagger": 2.0, "riposte": 3.0},
+	"backstab": {"arc": 70, "mult": 2.5, "stagger": 1.0},
+	"punish": 1.0,
+	"knock": 0.25,
+	"dodge": {"secs": 0.5, "iframes": [0.04, 0.4], "speed": 5.5, "stamina": 20},
+	"attack_walk": 0.15,
+	"chain_reset": 0.6,
+	"weapons": {
+		"sword": {"reach": 2.0, "speed": 1.0, "damage": 4, "poise": 8, "model": "res://assets/pickups/sword/sword.glb", "length": 0.9,
+			"light": [
+				{"wind": 0.12, "active": 0.14, "recover": 0.28, "arc": 110, "mult": 1.0, "poise": 1.0, "stamina": 15},
+				{"wind": 0.1, "active": 0.14, "recover": 0.28, "arc": 110, "mult": 1.1, "poise": 1.0, "stamina": 15},
+				{"wind": 0.16, "active": 0.16, "recover": 0.4, "arc": 140, "mult": 1.6, "poise": 1.8, "stamina": 20}
+			],
+			"heavy": {"wind": 0.4, "active": 0.16, "recover": 0.45, "arc": 80, "mult": 2.2, "poise": 2.5, "stamina": 30, "lunge": 3}},
+		"greatsword": {"reach": 2.5, "speed": 0.7, "damage": 7, "poise": 14, "model": "res://assets/pickups/sword/sword.glb", "length": 1.3,
+			"light": [
+				{"wind": 0.2, "active": 0.18, "recover": 0.4, "arc": 130, "mult": 1.0, "poise": 1.0, "stamina": 22},
+				{"wind": 0.2, "active": 0.18, "recover": 0.5, "arc": 130, "mult": 1.3, "poise": 1.4, "stamina": 25}
+			],
+			"heavy": {"wind": 0.55, "active": 0.2, "recover": 0.6, "arc": 90, "mult": 2.4, "poise": 3.0, "stamina": 38, "lunge": 2}},
+		"dagger": {"reach": 1.4, "speed": 1.5, "damage": 2, "poise": 3,
+			"light": [
+				{"wind": 0.08, "active": 0.1, "recover": 0.18, "arc": 70, "mult": 1.0, "poise": 1.0, "stamina": 8},
+				{"wind": 0.08, "active": 0.1, "recover": 0.18, "arc": 70, "mult": 1.0, "poise": 1.0, "stamina": 8},
+				{"wind": 0.08, "active": 0.1, "recover": 0.18, "arc": 70, "mult": 1.2, "poise": 1.0, "stamina": 8},
+				{"wind": 0.12, "active": 0.12, "recover": 0.3, "arc": 90, "mult": 1.8, "poise": 2.0, "stamina": 12}
+			],
+			"heavy": {"wind": 0.3, "active": 0.12, "recover": 0.35, "arc": 40, "mult": 2.0, "poise": 2.0, "stamina": 20, "lunge": 4}},
+		"spear": {"reach": 2.9, "speed": 0.9, "damage": 4, "poise": 6,
+			"light": [
+				{"wind": 0.14, "active": 0.12, "recover": 0.3, "arc": 30, "mult": 1.0, "poise": 1.0, "stamina": 14},
+				{"wind": 0.14, "active": 0.12, "recover": 0.35, "arc": 30, "mult": 1.2, "poise": 1.2, "stamina": 16}
+			],
+			"heavy": {"wind": 0.45, "active": 0.14, "recover": 0.5, "arc": 150, "mult": 1.8, "poise": 2.0, "stamina": 30, "lunge": 1}},
+		"fists": {"reach": 1.3, "speed": 1.3, "damage": 1, "poise": 4,
+			"light": [
+				{"wind": 0.07, "active": 0.1, "recover": 0.2, "arc": 60, "mult": 1.0, "poise": 1.0, "stamina": 6},
+				{"wind": 0.07, "active": 0.1, "recover": 0.2, "arc": 60, "mult": 1.0, "poise": 1.0, "stamina": 6},
+				{"wind": 0.12, "active": 0.12, "recover": 0.35, "arc": 70, "mult": 2.0, "poise": 2.0, "stamina": 10}
+			],
+			"heavy": {"wind": 0.35, "active": 0.12, "recover": 0.4, "arc": 50, "mult": 2.5, "poise": 3.0, "stamina": 20, "lunge": 2}}
+	},
+	"foe": {"windup": 0.7, "active": 0.15, "recover": 1.0, "every": 1.2, "reach": 1.9, "arc": 100, "poise": 20, "poise_dmg": 12,
+		"string": 1, "gap": 0.3, "turn": 5, "parryable": true, "block": {"chance": 0.3, "secs": 0.9, "guard": 14, "regen": 4}},
+	"foes": {},
+	"bot": {"defend": "dodge", "fight_above": 0.3}
+}

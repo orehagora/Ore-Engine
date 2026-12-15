@@ -1,0 +1,2951 @@
+{
+ "key": "heroes_of_might_and_magic_iii",
+ "world": "large map",
+ "camera": [
+  "top-down",
+  "screen"
+ ],
+ "unit": "map",
+ "atoms": [
+  {
+   "id": "cam-top-down",
+   "group": "camera",
+   "what": "The camera looks straight down or steeply down on the play area and follows the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "top-down",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-free-pan",
+   "group": "camera",
+   "what": "The player pans the camera over the map independently of any unit.",
+   "input": "edge scroll, drag or keys",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "free-pan",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-grid-cells",
+   "group": "world",
+   "what": "The adventure map is a grid of square cells of different terrain; everything stands on one cell.",
+   "input": "",
+   "numbers": {
+    "sizes": "small to extra large"
+   },
+   "feedback": "grid",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "board-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-two-layers",
+   "group": "world",
+   "what": "Larger maps have a surface layer and an underground layer, joined by holes or portals.",
+   "input": "switch layer button",
+   "numbers": {
+    "layers": "2"
+   },
+   "feedback": "layer view swap",
+   "needs": [
+    "map-grid-cells"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fog-of-war",
+   "group": "world",
+   "what": "Unexplored cells are black until a hero comes within sight range.",
+   "input": "",
+   "numbers": {
+    "sight": "unknown"
+   },
+   "feedback": "black cover lifts",
+   "needs": [
+    "map-grid-cells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "fog-of-war",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "turn-days",
+   "group": "match-rules",
+   "what": "Each player takes one turn per day; ending a turn passes to the next player, then a new day starts.",
+   "input": "end turn button",
+   "numbers": {},
+   "feedback": "calendar day changes",
+   "needs": [],
+   "excludes": [
+    "real-time"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "turn-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "calendar-week-month",
+   "group": "time",
+   "what": "Days roll into weeks of 7 and months of 4 weeks; new-week and new-month events happen on their first day.",
+   "input": "",
+   "numbers": {
+    "week": "7 days",
+    "month": "4 weeks"
+   },
+   "feedback": "calendar, week announcement",
+   "needs": [
+    "turn-days"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "calendar-events",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "week-creature-bonus",
+   "group": "time",
+   "what": "Each new week may name a creature whose growth that week is raised.",
+   "input": "",
+   "numbers": {},
+   "feedback": "announcement",
+   "needs": [
+    "calendar-week-month"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "month-event",
+   "group": "time",
+   "what": "The first day of a month can bring a wandering creature spawn or a growth change across the map.",
+   "input": "",
+   "numbers": {},
+   "feedback": "announcement",
+   "needs": [
+    "calendar-week-month"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "hero-move-points",
+   "group": "movement",
+   "what": "Each hero has movement points per day, set by the slowest creature in its army; each step spends some.",
+   "input": "",
+   "numbers": {
+    "points": "unknown"
+   },
+   "feedback": "movement bar",
+   "needs": [
+    "turn-days"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hero-click-path",
+   "group": "movement",
+   "what": "Clicking a cell plots a path of arrows; clicking again walks the hero along it until points run out.",
+   "input": "click twice",
+   "numbers": {},
+   "feedback": "green arrows, red where out of points",
+   "needs": [
+    "hero-move-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "click-to-move",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "terrain-move-cost",
+   "group": "movement",
+   "what": "Each terrain type costs a different number of points per step; roads cost less, swamp and snow more.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hero-move-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "diagonal-move",
+   "group": "movement",
+   "what": "Heroes may step diagonally between cells.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hero-click-path"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "move-carry-over",
+   "group": "movement",
+   "what": "Unused movement points are lost at the end of the day.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hero-move-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boat-travel",
+   "group": "vehicles",
+   "what": "A hero can board a boat at a shore and move over water cells; boats are built at a shipyard.",
+   "input": "step onto boat",
+   "numbers": {},
+   "feedback": "boat on map",
+   "needs": [
+    "hero-move-points"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "boats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "one-way-portal",
+   "group": "level-pieces",
+   "what": "A portal on the map moves a hero to its linked portal, sometimes one-way.",
+   "input": "step onto it",
+   "numbers": {},
+   "feedback": "flash",
+   "needs": [
+    "map-grid-cells"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "portals",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "border-guard-key",
+   "group": "level-pieces",
+   "what": "A coloured guard blocks a pass until a hero has visited the tent of the same colour.",
+   "input": "visit tent then guard",
+   "numbers": {
+    "colours": "8"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "keys-and-doors",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "site-visit-once-or-weekly",
+   "group": "interaction",
+   "what": "Map sites give their reward when a hero steps on them; some only once, some once a week.",
+   "input": "step onto site",
+   "numbers": {},
+   "feedback": "reward pop-up",
+   "needs": [
+    "map-grid-cells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "interact-use",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "resource-pile-pickup",
+   "group": "pickups",
+   "what": "Piles of resources on the map add to stock when a hero steps on them.",
+   "input": "step onto pile",
+   "numbers": {},
+   "feedback": "resource counter rises",
+   "needs": [
+    "resources-seven"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pickups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "treasure-chest-choice",
+   "group": "pickups",
+   "what": "A chest asks the hero to take gold or turn it into experience.",
+   "input": "choose",
+   "numbers": {},
+   "feedback": "choice pop-up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "resources-seven",
+   "group": "economy",
+   "what": "Seven resource kinds are kept: one gold, two common building materials and four rare ones.",
+   "input": "",
+   "numbers": {
+    "kinds": "7"
+   },
+   "feedback": "top bar counters",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "resources",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mine-capture-flag",
+   "group": "economy",
+   "what": "Stepping on a mine flags it to that player; it then yields a resource each day until another player flags it.",
+   "input": "step onto mine",
+   "numbers": {
+    "gold_mine": "1000 gold a day",
+    "common": "2 a day",
+    "rare": "1 a day"
+   },
+   "feedback": "flag colour",
+   "needs": [
+    "resources-seven"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "territory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "town-income-hall",
+   "group": "economy",
+   "what": "A town gives gold each day, raised by building higher hall tiers.",
+   "input": "build hall",
+   "numbers": {
+    "hall": "500/1000/2000/4000 gold a day"
+   },
+   "feedback": "",
+   "needs": [
+    "resources-seven"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "idle-income",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "town-screen",
+   "group": "ui-menus",
+   "what": "Clicking a town opens a single picture of it whose buildings are clicked to build or use.",
+   "input": "click town",
+   "numbers": {},
+   "feedback": "town picture",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "town-build-one-per-day",
+   "group": "building",
+   "what": "Each town may raise one building per day if the resources and prerequisites are met.",
+   "input": "pick from build list",
+   "numbers": {
+    "per_day": "1"
+   },
+   "feedback": "build animation",
+   "needs": [
+    "town-screen",
+    "resources-seven"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "base-building",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "building-prerequisites",
+   "group": "building",
+   "what": "A building needs certain other buildings first; the build list shows what is missing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "greyed entries",
+   "needs": [
+    "town-build-one-per-day"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "tech-tree",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "creature-dwelling-tiers",
+   "group": "building",
+   "what": "Each town has one dwelling per creature tier and an upgraded form of each.",
+   "input": "",
+   "numbers": {
+    "tiers": "7"
+   },
+   "feedback": "",
+   "needs": [
+    "town-build-one-per-day"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "recruit-weekly-growth",
+   "group": "economy",
+   "what": "A dwelling holds a number of creatures that refills each week; buying them costs resources per creature.",
+   "input": "choose count",
+   "numbers": {},
+   "feedback": "recruit window with slider",
+   "needs": [
+    "creature-dwelling-tiers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "unit-production",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-upgrade-pay",
+   "group": "economy",
+   "what": "Creatures can be upgraded to their better form at an upgraded dwelling by paying the difference.",
+   "input": "upgrade button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creature-dwelling-tiers"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "upgrades",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "mage-guild-spells",
+   "group": "building",
+   "what": "A mage guild teaches visiting heroes spells of its level; higher guild levels add higher spell levels.",
+   "input": "visit guild",
+   "numbers": {
+    "levels": "5"
+   },
+   "feedback": "spells added to book",
+   "needs": [
+    "spell-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "marketplace-trade",
+   "group": "economy",
+   "what": "A marketplace trades one resource for another at a rate that improves with more marketplaces owned.",
+   "input": "choose resources and amount",
+   "numbers": {
+    "rate": "unknown"
+   },
+   "feedback": "trade window",
+   "needs": [
+    "resources-seven"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "market-prices",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tavern-hire-hero",
+   "group": "economy",
+   "what": "A tavern offers two heroes to hire for gold; hired heroes join the player.",
+   "input": "pick hero",
+   "numbers": {
+    "price": "2500 gold"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "blacksmith-war-machine",
+   "group": "economy",
+   "what": "A blacksmith sells a war machine for the hero's machine slot.",
+   "input": "buy",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "war-machines"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "town-garrison",
+   "group": "building",
+   "what": "A town keeps its own army slots that defend it when attacked.",
+   "input": "drag stacks",
+   "numbers": {
+    "stacks": "7"
+   },
+   "feedback": "",
+   "needs": [
+    "army-stacks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "town-walls-defences",
+   "group": "building",
+   "what": "Building a fort and its upgrades gives the town walls, a moat and arrow towers in a siege.",
+   "input": "build fort",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "siege-battle"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grail-dig",
+   "group": "quests",
+   "what": "An obelisk puzzle map reveals a spot where digging finds the grail; built in a town it gives a great building.",
+   "input": "dig on a cell",
+   "numbers": {},
+   "feedback": "puzzle map uncovers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "treasure-maps",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grail-building",
+   "group": "building",
+   "what": "The grail placed in a town raises a special building with large bonuses.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "grail-dig"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "army-stacks",
+   "group": "combat-melee",
+   "what": "A hero's army is up to seven stacks; each stack is one kind of creature with a count.",
+   "input": "drag stacks between slots",
+   "numbers": {
+    "stacks": "7"
+   },
+   "feedback": "slot portraits with counts",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "squad-command",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stack-split-merge",
+   "group": "inventory",
+   "what": "Stacks of the same creature can be merged or split between slots, heroes and towns.",
+   "input": "drag, shift-drag",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "army-stacks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hero-swap-meet",
+   "group": "interaction",
+   "what": "Two friendly heroes meeting open a screen to exchange creatures and artifacts.",
+   "input": "walk onto friendly hero",
+   "numbers": {},
+   "feedback": "exchange screen",
+   "needs": [
+    "army-stacks"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hero-primary-skills",
+   "group": "progression",
+   "what": "Each hero has four main stats: attack, defence, spell power and knowledge.",
+   "input": "",
+   "numbers": {
+    "stats": "4"
+   },
+   "feedback": "hero screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hero-level-up",
+   "group": "progression",
+   "what": "Experience from battles and sites raises the hero's level; each level raises one main stat.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level-up pop-up",
+   "needs": [
+    "hero-primary-skills"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hero-class-stat-weights",
+   "group": "progression",
+   "what": "The stat raised on level-up is chosen at random, weighted by the hero's class.",
+   "input": "",
+   "numbers": {
+    "classes": "16"
+   },
+   "feedback": "",
+   "needs": [
+    "hero-level-up"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "secondary-skill-choice",
+   "group": "progression",
+   "what": "On level-up the player picks one of two secondary skills to learn or improve.",
+   "input": "pick one",
+   "numbers": {},
+   "feedback": "two-choice pop-up",
+   "needs": [
+    "hero-level-up"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "skill-tree",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "secondary-skill-tiers",
+   "group": "progression",
+   "what": "A secondary skill has three levels; a hero may hold at most eight different skills.",
+   "input": "",
+   "numbers": {
+    "levels": "3",
+    "max": "8"
+   },
+   "feedback": "skill icons",
+   "needs": [
+    "secondary-skill-choice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hero-specialty",
+   "group": "progression",
+   "what": "Each hero starts with one specialty that boosts a creature, spell, skill or resource.",
+   "input": "",
+   "numbers": {},
+   "feedback": "specialty icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "skill-pathfinding",
+   "group": "progression",
+   "what": "A skill reduces the movement cost of rough terrain.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "terrain-move-cost"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "skill-diplomacy-join",
+   "group": "progression",
+   "what": "A skill makes neutral stacks more likely to offer to join or to let the hero pay them to join.",
+   "input": "",
+   "numbers": {},
+   "feedback": "join offer pop-up",
+   "needs": [
+    "neutral-guard-stack"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "diplomacy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-necromancy-raise",
+   "group": "progression",
+   "what": "A skill raises some killed enemies as undead creatures after a won battle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "raised stack pop-up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-estates-gold",
+   "group": "economy",
+   "what": "A skill gives the hero's player extra gold each day.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-scouting-sight",
+   "group": "progression",
+   "what": "A skill widens how far a hero lifts the fog.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "fog-of-war"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "skill-logistics-move",
+   "group": "progression",
+   "what": "A skill gives more movement points on land.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hero-move-points"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "skill-wisdom-spell-level",
+   "group": "progression",
+   "what": "A skill is needed to learn spells above level two.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "spell-book"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "skill-school-mastery",
+   "group": "progression",
+   "what": "A school skill makes spells of that element stronger or cheaper.",
+   "input": "",
+   "numbers": {
+    "schools": "4"
+   },
+   "feedback": "",
+   "needs": [
+    "spell-book"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "skill-archery-offense-armor",
+   "group": "progression",
+   "what": "Skills raise ranged damage, melee damage or reduce damage taken by percent.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "army-stacks"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "skill-learning-xp",
+   "group": "progression",
+   "what": "A skill raises experience gained.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hero-level-up"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "skill-leadership-luck",
+   "group": "progression",
+   "what": "Skills raise the army's morale or luck.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "morale-roll",
+    "luck-roll"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "spell-book",
+   "group": "abilities",
+   "what": "A hero carries a book of learned spells, cast with mana.",
+   "input": "open book",
+   "numbers": {
+    "spells": "70",
+    "levels": "5"
+   },
+   "feedback": "spell book pages",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "magic-spells",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mana-pool-regen",
+   "group": "abilities",
+   "what": "Spells cost mana; mana returns a little each day and fully in a town with a guild.",
+   "input": "",
+   "numbers": {
+    "max": "10 x knowledge",
+    "regen": "unknown"
+   },
+   "feedback": "mana bar",
+   "needs": [
+    "spell-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "spell-schools",
+   "group": "abilities",
+   "what": "Spells belong to one of four elements (or all), which links them to skills and to creature immunities.",
+   "input": "",
+   "numbers": {
+    "schools": "4"
+   },
+   "feedback": "",
+   "needs": [
+    "spell-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-cast-once-per-round",
+   "group": "combat-melee",
+   "what": "In battle the hero may cast at most one spell per round.",
+   "input": "pick spell and target",
+   "numbers": {},
+   "feedback": "spell effect",
+   "needs": [
+    "spell-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-damage-direct",
+   "group": "abilities",
+   "what": "A battle spell deals damage to a target stack, scaled by spell power.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "effect and number",
+   "needs": [
+    "spell-cast-once-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "spell-damage-area",
+   "group": "abilities",
+   "what": "A battle spell hits all stacks in an area or on the field.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "spell-cast-once-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "spell-buff-ally",
+   "group": "abilities",
+   "what": "A battle spell raises a friendly stack's attack, defence, speed or damage for some rounds.",
+   "input": "cast",
+   "numbers": {
+    "duration": "spell power rounds"
+   },
+   "feedback": "buff icon",
+   "needs": [
+    "spell-cast-once-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "spell-debuff-enemy",
+   "group": "abilities",
+   "what": "A battle spell lowers an enemy stack's stats or stops it acting (slow, blind, curse).",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "spell-cast-once-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "spell-resurrect-heal",
+   "group": "abilities",
+   "what": "A battle spell heals a stack or brings back some of its dead.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "spell-cast-once-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "spell-summon-elemental",
+   "group": "abilities",
+   "what": "A battle spell summons a stack of elementals onto the field.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "new stack appears",
+   "needs": [
+    "spell-cast-once-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "summons",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "spell-adventure-map",
+   "group": "abilities",
+   "what": "Some spells are cast on the map: fly, walk on water, town portal, view map, summon boat.",
+   "input": "cast on map",
+   "numbers": {
+    "spells": "10"
+   },
+   "feedback": "",
+   "needs": [
+    "spell-book"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "artifact-slots",
+   "group": "inventory",
+   "what": "A hero wears artifacts in body slots and carries more in a backpack.",
+   "input": "drag artifacts",
+   "numbers": {
+    "slots": "13",
+    "backpack": "64"
+   },
+   "feedback": "paper-doll screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "equipment",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "artifact-classes",
+   "group": "inventory",
+   "what": "Artifacts come in four rarity classes from treasure to relic.",
+   "input": "",
+   "numbers": {
+    "classes": "4"
+   },
+   "feedback": "",
+   "needs": [
+    "artifact-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "loot-rarity",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "artifact-stat-bonus",
+   "group": "inventory",
+   "what": "Worn artifacts add to stats, morale, luck, income, mana or movement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "artifact-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "war-machines",
+   "group": "combat-ranged",
+   "what": "A hero may own machines (ballista, healing tent, ammo cart, catapult) that join battles.",
+   "input": "",
+   "numbers": {
+    "slots": "4"
+   },
+   "feedback": "machine units on the field",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-hex-grid",
+   "group": "combat-melee",
+   "what": "When armies meet, play switches to a battle on a grid of hexes, attacker left, defender right.",
+   "input": "",
+   "numbers": {
+    "grid": "11 x 15 hexes"
+   },
+   "feedback": "battlefield",
+   "needs": [
+    "army-stacks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "grid-tactics",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-obstacles",
+   "group": "combat-melee",
+   "what": "Battle grids hold rocks and trees that block movement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "battle-turn-order-speed",
+   "group": "combat-melee",
+   "what": "Stacks act one at a time in order of their speed, fastest first; ties alternate sides.",
+   "input": "",
+   "numbers": {},
+   "feedback": "turn queue",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "turn-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-wait",
+   "group": "combat-melee",
+   "what": "A stack may wait to act later in the round.",
+   "input": "wait button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "battle-turn-order-speed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-defend",
+   "group": "combat-melee",
+   "what": "A stack may defend, raising its defence and ending its turn.",
+   "input": "defend button",
+   "numbers": {
+    "bonus": "20 % defence"
+   },
+   "feedback": "shield icon",
+   "needs": [
+    "battle-turn-order-speed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "blocking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stack-move-attack",
+   "group": "combat-melee",
+   "what": "On its turn a stack moves up to its speed in hexes and may attack an adjacent enemy.",
+   "input": "click hex or enemy",
+   "numbers": {},
+   "feedback": "cursor shows sword and side",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "damage-by-count-and-stats",
+   "group": "damage",
+   "what": "Damage is a random roll per creature times the count, modified by attack against defence.",
+   "input": "",
+   "numbers": {},
+   "feedback": "damage text in log",
+   "needs": [
+    "army-stacks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "stack-top-creature-health",
+   "group": "health",
+   "what": "A stack keeps the health of its top creature; damage kills whole creatures and the count drops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "count under the stack",
+   "needs": [
+    "army-stacks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "retaliation-once",
+   "group": "combat-melee",
+   "what": "A stack hit in melee strikes back once per round.",
+   "input": "",
+   "numbers": {
+    "per_round": "1"
+   },
+   "feedback": "",
+   "needs": [
+    "stack-move-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ranged-shoot",
+   "group": "combat-ranged",
+   "what": "Shooter stacks attack any stack on the field from where they stand.",
+   "input": "click enemy",
+   "numbers": {
+    "shots": "unknown"
+   },
+   "feedback": "arrow cursor",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ranged-distance-penalty",
+   "group": "combat-ranged",
+   "what": "Shots past a set distance or through walls deal half damage.",
+   "input": "",
+   "numbers": {
+    "factor": "0.5"
+   },
+   "feedback": "broken arrow cursor",
+   "needs": [
+    "ranged-shoot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ranged-blocked-adjacent",
+   "group": "combat-ranged",
+   "what": "A shooter with an enemy next to it must fight in melee at reduced damage.",
+   "input": "",
+   "numbers": {
+    "factor": "0.5"
+   },
+   "feedback": "",
+   "needs": [
+    "ranged-shoot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "shooter-ammo",
+   "group": "combat-ranged",
+   "what": "Shooters have a limited number of shots per battle.",
+   "input": "",
+   "numbers": {
+    "shots": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "ranged-shoot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "morale-roll",
+   "group": "status",
+   "what": "High morale may give a stack an extra action; low morale may make it skip its turn.",
+   "input": "",
+   "numbers": {
+    "chance": "unknown"
+   },
+   "feedback": "morale effect",
+   "needs": [
+    "battle-turn-order-speed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "luck-roll",
+   "group": "status",
+   "what": "Good luck may double a hit's damage; bad luck may halve it.",
+   "input": "",
+   "numbers": {
+    "chance": "unknown"
+   },
+   "feedback": "luck effect",
+   "needs": [
+    "damage-by-count-and-stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "critical-hits",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mixed-army-morale",
+   "group": "status",
+   "what": "An army of creatures from several towns gets a morale penalty.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "morale-roll"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "retreat-battle",
+   "group": "combat-melee",
+   "what": "The player may flee a battle, keeping the hero and artifacts but losing the army.",
+   "input": "retreat button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "surrender-pay",
+   "group": "combat-melee",
+   "what": "Against another hero the player may surrender, paying gold to keep the army.",
+   "input": "surrender button",
+   "numbers": {
+    "cost": "half recruit value"
+   },
+   "feedback": "",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "auto-combat",
+   "group": "combat-melee",
+   "what": "A battle can be fought automatically by the computer for the player.",
+   "input": "auto button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "quick-battle-option",
+   "group": "ui-menus",
+   "what": "A battle result can be shown without playing it out.",
+   "input": "setting",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "auto-combat"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "battle-xp-reward",
+   "group": "progression",
+   "what": "The winning hero gains experience from the creatures killed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "result screen",
+   "needs": [
+    "hero-level-up"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-result-screen",
+   "group": "ui-menus",
+   "what": "After a battle a screen shows losses on both sides and the winner.",
+   "input": "",
+   "numbers": {},
+   "feedback": "result window",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hero-defeated-lost",
+   "group": "health",
+   "what": "A hero that loses a battle is removed from the map and may later be rehired at a tavern.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "siege-battle",
+   "group": "combat-melee",
+   "what": "Attacking a walled town is fought against walls, a gate, a moat and arrow towers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "castle battlefield",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "siege-catapult",
+   "group": "combat-ranged",
+   "what": "A catapult fires at walls once per round to break them.",
+   "input": "",
+   "numbers": {
+    "shots": "1 per round"
+   },
+   "feedback": "wall crumbles",
+   "needs": [
+    "siege-battle"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "siege-towers-shoot",
+   "group": "combat-ranged",
+   "what": "Arrow towers shoot an attacking stack each round without a range penalty.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "siege-battle"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "siege-moat-damage",
+   "group": "hazards",
+   "what": "Stepping into the moat hurts and stops a stack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "siege-battle"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "siege-gate-defender-only",
+   "group": "level-pieces",
+   "what": "Only the defender's stacks pass through the gate while it stands.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "siege-battle"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "creature-flyer",
+   "group": "enemies",
+   "what": "A flying stack moves to any free hex in range, ignoring obstacles and walls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flying animation",
+   "needs": [
+    "stack-move-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-large-two-hex",
+   "group": "enemies",
+   "what": "A large creature takes two hexes on the battle grid.",
+   "input": "",
+   "numbers": {
+    "hexes": "2"
+   },
+   "feedback": "",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-double-strike",
+   "group": "enemies",
+   "what": "A creature strikes twice in one attack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "two swings",
+   "needs": [
+    "stack-move-attack"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-no-retaliation",
+   "group": "enemies",
+   "what": "A creature's attacks get no strike back from the target.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "retaliation-once"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "creature-unlimited-retaliation",
+   "group": "enemies",
+   "what": "A creature strikes back at every attacker in a round.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "retaliation-once"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "creature-charge-distance-bonus",
+   "group": "enemies",
+   "what": "A mounted creature deals more damage the more hexes it moved before the hit.",
+   "input": "",
+   "numbers": {
+    "bonus": "unknown per hex"
+   },
+   "feedback": "",
+   "needs": [
+    "stack-move-attack"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "creature-ranged-no-penalty",
+   "group": "enemies",
+   "what": "A shooter with no long-range or blocked penalty.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ranged-shoot"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-shoot-twice",
+   "group": "enemies",
+   "what": "A shooter fires two shots per attack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ranged-shoot"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "creature-shield-ranged-half",
+   "group": "enemies",
+   "what": "A creature takes half damage from shots.",
+   "input": "",
+   "numbers": {
+    "factor": "0.5"
+   },
+   "feedback": "",
+   "needs": [
+    "ranged-shoot"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "creature-poison-curse",
+   "group": "enemies",
+   "what": "A creature's hit may put poison, curse or ageing on the target for some rounds.",
+   "input": "",
+   "numbers": {
+    "rounds": "unknown"
+   },
+   "feedback": "status icon",
+   "needs": [
+    "spell-debuff-enemy"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-life-drain",
+   "group": "enemies",
+   "what": "A creature heals and revives its own dead by the damage it deals.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stack-move-attack"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-undead-traits",
+   "group": "enemies",
+   "what": "Undead creatures have no morale and ignore mind spells.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "morale-roll"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-breath-two-hex",
+   "group": "enemies",
+   "what": "A creature's attack also hits the stack in the hex behind the target.",
+   "input": "",
+   "numbers": {},
+   "feedback": "breath effect",
+   "needs": [
+    "stack-move-attack"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "creature-attack-all-adjacent",
+   "group": "enemies",
+   "what": "A creature hits every enemy stack around it at once, without strike back.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stack-move-attack"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-magic-immune",
+   "group": "enemies",
+   "what": "A creature ignores spells of one school or level and may take double from the opposite element.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "spell-schools"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-caster-each-round",
+   "group": "enemies",
+   "what": "A creature casts a spell on its own side or on enemies on its turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "spell-buff-ally"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "creature-resurrect-once",
+   "group": "enemies",
+   "what": "A creature brings back part of a dead friendly stack once per battle.",
+   "input": "",
+   "numbers": {
+    "uses": "1"
+   },
+   "feedback": "",
+   "needs": [
+    "spell-resurrect-heal"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-regenerate",
+   "group": "enemies",
+   "what": "A creature recovers its top creature's health each round.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stack-top-creature-health"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-hate-bonus",
+   "group": "enemies",
+   "what": "A creature deals extra damage to one opposing kind.",
+   "input": "",
+   "numbers": {
+    "bonus": "50 %"
+   },
+   "feedback": "",
+   "needs": [
+    "damage-by-count-and-stats"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-berserk-no-defend",
+   "group": "enemies",
+   "what": "A creature grows stronger when hit or cannot defend.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "creature-terrain-native",
+   "group": "enemies",
+   "what": "Creatures fight better on their home town's terrain.",
+   "input": "",
+   "numbers": {
+    "bonus": "+1 to attack, defence and speed"
+   },
+   "feedback": "",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "creature-summon-split",
+   "group": "enemies",
+   "what": "A creature appears mid-battle or splits into more.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-ai-stack-target",
+   "group": "enemies",
+   "what": "A computer stack moves toward and attacks the best target it can reach, shooters picking the weakest or most dangerous.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stack-move-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "strategy-ai",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "neutral-guard-stack",
+   "group": "enemies",
+   "what": "Neutral stacks stand on map cells guarding passes and treasure and fight any hero that steps next to them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "creature on map",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "neutral-flee-or-join",
+   "group": "enemies",
+   "what": "A much weaker neutral stack may run away or offer to join a strong hero.",
+   "input": "",
+   "numbers": {},
+   "feedback": "offer pop-up",
+   "needs": [
+    "neutral-guard-stack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "neutral-strength-hint",
+   "group": "ui-hud",
+   "what": "Hovering a neutral stack shows a word for how many there are rather than the exact count.",
+   "input": "hover",
+   "numbers": {},
+   "feedback": "text like few, pack, horde",
+   "needs": [
+    "neutral-guard-stack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "creature-bank-site",
+   "group": "quests",
+   "what": "A site guarded by stacks gives a large reward when cleared, then refills after a time.",
+   "input": "step on and fight",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "neutral-guard-stack"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "loot-containers",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "seer-quest",
+   "group": "quests",
+   "what": "A hut or person asks for an item, creature or feat and gives a reward when brought.",
+   "input": "visit",
+   "numbers": {},
+   "feedback": "quest log entry",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "quests",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rival-hero-ai",
+   "group": "enemies",
+   "what": "Computer heroes collect nearby resources, flag mines, fight guards they can beat and attack weak enemy towns.",
+   "input": "",
+   "numbers": {
+    "attack_ratio": "1.2"
+   },
+   "feedback": "",
+   "needs": [
+    "hero-move-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "strategy-ai",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "rival-town-ai",
+   "group": "enemies",
+   "what": "The computer builds and recruits in its towns by a set priority each day.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "town-build-one-per-day"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "strategy-ai",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-difficulty-bonus",
+   "group": "match-rules",
+   "what": "Higher difficulties give the computer stronger play and daily bonus resources.",
+   "input": "",
+   "numbers": {
+    "ai_strength": "50 to 100 %"
+   },
+   "feedback": "",
+   "needs": [
+    "difficulty-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "The player picks a difficulty that changes enemy toughness or timing windows.",
+   "input": "menu choice",
+   "numbers": {
+    "levels": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-start-resources",
+   "group": "match-rules",
+   "what": "The player's starting gold falls with harder difficulty.",
+   "input": "",
+   "numbers": {
+    "start_gold": "30000 to 0"
+   },
+   "feedback": "",
+   "needs": [
+    "difficulty-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "up-to-eight-players",
+   "group": "match-rules",
+   "what": "A map holds up to eight players, each a person or the computer, in teams or alone.",
+   "input": "",
+   "numbers": {
+    "players": "8"
+   },
+   "feedback": "colour flags",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hot-seat-turns",
+   "group": "match-rules",
+   "what": "Several people can share one machine, taking turns in order.",
+   "input": "",
+   "numbers": {},
+   "feedback": "turn hand-over notice",
+   "needs": [
+    "turn-days"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "hot-seat",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "victory-condition-scenario",
+   "group": "match-rules",
+   "what": "Each scenario sets a goal: beat all foes, take a town, gather resources, find the grail or bring an artifact.",
+   "input": "",
+   "numbers": {},
+   "feedback": "goal text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "objective-modes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loss-no-town-seven-days",
+   "group": "match-rules",
+   "what": "A player with no town left loses after seven days unless they take one back.",
+   "input": "",
+   "numbers": {
+    "days": "7"
+   },
+   "feedback": "countdown warning",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loss-condition-scenario",
+   "group": "match-rules",
+   "what": "Some scenarios add a loss rule such as losing a named hero or a time limit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "time-limit",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "score-by-days-difficulty",
+   "group": "scoring",
+   "what": "Winning gives a score from days taken and difficulty.",
+   "input": "",
+   "numbers": {
+    "rating": "80 to 200 %"
+   },
+   "feedback": "score screen",
+   "needs": [
+    "victory-condition-scenario"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "campaign-scenario-chain",
+   "group": "progression",
+   "what": "A campaign is a chain of scenarios played in order with story text between them.",
+   "input": "",
+   "numbers": {
+    "campaigns": "7",
+    "scenarios": "3 to 8"
+   },
+   "feedback": "story screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "campaign-carry-over",
+   "group": "progression",
+   "what": "A campaign carries the hero and some stats or artifacts into the next scenario.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "campaign-scenario-chain"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "campaign-start-bonus",
+   "group": "progression",
+   "what": "Before a campaign scenario the player chooses one of a few starting bonuses.",
+   "input": "pick one",
+   "numbers": {
+    "options": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "campaign-scenario-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "starting-loadout",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "skirmish-map-select",
+   "group": "ui-menus",
+   "what": "A list of single maps can be picked to play with chosen players, colours and towns.",
+   "input": "menu",
+   "numbers": {
+    "maps": "50"
+   },
+   "feedback": "map list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-editor",
+   "group": "meta",
+   "what": "A built-in editor makes new maps.",
+   "input": "",
+   "numbers": {},
+   "feedback": "editor screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "random-map-generator",
+   "group": "world",
+   "what": "A generator makes a new map from size and player settings.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "map-grid-cells"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "procedural-runs",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-resource-bar",
+   "group": "ui-hud",
+   "what": "A bar shows the stock of each of the seven resources and the date.",
+   "input": "",
+   "numbers": {},
+   "feedback": "resource counters",
+   "needs": [
+    "resources-seven"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hud-hero-town-list",
+   "group": "ui-hud",
+   "what": "A side panel lists the player's heroes and towns with portraits to jump to them.",
+   "input": "click portrait",
+   "numbers": {},
+   "feedback": "portrait lists",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "minimap-hud",
+   "group": "ui-hud",
+   "what": "A small map in a corner shows the surroundings and marks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "minimap",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "minimap",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "kingdom-overview-screen",
+   "group": "ui-menus",
+   "what": "A screen lists all owned towns, heroes, mines and daily income.",
+   "input": "button",
+   "numbers": {},
+   "feedback": "overview screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hero-screen",
+   "group": "ui-menus",
+   "what": "A screen shows a hero's stats, skills, artifacts and army.",
+   "input": "click hero portrait",
+   "numbers": {},
+   "feedback": "hero screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "battle-log-panel",
+   "group": "ui-hud",
+   "what": "A text panel in battle reports each attack, damage and deaths.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text lines",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "battle-hex-hover-info",
+   "group": "ui-hud",
+   "what": "Hovering a stack in battle shows its stats, count and effects.",
+   "input": "hover or right-click",
+   "numbers": {},
+   "feedback": "info window",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "right-click-info",
+   "group": "ui-hud",
+   "what": "Right-clicking anything shows a short info popup.",
+   "input": "right-click",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "event-message-popup",
+   "group": "dialogue",
+   "what": "Map events and sites show a text message with a reward when triggered.",
+   "input": "ok",
+   "numbers": {},
+   "feedback": "message window",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-any-time",
+   "group": "save",
+   "what": "The game can be saved and loaded at any time on the map.",
+   "input": "menu",
+   "numbers": {
+    "slots": "unknown"
+   },
+   "feedback": "save list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-slots",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "world",
+   "what": "A non-interactive scene plays between play parts; it can usually be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "full scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-music-switch",
+   "group": "audio-feedback",
+   "what": "A battle has its own music that returns to the map tune afterwards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "town-music-theme",
+   "group": "audio-feedback",
+   "what": "Each town type plays its own theme on its town screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [
+    "town-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "creature-sounds",
+   "group": "audio-feedback",
+   "what": "Each creature has move, attack, hit and death sounds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sounds",
+   "needs": [
+    "battle-hex-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-top-down",
+  "cam-free-pan",
+  "map-grid-cells",
+  "fog-of-war",
+  "turn-days",
+  "calendar-week-month",
+  "hero-move-points",
+  "hero-click-path",
+  "terrain-move-cost",
+  "diagonal-move",
+  "move-carry-over",
+  "site-visit-once-or-weekly",
+  "resource-pile-pickup",
+  "treasure-chest-choice",
+  "resources-seven",
+  "mine-capture-flag",
+  "town-income-hall",
+  "town-screen",
+  "town-build-one-per-day",
+  "building-prerequisites",
+  "creature-dwelling-tiers",
+  "recruit-weekly-growth",
+  "mage-guild-spells",
+  "tavern-hire-hero",
+  "town-garrison",
+  "army-stacks",
+  "stack-split-merge",
+  "hero-primary-skills",
+  "hero-level-up",
+  "hero-class-stat-weights",
+  "secondary-skill-choice",
+  "secondary-skill-tiers",
+  "hero-specialty",
+  "spell-book",
+  "mana-pool-regen",
+  "spell-schools",
+  "spell-cast-once-per-round",
+  "spell-damage-direct",
+  "spell-buff-ally",
+  "spell-debuff-enemy",
+  "artifact-slots",
+  "artifact-classes",
+  "artifact-stat-bonus",
+  "battle-hex-grid",
+  "battle-obstacles",
+  "battle-turn-order-speed",
+  "battle-wait",
+  "battle-defend",
+  "stack-move-attack",
+  "damage-by-count-and-stats",
+  "stack-top-creature-health",
+  "retaliation-once",
+  "ranged-shoot",
+  "ranged-distance-penalty",
+  "ranged-blocked-adjacent",
+  "shooter-ammo",
+  "morale-roll",
+  "luck-roll",
+  "retreat-battle",
+  "auto-combat",
+  "quick-battle-option",
+  "battle-xp-reward",
+  "battle-result-screen",
+  "hero-defeated-lost",
+  "creature-flyer",
+  "creature-large-two-hex",
+  "enemy-ai-stack-target",
+  "neutral-guard-stack",
+  "neutral-flee-or-join",
+  "neutral-strength-hint",
+  "rival-hero-ai",
+  "rival-town-ai",
+  "ai-difficulty-bonus",
+  "difficulty-select",
+  "difficulty-start-resources",
+  "up-to-eight-players",
+  "hot-seat-turns",
+  "victory-condition-scenario",
+  "loss-no-town-seven-days",
+  "score-by-days-difficulty",
+  "campaign-scenario-chain",
+  "campaign-start-bonus",
+  "skirmish-map-select",
+  "hud-resource-bar",
+  "hud-hero-town-list",
+  "minimap-hud",
+  "hero-screen",
+  "battle-log-panel",
+  "battle-hex-hover-info",
+  "right-click-info",
+  "event-message-popup",
+  "save-any-time",
+  "autosave",
+  "title-menu",
+  "settings-menu",
+  "cutscene-play",
+  "music-per-area",
+  "battle-music-switch",
+  "town-music-theme",
+  "creature-sounds",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "The rival AI's exact rule for when to attack a guard (strength ratio) is from memory.",
+  "Morale and luck trigger chances are not confirmed.",
+  "Exact movement point costs per terrain are not confirmed.",
+  "Whether the base game (no expansions) had a random map generator: the breakdown says it came with the expansion.",
+  "Week-of-creature bonus and month events: their exact effects are from memory."
+ ]
+}

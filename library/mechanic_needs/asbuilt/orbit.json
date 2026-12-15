@@ -1,0 +1,95 @@
+{
+ "file": "engine/game/orbit.cpp",
+ "lines": 468,
+ "summary": "Third-person orbit camera: mouse-turned orbit with wall push-in and ease-out, over-the-shoulder aim mode, creature lock-on, and aim_at (the one crosshair ray other bases ask).",
+ "atoms": [
+  {
+   "id": "camera-orbit-third-person",
+   "what": "The camera sits `distance` behind and `side` beside the head at `height`, turned by yaw/pitch (mouse or the auto-player's eyes), pitch clamped to the record's range; W walks where the camera looks (Game::fp forced true).",
+   "record_keys": ["orbit", "orbit.distance", "orbit.height", "orbit.side", "orbit.fov", "orbit.pitch"],
+   "data_files": [],
+   "functions": ["Orbit::Orbit", "Orbit::head", "Orbit::forward", "Orbit::wanted", "Orbit::camera", "Orbit::tick"],
+   "hooks": {"build": "game.cpp load_record (orbit = make_shared<Orbit>(rec[\"orbit\"]); if (orbit) fp = true); cams.cpp and top_down.cpp null it", "step": "game.cpp physics play state: orbit->tick (first after Map::tick); seats.cpp Seats::tick per seat", "draw": "main.cpp camera() returns orbit->camera; main.cpp/sim_box.cpp/seats.cpp proj fov = fov_now(); game.cpp draw body.draw when fp && orbit", "plan": "game.cpp Watch::frame appends orbit->note"},
+   "modes": {"fixed_level": "yes", "endless_world": "yes", "block_world": "yes", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "no", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::yaw", "Game::pitch", "Game::fp", "Game::stand", "Game::player", "Game::body_yaw", "Game::body"],
+   "bot": "the auto-player's own eyes (Game::_aim) turn it; nothing orbit-specific",
+   "checked_by": ["orbit.cpp orbit_checks: a record without \"orbit\" has no orbit camera", "orbit.cpp orbit_checks: movement follows the camera", "orbit.cpp orbit_checks: looking up stops at the record's 50 degrees", "join_checks.cpp: riding uses the chase camera, on foot the orbit camera"],
+   "hard_coded": ["near 0.2 / far 120 in Orbit::screen", "pitch offset -0.12 rad on lock"]
+  },
+  {
+   "id": "camera-collision-push-in",
+   "what": "The camera is pulled in to `pad` short of the first block, level/chunk box or endless-world ground between head and camera (at least 0.2 m), at once, and eases back out at `ease` m/s.",
+   "record_keys": ["orbit.pad", "orbit.ease"],
+   "data_files": [],
+   "functions": ["first_hit", "room", "Orbit::clear", "Orbit::tick", "Orbit::camera"],
+   "hooks": {"step": "game.cpp physics: orbit->tick", "draw": "main.cpp camera()"},
+   "modes": {"fixed_level": "yes", "endless_world": "yes", "block_world": "yes", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "no", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::level.solids", "Game::gen.chunks", "Game::gen.surface (const_cast)", "Sandbox::vox.ray"],
+   "bot": "none",
+   "checked_by": ["orbit.cpp orbit_checks: 4.0 m behind the head on open floor; turned so the wall is behind, pushed in; eases out", "orbit.cpp orbit_checks: 60 s of the auto-player in the endless world: nothing between camera and head, never under the ground", "orbit.cpp orbit_checks: orbit in the block sandbox: a stone wall behind pushes it in"],
+   "hard_coded": ["ground ray step 0.25 m, ground margin 0.1 m", "minimum distance 0.2 m", "chunk search 3x3"]
+  },
+  {
+   "id": "aim-over-shoulder",
+   "what": "Aim mode (right mouse held, a base setting want_aim, a drawn sandbox bow, or the auto-player locked on something over 4 m away) blends over `aim.blend` s to the shoulder camera with a narrower fov, and fires event \"aim\" with the creature under the reticle when it starts on one.",
+   "record_keys": ["orbit.aim.distance", "orbit.aim.height", "orbit.aim.side", "orbit.aim.fov", "orbit.aim.blend"],
+   "data_files": [],
+   "functions": ["Orbit::tick", "Orbit::fov_now"],
+   "hooks": {"step": "game.cpp physics: orbit->tick; cover.cpp sets want_aim / reads aiming", "keys": "mouse buttons from main.cpp (orbit->buttons = in.mouse_buttons), not the key table", "events": "happened(\"aim\", creature name)", "draw": "hud.cpp orbit_ui reticle"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "yes", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "no", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Sandbox::bow.draw", "Game::ai", "Game::typing"],
+   "bot": "aims when locked and the target is over 4 m away",
+   "checked_by": ["orbit.cpp orbit_checks: orbit aim: the right button held 0.3 s: over the right shoulder", "orbit.cpp orbit_checks: orbit aim: let go, back to the orbit", "orbit.cpp orbit_checks: orbit in the block sandbox: drawing the bow aims over the shoulder", "cover_checks.cpp (buttons = 4 pops out of cover)"],
+   "hard_coded": ["mouse button bit 4 = right", "bot aims past 4 m"]
+  },
+  {
+   "id": "lock-on-target",
+   "what": "The lock key (Tab, or middle mouse) locks the nearest live non-tame creature in a cone in range and in sight, again switches to the next in a wider cone, and lets go when none; the lock drops on death, despawn, or past range x leash after `settle` s; while locked the camera turns to its chest at `turn` rad/s; fires \"lock_on\".",
+   "record_keys": ["orbit.lock.range", "orbit.lock.cone", "orbit.lock.switch_cone", "orbit.lock.leash", "orbit.lock.settle", "orbit.lock.turn", "keys.lock"],
+   "data_files": [],
+   "functions": ["best", "Orbit::press", "Orbit::release", "Orbit::tick", "Orbit::pose"],
+   "hooks": {"step": "game.cpp physics: orbit->tick", "keys": "game.cpp key_actions {\"lock\", \"Tab\", where 3, live when g.orbit}; plus mouse button 2", "events": "happened(\"lock_on\", creature called)", "draw": "hud.cpp orbit_ui lock marker (Orbit::screen, last)", "plan": "Orbit::note via Watch::frame"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "no", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Arena::mobs.live", "Sandbox::mobs.live", "Mob::mode/tame/p/k()", "Game::yaw", "Game::pitch"],
+   "bot": "locks on when it fights (sandbox bot.task == \"fight\" or arena->doing starts with \"fight\") and releases after",
+   "checked_by": ["orbit.cpp orbit_checks: orbit lock-on: Tab locks the 30 deg one, again the 70 deg one ... never the one behind the wall", "orbit.cpp orbit_checks: orbit lock-on: 24 m away it holds for the 0.5 s settle, then lets go; a creature that dies lets go at once", "orbit.cpp orbit_checks: the auto-player locks on the dusk walker it fights, aims, earns \"Locked On\""],
+   "hard_coded": ["switch score 0.6 + 0.4 x angle/cone", "camera lock turn gain 8/s, pitch gain 4/s", "walled test margin 0.3 m"]
+  },
+  {
+   "id": "body-faces-aim",
+   "what": "While locked or aiming the body faces the camera's way; otherwise in the sandbox it turns to its velocity and plays jump/run/walk/idle by the sandbox body's speed.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Orbit::pose"],
+   "hooks": {"step": "game.cpp Game::process (orbit->pose); seats.cpp per seat"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "no", "third_person": "untested", "side_view": "untested", "top_down": "no", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Game::body_yaw", "Game::body.play/at", "Sandbox::vel", "Sandbox::on_floor"],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": ["run above 5.5 m/s, walk above 0.4 m/s", "turn gain 10/s"]
+  },
+  {
+   "id": "aim-ray-crosshair",
+   "what": "aim_at gives the one crosshair answer: in first person the eye ray, in orbit the camera ray starting level with the head; the nearest creature, block (with cell and face), level box or ground within reach.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["aim_at", "first_hit"],
+   "hooks": {"step": "guns.cpp shot direction (aim_at(g, range).point); sandbox.cpp mining/use with the orbit (game->orbit && !ai)", "draw": "hud.cpp orbit_ui reticle colour"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "yes", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Mobs::pick", "Sandbox::vox.ray", "Game::EYE"],
+   "bot": "none (the auto-player aims with its eyes)",
+   "checked_by": ["orbit.cpp orbit_checks: aim_at names the creature under the reticle", "orbit.cpp orbit_checks: the reticle's block is the one mining takes", "join_checks.cpp: guns + orbit: the shot leaves the eyes towards the orbit reticle's point"],
+   "hard_coded": ["default reach 60 m"]
+  }
+ ],
+ "overlaps": [
+  {"with": "cams.cpp, top_down.cpp", "what": "Three cameras each own Game::fp and the view; cams and top_down switch the orbit off by nulling g.orbit after it was made, so camera choice is decided by load order, not one switch."},
+  {"with": "main.cpp, sim_box.cpp, seats.cpp", "what": "The fov choice (top ? top->fov : orbit ? fov_now() : fp ? 70 : 50) is copied in three places."},
+  {"with": "game.cpp key table", "what": "\"lock\" on Tab is a kept key; the comment in match's row says Tab is the orbit's, so the scoreboard moved to X."},
+  {"with": "melee.cpp", "what": "Melee reads orbit->lock to face its swing; two systems choose the target (melee's own facing when no lock)."},
+  {"with": "stance.cpp", "what": "Lean is disabled under the orbit (g.fp && !g.orbit); stance's fov offset is added to orbit's fov in main.cpp."},
+  {"with": "hand.cpp", "what": "The sandbox's first-person hand hides itself when an orbit exists."}
+ ],
+ "coupling": ["Reads Sandbox internals directly (vox.ray, mobs, bow.draw, bot.task, vel, on_floor)", "Bot lock decision string-matches arena->doing starting with \"fight\" and sandbox bot.task == \"fight\"", "Mouse buttons are fed by main.cpp, not the key table", "seats.cpp copies and swaps g.orbit per seat"],
+ "notes": "Orbit state (lock, blend, reach) is not saved by Game::save, so a worker rebuild resets lock and aim. Orbit::last is mutable and written by camera() (const), read by the HUD's lock marker: draw order matters. first_hit const_casts gen for surface() caching."
+}

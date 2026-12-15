@@ -1,0 +1,121 @@
+{
+ "key": "the_simpsons_wrestling",
+ "title": "First arena: one small enclosed ring space about 14 m across, ropes, a fixed hazard, a cameo prop, ring-pattern pickups (6 arenas planned, 10 in the original)",
+ "archetype": "fighting_arena",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ENCLOSED ARENA",
+   "rect": [
+    0,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "CORNER A",
+   "rect": [
+    14,
+    0,
+    4,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "CORNER B",
+   "rect": [
+    18,
+    0,
+    4,
+    14
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    14,
+    7
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    18,
+    7
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    7
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    7,
+    7
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    6,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 6
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    8,
+    8
+   ],
+   "label": "LANDMARK"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    21,
+    8
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2"
+ ]
+}

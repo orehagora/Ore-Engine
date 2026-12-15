@@ -1,0 +1,147 @@
+{
+ "file": "engine/game/gridboard.cpp",
+ "lines": 419,
+ "summary": "grid_board_puzzle on the ui screen: one cell board with three modes (falling pieces, match-3 swaps, hidden-word guesses), seeded, with human keys, a Ui verb \"board\" and an auto-player for every mode; a Ui::mod.",
+ "atoms": [
+  {
+   "id": "falling-blocks",
+   "what": "Pieces (default set dot, domino, bar, corner, square, or the record's \"pieces\") spawn centred at the top, fall one row every tempo x speedup^(lines/per_level) seconds, move left/right, soft-drop (+1 a row) and hard-drop (+1 a row), and lock into the stack when they cannot go down; a spawn with no room ends the round.",
+   "record_keys": ["grid_board.mode", "grid_board.w", "grid_board.h", "grid_board.tempo", "grid_board.speedup", "grid_board.per_level", "grid_board.pieces", "grid_board.seed"],
+   "data_files": [],
+   "functions": ["GridBoard::make", "GridBoard::spawn", "GridBoard::move", "GridBoard::down", "GridBoard::drop", "GridBoard::lock", "step"],
+   "hooks": {"build": "Ui::load runs the mod's load (game.cpp load_record: Ui::load)", "step": "Ui::play mod step, only while no ui panel is open (game.cpp physics: if (Ui::play(...)) return)", "keys": "raw SDL arrows/WASD/Space, not the key table"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Game.ui->mods[\"board\"]", "Game.keys", "Game.typing"],
+   "bot": "see bot-grid-board",
+   "checked_by": ["gridboard_checks.cpp: board: a piece falls a row every 0.1 s and a full stack ends the round", "gridboard_checks.cpp: board: with tempo 100 the piece does not fall by itself (rows come from the clock only)"],
+   "hard_coded": ["default piece set inline (KINDS)", "w/h clamped 3..30", "colours_max 8", "held-key repeat: 0.15 s delay then every 0.06 s"]
+  },
+  {
+   "id": "falling-blocks-rotate-kick",
+   "what": "Turning a piece rotates it a quarter turn and, if blocked, tries shifts 0, -1, +1, -2, +2 columns.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["GridBoard::turn", "GridBoard::turned"],
+   "hooks": {"step": "act(\"turn\")"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": [],
+   "bot": "turns to its chosen rotation",
+   "checked_by": ["gridboard_checks.cpp: board: four quarter turns come round to the same piece, a turn at the wall kicks the piece in"],
+   "hard_coded": ["kick order 0,-1,1,-2,2"]
+  },
+  {
+   "id": "line-clear-score",
+   "what": "Full rows clear and everything above drops (rechecked until none), scoring points[rows] x (1 + lines/per_level); lines and level counters advance.",
+   "record_keys": ["grid_board.points", "grid_board.per_level"],
+   "data_files": [],
+   "functions": ["GridBoard::clear_rows", "GridBoard::lock"],
+   "hooks": {"step": "lock from drop or gravity"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Game.sfx (level_clear on a clearing hard drop)"],
+   "bot": "none beyond placement",
+   "checked_by": ["gridboard_checks.cpp: board: a bar dropped on an empty 4 wide board clears its row", "gridboard_checks.cpp: board: a dropped piece clears two rows at once and the stack above falls two rows"],
+   "hard_coded": ["default points [0,100,300,500,800]"]
+  },
+  {
+   "id": "match-3",
+   "what": "A seeded board with no starting runs (and at least one move, 20 tries) where a neighbour swap is kept only if it makes a run of \"run\" or more; runs clear, cells fall, new seeded cells fill from the top, and repeats count as a chain scoring cells x points[0] x chain.",
+   "record_keys": ["grid_board.run", "grid_board.colours", "grid_board.points", "grid_board.seed", "grid_board.w", "grid_board.h"],
+   "data_files": [],
+   "functions": ["GridBoard::make", "GridBoard::swap", "GridBoard::gain", "GridBoard::resolve", "cascade"],
+   "hooks": {"step": "Ui::play mod step", "keys": "arrows move a cursor, Space grabs, an arrow while grabbed swaps (raw SDL)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": [],
+   "bot": "tries every neighbour swap and takes the one clearing most",
+   "checked_by": ["gridboard_checks.cpp: board: a swap that makes a run of 4 clears it, a swap that makes none is refused and the board stays", "gridboard_checks.cpp: board: the same seed deals the same match board, with cells that can move and no run to start"],
+   "hard_coded": ["20 deal attempts", "default points [10]"]
+  },
+  {
+   "id": "match-move-limit",
+   "what": "With \"moves\" in the record each kept swap spends one; at 0 the round ends, won if score >= \"target\".",
+   "record_keys": ["grid_board.moves", "grid_board.target"],
+   "data_files": [],
+   "functions": ["step", "GridBoard::swap"],
+   "hooks": {"step": "Ui::play mod step"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "a dead board (no swap scores) ends the round",
+   "checked_by": [],
+   "hard_coded": []
+  },
+  {
+   "id": "word-puzzle",
+   "what": "A hidden word (the record's \"answer\" or one of \"words\" by the seed); typed guesses must be listed words, each letter is marked hit, present or miss (duplicates counted once), solved on the answer or over after \"tries\".",
+   "record_keys": ["grid_board.words", "grid_board.answer", "grid_board.tries"],
+   "data_files": [],
+   "functions": ["GridBoard::guess", "GridBoard::word_check", "act"],
+   "hooks": {"step": "Ui::play mod step", "keys": "letters A-Z, Backspace, Enter (raw SDL)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Game.sfx (ui_denied for an unlisted word)"],
+   "bot": "guesses the first listed word consistent with every clue so far",
+   "checked_by": ["gridboard_checks.cpp: board: letters, Backspace and Enter type a guess; a word not on the list is refused; the right word solves it"],
+   "hard_coded": ["default 20-word list inline", "word length from the first listed word"]
+  },
+  {
+   "id": "round-end-results",
+   "what": "When the round is over the ui action \"win\" or \"lose\" is fired once (word solved, or the match move limit reached at target), opening the results screen.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["step"],
+   "hooks": {"step": "Ui::act(g, won ? \"win\" : \"lose\")"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Ui::act"],
+   "bot": "none",
+   "checked_by": ["gridboard_checks.cpp: board: the auto-player plays the board to win/lose and says what it does"],
+   "hard_coded": ["fall mode always counts as lose at game over"]
+  },
+  {
+   "id": "grid-board-ui-vars-and-verb",
+   "what": "Ui vars score, lines, level, pieces, cleared, chain, moves, guesses, solved mirror the board; the Ui verb \"board <action>\" runs the same actions as the keys.",
+   "record_keys": ["ui"],
+   "data_files": [],
+   "functions": ["sync", "act", "Reg"],
+   "hooks": {"build": "static Reg: Ui::mod({load, step, draw}) and Ui::verb(\"board\")"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Ui::set", "Ui::value"],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": []
+  },
+  {
+   "id": "bot-grid-board",
+   "what": "Every bot_every seconds the auto-player: fall - scores every rotation and column (rows x12, holes x-7, height x-0.5, bumpiness x-0.35, depth x-0.2) then turns, moves and drops; match - the best swap; word - a consistent guess; it writes its reason to ui->why.",
+   "record_keys": ["grid_board.bot_every"],
+   "data_files": [],
+   "functions": ["bot", "GridBoard::place", "GridBoard::pick_word"],
+   "hooks": {"bot": "Ui::play mod step when g.ai", "plan": "ui->why read by Ui::plan from game.cpp plan()"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Game.ui->why", "Game.ai"],
+   "bot": "plays every mode",
+   "checked_by": ["gridboard_checks.cpp: board: the auto-player plays the board and says what it does", "gridboard_checks.cpp: board: pictures saved under engine/judging/bases/grid_board_puzzle (fall_bot, match_bot)"],
+   "hard_coded": ["placement weights 12, 7, 0.5, 0.35, 0.2", "default bot_every 0.07 / 0.4 / 0.8 s"]
+  },
+  {
+   "id": "grid-board-draw",
+   "what": "Draws the board, the falling piece and NEXT preview or the match cursor, SCORE and LINES/MOVES/CLEARED, or the word tiles coloured hit/present/miss and the result line.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["draw"],
+   "hooks": {"draw": "ui_kit.cpp canvas draw loops mods' draw"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": ["gridboard_checks.cpp: board: pictures saved under engine/judging/bases/grid_board_puzzle (fall_bot, match_bot)"],
+   "hard_coded": ["palette of 9 colours", "layout pixels"]
+  }
+ ],
+ "overlaps": [
+  {"with": "board.cpp", "what": "name clash: this mod's state is ui->mods[\"board\"] and Ui verb \"board\" while Game.board is the board-tricks ride (board.h); the header also points to board_checks.cpp while its checks live in gridboard_checks.cpp"},
+  {"with": "game.cpp", "what": "reads WASD/arrows/Space/letters raw while the key table also binds those keys (jump on Space); safe only because the ui step returns before the walking step"},
+  {"with": "fishing.cpp", "what": "same xorshift32 seeded rng and same Ui::mod / sync-vars pattern written again"}
+ ],
+ "coupling": [
+  "needs the record's \"ui\" (state lives in g.ui->mods); without it \"grid_board\" does nothing",
+  "the header says the ui var is \"matches\" but the code writes \"cleared\""
+ ],
+ "notes": "Rules are pure functions of BoardState (checks drive them without a Game). State is not part of Game::save, so a live rebuild re-deals from the seed. Ui mod step is skipped while any ui panel is open."
+}

@@ -1,0 +1,222 @@
+{
+ "key": "myst",
+ "title": "hub and first linked age (5 areas in all)",
+ "archetype": "hub_ages",
+ "grid": 2,
+ "speed": 3,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HUB DOCK",
+   "rect": [
+    0,
+    0,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "building",
+   "label": "LIBRARY",
+   "rect": [
+    20,
+    0,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "building",
+   "label": "TOWER",
+   "rect": [
+    34,
+    0,
+    10,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CLOCK MACHINE",
+   "rect": [
+    32,
+    14,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "AGE BOOK ROOM",
+   "rect": [
+    22,
+    14,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AGE 1 WALK",
+   "rect": [
+    -8,
+    14,
+    30,
+    20
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "MAIN MACHINE",
+   "rect": [
+    -8,
+    34,
+    14,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    34,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    43,
+    14
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    32,
+    15
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    22,
+    15
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    -7,
+    34
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    21,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "switch",
+   "at": [
+    35,
+    1
+   ],
+   "id": "A",
+   "label": "SWITCH A"
+  },
+  {
+   "kind": "key",
+   "at": [
+    23,
+    15
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    -7,
+    15
+   ],
+   "count": 3
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -7,
+    35
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "notes": [
+  "hub teaches style, each age one main machine",
+  "free order once a book is found"
+ ],
+ "mechanics": []
+}

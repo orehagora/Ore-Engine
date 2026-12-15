@@ -1,0 +1,33 @@
+{
+	"_about": "Base rpg_character_build (engine/game/charbuild.h): whole character builds a record's \"character\" names with \"kit\"; the record's own keys win over the kit's. Our own names and numbers.",
+	"kits": {
+		"starter": {
+			"xp": {"/killed": 5, "discoveries": 3, "wins": 10, "/got": 1},
+			"points": {"start": 1, "per_level": 1},
+			"attributes": {
+				"might": {"called": "MIGHT", "feeds": {"damage": 0.1}},
+				"grit": {"called": "GRIT", "feeds": {"health": 2, "taken": -0.03}},
+				"pace": {"called": "PACE", "feeds": {"speed": 0.04}},
+				"mind": {"called": "MIND", "feeds": {"mana_max": 3}}
+			},
+			"per_level": {"health": 1},
+			"meters": {"mana": {"called": "MANA", "max": 10, "regen": 0.5, "colour": "#4a7cf0"}},
+			"skills": {
+				"hard_hits": {"called": "HARD HITS", "cost": 1, "ranks": 3, "feeds": {"damage": 0.15}},
+				"mend": {"called": "MEND", "cost": 1, "gives": "mend"},
+				"burst": {"called": "BURST", "cost": 1, "needs": ["hard_hits"], "level": 2, "gives": "burst"},
+				"quick_feet": {"called": "QUICK FEET", "cost": 1, "needs": ["mend"], "feeds": {"speed": 0.12}},
+				"rush": {"called": "RUSH", "cost": 2, "needs": ["quick_feet"], "level": 3, "gives": "rush"}
+			},
+			"abilities": {
+				"mend": {"called": "MEND", "key": "V", "cooldown": 8, "cost": {"mana": 4}, "heal": 6, "bot": "hurt"},
+				"burst": {"called": "BURST", "key": "B", "cooldown": 5, "cost": {"mana": 3}, "strike": {"damage": 6, "radius": 3.5}, "bot": "foe"},
+				"rush": {"called": "RUSH", "key": "Z", "cooldown": 14, "cost": {"mana": 2}, "effect": "haste", "bot": "foe"}
+			},
+			"classes": {
+				"fighter": {"called": "FIGHTER", "text": "hits hard, learns BURST", "attributes": {"might": 2, "grit": 1}, "skills": ["hard_hits"], "bot": ["burst", "hard_hits", "mend", "might"]},
+				"mender": {"called": "MENDER", "text": "heals, runs fast", "attributes": {"mind": 2, "pace": 1}, "skills": ["mend"], "bot": ["quick_feet", "rush", "mind", "grit"]}
+			}
+		}
+	}
+}

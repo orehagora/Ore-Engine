@@ -1,0 +1,763 @@
+{
+ "key": "tetris",
+ "world": "screen or cards",
+ "camera": [
+  "screen"
+ ],
+ "unit": "level",
+ "atoms": [
+  {
+   "id": "fixed-camera",
+   "group": "camera",
+   "what": "The camera does not move; the whole play area fits on one screen or set angle per room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fixed-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "falling-blocks",
+   "group": "puzzles",
+   "what": "Shapes fall into a well and are placed to fill rows.",
+   "input": "move and turn",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "falling-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "well-grid",
+   "group": "puzzles",
+   "what": "A narrow well of 10 columns by 20 visible rows holds falling pieces; extra hidden rows sit above in modern rules.",
+   "input": "",
+   "numbers": {
+    "columns": "10",
+    "rows": "20"
+   },
+   "feedback": "grid",
+   "needs": [
+    "falling-blocks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "falling-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "piece-seven-shapes",
+   "group": "puzzles",
+   "what": "Seven shapes each made of four squares fall one at a time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured pieces",
+   "needs": [
+    "well-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "falling-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "piece-spawn-top",
+   "group": "puzzles",
+   "what": "Each piece appears at the top centre in a set facing and starts falling.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "falling-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "piece-slide-repeat",
+   "group": "puzzles",
+   "what": "Left and right slide one column; holding repeats after a delay.",
+   "input": "left or right",
+   "numbers": {
+    "first delay": "16 frames",
+    "repeat": "6 frames"
+   },
+   "feedback": "piece moves",
+   "needs": [
+    "piece-seven-shapes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "piece-rotate",
+   "group": "puzzles",
+   "what": "A button each way turns the piece a quarter; old rules refuse if blocked.",
+   "input": "turn button",
+   "numbers": {},
+   "feedback": "piece turns",
+   "needs": [
+    "piece-seven-shapes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rotate-wall-kick",
+   "group": "puzzles",
+   "what": "If a turn is blocked, a few nearby positions are tried in order (modern rules).",
+   "input": "turn",
+   "numbers": {
+    "tries": "5"
+   },
+   "feedback": "piece shifts and turns",
+   "needs": [
+    "piece-rotate"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "soft-drop",
+   "group": "puzzles",
+   "what": "Holding down makes the piece fall faster and scores a point per row.",
+   "input": "hold down",
+   "numbers": {
+    "points": "1 per row"
+   },
+   "feedback": "piece speeds",
+   "needs": [
+    "piece-seven-shapes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hard-drop",
+   "group": "puzzles",
+   "what": "One press drops the piece straight to the bottom and locks it (modern rules).",
+   "input": "up or drop key",
+   "numbers": {
+    "points": "2 per row"
+   },
+   "feedback": "thud",
+   "needs": [
+    "piece-seven-shapes"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lock-delay",
+   "group": "puzzles",
+   "what": "After landing a piece waits a moment before locking; moving may reset the wait a limited number of times (modern rules).",
+   "input": "",
+   "numbers": {
+    "delay": "0.5 s",
+    "resets": "15"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gravity-by-level",
+   "group": "puzzles",
+   "what": "Pieces fall a row every set number of frames, faster at higher levels.",
+   "input": "",
+   "numbers": {
+    "level 0": "48 frames per row",
+    "level 19": "2",
+    "level 29": "1"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "falling-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "line-clear",
+   "group": "puzzles",
+   "what": "A full row vanishes with a flash and the rows above drop down.",
+   "input": "",
+   "numbers": {},
+   "feedback": "row flash",
+   "needs": [
+    "well-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "falling-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-by-lines",
+   "group": "scoring",
+   "what": "Clearing 1, 2, 3 or 4 rows at once scores more points per row, times the level.",
+   "input": "",
+   "numbers": {
+    "old": "40, 100, 300, 1200 x (level+1)",
+    "modern": "100, 300, 500, 800 x level"
+   },
+   "feedback": "score up",
+   "needs": [
+    "line-clear"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "back-to-back-bonus",
+   "group": "scoring",
+   "what": "A hard clear right after another hard clear scores half again more (modern rules).",
+   "input": "",
+   "numbers": {
+    "multiplier": "1.5"
+   },
+   "feedback": "bonus text",
+   "needs": [
+    "score-by-lines"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "combo-chain-bonus",
+   "group": "scoring",
+   "what": "Each clearing piece in a row adds a growing bonus (modern rules).",
+   "input": "",
+   "numbers": {
+    "bonus": "50 x combo x level"
+   },
+   "feedback": "combo count",
+   "needs": [
+    "score-by-lines"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "combo-multiplier",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spin-into-slot-bonus",
+   "group": "scoring",
+   "what": "Turning the tee piece into a tight slot scores a big bonus (modern rules).",
+   "input": "",
+   "numbers": {},
+   "feedback": "spin text",
+   "needs": [
+    "piece-rotate"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "perfect-clear-bonus",
+   "group": "scoring",
+   "what": "Emptying the whole field gives a large bonus (modern rules).",
+   "input": "",
+   "numbers": {},
+   "feedback": "banner",
+   "needs": [
+    "line-clear"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-up-by-lines",
+   "group": "progression",
+   "what": "Every ten rows cleared raises the level and the speed.",
+   "input": "",
+   "numbers": {
+    "lines per level": "10"
+   },
+   "feedback": "level number",
+   "needs": [
+    "line-clear"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "start-level-choice",
+   "group": "ui-menus",
+   "what": "The player picks the starting level on the title screen.",
+   "input": "number picker",
+   "numbers": {
+    "range": "0 to 9"
+   },
+   "feedback": "level box",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "randomiser-reroll",
+   "group": "puzzles",
+   "what": "The next piece is random but rerolled once if it repeats the last (old rules).",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "randomiser-bag-seven",
+   "group": "puzzles",
+   "what": "Pieces come in shuffled sets of all seven (modern rules).",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "next-piece-preview",
+   "group": "ui-hud",
+   "what": "A box shows the next piece or several.",
+   "input": "",
+   "numbers": {
+    "old": "1",
+    "modern": "up to 6"
+   },
+   "feedback": "next box",
+   "needs": [
+    "piece-seven-shapes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hold-piece-swap",
+   "group": "puzzles",
+   "what": "The falling piece can be swapped with a stored one once per piece (modern rules).",
+   "input": "hold button",
+   "numbers": {},
+   "feedback": "hold box",
+   "needs": [
+    "piece-seven-shapes"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ghost-landing-outline",
+   "group": "ui-hud",
+   "what": "An outline shows where the falling piece will land (modern rules).",
+   "input": "",
+   "numbers": {},
+   "feedback": "outline",
+   "needs": [
+    "piece-seven-shapes"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "top-out-game-over",
+   "group": "meta",
+   "what": "When a new piece cannot appear because the stack reached the top, the game ends.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fill animation, score screen",
+   "needs": [
+    "well-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-endless-score",
+   "group": "meta",
+   "what": "An endless mode plays until top-out for the highest score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-goal-rubble",
+   "group": "meta",
+   "what": "A goal mode starts with random rubble at the bottom and is won by clearing a set number of rows.",
+   "input": "",
+   "numbers": {
+    "goal": "25 rows",
+    "heights": "0 to 5"
+   },
+   "feedback": "rows left counter",
+   "needs": [
+    "well-grid"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rubble-height-choice",
+   "group": "ui-menus",
+   "what": "For the goal mode the player picks a rubble height.",
+   "input": "number picker",
+   "numbers": {},
+   "feedback": "height box",
+   "needs": [
+    "mode-goal-rubble"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-sprint-rows",
+   "group": "meta",
+   "what": "Clear a set number of rows as fast as possible.",
+   "input": "",
+   "numbers": {
+    "rows": "40"
+   },
+   "feedback": "timer",
+   "needs": [
+    "well-grid"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mode-timed-score",
+   "group": "meta",
+   "what": "Score as much as possible in a short time.",
+   "input": "",
+   "numbers": {
+    "time": "2 minutes"
+   },
+   "feedback": "timer",
+   "needs": [
+    "well-grid"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mode-marathon-capped",
+   "group": "meta",
+   "what": "A marathon ends after a set number of rows (modern rules).",
+   "input": "",
+   "numbers": {
+    "rows": "150"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "win-celebration-scene",
+   "group": "meta",
+   "what": "Winning the goal mode plays a celebration that grows with level and height.",
+   "input": "",
+   "numbers": {},
+   "feedback": "scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-lines-level-score",
+   "group": "ui-hud",
+   "what": "Lines cleared, level and score show beside the well.",
+   "input": "",
+   "numbers": {},
+   "feedback": "numbers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-table",
+   "group": "scoring",
+   "what": "The best scores are kept in a table with names or initials.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score table",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "leaderboards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "line-clear-entry-delay",
+   "group": "puzzles",
+   "what": "A clear delays the next piece briefly while the rows flash.",
+   "input": "",
+   "numbers": {
+    "delay": "17 to 20 frames"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "Pause stops everything and may hide the field.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen with start, continue and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound set the mood.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-choice",
+   "group": "ui-menus",
+   "what": "The player picks one of several music tracks before play.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "piece-lock-sound",
+   "group": "audio-feedback",
+   "what": "Landing, rotating and clearing each play their own sound.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clicks and chimes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-puzzle-placer",
+   "group": "allies",
+   "what": "An auto-player chooses the column and turn for each piece.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-sandbox",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "fixed-camera",
+  "falling-blocks",
+  "well-grid",
+  "piece-seven-shapes",
+  "piece-spawn-top",
+  "piece-slide-repeat",
+  "piece-rotate",
+  "soft-drop",
+  "gravity-by-level",
+  "line-clear",
+  "score-by-lines",
+  "level-up-by-lines",
+  "start-level-choice",
+  "randomiser-reroll",
+  "next-piece-preview",
+  "top-out-game-over",
+  "mode-endless-score",
+  "hud-lines-level-score",
+  "high-score-table",
+  "line-clear-entry-delay",
+  "pause-menu",
+  "title-menu",
+  "music-ambience",
+  "music-choice",
+  "piece-lock-sound",
+  "bot-puzzle-placer"
+ ],
+ "not_sure": [
+  "B-type rubble height step size on the home console edition.",
+  "Whether rubble rows are ever full.",
+  "Pause hides the field on the home console edition (memory)."
+ ]
+}

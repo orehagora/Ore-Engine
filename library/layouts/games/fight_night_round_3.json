@@ -1,0 +1,89 @@
+{
+ "key": "fight_night_round_3",
+ "title": "the ring",
+ "archetype": "closed_arena",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "RING (ropes)",
+   "rect": [
+    0,
+    0,
+    12,
+    12
+   ]
+  }
+ ],
+ "links": [],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    3,
+    1
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "spawn",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "spawn",
+   "at": [
+    11,
+    11
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    5,
+    11
+   ],
+   "floor": "f0",
+   "label": "WIN BOUT"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "boxer",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "arena",
+  "enemy-waves"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

@@ -1,0 +1,634 @@
+{
+ "key": "puzzle_bobble",
+ "world": "screen or cards",
+ "camera": [
+  "screen"
+ ],
+ "unit": "round",
+ "atoms": [
+  {
+   "id": "single-screen",
+   "group": "world",
+   "what": "One boxed arena with a launcher at the bottom; two arenas side by side in versus.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "single-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "launcher-aim-pointer",
+   "group": "combat-ranged",
+   "what": "A pointer at the bottom turns left and right within a set arc to aim the next shot.",
+   "input": "left / right",
+   "numbers": {
+    "arc": "about 80 degrees each side (memory)"
+   },
+   "feedback": "pointer arrow",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aim-guide-line",
+   "group": "ui-hud",
+   "what": "A dotted line shows the shot's path at least at easy settings.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dotted line",
+   "needs": [
+    "launcher-aim-pointer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "fire-bubble-straight",
+   "group": "combat-ranged",
+   "what": "One button fires the loaded bubble in a straight line along the aim.",
+   "input": "fire",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "bubble flies, sound",
+   "needs": [
+    "launcher-aim-pointer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wall-bounce-shot",
+   "group": "combat-ranged",
+   "what": "A fired bubble reflects off the side walls at the mirror angle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bounce",
+   "needs": [
+    "fire-bubble-straight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bubble-stick-snap",
+   "group": "puzzles",
+   "what": "A bubble stops on touching another bubble or the top and snaps into the nearest free cell.",
+   "input": "",
+   "numbers": {},
+   "feedback": "snap",
+   "needs": [
+    "fire-bubble-straight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hex-grid-offset-rows",
+   "group": "puzzles",
+   "what": "Rows are offset by half a bubble, so each bubble touches up to six others.",
+   "input": "",
+   "numbers": {
+    "width": "about 8 bubbles (memory)"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "match-three-pop",
+   "group": "puzzles",
+   "what": "Three or more same-colour bubbles joined after a shot pop and score.",
+   "input": "",
+   "numbers": {
+    "min": "3"
+   },
+   "feedback": "pop",
+   "needs": [
+    "bubble-stick-snap"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drop-unattached",
+   "group": "puzzles",
+   "what": "Bubbles no longer joined to the top through other bubbles fall away and score extra.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bubbles fall off screen",
+   "needs": [
+    "match-three-pop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "next-colour-from-field",
+   "group": "puzzles",
+   "what": "The next bubble's colour is picked at random from colours still on the field.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "next-bubble-preview",
+   "group": "ui-hud",
+   "what": "The bubble after the loaded one waits beside the launcher.",
+   "input": "",
+   "numbers": {
+    "count": "1"
+   },
+   "feedback": "preview bubble",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bubble-colours",
+   "group": "puzzles",
+   "what": "Bubbles come in a set of colours; rounds use a subset.",
+   "input": "",
+   "numbers": {
+    "colours": "about 8 (memory)"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ceiling-descent",
+   "group": "hazards",
+   "what": "Every few shots the ceiling and the whole cluster push down one step.",
+   "input": "",
+   "numbers": {
+    "shots": "depends on colours left"
+   },
+   "feedback": "ceiling drops, thud",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ceiling-warning-shake",
+   "group": "audio-feedback",
+   "what": "Just before the ceiling drops the cluster shakes as a warning.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shake",
+   "needs": [
+    "ceiling-descent"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cross-line-lose",
+   "group": "match-rules",
+   "what": "If a bubble sits below the bottom line the round is lost.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bubbles turn grey, game over",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clear-board-win",
+   "group": "match-rules",
+   "what": "Popping and dropping every bubble clears the round.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clear jingle, bonus",
+   "needs": [
+    "match-three-pop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "idle-auto-fire",
+   "group": "match-rules",
+   "what": "Waiting too long fires the bubble by itself in the current aim.",
+   "input": "",
+   "numbers": {
+    "wait": "unknown"
+   },
+   "feedback": "warning, then fire",
+   "needs": [
+    "fire-bubble-straight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "round-preset-pattern",
+   "group": "level-pieces",
+   "what": "Each round starts from a preset pattern of bubbles at the top.",
+   "input": "",
+   "numbers": {
+    "rounds": "30"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-based",
+   "group": "world",
+   "what": "Rounds are played in a fixed order; later rounds are denser with more colours.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-pop-and-drop",
+   "group": "scoring",
+   "what": "Points come per popped bubble and more per dropped bubble, with more for bigger drops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score number",
+   "needs": [
+    "match-three-pop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "clear-time-bonus",
+   "group": "scoring",
+   "what": "Clearing a round quickly gives a time bonus.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bonus tally",
+   "needs": [
+    "clear-board-win"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "score-counter",
+   "group": "ui-hud",
+   "what": "A score number on screen rises with points earned.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-speeds-up-danger",
+   "group": "audio-feedback",
+   "what": "The music speeds up as the cluster nears the bottom line.",
+   "input": "",
+   "numbers": {},
+   "feedback": "faster music",
+   "needs": [
+    "ceiling-descent"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "launcher-mascots",
+   "group": "audio-feedback",
+   "what": "Two small mascots work the launcher and cheer or sigh at results.",
+   "input": "",
+   "numbers": {},
+   "feedback": "animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "versus-twin-arenas",
+   "group": "match-rules",
+   "what": "Two arenas side by side start with the same pattern; the first to clear wins.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "clear-board-win"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "versus-send-dropped",
+   "group": "match-rules",
+   "what": "Bubbles dropped in one arena are added to the rival's arena.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bubbles appear on rival side",
+   "needs": [
+    "versus-twin-arenas"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "game-over",
+   "group": "ui-menus",
+   "what": "Losing the last life or failing the run shows a game-over screen with continue or quit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "continue-credits",
+   "group": "ui-menus",
+   "what": "After losing, a continue restarts the round.",
+   "input": "continue button",
+   "numbers": {},
+   "feedback": "countdown",
+   "needs": [
+    "game-over"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "high-score-table",
+   "group": "scoring",
+   "what": "The best scores are kept in a table with initials or names.",
+   "input": "enter name",
+   "numbers": {},
+   "feedback": "table screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-shot-planner",
+   "group": "allies",
+   "what": "The AI picks an angle that makes a match, prefers shots that drop big hanging groups and uses a wall bounce when a direct line is blocked.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "versus-twin-arenas"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-ceiling-priority",
+   "group": "allies",
+   "what": "When the ceiling is close the AI clears the lowest bubbles first.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-shot-planner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-fire-before-idle",
+   "group": "allies",
+   "what": "The AI fires within a second or two so it never idle-fires.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-shot-planner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-mistake-rate-tier",
+   "group": "allies",
+   "what": "AI skill levels are set by how often it picks a poor shot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-shot-planner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "single-screen",
+  "launcher-aim-pointer",
+  "aim-guide-line",
+  "fire-bubble-straight",
+  "wall-bounce-shot",
+  "bubble-stick-snap",
+  "hex-grid-offset-rows",
+  "match-three-pop",
+  "drop-unattached",
+  "next-colour-from-field",
+  "next-bubble-preview",
+  "bubble-colours",
+  "ceiling-descent",
+  "ceiling-warning-shake",
+  "cross-line-lose",
+  "clear-board-win",
+  "idle-auto-fire",
+  "round-preset-pattern",
+  "level-based",
+  "score-pop-and-drop",
+  "clear-time-bonus",
+  "score-counter",
+  "music-speeds-up-danger",
+  "launcher-mascots",
+  "versus-twin-arenas",
+  "versus-send-dropped",
+  "game-over",
+  "continue-credits",
+  "high-score-table",
+  "title-menu",
+  "pause-menu",
+  "bot-shot-planner",
+  "bot-ceiling-priority",
+  "bot-fire-before-idle",
+  "bot-mistake-rate-tier"
+ ],
+ "not_sure": [
+  "Colour count (about 8), shots between ceiling drops, aim angle range and arena width are from memory.",
+  "Round count is 30 in most sources, 32 in one.",
+  "Whether popped bubbles are sent to the rival in two-player play is not confirmed.",
+  "Score values and continue rules are from memory."
+ ]
+}

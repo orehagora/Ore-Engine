@@ -1,0 +1,300 @@
+{
+ "key": "quake",
+ "title": "Episode 1 start map: 4-door hub, key far from heavy door, loops, closets, secret; 3 more episodes of 7-8 levels",
+ "archetype": "loop_keys",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "START HUB",
+   "rect": [
+    0,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LOOP HALL 1",
+   "rect": [
+    12,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SHAFT PIT",
+   "rect": [
+    24,
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "KEY ROOM",
+   "rect": [
+    32,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BRIDGE HALL",
+   "rect": [
+    32,
+    12,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HEAVY DOOR HALL",
+   "rect": [
+    20,
+    12,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "EPISODE END ARENA",
+   "rect": [
+    0,
+    12,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SECRET ROOM",
+   "rect": [
+    12,
+    -6,
+    6,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    12,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    32,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    43,
+    12
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    32,
+    13
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    20,
+    13
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    13,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    5,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    27,
+    6
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "key",
+   "at": [
+    37,
+    6
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    37,
+    18
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    9,
+    20
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    14,
+    -3
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "goal",
+   "at": [
+    11,
+    20
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "optional": [
+  [
+   "r1",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

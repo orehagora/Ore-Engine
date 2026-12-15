@@ -1,0 +1,247 @@
+{
+ "key": "thief_the_dark_project",
+ "title": "First mission: one connected building with floors, locked rooms and 2-4 routes to the goal item, lit and shadowed rooms (12 missions listed)",
+ "archetype": "stealth_site",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "GARDEN START",
+   "rect": [
+    0,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LIT HALL",
+   "rect": [
+    14,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SHADOW ROOM",
+   "rect": [
+    26,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "SEWER ROUTE",
+   "rect": [
+    36,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LOCKED STUDY",
+   "rect": [
+    42,
+    10,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOF ROUTE",
+   "rect": [
+    30,
+    10,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "GOAL VAULT",
+   "rect": [
+    20,
+    10,
+    10,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    14,
+    5
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    26,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    36,
+    5
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    43,
+    10
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    42,
+    15
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    30,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    7,
+    5
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "key",
+   "at": [
+    31,
+    5
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    46,
+    15
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    36,
+    15
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    26,
+    16
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ]
+}

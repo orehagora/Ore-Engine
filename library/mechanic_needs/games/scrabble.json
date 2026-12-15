@@ -1,0 +1,928 @@
+{
+ "key": "scrabble",
+ "world": "screen or cards",
+ "camera": [
+  "screen"
+ ],
+ "unit": "game",
+ "atoms": [
+  {
+   "id": "word-board-grid",
+   "group": "world",
+   "what": "Play happens on a square grid of cells that letter tiles are placed on, one tile per cell.",
+   "input": "",
+   "numbers": {
+    "size": "15 x 15 cells (ours 13 x 13)"
+   },
+   "feedback": "board drawn with cells",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "board-bonus-cells",
+   "group": "level-pieces",
+   "what": "Some cells carry a bonus that multiplies the value of a letter or a whole word placed on them.",
+   "input": "",
+   "numbers": {
+    "kinds": "double letter, triple letter, double word, triple word"
+   },
+   "feedback": "coloured cells with a label",
+   "needs": [
+    "word-board-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tile-bag-draw",
+   "group": "economy",
+   "what": "Tiles are drawn at random from a hidden bag with a fixed count of each letter.",
+   "input": "",
+   "numbers": {
+    "tiles": "100 (ours 90)"
+   },
+   "feedback": "bag count shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tile-letter-values",
+   "group": "scoring",
+   "what": "Each letter tile has a point value, rarer letters worth more.",
+   "input": "",
+   "numbers": {
+    "range": "1-10 points"
+   },
+   "feedback": "value printed on the tile",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tile-blank-wild",
+   "group": "cards",
+   "what": "A blank tile stands for any letter chosen when it is played and scores nothing itself.",
+   "input": "choose a letter when placing",
+   "numbers": {
+    "count": "2"
+   },
+   "feedback": "letter picker pops up",
+   "needs": [
+    "tile-bag-draw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tile-rack-hidden",
+   "group": "inventory",
+   "what": "Each player holds a small hidden rack of tiles; only its owner sees them.",
+   "input": "",
+   "numbers": {
+    "size": "7 tiles (ours 6)"
+   },
+   "feedback": "rack row at the bottom",
+   "needs": [
+    "tile-bag-draw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tile-rack-refill",
+   "group": "cards",
+   "what": "After a play the player draws from the bag until the rack is full again.",
+   "input": "",
+   "numbers": {},
+   "feedback": "new tiles slide into the rack",
+   "needs": [
+    "tile-rack-hidden"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "tile-rack-reorder",
+   "group": "ui-hud",
+   "what": "The player can rearrange or shuffle tiles on the rack to look for words.",
+   "input": "drag or shuffle button",
+   "numbers": {},
+   "feedback": "tiles move on the rack",
+   "needs": [
+    "tile-rack-hidden"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "turn-order-fixed",
+   "group": "match-rules",
+   "what": "Players take turns in a fixed order, one play per turn.",
+   "input": "",
+   "numbers": {
+    "players": "2-4"
+   },
+   "feedback": "turn marker on the player",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "first-player-draw",
+   "group": "match-rules",
+   "what": "Each player draws a tile and the one nearest the start of the alphabet goes first.",
+   "input": "",
+   "numbers": {},
+   "feedback": "drawn tiles shown",
+   "needs": [
+    "turn-order-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "word-first-play-centre",
+   "group": "puzzles",
+   "what": "The first play must cover the centre cell and use at least two tiles.",
+   "input": "",
+   "numbers": {
+    "min tiles": "2"
+   },
+   "feedback": "centre cell marked",
+   "needs": [
+    "word-board-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "word-place-line-touching",
+   "group": "puzzles",
+   "what": "New tiles in a turn must lie in one row or column with no gaps and touch a tile already on the board.",
+   "input": "drag tiles to cells",
+   "numbers": {},
+   "feedback": "illegal placement refused",
+   "needs": [
+    "word-board-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "word-cross-words",
+   "group": "puzzles",
+   "what": "Every word formed by the new tiles, across and down, must be valid and is scored.",
+   "input": "",
+   "numbers": {},
+   "feedback": "each new word highlighted",
+   "needs": [
+    "word-place-line-touching"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "word-dictionary-check",
+   "group": "puzzles",
+   "what": "Only words in the chosen word list are accepted; length 2 to the board width.",
+   "input": "submit play",
+   "numbers": {
+    "min length": "2 letters"
+   },
+   "feedback": "invalid play rejected with a message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drag-tile-to-cell",
+   "group": "interaction",
+   "what": "The mouse drags a tile from the rack onto a board cell and back.",
+   "input": "mouse drag",
+   "numbers": {},
+   "feedback": "tile follows the cursor, snaps to cell",
+   "needs": [
+    "word-board-grid",
+    "tile-rack-hidden"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "click-to-move",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-submit-play",
+   "group": "interaction",
+   "what": "A play button commits the placed tiles and ends the turn.",
+   "input": "play button",
+   "numbers": {},
+   "feedback": "score popup",
+   "needs": [
+    "word-dictionary-check"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "turn-recall-tiles",
+   "group": "interaction",
+   "what": "Tiles placed this turn but not committed can be pulled back to the rack.",
+   "input": "recall button",
+   "numbers": {},
+   "feedback": "tiles fly back",
+   "needs": [
+    "drag-tile-to-cell"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "turn-pass",
+   "group": "match-rules",
+   "what": "A player may pass and score nothing this turn.",
+   "input": "pass button",
+   "numbers": {},
+   "feedback": "pass message",
+   "needs": [
+    "turn-order-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "tile-exchange",
+   "group": "cards",
+   "what": "A player may swap any tiles back into the bag for new ones instead of playing, only while the bag holds enough.",
+   "input": "exchange button, pick tiles",
+   "numbers": {
+    "min bag": "7 tiles"
+   },
+   "feedback": "tiles swap",
+   "needs": [
+    "tile-bag-draw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-letter-sum",
+   "group": "scoring",
+   "what": "A word scores the sum of its tile values.",
+   "input": "",
+   "numbers": {},
+   "feedback": "points popup",
+   "needs": [
+    "tile-letter-values"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-letter-premium",
+   "group": "scoring",
+   "what": "A letter bonus cell doubles or triples that tile before word bonuses apply.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "board-bonus-cells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-word-premium",
+   "group": "scoring",
+   "what": "A word bonus cell doubles or triples the whole word; two in one word multiply together.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "board-bonus-cells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-cell-once",
+   "group": "scoring",
+   "what": "A bonus cell counts only on the turn a tile is first placed on it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bonus label gone after use",
+   "needs": [
+    "board-bonus-cells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "score-all-rack-bonus",
+   "group": "scoring",
+   "what": "Playing every tile on the rack in one turn adds a flat bonus.",
+   "input": "",
+   "numbers": {
+    "bonus": "50 points (ours 30)"
+   },
+   "feedback": "big bonus popup",
+   "needs": [
+    "tile-rack-hidden"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-table-players",
+   "group": "ui-hud",
+   "what": "A score list shows every player's running total and whose turn it is.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score column per player",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "challenge-play",
+   "group": "match-rules",
+   "what": "A player may challenge the last play; if it is not a word it is removed and that player loses the turn.",
+   "input": "challenge button",
+   "numbers": {},
+   "feedback": "play removed or penalty shown",
+   "needs": [
+    "word-dictionary-check"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "challenge-penalty-variant",
+   "group": "match-rules",
+   "what": "The rules for a failed challenge can be set: none, point loss, or the challenger loses a turn.",
+   "input": "setting",
+   "numbers": {
+    "penalty": "0 to 10 points or lose turn"
+   },
+   "feedback": "",
+   "needs": [
+    "challenge-play"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "end-rack-empty-bag-empty",
+   "group": "match-rules",
+   "what": "The game ends when the bag is empty and one player has used every tile.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game end screen",
+   "needs": [
+    "tile-bag-draw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "end-scoreless-turns",
+   "group": "match-rules",
+   "what": "The game also ends after a run of turns in which nobody scores.",
+   "input": "",
+   "numbers": {
+    "turns": "6"
+   },
+   "feedback": "",
+   "needs": [
+    "turn-pass"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "end-leftover-adjust",
+   "group": "scoring",
+   "what": "At the end each player loses the value of tiles left on their rack; the player who went out gains the sum of the others'.",
+   "input": "",
+   "numbers": {},
+   "feedback": "final adjustment shown",
+   "needs": [
+    "end-rack-empty-bag-empty"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "match-winner-screen",
+   "group": "ui-menus",
+   "what": "The highest total wins; equal totals draw.",
+   "input": "",
+   "numbers": {},
+   "feedback": "winner shown with totals",
+   "needs": [
+    "end-leftover-adjust"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "game-clock-overtime",
+   "group": "time",
+   "what": "An optional per-player clock; going over costs points per minute and far over ends the game.",
+   "input": "",
+   "numbers": {
+    "game": "50-60 minutes",
+    "penalty": "10 points per minute",
+    "limit": "10 minutes over"
+   },
+   "feedback": "clock per player",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hint-best-move",
+   "group": "ui-hud",
+   "what": "A hint shows the best play the bot can find for the human's rack.",
+   "input": "hint button",
+   "numbers": {},
+   "feedback": "suggested tiles placed faintly",
+   "needs": [
+    "bot-word-move-generator"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "word-lookup-tool",
+   "group": "ui-hud",
+   "what": "The player can type a word to check if it is in the word list.",
+   "input": "type a word",
+   "numbers": {},
+   "feedback": "valid or not",
+   "needs": [
+    "word-dictionary-check"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "bot-word-move-generator",
+   "group": "enemies",
+   "what": "The computer player finds every legal placement across and down from cells next to existing tiles, checks cross words and scores each.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "word-dictionary-check",
+    "word-cross-words"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-skill-tiers",
+   "group": "enemies",
+   "what": "Computer players come at strength levels from weak random plays to near-best plays.",
+   "input": "pick opponent level",
+   "numbers": {
+    "levels": "4"
+   },
+   "feedback": "level name on the seat",
+   "needs": [
+    "bot-word-move-generator"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-word-easy-capped",
+   "group": "enemies",
+   "what": "The weakest bot picks at random among plays under a low score cap from a small common word list and sometimes passes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-skill-tiers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-word-top-random",
+   "group": "enemies",
+   "what": "A middle bot picks at random among its few best scoring plays.",
+   "input": "",
+   "numbers": {
+    "top": "5 plays"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-skill-tiers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-rack-leave-value",
+   "group": "enemies",
+   "what": "A strong bot scores plays by points plus how good the tiles it keeps are, and avoids opening big bonus cells for the next player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-skill-tiers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-tile-tracking",
+   "group": "enemies",
+   "what": "Strong bots count unseen tiles to guess what is in the bag and in the human's rack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-skill-tiers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-lookahead-simulate",
+   "group": "enemies",
+   "what": "The strongest bot simulates several turns ahead with sampled opponent racks and solves the last turns exactly once the bag is empty.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-tile-tracking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-exchange-decision",
+   "group": "enemies",
+   "what": "A bot exchanges tiles when its best play is too weak and the bag allows it, else passes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tile-exchange"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-challenge-decision",
+   "group": "enemies",
+   "what": "A bot challenges a human play with a chance that rises with how unusual the word is.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "challenge-play"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "bot-think-delay",
+   "group": "enemies",
+   "what": "A bot waits a short human-like time before playing, longer at higher levels.",
+   "input": "",
+   "numbers": {
+    "delay": "1-5 s"
+   },
+   "feedback": "thinking marker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "seats-ai-fill",
+   "group": "match-rules",
+   "what": "Every seat other than the human is a computer player.",
+   "input": "",
+   "numbers": {
+    "seats": "1-3 bots"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-skill-tiers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-select-menu",
+   "group": "ui-menus",
+   "what": "A menu sets player count, opponent levels, word list, clock and hints before the game.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "A game in progress can be saved and continued later.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A pause menu resumes, saves or quits the game.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Achievement goals such as big single-turn scores, all-rack plays and wins against strong bots.",
+   "input": "",
+   "numbers": {
+    "count": "20"
+   },
+   "feedback": "unlock banner",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "sfx-action-cues",
+   "group": "audio-feedback",
+   "what": "Sounds for placing a tile, a valid play, a rejected play and the end.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "word-board-grid",
+  "board-bonus-cells",
+  "tile-bag-draw",
+  "tile-letter-values",
+  "tile-blank-wild",
+  "tile-rack-hidden",
+  "tile-rack-refill",
+  "tile-rack-reorder",
+  "turn-order-fixed",
+  "first-player-draw",
+  "word-first-play-centre",
+  "word-place-line-touching",
+  "word-cross-words",
+  "word-dictionary-check",
+  "drag-tile-to-cell",
+  "turn-submit-play",
+  "turn-recall-tiles",
+  "turn-pass",
+  "tile-exchange",
+  "score-letter-sum",
+  "score-letter-premium",
+  "score-word-premium",
+  "bonus-cell-once",
+  "score-all-rack-bonus",
+  "score-table-players",
+  "challenge-play",
+  "challenge-penalty-variant",
+  "end-rack-empty-bag-empty",
+  "end-scoreless-turns",
+  "end-leftover-adjust",
+  "match-winner-screen",
+  "bot-word-move-generator",
+  "bot-skill-tiers",
+  "bot-word-easy-capped",
+  "bot-word-top-random",
+  "bot-rack-leave-value",
+  "bot-tile-tracking",
+  "bot-lookahead-simulate",
+  "bot-exchange-decision",
+  "bot-challenge-decision",
+  "bot-think-delay",
+  "seats-ai-fill",
+  "mode-select-menu",
+  "pause-menu",
+  "sfx-action-cues"
+ ],
+ "not_sure": [
+  "Does a computer version force a word check on every play, or keep a challenge option?",
+  "Can 2D text at 276 x 191 show a full board of readable letters?",
+  "Is a clock offered in casual play or only in tournament mode?"
+ ]
+}

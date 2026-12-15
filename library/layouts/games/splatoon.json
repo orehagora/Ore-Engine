@@ -1,0 +1,167 @@
+{
+ "key": "splatoon",
+ "title": "One stage 60-90 m: two spawn points, narrow lanes, high spot, paintable walls; 15 more stages",
+ "archetype": "team_arena",
+ "grid": 2,
+ "speed": 5.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "SPAWN A",
+   "rect": [
+    0,
+    0,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LANE NORTH",
+   "rect": [
+    10,
+    0,
+    20,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "CENTRE HIGH SPOT",
+   "rect": [
+    30,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LANE SOUTH",
+   "rect": [
+    30,
+    14,
+    20,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "SPAWN B",
+   "rect": [
+    20,
+    14,
+    10,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    10,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    30,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    43,
+    14
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    30,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    4,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    4,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    36,
+    7
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    24,
+    20
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    26,
+    20
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [],
+ "notes": []
+}

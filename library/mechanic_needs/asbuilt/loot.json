@@ -1,0 +1,161 @@
+{
+ "file": "engine/game/loot.cpp",
+ "lines": 236,
+ "summary": "loot_rarity_generator (walking sim only): seeded drop tables roll rarity, base, affixes and level into ordinary pack items with gear feeds; creature deaths drop them, chests and a Ui verb give them, the auto-player picks up, hunts and wears the best; roguelike treasure-room offers.",
+ "atoms": [
+  {
+   "id": "loot-drops",
+   "what": "A table (by creature kind, else \"any\") rolls \"rolls\" times at \"chance\" an item of a level in its band (plus the character's level - 1 when follow_level), and money in [lo, hi] at money_chance.",
+   "record_keys": ["loot", "loot.tables", "loot.tables.<t>.chance", "loot.tables.<t>.rolls", "loot.tables.<t>.level", "loot.tables.<t>.money", "loot.tables.<t>.money_chance", "loot.follow_level", "loot.seed", "seed"],
+   "data_files": ["game/loot.json"],
+   "functions": ["Loot::load", "Loot::table", "Loot::roll"],
+   "hooks": {"build": "game.cpp load_record: Loot::load after Extras::load (after Pack::load and CharBuild::load)", "step": "creatures.cpp:871 a creature's death drops g.loot->roll(c.name) on the floor"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game.pack (creates an empty 12-slot one if absent)", "Game.cb->life(g).level()"],
+   "bot": "see bot-loot",
+   "checked_by": ["loot_checks.cpp: loot: a record without \"loot\" has none, no pack is made, a boar drops only its own", "loot_checks.cpp: loot: a boar leaves its own and a rolled item; walked over it is in the pack"],
+   "hard_coded": ["empty pack of 12 slots"]
+  },
+  {
+   "id": "loot-rarity",
+   "what": "A rarity is picked by weight (table \"weights\" override) among those whose \"level\" the item reaches; it names, colours (with lighter/darker shades), multiplies feeds by \"power\" and sets the affix count.",
+   "record_keys": ["loot.rarities", "loot.rarities[].id", "loot.rarities[].called", "loot.rarities[].weight", "loot.rarities[].affixes", "loot.rarities[].power", "loot.rarities[].colour", "loot.rarities[].level", "loot.tables.<t>.weights"],
+   "data_files": ["game/loot.json"],
+   "functions": ["Loot::roll_item", "pick", "shade"],
+   "hooks": {"events": "loot (rarity id) when picked up"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Loot.rng (GodotRng)"],
+   "bot": "none",
+   "checked_by": ["loot_checks.cpp: loot: seed 4 rolls the same 30 items twice, seed 5 others"],
+   "hard_coded": ["default colour #b8b8b0", "shades 1.5/0.6/0.4"]
+  },
+  {
+   "id": "loot-affixes",
+   "what": "Distinct affixes fitting the base's slot and the item level are drawn by weight; each adds its feeds and its word before or after the base name.",
+   "record_keys": ["loot.affixes", "loot.affixes.<id>.called", "loot.affixes.<id>.at", "loot.affixes.<id>.feeds", "loot.affixes.<id>.slots", "loot.affixes.<id>.level", "loot.affixes.<id>.weight"],
+   "data_files": ["game/loot.json"],
+   "functions": ["Loot::roll_item"],
+   "hooks": {},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": ["loot_checks.cpp: loot: a boar leaves its own and a rolled item (\"name\", tinted)"],
+   "hard_coded": []
+  },
+  {
+   "id": "loot-item-level-scaling",
+   "what": "An item's level band picks bases (\"level\" [lo, hi]); feeds and price grow by power x (1 + per_level x (level - 1)), price +50% per affix, sell a third.",
+   "record_keys": ["loot.per_level", "loot.bases", "loot.bases.<id>.called", "loot.bases.<id>.shape", "loot.bases.<id>.slot", "loot.bases.<id>.feeds", "loot.bases.<id>.price", "loot.bases.<id>.level", "loot.tables.<t>.bases"],
+   "data_files": ["game/loot.json"],
+   "functions": ["Loot::roll_item", "in_band"],
+   "hooks": {},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": ["health feeds rounded to whole numbers, others to 0.01", "price default 5"]
+  },
+  {
+   "id": "loot-as-pack-gear",
+   "what": "A rolled item is a pack item \"<base>#<n>\" (stack 1) with gear {slot, feeds} worn through the character build and a \"loot\" block {base, rarity, level, affixes, score}.",
+   "record_keys": ["pack", "character"],
+   "data_files": [],
+   "functions": ["Loot::roll_item", "Loot::score", "worth"],
+   "hooks": {},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game.pack->items (writes)", "CharBuild gear"],
+   "bot": "none",
+   "checked_by": ["loot_checks.cpp: loot: worn its damage ... (the boar check)"],
+   "hard_coded": ["score: damage/speed +1, taken -1, health x0.05"]
+  },
+  {
+   "id": "loot-floor-pickup",
+   "what": "A rolled item or money dropped in the arena goes into the pack when walked over (BAG FULL if not), popping its name in its rarity colour; floor drops are tinted by rarity.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Loot::picked", "Loot::tint"],
+   "hooks": {"step": "combat.cpp:264 the arena's drop pickup asks g.loot->picked", "draw": "combat.cpp:370 drop tint", "events": "got <item>, loot <rarity>"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Pack.add", "Ui::pop", "Arena drops"],
+   "bot": "walks to it",
+   "checked_by": ["loot_checks.cpp: loot: a boar leaves its own and a rolled item; walked over it is in the pack"],
+   "hard_coded": ["money tint #ffd040"]
+  },
+  {
+   "id": "loot-containers",
+   "what": "A pack pickup {\"loot\": table} (a chest) and the Ui verb \"loot <table>\" roll straight into the pack.",
+   "record_keys": ["pack pickups[].loot"],
+   "data_files": [],
+   "functions": ["Loot::give"],
+   "hooks": {"step": "pack.cpp:183 calls g.loot->give", "build": "static Ui::verb(\"loot\") with an achievement hint 3 for /ev/loot"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Pack"],
+   "bot": "Ui verb scored for /ev/loot aims",
+   "checked_by": ["loot_checks.cpp: loot: a chest gives its table's 2 items and 5 G into the pack; the ui action \"loot chest\" 2 more"],
+   "hard_coded": []
+  },
+  {
+   "id": "bot-loot",
+   "what": "When the arena is quiet the auto-player walks to rolled loot or money within 20 m (3 m height); for a /ev/loot aim it hunts the nearest untamed creature with a table within 60 m; while playing it wears the best-scoring carried item per slot.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Loot::bot", "Loot::tick"],
+   "hooks": {"bot": "game.cpp steer chain: if (ai && !cursor && loot) want = loot->bot(*this, want) after stalker, before squad", "step": "game.cpp physics: if (loot && !pause_on) loot->tick (after Quest::tick)", "plan": "game.cpp plan(): how = loot->doing after arena->doing"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Arena.drops, doing, life.dead, mobs.live", "CharBuild.gear, equip", "Ach::aim"],
+   "bot": "picks up, hunts, equips",
+   "checked_by": ["loot_checks.cpp: hunt the ... (auto-player check)"],
+   "hard_coded": ["pickup search 20 m, 3 m height", "hunt search 60 m"]
+  },
+  {
+   "id": "loot-run-offers",
+   "what": "In a roguelike run with run.loot_offers, a treasure room offers \"choose\" (3) items rolled at the floor's level from that table.",
+   "record_keys": ["run.loot_offers", "run.choose"],
+   "data_files": [],
+   "functions": ["run_offers"],
+   "hooks": {"build": "static Run::rewarder registration"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game.run->cfg, now"],
+   "bot": "none here",
+   "checked_by": [],
+   "hard_coded": []
+  },
+  {
+   "id": "loot-save",
+   "what": "The rng state, the item counter and every rolled item's entry are kept across a live rebuild and in a Progress slot, and put back into the pack's items.",
+   "record_keys": ["saves"],
+   "data_files": [],
+   "functions": ["Loot::save", "Loot::restore"],
+   "hooks": {"save": "game.cpp save()/load() \"loot\"; Progress::part(\"loot\")"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Pack.items"],
+   "bot": "none",
+   "checked_by": ["loot_checks.cpp: loot: a live rebuild keeps the rolled item and the roll after it"],
+   "hard_coded": []
+  },
+  {
+   "id": "loot-achievements",
+   "what": "Records with \"loot\" gain loot.json's (or the record's) achievements; /ev/loot/<rarity> counts.",
+   "record_keys": ["loot.achievements"],
+   "data_files": ["game/loot.json"],
+   "functions": ["Loot::achievements"],
+   "hooks": {"events": "achievements.cpp:43 Ach::list"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "aims via Ach::aim",
+   "checked_by": [],
+   "hard_coded": []
+  }
+ ],
+ "overlaps": [
+  {"with": "combat.cpp", "what": "floor drops are the arena's (its own drop list, pickup and drawing); loot only answers picked/tint and makes combat skip its own pickup of loot items: two pickup rules on one drop list"},
+  {"with": "pack.cpp", "what": "Loot::load makes a Pack when there is none, a second place that builds a pack"},
+  {"with": "physics.cpp", "what": "physics' bot yields when loot->doing is set (physics.cpp:572): bots coordinate by reading each other's doing strings"},
+  {"with": "game.cpp", "what": "loot's bot sits in the steer chain between stalker and squad; its order decides who wins want"}
+ ],
+ "coupling": [
+  "assumes Arena (combat) for drops and the bot; CharBuild for wearing gear and level follow; Run for offers",
+  "creatures.cpp calls g.loot->roll on every death when loot exists"
+ ],
+ "notes": "One GodotRng for every roll (seed from loot.seed or the record's seed): the order of rolls (deaths, chests, offers) decides the items, and the rng state is saved for parity across rebuilds. Not in the block sandbox."
+}

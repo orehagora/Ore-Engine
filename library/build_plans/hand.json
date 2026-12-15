@@ -1,0 +1,77 @@
+{
+ "_about": "Hand corrections to tools/build_plan.py output, one entry per game stem, kept by hand. Keys: checked (who and when), note (shown at the top of the plan), kind, mode, unit, places (kinds of place in unit 1), drop_bases / add_bases (base tags), drop_mechs (catalogue ids the word match added wrongly).",
+ "doom": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "unit": "map",
+  "places": ["sci-fi base"],
+  "note": "The first map is the moon research base (section 3 names it first); the hell setting is a later set, so the lava kit waits for unit 2 or 3. The breakdown's section 8 says the block sandbox, written before the walking sim had combat; the owner chose fixed levels in the walking view, first person, for trial 1, a cold start from nothing (branch `wip-doom-other-session` is not used), released only at 80. The trial's brief, with the needs table, must_complete, expect block and kit gap: `engine/judging/trials/doom_1/BRIEF.md`. No game record and no sheets yet: the four pictures are the first wait (prompts in `library/pregen/PROMPTS_FOR_CHATGPT.md`, section Trial 1: doom)."
+ },
+ "slay_the_spire": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "note": "Already built as the card game Deepwell (`engine/game/deckrun.*`, record `slay the spire`); the bases below are the breakdown's tags and most are already turned on by that record, so the shared items are proofs by the auto-player, not new code. Unit 1 is act 1 ending in its boss. The act map is generated from rules (7 x 15 grid, fixed rows), so step 3 (trace) means checking the generator against section 4's rules, not tracing a picture."
+ },
+ "valorant": {
+  "checked": "yes, planning agents, 30 Nov 2026",
+  "note": "Already built as the tactical shooter Ember Court (`engine/game/tactical.*`, record `valorant`). Places now come from the deepened unit table: the breakdown's unit 1 is the original's city-street map with two sites (the training range is unit 0). OUR maps for this game are different: a brickworks yard and a frozen pier, both built from the arena kit's existing level pieces, so the city street kit listed below is the original's place, not a gap in our build. Unit 1 is one map played as a short match. The slots without a model in section 5 are mostly agents and bots, which use people bodies (`h_*`), so the model count is overstated. 'valorant with toys' is a look change on this record; 'Minecraft in valorant' needs the match shell in the block sandbox (HANDOFF), listed under minecraft."
+ },
+ "minecraft": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "drop_bases": ["side_view_mode"],
+  "note": "Already built as the block sandbox (stage 4b). The side-view base tag is a tagging mistake (dropped here). The unit is the spawn rule: a new random seed searched for a start that meets it (levels.md). Most bases are 'checked here' because the sandbox has its own copies; the block sandbox's step returns early before most walking-sim mechanics, so each port is real work (PLAN_FAST_GAMES audit). For the combined prompt 'Minecraft in valorant' add the match shell, guns and the shooter bot brain in the block sandbox: three more ORDER items, not counted here."
+ },
+ "ratchet_and_clank": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "unit": "planet",
+  "places": ["shore and water", "rock and cliffs"],
+  "note": "Unit 1 is the island level built on 30 Nov 2026 (traced layout and `ratchet_and_clank.v2.json` exist, merged at 1977a75a; its look scored about 55). The word search named a sci-fi base; the built first planet is an island of rock, cliffs and water, so its kits are rock and cliffs (terrain 76, not passed) and shore. The picture queue still lists this title's four sheets as TODO although an island build sheet was used: check which sheets that level was traced from. The auto-player time in that level was a third of its build time (PLAN_FAST_GAMES gap 5)."
+ },
+ "her_story": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "note": "A screen game: a desktop with a clip search. The two own mechanics (keyword index, clip viewer) are the whole game, so it is cheap in shared work but not cheap overall (guess 12 hours of its own). The clips need filmed or drawn footage of an original speaker: an art job with no kit."
+ },
+ "baba_is_you": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "drop_mechs": ["hiding"],
+  "note": "The word-rule parser is the game; the grid board base only gives the board. Most of section 5's rows are word tiles and object sprites, drawn flat, not 3D models. Unit 1 is the first level of the first map."
+ },
+ "bejeweled": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "note": "Close to the grid board base; own work is the hint scan and the timed bar. Its achievements need new kinds (match, cascade); add them to titles.json kinds when built. Unit 1 is one board to the first level bar."
+ },
+ "dr_mario": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "drop_mechs": ["lock-on", "zero-gravity"],
+  "note": "The word match added lock-on and zero-gravity; both are wrong (dropped). Versus is against an AI only (owner rule: the second player is always AI). Unit 1 is level 0 to its clear; the versus achievements belong to a later unit."
+ },
+ "tetris": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "drop_mechs": ["zero-gravity", "slide"],
+  "note": "`falling-blocks` is already checked in the screen mode. The word match added zero-gravity and slide (dropped). Unit 1 is one A-type run to level 1 or a B-type round of 25 rows."
+ },
+ "wordle": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "note": "A screen game with one daily board. Our own word list is needed (the original's answer list is not ours to copy). Unit 1 is one puzzle."
+ },
+ "mario_party": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "note": "The board graph and the minigame runner are its own work and are most of the game; 15 minigame kinds are each a small game, so the real cost is far above its shared items (guess 40+ hours). Other seats are AI only (owner rule). Unit 1 is one board of a set number of turns."
+ },
+ "rogue": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "mode": "top-down",
+  "note": "Levels are generated each run (kind: generated levels; the unit is a generated dungeon level, grouped by depth in the unit table). Section 8's base line runs it on the walking sim's generated-runs base (`run`) with the `top_down` camera, so the mode is set to top-down by hand (the base tags do not name top_down_mode)."
+ },
+ "persona_5": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "kind": "fixed chain",
+  "note": "The palaces are hand-designed fixed levels; only the side dungeon (Mementos) is generated, so the generated-levels rule is overridden: a fixed chain."
+ },
+ "the_little_prince_among_the_stars": {
+  "checked": "yes, planning agent, 30 Nov 2026",
+  "kind": "fixed chain",
+  "mode": "fixed level",
+  "unit": "planet",
+  "places": ["space"],
+  "note": "Archetype node_map made it a screen game; the deepened unit table walks a tiny planet in outer space, planet by planet, so it is a fixed chain of small planets in the walking sim (fixed level). The breakdown is marked INSUFFICIENT INFORMATION: planet count, controls and goals are not public."
+ }
+}

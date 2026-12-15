@@ -1,0 +1,628 @@
+{
+ "key": "space_invaders",
+ "world": "screen or cards",
+ "camera": [
+  "fixed",
+  "screen"
+ ],
+ "unit": "wave",
+ "atoms": [
+  {
+   "id": "screen-single",
+   "group": "camera",
+   "what": "One fixed portrait screen.",
+   "input": "",
+   "numbers": {
+    "screen": "224 x 256 px (memory)"
+   },
+   "feedback": "the whole play area on one screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-one-axis",
+   "group": "movement",
+   "what": "The cannon moves left and right only, stopping at fixed limits near the walls.",
+   "input": "left and right",
+   "numbers": {
+    "speed": "1 px per update"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooting",
+   "group": "combat-ranged",
+   "what": "Pressing fire launches a shot from the weapon.",
+   "input": "press fire",
+   "numbers": {
+    "shot_speed": "4 px per update"
+   },
+   "feedback": "muzzle flash, shot sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shot-limit-on-screen",
+   "group": "combat-ranged",
+   "what": "Only one player shot at a time.",
+   "input": "",
+   "numbers": {
+    "max": "1"
+   },
+   "feedback": "",
+   "needs": [
+    "projectiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fire-needs-release",
+   "group": "combat-ranged",
+   "what": "Each shot needs a fresh press; holding fire does nothing more.",
+   "input": "release and press again",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "projectiles",
+   "group": "combat-ranged",
+   "what": "Shots travel through the air as objects that can be dodged.",
+   "input": "",
+   "numbers": {},
+   "feedback": "visible bolt flies",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "projectiles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "formation-march",
+   "group": "enemies",
+   "what": "Enemies move as one block of rows and columns, stepping sideways together.",
+   "input": "",
+   "numbers": {
+    "rows": "5",
+    "columns": "11",
+    "moved": "one member per frame"
+   },
+   "feedback": "rack steps in time",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "formation-edge-drop",
+   "group": "enemies",
+   "what": "When any member reaches a side edge, the whole block reverses and drops down a step.",
+   "input": "",
+   "numbers": {
+    "drop": "8 px"
+   },
+   "feedback": "rack drops a step",
+   "needs": [
+    "formation-march"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "formation-speed-by-count",
+   "group": "enemies",
+   "what": "The fewer members are left, the faster the block moves.",
+   "input": "",
+   "numbers": {
+    "last_one_step": "3 px one way, 2 px the other"
+   },
+   "feedback": "march speeds up",
+   "needs": [
+    "formation-march"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-front-shooter-only",
+   "group": "enemies",
+   "what": "Only the lowest living member of each column may shoot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "formation-march"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ranged-shooter",
+   "group": "enemies",
+   "what": "Three shot kinds; one alien shot handled per refresh.",
+   "input": "",
+   "numbers": {
+    "fall_speed": "4 px per step, 5 with 8 or fewer left"
+   },
+   "feedback": "muzzle flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-aim-over-player-column",
+   "group": "enemies",
+   "what": "Some enemy shots are dropped from the column directly above the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-fire-rate-by-score",
+   "group": "enemies",
+   "what": "Enemies fire more often as the player's score climbs.",
+   "input": "",
+   "numbers": {
+    "score_bands": "0-299, 300-1099, 1100-3099, 3100+"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shield-bunkers-erode",
+   "group": "level-pieces",
+   "what": "Cover blocks lose a chunk wherever any shot hits them, from either side, and wear away when enemies touch them.",
+   "input": "",
+   "numbers": {
+    "count": "4"
+   },
+   "feedback": "chunks bitten out",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cover",
+   "group": "combat-ranged",
+   "what": "The avatar snaps to cover behind walls and is shielded from fire.",
+   "input": "press cover near a wall",
+   "numbers": {},
+   "feedback": "snap to wall",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-flyer-crossing",
+   "group": "enemies",
+   "what": "A bonus target crosses the top of the screen now and then for extra points from a fixed table.",
+   "input": "shoot it",
+   "numbers": {
+    "points": "50, 100, 150 or 300",
+    "only_with": "8+ aliens left",
+    "timer": "600 loops"
+   },
+   "feedback": "points shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score",
+   "group": "scoring",
+   "what": "Actions add points to a score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-points-per-enemy-kind",
+   "group": "scoring",
+   "what": "Each enemy kind is worth a set number of points.",
+   "input": "defeat an enemy",
+   "numbers": {
+    "bottom_rows": "10",
+    "middle_rows": "20",
+    "top_row": "30"
+   },
+   "feedback": "points pop",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-counter",
+   "group": "ui-hud",
+   "what": "The score is shown on screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score on screen",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-stats",
+   "group": "scoring",
+   "what": "Kept until power off.",
+   "input": "",
+   "numbers": {},
+   "feedback": "high score shown",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "high-score-stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "one-hit-death",
+   "group": "health",
+   "what": "Any hit kills the avatar at once.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "one-hit-death",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives",
+   "group": "progression",
+   "what": "The player has a count of tries; each death uses one.",
+   "input": "",
+   "numbers": {
+    "start": "3 (3 to 6 by setting)"
+   },
+   "feedback": "lives counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "extra-life-at-score",
+   "group": "progression",
+   "what": "A set score earns an extra life.",
+   "input": "reach a score",
+   "numbers": {
+    "score": "1500 (1000 by setting)"
+   },
+   "feedback": "jingle, counter up",
+   "needs": [
+    "lives",
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives-counter-hud",
+   "group": "ui-hud",
+   "what": "Ship icons along the bottom.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icon and number",
+   "needs": [
+    "lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "invasion-line-loss",
+   "group": "match-rules",
+   "what": "If the enemy block reaches the player's row the game ends at once, whatever lives are left.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over",
+   "needs": [
+    "formation-march"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "game-over",
+   "group": "progression",
+   "what": "The run ends when the last life is gone or a fail condition hits.",
+   "input": "lose the last life or fail",
+   "numbers": {},
+   "feedback": "game over screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-waves",
+   "group": "enemies",
+   "what": "Endless waves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wave number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wave-start-lower",
+   "group": "progression",
+   "what": "Each new wave starts lower on the screen, on a repeating cycle.",
+   "input": "clear a wave",
+   "numbers": {
+    "cycle": "8 steps"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-waves"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hot-seat",
+   "group": "match-rules",
+   "what": "Two players take turns on one machine; a turn ends when a life is lost.",
+   "input": "",
+   "numbers": {
+    "players": "2"
+   },
+   "feedback": "player 2 up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hot-seat",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty",
+   "group": "ui-menus",
+   "what": "Operator switches set lives and extra-life score.",
+   "input": "choose at start",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-tempo-with-threat",
+   "group": "audio-feedback",
+   "what": "A four-note bass loop quickens with the march.",
+   "input": "",
+   "numbers": {
+    "notes": "4"
+   },
+   "feedback": "beat quickens",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-feedback",
+   "group": "audio-feedback",
+   "what": "Shot, hit, explosion and bonus-flyer sounds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash, sound, hit-stop",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hit-feedback",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen with start and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "no-save-arcade",
+   "group": "save",
+   "what": "Nothing is saved between sessions except perhaps a high score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "screen-single",
+  "move-one-axis",
+  "shooting",
+  "shot-limit-on-screen",
+  "fire-needs-release",
+  "projectiles",
+  "formation-march",
+  "formation-edge-drop",
+  "formation-speed-by-count",
+  "enemy-front-shooter-only",
+  "enemy-ranged-shooter",
+  "enemy-aim-over-player-column",
+  "enemy-fire-rate-by-score",
+  "shield-bunkers-erode",
+  "cover",
+  "bonus-flyer-crossing",
+  "score",
+  "score-points-per-enemy-kind",
+  "score-counter",
+  "high-score-stats",
+  "one-hit-death",
+  "lives",
+  "extra-life-at-score",
+  "lives-counter-hud",
+  "invasion-line-loss",
+  "game-over",
+  "enemy-waves",
+  "wave-start-lower",
+  "hot-seat",
+  "difficulty",
+  "music-tempo-with-threat",
+  "hit-feedback",
+  "title-menu",
+  "no-save-arcade"
+ ],
+ "not_sure": [
+  "Exact shield erosion rules",
+  "Which columns the two non-aimed shot kinds pick",
+  "Order of the bonus target's points table",
+  "Rack step speed in pixels per second"
+ ]
+}

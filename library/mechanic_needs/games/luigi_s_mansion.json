@@ -1,0 +1,1142 @@
+{
+ "key": "luigi_s_mansion",
+ "world": "fixed levels",
+ "camera": [
+  "third person follow",
+  "fixed"
+ ],
+ "unit": "area",
+ "atoms": [
+  {
+   "id": "cam-room-fixed-follow",
+   "group": "camera",
+   "what": "Each room has a set camera angle that tracks the hero sideways within the room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cam-aim-look",
+   "group": "camera",
+   "what": "While aiming the vacuum the view lets the player point up, down and around.",
+   "input": "right stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "walk-analog-speed",
+   "group": "movement",
+   "what": "Partial stick tilt moves slower, full tilt moves at full speed.",
+   "input": "partial stick tilt",
+   "numbers": {},
+   "feedback": "walk blends to run",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "no-jump",
+   "group": "movement",
+   "what": "The hero cannot jump.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "jump"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "aim-twin-stick",
+   "group": "combat-ranged",
+   "what": "A second stick aims the vacuum and torch while the hero moves with the first.",
+   "input": "right stick",
+   "numbers": {},
+   "feedback": "hero turns to aim",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "torch-toggle",
+   "group": "interaction",
+   "what": "The torch can be switched on and off; on it lights a cone ahead.",
+   "input": "torch button",
+   "numbers": {},
+   "feedback": "light cone",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "torch-stun-ghost",
+   "group": "combat-ranged",
+   "what": "Shining the torch on a ghost in its open moment stuns it and shows its weak heart.",
+   "input": "aim torch",
+   "numbers": {},
+   "feedback": "flash, stunned pose",
+   "needs": [
+    "torch-toggle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vacuum-suction",
+   "group": "combat-ranged",
+   "what": "Holding the vacuum button sucks air ahead, pulling in light things and ghosts in range.",
+   "input": "hold vacuum",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "suction effect, whirr",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vacuum-tug-of-war",
+   "group": "combat-ranged",
+   "what": "A ghost caught in the suction pulls away; holding the stick opposite its pull drains its hit points faster until it is caught.",
+   "input": "stick against pull",
+   "numbers": {},
+   "feedback": "ghost's hit points count down",
+   "needs": [
+    "vacuum-suction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vacuum-dragged",
+   "group": "combat-ranged",
+   "what": "While tugging, the hero is pulled along by the ghost and can hit walls or be attacked by others.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hero slides",
+   "needs": [
+    "vacuum-tug-of-war"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ghost-escape-hp-left",
+   "group": "combat-ranged",
+   "what": "If suction stops early the ghost escapes, keeping the hit points it has left.",
+   "input": "release",
+   "numbers": {},
+   "feedback": "ghost flees",
+   "needs": [
+    "vacuum-tug-of-war"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vacuum-multi-catch",
+   "group": "combat-ranged",
+   "what": "Several ghosts can be caught in one suction at once for a bonus.",
+   "input": "",
+   "numbers": {},
+   "feedback": "combo bonus",
+   "needs": [
+    "vacuum-suction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "vacuum-pull-objects",
+   "group": "interaction",
+   "what": "Suction pulls curtains, tablecloths and light items to reveal what is behind them.",
+   "input": "hold vacuum",
+   "numbers": {},
+   "feedback": "object flaps",
+   "needs": [
+    "vacuum-suction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "search-furniture",
+   "group": "interaction",
+   "what": "Searching furniture can shake out coins, hearts or keys.",
+   "input": "use button",
+   "numbers": {},
+   "feedback": "items pop out",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "element-medal-blow",
+   "group": "weapons",
+   "what": "Collected element medals let the vacuum blow fire, water or ice.",
+   "input": "switch element, fire",
+   "numbers": {
+    "elements": "3"
+   },
+   "feedback": "element stream",
+   "needs": [
+    "vacuum-suction"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "element-light-candles",
+   "group": "puzzles",
+   "what": "Fire blow lights candles; water puts out fire; ice freezes water.",
+   "input": "blow element",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "element-medal-blow"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "element-source-refill",
+   "group": "level-pieces",
+   "what": "Element blowing needs a source of it nearby, such as a fire or water spot, sucked up first.",
+   "input": "suck source",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "element-medal-blow"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "health-points",
+   "group": "health",
+   "what": "The avatar has a pool of health; damage lowers it and at zero the avatar dies.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "health bar or icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-max-100-number",
+   "group": "ui-hud",
+   "what": "The hero's health is a number shown on screen, up to 100.",
+   "input": "",
+   "numbers": {
+    "max": "100"
+   },
+   "feedback": "number",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "heart-pickup-heal",
+   "group": "pickups",
+   "what": "Hearts dropped from things restore health.",
+   "input": "walk over or suck",
+   "numbers": {
+    "amount": "unknown"
+   },
+   "feedback": "number rises",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "coins-scatter-on-hit",
+   "group": "damage",
+   "what": "Getting hurt makes the hero drop coins that must be picked up again.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coins fly out",
+   "needs": [
+    "currency-pickup"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "game-over-screen",
+   "group": "ui-menus",
+   "what": "When the run or the last life ends a game-over screen offers retry or quit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "continue-from-save",
+   "group": "save",
+   "what": "After a game over the player continues from the last save.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dark-room-lit-on-clear",
+   "group": "level-pieces",
+   "what": "A room stays dark until every ghost in it is caught, then it lights up.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lights come on, jingle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "room-clear-chest",
+   "group": "level-pieces",
+   "what": "Clearing a room makes a chest appear with a key, money or an item.",
+   "input": "open chest",
+   "numbers": {},
+   "feedback": "chest falls in",
+   "needs": [
+    "dark-room-lit-on-clear"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "door-open",
+   "group": "level-pieces",
+   "what": "A door opens when the avatar uses or approaches it.",
+   "input": "use or walk into",
+   "numbers": {},
+   "feedback": "door swings, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "door-locked-key",
+   "group": "level-pieces",
+   "what": "A locked door opens only if the player carries its key.",
+   "input": "use door with key",
+   "numbers": {},
+   "feedback": "lock sound, key icon",
+   "needs": [
+    "door-open"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "keys-and-doors",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "key-shows-door",
+   "group": "ui-hud",
+   "what": "A found key's door is shown on the handheld map.",
+   "input": "",
+   "numbers": {},
+   "feedback": "door marked",
+   "needs": [
+    "door-locked-key"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "handheld-map",
+   "group": "ui-menus",
+   "what": "A handheld device shows the map of visited, locked and cleared rooms.",
+   "input": "map button",
+   "numbers": {},
+   "feedback": "map screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "handheld-scan-mode",
+   "group": "interaction",
+   "what": "The device scans the room for things to talk to or check.",
+   "input": "button",
+   "numbers": {},
+   "feedback": "scan marks",
+   "needs": [
+    "handheld-map"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ghost-info-scan",
+   "group": "ui-menus",
+   "what": "The device shows facts about ghosts already met, including how to reveal them.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "info page",
+   "needs": [
+    "handheld-map"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "treasure-total-display",
+   "group": "ui-menus",
+   "what": "The device shows the money collected so far.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "total",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "radio-ally-advice",
+   "group": "allies",
+   "what": "An ally gives advice and new tools by radio at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice and portrait",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hidden-room-reveal-puzzle",
+   "group": "puzzles",
+   "what": "Some rooms hide a ghost that only appears after a set condition (a lever, a lamp, a sound, an order of actions).",
+   "input": "varies",
+   "numbers": {},
+   "feedback": "ghost appears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-pickup",
+   "group": "pickups",
+   "what": "Coins or money items lie about or drop and add to a currency count when touched.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "count rises, chime",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pickups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "money-types-values",
+   "group": "economy",
+   "what": "Coins, notes, bars, pearls and gems are worth different amounts.",
+   "input": "",
+   "numbers": {
+    "types": "12"
+   },
+   "feedback": "different jingle",
+   "needs": [
+    "currency-pickup"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "money-rank-end",
+   "group": "scoring",
+   "what": "At the end the money total gives a rank letter.",
+   "input": "",
+   "numbers": {
+    "ranks": "8"
+   },
+   "feedback": "rank screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "money-hidden-in-objects",
+   "group": "pickups",
+   "what": "Money hides in furniture, curtains and walls; suction or searching frees it.",
+   "input": "vacuum or use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-treasure-runner",
+   "group": "enemies",
+   "what": "Small animals run from the hero; sucking one in drops money, a gold one a lot.",
+   "input": "",
+   "numbers": {
+    "kinds": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "vacuum-suction"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-small-ghost-drift",
+   "group": "enemies",
+   "what": "Small ghosts appear when a room is entered, drift toward the hero and hit lightly; no stun is needed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vacuum-suction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-large-ghost-stun-window",
+   "group": "enemies",
+   "what": "Large ghosts must be stunned in their open moment, after an attack or a taunt, before suction works.",
+   "input": "",
+   "numbers": {
+    "hp": "20-40"
+   },
+   "feedback": "heart shows",
+   "needs": [
+    "torch-stun-ghost"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ghost-throws-object",
+   "group": "enemies",
+   "what": "Ghosts throw objects or swing tools at the hero.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ghost-turn-invisible",
+   "group": "enemies",
+   "what": "Ghosts fade from sight when not under the torch and move unseen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ghost fades",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-element-weak",
+   "group": "enemies",
+   "what": "An elemental ghost can only be caught after it is hit by the element it is weak to.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "element-medal-blow"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-mask-strip",
+   "group": "enemies",
+   "what": "Masked ghosts must have their mask sucked off first.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mask comes off",
+   "needs": [
+    "vacuum-suction"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-fast-dark-hider",
+   "group": "enemies",
+   "what": "Fast ghosts hide in dark rooms and flee when lit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-hide-flee-seen",
+   "group": "enemies",
+   "what": "Small hiding ghosts sit in furniture, flee room to room when found and must be chased.",
+   "input": "",
+   "numbers": {
+    "count": "50"
+   },
+   "feedback": "laughter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hiding-ghost-gate",
+   "group": "progression",
+   "what": "A number of hiding ghosts must be caught to open the way to later bosses.",
+   "input": "",
+   "numbers": {
+    "needed": "20"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-hide-flee-seen"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hiding-ghost-alarm",
+   "group": "ui-hud",
+   "what": "When a hiding ghost is in the room the device flashes or the hero shakes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blinking light",
+   "needs": [
+    "enemy-hide-flee-seen"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "portrait-ghost-100hp",
+   "group": "enemies",
+   "what": "Special ghosts with 100 hit points each have their own attack pattern and reveal condition.",
+   "input": "",
+   "numbers": {
+    "hp": "100",
+    "count": "23"
+   },
+   "feedback": "",
+   "needs": [
+    "hidden-room-reveal-puzzle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "portrait-gallery-grade",
+   "group": "scoring",
+   "what": "Each special ghost caught becomes a frame in a gallery graded by how fast it was caught.",
+   "input": "",
+   "numbers": {
+    "grades": "3"
+   },
+   "feedback": "frame material",
+   "needs": [
+    "portrait-ghost-100hp"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-combine-swarm",
+   "group": "enemies",
+   "what": "Many small hiders join into one big enemy when seen.",
+   "input": "",
+   "numbers": {
+    "parts": "15"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-arena-lock",
+   "group": "bosses",
+   "what": "Entering a boss room closes the way out until the boss is beaten.",
+   "input": "",
+   "numbers": {},
+   "feedback": "doors close",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-weak-spot-cycle",
+   "group": "bosses",
+   "what": "Each boss must be stunned or hit in a set moment, then sucked, over three stages.",
+   "input": "",
+   "numbers": {
+    "stages": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "vacuum-tug-of-war"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-health-bar",
+   "group": "ui-hud",
+   "what": "A large health bar for the boss is shown while the boss fight lasts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at the top or bottom of the screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "area-boss-unlock",
+   "group": "progression",
+   "what": "Beating an area's boss opens more of the house for the next area.",
+   "input": "",
+   "numbers": {
+    "areas": "4"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blackout-event",
+   "group": "level-pieces",
+   "what": "In the last area the power fails; rooms go dark and extra ghosts appear until the power is restored.",
+   "input": "",
+   "numbers": {},
+   "feedback": "darkness",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-bat-swarm",
+   "group": "hazards",
+   "what": "Small creatures swoop or drop from the ceiling and hurt on touch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "nervous-hero-humming",
+   "group": "audio-feedback",
+   "what": "The hero hums along with the music and shakes when ghosts are near.",
+   "input": "",
+   "numbers": {},
+   "feedback": "humming, shake",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-point",
+   "group": "save",
+   "what": "The game saves only at fixed save spots in the world.",
+   "input": "use the save spot",
+   "numbers": {},
+   "feedback": "save menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hard-mode-mirror",
+   "group": "match-rules",
+   "what": "After finishing, a harder mode with doubled damage or a mirrored house unlocks.",
+   "input": "",
+   "numbers": {
+    "damage": "2x"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-room-fixed-follow",
+  "cam-aim-look",
+  "walk",
+  "walk-analog-speed",
+  "no-jump",
+  "aim-twin-stick",
+  "torch-toggle",
+  "torch-stun-ghost",
+  "vacuum-suction",
+  "vacuum-tug-of-war",
+  "vacuum-dragged",
+  "ghost-escape-hp-left",
+  "vacuum-multi-catch",
+  "vacuum-pull-objects",
+  "search-furniture",
+  "health-points",
+  "health-max-100-number",
+  "heart-pickup-heal",
+  "coins-scatter-on-hit",
+  "game-over-screen",
+  "continue-from-save",
+  "dark-room-lit-on-clear",
+  "room-clear-chest",
+  "door-open",
+  "door-locked-key",
+  "key-shows-door",
+  "handheld-map",
+  "handheld-scan-mode",
+  "ghost-info-scan",
+  "treasure-total-display",
+  "radio-ally-advice",
+  "hidden-room-reveal-puzzle",
+  "currency-pickup",
+  "money-types-values",
+  "money-hidden-in-objects",
+  "enemy-small-ghost-drift",
+  "enemy-large-ghost-stun-window",
+  "enemy-ghost-throws-object",
+  "enemy-ghost-turn-invisible",
+  "portrait-ghost-100hp",
+  "portrait-gallery-grade",
+  "boss-arena-lock",
+  "boss-weak-spot-cycle",
+  "boss-health-bar",
+  "area-boss-unlock",
+  "hazard-bat-swarm",
+  "nervous-hero-humming",
+  "music-per-area",
+  "save-point",
+  "title-menu",
+  "pause-menu"
+ ],
+ "not_sure": [
+  "Key count, room count, the hero's maximum health and how saving works are not found (memory).",
+  "Which element beats the third elemental ghost is unverified.",
+  "Large ghost hit points (20-40) are memory.",
+  "Do coins scatter when hurt in every case, and how many?"
+ ]
+}

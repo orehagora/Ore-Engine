@@ -1,0 +1,663 @@
+{
+ "key": "just_dance",
+ "world": "screen or cards",
+ "camera": [
+  "screen"
+ ],
+ "unit": "mode",
+ "atoms": [
+  {
+   "id": "cam-fixed-screen",
+   "group": "camera",
+   "what": "The whole play area fits one fixed screen; the camera does not move.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "single-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "coach-dancer-onscreen",
+   "group": "ui-hud",
+   "what": "An on-screen coach performs the routine perfectly in time facing the player, with a silhouette behind it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dancing coach",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "coach-per-player-slot",
+   "group": "ui-hud",
+   "what": "Songs can have more than one coach, one per player slot, each doing its own part.",
+   "input": "",
+   "numbers": {
+    "coaches": "1-4"
+   },
+   "feedback": "several coaches",
+   "needs": [
+    "coach-dancer-onscreen"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "move-timeline-per-song",
+   "group": "rhythm",
+   "what": "Each song has a fixed timeline of moves tied to beats in the music.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "rhythm-notes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-cue-preview",
+   "group": "ui-hud",
+   "what": "The next move is shown just before it is due so the player can get ready.",
+   "input": "",
+   "numbers": {
+    "lead": "unknown"
+   },
+   "feedback": "move picture",
+   "needs": [
+    "move-timeline-per-song"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "move-input-key-window",
+   "group": "rhythm",
+   "what": "Each move is a key or short key pattern pressed inside a time window around its beat.",
+   "input": "key or key pattern",
+   "numbers": {
+    "window": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "move-timeline-per-song"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "rhythm-notes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-motion-match",
+   "group": "rhythm",
+   "what": "In the original, the hand-held controller's motion is compared with the move's motion.",
+   "input": "move the remote",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "move-timeline-per-song"
+   ],
+   "excludes": [
+    "move-input-key-window"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-rating-three-tier",
+   "group": "scoring",
+   "what": "Each move is rated miss, OK or Great by how close and how timely the input was.",
+   "input": "",
+   "numbers": {
+    "tiers": "3"
+   },
+   "feedback": "rating word per move",
+   "needs": [
+    "move-timeline-per-song"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rating-word-popup",
+   "group": "ui-hud",
+   "what": "A rating word pops up beside the player's score after each move.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rating word",
+   "needs": [
+    "move-rating-three-tier"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-per-move",
+   "group": "scoring",
+   "what": "Each rated move adds points by its rating to a running score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score rises",
+   "needs": [
+    "move-rating-three-tier"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-counter-hud",
+   "group": "ui-hud",
+   "what": "The current score is shown as a number.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-panel-per-player",
+   "group": "ui-hud",
+   "what": "Each player has their own score and rating panel side by side.",
+   "input": "",
+   "numbers": {
+    "players": "up to 4"
+   },
+   "feedback": "panels",
+   "needs": [
+    "score-per-move"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shake-bonus-move",
+   "group": "rhythm",
+   "what": "Marked moves award bonus points by how fast the player shakes (or mashes a key) during them.",
+   "input": "shake or mash",
+   "numbers": {},
+   "feedback": "shake icon, bonus points",
+   "needs": [
+    "move-timeline-per-song"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "song-score-targets",
+   "group": "scoring",
+   "what": "Each song has two score targets: a standard and a master one.",
+   "input": "",
+   "numbers": {
+    "standard": "10000",
+    "master": "15000"
+   },
+   "feedback": "target marks on the score",
+   "needs": [
+    "score-per-move"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "song-end-results",
+   "group": "scoring",
+   "what": "At the end of a song the scores are shown with the winner and targets reached.",
+   "input": "",
+   "numbers": {},
+   "feedback": "results screen",
+   "needs": [
+    "score-per-move"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-clear-tally",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-fail-normal-mode",
+   "group": "match-rules",
+   "what": "In the normal mode there is no fail; the song always plays to the end.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "game-over-screen"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "warm-up-routine",
+   "group": "rhythm",
+   "what": "A practice routine with no points, found in the extras menu.",
+   "input": "follow coach",
+   "numbers": {
+    "length": "about 3 min"
+   },
+   "feedback": "",
+   "needs": [
+    "move-timeline-per-song"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "song-list-select",
+   "group": "ui-menus",
+   "what": "A list screen offers every song from the start; nothing is locked.",
+   "input": "menu",
+   "numbers": {
+    "songs": "33 plus warm up"
+   },
+   "feedback": "song list with backdrops",
+   "needs": [],
+   "excludes": [
+    "unlockable-content"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "background-per-song",
+   "group": "world",
+   "what": "Each song has its own flat colour backdrop.",
+   "input": "",
+   "numbers": {},
+   "feedback": "backdrop",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-sync-playback",
+   "group": "audio-feedback",
+   "what": "The song's music plays and all timing reads from its playback position.",
+   "input": "",
+   "numbers": {
+    "length": "about 3-4 min"
+   },
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "player-count-select",
+   "group": "ui-menus",
+   "what": "Before a song the number of dancers (one to four) is chosen.",
+   "input": "menu",
+   "numbers": {
+    "players": "1-4"
+   },
+   "feedback": "slots",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "local-multiplayer",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pose-freeze-cue",
+   "group": "rhythm",
+   "what": "In the pose mode the player dances until a freeze cue, then must hold still; the stillest hold scores most.",
+   "input": "stop moving or release keys",
+   "numbers": {},
+   "feedback": "freeze cue",
+   "needs": [
+    "move-timeline-per-song"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pose-fail-penalty",
+   "group": "scoring",
+   "what": "Moving after the freeze cue costs a large share of points.",
+   "input": "",
+   "numbers": {
+    "penalty": "unknown"
+   },
+   "feedback": "penalty text",
+   "needs": [
+    "pose-freeze-cue"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "lives-per-dancer",
+   "group": "match-rules",
+   "what": "In the survival mode each dancer has seven lives; a bad move costs one.",
+   "input": "",
+   "numbers": {
+    "lives": "7"
+   },
+   "feedback": "life icons",
+   "needs": [
+    "move-rating-three-tier"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "life-regain-streak",
+   "group": "match-rules",
+   "what": "Five good moves in a row give one life back.",
+   "input": "",
+   "numbers": {
+    "streak": "5"
+   },
+   "feedback": "life icon returns",
+   "needs": [
+    "lives-per-dancer"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "last-dancer-wins",
+   "group": "match-rules",
+   "what": "A dancer at zero lives is out; the last one left wins.",
+   "input": "",
+   "numbers": {},
+   "feedback": "out marker, winner",
+   "needs": [
+    "lives-per-dancer"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-dancer-skill",
+   "group": "allies",
+   "what": "Computer dancers press moves on the beat with a set skill: low skill gets mostly OK, high skill mostly Great.",
+   "input": "",
+   "numbers": {
+    "beginner_ok": "50-70%",
+    "expert_great": "90%+"
+   },
+   "feedback": "",
+   "needs": [
+    "move-input-key-window"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-dancer-skill-drift",
+   "group": "allies",
+   "what": "A computer dancer's accuracy drifts a little through a song, with short runs of misses.",
+   "input": "",
+   "numbers": {
+    "miss_runs": "2-3 moves"
+   },
+   "feedback": "",
+   "needs": [
+    "ai-dancer-skill"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-dancer-freeze-delay",
+   "group": "allies",
+   "what": "In the pose mode a computer dancer freezes after a reaction delay set by skill, then holds exactly.",
+   "input": "",
+   "numbers": {
+    "delay": "0.2-0.6 s"
+   },
+   "feedback": "",
+   "needs": [
+    "ai-dancer-skill",
+    "pose-freeze-cue"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "streak-great-counter",
+   "group": "scoring",
+   "what": "A run of Great ratings in a row is counted.",
+   "input": "",
+   "numbers": {},
+   "feedback": "streak number",
+   "needs": [
+    "move-rating-three-tier"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "killstreaks",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "mode-select-screen",
+   "group": "ui-menus",
+   "what": "A menu picks the mode: single game, season, playoffs, sudden death.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "mode list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "extras-menu",
+   "group": "ui-menus",
+   "what": "An extras menu holds the warm up and side modes.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "memory",
+   "sure": "low"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-fixed-screen",
+  "coach-dancer-onscreen",
+  "move-timeline-per-song",
+  "move-cue-preview",
+  "move-input-key-window",
+  "move-motion-match",
+  "move-rating-three-tier",
+  "rating-word-popup",
+  "score-per-move",
+  "score-counter-hud",
+  "song-end-results",
+  "no-fail-normal-mode",
+  "warm-up-routine",
+  "song-list-select",
+  "background-per-song",
+  "music-sync-playback",
+  "mode-select-screen",
+  "extras-menu",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "How many coaches dance per song (1 to 4) is from memory.",
+  "Song length (3-4 minutes) is from memory.",
+  "How shake speed converts into bonus points is not known.",
+  "How exactly a failed pose stop is scored (what share of points is lost) is not known."
+ ]
+}

@@ -1,0 +1,1365 @@
+{
+ "key": "detroit_become_human",
+ "world": "fixed levels",
+ "camera": [
+  "third person follow",
+  "fixed"
+ ],
+ "unit": "chapter",
+ "atoms": [
+  {
+   "id": "third-person",
+   "group": "camera",
+   "what": "The camera follows behind the player body at a set distance and height.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-scripted-per-scene",
+   "group": "camera",
+   "what": "Each scene picks its own camera angles; the player can only nudge the view or toggle between set views.",
+   "input": "right stick nudge, view button",
+   "numbers": {},
+   "feedback": "camera cuts",
+   "needs": [
+    "third-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fixed-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-cut-through-doors",
+   "group": "camera",
+   "what": "Walking through a door cuts to the next room's camera with no load wait.",
+   "input": "walk through door",
+   "numbers": {},
+   "feedback": "hard cut",
+   "needs": [
+    "camera-scripted-per-scene"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The player walks on the ground in the pressed direction at a set speed, following slopes.",
+   "input": "move keys or left stick",
+   "numbers": {},
+   "feedback": "footstep sounds, head bob",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk-only-small-stages",
+   "group": "movement",
+   "what": "The player walks slowly in small hand-built stages with no free run.",
+   "input": "left stick",
+   "numbers": {
+    "stage_size": "10 to 30 m (memory)"
+   },
+   "feedback": "slow walk",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scan-mode-highlight",
+   "group": "interaction",
+   "what": "Holding a button slows the player and marks every usable or examinable thing with an icon.",
+   "input": "hold scan button",
+   "numbers": {},
+   "feedback": "icons on objects",
+   "needs": [
+    "interact-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interact-use",
+   "group": "interaction",
+   "what": "Pressing use near an object or person acts on it.",
+   "input": "use button",
+   "numbers": {},
+   "feedback": "action animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "interact-use",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interact-gesture-prompt",
+   "group": "interaction",
+   "what": "An object shows a stick gesture (direction, half circle); doing the gesture acts on it.",
+   "input": "stick gesture",
+   "numbers": {},
+   "feedback": "gesture arrow",
+   "needs": [
+    "interact-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interact-motion-touchpad",
+   "group": "interaction",
+   "what": "Some actions need a controller tilt, shake or touchpad swipe.",
+   "input": "tilt, shake or swipe",
+   "numbers": {},
+   "feedback": "motion icon",
+   "needs": [
+    "interact-use"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scene-exit-gate-by-goals",
+   "group": "level-pieces",
+   "what": "The player cannot leave a scene until its goals are done or its timer ends.",
+   "input": "",
+   "numbers": {},
+   "feedback": "exit blocked",
+   "needs": [
+    "scripted-triggers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "collectibles",
+   "group": "pickups",
+   "what": "Optional items hidden in levels are counted toward a total.",
+   "input": "pick up",
+   "numbers": {},
+   "feedback": "counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "collectible-reading-unlock-extra",
+   "group": "pickups",
+   "what": "Reading a hidden magazine unlocks an extras entry.",
+   "input": "pick up",
+   "numbers": {},
+   "feedback": "extras entry added",
+   "needs": [
+    "collectibles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "quick-time-events",
+   "group": "interaction",
+   "what": "A button icon appears and must be pressed before its ring closes.",
+   "input": "press shown button",
+   "numbers": {},
+   "feedback": "shrinking ring",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "quick-time-events",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "qte-hold",
+   "group": "interaction",
+   "what": "A shown button must be held down for a time.",
+   "input": "hold button",
+   "numbers": {},
+   "feedback": "filling ring",
+   "needs": [
+    "quick-time-events"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "quick-time-events",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "qte-mash",
+   "group": "interaction",
+   "what": "One or two buttons must be tapped fast to fill a meter.",
+   "input": "mash buttons",
+   "numbers": {},
+   "feedback": "meter",
+   "needs": [
+    "quick-time-events"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "quick-time-events",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "qte-stick-sweep",
+   "group": "interaction",
+   "what": "The stick must be moved the shown way and kept there.",
+   "input": "move stick",
+   "numbers": {},
+   "feedback": "arrow",
+   "needs": [
+    "quick-time-events"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "quick-time-events",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "qte-motion-shake",
+   "group": "interaction",
+   "what": "The controller must be shaken or tilted in time.",
+   "input": "shake or tilt",
+   "numbers": {},
+   "feedback": "motion icon",
+   "needs": [
+    "quick-time-events"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "quick-time-events",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "qte-balance-gauge",
+   "group": "interaction",
+   "what": "A gauge must be held inside a zone while something else happens.",
+   "input": "stick balance",
+   "numbers": {},
+   "feedback": "gauge",
+   "needs": [
+    "quick-time-events"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "qte-chain-sequence",
+   "group": "interaction",
+   "what": "Several prompts come in a row in one action beat, each judged separately.",
+   "input": "press each",
+   "numbers": {},
+   "feedback": "prompt series",
+   "needs": [
+    "quick-time-events"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "quick-time-events",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "qte-fail-continues-story",
+   "group": "interaction",
+   "what": "Missing a prompt gives a worse result instead of a restart.",
+   "input": "",
+   "numbers": {},
+   "feedback": "story goes on worse",
+   "needs": [
+    "quick-time-events"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-qte-timing",
+   "group": "meta",
+   "what": "The easier setting shows reminder prompts and longer windows; the harder one removes reminders and shortens time.",
+   "input": "settings",
+   "numbers": {
+    "levels": "2"
+   },
+   "feedback": "prompt style",
+   "needs": [
+    "difficulty"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty",
+   "group": "meta",
+   "what": "A chosen difficulty changes enemy strength and other tuning.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue",
+   "group": "dialogue",
+   "what": "Characters speak lines shown as subtitles; the player advances or listens.",
+   "input": "",
+   "numbers": {},
+   "feedback": "speech",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "dialogue",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-choices",
+   "group": "dialogue",
+   "what": "The player picks a reply from a list and the story reacts.",
+   "input": "choose reply",
+   "numbers": {},
+   "feedback": "choice list",
+   "needs": [
+    "dialogue"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "dialogue-choices",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-timed-choice",
+   "group": "dialogue",
+   "what": "Reply choices stay up only a few seconds.",
+   "input": "choose in time",
+   "numbers": {
+    "choices": "2 to 4",
+    "timer": "a few seconds (memory)"
+   },
+   "feedback": "timer bar",
+   "needs": [
+    "dialogue-choices"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "dialogue-choices",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-silent-default",
+   "group": "dialogue",
+   "what": "Not choosing in time counts as a silent answer with its own result.",
+   "input": "",
+   "numbers": {},
+   "feedback": "silence",
+   "needs": [
+    "dialogue-timed-choice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "action-choice-branch",
+   "group": "dialogue",
+   "what": "A scene offers two or more physical actions as choices with lasting results.",
+   "input": "choose action",
+   "numbers": {},
+   "feedback": "action icons",
+   "needs": [
+    "branch-flags"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "multi-solution-scene",
+   "group": "quests",
+   "what": "A scene can be solved several ways leading to different outcomes.",
+   "input": "",
+   "numbers": {
+    "solutions": "up to 5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "branch-flags",
+   "group": "progression",
+   "what": "Each choice stores a flag or counter that later scenes read to open or lock lines and scenes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-flags",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "relationships",
+   "group": "dialogue",
+   "what": "Counters track how much characters like or trust each other and change with choices.",
+   "input": "",
+   "numbers": {},
+   "feedback": "relationship change notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "relationships",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "relationship-change-popup",
+   "group": "ui-hud",
+   "what": "A small notice shows when a relationship value goes up or down.",
+   "input": "",
+   "numbers": {},
+   "feedback": "arrow and name",
+   "needs": [
+    "relationships"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hidden-choice-requirements",
+   "group": "dialogue",
+   "what": "A choice appears only if an earlier flag, item or counter allows it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "locked or missing option",
+   "needs": [
+    "branch-flags"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "clue-gathering",
+   "group": "puzzles",
+   "what": "Examining objects in a scene adds clues to a list.",
+   "input": "examine",
+   "numbers": {},
+   "feedback": "clue count",
+   "needs": [
+    "scan-mode-highlight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "detective-evidence",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "success-chance-readout",
+   "group": "ui-hud",
+   "what": "A shown percentage of success rises or falls with clues found and choices made.",
+   "input": "",
+   "numbers": {},
+   "feedback": "percent readout",
+   "needs": [
+    "clue-gathering"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crime-scene-reconstruct",
+   "group": "puzzles",
+   "what": "Found clues let the player rewind and scrub a replay of a past event to find more clues.",
+   "input": "scrub timeline",
+   "numbers": {},
+   "feedback": "ghosted replay",
+   "needs": [
+    "clue-gathering"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "path-preview-outcomes",
+   "group": "puzzles",
+   "what": "Before acting the player sees ghost previews of possible routes or moves and picks one.",
+   "input": "choose preview",
+   "numbers": {},
+   "feedback": "ghost paths",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "npc-hostage-negotiate",
+   "group": "enemies",
+   "what": "A captor's response depends on a success value moved by talk lines and found clues; low ends badly, high ends in surrender.",
+   "input": "",
+   "numbers": {},
+   "feedback": "captor reacts",
+   "needs": [
+    "success-chance-readout"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "time-limit",
+   "group": "match-rules",
+   "what": "A countdown limits how long the player has.",
+   "input": "",
+   "numbers": {},
+   "feedback": "timer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-limit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chapter-flowchart",
+   "group": "ui-menus",
+   "what": "After a chapter a tree shows the branches taken, missed ones greyed and locked ones hidden.",
+   "input": "view chart",
+   "numbers": {},
+   "feedback": "tree of boxes",
+   "needs": [
+    "branch-flags"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "flowchart-percent",
+   "group": "ui-menus",
+   "what": "Each chapter and the whole game show the share of the tree seen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "percent",
+   "needs": [
+    "chapter-flowchart"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "choice-stats-compare",
+   "group": "ui-menus",
+   "what": "After a chapter the share of other players who made each choice is shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "percent per choice",
+   "needs": [
+    "chapter-flowchart"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "chapter-select",
+   "group": "ui-menus",
+   "what": "A menu lists reached chapters and starts play at the chosen one.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "chapter list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-select",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "chapter-replay-overwrite",
+   "group": "save",
+   "what": "A finished chapter can be replayed from the menu and a new path replaces the old one.",
+   "input": "chapter menu",
+   "numbers": {},
+   "feedback": "confirm screen",
+   "needs": [
+    "chapter-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "rewind-checkpoint",
+   "group": "save",
+   "what": "The player can return to set points in a chapter to change decisions.",
+   "input": "rewind menu",
+   "numbers": {},
+   "feedback": "checkpoint list",
+   "needs": [
+    "checkpoints"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-rewind",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "checkpoints",
+   "group": "save",
+   "what": "Progress is saved automatically at set points and resuming starts from the last one.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "checkpoints",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "Game state is written to disk and read back to continue later.",
+   "input": "menu or automatic",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "skip-seen-scenes",
+   "group": "ui-menus",
+   "what": "Scenes already seen can be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "scene jumps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "playable-character-rotation",
+   "group": "progression",
+   "what": "Chapters switch between several playable characters in a set order.",
+   "input": "",
+   "numbers": {
+    "playable": "3"
+   },
+   "feedback": "character card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "permadeath-character",
+   "group": "match-rules",
+   "what": "A playable character can die for good and the story continues without them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "their scenes vanish",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "permadeath",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scene-replaced-on-death",
+   "group": "progression",
+   "what": "When a character dies their later scenes are cut or replaced.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "permadeath-character"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "all-dead-end-run",
+   "group": "match-rules",
+   "what": "If no playable character is left the run ends at a short ending.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ending screen",
+   "needs": [
+    "permadeath-character"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "multiple-endings",
+   "group": "progression",
+   "what": "The final outcome changes by who survived and the flags set, giving several endings.",
+   "input": "",
+   "numbers": {
+    "final_outcomes": "many, 61 reported in the last chapter"
+   },
+   "feedback": "ending summary",
+   "needs": [
+    "branch-flags"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ending-summary-screen",
+   "group": "ui-menus",
+   "what": "At the end a summary lists results of the run.",
+   "input": "",
+   "numbers": {},
+   "feedback": "summary",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scene-state-machine-npc",
+   "group": "enemies",
+   "what": "Each character in a scene follows a state from flags (calm, alert, chase, fight, stand-off, flee, dead) choosing animation and place.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-guard-draw-on-flag",
+   "group": "enemies",
+   "what": "A guard stands by, questions the player and draws a weapon when a flag is set.",
+   "input": "",
+   "numbers": {},
+   "feedback": "weapon drawn",
+   "needs": [
+    "scene-state-machine-npc"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-squad-fire-line",
+   "group": "enemies",
+   "what": "Armed squads move in a line and fire at whoever is in sight once a fight starts; hits land on missed prompts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "volley",
+   "needs": [
+    "scene-state-machine-npc"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-crowds",
+   "group": "world",
+   "what": "Many background people walk and stand around the scene.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crowd",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "npc-crowds",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-crowd-flee",
+   "group": "world",
+   "what": "Crowd figures walk set paths and flee when a weapon appears.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crowd scatters",
+   "needs": [
+    "npc-crowds"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-follower-ally",
+   "group": "allies",
+   "what": "A companion follows the lead, speaks lines and can be saved or lost by choices.",
+   "input": "",
+   "numbers": {},
+   "feedback": "follows",
+   "needs": [
+    "scene-state-machine-npc"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-partner-trust",
+   "group": "allies",
+   "what": "A partner walks with the lead and helps, betrays or dies depending on a trust counter.",
+   "input": "",
+   "numbers": {},
+   "feedback": "partner reacts",
+   "needs": [
+    "relationships"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crowd-reaction-by-choices",
+   "group": "dialogue",
+   "what": "A crowd's mood changes with the lines the leader chooses.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cheers or anger meter",
+   "needs": [
+    "dialogue-choices"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chase-sequences",
+   "group": "movement",
+   "what": "A scripted chase runs along a set path with prompts to dodge, jump and choose turns.",
+   "input": "prompts",
+   "numbers": {},
+   "feedback": "chase camera",
+   "needs": [
+    "quick-time-events"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "chase-sequences",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "qte-fight-sequence",
+   "group": "combat-melee",
+   "what": "A fight plays as a chain of prompts; misses make the player take hits and can lose the fight.",
+   "input": "prompts",
+   "numbers": {},
+   "feedback": "fight animation",
+   "needs": [
+    "quick-time-events"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hidden-injury-state",
+   "group": "health",
+   "what": "Health is not shown; injuries come only from failed prompts and set scene flags.",
+   "input": "",
+   "numbers": {},
+   "feedback": "limp or injury animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chore-tasks-routine",
+   "group": "quests",
+   "what": "Small household tasks are listed and done by interacting in turn.",
+   "input": "interact",
+   "numbers": {},
+   "feedback": "task list",
+   "needs": [
+    "interact-use"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hiding",
+   "group": "stealth",
+   "what": "Tall grass or cover hides the player from sight.",
+   "input": "move into cover",
+   "numbers": {},
+   "feedback": "hidden indicator",
+   "needs": [
+    "stealth"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "hiding",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "stealth",
+   "group": "stealth",
+   "what": "The player can avoid notice by staying quiet, low and out of sight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "stealth",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "objective-list-overlay",
+   "group": "ui-hud",
+   "what": "A small overlay lists the current scene's goals and notes.",
+   "input": "button",
+   "numbers": {},
+   "feedback": "goal text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "no-hud-minimal",
+   "group": "ui-hud",
+   "what": "Almost no HUD: prompts and a small goal overlay only.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clean screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "no-hud",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "extras-menu",
+   "group": "ui-menus",
+   "what": "A menu holds unlocked extras: art, music, character pages.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "gallery",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "unlockables",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "extras-currency-unlock",
+   "group": "meta",
+   "what": "Points earned by finishing chapters buy extras in the menu.",
+   "input": "spend points",
+   "numbers": {},
+   "feedback": "extras unlocked",
+   "needs": [
+    "extras-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cutscenes",
+   "group": "meta",
+   "what": "Non-interactive scripted scenes play between parts.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "cinematic",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "subtitles-language",
+   "group": "ui-menus",
+   "what": "Spoken lines show as on-screen text, with a language choice in settings.",
+   "input": "settings toggle",
+   "numbers": {},
+   "feedback": "text at bottom",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "subtitles-language",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A start screen with new game, continue, settings and quit.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A screen to change controls, sound volumes, video and other options.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "settings screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key pauses play and opens a menu to resume, change settings or quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "game frozen, menu shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Lasting awards are unlocked when the player meets set conditions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup with award name",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound play and change with places and events.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "scripted-triggers",
+   "group": "world",
+   "what": "An invisible volume runs a set action (sound, text, spawn, flag) when the player enters it.",
+   "input": "walk into volume",
+   "numbers": {},
+   "feedback": "whatever the action shows",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "scripted-triggers",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "third-person",
+  "camera-scripted-per-scene",
+  "camera-cut-through-doors",
+  "walking",
+  "walk-only-small-stages",
+  "scan-mode-highlight",
+  "interact-use",
+  "interact-gesture-prompt",
+  "scene-exit-gate-by-goals",
+  "collectibles",
+  "collectible-reading-unlock-extra",
+  "quick-time-events",
+  "qte-hold",
+  "qte-mash",
+  "qte-stick-sweep",
+  "qte-fail-continues-story",
+  "difficulty-qte-timing",
+  "difficulty",
+  "dialogue",
+  "dialogue-choices",
+  "dialogue-timed-choice",
+  "dialogue-silent-default",
+  "action-choice-branch",
+  "branch-flags",
+  "hidden-choice-requirements",
+  "clue-gathering",
+  "success-chance-readout",
+  "crime-scene-reconstruct",
+  "npc-hostage-negotiate",
+  "time-limit",
+  "chapter-flowchart",
+  "flowchart-percent",
+  "choice-stats-compare",
+  "chapter-select",
+  "chapter-replay-overwrite",
+  "rewind-checkpoint",
+  "checkpoints",
+  "save-load",
+  "skip-seen-scenes",
+  "scene-state-machine-npc",
+  "hidden-injury-state",
+  "objective-list-overlay",
+  "no-hud-minimal",
+  "extras-menu",
+  "extras-currency-unlock",
+  "cutscenes",
+  "subtitles-language",
+  "title-menu",
+  "settings-menu",
+  "pause-menu",
+  "achievements",
+  "music-ambience",
+  "scripted-triggers"
+ ],
+ "not_sure": [
+  "Timer length of timed talk choices and QTE windows per difficulty",
+  "How many endings exist in total",
+  "Exact thresholds of the success chance in the opening stand-off",
+  "Whether rewind is free or limited to set points",
+  "How chapter replays overwrite or keep the saved path"
+ ]
+}

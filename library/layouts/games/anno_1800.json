@@ -1,0 +1,280 @@
+{
+ "key": "anno_1800",
+ "title": "the start sea (a second sea listed)",
+ "archetype": "islands",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "water",
+   "label": "SEA",
+   "rect": [
+    0,
+    0,
+    140,
+    140
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HOME ISLAND",
+   "rect": [
+    -38,
+    20,
+    38,
+    36
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 2",
+   "rect": [
+    140,
+    28,
+    32,
+    30
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 3",
+   "rect": [
+    28,
+    -40,
+    28,
+    40
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 4",
+   "rect": [
+    20,
+    140,
+    34,
+    34
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 5",
+   "rect": [
+    -34,
+    84,
+    34,
+    32
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 6",
+   "rect": [
+    140,
+    92,
+    30,
+    40
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 7",
+   "rect": [
+    92,
+    -40,
+    36,
+    40
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    0,
+    39
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    140,
+    45
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    43,
+    0
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    37,
+    140
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    0,
+    101
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    140,
+    113
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r8",
+   "kind": "opening",
+   "at": [
+    111,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    49
+   ],
+   "floor": "f0",
+   "label": "BOAT"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    -21,
+    43
+   ],
+   "floor": "f0",
+   "label": "DOCK"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    127,
+    -27
+   ],
+   "floor": "f0",
+   "label": "CLAIM ISLAND"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r7",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r8",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r2",
+  "r1",
+  "r8"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "boats",
+  "open-world"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

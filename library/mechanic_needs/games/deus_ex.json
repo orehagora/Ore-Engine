@@ -1,0 +1,3043 @@
+{
+ "key": "deus_ex",
+ "world": "fixed levels",
+ "camera": [
+  "first person"
+ ],
+ "unit": "mission",
+ "atoms": [
+  {
+   "id": "projectiles",
+   "group": "combat-ranged",
+   "what": "Shots travel through space over time and hit what they reach.",
+   "input": "",
+   "numbers": {},
+   "feedback": "visible shot",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "projectiles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-effects",
+   "group": "status",
+   "what": "Timed conditions change what a target can do or how much it takes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stats",
+   "group": "progression",
+   "what": "Numbered character attributes change how well actions work.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stats screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "special-abilities",
+   "group": "abilities",
+   "what": "Character powers used from keys with their own rules and cooldowns.",
+   "input": "ability keys",
+   "numbers": {},
+   "feedback": "ability icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "special-abilities",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shops",
+   "group": "economy",
+   "what": "A vendor sells items for currency.",
+   "input": "vendor menu",
+   "numbers": {},
+   "feedback": "item list",
+   "needs": [
+    "economy"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "relationships",
+   "group": "dialogue",
+   "what": "Counters track how much characters like or trust each other and change with choices.",
+   "input": "",
+   "numbers": {},
+   "feedback": "relationship change notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "relationships",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "The camera sits at eye height inside the player body and the body is not drawn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "mouse-look"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "Moving the mouse or right stick turns the view freely left-right and up-down within a pitch limit.",
+   "input": "mouse or right stick",
+   "numbers": {},
+   "feedback": "view turns",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The player walks on the ground in the pressed direction at a set speed, following slopes.",
+   "input": "move keys or left stick",
+   "numbers": {},
+   "feedback": "footstep sounds, head bob",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sprint",
+   "group": "movement",
+   "what": "Holding a key raises movement speed above walking speed.",
+   "input": "hold sprint",
+   "numbers": {},
+   "feedback": "Running is the normal fast move; walking is a slow quiet toggle.",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk-run-noise",
+   "group": "stealth",
+   "what": "Walking is quiet and running is loud; noise travels to enemies.",
+   "input": "run key toggle",
+   "numbers": {},
+   "feedback": "footstep volume",
+   "needs": [
+    "noise-detection"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crouch",
+   "group": "movement",
+   "what": "The player lowers stance to move slower and quieter.",
+   "input": "crouch key",
+   "numbers": {},
+   "feedback": "lower view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crouch-quiet",
+   "group": "stealth",
+   "what": "Crouching lowers the body and the noise the player makes.",
+   "input": "crouch key",
+   "numbers": {},
+   "feedback": "lower view",
+   "needs": [
+    "crouch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jumping",
+   "group": "movement",
+   "what": "The player leaps upward and falls back under gravity.",
+   "input": "jump button",
+   "numbers": {},
+   "feedback": "jump animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lean-peek",
+   "group": "movement",
+   "what": "The player leans left or right to look past cover without stepping out.",
+   "input": "lean keys",
+   "numbers": {},
+   "feedback": "view tilts",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "climbing",
+   "group": "movement",
+   "what": "The player climbs ropes, ladders or marked surfaces.",
+   "input": "move into surface",
+   "numbers": {},
+   "feedback": "Ladders are climbed; ledges are reached by jumping and stacking objects.",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "climbing",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "swimming",
+   "group": "movement",
+   "what": "The player moves in water in three dimensions.",
+   "input": "move keys in water",
+   "numbers": {},
+   "feedback": "swim animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "swimming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drowning-breath",
+   "group": "health",
+   "what": "Underwater a breath bar drains; when empty the player takes damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "breath bar",
+   "needs": [
+    "swimming"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "oxygen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fall-damage",
+   "group": "damage",
+   "what": "Falling from a height hurts in proportion to the drop.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hurt sound, health loss",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "Damage lowers a health number; at zero the owner dies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "body-part-health",
+   "group": "health",
+   "what": "Health is split by body part (head, torso, arms, legs); head or torso at zero kills, hurt legs slow, hurt arms spoil aim.",
+   "input": "",
+   "numbers": {
+    "parts": "6"
+   },
+   "feedback": "body diagram on HUD",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "heal-per-part",
+   "group": "health",
+   "what": "Healing items restore health spread over hurt parts, with a skill boosting the amount.",
+   "input": "use item",
+   "numbers": {
+    "medkit": "about 25 spread"
+   },
+   "feedback": "parts turn green",
+   "needs": [
+    "body-part-health"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "healing-items",
+   "group": "health",
+   "what": "Picked up or used items restore health.",
+   "input": "pick up or use",
+   "numbers": {},
+   "feedback": "health rises",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "healing-station-wall",
+   "group": "level-pieces",
+   "what": "A wall-mounted station heals the player fully when used.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "heal sound",
+   "needs": [
+    "healing-items"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "consumable-food-drink",
+   "group": "pickups",
+   "what": "Small foods and drinks heal a little; alcohol also blurs vision.",
+   "input": "use",
+   "numbers": {
+    "heal": "2 to 5"
+   },
+   "feedback": "blur effect",
+   "needs": [
+    "healing-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooting",
+   "group": "combat-ranged",
+   "what": "The player fires a ranged weapon at where the aim points.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "muzzle flash, impact",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A mark at the screen centre shows where shots go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "reticle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "crosshair",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-skill-accuracy",
+   "group": "combat-ranged",
+   "what": "The weapon's skill level changes spread, sway, damage and reload speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crosshair size and wobble",
+   "needs": [
+    "skill-points-spend"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-pistol",
+   "group": "weapons",
+   "what": "A handgun with moderate damage and a small clip.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "shot",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-silenced",
+   "group": "weapons",
+   "what": "A silenced weapon makes little noise when fired.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "quiet shot",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-crossbow-darts",
+   "group": "weapons",
+   "what": "A quiet small bow fires darts, including knockout and poison kinds.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "dart",
+   "needs": [
+    "projectiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-hitscan-rifle",
+   "group": "weapons",
+   "what": "An automatic rifle hits where aimed instantly.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "tracer",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-assault-rifle-grenade",
+   "group": "weapons",
+   "what": "A rifle with an attached launcher for explosive rounds.",
+   "input": "alt fire",
+   "numbers": {},
+   "feedback": "grenade arc",
+   "needs": [
+    "shooting",
+    "explosives"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-shotgun-spread",
+   "group": "weapons",
+   "what": "A shot throws a cone of pellets that hit hard up close.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "pellet spread",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-sniper-scope",
+   "group": "weapons",
+   "what": "A long-range rifle with a scope view and high precision damage.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "scope overlay",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-projectile-rocket",
+   "group": "weapons",
+   "what": "A launcher fires slow projectiles that explode on impact.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "rocket trail, blast",
+   "needs": [
+    "projectiles",
+    "explosives"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "projectiles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-flamethrower",
+   "group": "weapons",
+   "what": "A short-range stream sets targets and ground burning.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "flames",
+   "needs": [
+    "status-burn"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-plasma-energy",
+   "group": "weapons",
+   "what": "An energy rifle fires bolts that splash damage.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "plasma bolt",
+   "needs": [
+    "projectiles"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "A close strike hits what is in front.",
+   "input": "attack button",
+   "numbers": {},
+   "feedback": "swing",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-melee-blade",
+   "group": "weapons",
+   "what": "A blade swung up close; quiet; deadly from behind.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "swing",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-melee-club-nonlethal",
+   "group": "weapons",
+   "what": "A club or baton knocks out instead of kills.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "thud",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-stun-prod",
+   "group": "weapons",
+   "what": "A touch weapon stuns and knocks out using charges.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "electric zap",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-pepper-spray-blind",
+   "group": "weapons",
+   "what": "A spray makes targets cough and stop fighting for a moment.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "cloud",
+   "needs": [
+    "status-stun"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-switching",
+   "group": "weapons",
+   "what": "The player changes between carried weapons and tools.",
+   "input": "number keys or wheel",
+   "numbers": {},
+   "feedback": "weapon swap animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "weapon-switching",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-mods-attach",
+   "group": "weapons",
+   "what": "Found kits fit onto a weapon once each: scope, laser sight, silencer, clip, reload, range, accuracy.",
+   "input": "use kit on weapon",
+   "numbers": {},
+   "feedback": "weapon stat bars",
+   "needs": [
+    "weapon-stats-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "upgrades",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-stats-screen",
+   "group": "ui-menus",
+   "what": "An inventory view shows each weapon's damage, clip, reload and accuracy.",
+   "input": "inventory",
+   "numbers": {},
+   "feedback": "stat bars",
+   "needs": [
+    "inventory-grid-size"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "laser-sight",
+   "group": "weapons",
+   "what": "A dot shows exactly where the shot lands, removing spread.",
+   "input": "toggle",
+   "numbers": {},
+   "feedback": "red dot",
+   "needs": [
+    "weapon-mods-attach"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aiming",
+   "group": "combat-ranged",
+   "what": "Holding a button enters aim mode with a tighter view and a reticle.",
+   "input": "hold aim",
+   "numbers": {},
+   "feedback": "A scope view zooms in when a scope is fitted; no separate aim mode otherwise.",
+   "needs": [
+    "crosshair"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "aiming",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ammo",
+   "group": "weapons",
+   "what": "Weapons use up limited ammunition.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-kinds-many",
+   "group": "weapons",
+   "what": "Many ammo kinds each fit certain weapons, some with alternate types switchable per weapon.",
+   "input": "switch ammo key",
+   "numbers": {
+    "kinds": "15"
+   },
+   "feedback": "ammo type icon",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-carry-cap",
+   "group": "weapons",
+   "what": "Each ammo kind has a maximum the player can carry.",
+   "input": "",
+   "numbers": {
+    "pistol_round": "150",
+    "shells": "96",
+    "rockets": "20"
+   },
+   "feedback": "ammo full message",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-clip-reload",
+   "group": "weapons",
+   "what": "Weapons fire from a clip and must reload from reserve when empty.",
+   "input": "reload key",
+   "numbers": {
+    "reload": "about 2 s (memory)"
+   },
+   "feedback": "reload animation",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-counter",
+   "group": "ui-hud",
+   "what": "A HUD number shows rounds in clip and in reserve.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo numbers",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ammo-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lethal-nonlethal-choice",
+   "group": "combat-melee",
+   "what": "Many tools knock out rather than kill and the game tracks which the player chose.",
+   "input": "",
+   "numbers": {},
+   "feedback": "unconscious body",
+   "needs": [
+    "stealth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "knocked-out-wake",
+   "group": "enemies",
+   "what": "A knocked-out person stays down for a time and may later wake.",
+   "input": "",
+   "numbers": {},
+   "feedback": "body stirs",
+   "needs": [
+    "lethal-nonlethal-choice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "throwing",
+   "group": "combat-ranged",
+   "what": "The player throws a held object along an arc.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "arc",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "throwing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "explosives",
+   "group": "weapons",
+   "what": "A charge or bomb deals area damage on detonation.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blast",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grenade-kinds-special",
+   "group": "weapons",
+   "what": "Grenades include blast, gas that knocks out, and an electric pulse that disables machines.",
+   "input": "throw",
+   "numbers": {
+    "kinds": "4"
+   },
+   "feedback": "kind effect",
+   "needs": [
+    "throwing"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mine-stick-to-wall",
+   "group": "weapons",
+   "what": "A charge stuck to a wall explodes when someone comes near.",
+   "input": "place on wall",
+   "numbers": {},
+   "feedback": "blinking light",
+   "needs": [
+    "explosives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "disarm-mine",
+   "group": "interaction",
+   "what": "A placed mine can be defused and taken.",
+   "input": "use on mine",
+   "numbers": {},
+   "feedback": "defuse bar",
+   "needs": [
+    "mine-stick-to-wall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "emp-disable-machines",
+   "group": "damage",
+   "what": "An electric pulse stuns or shuts off machines and electronics.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sparks",
+   "needs": [
+    "damage-types-resist"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "damage-types-resist",
+   "group": "damage",
+   "what": "Attacks have kinds and each target resists or is weak to kinds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "damage-types-resist",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-burn",
+   "group": "status",
+   "what": "A burning target takes damage over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flames on target",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-stun",
+   "group": "status",
+   "what": "A stunned target cannot act for a moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stars or stagger",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stealth",
+   "group": "stealth",
+   "what": "The player can avoid notice by staying quiet, low and out of sight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stealth",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "noise-detection",
+   "group": "stealth",
+   "what": "Enemies notice the player by sound made by running, falling and fighting.",
+   "input": "",
+   "numbers": {},
+   "feedback": "alert icon",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "noise-detection",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vision-cones",
+   "group": "stealth",
+   "what": "Enemies see in a cone in front of them up to a range.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "vision-cones",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-search-last-seen",
+   "group": "enemies",
+   "what": "An enemy that loses the player goes to search where they were last seen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "enemy hunting",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hiding",
+   "group": "stealth",
+   "what": "Tall grass or cover hides the player from sight.",
+   "input": "move into cover",
+   "numbers": {},
+   "feedback": "Shadows and cover reduce how far enemies can see the player.",
+   "needs": [
+    "stealth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hiding",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-distract-thrown-object",
+   "group": "stealth",
+   "what": "A thrown object makes a noise that draws enemies to look.",
+   "input": "throw object",
+   "numbers": {},
+   "feedback": "enemy turns",
+   "needs": [
+    "noise-detection"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hide-bodies",
+   "group": "stealth",
+   "what": "Bodies can be moved out of sight so others do not find them.",
+   "input": "carry body",
+   "numbers": {},
+   "feedback": "body moved",
+   "needs": [
+    "pick-up-carry-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-find-body-alert",
+   "group": "enemies",
+   "what": "An enemy that finds a body raises the alarm.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shout",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "stealth-takedown",
+   "group": "stealth",
+   "what": "Sneaking up behind an enemy allows a silent capture or knockout.",
+   "input": "button behind enemy",
+   "numbers": {},
+   "feedback": "A melee strike from behind on an unaware enemy kills or knocks out in one hit.",
+   "needs": [
+    "stealth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stealth-takedown",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "security-cameras",
+   "group": "level-pieces",
+   "what": "A turning camera sounds an alarm if it sees the player for a set time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "camera light changes colour",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "security-cameras",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "laser-tripwire-alarm",
+   "group": "level-pieces",
+   "what": "A beam across a passage sets off an alarm or trap when crossed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "beam, alarm",
+   "needs": [
+    "security-cameras"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turret-friend-foe",
+   "group": "level-pieces",
+   "what": "A fixed gun shoots anyone not marked friendly; hacking can turn it on enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "turret fire",
+   "needs": [
+    "hacking-terminal"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-call-alarm",
+   "group": "enemies",
+   "what": "An enemy or civilian runs to an alarm panel to raise the alarm.",
+   "input": "",
+   "numbers": {},
+   "feedback": "alarm siren",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alarm-reinforcements",
+   "group": "enemies",
+   "what": "A raised alarm brings guards and turns on defences for a time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "siren, guards arrive",
+   "needs": [
+    "enemy-call-alarm"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-points-spend",
+   "group": "progression",
+   "what": "Points earned are spent to raise named skills through set levels.",
+   "input": "skills screen",
+   "numbers": {
+    "skills": "11"
+   },
+   "feedback": "skill bars",
+   "needs": [
+    "stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "skill-tree",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-tier-four-levels",
+   "group": "progression",
+   "what": "Each skill has four levels from untrained to master with rising cost.",
+   "input": "spend points",
+   "numbers": {
+    "levels": "4"
+   },
+   "feedback": "level pips",
+   "needs": [
+    "skill-points-spend"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-points-from-goals",
+   "group": "progression",
+   "what": "Skill points come from finishing goals, finding secrets and helping, not from kills.",
+   "input": "",
+   "numbers": {
+    "start": "about 5000",
+    "game_total": "about 34000",
+    "master_all": "about 87000"
+   },
+   "feedback": "points message",
+   "needs": [
+    "skill-points-spend"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-environment-resist",
+   "group": "progression",
+   "what": "A skill cuts damage from gas, fire, radiation and shock.",
+   "input": "",
+   "numbers": {},
+   "feedback": "smaller damage",
+   "needs": [
+    "skill-points-spend"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-swim-breath",
+   "group": "progression",
+   "what": "A skill lengthens breath and swimming speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "longer breath bar",
+   "needs": [
+    "swimming"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "augment-slots-choose-one",
+   "group": "abilities",
+   "what": "Body upgrades fit into body slots; each slot offers two upgrades and only one can be installed.",
+   "input": "install canister",
+   "numbers": {
+    "upgrades": "18",
+    "slots": "9"
+   },
+   "feedback": "choice screen",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "augment-level-up",
+   "group": "abilities",
+   "what": "Installed body upgrades are raised in level with found upgrade items.",
+   "input": "use item",
+   "numbers": {
+    "levels": "4"
+   },
+   "feedback": "level pips",
+   "needs": [
+    "augment-slots-choose-one"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "upgrades",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "augment-energy-drain",
+   "group": "abilities",
+   "what": "Active body upgrades drain one energy bar while on; higher levels drain faster.",
+   "input": "toggle upgrade",
+   "numbers": {},
+   "feedback": "energy bar falls",
+   "needs": [
+    "augment-slots-choose-one"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "energy-refill-cells-station",
+   "group": "pickups",
+   "what": "Energy cells and charging stations refill the energy bar.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "bar fills",
+   "needs": [
+    "augment-energy-drain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "augment-light",
+   "group": "abilities",
+   "what": "A built-in light lights the way and uses a little energy.",
+   "input": "toggle",
+   "numbers": {},
+   "feedback": "light beam",
+   "needs": [
+    "augment-energy-drain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "augment-target-marker",
+   "group": "abilities",
+   "what": "An upgrade marks hostile people on screen and shows target details.",
+   "input": "",
+   "numbers": {},
+   "feedback": "target readout",
+   "needs": [
+    "augment-energy-drain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "augment-cloak-invisible",
+   "group": "abilities",
+   "what": "An upgrade makes the player invisible to people while it drains energy.",
+   "input": "toggle",
+   "numbers": {},
+   "feedback": "player transparent",
+   "needs": [
+    "augment-energy-drain"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "augment-speed-jump",
+   "group": "abilities",
+   "what": "An upgrade raises run speed and jump height and cuts fall damage.",
+   "input": "toggle",
+   "numbers": {},
+   "feedback": "faster movement",
+   "needs": [
+    "augment-energy-drain"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "augment-ballistic-armour",
+   "group": "abilities",
+   "what": "An upgrade cuts damage from bullets or explosions.",
+   "input": "toggle",
+   "numbers": {},
+   "feedback": "armour hum",
+   "needs": [
+    "augment-energy-drain"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "augment-regeneration",
+   "group": "abilities",
+   "what": "An upgrade heals body parts over time while on.",
+   "input": "toggle",
+   "numbers": {},
+   "feedback": "health rises",
+   "needs": [
+    "augment-energy-drain"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "augment-vision-through-walls",
+   "group": "abilities",
+   "what": "An upgrade shows people and things through walls or in the dark.",
+   "input": "toggle",
+   "numbers": {},
+   "feedback": "vision overlay",
+   "needs": [
+    "augment-energy-drain"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "augment-aim-stabilise",
+   "group": "abilities",
+   "what": "An upgrade steadies aim and reduces spread.",
+   "input": "toggle",
+   "numbers": {},
+   "feedback": "steadier crosshair",
+   "needs": [
+    "augment-energy-drain"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "augment-strength-lift",
+   "group": "abilities",
+   "what": "An upgrade lets the player lift heavy objects and hit harder in melee.",
+   "input": "toggle",
+   "numbers": {},
+   "feedback": "heavy objects movable",
+   "needs": [
+    "augment-energy-drain"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "augment-drone-spy",
+   "group": "abilities",
+   "what": "An upgrade sends a small flying drone the player steers, which can emit a pulse.",
+   "input": "toggle",
+   "numbers": {},
+   "feedback": "drone view",
+   "needs": [
+    "augment-energy-drain"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "lockpicking",
+   "group": "interaction",
+   "what": "Locks are opened with single-use picks; skill sets how many picks each lock takes.",
+   "input": "use pick on lock",
+   "numbers": {},
+   "feedback": "lock strength bar",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lockpicking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "multitool-bypass-panel",
+   "group": "interaction",
+   "what": "Electronic panels and keypads are bypassed with single-use tools; skill sets how many.",
+   "input": "use tool on panel",
+   "numbers": {},
+   "feedback": "bar drops",
+   "needs": [
+    "lock-strength-bar"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hacking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lock-strength-bar",
+   "group": "ui-hud",
+   "what": "A lock or panel shows a strength value that picks or tools reduce.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "code-locks",
+   "group": "puzzles",
+   "what": "Doors and safes open by entering a number code learned in the world.",
+   "input": "type code",
+   "numbers": {},
+   "feedback": "keypad",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "code-locks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "code-lock-panel",
+   "group": "ui-hud",
+   "what": "A keypad screen where digits are typed.",
+   "input": "press digits",
+   "numbers": {},
+   "feedback": "keypad",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "code-lock-panel",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "notes-code-log",
+   "group": "ui-menus",
+   "what": "Codes and passwords read in notes and mail are kept in a log for later.",
+   "input": "log screen",
+   "numbers": {},
+   "feedback": "list",
+   "needs": [
+    "code-locks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "computers-mail-login",
+   "group": "interaction",
+   "what": "Terminals with a login show mail, accounts and controls.",
+   "input": "log in",
+   "numbers": {},
+   "feedback": "terminal screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hacking-terminal",
+   "group": "interaction",
+   "what": "A computer is hacked within a time to read mail and take control of cameras, turrets and doors.",
+   "input": "use terminal",
+   "numbers": {},
+   "feedback": "hack timer",
+   "needs": [
+    "computers-mail-login"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hacking-terminal",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "documents-readables",
+   "group": "world",
+   "what": "Readable books, notes and papers give story, hints and codes.",
+   "input": "read",
+   "numbers": {},
+   "feedback": "text window",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keys-and-doors",
+   "group": "level-pieces",
+   "what": "A locked door opens only with its matching key.",
+   "input": "use with key",
+   "numbers": {},
+   "feedback": "unlock sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "keys-and-doors",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyring-auto",
+   "group": "inventory",
+   "what": "Found keys go to one keyring and are used automatically at their doors.",
+   "input": "",
+   "numbers": {},
+   "feedback": "key list",
+   "needs": [
+    "keys-and-doors"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "breakable-doors-force",
+   "group": "level-pieces",
+   "what": "Some doors and crates can be broken with damage or explosives.",
+   "input": "attack door",
+   "numbers": {},
+   "feedback": "door breaks",
+   "needs": [
+    "destructible-props"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "destructible-props",
+   "group": "level-pieces",
+   "what": "Objects take damage and break.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "debris",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "destructible-props",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "vents-alternate-routes",
+   "group": "level-pieces",
+   "what": "Vents, sewers and rooftops give other ways around guarded doors.",
+   "input": "crawl in",
+   "numbers": {},
+   "feedback": "tight space",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "multiple-paths-design",
+   "group": "level-pieces",
+   "what": "Each goal can be reached by several routes: stealth, force, hacking, talk, climbing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "physics-objects",
+   "group": "world",
+   "what": "Loose objects fall, slide and collide under physics.",
+   "input": "",
+   "numbers": {},
+   "feedback": "objects tumble",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "physics-objects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pick-up-carry-throw",
+   "group": "interaction",
+   "what": "Boxes, barrels and bodies can be picked up, carried, dropped and thrown.",
+   "input": "use to pick up",
+   "numbers": {},
+   "feedback": "held object",
+   "needs": [
+    "physics-objects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "throwing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stack-objects-climb",
+   "group": "interaction",
+   "what": "Carried objects can be stacked to make steps to high places.",
+   "input": "drop object",
+   "numbers": {},
+   "feedback": "stack",
+   "needs": [
+    "pick-up-carry-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazards",
+   "group": "hazards",
+   "what": "Dangerous level spots harm the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hazards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-gas-cloud",
+   "group": "hazards",
+   "what": "Toxic gas hurts and blurs while inside it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cough, blur",
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-radiation",
+   "group": "hazards",
+   "what": "Radiation zones hurt slowly over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clicks, damage",
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-electric-floor",
+   "group": "hazards",
+   "what": "Electrified surfaces shock whoever touches them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sparks",
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-fire-burning",
+   "group": "hazards",
+   "what": "Fire burns whoever walks into it and can spread to them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flames on body",
+   "needs": [
+    "status-burn"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour-suit-charge",
+   "group": "inventory",
+   "what": "Wearable suits cut certain damage or hide the player and wear down with a charge.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "suit bar",
+   "needs": [
+    "equipment"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "armour",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "equipment",
+   "group": "inventory",
+   "what": "Worn items in slots change stats.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "gear on body",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "equipment",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory-grid-size",
+   "group": "inventory",
+   "what": "Items take width-by-height space in a grid pack and space is the limit.",
+   "input": "drag items",
+   "numbers": {},
+   "feedback": "grid",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory",
+   "group": "inventory",
+   "what": "The player holds a list of items to use, equip or drop.",
+   "input": "inventory screen",
+   "numbers": {},
+   "feedback": "item list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quick-belt-slots",
+   "group": "ui-hud",
+   "what": "Number keys select items placed in a quick belt.",
+   "input": "number keys",
+   "numbers": {},
+   "feedback": "belt bar",
+   "needs": [
+    "inventory-grid-size"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hotbar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "economy",
+   "group": "economy",
+   "what": "Money is earned and spent.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "merchant-buy-sell",
+   "group": "economy",
+   "what": "Vendors sell items for credits and buy back some.",
+   "input": "talk",
+   "numbers": {},
+   "feedback": "shop list",
+   "needs": [
+    "shops"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vending-machine",
+   "group": "level-pieces",
+   "what": "A machine gives food or drink for money.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "item drops",
+   "needs": [
+    "economy"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loot-bodies-search",
+   "group": "pickups",
+   "what": "Defeated people can be searched for their weapon, ammo, money and keys.",
+   "input": "use on body",
+   "numbers": {},
+   "feedback": "items taken",
+   "needs": [
+    "loot-drops"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loot-drops",
+   "group": "economy",
+   "what": "Killed things drop items.",
+   "input": "",
+   "numbers": {},
+   "feedback": "items on ground",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-drops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue",
+   "group": "dialogue",
+   "what": "Characters speak lines shown as subtitles; the player advances or listens.",
+   "input": "",
+   "numbers": {},
+   "feedback": "speech",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "dialogue",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-choices",
+   "group": "dialogue",
+   "what": "The player picks a reply from a list and the story reacts.",
+   "input": "choose reply",
+   "numbers": {},
+   "feedback": "choice list",
+   "needs": [
+    "dialogue"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "dialogue-choices",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "radio-handler-calls",
+   "group": "dialogue",
+   "what": "A voice in the player's ear speaks and gives hints during play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "portrait and subtitle",
+   "needs": [
+    "dialogue"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quests",
+   "group": "quests",
+   "what": "Tasks given by characters with steps and rewards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "quest log",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "quests",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "side-quests",
+   "group": "quests",
+   "what": "Optional jobs give extra rewards.",
+   "input": "talk to giver",
+   "numbers": {},
+   "feedback": "quest log",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "quests",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hub-district-side-quests",
+   "group": "quests",
+   "what": "Some levels are open districts with side jobs and shops between main missions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "branch-flags",
+   "group": "progression",
+   "what": "Each choice stores a flag or counter that later scenes read to open or lock lines and scenes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-flags",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ally-faction-swap",
+   "group": "allies",
+   "what": "Side characters help or turn hostile depending on choices.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ally turns",
+   "needs": [
+    "relationships"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "neutral-until-attacked",
+   "group": "enemies",
+   "what": "Some people are neutral until shot, then attack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "turn hostile",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ai",
+   "group": "enemies",
+   "what": "Enemies sense, choose an action and move with their own rules.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "patrol-ai",
+   "group": "enemies",
+   "what": "An enemy walks a set route of points until it notices something.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "patrol-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ranged-shooter",
+   "group": "enemies",
+   "what": "An enemy shoots at the player from range and moves between shots.",
+   "input": "",
+   "numbers": {
+    "notice": "sight cone and noise"
+   },
+   "feedback": "muzzle flashes",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-cover-peek",
+   "group": "enemies",
+   "what": "An enemy hides behind cover and leans out to shoot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "enemy peeking",
+   "needs": [
+    "enemy-ranged-shooter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flee-low-health",
+   "group": "enemies",
+   "what": "An enemy runs away when its health is low.",
+   "input": "",
+   "numbers": {},
+   "feedback": "enemy flees",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-elite-variant",
+   "group": "enemies",
+   "what": "Elite versions of an enemy have more health and an extra ability.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured health bar",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "elite-variants",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-leap-claw",
+   "group": "enemies",
+   "what": "A small creature leaps across distance and claws in melee.",
+   "input": "",
+   "numbers": {
+    "health": "about 50"
+   },
+   "feedback": "leap",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-acid-spit-dot",
+   "group": "enemies",
+   "what": "A creature spits acid that damages over time.",
+   "input": "",
+   "numbers": {
+    "damage": "about 20 per s for about 10 s"
+   },
+   "feedback": "green spit",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-heavy-slam",
+   "group": "enemies",
+   "what": "A huge slow enemy slams the ground and resists most damage.",
+   "input": "",
+   "numbers": {
+    "health": "200 to 400 (sources differ)"
+   },
+   "feedback": "ground shake",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-pack-biter",
+   "group": "enemies",
+   "what": "Fast animals hunt in packs, run at the player and bite.",
+   "input": "",
+   "numbers": {
+    "bite": "about 5"
+   },
+   "feedback": "barking",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ambient-critters",
+   "group": "world",
+   "what": "Small harmless animals wander and scatter.",
+   "input": "",
+   "numbers": {},
+   "feedback": "critters",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ambient-wildlife",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-patrol-robot",
+   "group": "enemies",
+   "what": "A machine patrols a route and shoots at range; immune to some stuns, weak to electric pulse.",
+   "input": "",
+   "numbers": {
+    "health": "150",
+    "emp_health": "40"
+   },
+   "feedback": "robot sounds",
+   "needs": [
+    "patrol-ai"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-machine-turrets",
+   "group": "enemies",
+   "what": "Machine guards shoot in an area and die fast to fire or hacking.",
+   "input": "",
+   "numbers": {},
+   "feedback": "robot sounds",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flying-drone-pack",
+   "group": "enemies",
+   "what": "Small hover machines fly in groups and fire.",
+   "input": "",
+   "numbers": {},
+   "feedback": "buzzing",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bosses",
+   "group": "bosses",
+   "what": "A large enemy with much health ends a section.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-boss-cloak",
+   "group": "bosses",
+   "what": "A boss turns invisible, moves and strikes, then reveals.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shimmer",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-health-bar",
+   "group": "ui-hud",
+   "what": "A large bar shows a boss's health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at top",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "friendly-hacked-robot",
+   "group": "allies",
+   "what": "A hacked or freed machine follows and fights for the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ally robot",
+   "needs": [
+    "hacking-terminal"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "companions",
+   "group": "allies",
+   "what": "A friendly character follows and helps the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "companion near player",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "companions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "multiple-endings",
+   "group": "progression",
+   "what": "The final outcome changes by who survived and the flags set, giving several endings.",
+   "input": "",
+   "numbers": {
+    "endings": "3"
+   },
+   "feedback": "ending summary",
+   "needs": [
+    "branch-flags"
+   ],
+   "excludes": [],
+   "first_unit": 15,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "Game state is written to disk and read back to continue later.",
+   "input": "menu or automatic",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-anywhere",
+   "group": "save",
+   "what": "The player can save at any moment to a slot.",
+   "input": "save menu",
+   "numbers": {},
+   "feedback": "slot list",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-slots",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quicksave",
+   "group": "save",
+   "what": "One key saves instantly and another loads the last quicksave.",
+   "input": "quicksave key",
+   "numbers": {},
+   "feedback": "message",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave-level-change",
+   "group": "save",
+   "what": "The game saves itself when a new level loads.",
+   "input": "",
+   "numbers": {},
+   "feedback": "save note",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar",
+   "group": "ui-hud",
+   "what": "A bar shows current health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "A body diagram colours each part by its health.",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "message-log",
+   "group": "ui-hud",
+   "what": "A scrolling text log shows pickups, goals and messages.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "target-info-readout",
+   "group": "ui-hud",
+   "what": "A box shows the name and health of what the crosshair is on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "readout",
+   "needs": [
+    "crosshair"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "goals-notes-screen",
+   "group": "ui-menus",
+   "what": "A screen lists current goals, completed goals and notes.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-customiser",
+   "group": "meta",
+   "what": "A screen to choose how the character looks.",
+   "input": "creation screen",
+   "numbers": {},
+   "feedback": "preview",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "character-customiser",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cutscenes",
+   "group": "meta",
+   "what": "Non-interactive scripted scenes play between parts.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "cinematic",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty",
+   "group": "meta",
+   "what": "A chosen difficulty changes enemy strength and other tuning.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A start screen with new game, continue, settings and quit.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A screen to change controls, sound volumes, video and other options.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "settings screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key pauses play and opens a menu to resume, change settings or quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "game frozen, menu shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "game-over",
+   "group": "match-rules",
+   "what": "When the lose condition is met play stops and a fail screen shows.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fail screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound play and change with places and events.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "projectiles",
+  "status-effects",
+  "stats",
+  "special-abilities",
+  "first-person",
+  "mouse-look",
+  "walking",
+  "sprint",
+  "walk-run-noise",
+  "crouch",
+  "crouch-quiet",
+  "jumping",
+  "lean-peek",
+  "climbing",
+  "fall-damage",
+  "hit-points",
+  "body-part-health",
+  "heal-per-part",
+  "healing-items",
+  "consumable-food-drink",
+  "shooting",
+  "crosshair",
+  "weapon-skill-accuracy",
+  "weapon-pistol",
+  "weapon-silenced",
+  "weapon-crossbow-darts",
+  "melee-attack",
+  "weapon-melee-blade",
+  "weapon-melee-club-nonlethal",
+  "weapon-stun-prod",
+  "weapon-pepper-spray-blind",
+  "weapon-switching",
+  "weapon-mods-attach",
+  "weapon-stats-screen",
+  "laser-sight",
+  "aiming",
+  "ammo",
+  "ammo-kinds-many",
+  "ammo-carry-cap",
+  "ammo-clip-reload",
+  "ammo-counter",
+  "lethal-nonlethal-choice",
+  "knocked-out-wake",
+  "throwing",
+  "explosives",
+  "grenade-kinds-special",
+  "mine-stick-to-wall",
+  "disarm-mine",
+  "emp-disable-machines",
+  "damage-types-resist",
+  "status-burn",
+  "status-stun",
+  "stealth",
+  "noise-detection",
+  "vision-cones",
+  "enemy-search-last-seen",
+  "hiding",
+  "enemy-distract-thrown-object",
+  "hide-bodies",
+  "enemy-find-body-alert",
+  "stealth-takedown",
+  "security-cameras",
+  "enemy-call-alarm",
+  "alarm-reinforcements",
+  "skill-points-spend",
+  "skill-tier-four-levels",
+  "skill-points-from-goals",
+  "skill-environment-resist",
+  "augment-slots-choose-one",
+  "augment-level-up",
+  "augment-energy-drain",
+  "energy-refill-cells-station",
+  "augment-light",
+  "augment-target-marker",
+  "lockpicking",
+  "multitool-bypass-panel",
+  "lock-strength-bar",
+  "code-locks",
+  "code-lock-panel",
+  "notes-code-log",
+  "computers-mail-login",
+  "hacking-terminal",
+  "documents-readables",
+  "keys-and-doors",
+  "keyring-auto",
+  "breakable-doors-force",
+  "destructible-props",
+  "vents-alternate-routes",
+  "multiple-paths-design",
+  "physics-objects",
+  "pick-up-carry-throw",
+  "stack-objects-climb",
+  "hazards",
+  "inventory-grid-size",
+  "inventory",
+  "quick-belt-slots",
+  "loot-bodies-search",
+  "loot-drops",
+  "dialogue",
+  "dialogue-choices",
+  "radio-handler-calls",
+  "quests",
+  "branch-flags",
+  "neutral-until-attacked",
+  "enemy-ai",
+  "patrol-ai",
+  "enemy-ranged-shooter",
+  "enemy-cover-peek",
+  "enemy-flee-low-health",
+  "ambient-critters",
+  "save-load",
+  "save-anywhere",
+  "quicksave",
+  "autosave-level-change",
+  "health-bar",
+  "message-log",
+  "target-info-readout",
+  "goals-notes-screen",
+  "character-customiser",
+  "cutscenes",
+  "difficulty",
+  "title-menu",
+  "settings-menu",
+  "pause-menu",
+  "game-over",
+  "music-ambience"
+ ],
+ "not_sure": [
+  "Reload times per weapon",
+  "Exact list of weapon upgrade kits",
+  "Enemy health per guide (sources disagree)",
+  "How long knocked-out enemies stay down",
+  "Thermoptic and ballistic suit charge durations",
+  "Whether a mantle or lean exists (memory says lean exists on keys)"
+ ]
+}

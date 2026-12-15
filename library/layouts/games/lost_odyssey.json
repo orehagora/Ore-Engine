@@ -1,0 +1,297 @@
+{
+ "key": "lost_odyssey",
+ "title": "chapter 1: one town and one dungeon (about 20 areas, 4 chapters)",
+ "archetype": "town_dungeon",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "TOWN HUB",
+   "rect": [
+    0,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FIELD PATH",
+   "rect": [
+    20,
+    0,
+    30,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "DUNGEON ENTRY",
+   "rect": [
+    50,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "DUNGEON ROOM 1",
+   "rect": [
+    62,
+    0,
+    12,
+    16
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "DUNGEON ROOM 2",
+   "rect": [
+    62,
+    16,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CHEST DEAD END",
+   "rect": [
+    54,
+    16,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "DUNGEON ROOM 3",
+   "rect": [
+    42,
+    16,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS ROOM",
+   "rect": [
+    26,
+    16,
+    16,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    50,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    62,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    73,
+    16
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    62,
+    17
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    54,
+    17
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    42,
+    17
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "npc",
+   "at": [
+    3,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    4,
+    2
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    63,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    55,
+    17
+   ],
+   "count": 3
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    43,
+    17
+   ]
+  },
+  {
+   "kind": "boss",
+   "at": [
+    27,
+    17
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    28,
+    18
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r7",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "linear dungeon with side rooms, chests",
+  "story gate only"
+ ],
+ "mechanics": []
+}

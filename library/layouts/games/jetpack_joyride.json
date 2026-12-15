@@ -1,0 +1,158 @@
+{
+ "key": "jetpack_joyride",
+ "title": "endless corridor (set pieces about one screen wide each)",
+ "archetype": "side_scroll_corridor",
+ "grid": 2,
+ "speed": 10,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "BLOCK 1 START",
+   "rect": [
+    0,
+    0,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "BLOCK 2 HAZARD",
+   "rect": [
+    0,
+    12,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "BLOCK 3 HAZARD",
+   "rect": [
+    0,
+    24,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "BLOCK 4 HAZARD",
+   "rect": [
+    0,
+    36,
+    20,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    19,
+    12
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    1,
+    24
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    19,
+    36
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    1,
+    13
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    2,
+    14
+   ],
+   "count": 6
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    1,
+    25
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    1,
+    37
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    2,
+    38
+   ],
+   "count": 6
+  },
+  {
+   "kind": "goal",
+   "at": [
+    3,
+    37
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "notes": [
+  "next block picked at random from a pool",
+  "no gates, no checkpoints"
+ ],
+ "mechanics": []
+}

@@ -1,0 +1,245 @@
+{
+ "key": "princess_maker_2",
+ "title": "One town hub with school, work, home, palace, shop menus; 4 outdoor areas",
+ "archetype": "hub_menu",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "TOWN HUB",
+   "rect": [
+    0,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCHOOL",
+   "rect": [
+    14,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "WORK",
+   "rect": [
+    22,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HOME",
+   "rect": [
+    30,
+    0,
+    8,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "PALACE",
+   "rect": [
+    30,
+    14,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "shop",
+   "label": "SHOP",
+   "rect": [
+    0,
+    -6,
+    6,
+    6
+   ]
+  },
+  {
+   "id": "b1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OUTDOOR AREA 1",
+   "rect": [
+    22,
+    -8,
+    12,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    14,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    22,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    30,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    37,
+    14
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r0",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    1,
+    0
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "b1",
+   "kind": "door",
+   "at": [
+    23,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    6,
+    7
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    6,
+    7
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    7,
+    7
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    8,
+    7
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "key",
+   "at": [
+    25,
+    4
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    33,
+    7
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    35,
+    18
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "b1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [
+  [
+   "r0",
+   "b0"
+  ],
+  [
+   "r2",
+   "b1"
+  ]
+ ],
+ "notes": []
+}

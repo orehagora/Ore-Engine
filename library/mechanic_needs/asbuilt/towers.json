@@ -1,0 +1,124 @@
+{
+  "file": "engine/game/towers.cpp",
+  "lines": 312,
+  "summary": "Tower defence on the walking sim's combat: hostile creatures walk waypoint lanes to a goal and leak lives, towers bought on spots fire with targeting rules, splash and upgrades, kill bounties, optional MOBA creeps walking the lanes back, and an auto-player that builds by lane coverage.",
+  "atoms": [
+    {
+      "id": "creep-paths",
+      "what": "Every hostile creature (not a match seat) is put at the first point of the next lane in turn and walks it leg by leg as its own think step, replacing the creature brain.",
+      "record_keys": ["towers", "towers.lanes", "combat"],
+      "data_files": [],
+      "functions": ["Towers::make", "Towers::think", "ground"],
+      "hooks": {"build": "game.cpp:571 load_record towers = arena ? Towers::make(rec) (needs combat); game.cpp:663 towers->start", "step": "creatures.cpp:271 Mobs step: Towers::think in the think chain (after Match::think, Bots::think)", "save": "game.cpp:1641/1712 towers->save/load ('walk')"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Mob::p, v, goal, dir, face, mode, cool, t (writes directly)", "Mobs::hostile", "Arena::floor_at", "Game::gen.surface"],
+      "bot": "none",
+      "checked_by": ["towers_checks.cpp: a wave's creatures start at the lane's first point, walk to its goal and leak"],
+      "hard_coded": ["default lane and spot layout when absent", "0.5 m leg arrive"]
+    },
+    {
+      "id": "goal-leak-lives",
+      "what": "A creature reaching its lane's end leaks: it is removed without a kill and costs 'leak' lives (a creature kind's 'leak' overrides); at zero lives the game is lost (Ui 'lose').",
+      "record_keys": ["towers.lives", "towers.leak", "combat.creatures.<kind>.leak"],
+      "data_files": [],
+      "functions": ["Towers::think", "Towers::tick", "Towers::goal"],
+      "hooks": {"step": "creatures.cpp:271 Towers::think; game.cpp:967 towers->tick (loss)", "events": "leak, td_lost", "draw": "hud.cpp:312 towers->draw (LIVES)", "plan": "game.cpp:1782 towers->goal", "save": "towers->save 'n', 'lost'"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Ui::act('lose')", "Game::sfx('hurt')"],
+      "bot": "none",
+      "checked_by": ["towers_checks.cpp: ... 2 lives gone: the game is lost"],
+      "hard_coded": ["lives 20, leak 1 defaults", "'hurt' sound"]
+    },
+    {
+      "id": "tower-placement",
+      "what": "Towers of a kind are bought with gold onto free predefined spots (one per spot); the player picks the kind with a key and builds with a cursor order (right-click) near a spot.",
+      "record_keys": ["towers.spots", "towers.kinds", "towers.kinds.<k>.cost", "towers.kinds.<k>.colour", "towers.reach"],
+      "data_files": [],
+      "functions": ["Towers::build", "Towers::at", "Towers::kinds", "Towers::tick", "Towers::draw"],
+      "hooks": {"keys": "game.cpp:356 'tower_kind' T (where 1, g.towers); Cursor::orders (right-click) in towers->tick", "step": "game.cpp:967 towers->tick", "draw": "hud.cpp:312 towers->draw (spots, lane dots via Cursor::screen)", "events": "tower_built", "save": "towers->save 'built'"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Cursor::orders, Cursor::screen", "Arena::stats['towers']", "Game::sfx"],
+      "bot": "tower-auto-build",
+      "checked_by": ["towers_checks.cpp: a spot's lane cover, bought for 30 (not twice on one spot)", "towers_checks.cpp: Page Up picks the next kind, a right-click by spot 3 builds it, a second upgrades it"],
+      "hard_coded": ["default kinds arrow and cannon", "cost default 50", "reach default 1.5", "'ui_select' sound", "key comment says Page Up/G but table binds T"]
+    },
+    {
+      "id": "tower-targeting-fire",
+      "what": "Each tower fires every 'every' seconds at a lane walker in range chosen by aim 'first' (furthest along), 'last', 'strong' (most hp) or 'near', with optional splash hitting other walkers around the target.",
+      "record_keys": ["towers.kinds.<k>.range", "towers.kinds.<k>.damage", "towers.kinds.<k>.every", "towers.kinds.<k>.aim", "towers.kinds.<k>.splash"],
+      "data_files": [],
+      "functions": ["Towers::tick", "Towers::stats"],
+      "hooks": {"step": "game.cpp:967 towers->tick"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Mobs::hurt", "Mobs::live"],
+      "bot": "none",
+      "checked_by": ["towers_checks.cpp: it kills the wave before a leak", "towers_checks.cpp: aim 'strong' hits the healthier creature first"],
+      "hard_coded": ["range 6, damage 2, every 0.8 defaults", "along = leg*1000 - distance"]
+    },
+    {
+      "id": "tower-upgrade",
+      "what": "A built tower can be upgraded through its kind's 'up' list; each level costs gold and overrides the numbers it names; the player upgrades by a cursor order on a built spot.",
+      "record_keys": ["towers.kinds.<k>.up", "towers.kinds.<k>.up[].cost"],
+      "data_files": [],
+      "functions": ["Towers::upgrade", "Towers::stats"],
+      "hooks": {"step": "game.cpp:967 towers->tick (cursor orders)", "events": "tower_up", "draw": "hud.cpp:312 level number over the spot"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": [],
+      "bot": "Upgrades the best-covering tower when no build is affordable.",
+      "checked_by": ["towers_checks.cpp: upgraded for 20 (damage 20, range 6), no gold for more"],
+      "hard_coded": []
+    },
+    {
+      "id": "kill-bounty-gold",
+      "what": "Gold starts at 'money' and each tower kill pays 'bounty'; a join hook (Towers::wallet) can hand the gold to the money economy instead.",
+      "record_keys": ["towers.money", "towers.bounty"],
+      "data_files": [],
+      "functions": ["Towers::gold", "Towers::tick"],
+      "hooks": {"step": "game.cpp:967 towers->tick", "draw": "hud.cpp:312 GOLD", "save": "towers->save 'money'"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Towers::wallet (static std::function join hook)"],
+      "bot": "none",
+      "checked_by": ["towers_checks.cpp: each kill pays 7"],
+      "hard_coded": ["money 100, bounty 5 defaults", "only tower kills pay (player kills do not)"]
+    },
+    {
+      "id": "lanes",
+      "what": "MOBA creeps: every 'every' seconds 'count' tame creeps of a kind start at each lane's goal and walk it backwards; ours and theirs within reach stop and fight; ours reaching a lane's first point is a push.",
+      "record_keys": ["towers.creeps", "towers.creeps.kind", "towers.creeps.every", "towers.creeps.count", "towers.creeps.damage", "towers.creeps.hit_every", "towers.creeps.reach"],
+      "data_files": [],
+      "functions": ["Towers::tick", "Towers::think", "Towers::goal"],
+      "hooks": {"step": "game.cpp:967 towers->tick (spawn) and creatures.cpp:271 Towers::think (fight, push)", "events": "lane_push", "plan": "towers->goal 'push the lanes'", "save": "towers->save 'creeps'"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Mobs::spawn, Mob::tame", "Mobs::hurt"],
+      "bot": "none",
+      "checked_by": ["towers_checks.cpp: towers lanes: our creeps start at the lane's goal, fight the wave where they meet, push through", "towers_checks.cpp: towers lanes: without 'creeps' no creeps of ours and no fights"],
+      "hard_coded": ["kind default 'wolf'", "every 12, count 2, damage 2, hit_every 1, reach 1.6", "0.8 m spawn spacing"]
+    },
+    {
+      "id": "tower-auto-build",
+      "what": "Twice a second the auto-player builds the affordable kind on the free spot with the most lane in range times damage rate, else upgrades the best-covering tower, else saves gold, and puts it in the plan line.",
+      "record_keys": [],
+      "data_files": [],
+      "functions": ["Towers::tick", "Towers::cover", "Towers::plan"],
+      "hooks": {"bot": "game.cpp:967 towers->tick (g.ai)", "plan": "game.cpp:1782 towers->plan / goal"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": [],
+      "bot": "This is the bot behaviour.",
+      "checked_by": ["towers_checks.cpp: the auto-player builds towers, holds 3 waves and earns 'Tower Builder'; its plan says the build"],
+      "hard_coded": ["0.5 s think", "lane sampled every 0.5 m"]
+    }
+  ],
+  "overlaps": [
+    {"with": "engine/game/build.cpp", "what": "Tower placement twice: towers.cpp's spot towers vs build.cpp's grid-build kind 'tower' (mech_ids tower-placement points at build.cpp)."},
+    {"with": "engine/game/waves.cpp", "what": "Waves own who spawns and the win; towers re-place every hostile spawn at a lane start, overriding waves' 'at' spawn points."},
+    {"with": "engine/game/rts.cpp, match.cpp, bots.cpp, extras_b (Xb)", "what": "All fight over the creature's think step in one if-chain at creatures.cpp:271 (Match, Bots, Towers, Rts, Xb); first to return true owns the creature."},
+    {"with": "engine/game/economy.cpp", "what": "Its own gold beside the economy base's money; joined only through the static Towers::wallet hook."}
+  ],
+  "coupling": [
+    "Needs 'combat' (arena) and practically 'cursor' (player orders, HUD marks via Cursor::screen) and 'waves' (spawns and win).",
+    "creatures.cpp calls Towers::think directly in the think chain; hud.cpp calls towers->draw.",
+    "Leak override read from the creature kind's 'leak' key (combat creatures).",
+    "Towers::wallet is a process-wide static hook set by the economy join."
+  ],
+  "notes": "Walkers are keyed by Mob pointer; save maps them by index in mobs.live, so load must run after the arena's mobs are rebuilt in the same order. Tower cooldowns are saved. The think step owns hostile creatures entirely (they never use their own brain while walking a lane)."
+}

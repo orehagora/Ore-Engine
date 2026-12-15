@@ -1,0 +1,1053 @@
+{
+ "key": "kirby_s_pinball_land",
+ "world": "screen or cards",
+ "camera": [
+  "screen"
+ ],
+ "unit": "table",
+ "atoms": [
+  {
+   "id": "cam-fixed-screen",
+   "group": "camera",
+   "what": "The whole play area fits one fixed screen; the camera does not move.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "single-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "board-screen-switch",
+   "group": "camera",
+   "what": "Each board is one screen; the view cuts to the board the ball is on.",
+   "input": "",
+   "numbers": {
+    "boards": "3 per table"
+   },
+   "feedback": "screen cut",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ball-hero-physics",
+   "group": "movement",
+   "what": "The hero is the ball: it rolls down the slope under gravity and bounces off everything.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rolling sprite",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "ball-physics",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "flipper-pair-hold",
+   "group": "interaction",
+   "what": "Holding a button swings its flipper up; releasing drops it; one button per side.",
+   "input": "left and right buttons",
+   "numbers": {},
+   "feedback": "flipper click",
+   "needs": [
+    "ball-hero-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pinball-flippers-bumpers",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "flipper-per-board",
+   "group": "level-pieces",
+   "what": "Every board has its own flipper pair, so the ball is played on all three boards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "flipper-pair-hold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "board-nudge",
+   "group": "interaction",
+   "what": "Pressing a direction or a second button shakes the board to free a stuck ball.",
+   "input": "nudge button",
+   "numbers": {},
+   "feedback": "board shakes",
+   "needs": [
+    "ball-hero-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "nudge-tilt-lock",
+   "group": "interaction",
+   "what": "Nudging too much locks the flippers for a moment.",
+   "input": "",
+   "numbers": {
+    "limit": "unknown"
+   },
+   "feedback": "tilt warning",
+   "needs": [
+    "board-nudge"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "ball-launch-start",
+   "group": "level-pieces",
+   "what": "Each life starts with the ball kicked up from a plunger or springboard.",
+   "input": "press to launch",
+   "numbers": {},
+   "feedback": "launch sound",
+   "needs": [
+    "ball-hero-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "board-stack-three",
+   "group": "world",
+   "what": "A table is three stacked boards: bottom, middle and top.",
+   "input": "",
+   "numbers": {
+    "boards": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "launcher-up-floor",
+   "group": "level-pieces",
+   "what": "Launcher characters or objects catch the ball and shoot it up to the next board on a timer.",
+   "input": "hit the launcher",
+   "numbers": {},
+   "feedback": "ball flies up",
+   "needs": [
+    "board-stack-three"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "warp-star-bottom-hub",
+   "group": "level-pieces",
+   "what": "A star on the bottom board takes the ball back to the hub.",
+   "input": "hit the star",
+   "numbers": {},
+   "feedback": "ride animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "warp-star-middle-bonus",
+   "group": "level-pieces",
+   "what": "A star on the middle board takes the ball into the table's bonus game.",
+   "input": "hit the star",
+   "numbers": {},
+   "feedback": "ride animation",
+   "needs": [
+    "bonus-game-room"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "warp-star-top-boss",
+   "group": "level-pieces",
+   "what": "A star on the top board takes the ball to the boss.",
+   "input": "hit the star",
+   "numbers": {},
+   "feedback": "ride animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hub-table-choice",
+   "group": "world",
+   "what": "A hub offers the three tables in any order; a fourth opens when all three are cleared.",
+   "input": "choose with flippers",
+   "numbers": {
+    "tables": "3 plus 1"
+   },
+   "feedback": "hub screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "hub-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "key-after-boss",
+   "group": "progression",
+   "what": "After a boss falls a key appears and must be collected to clear the table.",
+   "input": "hit the key",
+   "numbers": {},
+   "feedback": "key jingle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "keys-and-doors",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bumper-score-bounce",
+   "group": "level-pieces",
+   "what": "Bumpers, posts, rails and rubber walls bounce the ball and score points.",
+   "input": "",
+   "numbers": {
+    "points": "unknown"
+   },
+   "feedback": "bumper flash, ding",
+   "needs": [
+    "ball-hero-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pinball-flippers-bumpers",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rail-ramp-guide",
+   "group": "level-pieces",
+   "what": "Rails and lanes guide the ball along set paths.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ball-hero-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "drain-bottom",
+   "group": "match-rules",
+   "what": "A ball that falls through the bottom board drains.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fall animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drain-springboard-rescue",
+   "group": "level-pieces",
+   "what": "At the drain a springboard bounces the ball back once; it shrinks with each use and finally fails, costing a life.",
+   "input": "press to bounce",
+   "numbers": {
+    "uses": "unknown"
+   },
+   "feedback": "springboard shrinks",
+   "needs": [
+    "drain-bottom"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gutter-slot-save",
+   "group": "level-pieces",
+   "what": "A drink item fills a side gutter slot that saves one ball, then vanishes.",
+   "input": "hit the item",
+   "numbers": {
+    "saves": "1"
+   },
+   "feedback": "slot fills",
+   "needs": [
+    "drain-bottom"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "safety-item-between-flippers",
+   "group": "pickups",
+   "what": "A safety item sits between the flippers for a short time and blocks the drain.",
+   "input": "hit the item",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "item between flippers",
+   "needs": [
+    "drain-bottom"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives-counter",
+   "group": "health",
+   "what": "The player has a number of lives; dying spends one; at zero the game is over.",
+   "input": "",
+   "numbers": {
+    "start": "unknown"
+   },
+   "feedback": "lives icon and number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "game-over-screen",
+   "group": "ui-menus",
+   "what": "When the run or the last life ends a game-over screen offers retry or quit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "extra-life-letters",
+   "group": "pickups",
+   "what": "After a boss a ball cycling through five letters appears; spelling the word gives a life; letters reset each cleared table.",
+   "input": "hit the letter ball",
+   "numbers": {
+    "letters": "5"
+   },
+   "feedback": "letters light up",
+   "needs": [
+    "lives-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-bumper-score",
+   "group": "enemies",
+   "what": "Enemies sit on boards as bumpers that score; some can be defeated.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bumper-score-bounce"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-break-after-hits",
+   "group": "enemies",
+   "what": "Some bumper enemies break after a set number of hits.",
+   "input": "",
+   "numbers": {
+    "hits": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-bumper-score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-shelf-walker",
+   "group": "enemies",
+   "what": "Small enemies walk back and forth on a shelf; a hit defeats them or scores.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-loop-floater",
+   "group": "enemies",
+   "what": "Floaters drift in loops in the air over the board; touching them scores.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-shoot-at-ball",
+   "group": "enemies",
+   "what": "Shooters fire a projectile at the ball at intervals.",
+   "input": "",
+   "numbers": {
+    "interval": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-arc-swinger",
+   "group": "enemies",
+   "what": "An enemy swings an arm in an arc that knocks the ball away.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-rising-value",
+   "group": "enemies",
+   "what": "A small creature's points rise with every hit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rising numbers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-counter-hud",
+   "group": "ui-hud",
+   "what": "The current score is shown as a number.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-pool-hold",
+   "group": "scoring",
+   "what": "Bonus items add a fixed amount to a held pool.",
+   "input": "hit bonus items",
+   "numbers": {
+    "per_item": "1000",
+    "cap": "99000"
+   },
+   "feedback": "pool number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-multiplier",
+   "group": "scoring",
+   "what": "Multiplier items raise the pool's multiplier.",
+   "input": "hit multiplier items",
+   "numbers": {
+    "cap": "99"
+   },
+   "feedback": "multiplier number",
+   "needs": [
+    "bonus-pool-hold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-paid-on-life-loss",
+   "group": "scoring",
+   "what": "The pool times its multiplier is added to the score only when a life is lost.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tally screen",
+   "needs": [
+    "bonus-multiplier"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-hit-score",
+   "group": "scoring",
+   "what": "Each boss hit scores points and a defeat scores a big bonus.",
+   "input": "",
+   "numbers": {
+    "hit": "5000",
+    "defeat": "50000",
+    "last": "150000"
+   },
+   "feedback": "score pop",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-milestone-cheer",
+   "group": "scoring",
+   "what": "Every set number of points brings a short celebration.",
+   "input": "",
+   "numbers": {
+    "every": "500000"
+   },
+   "feedback": "cheer animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-table",
+   "group": "scoring",
+   "what": "A table keeps the best scores with initials.",
+   "input": "enter initials",
+   "numbers": {
+    "entries": "unknown"
+   },
+   "feedback": "table",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "leaderboards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-game-room",
+   "group": "quests",
+   "what": "Each table's bonus game is reached from the middle board and pays points, multipliers and sometimes a life.",
+   "input": "",
+   "numbers": {
+    "games": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "bonus-stage-room",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-block-break",
+   "group": "quests",
+   "what": "A bonus game where enemies and items pass along rows of blocks the ball breaks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blocks shatter",
+   "needs": [
+    "bonus-game-room"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "breakable-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-feed-catcher",
+   "group": "quests",
+   "what": "A bonus game where the ball bounces food up to a mouth at the top that eats it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bonus-game-room"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-kick-goal",
+   "group": "quests",
+   "what": "A bonus game where the ball is kicked at a goal guarded by a blob moving side to side.",
+   "input": "aim and kick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bonus-game-room"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-top-board",
+   "group": "bosses",
+   "what": "A boss on the top board is hit with the ball a number of times until it falls.",
+   "input": "",
+   "numbers": {
+    "hits": "unknown"
+   },
+   "feedback": "flash on hit",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-throw-at-ball",
+   "group": "bosses",
+   "what": "A boss throws things at the ball.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-top-board"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-disable-flipper",
+   "group": "bosses",
+   "what": "A boss can switch off one flipper for a short time.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "flipper greyed",
+   "needs": [
+    "boss-top-board"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-pair-two-stage",
+   "group": "bosses",
+   "what": "A boss fights with a junior in two stages.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-top-board"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-twin-bomb-throw",
+   "group": "bosses",
+   "what": "Twin bosses throw bombs and must each be beaten.",
+   "input": "",
+   "numbers": {
+    "bosses": "2"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-top-board"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-final-table",
+   "group": "bosses",
+   "what": "The final boss has its own table and is both bumper and target.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-top-board"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "replay-tables-after-clear",
+   "group": "progression",
+   "what": "After the last boss, the tables play again with score and lives kept.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-final-table"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pickup-invincible",
+   "group": "pickups",
+   "what": "An invincibility candy makes the ball smash through enemies for a while.",
+   "input": "hit it",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "flashing ball",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "power-ups",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "pickup-score-items",
+   "group": "pickups",
+   "what": "Food and other items on boards give points, a bonus or a multiplier.",
+   "input": "hit them",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bonus-pool-hold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "pickup-bomb-clear",
+   "group": "pickups",
+   "what": "A bomb item clears enemies from the board.",
+   "input": "hit it",
+   "numbers": {},
+   "feedback": "blast",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "save-point-once",
+   "group": "save",
+   "what": "A save point lets the player save and quit; each works once.",
+   "input": "hit it",
+   "numbers": {
+    "uses": "1 each"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-point",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "secret-code-helper",
+   "group": "meta",
+   "what": "A held button code before play brings a helper that sends the next star to the bonus game or the boss.",
+   "input": "hold buttons",
+   "numbers": {},
+   "feedback": "helper appears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cheat-codes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "boss-music",
+   "group": "audio-feedback",
+   "what": "Boss fights play their own music.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "bumper-flipper-sounds",
+   "group": "audio-feedback",
+   "what": "Bumpers, flippers and hits each play their own sound.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-fixed-screen",
+  "board-screen-switch",
+  "ball-hero-physics",
+  "flipper-pair-hold",
+  "flipper-per-board",
+  "board-nudge",
+  "nudge-tilt-lock",
+  "ball-launch-start",
+  "board-stack-three",
+  "launcher-up-floor",
+  "warp-star-bottom-hub",
+  "warp-star-middle-bonus",
+  "warp-star-top-boss",
+  "hub-table-choice",
+  "key-after-boss",
+  "bumper-score-bounce",
+  "rail-ramp-guide",
+  "drain-bottom",
+  "drain-springboard-rescue",
+  "gutter-slot-save",
+  "lives-counter",
+  "game-over-screen",
+  "extra-life-letters",
+  "enemy-bumper-score",
+  "enemy-break-after-hits",
+  "enemy-shelf-walker",
+  "enemy-loop-floater",
+  "enemy-rising-value",
+  "score-counter-hud",
+  "bonus-pool-hold",
+  "bonus-multiplier",
+  "bonus-paid-on-life-loss",
+  "boss-hit-score",
+  "high-score-table",
+  "bonus-game-room",
+  "bonus-block-break",
+  "boss-top-board",
+  "boss-throw-at-ball",
+  "pickup-score-items",
+  "save-point-once",
+  "secret-code-helper",
+  "title-menu",
+  "pause-menu",
+  "music-per-area",
+  "boss-music",
+  "bumper-flipper-sounds"
+ ],
+ "not_sure": [
+  "Ball physics, flipper swing speed and angle are not known.",
+  "Hits needed to defeat each boss are not known.",
+  "Starting lives are not known.",
+  "Whether nudging has a tilt lock is from memory.",
+  "Exact effects of most pickup items (spicy item, leaf, cake, bomb) are from memory."
+ ]
+}

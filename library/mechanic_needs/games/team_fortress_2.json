@@ -1,0 +1,1536 @@
+{
+ "key": "team_fortress_2",
+ "world": "tactical arena",
+ "camera": [
+  "first person",
+  "third person follow"
+ ],
+ "unit": "map",
+ "atoms": [
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "The view is from the avatar's eyes; the body is mostly hidden.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "mouse-look"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "Moving the mouse or right stick turns the view.",
+   "input": "mouse or right stick",
+   "numbers": {},
+   "feedback": "view turns",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "viewmodel-weapon",
+   "group": "camera",
+   "what": "The held weapon shows in the lower part of the first-person view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "weapon in hand",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "death-cam-killer",
+   "group": "camera",
+   "what": "After death the camera turns to show who killed the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "third-person view of the killer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "spectator-camera",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "scope-charge-damage",
+   "group": "combat-ranged",
+   "what": "While zoomed in, a scoped rifle charges up; the longer the zoom, the more damage the shot does.",
+   "input": "hold zoom",
+   "numbers": {
+    "body": "50 to 150",
+    "head": "150 to 450"
+   },
+   "feedback": "charge bar",
+   "needs": [
+    "aim-down-sights"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "class-roles",
+   "group": "progression",
+   "what": "Each player picks one of nine classes, each with its own speed, health and three weapons.",
+   "input": "class menu",
+   "numbers": {
+    "classes": "9"
+   },
+   "feedback": "class body",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "class-select-menu",
+   "group": "ui-menus",
+   "what": "A screen to pick or change class; changing takes effect at the next respawn.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "class grid",
+   "needs": [
+    "class-roles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "character-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "class-speed",
+   "group": "movement",
+   "what": "Each class moves at its own speed.",
+   "input": "",
+   "numbers": {
+    "range": "77 to 133 percent of base"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "class-health",
+   "group": "health",
+   "what": "Each class has its own maximum health.",
+   "input": "",
+   "numbers": {
+    "range": "125 to 300"
+   },
+   "feedback": "health number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The avatar walks on the ground in any direction at a set speed.",
+   "input": "stick or WASD",
+   "numbers": {},
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jumping",
+   "group": "movement",
+   "what": "The avatar leaps up and falls back under gravity.",
+   "input": "jump button",
+   "numbers": {},
+   "feedback": "jump animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crouch",
+   "group": "movement",
+   "what": "The avatar ducks low, lowering its height to pass under things or shrink its profile.",
+   "input": "crouch button",
+   "numbers": {
+    "crouch speed": "26 to 44 percent"
+   },
+   "feedback": "crouched pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "double-jump",
+   "group": "movement",
+   "what": "Only the fast runner class may jump a second time in the air.",
+   "input": "jump in air",
+   "numbers": {},
+   "feedback": "second jump animation",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "double-jump",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blast-jump-self",
+   "group": "movement",
+   "what": "An explosion of the player's own weapon pushes them upward and hurts them a little, used to reach high places.",
+   "input": "fire at feet and jump",
+   "numbers": {},
+   "feedback": "player flies up",
+   "needs": [
+    "explosives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "knockback",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "swimming",
+   "group": "movement",
+   "what": "The avatar swims on and below water surfaces.",
+   "input": "move in water",
+   "numbers": {
+    "speed": "61 to 107 percent of walk"
+   },
+   "feedback": "swim animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "swimming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fall-damage",
+   "group": "health",
+   "what": "Falling from a height hurts or kills the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hurt sound, health drop",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-slots-three",
+   "group": "weapons",
+   "what": "Each class carries a primary, a secondary and a melee weapon, plus build or disguise tools for two classes.",
+   "input": "number keys",
+   "numbers": {},
+   "feedback": "weapon swap",
+   "needs": [
+    "weapon-switching"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "weapon-switching",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "random-crits",
+   "group": "damage",
+   "what": "Some shots randomly become critical and deal triple damage.",
+   "input": "",
+   "numbers": {
+    "multiplier": "3"
+   },
+   "feedback": "crit sound and glow",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "critical-hits",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar",
+   "group": "ui-hud",
+   "what": "A bar or number shows current health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-ammo-counter",
+   "group": "ui-hud",
+   "what": "Ammo in the clip and reserve show on screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo numbers",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ammo-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A mark in the centre shows where shots go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crosshair",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "crosshair",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-marker",
+   "group": "ui-hud",
+   "what": "The crosshair flashes when a shot hits.",
+   "input": "",
+   "numbers": {},
+   "feedback": "marker and tick sound",
+   "needs": [
+    "crosshair"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hit-feedback",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "damage-numbers",
+   "group": "ui-hud",
+   "what": "Damage dealt floats up as numbers over targets.",
+   "input": "",
+   "numbers": {},
+   "feedback": "floating numbers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "damage-numbers",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "overheal",
+   "group": "health",
+   "what": "A healer can push a teammate's health over its maximum; the extra slowly drains.",
+   "input": "",
+   "numbers": {
+    "cap": "150 percent"
+   },
+   "feedback": "boosted health number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-scattergun",
+   "group": "weapons",
+   "what": "A close-range gun fires a spread of pellets.",
+   "input": "fire",
+   "numbers": {
+    "pellets": "10",
+    "damage per pellet": "6",
+    "clip": "6",
+    "reserve": "32"
+   },
+   "feedback": "blast",
+   "needs": [
+    "spread-cone"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-rocket-launcher",
+   "group": "weapons",
+   "what": "A launcher fires slow rockets that explode with splash damage.",
+   "input": "fire",
+   "numbers": {
+    "damage": "90",
+    "clip": "4",
+    "reserve": "20"
+   },
+   "feedback": "rocket trail, blast",
+   "needs": [
+    "splash-damage",
+    "projectiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "projectiles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-flamethrower",
+   "group": "weapons",
+   "what": "A short cone of flame burns targets and sets them alight.",
+   "input": "hold fire",
+   "numbers": {
+    "dps": "up to 153.5",
+    "ammo": "200",
+    "afterburn": "8 per s for 10 s"
+   },
+   "feedback": "flame cone",
+   "needs": [
+    "status-burning"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "airblast-reflect",
+   "group": "combat-ranged",
+   "what": "A compression blast pushes enemies and reflects projectiles back.",
+   "input": "alt fire",
+   "numbers": {
+    "ammo cost": "20"
+   },
+   "feedback": "air puff",
+   "needs": [
+    "weapon-flamethrower"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-grenade-lobber",
+   "group": "weapons",
+   "what": "A launcher lobs bouncing grenades that explode on a direct hit or after a fuse.",
+   "input": "fire",
+   "numbers": {
+    "direct": "100",
+    "after bounce": "22 to 64",
+    "clip": "4",
+    "reserve": "16"
+   },
+   "feedback": "arcing grenade",
+   "needs": [
+    "explosives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-sticky-bombs",
+   "group": "weapons",
+   "what": "Sticky bombs cling to surfaces and explode when the player presses detonate.",
+   "input": "fire, then detonate",
+   "numbers": {
+    "max out": "8",
+    "damage": "103 to 138",
+    "clip": "8",
+    "reserve": "24"
+   },
+   "feedback": "stuck bombs",
+   "needs": [
+    "explosives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-minigun-spinup",
+   "group": "weapons",
+   "what": "A heavy gun must spin up before firing and slows its user while spun.",
+   "input": "hold alt fire then fire",
+   "numbers": {
+    "damage": "9 per bullet",
+    "rate": "40 per s",
+    "ammo": "200",
+    "walk while spun": "37 percent"
+   },
+   "feedback": "barrels spin",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-needle-gun",
+   "group": "weapons",
+   "what": "A gun fires slow arcing needles.",
+   "input": "hold fire",
+   "numbers": {
+    "damage": "10",
+    "clip": "40",
+    "reserve": "150"
+   },
+   "feedback": "needles",
+   "needs": [
+    "projectiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "projectiles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "heal-beam",
+   "group": "allies",
+   "what": "A beam heals the teammate it is attached to and builds a charge meter.",
+   "input": "hold fire on teammate",
+   "numbers": {},
+   "feedback": "beam",
+   "needs": [
+    "overheal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "invuln-charge-pair",
+   "group": "abilities",
+   "what": "A full charge makes the healer and the patient untouchable for a few seconds.",
+   "input": "alt fire when full",
+   "numbers": {
+    "length": "8 s"
+   },
+   "feedback": "glowing pair",
+   "needs": [
+    "heal-beam"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "special-abilities",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-sniper-rifle",
+   "group": "weapons",
+   "what": "A sniper rifle fires single strong shots through a scope at long range.",
+   "input": "fire while scoped",
+   "numbers": {
+    "clip": "25"
+   },
+   "feedback": "crack",
+   "needs": [
+    "scope-first-person-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-smg",
+   "group": "weapons",
+   "what": "A small automatic gun as a backup.",
+   "input": "hold fire",
+   "numbers": {
+    "damage": "8",
+    "clip": "25",
+    "reserve": "75"
+   },
+   "feedback": "",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "backstab-instant-kill",
+   "group": "stealth",
+   "what": "A knife strike from behind kills the victim at once.",
+   "input": "attack from behind",
+   "numbers": {},
+   "feedback": "stab animation",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stealth-takedown",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "disguise-as-enemy",
+   "group": "stealth",
+   "what": "A class can disguise as any player of either team; enemies see the disguise.",
+   "input": "disguise menu",
+   "numbers": {
+    "apply time": "about 2 s"
+   },
+   "feedback": "disguise puff",
+   "needs": [
+    "stealth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "disguises",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cloak-invisibility",
+   "group": "stealth",
+   "what": "A watch makes the player invisible for a while; bumping into enemies shows them.",
+   "input": "cloak button",
+   "numbers": {
+    "length": "10 s"
+   },
+   "feedback": "fade out",
+   "needs": [
+    "stealth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "Pressing attack swings a close-range strike that damages what it hits.",
+   "input": "attack button",
+   "numbers": {
+    "damage": "65",
+    "crit": "195"
+   },
+   "feedback": "swing animation, hit sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-revolver",
+   "group": "weapons",
+   "what": "A six-shot revolver.",
+   "input": "fire",
+   "numbers": {
+    "damage": "40",
+    "clip": "6",
+    "reserve": "24"
+   },
+   "feedback": "",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-pistol",
+   "group": "weapons",
+   "what": "A fast semi-automatic pistol.",
+   "input": "fire",
+   "numbers": {
+    "damage": "15",
+    "clip": "12",
+    "reserve": "200"
+   },
+   "feedback": "",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-sentry-turret",
+   "group": "building",
+   "what": "The builder places an automatic gun turret that fires at enemies in range and can be upgraded with metal.",
+   "input": "build menu",
+   "numbers": {
+    "cost": "130",
+    "health": "150, 180, 216 by level",
+    "level 3 adds rockets": "100 every 3.06 s"
+   },
+   "feedback": "turret unfolds",
+   "needs": [
+    "metal-resource"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "tower-placement",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-dispenser",
+   "group": "building",
+   "what": "The builder places a station that gives nearby teammates health, ammo and metal.",
+   "input": "build menu",
+   "numbers": {
+    "heal": "10 to 20 per s"
+   },
+   "feedback": "station hums",
+   "needs": [
+    "metal-resource"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-teleporter-pair",
+   "group": "building",
+   "what": "The builder places an entrance and exit pad; stepping on the entrance sends a teammate to the exit after a recharge.",
+   "input": "build menu",
+   "numbers": {
+    "recharge": "10, 5, 3 s by level"
+   },
+   "feedback": "swirl",
+   "needs": [
+    "metal-resource"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "teleport",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-upgrade-repair-wrench",
+   "group": "building",
+   "what": "Hitting a building with the wrench repairs it and spends metal to raise its level.",
+   "input": "hit building",
+   "numbers": {},
+   "feedback": "level bar",
+   "needs": [
+    "metal-resource"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "metal-resource",
+   "group": "economy",
+   "what": "Metal is collected from ammo boxes and dispensers and spent on buildings.",
+   "input": "walk over ammo",
+   "numbers": {
+    "start": "200",
+    "cap": "200"
+   },
+   "feedback": "metal count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "resources",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "sapper-on-building",
+   "group": "stealth",
+   "what": "The disguise class can plant a device that disables and destroys an enemy building.",
+   "input": "use on building",
+   "numbers": {},
+   "feedback": "sparks",
+   "needs": [
+    "disguise-as-enemy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo-pickup",
+   "group": "pickups",
+   "what": "Ammunition lies in the world or drops from enemies and refills reserve.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "health-pack-pickup",
+   "group": "pickups",
+   "what": "Health kits of three sizes on the map restore health and respawn after a while.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "health up",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "healing-items",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "respawn-waves",
+   "group": "match-rules",
+   "what": "Dead players come back together on a wave timer at their spawn room.",
+   "input": "",
+   "numbers": {
+    "wave": "10 s",
+    "range": "10 to 20 s",
+    "short team": "down to 5 s"
+   },
+   "feedback": "respawn countdown",
+   "needs": [
+    "team-play"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "respawn-timer",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spawn-room-protected",
+   "group": "match-rules",
+   "what": "Each team starts in a spawn room enemies cannot enter, which also refills health and ammo.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "team-play",
+   "group": "match-rules",
+   "what": "Players are split into teams that share a goal.",
+   "input": "",
+   "numbers": {},
+   "feedback": "team colours",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "team-play",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "capture-point",
+   "group": "match-rules",
+   "what": "Standing on a point captures it; more teammates capture faster up to a limit; enemies on it block the capture.",
+   "input": "stand on point",
+   "numbers": {},
+   "feedback": "capture progress ring",
+   "needs": [
+    "team-play"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "objective-modes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "capture-point-order-lock",
+   "group": "match-rules",
+   "what": "Points must be taken in order; later points are locked until earlier ones fall.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lock icon",
+   "needs": [
+    "capture-point"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "objective-modes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "capture-the-flag-carry",
+   "group": "match-rules",
+   "what": "Each team has a case to steal and carry home; a dropped case returns home after a time.",
+   "input": "walk over case",
+   "numbers": {
+    "capture limit": "3",
+    "return": "60 s"
+   },
+   "feedback": "case on back",
+   "needs": [
+    "team-play"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "objective-modes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "territorial-zones",
+   "group": "match-rules",
+   "what": "The map is split into zone pairs; one fight per pair with a clock, then sudden death if none is taken.",
+   "input": "",
+   "numbers": {
+    "clock": "8 minutes"
+   },
+   "feedback": "zone map",
+   "needs": [
+    "capture-point"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "territory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "setup-time-doors",
+   "group": "match-rules",
+   "what": "At the start of an attack round the attackers wait behind closed doors while defenders set up.",
+   "input": "",
+   "numbers": {},
+   "feedback": "countdown, doors open",
+   "needs": [
+    "team-play"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "match-clock",
+   "group": "match-rules",
+   "what": "A match lasts a set time.",
+   "input": "",
+   "numbers": {
+    "round": "10 to 20 minutes (memory)"
+   },
+   "feedback": "clock",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "match-clock",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "sudden-death",
+   "group": "match-rules",
+   "what": "A tie goes to a sudden-death round with high damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sudden death screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "round-win-condition",
+   "group": "match-rules",
+   "what": "A round is won by taking all points, reaching the capture limit, or holding until time ends.",
+   "input": "",
+   "numbers": {},
+   "feedback": "victory screen",
+   "needs": [
+    "team-play"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "objective-modes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "humiliation-after-win",
+   "group": "match-rules",
+   "what": "After a round ends, the losing team cannot fire for a short time while the winners hunt them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "loser banner",
+   "needs": [
+    "round-win-condition"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "team-size",
+   "group": "match-rules",
+   "what": "Each team has up to a set number of players; all others are bots.",
+   "input": "",
+   "numbers": {
+    "players": "24 total"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-opponents",
+   "group": "allies",
+   "what": "Computer players take the place of other human players.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-difficulty-level",
+   "group": "allies",
+   "what": "A setting for how skilled computer opponents are.",
+   "input": "menu",
+   "numbers": {
+    "levels": "4",
+    "reaction": "1, 0.5, 0.3, 0.2 s"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-class-roles",
+   "group": "allies",
+   "what": "Bots choose a class and follow its habits: healers heal heavy classes first, builders place turrets at chokes, snipers hold a lane.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-objective-roles",
+   "group": "allies",
+   "what": "Bots split into attackers and defenders of points or carriers, escorts and defenders in flag mode.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-stay-spawn-setup",
+   "group": "allies",
+   "what": "During setup time most bots wait in the spawn room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-see-through-cloak",
+   "group": "allies",
+   "what": "Higher-skill bots notice cloaked and disguised enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kill-feed",
+   "group": "ui-hud",
+   "what": "A list shows who defeated whom.",
+   "input": "",
+   "numbers": {},
+   "feedback": "feed lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scoreboard",
+   "group": "ui-hud",
+   "what": "A table shows each player's kills, deaths and score.",
+   "input": "hold button",
+   "numbers": {},
+   "feedback": "table",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-charge-meter",
+   "group": "ui-hud",
+   "what": "The healer sees a meter of the invulnerability charge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "meter",
+   "needs": [
+    "invuln-charge-pair"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-objective-status",
+   "group": "ui-hud",
+   "what": "Point ownership, capture progress and the round clock show at the top.",
+   "input": "",
+   "numbers": {},
+   "feedback": "point icons, clock",
+   "needs": [
+    "capture-point"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "objective-marker",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "voice-command-callouts",
+   "group": "ui-hud",
+   "what": "A menu of short calls (medic, help, go) plays a voice line and marks the caller.",
+   "input": "voice menu",
+   "numbers": {},
+   "feedback": "bubble over head",
+   "needs": [
+    "ping-markers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ping-markers",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "stats-per-round",
+   "group": "scoring",
+   "what": "Kills, assists, captures and healing done are tracked per player per round.",
+   "input": "",
+   "numbers": {},
+   "feedback": "end-of-round stats",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "high-score-stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Achievements are awarded for set feats.",
+   "input": "",
+   "numbers": {},
+   "feedback": "achievement pop-up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "map-pool-rotation",
+   "group": "meta",
+   "what": "Matches move through a set of maps of different modes.",
+   "input": "",
+   "numbers": {
+    "maps at release": "6"
+   },
+   "feedback": "map vote or next map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen with start, continue and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "The game stops and a menu opens with resume, options and quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options screen for sound, controls and display.",
+   "input": "",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound set the mood.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-feedback",
+   "group": "damage",
+   "what": "Hits flash the target and play a hit sound.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hit-feedback",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "team-colours",
+   "group": "match-rules",
+   "what": "Each team wears its own colour on bodies and buildings.",
+   "input": "",
+   "numbers": {},
+   "feedback": "team colour",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "team-play",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "first-person",
+  "mouse-look",
+  "viewmodel-weapon",
+  "death-cam-killer",
+  "scope-charge-damage",
+  "class-roles",
+  "class-select-menu",
+  "class-speed",
+  "class-health",
+  "walking",
+  "jumping",
+  "crouch",
+  "double-jump",
+  "blast-jump-self",
+  "swimming",
+  "fall-damage",
+  "weapon-slots-three",
+  "random-crits",
+  "health-bar",
+  "hud-ammo-counter",
+  "crosshair",
+  "hit-marker",
+  "damage-numbers",
+  "overheal",
+  "weapon-scattergun",
+  "weapon-rocket-launcher",
+  "weapon-flamethrower",
+  "airblast-reflect",
+  "weapon-grenade-lobber",
+  "weapon-sticky-bombs",
+  "weapon-minigun-spinup",
+  "weapon-needle-gun",
+  "heal-beam",
+  "invuln-charge-pair",
+  "weapon-sniper-rifle",
+  "weapon-smg",
+  "backstab-instant-kill",
+  "disguise-as-enemy",
+  "cloak-invisibility",
+  "melee-attack",
+  "weapon-revolver",
+  "weapon-pistol",
+  "build-sentry-turret",
+  "build-dispenser",
+  "build-teleporter-pair",
+  "build-upgrade-repair-wrench",
+  "metal-resource",
+  "sapper-on-building",
+  "ammo-pickup",
+  "health-pack-pickup",
+  "respawn-waves",
+  "spawn-room-protected",
+  "team-play",
+  "capture-point",
+  "capture-point-order-lock",
+  "setup-time-doors",
+  "match-clock",
+  "round-win-condition",
+  "humiliation-after-win",
+  "team-size",
+  "bot-opponents",
+  "ai-difficulty-level",
+  "bot-class-roles",
+  "bot-objective-roles",
+  "bot-stay-spawn-setup",
+  "bot-see-through-cloak",
+  "kill-feed",
+  "scoreboard",
+  "hud-charge-meter",
+  "hud-objective-status",
+  "voice-command-callouts",
+  "stats-per-round",
+  "map-pool-rotation",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "music-ambience",
+  "hit-feedback",
+  "team-colours"
+ ],
+ "not_sure": [
+  "Weapon numbers are from the current game; the 2007 release may differ.",
+  "Metal start and cap (memory: 200 each), setup length, round length, uber build time, heal rate, rocket splash radius, flame range.",
+  "Team size 12 a side is memory."
+ ]
+}

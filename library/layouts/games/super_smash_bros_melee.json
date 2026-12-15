@@ -1,0 +1,124 @@
+{
+ "key": "super_smash_bros_melee",
+ "title": "One stage: main platform with lip, 2 thin platforms above, open air and blast lines; 28 more stages",
+ "archetype": "fight_platform",
+ "grid": 2,
+ "speed": 5.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LEFT PLATFORM",
+   "rect": [
+    0,
+    0,
+    8,
+    4
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "MAIN PLATFORM",
+   "rect": [
+    8,
+    0,
+    20,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RIGHT PLATFORM",
+   "rect": [
+    28,
+    0,
+    8,
+    4
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TOP PLATFORM",
+   "rect": [
+    8,
+    -4,
+    10,
+    4
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    8,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    28,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    9,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    3,
+    2
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    33,
+    2
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2"
+ ],
+ "optional": [
+  [
+   "r1",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

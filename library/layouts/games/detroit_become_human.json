@@ -1,0 +1,289 @@
+{
+ "key": "detroit_become_human",
+ "title": "chapter 1: chain of scenes (32 chapters)",
+ "archetype": "room_chain",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "START",
+   "rect": [
+    0,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCENE 2",
+   "rect": [
+    18,
+    -4,
+    18,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    14,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCENE 3",
+   "rect": [
+    40,
+    -2,
+    18,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    36,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCENE 4",
+   "rect": [
+    62,
+    0,
+    22,
+    10
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    58,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCENE 5",
+   "rect": [
+    88,
+    -4,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    84,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "SIDE ROOM",
+   "rect": [
+    20,
+    -12,
+    14,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    14,
+    5
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    18,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    36,
+    5
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    40,
+    5
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    58,
+    5
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    62,
+    5
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r6",
+   "to": "r9",
+   "kind": "door",
+   "at": [
+    84,
+    5
+   ]
+  },
+  {
+   "from": "r9",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    88,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r10",
+   "kind": "door",
+   "at": [
+    29,
+    -4
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    5
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "key",
+   "at": [
+    21,
+    -1
+   ],
+   "floor": "f0",
+   "key": "A"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    57,
+    3
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    23,
+    -7
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    89,
+    -1
+   ],
+   "floor": "f0"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r4",
+  "r6",
+  "r8"
+ ],
+ "optional": [
+  [
+   "r2",
+   "r10"
+  ]
+ ],
+ "notes": [],
+ "mechanics": [
+  "keys-and-doors",
+  "checkpoints"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "key": "unpacking",
+ "title": "First stage: one tiny room, a door, a window, fixed furniture and a few boxes (8 stages, 35 rooms)",
+ "archetype": "room_chain",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BEDROOM",
+   "rect": [
+    0,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HALL",
+   "rect": [
+    8,
+    0,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BOX ROOM",
+   "rect": [
+    12,
+    0,
+    6,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    8,
+    4
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    12,
+    4
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    4,
+    4
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    4,
+    4
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    15,
+    4
+   ],
+   "label": "PICKUPS",
+   "count": 3
+  },
+  {
+   "kind": "goal",
+   "at": [
+    16,
+    5
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2"
+ ]
+}

@@ -1,0 +1,1096 @@
+{
+ "key": "robotron_2084",
+ "world": "single screen",
+ "camera": [
+  "fixed"
+ ],
+ "unit": "wave",
+ "atoms": [
+  {
+   "id": "camera-fixed-arena-whole",
+   "group": "camera",
+   "what": "The whole arena is shown on one screen from straight above; the view never moves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "whole play area visible",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "top-down",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "single-screen",
+   "group": "world",
+   "what": "The whole play field fits on one screen; the camera never moves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "single-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arena-closed-rectangle",
+   "group": "world",
+   "what": "A wide rectangle bounded by a wall on every side is the whole play area, the same every wave.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured border wall",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "arena",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arena-wall-blocks",
+   "group": "world",
+   "what": "The border wall stops the player and walkers; nothing passes through it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "arena-closed-rectangle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "move-8-direction",
+   "group": "movement",
+   "what": "The player moves in eight directions at one constant speed with no build-up or slide, stopping the moment the stick is let go.",
+   "input": "left stick / move keys",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk cycle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-instant-stop",
+   "group": "movement",
+   "what": "Movement has no acceleration or slowdown; full speed starts and stops at once.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "move-8-direction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "twin-stick-aim",
+   "group": "combat-ranged",
+   "what": "A second stick or key set fires in one of eight directions independent of the walking direction.",
+   "input": "right stick / fire keys",
+   "numbers": {
+    "directions": "8"
+   },
+   "feedback": "shots leave in that direction",
+   "needs": [
+    "move-8-direction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "twin-stick-aim",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aim-eight-way",
+   "group": "combat-ranged",
+   "what": "Shots can be aimed in eight directions with the stick.",
+   "input": "stick + fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shot-auto-hold",
+   "group": "combat-ranged",
+   "what": "Holding a fire direction keeps firing at a fast fixed rate.",
+   "input": "hold fire direction",
+   "numbers": {
+    "rate": "unknown"
+   },
+   "feedback": "stream of shots",
+   "needs": [
+    "twin-stick-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "auto-fire",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shot-cap-on-screen",
+   "group": "combat-ranged",
+   "what": "Only a set number of player shots can be on screen; firing does nothing until one is gone.",
+   "input": "",
+   "numbers": {
+    "cap": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "twin-stick-aim"
+   ],
+   "excludes": [
+    "automatic-fire"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shot-straight-to-edge",
+   "group": "combat-ranged",
+   "what": "A player shot flies in a straight line until it hits something or leaves at the wall.",
+   "input": "",
+   "numbers": {},
+   "feedback": "streak",
+   "needs": [
+    "twin-stick-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shot-one-hit-kill-light",
+   "group": "damage",
+   "what": "One player shot destroys any killable enemy.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst, points pop",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "one-hit-death",
+   "group": "health",
+   "what": "Any touch of an enemy, enemy shot or hazard kills the player at once.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death burst",
+   "needs": [],
+   "excludes": [
+    "hit-points"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "one-hit-death",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "contact-kill-all-touch",
+   "group": "damage",
+   "what": "Walking into any enemy or static hazard is death, not damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives",
+   "group": "health",
+   "what": "The player has a stock of lives; losing one restarts the same wave with its remaining enemies, losing the last ends the game.",
+   "input": "",
+   "numbers": {
+    "start": "3 (memory)"
+   },
+   "feedback": "lives counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives-start-setting",
+   "group": "ui-menus",
+   "what": "The machine operator sets how many lives a game starts with.",
+   "input": "operator settings",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "extra-life-at-score",
+   "group": "scoring",
+   "what": "One extra life is given on reaching a set score.",
+   "input": "",
+   "numbers": {
+    "every": "25000 points"
+   },
+   "feedback": "life icon added, sound",
+   "needs": [
+    "lives",
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-wave-reset-positions",
+   "group": "world",
+   "what": "After a death the surviving enemies are placed again round the arena and the player restarts in the centre.",
+   "input": "",
+   "numbers": {},
+   "feedback": "screen clears and refills",
+   "needs": [
+    "lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "player-start-centre",
+   "group": "world",
+   "what": "The player always starts a wave in the middle of the arena.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "wave-spawn-in-animation",
+   "group": "audio-feedback",
+   "what": "At wave start every enemy streaks into place from lines before play begins.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lines collapse into figures",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-waves",
+   "group": "enemies",
+   "what": "A last-stand set-piece where waves of three to five attackers keep coming.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wave-clear-all-killable",
+   "group": "match-rules",
+   "what": "A wave ends when every killable enemy is destroyed; unkillable ones and leftover family do not count.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wave cleared, next starts",
+   "needs": [
+    "enemy-waves"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wave-endless-scaling",
+   "group": "match-rules",
+   "what": "Waves never end; each one has more enemies than the last, in a repeating cycle of themes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-waves"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wave-theme-by-kind",
+   "group": "match-rules",
+   "what": "Each wave favours one or two enemy kinds to give it a theme.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-waves"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wave-converter-every-fifth",
+   "group": "match-rules",
+   "what": "Every fifth wave is a converter wave where the family-hunting enemies appear.",
+   "input": "",
+   "numbers": {
+    "interval": "5 waves"
+   },
+   "feedback": "",
+   "needs": [
+    "wave-theme-by-kind"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wave-loop-after-forty",
+   "group": "match-rules",
+   "what": "After the last wave in the table the game loops back to a middle block of waves.",
+   "input": "",
+   "numbers": {
+    "loop": "waves 21-40"
+   },
+   "feedback": "",
+   "needs": [
+    "wave-endless-scaling"
+   ],
+   "excludes": [],
+   "first_unit": 40,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-speed-by-wave",
+   "group": "enemies",
+   "what": "Chaser speed rises as the wave number rises.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-waves"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-swarm-chaser",
+   "group": "enemies",
+   "what": "Small killable enemies come straight at the player by the shortest line, constantly, in large crowds.",
+   "input": "",
+   "numbers": {
+    "points": "100"
+   },
+   "feedback": "crowd",
+   "needs": [
+    "one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-chase-straight",
+   "group": "enemies",
+   "what": "The enemy walks straight at the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-invulnerable-shover",
+   "group": "enemies",
+   "what": "A big unkillable walker wanders the arena; shots only push it back and slow it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shot pushes it back",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "knockback",
+   "group": "damage",
+   "what": "Shots push the unkillable walker back a little along the shot's line.",
+   "input": "",
+   "numbers": {},
+   "feedback": "target slides",
+   "needs": [
+    "enemy-invulnerable-shover"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "knockback",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-kills-family",
+   "group": "enemies",
+   "what": "The unkillable walker kills any family member it touches.",
+   "input": "",
+   "numbers": {},
+   "feedback": "skull mark where the person was",
+   "needs": [
+    "family-wander"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-wander-drift-toward",
+   "group": "enemies",
+   "what": "The unkillable walker wanders at random but drifts toward the player over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-invulnerable-shover"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-convert-family",
+   "group": "enemies",
+   "what": "A hunter enemy seeks family members and turns one it touches into a fast chaser.",
+   "input": "",
+   "numbers": {},
+   "feedback": "person changes into a chaser",
+   "needs": [
+    "family-wander"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-converted-chaser",
+   "group": "enemies",
+   "what": "A converted family member chases the player like a crowd chaser, killable, kills on touch.",
+   "input": "",
+   "numbers": {
+    "points": "100"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-convert-family"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-homing-wobble-missile",
+   "group": "enemies",
+   "what": "The hunter fires slow missiles that zigzag while turning toward the player; one shot destroys a missile.",
+   "input": "",
+   "numbers": {
+    "points": "25"
+   },
+   "feedback": "wiggling trail",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-spawner-roamer",
+   "group": "enemies",
+   "what": "A round roamer drifts round the arena, releases a few shooting drones, then vanishes; killing it first stops them.",
+   "input": "",
+   "numbers": {
+    "points": "1000"
+   },
+   "feedback": "drones pop out",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-drone-random-aim",
+   "group": "enemies",
+   "what": "A small floating drone fires bullets aimed at a random point near the player, on curved paths.",
+   "input": "",
+   "numbers": {
+    "points": "150 or 200",
+    "spread": "about 10 px"
+   },
+   "feedback": "curving bullet",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-curving-bullet",
+   "group": "enemies",
+   "what": "Drone bullets curve rather than fly straight; a shot destroys them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-drone-random-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-tank-maker",
+   "group": "enemies",
+   "what": "A spinning spawner crosses the arena releasing tanks; first appears from wave 7.",
+   "input": "",
+   "numbers": {
+    "points": "1000"
+   },
+   "feedback": "tanks appear",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-tank-bounce-shot",
+   "group": "enemies",
+   "what": "A tank fires shots that rebound off the arena walls several times.",
+   "input": "",
+   "numbers": {
+    "points": "200 or 300"
+   },
+   "feedback": "ricocheting shots",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pattern-bounce-edges",
+   "group": "enemies",
+   "what": "Tank shots bounce off the arena walls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-tank-bounce-shot"
+   ],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "static-hazard-killable",
+   "group": "hazards",
+   "what": "Static shapes are scattered at wave start; touching one kills, and a shot destroys it for points.",
+   "input": "",
+   "numbers": {
+    "points": "unknown"
+   },
+   "feedback": "shape flashes and vanishes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "static-hazard-kills-chasers",
+   "group": "hazards",
+   "what": "Crowd chasers that walk into a static hazard are destroyed with it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "static-hazard-killable"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "family-wander",
+   "group": "allies",
+   "what": "A few unarmed family members wander the arena at random.",
+   "input": "",
+   "numbers": {
+    "count": "3 at wave 1 (memory)"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "escort-rescue",
+   "group": "allies",
+   "what": "Walking into a family member rescues it at once and removes it from the arena.",
+   "input": "walk into person",
+   "numbers": {},
+   "feedback": "points pop where they stood",
+   "needs": [
+    "family-wander"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "escort-rescue",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-rescue-bonus",
+   "group": "scoring",
+   "what": "Each rescue in a wave is worth more than the last up to a cap; the count resets on death or a new wave.",
+   "input": "",
+   "numbers": {
+    "first": "1000",
+    "step": "1000",
+    "cap": "5000"
+   },
+   "feedback": "points pop",
+   "needs": [
+    "escort-rescue"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rescue-bonus-reset-on-death",
+   "group": "scoring",
+   "what": "Dying resets the rescue bonus back to its lowest step.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "score-rescue-bonus"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "score",
+   "group": "scoring",
+   "what": "Points are earned for kills and rescues and added to one running score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-points-per-kill",
+   "group": "scoring",
+   "what": "Each enemy kind gives its own points when destroyed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score rises",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-popup-in-world",
+   "group": "ui-hud",
+   "what": "The points for a rescue appear briefly where it happened.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number floats",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "damage-numbers",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-score",
+   "group": "ui-hud",
+   "what": "Run score shown top left.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-hud",
+   "group": "ui-hud",
+   "what": "Best score so far shown beside the current score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "high-score-stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-lives",
+   "group": "ui-hud",
+   "what": "Remaining lives show on screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-wave-number",
+   "group": "ui-hud",
+   "what": "The current round number is shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-initials",
+   "group": "save",
+   "what": "At game end a top-five table takes initials for a qualifying score and is saved.",
+   "input": "type initials",
+   "numbers": {},
+   "feedback": "table",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "high-score-stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "attract-mode",
+   "group": "ui-menus",
+   "what": "When idle the game shows a demo and the score table.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-explosion-scatter",
+   "group": "audio-feedback",
+   "what": "On death the player bursts into flying pieces and the screen flashes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst, flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "sound-per-event",
+   "group": "audio-feedback",
+   "what": "Each event (shot, kill, rescue, conversion, death, wave start) has its own sharp electronic sound.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "start-button-one-or-two",
+   "group": "ui-menus",
+   "what": "Pressing start begins a one-player game; a second player may alternate turns.",
+   "input": "start button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "operator-difficulty-setting",
+   "group": "ui-menus",
+   "what": "The machine operator sets a difficulty level that changes enemy speed and counts.",
+   "input": "operator settings",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  }
+ ],
+ "unit1_atoms": [
+  "camera-fixed-arena-whole",
+  "single-screen",
+  "arena-closed-rectangle",
+  "arena-wall-blocks",
+  "move-8-direction",
+  "move-instant-stop",
+  "twin-stick-aim",
+  "aim-eight-way",
+  "shot-auto-hold",
+  "shot-cap-on-screen",
+  "shot-straight-to-edge",
+  "shot-one-hit-kill-light",
+  "one-hit-death",
+  "contact-kill-all-touch",
+  "lives",
+  "lives-start-setting",
+  "extra-life-at-score",
+  "death-wave-reset-positions",
+  "player-start-centre",
+  "wave-spawn-in-animation",
+  "enemy-waves",
+  "wave-clear-all-killable",
+  "wave-endless-scaling",
+  "wave-theme-by-kind",
+  "enemy-speed-by-wave",
+  "enemy-swarm-chaser",
+  "enemy-chase-straight",
+  "enemy-invulnerable-shover",
+  "knockback",
+  "enemy-kills-family",
+  "enemy-wander-drift-toward",
+  "enemy-convert-family",
+  "enemy-converted-chaser",
+  "enemy-homing-wobble-missile",
+  "enemy-spawner-roamer",
+  "enemy-drone-random-aim",
+  "enemy-curving-bullet",
+  "static-hazard-killable",
+  "static-hazard-kills-chasers",
+  "family-wander",
+  "escort-rescue",
+  "score-rescue-bonus",
+  "rescue-bonus-reset-on-death",
+  "score",
+  "score-points-per-kill",
+  "score-popup-in-world",
+  "hud-score",
+  "high-score-hud",
+  "hud-lives",
+  "hud-wave-number",
+  "high-score-initials",
+  "attract-mode",
+  "death-explosion-scatter",
+  "sound-per-event",
+  "start-button-one-or-two",
+  "operator-difficulty-setting"
+ ],
+ "not_sure": [
+  "Starting lives (3 from memory) and the machine setting range are not confirmed.",
+  "Player shot cap and fire rate are from memory.",
+  "Points for the unkillable shover and the static hazards are from memory; two sources differ for the drifting shooter and the bouncing tank.",
+  "Whether waves 21-40 repeat after 40 is from one source only.",
+  "Exact wave contents and counts per wave are not known; only the themes and first appearances."
+ ]
+}

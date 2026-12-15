@@ -1,0 +1,201 @@
+{
+ "key": "vigilante_8",
+ "title": "First arena: walled open space with a central landmark, routes round it, ramps, narrow gaps, ground variety and a pickup ring (8 arenas plus 2 bonus)",
+ "archetype": "vehicle_arena",
+ "grid": 2,
+ "speed": 20,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SOUTH ROUTE",
+   "rect": [
+    0,
+    0,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RAMP ROUTE",
+   "rect": [
+    24,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CENTRAL LANDMARK",
+   "rect": [
+    38,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "NARROW GAPS",
+   "rect": [
+    40,
+    10,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "NORTH ROUTE",
+   "rect": [
+    16,
+    10,
+    24,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    24,
+    5
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    38,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    41,
+    10
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    40,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    12,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    12,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    31,
+    5
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    45,
+    5
+   ],
+   "label": "LANDMARK"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    44,
+    4
+   ],
+   "label": "PICKUPS",
+   "count": 3
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    46,
+    15
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    28,
+    15
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "goal",
+   "at": [
+    29,
+    16
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ]
+}

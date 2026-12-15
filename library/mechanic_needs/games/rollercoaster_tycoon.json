@@ -1,0 +1,1761 @@
+{
+ "key": "rollercoaster_tycoon",
+ "world": "other: tile park map seen from above, one map per scenario",
+ "camera": [
+  "fixed",
+  "top-down"
+ ],
+ "unit": "scenario",
+ "atoms": [
+  {
+   "id": "isometric",
+   "group": "camera",
+   "what": "A fixed diagonal view of the tile map.",
+   "input": "",
+   "numbers": {},
+   "feedback": "whole island or one venue on screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "isometric",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-rotate-90",
+   "group": "camera",
+   "what": "The view turns round the map in 90 degree steps.",
+   "input": "rotate button",
+   "numbers": {
+    "steps": "4"
+   },
+   "feedback": "",
+   "needs": [
+    "isometric"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "free-pan",
+   "group": "camera",
+   "what": "The view scrolls by dragging or pushing the screen edge.",
+   "input": "drag / screen edge",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "free-pan",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-zoom",
+   "group": "camera",
+   "what": "The camera moves in and out in steps or smoothly.",
+   "input": "zoom buttons / wheel",
+   "numbers": {
+    "levels": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "camera-zoom",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "view-underground-toggle",
+   "group": "camera",
+   "what": "A view mode shows what is under the land and can hide scenery to see tracks.",
+   "input": "view menu",
+   "numbers": {},
+   "feedback": "see-through land",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cursor-picking",
+   "group": "interaction",
+   "what": "The mouse cursor picks tiles, rides, guests and staff on the map.",
+   "input": "mouse click",
+   "numbers": {},
+   "feedback": "highlight under cursor",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cursor-picking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tile-map-corner-heights",
+   "group": "world",
+   "what": "Land is a grid of square tiles whose corners have heights, making slopes; water fills low tiles.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grid-build",
+   "group": "building",
+   "what": "Everything placed snaps to the tile grid.",
+   "input": "click to place",
+   "numbers": {},
+   "feedback": "ghost preview",
+   "needs": [
+    "tile-map-corner-heights"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "grid-build",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "terrain-raise-lower",
+   "group": "building",
+   "what": "Land tiles are raised, lowered, levelled, painted or flooded at a cost.",
+   "input": "land tool",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tile-map-corner-heights"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "land-ownership",
+   "group": "economy",
+   "what": "Only owned land can be built on; land or construction rights can be bought.",
+   "input": "land rights tool",
+   "numbers": {
+    "land price": "90",
+    "rights price": "40"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "path-tiles-walkable",
+   "group": "building",
+   "what": "Guests and staff walk only on path tiles, which can slope, bridge over or tunnel under things.",
+   "input": "path tool",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "grid-build"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "queue-path",
+   "group": "building",
+   "what": "A queue path leads to a ride entrance and guests wait on it in line.",
+   "input": "queue tool",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "path-tiles-walkable"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-entrance-exit",
+   "group": "building",
+   "what": "Each ride needs a placed entrance and exit joined to paths.",
+   "input": "place",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "path-tiles-walkable"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-flat-place",
+   "group": "building",
+   "what": "Fixed rides are placed whole in one go.",
+   "input": "pick ride, place",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ride-entrance-exit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "track-designer-pieces",
+   "group": "building",
+   "what": "Track rides are built piece by piece: straights, flat and banked turns, slopes, drops, lift hills, helices, loops, corkscrews, brakes, boosters, camera.",
+   "input": "pick piece, place",
+   "numbers": {},
+   "feedback": "piece preview",
+   "needs": [
+    "grid-build"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "snap-pieces",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "track-designer-stats",
+   "group": "ui-hud",
+   "what": "The designer shows length, top speed, drop height and G-forces as the track grows.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stats panel",
+   "needs": [
+    "track-designer-pieces"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-test-run",
+   "group": "building",
+   "what": "A new ride runs empty test trains to measure its ratings before guests may use it.",
+   "input": "test button",
+   "numbers": {},
+   "feedback": "train runs",
+   "needs": [
+    "ride-ratings"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-open-close",
+   "group": "building",
+   "what": "A ride is opened or closed to guests by a button.",
+   "input": "open/close button",
+   "numbers": {},
+   "feedback": "traffic light icon",
+   "needs": [
+    "ride-test-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stall-sells-one-item",
+   "group": "economy",
+   "what": "Each stall sells one item type (a food, a drink, a souvenir); facilities give a service (toilet, first aid, cash machine, information).",
+   "input": "place stall",
+   "numbers": {
+    "stall kinds": "many"
+   },
+   "feedback": "",
+   "needs": [
+    "path-tiles-walkable"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "decorating",
+   "group": "building",
+   "what": "Trees, fences, walls, statues, fountains, benches, bins and lamps are placed as scenery in theme sets.",
+   "input": "scenery tool",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "grid-build"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "decorating",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scenery-raises-ratings",
+   "group": "building",
+   "what": "Scenery near a ride raises its excitement and near paths cheers guests.",
+   "input": "",
+   "numbers": {
+    "radius": "5 tiles"
+   },
+   "feedback": "",
+   "needs": [
+    "decorating"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bench-bin-use",
+   "group": "level-pieces",
+   "what": "Benches let guests sit and recover; bins take litter until full.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "decorating"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "demolish-refund",
+   "group": "economy",
+   "what": "Removing anything built refunds part of its cost.",
+   "input": "demolish tool",
+   "numbers": {
+    "refund": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "grid-build"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "price-set-ride",
+   "group": "economy",
+   "what": "Each ride's ticket price and the park entrance fee are set by the player.",
+   "input": "price box",
+   "numbers": {
+    "entrance default": "10.00"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-value-vs-price",
+   "group": "economy",
+   "what": "Guests refuse a ride whose price is above what they judge it worth.",
+   "input": "",
+   "numbers": {},
+   "feedback": "refusal thought",
+   "needs": [
+    "price-set-ride"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency",
+   "group": "economy",
+   "what": "The player earns and spends one money value.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loans",
+   "group": "economy",
+   "what": "The park starts with a loan, can borrow up to a limit and pays interest each month.",
+   "input": "finance window",
+   "numbers": {
+    "start": "10000",
+    "max": "20000"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loans",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "budget-ledger",
+   "group": "economy",
+   "what": "Every income and cost is booked under a type and shown by month.",
+   "input": "finance window",
+   "numbers": {
+    "types": "14"
+   },
+   "feedback": "ledger table",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "budget-ledger",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-running-costs",
+   "group": "economy",
+   "what": "Each open ride costs money per hour to run.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-income",
+   "group": "economy",
+   "what": "A ride earns customers per hour times price minus costs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "price-set-ride"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-duplicate-value-cut",
+   "group": "economy",
+   "what": "A second open ride of the same type is worth less to guests.",
+   "input": "",
+   "numbers": {
+    "cut": "25%"
+   },
+   "feedback": "",
+   "needs": [
+    "guest-value-vs-price"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "research-categories",
+   "group": "progression",
+   "what": "Research runs across ride, shop and scenery categories; each new item comes after several stages.",
+   "input": "research window",
+   "numbers": {
+    "categories": "7",
+    "stages": "3"
+   },
+   "feedback": "new item message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "research-funding-levels",
+   "group": "progression",
+   "what": "A funding level (none to maximum) sets research speed and its monthly cost.",
+   "input": "research window",
+   "numbers": {
+    "levels": "4"
+   },
+   "feedback": "",
+   "needs": [
+    "research-categories"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "marketing-campaigns",
+   "group": "economy",
+   "what": "Paid campaigns (free entry, free ride, half price, free food, park advert, ride advert) run for chosen weeks and bring guests.",
+   "input": "marketing window",
+   "numbers": {
+    "voucher": "50/week",
+    "advert": "200-350/week"
+   },
+   "feedback": "",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-hire",
+   "group": "allies",
+   "what": "Staff are hired for a monthly wage, placed on the map and can be fired.",
+   "input": "hire button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-patrol-area",
+   "group": "allies",
+   "what": "Each staff member can be limited to a painted patrol area.",
+   "input": "patrol tool",
+   "numbers": {},
+   "feedback": "coloured tiles",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-orders",
+   "group": "allies",
+   "what": "Staff orders switch tasks on and off (sweep, mow, water, empty bins; fix, inspect).",
+   "input": "staff window",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-handyman",
+   "group": "allies",
+   "what": "A cleaner sweeps litter and vomit nearby, mows grass, waters plants and empties bins.",
+   "input": "",
+   "numbers": {
+    "wage": "50",
+    "sweep radius": "3 tiles"
+   },
+   "feedback": "",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-mechanic",
+   "group": "allies",
+   "what": "A repairer answers breakdown calls, fixes rides and inspects them on a set interval, raising reliability.",
+   "input": "",
+   "numbers": {
+    "wage": "80",
+    "give up": "2500 ticks"
+   },
+   "feedback": "",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-security",
+   "group": "allies",
+   "what": "A guard patrols paths and stops nearby vandals.",
+   "input": "",
+   "numbers": {
+    "wage": "60",
+    "range": "224 units"
+   },
+   "feedback": "",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-entertainer",
+   "group": "allies",
+   "what": "A costumed entertainer cheers nearby guests and shortens the felt queue wait.",
+   "input": "",
+   "numbers": {
+    "wage": "55",
+    "radius": "3 tiles"
+   },
+   "feedback": "dancing",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inspection-interval",
+   "group": "ui-menus",
+   "what": "Each ride's inspection interval is chosen from a list or never.",
+   "input": "ride window",
+   "numbers": {
+    "choices": "10/20/30/45/60/120 min, never"
+   },
+   "feedback": "",
+   "needs": [
+    "staff-mechanic"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "park-rating",
+   "group": "scoring",
+   "what": "A park rating from 0 to 999 is recalculated often, lowered by few or unhappy guests, downtime, poor rides, litter, lost guests and accidents.",
+   "input": "",
+   "numbers": {
+    "range": "0-999",
+    "base": "1150",
+    "litter penalty": "up to 600"
+   },
+   "feedback": "rating number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "park-awards",
+   "group": "scoring",
+   "what": "Badges for things like cleanest or best value raise guest arrivals; bad badges cut them.",
+   "input": "",
+   "numbers": {
+    "effect": "+/-25% arrivals each"
+   },
+   "feedback": "award message",
+   "needs": [
+    "park-rating"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scenario-goal",
+   "group": "quests",
+   "what": "Each scenario has a goal (guests and rating by a date, park value, coaster count, income, loan repaid) checked at its deadline.",
+   "input": "",
+   "numbers": {
+    "first": "250 guests by end of October year 1"
+   },
+   "feedback": "goal window",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scenario-fail-low-rating",
+   "group": "match-rules",
+   "what": "A park rating kept below a limit for several weeks fails the scenario, with countdown warnings.",
+   "input": "",
+   "numbers": {
+    "limit": "700 (memory)",
+    "warnings": "4/3/2/1 weeks"
+   },
+   "feedback": "warning messages",
+   "needs": [
+    "park-rating"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "game-speed-setting",
+   "group": "time",
+   "what": "Play can be paused or run at normal, fast and very fast speeds.",
+   "input": "speed buttons",
+   "numbers": {
+    "speeds": "4"
+   },
+   "feedback": "speed label",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-speed",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "park-open-close",
+   "group": "building",
+   "what": "The park is opened to let guests in, or closed.",
+   "input": "park button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-ratings",
+   "group": "building",
+   "what": "Each ride has excitement, intensity and nausea worked out from its length, speed, drops, turns, inversions, G-forces, shelter and nearby scenery.",
+   "input": "",
+   "numbers": {
+    "drop bonus": "about 11 each for first 9"
+   },
+   "feedback": "three numbers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-intensity-cuts-excitement",
+   "group": "building",
+   "what": "Very high intensity cuts excitement in steps.",
+   "input": "",
+   "numbers": {
+    "steps": "1000/1100/1200/1320/1450"
+   },
+   "feedback": "",
+   "needs": [
+    "ride-ratings"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-reliability-breakdown",
+   "group": "building",
+   "what": "Reliability falls over time and with age; low reliability raises breakdown chance; breakdowns come in weighted kinds (stops, stuck doors or restraints, vehicle fault, brake failure).",
+   "input": "",
+   "numbers": {
+    "check": "every 256 ticks",
+    "full-reliability chance": "about 0.8%"
+   },
+   "feedback": "breakdown message, smoke",
+   "needs": [
+    "ride-ratings"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-age-wear",
+   "group": "building",
+   "what": "Older rides wear faster, from none at year 0 to double after 8 years.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ride-reliability-breakdown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-crash",
+   "group": "hazards",
+   "what": "A coaster with failed brakes can crash, killing riders and lowering the rating.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crash, explosion, news",
+   "needs": [
+    "ride-reliability-breakdown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "guest-arrival-by-rating",
+   "group": "world",
+   "what": "Guests arrive by a roll each period whose chance grows with park rating, cut when the park is too full or entry costs more than rides are worth.",
+   "input": "",
+   "numbers": {
+    "chance": "50 + (rating - 200) out of 65536, 50-700"
+   },
+   "feedback": "guests walk in",
+   "needs": [
+    "park-rating"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-max-suggested",
+   "group": "world",
+   "what": "A suggested guest maximum is the sum of ride bonuses; beyond it arrivals slow.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "guest-arrival-by-rating"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weather",
+   "group": "world",
+   "what": "Sun, rain and heat come and go and change what guests buy.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rain",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "weather",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "calendar-week-month",
+   "group": "time",
+   "what": "Months and years pass and drive the scenario clock.",
+   "input": "",
+   "numbers": {},
+   "feedback": "calendar, week announcement",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "calendar-events",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "The game state is written to a save and can be loaded back.",
+   "input": "menu / automatic",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-anywhere",
+   "group": "save",
+   "what": "The player can save at any moment from the menu.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scenario-unlock-chain",
+   "group": "progression",
+   "what": "Finishing one scenario's goal unlocks the next in the list.",
+   "input": "",
+   "numbers": {
+    "base scenarios": "21"
+   },
+   "feedback": "unlock message",
+   "needs": [
+    "scenario-goal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sandbox-park-no-goal",
+   "group": "match-rules",
+   "what": "A free park with no goal and a large loan opens after the base scenarios.",
+   "input": "menu",
+   "numbers": {
+    "loan": "50000"
+   },
+   "feedback": "",
+   "needs": [
+    "scenario-unlock-chain"
+   ],
+   "excludes": [],
+   "first_unit": 21,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Music and ambient sound play under play and change by place or moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-music-per-ride",
+   "group": "audio-feedback",
+   "what": "Each ride can play its own looping music.",
+   "input": "ride window",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crowd-scream-sounds",
+   "group": "audio-feedback",
+   "what": "Riders scream on drops and the crowd murmurs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "guest-needs-six",
+   "group": "allies",
+   "what": "Each guest has happiness, hunger, thirst, energy, nausea and toilet values that drift and drive choices.",
+   "input": "",
+   "numbers": {
+    "range": "0-255",
+    "start hunger and thirst": "200",
+    "happiness": "128"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-cash",
+   "group": "allies",
+   "what": "Each guest carries cash and spends it on rides and items.",
+   "input": "",
+   "numbers": {
+    "cash": "0-300 above base"
+   },
+   "feedback": "",
+   "needs": [
+    "guest-needs-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-taste-intensity-nausea",
+   "group": "allies",
+   "what": "Each guest has a hidden highest and lowest intensity and a nausea tolerance that decide which rides it likes.",
+   "input": "",
+   "numbers": {
+    "max intensity": "3-10 or 15",
+    "min": "0-4"
+   },
+   "feedback": "",
+   "needs": [
+    "guest-needs-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-seek-food",
+   "group": "allies",
+   "what": "A hungry guest heads for a food stall and refuses food when full.",
+   "input": "",
+   "numbers": {
+    "seek at": "10 or lower",
+    "refuse above": "75"
+   },
+   "feedback": "hungry thought",
+   "needs": [
+    "guest-needs-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-seek-drink",
+   "group": "allies",
+   "what": "A thirsty guest heads for a drink stall.",
+   "input": "",
+   "numbers": {
+    "seek at": "25 or lower"
+   },
+   "feedback": "thirsty thought",
+   "needs": [
+    "guest-needs-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-seek-toilet",
+   "group": "allies",
+   "what": "A guest with a full bladder looks for a toilet and gets unhappy if none.",
+   "input": "",
+   "numbers": {
+    "seek at": "160"
+   },
+   "feedback": "thought",
+   "needs": [
+    "guest-needs-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-nausea-vomit",
+   "group": "allies",
+   "what": "A guest's nausea rises on intense rides; high nausea may vomit on the path and seeks first aid.",
+   "input": "",
+   "numbers": {
+    "vomit from": "128",
+    "first aid at": "200"
+   },
+   "feedback": "vomit on path",
+   "needs": [
+    "guest-needs-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-tired-sit",
+   "group": "allies",
+   "what": "A tired guest looks for a bench and recovers sitting.",
+   "input": "",
+   "numbers": {
+    "tired at": "70"
+   },
+   "feedback": "",
+   "needs": [
+    "guest-needs-six",
+    "bench-bin-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-ride-choice",
+   "group": "allies",
+   "what": "A guest picks rides by ratings against its taste, price versus value and queue length, and may ride again.",
+   "input": "",
+   "numbers": {
+    "repeat chance": "75% under 8 rides, 50% after"
+   },
+   "feedback": "",
+   "needs": [
+    "guest-taste-intensity-nausea"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-queue-wait",
+   "group": "allies",
+   "what": "A guest waits in a queue and may give up and leave it when unhappy after a long wait.",
+   "input": "",
+   "numbers": {
+    "check": "4300 ticks"
+   },
+   "feedback": "waiting thought",
+   "needs": [
+    "queue-path"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-litter",
+   "group": "allies",
+   "what": "Guests drop rubbish and empties on paths, more when bins are missing.",
+   "input": "",
+   "numbers": {
+    "chance": "about 6.25% per check"
+   },
+   "feedback": "litter on path",
+   "needs": [
+    "guest-needs-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-vandal",
+   "group": "allies",
+   "what": "An unhappy guest on a dirty path may break a nearby empty bench unless a guard is near.",
+   "input": "",
+   "numbers": {
+    "happiness under": "48",
+    "chance": "about 5%"
+   },
+   "feedback": "broken bench, angry",
+   "needs": [
+    "guest-needs-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-lost",
+   "group": "allies",
+   "what": "A guest who cannot find rides gets lost, unhappy and searches the park; a bought map helps.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lost thought",
+   "needs": [
+    "guest-needs-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-leave-park",
+   "group": "allies",
+   "what": "A tired, unhappy or broke guest heads for the exit; idle guests eventually leave too.",
+   "input": "",
+   "numbers": {
+    "idle limit": "about 10240 ticks"
+   },
+   "feedback": "walks out",
+   "needs": [
+    "guest-needs-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-watch-sit",
+   "group": "allies",
+   "what": "Guests sometimes stop to watch rides or sit on benches with food.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "guest-needs-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-buy-items",
+   "group": "allies",
+   "what": "Guests buy balloons, hats, food and drinks; balloons can float away; umbrellas come out in rain.",
+   "input": "",
+   "numbers": {
+    "items": "31"
+   },
+   "feedback": "item on guest",
+   "needs": [
+    "stall-sells-one-item"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-cash-machine",
+   "group": "allies",
+   "what": "A broke guest visits a cash machine for more money.",
+   "input": "",
+   "numbers": {
+    "withdraw": "50"
+   },
+   "feedback": "",
+   "needs": [
+    "guest-cash"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-voucher",
+   "group": "allies",
+   "what": "Campaign guests carry a voucher or head straight for the advertised ride.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "marketing-campaigns"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-thoughts",
+   "group": "ui-hud",
+   "what": "Guests show short thoughts about needs, rides, prices and the park.",
+   "input": "click guest",
+   "numbers": {},
+   "feedback": "thought line",
+   "needs": [
+    "guest-needs-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-window",
+   "group": "ui-menus",
+   "what": "Clicking a guest opens its needs, cash, items and thoughts.",
+   "input": "click guest",
+   "numbers": {},
+   "feedback": "guest window",
+   "needs": [
+    "guest-needs-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-list",
+   "group": "ui-menus",
+   "what": "A list shows all guests and groups their thoughts by count.",
+   "input": "guests button",
+   "numbers": {},
+   "feedback": "list",
+   "needs": [
+    "guest-thoughts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-window",
+   "group": "ui-menus",
+   "what": "Clicking a ride opens its ratings, price, queue, income, reliability and settings.",
+   "input": "click ride",
+   "numbers": {},
+   "feedback": "ride window",
+   "needs": [
+    "ride-ratings"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "finance-window",
+   "group": "ui-menus",
+   "what": "A window shows money, loan, monthly ledger, research and marketing.",
+   "input": "finance button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "budget-ledger"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "park-window",
+   "group": "ui-menus",
+   "what": "A window shows park rating, guest count, value, entrance fee and goal.",
+   "input": "park button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "park-rating"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "news-ticker",
+   "group": "ui-hud",
+   "what": "Short news messages report breakdowns, awards, research and warnings.",
+   "input": "click to jump",
+   "numbers": {},
+   "feedback": "message bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-money-rating-date",
+   "group": "ui-hud",
+   "what": "The toolbar shows cash, park rating, guest count and date.",
+   "input": "",
+   "numbers": {},
+   "feedback": "status bar",
+   "needs": [
+    "currency",
+    "park-rating"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-toolbar",
+   "group": "ui-menus",
+   "what": "A toolbar opens land, water, scenery, path, ride and demolish tools.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "tool icons",
+   "needs": [
+    "grid-build"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Doing set feats records an achievement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "isometric",
+  "camera-rotate-90",
+  "free-pan",
+  "camera-zoom",
+  "view-underground-toggle",
+  "cursor-picking",
+  "tile-map-corner-heights",
+  "grid-build",
+  "terrain-raise-lower",
+  "land-ownership",
+  "path-tiles-walkable",
+  "queue-path",
+  "ride-entrance-exit",
+  "ride-flat-place",
+  "track-designer-pieces",
+  "track-designer-stats",
+  "ride-test-run",
+  "ride-open-close",
+  "stall-sells-one-item",
+  "decorating",
+  "scenery-raises-ratings",
+  "bench-bin-use",
+  "demolish-refund",
+  "price-set-ride",
+  "guest-value-vs-price",
+  "currency",
+  "loans",
+  "budget-ledger",
+  "ride-running-costs",
+  "ride-income",
+  "ride-duplicate-value-cut",
+  "staff-hire",
+  "staff-patrol-area",
+  "staff-orders",
+  "staff-handyman",
+  "staff-mechanic",
+  "staff-security",
+  "staff-entertainer",
+  "inspection-interval",
+  "park-rating",
+  "scenario-goal",
+  "scenario-fail-low-rating",
+  "game-speed-setting",
+  "park-open-close",
+  "ride-ratings",
+  "ride-intensity-cuts-excitement",
+  "ride-reliability-breakdown",
+  "ride-age-wear",
+  "ride-crash",
+  "guest-arrival-by-rating",
+  "guest-max-suggested",
+  "weather",
+  "calendar-week-month",
+  "save-load",
+  "save-anywhere",
+  "scenario-unlock-chain",
+  "music-ambience",
+  "ride-music-per-ride",
+  "crowd-scream-sounds",
+  "guest-needs-six",
+  "guest-cash",
+  "guest-taste-intensity-nausea",
+  "guest-seek-food",
+  "guest-seek-drink",
+  "guest-seek-toilet",
+  "guest-nausea-vomit",
+  "guest-tired-sit",
+  "guest-ride-choice",
+  "guest-queue-wait",
+  "guest-litter",
+  "guest-vandal",
+  "guest-lost",
+  "guest-leave-park",
+  "guest-watch-sit",
+  "guest-buy-items",
+  "guest-cash-machine",
+  "guest-voucher",
+  "guest-thoughts",
+  "guest-window",
+  "guest-list",
+  "ride-window",
+  "finance-window",
+  "park-window",
+  "news-ticker",
+  "hud-money-rating-date",
+  "build-toolbar",
+  "title-menu",
+  "settings-menu",
+  "achievements"
+ ],
+ "not_sure": [
+  "Zoom level count, demolition refund percent and the run length per scenario are from memory.",
+  "The failing rating limit (700) and exact objective numbers beyond scenario 1 are from memory.",
+  "Wage, start loan and guest cash numbers are from the remake's defaults and may differ in the first game.",
+  "Crash details (how a brake failure becomes a crash and its rating cost) were not looked up.",
+  "Saving and sharing custom ride designs is from memory."
+ ]
+}

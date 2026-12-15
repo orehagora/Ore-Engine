@@ -1,0 +1,113 @@
+{
+ "key": "warioware_inc_mega_microgame",
+ "title": "First stage: one flat screen per mini round in a queue ending in a boss screen (11 main stages, 213 rounds)",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "GAME SCREEN",
+   "rect": [
+    0,
+    0,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "QUEUE STRIP",
+   "rect": [
+    14,
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS SCREEN",
+   "rect": [
+    22,
+    0,
+    14,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    14,
+    6
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    22,
+    6
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    7,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 1
+  },
+  {
+   "kind": "boss",
+   "at": [
+    29,
+    6
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    30,
+    7
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2"
+ ]
+}

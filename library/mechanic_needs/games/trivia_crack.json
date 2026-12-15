@@ -1,0 +1,587 @@
+{
+ "key": "trivia_crack",
+ "world": "screen or cards",
+ "camera": [
+  "screen"
+ ],
+ "unit": "match",
+ "atoms": [
+  {
+   "id": "single-screen-ui",
+   "group": "world",
+   "what": "Play happens on one menu-style screen with board, wheel and question card.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "no-avatar",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "topic-wheel-spin",
+   "group": "puzzles",
+   "what": "A wheel with six topic slots and one special slot spins and settles to pick the question topic.",
+   "input": "tap spin",
+   "numbers": {
+    "slots": "7"
+   },
+   "feedback": "wheel animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "slot-machine-gacha",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "extra-spin",
+   "group": "puzzles",
+   "what": "The player may spin again once in a turn.",
+   "input": "button",
+   "numbers": {
+    "per turn": "1"
+   },
+   "feedback": "",
+   "needs": [
+    "topic-wheel-spin"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quiz-four-choice",
+   "group": "puzzles",
+   "what": "A question with four answers, one right, is shown.",
+   "input": "tap answer",
+   "numbers": {
+    "answers": "4"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "quiz-questions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "answer-timer",
+   "group": "puzzles",
+   "what": "Each question must be answered before a timer runs out; a timeout counts as wrong.",
+   "input": "",
+   "numbers": {
+    "time": "20 s (or 30 s)"
+   },
+   "feedback": "timer bar, tick near end",
+   "needs": [
+    "quiz-four-choice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "time-limit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "answer-right-wrong-flash",
+   "group": "audio-feedback",
+   "what": "A right answer flashes green; a wrong one flashes red and the right answer is shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "colour flash, ping or buzz",
+   "needs": [
+    "quiz-four-choice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "question-topic-pools",
+   "group": "puzzles",
+   "what": "Each topic draws questions from its own pool.",
+   "input": "",
+   "numbers": {
+    "topics": "6"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "question-no-repeat",
+   "group": "puzzles",
+   "what": "A player does not see the same question twice in a match.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "turn-keep-while-right",
+   "group": "match-rules",
+   "what": "A right answer gives another spin; a wrong answer or timeout passes the turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "extra-action",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-based-alternate",
+   "group": "match-rules",
+   "what": "Two players take turns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "turn-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crown-gauge",
+   "group": "progression",
+   "what": "Right answers fill a three-slot gauge; when full the player tries for a token.",
+   "input": "",
+   "numbers": {
+    "slots": "3"
+   },
+   "feedback": "gauge segments",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crown-slot-free-pick",
+   "group": "progression",
+   "what": "Landing on the special wheel slot fills the gauge at once and lets the player pick the topic.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "crown-gauge"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "token-win-question",
+   "group": "progression",
+   "what": "With a full gauge the player picks a topic token they lack and answers one question to win it.",
+   "input": "pick topic",
+   "numbers": {},
+   "feedback": "token earned animation",
+   "needs": [
+    "crown-gauge"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "token-collect-six",
+   "group": "match-rules",
+   "what": "Holding a token for each topic wins the match at once.",
+   "input": "",
+   "numbers": {
+    "tokens": "6"
+   },
+   "feedback": "token row",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "token-challenge-duel",
+   "group": "match-rules",
+   "what": "With a full gauge a player may challenge for one of the rival's tokens: both answer six questions and more right wins it.",
+   "input": "button",
+   "numbers": {
+    "questions": "6"
+   },
+   "feedback": "",
+   "needs": [
+    "crown-gauge"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "powerup-remove-two",
+   "group": "pickups",
+   "what": "A help removes two wrong answers.",
+   "input": "button",
+   "numbers": {
+    "price": "5-6 coins"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "powerup-double-chance",
+   "group": "pickups",
+   "what": "A help allows two picks; one right is enough.",
+   "input": "button",
+   "numbers": {
+    "price": "5 coins"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "powerup-skip",
+   "group": "pickups",
+   "what": "A help replaces the question.",
+   "input": "button",
+   "numbers": {
+    "price": "3 coins"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "powerup-extra-time",
+   "group": "pickups",
+   "what": "A help adds time to the timer.",
+   "input": "button",
+   "numbers": {
+    "price": "1 coin",
+    "time": "15 s"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "coins-from-wins",
+   "group": "economy",
+   "what": "Coins are earned by winning matches and spent on helps.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coin count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives-open-matches",
+   "group": "economy",
+   "what": "A number of lives limits open matches and refills on a timer.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "stats-per-topic",
+   "group": "scoring",
+   "what": "A profile keeps right-answer rates per topic and wins.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "high-score-stats",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "match-save-resume",
+   "group": "save",
+   "what": "Matches are saved and can be resumed later.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-quiz-skill",
+   "group": "allies",
+   "what": "An AI rival answers right at a rate set by its skill and topic strengths.",
+   "input": "",
+   "numbers": {
+    "right rate": "45%/62%/78%"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-answer-delay",
+   "group": "allies",
+   "what": "The AI waits a random time before answering, longer on hard questions.",
+   "input": "",
+   "numbers": {
+    "delay": "3-16 s"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-powerup-use",
+   "group": "allies",
+   "what": "The AI uses helps on its weak topics when it has coins.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-challenge-choice",
+   "group": "allies",
+   "what": "The AI challenges for tokens in its strong topics when behind or close.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "host-react-character",
+   "group": "audio-feedback",
+   "what": "A host character by the wheel reacts to right and wrong answers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-scoreboard-tokens",
+   "group": "ui-hud",
+   "what": "Both players' tokens and names show at the top.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A start screen picks a rival and starts a match.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "match-list-menu",
+   "group": "ui-menus",
+   "what": "A list shows open matches and whose turn it is.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sound.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "end-match-screen",
+   "group": "ui-menus",
+   "what": "A win or loss screen with coins earned.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "single-screen-ui",
+  "topic-wheel-spin",
+  "extra-spin",
+  "quiz-four-choice",
+  "answer-timer",
+  "answer-right-wrong-flash",
+  "question-topic-pools",
+  "question-no-repeat",
+  "turn-keep-while-right",
+  "turn-based-alternate",
+  "crown-gauge",
+  "crown-slot-free-pick",
+  "token-win-question",
+  "token-collect-six",
+  "token-challenge-duel",
+  "powerup-remove-two",
+  "powerup-double-chance",
+  "powerup-skip",
+  "powerup-extra-time",
+  "coins-from-wins",
+  "lives-open-matches",
+  "stats-per-topic",
+  "match-save-resume",
+  "bot-quiz-skill",
+  "bot-answer-delay",
+  "bot-powerup-use",
+  "bot-challenge-choice",
+  "host-react-character",
+  "hud-scoreboard-tokens",
+  "title-menu",
+  "match-list-menu",
+  "settings-menu",
+  "end-match-screen"
+ ],
+ "not_sure": [
+  "Answer timer: 20 s or 30 s.",
+  "Whether the crown gauge needs three right in a row or three right in the turn.",
+  "How the extra spin is earned and what a missed crown question does to the gauge.",
+  "Number of lives and their refill timer."
+ ]
+}

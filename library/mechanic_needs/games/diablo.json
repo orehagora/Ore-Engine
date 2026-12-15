@@ -1,0 +1,2122 @@
+{
+ "key": "diablo",
+ "world": "other: town hub plus procedurally built dungeon floors",
+ "camera": [
+  "fixed"
+ ],
+ "unit": "dungeon level",
+ "atoms": [
+  {
+   "id": "isometric",
+   "group": "camera",
+   "what": "The camera looks down at a fixed angle from above and to one side and follows the hero.",
+   "input": "",
+   "numbers": {},
+   "feedback": "angled overhead view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "isometric",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cursor-picking",
+   "group": "interaction",
+   "what": "The mouse cursor highlights the thing under it and clicking acts on it.",
+   "input": "move mouse",
+   "numbers": {},
+   "feedback": "outline and name",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cursor-picking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "click-to-move",
+   "group": "movement",
+   "what": "Clicking a floor spot makes the hero walk there around walls; holding keeps walking toward the cursor.",
+   "input": "click floor",
+   "numbers": {},
+   "feedback": "move marker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "click-to-move",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "click-to-attack",
+   "group": "combat-melee",
+   "what": "Clicking a monster makes the hero walk to it and attack.",
+   "input": "click monster",
+   "numbers": {},
+   "feedback": "attack animation",
+   "needs": [
+    "click-to-move"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "town-faster-walk",
+   "group": "movement",
+   "what": "Walking in the safe town is faster than in the dungeon.",
+   "input": "",
+   "numbers": {},
+   "feedback": "faster walk",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "stairs-between-levels",
+   "group": "level-pieces",
+   "what": "Stairs join levels; going down loads the next floor and up the one before.",
+   "input": "click stairs",
+   "numbers": {},
+   "feedback": "load",
+   "needs": [
+    "level-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-based",
+   "group": "progression",
+   "what": "Play is split into separate levels entered one after another.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level start card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "light-radius-fog",
+   "group": "world",
+   "what": "The hero sees a circle around them; unvisited parts stay dark and seen parts stay mapped.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dark edges",
+   "needs": [
+    "limited-light"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fog-of-war",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "limited-light",
+   "group": "world",
+   "what": "Dark areas are lit only by what the player carries or places.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dark screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "limited-light",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "automap-overlay",
+   "group": "ui-hud",
+   "what": "A toggled see-through map of explored walls is drawn over the play view.",
+   "input": "map key",
+   "numbers": {},
+   "feedback": "line map",
+   "needs": [
+    "light-radius-fog"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "minimap",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "A close strike hits what is in front.",
+   "input": "attack button",
+   "numbers": {},
+   "feedback": "swing",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-chance-roll",
+   "group": "combat-melee",
+   "what": "Each attack rolls to hit from attacker skill against target armour.",
+   "input": "",
+   "numbers": {},
+   "feedback": "miss or hit",
+   "needs": [
+    "stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour-class",
+   "group": "damage",
+   "what": "An armour value lowers the chance to be hit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "armour number",
+   "needs": [
+    "equipment"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "armour",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "block-chance-shield",
+   "group": "combat-melee",
+   "what": "A shield gives a chance to block a hit fully.",
+   "input": "",
+   "numbers": {},
+   "feedback": "block animation",
+   "needs": [
+    "equipment"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "blocking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "bow-ranged",
+   "group": "weapons",
+   "what": "A bow fires arrows at range in a straight line.",
+   "input": "click target",
+   "numbers": {},
+   "feedback": "arrow",
+   "needs": [
+    "projectiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "projectiles",
+   "group": "combat-ranged",
+   "what": "Shots travel through space over time and hit what they reach.",
+   "input": "",
+   "numbers": {},
+   "feedback": "visible shot",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "projectiles",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "class-select",
+   "group": "meta",
+   "what": "Before a run the player picks one of several classes, each with its own tools and weapons.",
+   "input": "menu",
+   "numbers": {
+    "classes": "3"
+   },
+   "feedback": "class card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "character-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stats",
+   "group": "progression",
+   "what": "Numbered character attributes change how well actions work.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stats screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stats-four-attributes",
+   "group": "progression",
+   "what": "Four attributes (strength, magic, dexterity, vitality) set damage, mana, hit chance and life.",
+   "input": "",
+   "numbers": {},
+   "feedback": "character sheet",
+   "needs": [
+    "stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stat-points-per-level",
+   "group": "progression",
+   "what": "Each level up gives free points to place in attributes.",
+   "input": "click plus on sheet",
+   "numbers": {
+    "points": "5 (memory)"
+   },
+   "feedback": "plus buttons",
+   "needs": [
+    "stats-four-attributes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "stat-caps-by-class",
+   "group": "progression",
+   "what": "Each class has its own maximum for each attribute.",
+   "input": "",
+   "numbers": {
+    "fighter": "250 str 50 mag 60 dex 100 vit"
+   },
+   "feedback": "cap reached",
+   "needs": [
+    "stats-four-attributes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "life-mana-per-level",
+   "group": "progression",
+   "what": "Each level up adds life and mana by class.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bars grow",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "xp-levels",
+   "group": "progression",
+   "what": "Experience from actions raises a level that unlocks things.",
+   "input": "",
+   "numbers": {
+    "level_cap": "50 (memory)"
+   },
+   "feedback": "xp bar, level up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "xp-from-kills-by-level",
+   "group": "progression",
+   "what": "Monsters give experience scaled by their level against the hero's.",
+   "input": "",
+   "numbers": {},
+   "feedback": "xp bar",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "mana-pool",
+   "group": "abilities",
+   "what": "A mana pool pays for spells and refills slowly or by potion.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mana orb",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "magic-spells",
+   "group": "abilities",
+   "what": "Spells cost mana and cast effects at a target or area.",
+   "input": "spell key and click",
+   "numbers": {
+    "spells": "23"
+   },
+   "feedback": "spell effect",
+   "needs": [
+    "mana-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "magic-spells",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-books-level",
+   "group": "abilities",
+   "what": "Reading a spell book teaches a spell or raises its level, up to a cap.",
+   "input": "read book",
+   "numbers": {
+    "max_level": "15"
+   },
+   "feedback": "spell level up",
+   "needs": [
+    "magic-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-scroll-single-cast",
+   "group": "abilities",
+   "what": "A scroll casts its spell once and is used up.",
+   "input": "read scroll",
+   "numbers": {},
+   "feedback": "spell effect",
+   "needs": [
+    "magic-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-staff-charges",
+   "group": "abilities",
+   "what": "A staff holds charges of a spell, used up per cast and recharged in town.",
+   "input": "cast from staff",
+   "numbers": {},
+   "feedback": "charge count",
+   "needs": [
+    "magic-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-bolt",
+   "group": "abilities",
+   "what": "A spell fires a straight bolt (fire or lightning) at the target.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "bolt",
+   "needs": [
+    "magic-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-nova-ring",
+   "group": "abilities",
+   "what": "A spell blasts outward in a ring from the caster.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "expanding ring",
+   "needs": [
+    "magic-spells"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-wall-area",
+   "group": "abilities",
+   "what": "A spell makes a damaging wall or area on the ground.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "wall of fire",
+   "needs": [
+    "magic-spells"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-heal-self",
+   "group": "abilities",
+   "what": "A spell restores the caster's health.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "heal glow",
+   "needs": [
+    "magic-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-teleport",
+   "group": "abilities",
+   "what": "A spell moves the caster to the clicked spot.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "flash",
+   "needs": [
+    "magic-spells"
+   ],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-summon-ally",
+   "group": "abilities",
+   "what": "A spell summons a creature that fights for the caster.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "ally appears",
+   "needs": [
+    "magic-spells"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "yes",
+   "existing_id": "summons",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "spell-stone-curse",
+   "group": "abilities",
+   "what": "A spell freezes a target in place for a time.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "target turns grey",
+   "needs": [
+    "magic-spells"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-town-portal",
+   "group": "abilities",
+   "what": "A spell or scroll opens a gate to town and back to the same spot.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "portal",
+   "needs": [
+    "magic-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "teleport",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-identify",
+   "group": "abilities",
+   "what": "A spell or scroll reveals an unidentified item's bonuses.",
+   "input": "cast on item",
+   "numbers": {},
+   "feedback": "bonus text",
+   "needs": [
+    "unidentified-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "resist-elements",
+   "group": "damage",
+   "what": "Items give percent resistance to fire, lightning and magic.",
+   "input": "",
+   "numbers": {
+    "max": "about +60 per tier"
+   },
+   "feedback": "resist numbers",
+   "needs": [
+    "damage-types-resist"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "damage-types-resist",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "damage-types-resist",
+   "group": "damage",
+   "what": "Attacks have kinds and each target resists or is weak to kinds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "damage-types-resist",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "monster-immunity",
+   "group": "enemies",
+   "what": "Some monsters are immune to an element or a spell.",
+   "input": "",
+   "numbers": {},
+   "feedback": "immune text",
+   "needs": [
+    "resist-elements"
+   ],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loot-drops",
+   "group": "economy",
+   "what": "Killed things drop items.",
+   "input": "",
+   "numbers": {},
+   "feedback": "items on ground",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-drops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loot-drops-scatter",
+   "group": "pickups",
+   "what": "Items and gold drop on the floor around a killed monster with their name shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "items on floor",
+   "needs": [
+    "loot-drops"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-drops",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "item-name-labels",
+   "group": "ui-hud",
+   "what": "A key shows names of all items lying on the floor.",
+   "input": "hold key",
+   "numbers": {},
+   "feedback": "labels",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "item-quality-tiers",
+   "group": "economy",
+   "what": "Items come as normal, magic with random prefix and suffix bonuses, or unique.",
+   "input": "",
+   "numbers": {
+    "uniques": "40"
+   },
+   "feedback": "item name colour",
+   "needs": [
+    "loot-rarity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-rarity",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loot-rarity",
+   "group": "economy",
+   "what": "Items come in rarity tiers shown by colour.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured item names",
+   "needs": [
+    "loot-drops"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-rarity",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "affix-random-bonus",
+   "group": "economy",
+   "what": "A magic item rolls bonuses from tables by name part.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bonus lines",
+   "needs": [
+    "item-quality-tiers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "unidentified-items",
+   "group": "inventory",
+   "what": "Magic items show only their kind until identified.",
+   "input": "identify",
+   "numbers": {},
+   "feedback": "\"not identified\" text",
+   "needs": [
+    "item-quality-tiers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "item-stat-requirements",
+   "group": "inventory",
+   "what": "Gear needs minimum attributes to be used.",
+   "input": "",
+   "numbers": {},
+   "feedback": "red text",
+   "needs": [
+    "stats-four-attributes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "durability",
+   "group": "inventory",
+   "what": "Items wear with use and break when used up.",
+   "input": "",
+   "numbers": {},
+   "feedback": "durability bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "durability",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "repair-at-smith",
+   "group": "economy",
+   "what": "A smith repairs worn items for gold.",
+   "input": "talk to smith",
+   "numbers": {},
+   "feedback": "repair cost",
+   "needs": [
+    "durability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "equipment",
+   "group": "inventory",
+   "what": "Worn items in slots change stats.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "gear on body",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "equipment",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "equipment-slots-paper-doll",
+   "group": "inventory",
+   "what": "Body slots (head, chest, two hands, two rings, amulet) show on a figure.",
+   "input": "drag item",
+   "numbers": {},
+   "feedback": "figure",
+   "needs": [
+    "equipment"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "equipment",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "inventory",
+   "group": "inventory",
+   "what": "The player holds a list of items to use, equip or drop.",
+   "input": "inventory screen",
+   "numbers": {},
+   "feedback": "item list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory-grid-size",
+   "group": "inventory",
+   "what": "Items take width-by-height space in a grid pack and space is the limit.",
+   "input": "drag items",
+   "numbers": {},
+   "feedback": "grid",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "potion-belt-slots",
+   "group": "ui-hud",
+   "what": "A belt of quick slots holds potions used by number keys.",
+   "input": "number keys",
+   "numbers": {},
+   "feedback": "belt",
+   "needs": [
+    "healing-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hotbar",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "economy",
+   "group": "economy",
+   "what": "Money is earned and spent.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gold-currency-stacks",
+   "group": "economy",
+   "what": "Gold drops from monsters and chests and fills inventory space in stacks.",
+   "input": "pick up",
+   "numbers": {
+    "stack": "5000 (memory)"
+   },
+   "feedback": "gold count",
+   "needs": [
+    "economy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "potions-health-mana",
+   "group": "pickups",
+   "what": "Potions restore health, mana, or both, in small and full sizes.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "bar refill",
+   "needs": [
+    "healing-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "healing-items",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "healing-items",
+   "group": "health",
+   "what": "Picked up or used items restore health.",
+   "input": "pick up or use",
+   "numbers": {},
+   "feedback": "health rises",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "town-hub-safe",
+   "group": "world",
+   "what": "A safe town above the dungeon holds traders and quest givers; no monsters enter.",
+   "input": "walk",
+   "numbers": {},
+   "feedback": "town",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hub-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-trader-roles",
+   "group": "economy",
+   "what": "Each town person has a role: arms, magic, healing, rumours, one rare item.",
+   "input": "click person",
+   "numbers": {},
+   "feedback": "trade list",
+   "needs": [
+    "shops"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shops",
+   "group": "economy",
+   "what": "A vendor sells items for currency.",
+   "input": "vendor menu",
+   "numbers": {},
+   "feedback": "item list",
+   "needs": [
+    "economy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sell-items",
+   "group": "economy",
+   "what": "Items are sold to traders for gold.",
+   "input": "sell menu",
+   "numbers": {},
+   "feedback": "gold rises",
+   "needs": [
+    "shops"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "trading",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "shop-stock-refresh",
+   "group": "economy",
+   "what": "Trader stock changes over time or when the hero levels.",
+   "input": "",
+   "numbers": {},
+   "feedback": "new items",
+   "needs": [
+    "shops"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "healer-free-heal",
+   "group": "health",
+   "what": "Talking to the healer restores health for free.",
+   "input": "talk",
+   "numbers": {},
+   "feedback": "full health",
+   "needs": [
+    "town-hub-safe"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "breakable-containers",
+   "group": "level-pieces",
+   "what": "Barrels, urns and chests are broken or opened for gold, potions or items.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "break, loot pops",
+   "needs": [
+    "loot-containers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-containers",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loot-containers",
+   "group": "pickups",
+   "what": "Chests and crates hold items.",
+   "input": "open",
+   "numbers": {},
+   "feedback": "loot pops",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-containers",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "shrines-random-effect",
+   "group": "level-pieces",
+   "what": "A shrine gives a random effect when clicked, good or bad.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "message",
+   "needs": [
+    "level-pieces"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "level-pieces",
+   "group": "level-pieces",
+   "what": "Placed objects in a level with their own behaviour.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-pieces",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "traps-arrow-fire",
+   "group": "hazards",
+   "what": "Some floors have hidden traps that shoot arrows or fire when triggered.",
+   "input": "",
+   "numbers": {},
+   "feedback": "trap fires",
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hazards",
+   "group": "hazards",
+   "what": "Dangerous level spots harm the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "hazards",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "levers-doors",
+   "group": "level-pieces",
+   "what": "Levers open doors and hidden rooms.",
+   "input": "click lever",
+   "numbers": {},
+   "feedback": "door moves",
+   "needs": [
+    "switches"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "switches",
+   "group": "level-pieces",
+   "what": "A switch changes something in the level when hit or used.",
+   "input": "hit or use",
+   "numbers": {},
+   "feedback": "click",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "switches",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "procedural-runs",
+   "group": "world",
+   "what": "Each run builds a new layout from rules and a seed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "new map each time",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "procedural-runs",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "procedural-levels-rooms",
+   "group": "world",
+   "what": "Each floor is built from random rooms and corridors with stairs at far ends.",
+   "input": "",
+   "numbers": {
+    "levels": "16",
+    "size": "about 40 x 40 tiles of 2 m (memory)"
+   },
+   "feedback": "new floor each game",
+   "needs": [
+    "procedural-runs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "seeded-levels",
+   "group": "world",
+   "what": "A game seed fixes the layout of its levels.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dungeon-themes-by-depth",
+   "group": "world",
+   "what": "Floors use one of four looks and monster sets that change with depth.",
+   "input": "",
+   "numbers": {
+    "themes": "4"
+   },
+   "feedback": "new look",
+   "needs": [
+    "procedural-levels-rooms"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "biomes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quests",
+   "group": "quests",
+   "what": "Tasks given by characters with steps and rewards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "quest log",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "quests",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quests-optional-random-set",
+   "group": "quests",
+   "what": "Each game picks some optional quests from a pool; boss quests are always present.",
+   "input": "talk to giver",
+   "numbers": {
+    "quests": "about 16"
+   },
+   "feedback": "quest log",
+   "needs": [
+    "quests"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "quest-rooms-set-pieces",
+   "group": "level-pieces",
+   "what": "Quests place hand-made rooms into the random floors.",
+   "input": "",
+   "numbers": {},
+   "feedback": "special room",
+   "needs": [
+    "quests"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quest-reward-item",
+   "group": "quests",
+   "what": "Finishing a quest gives a set item or gold.",
+   "input": "return to giver",
+   "numbers": {},
+   "feedback": "reward",
+   "needs": [
+    "quests"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "quest-log",
+   "group": "ui-menus",
+   "what": "A screen lists active quests and their state.",
+   "input": "key",
+   "numbers": {},
+   "feedback": "quest list",
+   "needs": [
+    "quests"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ai",
+   "group": "enemies",
+   "what": "Enemies sense, choose an action and move with their own rules.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-chase-hit-basic",
+   "group": "enemies",
+   "what": "An enemy notices the hero, walks straight to them and hits when adjacent.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "monster-pack-leader",
+   "group": "enemies",
+   "what": "Monsters come in packs, sometimes led by a stronger named leader.",
+   "input": "",
+   "numbers": {},
+   "feedback": "named monster",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-pack-flee-on-death",
+   "group": "enemies",
+   "what": "When one of a small pack dies the rest run off for a while, then return.",
+   "input": "",
+   "numbers": {
+    "pack": "4 to 8"
+   },
+   "feedback": "pack scatters",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-rise-from-floor",
+   "group": "enemies",
+   "what": "An enemy rises out of the floor to attack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "floor bubbles",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ranged-kite",
+   "group": "enemies",
+   "what": "A ranged enemy keeps distance and backs off when closed on.",
+   "input": "",
+   "numbers": {
+    "range": "5 to 10 m"
+   },
+   "feedback": "shots",
+   "needs": [
+    "enemy-ranged-shooter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-charge-straight",
+   "group": "enemies",
+   "what": "An enemy charges in a straight line and slams into the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "charging animation",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "charge-tackle",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-slow-tough",
+   "group": "enemies",
+   "what": "A slow enemy with high health and strong hits.",
+   "input": "",
+   "numbers": {},
+   "feedback": "heavy steps",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-life-steal-flyer",
+   "group": "enemies",
+   "what": "A flying enemy hits, backs off erratically and steals health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bite",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-caster-bolt",
+   "group": "enemies",
+   "what": "A caster enemy fires spell bolts or novas at range and keeps distance.",
+   "input": "",
+   "numbers": {
+    "range": "6 to 12 m"
+   },
+   "feedback": "bolts",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-teleport-blink",
+   "group": "enemies",
+   "what": "An enemy blinks a short distance to dodge or close in.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-mimic-ambush",
+   "group": "enemies",
+   "what": "An enemy disguised as a chest or still in a web waits until the hero is close, then strikes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "chest opens with teeth",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ranged-shooter",
+   "group": "enemies",
+   "what": "An enemy shoots at the player from range and moves between shots.",
+   "input": "",
+   "numbers": {},
+   "feedback": "muzzle flashes",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "bosses",
+   "group": "bosses",
+   "what": "A large enemy with much health ends a section.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-health-bar",
+   "group": "ui-hud",
+   "what": "A large bar shows a boss's health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at top",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-door-blocked-lair",
+   "group": "bosses",
+   "what": "A boss guards a lair and will not follow through a shut door.",
+   "input": "",
+   "numbers": {},
+   "feedback": "door shut",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-raise-dead",
+   "group": "bosses",
+   "what": "A boss raises killed minions back to fight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bones rise",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-area-fire-ring",
+   "group": "bosses",
+   "what": "A boss casts a fire ring hitting everywhere around.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fire wave",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 16,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "summons",
+   "group": "abilities",
+   "what": "The player or an enemy calls up creatures that fight on its side for a time.",
+   "input": "summon key",
+   "numbers": {},
+   "feedback": "creature appears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 15,
+   "ai_uses": "yes",
+   "existing_id": "summons",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "Damage lowers a health number; at zero the owner dies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-mana-orbs",
+   "group": "ui-hud",
+   "what": "Two round gauges show health and mana.",
+   "input": "",
+   "numbers": {},
+   "feedback": "red and blue orbs",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "monster-name-health-hover",
+   "group": "ui-hud",
+   "what": "Hovering over a monster shows its name and health.",
+   "input": "hover",
+   "numbers": {},
+   "feedback": "name bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "character-sheet",
+   "group": "ui-menus",
+   "what": "A screen shows attributes, level, armour, damage and resistances.",
+   "input": "key",
+   "numbers": {},
+   "feedback": "sheet",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "spell-book-screen",
+   "group": "ui-menus",
+   "what": "A screen lists known spells with levels and costs to bind to keys.",
+   "input": "key",
+   "numbers": {},
+   "feedback": "spell list",
+   "needs": [
+    "magic-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "Game state is written to disk and read back to continue later.",
+   "input": "menu or automatic",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-on-exit-resume",
+   "group": "save",
+   "what": "The game saves when quitting and resumes at the same floor.",
+   "input": "quit",
+   "numbers": {},
+   "feedback": "saved",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "death-reload-save",
+   "group": "match-rules",
+   "what": "On death in single play the game reloads the last save.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death screen",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "game-over",
+   "group": "match-rules",
+   "what": "When the lose condition is met play stops and a fail screen shows.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fail screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "death-respawn-town-gold-loss",
+   "group": "match-rules",
+   "what": "On death in team play the hero respawns in town and may lose dropped gold or items.",
+   "input": "",
+   "numbers": {},
+   "feedback": "respawn in town",
+   "needs": [
+    "game-over"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "local-multiplayer",
+   "group": "match-rules",
+   "what": "Several players share one game at once.",
+   "input": "",
+   "numbers": {
+    "players": "4"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "local-multiplayer",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "co-op-scaling-monster-hp",
+   "group": "meta",
+   "what": "Monsters get more health when more players are in the game.",
+   "input": "",
+   "numbers": {
+    "multiplier": "about 2x"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "co-op-bot",
+   "group": "allies",
+   "what": "Bot teammates take the empty seats and help the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bots move with player",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "co-op-bot",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-ally-follow-fight",
+   "group": "allies",
+   "what": "An AI ally follows the human within a set distance, fights the nearest monster and drinks potions when hurt.",
+   "input": "",
+   "numbers": {
+    "follow": "8 m",
+    "potion_below": "half health"
+   },
+   "feedback": "ally fights",
+   "needs": [
+    "co-op-bot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A start screen with new game, continue, settings and quit.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A screen to change controls, sound volumes, video and other options.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "settings screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key pauses play and opens a menu to resume, change settings or quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "game frozen, menu shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cutscenes",
+   "group": "meta",
+   "what": "Non-interactive scripted scenes play between parts.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "cinematic",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound play and change with places and events.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "isometric",
+  "cursor-picking",
+  "click-to-move",
+  "click-to-attack",
+  "town-faster-walk",
+  "stairs-between-levels",
+  "level-based",
+  "light-radius-fog",
+  "limited-light",
+  "automap-overlay",
+  "melee-attack",
+  "hit-chance-roll",
+  "armour-class",
+  "block-chance-shield",
+  "bow-ranged",
+  "projectiles",
+  "class-select",
+  "stats",
+  "stats-four-attributes",
+  "stat-points-per-level",
+  "stat-caps-by-class",
+  "life-mana-per-level",
+  "xp-levels",
+  "xp-from-kills-by-level",
+  "mana-pool",
+  "magic-spells",
+  "spell-books-level",
+  "spell-scroll-single-cast",
+  "spell-staff-charges",
+  "spell-bolt",
+  "spell-heal-self",
+  "spell-town-portal",
+  "spell-identify",
+  "loot-drops",
+  "loot-drops-scatter",
+  "item-name-labels",
+  "item-quality-tiers",
+  "loot-rarity",
+  "affix-random-bonus",
+  "unidentified-items",
+  "item-stat-requirements",
+  "durability",
+  "repair-at-smith",
+  "equipment",
+  "equipment-slots-paper-doll",
+  "inventory",
+  "inventory-grid-size",
+  "potion-belt-slots",
+  "economy",
+  "gold-currency-stacks",
+  "potions-health-mana",
+  "healing-items",
+  "town-hub-safe",
+  "npc-trader-roles",
+  "shops",
+  "sell-items",
+  "shop-stock-refresh",
+  "healer-free-heal",
+  "breakable-containers",
+  "loot-containers",
+  "shrines-random-effect",
+  "level-pieces",
+  "levers-doors",
+  "switches",
+  "procedural-runs",
+  "procedural-levels-rooms",
+  "seeded-levels",
+  "dungeon-themes-by-depth",
+  "quests",
+  "quests-optional-random-set",
+  "quest-rooms-set-pieces",
+  "quest-reward-item",
+  "quest-log",
+  "enemy-ai",
+  "enemy-chase-hit-basic",
+  "monster-pack-leader",
+  "enemy-pack-flee-on-death",
+  "enemy-rise-from-floor",
+  "enemy-ranged-kite",
+  "enemy-ranged-shooter",
+  "hit-points",
+  "health-mana-orbs",
+  "monster-name-health-hover",
+  "character-sheet",
+  "spell-book-screen",
+  "save-load",
+  "save-on-exit-resume",
+  "death-reload-save",
+  "game-over",
+  "death-respawn-town-gold-loss",
+  "local-multiplayer",
+  "co-op-scaling-monster-hp",
+  "co-op-bot",
+  "bot-ally-follow-fight",
+  "title-menu",
+  "settings-menu",
+  "pause-menu",
+  "cutscenes",
+  "music-ambience"
+ ],
+ "not_sure": [
+  "Free stat points per level (5 from memory)",
+  "Level cap (50 from memory)",
+  "Gold stack size per inventory slot",
+  "Exact spell mana costs",
+  "Whether death in single player drops anything or simply reloads",
+  "Monster damage numbers (guide gives none)"
+ ]
+}

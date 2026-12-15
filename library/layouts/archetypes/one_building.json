@@ -1,0 +1,383 @@
+{
+ "key": "archetype:one_building",
+ "title": "archetype example",
+ "archetype": "one_building",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  },
+  {
+   "id": "f1",
+   "y": 4,
+   "label": "upper"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "START HALL",
+   "rect": [
+    0,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "KITCHEN",
+   "rect": [
+    12,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STUDY",
+   "rect": [
+    24,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STORE",
+   "rect": [
+    0,
+    10,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BEDROOM",
+   "rect": [
+    12,
+    10,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BATH",
+   "rect": [
+    24,
+    10,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f1",
+   "kind": "room",
+   "label": "BEDROOM",
+   "rect": [
+    0,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f1",
+   "kind": "room",
+   "label": "BATH",
+   "rect": [
+    12,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f1",
+   "kind": "room",
+   "label": "LIBRARY",
+   "rect": [
+    24,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f1",
+   "kind": "room",
+   "label": "OFFICE",
+   "rect": [
+    0,
+    10,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r11",
+   "floor": "f1",
+   "kind": "room",
+   "label": "WARD",
+   "rect": [
+    12,
+    10,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r12",
+   "floor": "f1",
+   "kind": "room",
+   "label": "LAB",
+   "rect": [
+    24,
+    10,
+    12,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r2",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    19,
+    10
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    12,
+    5
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    7,
+    10
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    24,
+    17
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    31,
+    10
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r10",
+   "kind": "door",
+   "at": [
+    7,
+    10
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r9",
+   "kind": "door",
+   "at": [
+    24,
+    5
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    12,
+    5
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r11",
+   "kind": "door",
+   "at": [
+    19,
+    10
+   ]
+  },
+  {
+   "from": "r9",
+   "to": "r12",
+   "kind": "door",
+   "at": [
+    31,
+    10
+   ]
+  },
+  {
+   "from": "r11",
+   "to": "r12",
+   "kind": "door",
+   "at": [
+    24,
+    17
+   ]
+  },
+  {
+   "from": "r10",
+   "to": "r11",
+   "kind": "door",
+   "at": [
+    12,
+    17
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r12",
+   "kind": "stairs",
+   "at": [
+    31,
+    17
+   ],
+   "key": "A"
+  }
+ ],
+ "points": [
+  {
+   "kind": "key",
+   "at": [
+    15,
+    3
+   ],
+   "floor": "f0",
+   "key": "A"
+  },
+  {
+   "kind": "start",
+   "at": [
+    9,
+    1
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    9,
+    9
+   ],
+   "floor": "f0",
+   "label": "SAVE ROOM"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    7,
+    5
+   ],
+   "floor": "f1",
+   "label": "WAY OUT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    35,
+    3
+   ],
+   "floor": "f0",
+   "label": "NOTE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    35,
+    5
+   ],
+   "floor": "f1",
+   "label": "NOTE"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "stalker",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "room": "r8",
+   "enemies": [
+    {
+     "kind": "stalker",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r5",
+  "r6",
+  "r12",
+  "r9",
+  "r8",
+  "r7"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "keys-and-doors",
+  "interiors"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

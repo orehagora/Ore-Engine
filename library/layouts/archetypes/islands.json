@@ -1,0 +1,250 @@
+{
+ "key": "archetype:islands",
+ "title": "archetype example",
+ "archetype": "islands",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "water",
+   "label": "SEA",
+   "rect": [
+    0,
+    0,
+    160,
+    160
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HOME ISLAND",
+   "rect": [
+    -34,
+    24,
+    34,
+    32
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 2",
+   "rect": [
+    160,
+    32,
+    36,
+    46
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 3",
+   "rect": [
+    32,
+    -46,
+    38,
+    46
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 4",
+   "rect": [
+    24,
+    160,
+    38,
+    34
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 5",
+   "rect": [
+    -32,
+    96,
+    32,
+    44
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 6",
+   "rect": [
+    160,
+    104,
+    34,
+    44
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    0,
+    41
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    160,
+    57
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    53,
+    0
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    45,
+    160
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    0,
+    119
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    160,
+    127
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    51,
+    25
+   ],
+   "floor": "f0",
+   "label": "BOAT"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    -21,
+    39
+   ],
+   "floor": "f0",
+   "label": "DOCK"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    193,
+    105
+   ],
+   "floor": "f0",
+   "label": "TREASURE"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r7",
+   "enemies": [
+    {
+     "kind": "wild",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r2",
+  "r1",
+  "r7"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "boats",
+  "open-world"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

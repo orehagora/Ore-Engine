@@ -1,0 +1,105 @@
+{
+ "key": "track_and_field",
+ "title": "Minimum playable area: one stadium with a sprint strip and a field runway plus landing zone (6 events in fixed order)",
+ "archetype": "stadium_events",
+ "grid": 2,
+ "speed": 8,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "track",
+   "label": "SPRINT STRIP",
+   "rect": [
+    0,
+    0,
+    30,
+    6
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FIELD RUNWAY",
+   "rect": [
+    30,
+    0,
+    14,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LANDING ZONE",
+   "rect": [
+    44,
+    0,
+    8,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    30,
+    3
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    44,
+    3
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    15,
+    3
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    15,
+    3
+   ],
+   "label": "PICKUPS",
+   "count": 0
+  },
+  {
+   "kind": "goal",
+   "at": [
+    49,
+    4
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2"
+ ]
+}

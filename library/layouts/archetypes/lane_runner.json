@@ -1,0 +1,529 @@
+{
+ "key": "archetype:lane_runner",
+ "title": "archetype example",
+ "archetype": "lane_runner",
+ "grid": 2,
+ "speed": 8,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "track",
+   "label": "START",
+   "rect": [
+    0,
+    0,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "",
+   "rect": [
+    24,
+    0,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "track",
+   "label": "",
+   "rect": [
+    48,
+    0,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "track",
+   "label": "",
+   "rect": [
+    72,
+    0,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "track",
+   "label": "",
+   "rect": [
+    96,
+    0,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "track",
+   "label": "",
+   "rect": [
+    120,
+    0,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "track",
+   "label": "",
+   "rect": [
+    120,
+    18,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    130,
+    10,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "track",
+   "label": "",
+   "rect": [
+    96,
+    18,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "track",
+   "label": "",
+   "rect": [
+    72,
+    18,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r11",
+   "floor": "f0",
+   "kind": "track",
+   "label": "(repeats forever)",
+   "rect": [
+    48,
+    18,
+    24,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    24,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    48,
+    5
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    72,
+    5
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    96,
+    5
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    120,
+    5
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    133,
+    10
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    133,
+    18
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r9",
+   "kind": "door",
+   "at": [
+    120,
+    25
+   ]
+  },
+  {
+   "from": "r9",
+   "to": "r10",
+   "kind": "door",
+   "at": [
+    96,
+    25
+   ]
+  },
+  {
+   "from": "r10",
+   "to": "r11",
+   "kind": "door",
+   "at": [
+    72,
+    25
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    19,
+    5
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    59,
+    27
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    25,
+    9
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    29,
+    7
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    29,
+    3
+   ],
+   "floor": "f0",
+   "label": "COIN"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    71,
+    3
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    63,
+    3
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    69,
+    1
+   ],
+   "floor": "f0",
+   "label": "COIN"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    77,
+    1
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    93,
+    5
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    81,
+    3
+   ],
+   "floor": "f0",
+   "label": "COIN"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    109,
+    7
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    109,
+    3
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    97,
+    5
+   ],
+   "floor": "f0",
+   "label": "COIN"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    125,
+    3
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    123,
+    7
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    135,
+    1
+   ],
+   "floor": "f0",
+   "label": "COIN"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    125,
+    23
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    139,
+    25
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    129,
+    25
+   ],
+   "floor": "f0",
+   "label": "COIN"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    113,
+    25
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    101,
+    21
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    97,
+    25
+   ],
+   "floor": "f0",
+   "label": "COIN"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    83,
+    27
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    75,
+    19
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    89,
+    25
+   ],
+   "floor": "f0",
+   "label": "COIN"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    55,
+    27
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    59,
+    23
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    61,
+    19
+   ],
+   "floor": "f0",
+   "label": "COIN"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r9",
+  "r10",
+  "r11"
+ ],
+ "optional": [],
+ "notes": [
+  "one straight strip in lanes, built from chunks; speed rises over time"
+ ],
+ "mechanics": [
+  "auto-run",
+  "score"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

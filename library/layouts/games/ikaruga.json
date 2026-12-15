@@ -1,0 +1,163 @@
+{
+ "key": "ikaruga",
+ "title": "chapter 1 (4 more, boss rush in the last)",
+ "archetype": "side_scroll_corridor",
+ "grid": 2,
+ "speed": 10,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "WAVE RUN",
+   "rect": [
+    0,
+    0,
+    60,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "COLOUR SECTION",
+   "rect": [
+    20,
+    10,
+    40,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "TURRET LANES",
+   "rect": [
+    20,
+    20,
+    40,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS",
+   "rect": [
+    36,
+    30,
+    24,
+    14
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    59,
+    10
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    21,
+    20
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    59,
+    30
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    21,
+    11
+   ]
+  },
+  {
+   "kind": "boss",
+   "at": [
+    37,
+    31
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    38,
+    32
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "notes": [
+  "one or two mid bosses, then a boss",
+  "~5 min per chapter"
+ ],
+ "mechanics": []
+}

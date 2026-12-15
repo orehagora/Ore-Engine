@@ -1,0 +1,253 @@
+{
+ "key": "grand_theft_auto_san_andreas",
+ "title": "first district + countryside (2 more locked districts)",
+ "archetype": "open_city",
+ "grid": 2,
+ "speed": 12,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COASTAL SPRAWL",
+   "rect": [
+    0,
+    0,
+    40,
+    24
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "SAFEHOUSE",
+   "rect": [
+    40,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "JOB BLOCK",
+   "rect": [
+    50,
+    0,
+    24,
+    24
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "track",
+   "label": "HIGHWAY",
+   "rect": [
+    34,
+    24,
+    40,
+    6
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COUNTRYSIDE",
+   "rect": [
+    -6,
+    24,
+    40,
+    24
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TERRITORY PLOT",
+   "rect": [
+    -30,
+    24,
+    24,
+    24
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "ROADBLOCK TO DISTRICT 2",
+   "rect": [
+    -30,
+    48,
+    16,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    50,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    73,
+    24
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    34,
+    25
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    -6,
+    25
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    -29,
+    48
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "npc",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    41,
+    1
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    51,
+    1
+   ]
+  },
+  {
+   "kind": "key",
+   "at": [
+    52,
+    2
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    -5,
+    25
+   ],
+   "count": 4
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -29,
+    49
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 8
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "notes": [
+  "locked until story event"
+ ],
+ "mechanics": []
+}

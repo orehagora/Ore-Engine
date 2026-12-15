@@ -1,0 +1,1408 @@
+{
+ "file": "engine/game/sandbox_bot.cpp",
+ "lines": 1631,
+ "summary": "The block world's auto-player (port of sandbox_bot.gd): a fiber-run goal loop on the human's controls that picks survival, crafting, building, mining and achievement jobs, with its own voxel walker, hut builder, plan line and save.",
+ "atoms": [
+  {
+   "id": "bot-sandbox",
+   "what": "A Windows fiber runs Bot::_loop, which calls _plan once per job and yields at every tick wait (Bot::resume from Sandbox ticked); 30 failed jobs on one spot count a stuck wait and walk 3 m on. Game side: Game::_bot (game.cpp 1397) + Pieces::bot + steer chain, a per-frame steering function, not a job loop; nothing shared.",
+   "record_keys": [
+    "sandbox.seed"
+   ],
+   "data_files": [],
+   "functions": [
+    "Bot::init",
+    "Bot::run",
+    "Bot::resume",
+    "Bot::kill",
+    "Bot::_loop",
+    "Bot::_release",
+    "tick_wait"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan",
+    "build": "sandbox.cpp:140-142 Sandbox::setup -> bot.init, ticked=resume, bot.run"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Game::rec (sandbox.seed)",
+    "Game::stuck_waits",
+    "Game::want",
+    "Sandbox::mining/using_/set_open"
+   ],
+   "bot": "the whole auto-player",
+   "checked_by": [
+    "sandbox_checks.cpp: in its first minute the auto-player chopped logs and made planks",
+    "sandbox_checks.cpp: after five minutes it has a pick, dug stone, placed blocks, 0 stuck waits",
+    "sandbox_checks.cpp: ten minutes of auto-play through a night"
+   ],
+   "hard_coded": [
+    "30 failures",
+    "1 MB fiber stack",
+    "3 m step-on"
+   ]
+  },
+  {
+   "id": "bot-hand-back-abort",
+   "what": "Every tick wait returns false (job dropped) when epoch changed (a hand-back or death), a non-shunned hostile is within 3 m outside fight/flee/shelter/night-in, dusk falls outside night tasks, or a squad ally is down within 40 m. Game side: the Game side re-evaluates every frame so needs no abort; _linger in Game::_bot is the only pause.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_wait",
+    "Bot::_wait_s"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::mobs.threat",
+    "Game::squad->downed_near",
+    "Bot::epoch (raised by sandbox.cpp:181 and survival.cpp:137)"
+   ],
+   "bot": "aborts the job in hand",
+   "checked_by": [
+    "sandbox_checks.cpp: ten minutes of auto-play through a night"
+   ],
+   "hard_coded": [
+    "3 m threat radius",
+    "40 m downed radius"
+   ]
+  },
+  {
+   "id": "bot-combat",
+   "what": "A hostile within 14 m (not while enclosed) is fought if it carries a weapon with dmg >= 4 or hp > 12, otherwise it walks 14 m directly away. Game side: Arena::bot (combat.cpp:313) does the same fight-or-run with its own thresholds (record combat.sense, combat.fight_above) and heal_spot; Stealth::bot/Stalker::bot also steer from threats.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/items.json"
+   ],
+   "functions": [
+    "Bot::_plan",
+    "Bot::_hunt",
+    "Bot::_best"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::mobs.threat",
+    "Sandbox::life.hp",
+    "Sandbox::items"
+   ],
+   "bot": "fight or flee",
+   "checked_by": [
+    "sandbox_checks.cpp: ten minutes of auto-play through a night",
+    "guns_checks.cpp: the block sandbox auto-player shoots dusk walkers with the sidearm"
+   ],
+   "hard_coded": [
+    "14 m sense",
+    "dmg 4 weapon threshold",
+    "hp 12 threshold",
+    "14 m flee distance"
+   ]
+  },
+  {
+   "id": "bot-shun-unreachable-foe",
+   "what": "A target hunted 25 s without losing hp is shunned for 60 s and ignored by threat checks; any failed hunt sets hunt_after 30 s. Game side: none (Arena::bot reports 'no way to reach' via Nav route state 3 instead).",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_hunt",
+    "Bot::_plan",
+    "Bot::_wait"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Mob::hp"
+   ],
+   "bot": "skips a foe it cannot reach",
+   "checked_by": [],
+   "hard_coded": [
+    "25 s hunt limit",
+    "60 s shun",
+    "30 s hunt_after"
+   ]
+  },
+  {
+   "id": "bot-melee-swing",
+   "what": "Hunting: walks to within 2 m (or swings from above/below when in reach), looks at the body's middle and holds the mine button until the creature is dead or 25 s pass. Game side: Arena::bot strike() / Melee::bot (melee.cpp:404) for the walking sim.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/creatures.json"
+   ],
+   "functions": [
+    "Bot::_hunt",
+    "Bot::_look",
+    "Bot::_walk_to"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::mining",
+    "Game::want",
+    "Game::yaw/pitch"
+   ],
+   "bot": "kills prey and foes",
+   "checked_by": [
+    "sandbox_checks.cpp: ten minutes of auto-play through a night"
+   ],
+   "hard_coded": [
+    "2 m reach in xz",
+    "1.5 m vertical",
+    "Sandbox::REACH - 1.2"
+   ]
+  },
+  {
+   "id": "bot-boss-advice",
+   "what": "When the target's behaviour is 'boss' and Boss::advise is on, it walks the advised direction and swings only when advised, showing the advice words. Game side: the same Boss::advise call is made again in Arena::bot (combat.cpp:321): one boss reader, two consumers.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_hunt"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Boss::advise",
+    "Sandbox::mobs"
+   ],
+   "bot": "dodges boss telegraphs",
+   "checked_by": [],
+   "hard_coded": [
+    "reach Sandbox::REACH - 1.5"
+   ]
+  },
+  {
+   "id": "bot-uses-gun",
+   "what": "A gun with rounds from Guns::bot_gun is taken in hand over any melee weapon, and a target in Guns::in_range is engaged from where it stands. Game side: guns->step in the steer chain (game.cpp 1000-1011) aims and fires for the walking-sim bot.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_hunt"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Game::guns (bot_gun, in_range, armed, plan)"
+   ],
+   "bot": "shoots with a gun",
+   "checked_by": [
+    "guns_checks.cpp: the block sandbox auto-player shoots dusk walkers with the sidearm"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "bot-squad-revive",
+   "what": "Gives squad orders (Squad::bot_orders) and walks to a downed ally within 40 m, holding the revive (bot_hold) for revive_s + 0.3 s. Game side: Squad::bot (squad.cpp:322) does the same walk-and-hold for the walking sim with Nav; two walkers for one behaviour.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_plan"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Game::squad (bot_orders, downed_near, doing, bot_hold, revive_s)"
+   ],
+   "bot": "revives allies",
+   "checked_by": [
+    "squad_checks.cpp: squad: block sandbox: the auto-player revives the downed REX"
+   ],
+   "hard_coded": [
+    "40 m",
+    "1.2 m stop distance",
+    "+0.3 s"
+   ]
+  },
+  {
+   "id": "bot-fetch-death-pile",
+   "what": "When its death pile (life.pile) is within 80 m and not evening, walks to it (one try every 40 s). Game side: none for a death pile; Arena::gather / Loot::bot pick up drops in the walking sim.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_plan"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::life.pile",
+    "Sandbox::life.pile_near"
+   ],
+   "bot": "recovers dropped items",
+   "checked_by": [],
+   "hard_coded": [
+    "80 m",
+    "40 s retry",
+    "30 s walk limit"
+   ]
+  },
+  {
+   "id": "bot-cure-effect",
+   "what": "If Fx::cure_for finds a carried cure for a harmful effect, eats it. Game side: not found in Game::_bot or the steer chain.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_plan",
+    "Bot::_eat"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Fx::cure_for (effects.h)"
+   ],
+   "bot": "cures poison",
+   "checked_by": [
+    "effects_checks.cpp: effects: the auto-player, bitten and poisoned, eats the bread that cures it"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "bot-eat-when-hungry",
+   "what": "Eats its best food (highest food value) when hunger <= 14 or hp <= 12 with hunger < 18, holding use for EAT_TIME + 0.2 s. Game side: none: walking-sim hunger lives in Life/Survival without an eating bot job (not found in game.cpp _bot chain).",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/items.json"
+   ],
+   "functions": [
+    "Bot::_plan",
+    "Bot::_food",
+    "Bot::_eat"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::life.hunger",
+    "Sandbox::using_"
+   ],
+   "bot": "eats",
+   "checked_by": [
+    "sandbox_checks.cpp: it eats when hungry"
+   ],
+   "hard_coded": [
+    "hunger 14",
+    "hp 12 / hunger 18",
+    "+0.2 s"
+   ]
+  },
+  {
+   "id": "bot-hunt-for-food",
+   "what": "With under 3 food (or when an aim needs meat) it hunts the nearest passive creature within 24 m (40 m when it has none). Game side: none (Arena::bot hunts only threats, or anything for /killed).",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/creatures.json"
+   ],
+   "functions": [
+    "Bot::_prey",
+    "Bot::_hunt"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::mobs.live"
+   ],
+   "bot": "hunts animals",
+   "checked_by": [
+    "sandbox_checks.cpp: it eats when hungry"
+   ],
+   "hard_coded": [
+    "3 food",
+    "24 m / 40 m"
+   ]
+  },
+  {
+   "id": "bot-forage-leaves",
+   "what": "Hungry with no food and no prey: breaks up to 6 leaf blocks in reach for fruit, else walks to the nearest tree (every 20 s), else wanders when hunger <= 2. Game side: none.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/blocks.json"
+   ],
+   "functions": [
+    "Bot::_plan",
+    "Bot::_in_reach",
+    "Bot::_tree"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Voxel blocks 'leaves'"
+   ],
+   "bot": "forages",
+   "checked_by": [],
+   "hard_coded": [
+    "6 leaves",
+    "20 s",
+    "hunger 12 / 2"
+   ]
+  },
+  {
+   "id": "bot-craft-gear-ladder",
+   "what": "Builds an ordered want list (achievement thing, a second worn tool, bow/arrow for /shot, then planks, sticks, workbench, picks wood..iron, axes, swords, cooked meat, furnace, torch, ingots, lamp, cloth, bed, armour) and crafts the first recipe it can, opening the grid with a ghost and walking to its station. Game side: none for crafting; Pack::bot_pick (pack.cpp:294) is the walking-sim bot's shop choice.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/recipes.json",
+    "game/sandbox/items.json"
+   ],
+   "functions": [
+    "Bot::_wanted",
+    "Bot::_make",
+    "Bot::_tier",
+    "Bot::_station"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::recipes",
+    "Sandbox::craft",
+    "Sandbox::bench (show_ghost, has_fuel)",
+    "Sandbox::near",
+    "Ach::aim"
+   ],
+   "bot": "crafts tools and gear",
+   "checked_by": [
+    "sandbox_checks.cpp: in its first minute the auto-player chopped logs and made planks",
+    "sandbox_checks.cpp: after five minutes it has a pick"
+   ],
+   "hard_coded": [
+    "the whole want list and its thresholds (planks<16, stick<4, cobble>=3, ...)",
+    "30 s make_after"
+   ]
+  },
+  {
+   "id": "bot-place-stations",
+   "what": "Puts a carried workbench, furnace or bed down two cells beside it on solid ground (the furnace by the workbench) and remembers it in stations and keep. Game side: none.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/blocks.json"
+   ],
+   "functions": [
+    "Bot::_place_station",
+    "Bot::_station"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Voxel",
+    "Bot::stations",
+    "Bot::keep"
+   ],
+   "bot": "places crafting stations",
+   "checked_by": [
+    "sandbox_checks.cpp: shut in a shaft, the auto-player walks on and puts its workbench down"
+   ],
+   "hard_coded": [
+    "2 cells out",
+    "48 m station memory radius"
+   ]
+  },
+  {
+   "id": "bot-equip-armour",
+   "what": "Takes better armour in hand, looks up (pitch 1.2) and presses use to wear it. Game side: none (CharBuild::equip has no bot call in the steer chain).",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/items.json"
+   ],
+   "functions": [
+    "Bot::_plan",
+    "Bot::_best",
+    "Bot::_armour"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::armour",
+    "Sandbox::use_press",
+    "Game::pitch"
+   ],
+   "bot": "wears armour",
+   "checked_by": [],
+   "hard_coded": [
+    "pitch 1.2"
+   ]
+  },
+  {
+   "id": "bot-torch-at-night",
+   "what": "At night with more than one torch and no light within 8 m it places a torch on the ground beside it; in a dig it lights caves it opens. Game side: none (extras_f torch battery has no placing).",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/blocks.json"
+   ],
+   "functions": [
+    "Bot::_torch_here",
+    "Bot::_lit_near",
+    "Bot::_dig"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Voxel::lights"
+   ],
+   "bot": "lights the dark",
+   "checked_by": [
+    "sandbox_checks.cpp: the night is spent in its torch-lit hut"
+   ],
+   "hard_coded": [
+    "8 m / 6 m / 1.5 m light radii",
+    "keeps 1 torch"
+   ]
+  },
+  {
+   "id": "bot-sleep-in-bed",
+   "what": "At evening with a bed carried it places it, then walks to the bed and presses use at night, waiting SLEEP_TIME + 0.3 s. Game side: none for the player's bot; Life residents sleep on schedules (life.cpp).",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_plan",
+    "Bot::_sleep"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::use_press",
+    "Sandbox::night",
+    "Survival::SLEEP_TIME"
+   ],
+   "bot": "sleeps the night",
+   "checked_by": [
+    "sandbox_checks.cpp: with a bed the auto-player puts it down at dusk and sleeps through the night"
+   ],
+   "hard_coded": [
+    "+0.3 s",
+    "evening = day > 0.42 or daylight < 0.5"
+   ]
+  },
+  {
+   "id": "bot-night-shelter",
+   "what": "No bed and no hut at dusk: digs three blocks down, walls the four sides two high and puts a roof on, a torch at its feet, waits until morning (out to eat), then removes the roof and digs steps up its heading. Game side: none.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_shelter",
+    "Bot::_enclosed",
+    "Bot::_climb_out",
+    "Bot::_material"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Voxel",
+    "Bot::night_box",
+    "Bot::keep"
+   ],
+   "bot": "survives the night",
+   "checked_by": [],
+   "hard_coded": [
+    "3 blocks down",
+    "material order cobble, stone_bricks, dirt, planks (planks > 10)"
+   ]
+  },
+  {
+   "id": "bot-build-hut",
+   "what": "With 30 blocks and 20 planks' worth it picks the levellest clear 5x5 spot (16 directions, 3 distances), restocks blocks, levels the floor, raises two-high walls with a doorway toward it and a window opposite, roofs it from a pillar, then furnishes (workbench, door, torch, furnace, chest, glass) and emits happened('made','hut'). Game side: snap.cpp bot-build-structure: the walking-sim auto-player also builds a fixed 'hut' (Snap::tick g.ai branch); two hut builders.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/recipes.json",
+    "game/sandbox/blocks.json"
+   ],
+   "functions": [
+    "Bot::_hut",
+    "Bot::_hut_ready",
+    "Bot::_restock",
+    "Bot::_pillar",
+    "Bot::_roofed",
+    "Bot::_furnish",
+    "Bot::_ring",
+    "Bot::_square",
+    "Bot::_ring_first_corners"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan",
+    "events": "happened(\"made\", \"hut\")"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Voxel",
+    "Sandbox::place",
+    "Sandbox::recipes",
+    "Game::happened",
+    "Bot::keep",
+    "Bot::hut"
+   ],
+   "bot": "builds and furnishes a hut",
+   "checked_by": [
+    "sandbox_checks.cpp: the night is spent in its torch-lit hut",
+    "sandbox_checks.cpp: after five minutes ... it said what it made"
+   ],
+   "hard_coded": [
+    "5x5 hut",
+    "58 / 26 block targets",
+    "30 blocks + 20 planks ready",
+    "roofed = at most 3 of 25 open",
+    "corner order torch, workbench, furnace, chest"
+   ]
+  },
+  {
+   "id": "bot-night-in-hut",
+   "what": "At dusk with a roofed hut within 100 m it walks in through the door (opening and shutting it), then until morning cycles craft, sort spare dirt/gravel/sand into the chest, look out the window, look at a corner; out to eat; opens the door in the morning. Game side: none.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_night_in",
+    "Bot::_hut_near",
+    "Bot::_in_hut",
+    "Bot::_door_shut",
+    "Bot::_sort"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::use_press",
+    "Sandbox::store",
+    "Sandbox::chest_at"
+   ],
+   "bot": "spends the night in its hut",
+   "checked_by": [
+    "sandbox_checks.cpp: the night is spent in its torch-lit hut"
+   ],
+   "hard_coded": [
+    "100 m",
+    "4-step round"
+   ]
+  },
+  {
+   "id": "bot-chop-trees",
+   "what": "Walks beside the nearest standing tree within 60 m (else walks 20 m on) and mines its logs upward; an unreachable tree is removed from the tree list. Game side: none.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_chop",
+    "Bot::_tree"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Voxel::trees (erases from it)"
+   ],
+   "bot": "gathers wood",
+   "checked_by": [
+    "sandbox_checks.cpp: in its first minute the auto-player chopped logs and made planks"
+   ],
+   "hard_coded": [
+    "60 m",
+    "20 m walk-on",
+    "1.5 m side offset"
+   ]
+  },
+  {
+   "id": "bot-dig-staircase",
+   "what": "Digs a 7-10 step staircase down then a 7-11 cell tunnel (one random turn), mining visible ore it can harvest, stopping at caves, for a stone pick early or for an afternoon hut, then climbs back the same way. Game side: none.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/blocks.json",
+    "game/sandbox/items.json"
+   ],
+   "functions": [
+    "Bot::_dig",
+    "Bot::_ores",
+    "Bot::_cave_beside"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Voxel",
+    "Sandbox::harvests",
+    "Bot::rng"
+   ],
+   "bot": "mines stone and ore",
+   "checked_by": [
+    "sandbox_checks.cpp: after five minutes it has a pick, dug stone"
+   ],
+   "hard_coded": [
+    "7-10 steps",
+    "7-11 tunnel",
+    "turn at 4",
+    "y > 6 floor",
+    "4 ores max",
+    "day window 0.14-0.4"
+   ]
+  },
+  {
+   "id": "bot-tame-animal",
+   "what": "With no pet yet and enough of a tameable creature's tame_food (feeds + 1) within 14 m, walks to it and presses use with the food in hand for up to 20 s. Game side: none for the walking sim player bot (squad allies are given, not tamed).",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/creatures.json"
+   ],
+   "functions": [
+    "Bot::_pet",
+    "Bot::_tame"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::mobs (count tame, hostile)",
+    "Sandbox::use_press"
+   ],
+   "bot": "tames a pet",
+   "checked_by": [],
+   "hard_coded": [
+    "14 m",
+    "20 s",
+    "2 m feed distance"
+   ]
+  },
+  {
+   "id": "bot-gather-needles",
+   "what": "Without a bed or the fibre for one (and a stone pick), breaks up to 8 pine-needle blocks in reach for fibre. Game side: none.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/blocks.json"
+   ],
+   "functions": [
+    "Bot::_needles",
+    "Bot::_in_reach"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Voxel"
+   ],
+   "bot": "gathers fibre",
+   "checked_by": [],
+   "hard_coded": [
+    "8 blocks",
+    "12 fibre target"
+   ]
+  },
+  {
+   "id": "bot-visit-village",
+   "what": "Once per in-game day (600 s) after its hut, before day 0.4, walks to a village within 90 m and looks at a villager within 14 m for 1.5 s. Game side: Life::aim (life.cpp) in Game::_bot's target chain visits residents in the walking sim.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/village.json"
+   ],
+   "functions": [
+    "Bot::_plan"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::village.center",
+    "Sandbox::mobs.live"
+   ],
+   "bot": "visits a village",
+   "checked_by": [],
+   "hard_coded": [
+    "600 s day",
+    "90 m",
+    "14 m",
+    "day 0.4"
+   ]
+  },
+  {
+   "id": "bot-explorer",
+   "what": "Turns its heading randomly (-1/0/+1 quarter) and walks 30-50 m on with up to 8 m sideways, or to Map::unexplored ground when a map is on; clears the job cycle. Game side: Game::goal (game.cpp 818) also calls Map::unexplored for the walking-sim bot's roaming destination: same exploring rule twice.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_wander"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Game::map (Map::unexplored)",
+    "Bot::rng",
+    "Bot::cycle"
+   ],
+   "bot": "explores",
+   "checked_by": [
+    "map_checks.cpp: minimap_sandbox (wander plan line)"
+   ],
+   "hard_coded": [
+    "30-50 m",
+    "+-8 m",
+    "30 s walk limit"
+   ]
+  },
+  {
+   "id": "bot-achievement-goal",
+   "what": "_for_goal maps Ach::aim to a job: /eaten eat or hunt, /killed hunt, /level and /repaired hunt or dig (repair when possible), /placed place-and-break blocks, /tamed find a tameable, /shot shoot or gather fibre, /mined/log chop, /mined/* dig, /crafted/* get the missing meat or ore; realm aims go to _for_realm and swim aims to swim_job. Game side: Game::aimed() / Game::goal (game.cpp ~770-820) turns Ach::aim into a destination for the walking-sim bot, and Swim::aim/Swim::bot serve the same /ev/swam aims there: achievement-to-job mapping implemented twice.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_for_goal",
+    "Bot::_build",
+    "Bot::_shoot"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Ach::aim",
+    "swim_job (swim.cpp)",
+    "Bot::_for_realm"
+   ],
+   "bot": "chases the next achievement",
+   "checked_by": [
+    "sandbox_checks.cpp: achievements: the auto-player's goal moves on as each falls",
+    "swim_checks.cpp: swim: the sandbox auto-player walks into the pool, dives and swims 20 m",
+    "effects_checks.cpp: earns Clean Blood"
+   ],
+   "hard_coded": [
+    "achievement path strings '/eaten', '/killed', '/level', '/repaired', '/placed', '/tamed', '/shot', '/mined/', '/crafted/'"
+   ]
+  },
+  {
+   "id": "bot-repair-tool",
+   "what": "With enough levels, puts two copies of a worn tool into the grid and takes the mended one. Game side: none.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/items.json"
+   ],
+   "functions": [
+    "Bot::_repair",
+    "Bot::_worn"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::bench.grid",
+    "Sandbox::bench.take",
+    "Sandbox::repair",
+    "Sandbox::life.level"
+   ],
+   "bot": "mends tools",
+   "checked_by": [],
+   "hard_coded": [
+    "0.6 / 0.3 s waits"
+   ]
+  },
+  {
+   "id": "bot-bow-lead-target",
+   "what": "Against a flying dragon out of reach (or for /shot) it holds the bow drawn 1 s aiming where the target will be (velocity lead plus arrow drop by Bow::GRAVITY) and lets go. Game side: Guns auto-aim/lead in guns.cpp for the walking sim (different code).",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/items.json"
+   ],
+   "functions": [
+    "Bot::_shoot_at",
+    "Bot::_shoot"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::bow (arrow, data.bow.shot)",
+    "Sandbox::using_"
+   ],
+   "bot": "shoots flyers",
+   "checked_by": [
+    "sandbox_checks.cpp: the auto-player shoots arrows at a dragon on the wing and goes on with its day once it is gone"
+   ],
+   "hard_coded": [
+    "1 s draw",
+    "25 s",
+    "pitch 0.3 for /shot"
+   ]
+  },
+  {
+   "id": "bot-voxel-walk",
+   "what": "Walks to a point a column at a time: diagonal only when both sides are open, climbs one-block steps (mining head room), mines what blocks at head height, detours 4 s round blocks it built, and after 2x stuck_timeout without progress counts a stuck wait, emits 'stuck' once, lets its own wall be dug and turns its heading. Game side: Game::_bot uses _map/_point_path (grid A*) or Trav::walk plus its FIXES/bot_memory/bot_log stuck recovery (game.cpp 1405-1482): two path walkers and two stuck safety nets.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_walk_to",
+    "Bot::_kept",
+    "Bot::_passable",
+    "Bot::_open",
+    "Bot::_face_walk"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan",
+    "events": "happened(\"stuck\", \"\")"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Game::want",
+    "Game::yaw/pitch",
+    "Game::tune.stuck_timeout",
+    "Game::stuck_waits",
+    "Game::happened"
+   ],
+   "bot": "moves",
+   "checked_by": [
+    "sandbox_checks.cpp: ten minutes of auto-play ... 0 stuck waits",
+    "sandbox_checks.cpp: a walled-in auto-player is flagged once after 5 minutes without progress"
+   ],
+   "hard_coded": [
+    "2x stuck_timeout",
+    "4 s detour",
+    "3 rad/s view turn",
+    "pitch -0.2 while walking"
+   ]
+  },
+  {
+   "id": "bot-keep-own-builds",
+   "what": "Blocks it built (walls, stations, doors, gateways) go into 'keep' and are never mined or walked through, except when shut in. Game side: none.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_mine",
+    "Bot::_walk_to",
+    "Bot::_kept"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Bot::keep"
+   ],
+   "bot": "protects its builds",
+   "checked_by": [
+    "sandbox_checks.cpp: ten minutes of auto-play through a night"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "bot-human-controls",
+   "what": "Acts only through the human's controls: eased look (4 rad/s, 7 when building), crosshair face picking within REACH, mine button held until the block goes (30 s cap), place against a visible neighbour face checked by a voxel ray, hotbar select or bag swap. Game side: the walking-sim bot writes Game::want directly; no shared 'press the human's buttons' layer.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_look",
+    "Bot::_face",
+    "Bot::_mine",
+    "Bot::_place",
+    "Bot::_to_hand",
+    "Bot::_tool_for"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Game::yaw/pitch",
+    "Sandbox::mining",
+    "Sandbox::place",
+    "Sandbox::look",
+    "Sandbox::select/swap",
+    "Sandbox::mine_time",
+    "Voxel::ray"
+   ],
+   "bot": "every action",
+   "checked_by": [
+    "sandbox_checks.cpp: after five minutes it has a pick, dug stone, placed blocks"
+   ],
+   "hard_coded": [
+    "4 / 7 rad/s",
+    "pitch clamp 1.4",
+    "REACH - 0.2 face",
+    "30 s mine cap",
+    "0.06 / 0.15 s place wait"
+   ]
+  },
+  {
+   "id": "bot-plan-line",
+   "what": "Builds the 'Goal: ... Plan: ...' line from the task (pickaxe ladder, hut, stay alive/fed, night), appending squad, Clock::plan and Econ::plan, led by the achievement goal when one is set. Game side: Game::plan (game.cpp 1718-end) builds the walking-sim line from Snap::plan, match, waves, etc.: two plan builders.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::plan"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan",
+    "plan": "game.cpp:1720 Game::plan -> box->bot.plan()"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Game::ach_goal/ach_plan",
+    "Game::squad->doing",
+    "Clock::plan",
+    "Econ::plan",
+    "Map::plan",
+    "Game::guns->plan"
+   ],
+   "bot": "shows what it does",
+   "checked_by": [
+    "sandbox_checks.cpp: achievements: ... the plan leads with the goal",
+    "sandbox_checks.cpp: a working auto-player ... its goal and plan follow what it does",
+    "effects_checks.cpp: plan 'eat bread to cure the poison'"
+   ],
+   "hard_coded": [
+    "all English plan texts",
+    "PICKS / NEED ladders"
+   ]
+  },
+  {
+   "id": "bot-live-rebuild-memory",
+   "what": "Saves epoch, task, huts, cycle, stations, keep, heading, gates, timers, hut, night box and RNG state into the sandbox's live save; load kills the fiber and restarts the loop next tick. Game side: Game side keeps bot memory only in bot_memory.json (FIXES) and _dest; not the same state.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::save",
+    "Bot::load"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan",
+    "save": "sandbox.cpp:1096 d['live']['bot'] = bot.save(); sandbox.cpp:1149 bot.load"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox live save (sandbox.cpp:1096, 1149)"
+   ],
+   "bot": "keeps its memory across a worker rebuild",
+   "checked_by": [],
+   "hard_coded": []
+  }
+ ],
+ "overlaps": [
+  {
+   "with": "engine/game/game.cpp Game::_bot",
+   "what": "Two auto-players: the fiber job loop here and the per-frame Game::_bot + steer chain; path walking (_walk_to vs _map/_point_path/Trav::walk) and stuck recovery (stall counter vs FIXES/bot_memory/bot_log) are each implemented twice, both incrementing Game::stuck_waits and emitting 'stuck'."
+  },
+  {
+   "with": "engine/game/combat.cpp Arena::bot",
+   "what": "Fight-or-flee from the nearest threat and Boss::advise handling exist in both with different thresholds (hp 12 / weapon dmg 4 here; combat.fight_above there)."
+  },
+  {
+   "with": "engine/game/squad.cpp Squad::bot",
+   "what": "Reviving a downed ally: the box bot walks and sets squad->bot_hold itself, Squad::bot does it with Nav for the walking sim; both call bot_orders."
+  },
+  {
+   "with": "engine/game/snap.cpp",
+   "what": "Both auto-players build a hut: Bot::_hut (voxel, 5x5, furnished) and Snap's g.ai hut list; separate builders."
+  },
+  {
+   "with": "engine/game/game.cpp Game::goal / aimed()",
+   "what": "Achievement aim to action mapping (Ach::aim prefixes) is written twice; exploring via Map::unexplored is called from both Bot::_wander and Game::goal."
+  },
+  {
+   "with": "engine/game/game.cpp Game::plan",
+   "what": "Two Goal/Plan line builders; Game::plan delegates to Bot::plan for the box (game.cpp:1720) but both append Clock/Econ/squad parts separately."
+  },
+  {
+   "with": "engine/game/swim.cpp",
+   "what": "swim_job(Bot&) serves the box bot and Swim::aim/Swim::bot serve the walking-sim bot: two swim bots in one file."
+  },
+  {
+   "with": "engine/game/guns.cpp",
+   "what": "guns.cpp:205 special-cases box->bot.task ('fight'/'hunt') to decide when the box bot's gun fires: two mechanics share the mining button state."
+  },
+  {
+   "with": "engine/game/orbit.cpp",
+   "what": "orbit.cpp:137 reads box->bot.task == 'fight' for the camera, Arena::doing for the walking sim."
+  }
+ ],
+ "coupling": [
+  "Windows-only: <windows.h> fibers (CreateFiber/SwitchToFiber); the loop cannot run on another platform as written",
+  "Hard-wired block and item names: log, leaves, needles, water, deepstone, sand, chest, cobble, dirt, stone_bricks, planks, torch, bed, workbench, furnace, glass, door, gravel, grass, stone, copper_ore, iron_ore, bow, arrow, raw_meat, cooked_meat, fibre, cloth",
+  "Behaviour names 'passive', 'villager', 'dragon', 'boss' from creatures.json named in code",
+  "Reads Game::squad, Game::guns, Game::map, Clock::plan, Econ::plan, Fx::cure_for, Boss::advise, Ach::aim directly",
+  "Calls swim_job (swim.cpp) and Bot::_for_realm/_farm/_dump (sandbox_bot_realm.cpp)",
+  "Game::tune['stuck_timeout'] read for the stall limit",
+  "game.cpp 1816/1825 Watch and guns.cpp/orbit.cpp read box->bot.task strings"
+ ],
+ "notes": "Port of sandbox_bot.gd: function names, decision order and the order of every RNG draw (rng seeded from sandbox.seed) must stay as Godot's for parity (sim_box.cpp box_bot dumps vs engine/tools/stage4b2_*.py); ldt() rounds last_dt to exactly 1/60 to match Godot doubles. Jobs are coroutines: a job's local state lives on the fiber stack and is lost on a live rebuild (load sets _restart; the job restarts). epoch is raised by sandbox.cpp:181 (hand-back) and survival.cpp:137 (death). Everything here exists only in the block world (Sandbox owns Bot); modes first_person = the block world's own first-person view. Record keys read: only sandbox.seed; everything else comes from the sandbox data files and hard-coded thresholds."
+}

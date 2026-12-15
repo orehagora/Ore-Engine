@@ -1,0 +1,300 @@
+{
+ "key": "hitman_blood_money",
+ "title": "mission 1 as a small closed building (11 more)",
+ "archetype": "building_yard",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HIDDEN ENTRY",
+   "rect": [
+    0,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "PUBLIC ROOM",
+   "rect": [
+    12,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "SERVICE ROUTE",
+   "rect": [
+    26,
+    0,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STAFF ROOM",
+   "rect": [
+    32,
+    10,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SECURITY ROOM",
+   "rect": [
+    22,
+    10,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ARMED ONLY ROOM",
+   "rect": [
+    10,
+    10,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COURTYARD",
+   "rect": [
+    10,
+    20,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "TARGET ROOM",
+   "rect": [
+    26,
+    20,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "area",
+   "label": "EXIT ESCAPE",
+   "rect": [
+    38,
+    20,
+    12,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    12,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    26,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    41,
+    10
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    32,
+    11
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    22,
+    11
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    11,
+    20
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    26,
+    21
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r9",
+   "kind": "door",
+   "at": [
+    38,
+    21
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    13,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "key",
+   "at": [
+    33,
+    11
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    11,
+    11
+   ]
+  },
+  {
+   "kind": "boss",
+   "at": [
+    27,
+    21
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    39,
+    21
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r7",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8",
+  "r9"
+ ],
+ "notes": [
+  "tutorial is small and closed",
+  "2 disguises, 1 accident, 6 civilians, 3 guards"
+ ],
+ "mechanics": []
+}

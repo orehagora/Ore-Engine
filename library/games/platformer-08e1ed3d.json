@@ -1,0 +1,339 @@
+{
+	"achievement_plan": [
+		{
+			"condition": "Collect the first optional pickup.",
+			"id": "first-find",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Accessible collectible branch"
+				}
+			],
+			"mechanics": [
+				"collectibles"
+			],
+			"scope": "objective",
+			"tier": "intro"
+		},
+		{
+			"condition": "Complete the required objective of the planned playable scope and trigger its result.",
+			"id": "first-objective",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Required objective and result or transition trigger"
+				}
+			],
+			"mechanics": [
+				"reach-goal"
+			],
+			"scope": "objective",
+			"tier": "completion"
+		}
+	],
+	"achievements": [
+		{
+			"at": "/ev/use",
+			"kind": "collected"
+		},
+		{
+			"at": "/killed",
+			"kind": "killed"
+		},
+		{
+			"at": "/ev/level",
+			"kind": "level_clear"
+		},
+		{
+			"at": "/wins",
+			"kind": "wins"
+		}
+	],
+	"actor_roster": {
+		"achievement_bindings": [
+			{
+				"achievement_id": "first-find",
+				"sections": [
+					"area1"
+				],
+				"slot_ids": [
+					"pickup"
+				]
+			},
+			{
+				"achievement_id": "first-objective",
+				"sections": [
+					"area1"
+				],
+				"slot_ids": [
+					"goal"
+				]
+			}
+		],
+		"actors": [
+			{
+				"achievement_ids": [],
+				"ai": "Player AI",
+				"animations": [
+					"idle or ready",
+					"primary input action",
+					"interaction or result feedback"
+				],
+				"autonomous": false,
+				"id": "player",
+				"label": "Player-controlled role",
+				"mechanics": [
+					"side-scroller"
+				],
+				"role": "player",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Player-controlled role"
+			},
+			{
+				"achievement_ids": [
+					"first-objective"
+				],
+				"ai": "NA",
+				"animations": [
+					"available",
+					"objective result",
+					"transition"
+				],
+				"autonomous": false,
+				"id": "goal",
+				"label": "Required goal and result trigger",
+				"mechanics": [
+					"reach-goal"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Required goal and result trigger"
+			},
+			{
+				"achievement_ids": [
+					"first-find"
+				],
+				"ai": "NA",
+				"animations": [
+					"available",
+					"collected",
+					"removed"
+				],
+				"autonomous": false,
+				"id": "pickup",
+				"label": "Optional collectible",
+				"mechanics": [
+					"collectibles"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Optional collectible"
+			}
+		],
+		"non_player_ai": "NA"
+	},
+	"base_genre": "Walking sim",
+	"features": [
+		"stomp on enemies",
+		"game over screen",
+		"switches and levers",
+		"moving platforms",
+		"power-ups",
+		"notes to the beat",
+		"level select",
+		"cheat codes",
+		"a bonus stage on a timer",
+		"spikes and hazards",
+		"checkpoints",
+		"levels"
+	],
+	"key": "platformer",
+	"layout": "res://library/layouts/games/rayman.json",
+	"layout_style": "side_scroll_stage",
+	"level_count": 0,
+	"levels": [
+		{
+			"id": "area1",
+			"level": "res://library/layouts/levels/rayman.json",
+			"level_from": "rayman",
+			"match": 0,
+			"name": "Area 1",
+			"needs": []
+		}
+	],
+	"mechanics": [
+		{
+			"from": "prompt",
+			"id": "side-scroller",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "jumping",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "collectibles",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "stomp-enemies",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "lives",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "double-jump",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "wall-jump",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "gliding",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "flying",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "throwing",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "game-over",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "switches",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "moving-platforms",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "power-ups",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "rhythm-notes",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "level-select",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "cheat-codes",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "bonus-stage-room",
+			"score": 100
+		}
+	],
+	"missing": [
+		"hazards",
+		"checkpoints",
+		"hit-points",
+		"level-based",
+		"model: small glowing bellkeeper, reuse `h_mascot`"
+	],
+	"passed": false,
+	"prompt": "platformer",
+	"reference_studies": [
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "A Platformer checkpoint respawns the player at the most recently activated checkpoint. Activating a new checkpoint replaces the old one.",
+					"mechanic": "checkpoints",
+					"source": "https://www.robtopgames.com/files/GDEditor.pdf#page=39"
+				},
+				{
+					"fact": "The editor distinguishes Classic and Platformer types. Classic lengths are classified by a level's elapsed run time, while the editor presents Platformer levels under a separate length label.",
+					"mechanic": "side-scroller",
+					"source": "https://www.robtopgames.com/files/GDEditor.pdf#page=199"
+				}
+			],
+			"scope": "PC Classic and Platformer rule differences, with update 2.209 features",
+			"steam_appid": "322170",
+			"title": "Geometry Dash"
+		},
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "Keeper's Shrines are respawn points. The gift menu for the optional edition items is available at a shrine in the early game.",
+					"mechanic": "checkpoints",
+					"source": "https://store.steampowered.com/app/2358720/"
+				}
+			],
+			"scope": "Game Science’s Windows Steam campaign with the free Challenge and Journeyer’s Chart update. Deluxe contains equipment, a curio and a music selection. Console achievement sets are tracked separately.",
+			"steam_appid": "2358720",
+			"title": "Black Myth: Wukong"
+		},
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "The game combines two-dimensional platform traversal with acrobatic combat. New powers expand what Hornet can reach and how she fights.",
+					"mechanic": "side-scroller",
+					"source": "https://store.steampowered.com/app/1030300/Hollow_Knight_Silksong/"
+				}
+			],
+			"scope": "Steam base game before Sea of Sorrow, including Steel Soul",
+			"steam_appid": "1030300",
+			"title": "Hollow Knight: Silksong"
+		}
+	],
+	"removed": [],
+	"stage": 1,
+	"title": "rayman",
+	"title_from": "mechanics",
+	"title_ref": "rayman",
+	"ui": [
+		{
+			"kind": "counter",
+			"label": "FOUND",
+			"mechanic": "collectibles"
+		},
+		{
+			"kind": "icons",
+			"label": "LIVES",
+			"mechanic": "lives"
+		},
+		{
+			"kind": "bar",
+			"label": "HEALTH",
+			"mechanic": "hit-points"
+		}
+	]
+}

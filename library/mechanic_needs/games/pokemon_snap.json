@@ -1,0 +1,1137 @@
+{
+ "key": "pokemon_snap",
+ "world": "fixed levels",
+ "camera": [
+  "first person"
+ ],
+ "unit": "course",
+ "atoms": [
+  {
+   "id": "rail-ride-fixed-path",
+   "group": "movement",
+   "what": "The vehicle moves along a fixed path at a fixed speed; the player never steers it.",
+   "input": "",
+   "numbers": {
+    "speed": "3 to 6 m/s",
+    "length": "250 to 500 m"
+   },
+   "feedback": "scenery glides past",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "The view is through the camera from the vehicle seat.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aim-view-limited-arc",
+   "group": "camera",
+   "what": "The stick turns the view left, right, up and down within a limited arc around the ride direction.",
+   "input": "stick",
+   "numbers": {
+    "arc": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-zoom",
+   "group": "camera",
+   "what": "A button zooms the camera in for a closer frame.",
+   "input": "zoom button",
+   "numbers": {
+    "zoom": "unknown"
+   },
+   "feedback": "narrow frame",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "camera-zoom",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A mark in the screen centre shows the middle of the camera frame.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crosshair",
+   "needs": [
+    "aim-view-limited-arc"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "crosshair",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rail-slow-stop-points",
+   "group": "movement",
+   "what": "The car slows or pauses at set points of the path.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "rail-ride-fixed-path"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "rail-speed-boost",
+   "group": "movement",
+   "what": "A boost item speeds the car up for a while; some scenes are reached sooner and some triggers change.",
+   "input": "boost button",
+   "numbers": {},
+   "feedback": "rush of speed",
+   "needs": [
+    "rail-ride-fixed-path"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rail-branch-secret-exit",
+   "group": "level-pieces",
+   "what": "A hidden trigger in a course switches the car to another path that opens the next course.",
+   "input": "cause the trigger",
+   "numbers": {
+    "per two courses": "1"
+   },
+   "feedback": "path changes",
+   "needs": [
+    "rail-ride-fixed-path"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "photo-shutter",
+   "group": "interaction",
+   "what": "One press takes one picture of what the frame shows.",
+   "input": "shutter button",
+   "numbers": {},
+   "feedback": "click, white flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "film-limit",
+   "group": "inventory",
+   "what": "Each ride allows a set number of pictures.",
+   "input": "",
+   "numbers": {
+    "shots": "60"
+   },
+   "feedback": "film counter",
+   "needs": [
+    "photo-shutter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "photo-frame-test",
+   "group": "scoring",
+   "what": "A picture counts a creature only if it is inside the frame; keeping it whole and centred scores more.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "photo-shutter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "photo-size-score",
+   "group": "scoring",
+   "what": "The bigger the creature is in the frame, the more points.",
+   "input": "",
+   "numbers": {
+    "example": "1000 points"
+   },
+   "feedback": "",
+   "needs": [
+    "photo-frame-test"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "photo-pose-score",
+   "group": "scoring",
+   "what": "A creature caught in a special pose or action scores more.",
+   "input": "",
+   "numbers": {
+    "example": "1200 points"
+   },
+   "feedback": "",
+   "needs": [
+    "photo-frame-test"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "photo-technique-multiplier",
+   "group": "scoring",
+   "what": "A multiplier is given for how the pose was caused, as by a prop.",
+   "input": "",
+   "numbers": {
+    "example": "2x"
+   },
+   "feedback": "",
+   "needs": [
+    "photo-pose-score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "photo-same-kind-bonus",
+   "group": "scoring",
+   "what": "More than one of the same kind in one frame scores extra.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "photo-frame-test"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "photo-special-bonus",
+   "group": "scoring",
+   "what": "Rare behaviour caught on film earns a bonus.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "photo-pose-score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "photo-pick-best-per-kind",
+   "group": "ui-menus",
+   "what": "After a ride the player looks through the shots and picks the best one of each kind to hand in.",
+   "input": "menu",
+   "numbers": {
+    "per kind": "1"
+   },
+   "feedback": "photo browser",
+   "needs": [
+    "photo-shutter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "expert-judge-rating",
+   "group": "scoring",
+   "what": "A judge rates each handed-in picture with the score parts and a short comment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score sheet",
+   "needs": [
+    "photo-pick-best-per-kind"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "report-book",
+   "group": "save",
+   "what": "Rated pictures are kept in a book that can be looked through and reordered; a better picture replaces the old one.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "album",
+   "needs": [
+    "expert-judge-rating"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "progress-gate-report",
+   "group": "progression",
+   "what": "Moving on needs a good report score and enough kinds photographed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "message",
+   "needs": [
+    "report-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "print-save-photos",
+   "group": "meta",
+   "what": "Pictures can be saved to keep outside the game.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "report-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "throw-lure-food",
+   "group": "interaction",
+   "what": "A thrown fruit draws creatures to where it lands, makes them eat, or knocks one into a pose.",
+   "input": "throw button",
+   "numbers": {},
+   "feedback": "arcing fruit",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "throw-stun-ball",
+   "group": "interaction",
+   "what": "A thrown ball knocks a creature down, flushes it from hiding or sets off an event.",
+   "input": "throw button",
+   "numbers": {},
+   "feedback": "ball hit, puff",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "play-flute-wake",
+   "group": "interaction",
+   "what": "A flute wakes sleepers, makes some dance or use a power, and hatches eggs.",
+   "input": "flute button",
+   "numbers": {},
+   "feedback": "tune",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "throw-item-into-water",
+   "group": "interaction",
+   "what": "Any item thrown into water makes a fish creature leap out.",
+   "input": "throw at water",
+   "numbers": {},
+   "feedback": "splash, leap",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-unlock-by-progress",
+   "group": "progression",
+   "what": "New props are given as the player advances.",
+   "input": "",
+   "numbers": {
+    "items": "4"
+   },
+   "feedback": "new item message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "replay-course-new-tools",
+   "group": "progression",
+   "what": "Earlier courses are ridden again with new props to reach events missed before.",
+   "input": "course select",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "item-unlock-by-progress"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "course-select",
+   "group": "ui-menus",
+   "what": "A map picks any course already opened.",
+   "input": "menu",
+   "numbers": {
+    "courses": "7"
+   },
+   "feedback": "map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "course-unlock-chain",
+   "group": "progression",
+   "what": "Finishing a course or finding its secret exit opens the next.",
+   "input": "",
+   "numbers": {},
+   "feedback": "new course shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-count-event",
+   "group": "puzzles",
+   "what": "Some events need a set number of hits on one creature or spot.",
+   "input": "throw several times",
+   "numbers": {
+    "hits": "3 or 4"
+   },
+   "feedback": "",
+   "needs": [
+    "throw-stun-ball"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "photo-triggers-event",
+   "group": "puzzles",
+   "what": "Taking a picture of some things makes a new creature or event appear.",
+   "input": "photo",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "photo-shutter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chain-event-sequence",
+   "group": "puzzles",
+   "what": "One creature's action changes another's, ending in a switch or reveal along the ride.",
+   "input": "props in order",
+   "numbers": {
+    "per course": "6"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scene-state-persists-course",
+   "group": "world",
+   "what": "Releasing a big creature changes later scenes of that course.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hidden-signs-collect",
+   "group": "progression",
+   "what": "Hidden shapes in the courses must each be photographed; all of them open the last course.",
+   "input": "photo",
+   "numbers": {
+    "signs": "6"
+   },
+   "feedback": "",
+   "needs": [
+    "photo-shutter"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "final-bubble-shield-target",
+   "group": "bosses",
+   "what": "The last creature sits in a shield bubble that breaks after several hits; one more hit stuns it for a picture; it flies off if left.",
+   "input": "throw",
+   "numbers": {
+    "hits": "4 to 6"
+   },
+   "feedback": "bubble cracks",
+   "needs": [
+    "throw-stun-ball"
+   ],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-hazards-ride",
+   "group": "world",
+   "what": "Nothing can hurt the player or the car; there is no lose state.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-day-night",
+   "group": "time",
+   "what": "All courses are in daylight with no clock.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-fly-loop-path",
+   "group": "enemies",
+   "what": "Flying creatures loop along a set path past the ride and scatter when hit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-cross-run",
+   "group": "enemies",
+   "what": "Creatures run across the car's path at a set point; a prop can stop them for a shot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-lured-to-prop",
+   "group": "enemies",
+   "what": "Food leads a creature to a prop where it plays or fishes in a bonus pose.",
+   "input": "throw food",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "throw-lure-food"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-sleep-wake",
+   "group": "enemies",
+   "what": "A sleeping creature lies still until the flute or a hit wakes it to dance or move.",
+   "input": "flute / hit",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-hide-flush",
+   "group": "enemies",
+   "what": "A creature stays hidden in grass, stumps or banks until a prop flushes it out.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-water-jump",
+   "group": "enemies",
+   "what": "Water creatures leap out on their own or when something lands in the water.",
+   "input": "",
+   "numbers": {},
+   "feedback": "splash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-evolve-event",
+   "group": "enemies",
+   "what": "A set hit or event changes a creature into a bigger form that scores more.",
+   "input": "prop",
+   "numbers": {},
+   "feedback": "flash, new model",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-merge-group",
+   "group": "enemies",
+   "what": "Gathering several of one kind together merges them into one or makes them pop up together.",
+   "input": "photo or lure",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-explode-on-hit",
+   "group": "enemies",
+   "what": "A round creature explodes when hit, which may open a secret way.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "blast",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-fight-pair",
+   "group": "enemies",
+   "what": "A prop makes two creatures fight each other; the fight is the pose.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-emerge-from-hole",
+   "group": "enemies",
+   "what": "A ball thrown into a hole or pool makes a creature come out; a big one needs four hits.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "egg-hatch-event",
+   "group": "enemies",
+   "what": "An egg hatches when a prop reaches it; the big creature flies off or powers something.",
+   "input": "flute / throw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-carrier-drop",
+   "group": "enemies",
+   "what": "A flier carries a rider; a hit makes it drop the rider, which glides down.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-chase-rolling",
+   "group": "enemies",
+   "what": "A creature chases a rolling target; a hit stops the roll and makes it pose.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-cling-drop",
+   "group": "enemies",
+   "what": "Creatures clinging to ceilings, trees or rocks fall into view when hit.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-concert-protect",
+   "group": "enemies",
+   "what": "Knock away three pests in time and a creature sings at the end of the ride.",
+   "input": "throw",
+   "numbers": {
+    "pests": "3"
+   },
+   "feedback": "song",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-disguised-reveal",
+   "group": "enemies",
+   "what": "A disguised creature shows itself after one or two hits.",
+   "input": "throw",
+   "numbers": {
+    "hits": "1 or 2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-block-camera",
+   "group": "enemies",
+   "what": "A creature floats in front of the camera until lured away.",
+   "input": "throw food",
+   "numbers": {},
+   "feedback": "screen blocked",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-far-then-close",
+   "group": "enemies",
+   "what": "Creatures far off come close later once all have been photographed.",
+   "input": "photo",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "photo-triggers-event"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-circle-player",
+   "group": "enemies",
+   "what": "After a photo a creature circles the car, then changes form.",
+   "input": "photo",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "photo-triggers-event"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-idle-bob",
+   "group": "enemies",
+   "what": "Water creatures bob or fish; a prop makes them jump or change.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-film-item-selector",
+   "group": "ui-hud",
+   "what": "The screen shows the film left and the prop selected.",
+   "input": "",
+   "numbers": {},
+   "feedback": "counter, icon",
+   "needs": [
+    "film-limit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "The report and opened courses are saved.",
+   "input": "menu / automatic",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Music and ambient sound play under play and change by place or moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sfx-shutter-calls",
+   "group": "audio-feedback",
+   "what": "A shutter click on each picture, and each creature has its own call.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Doing set feats records an achievement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "auto-player-aim-throw",
+   "group": "allies",
+   "what": "An auto-player aims at creatures in range, throws props at known triggers and takes pictures.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "rail-ride-fixed-path",
+  "first-person",
+  "aim-view-limited-arc",
+  "camera-zoom",
+  "crosshair",
+  "rail-slow-stop-points",
+  "photo-shutter",
+  "film-limit",
+  "photo-frame-test",
+  "photo-size-score",
+  "photo-pose-score",
+  "photo-technique-multiplier",
+  "photo-same-kind-bonus",
+  "photo-special-bonus",
+  "photo-pick-best-per-kind",
+  "expert-judge-rating",
+  "report-book",
+  "progress-gate-report",
+  "print-save-photos",
+  "throw-item-into-water",
+  "item-unlock-by-progress",
+  "replay-course-new-tools",
+  "course-select",
+  "course-unlock-chain",
+  "hit-count-event",
+  "photo-triggers-event",
+  "chain-event-sequence",
+  "no-hazards-ride",
+  "no-day-night",
+  "creature-fly-loop-path",
+  "creature-cross-run",
+  "creature-hide-flush",
+  "creature-water-jump",
+  "creature-idle-bob",
+  "hud-film-item-selector",
+  "pause-menu",
+  "title-menu",
+  "save-load",
+  "music-ambience",
+  "sfx-shutter-calls",
+  "achievements",
+  "auto-player-aim-throw"
+ ],
+ "not_sure": [
+  "Aim limits, zoom range, ride speed and length are from memory.",
+  "Score point values beyond one example sheet, and the report score needed to move on, are unknown.",
+  "Order in which the props arrive and the full list of hidden signs are from memory.",
+  "Whether the car slows or pauses at set points is from memory."
+ ]
+}

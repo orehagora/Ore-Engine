@@ -1,0 +1,1 @@
+#define IDI_ORE_ENGINE 101

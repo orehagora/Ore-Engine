@@ -1,0 +1,78 @@
+{
+ "file": "engine/game/motion.cpp",
+ "lines": 232,
+ "summary": "Procedural creature animation by part names (blob, quadruped, flyer, humanoid-as-actor, static) plus the built-in six-box blocky_human model; also a placed critter's slow wander loop.",
+ "atoms": [
+  {
+   "id": "creature-anim-by-part-names",
+   "what": "Setup finds parts by name prefix (leg, wing, jaw, lid, tail, glow) under node 0 and process() poses them each drawn frame by state idle/move/alert/hit/die, with no creature named in code.",
+   "record_keys": [],
+   "data_files": ["assets/<kind>/<name>/<name>.glb sidecar \"anim\" (static|blob|quadruped|flyer|humanoid) and \"kind\""],
+   "functions": ["Motion::setup", "Motion::process", "Motion::set_state", "Motion::draw"],
+   "hooks": {"build": "game.cpp Game::_creatures (k.m.setup) from load_record, physics chunk step, edit_level, edit_chunks, load; creatures.cpp Mobs spawn (c->anim.setup)", "step": "game.cpp Game::process (k.m.process for level/chunk items); creatures.cpp Mobs think sets set_state move/alert/idle", "draw": "game.cpp Game::draw (k.m.draw for actor creatures); creatures.cpp render", "save": "game.cpp Game::save/load creatures[] (c.m.save/load); creatures.cpp save/load \"anim\""},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "yes", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Actor (humanoid rebuilt as actor, its nodes edited in place)", "Model nodes (shared cached model; per-creature `local` overrides)"],
+   "bot": "none",
+   "checked_by": ["sim.cpp creature_motion: a quadruped's legs move in two diagonal pairs", "sim.cpp creature_motion: a blob hops keeping its volume and never sinks", "sim.cpp creature_motion: a static creature gets no motion node", "sim.cpp creature_motion: the creature motion script names no creature"],
+   "hard_coded": ["SWING 0.35 rad", "blob hop period 0.7 s, lift 0.15 m, stretch 0.18", "flyer hover 0.15 m +0.06, beat 3/5/6 Hz", "jaw open 0.35 rad, lid 0.6 rad, tail sway 0.25 rad at 0.8/1.6 Hz", "glow pulse 6% at 1.2 Hz", "hit squash 0.25 for 0.4 s", "die tip over 0.6 s", "open rate 3/s, smoothing 12/s, turn 4/s", "run clip above 5.5 m/s"]
+  },
+  {
+   "id": "creature-gait-quadruped",
+   "what": "Quadruped legs are sorted front to back per side and swing in diagonal pairs at a phase rate so stride matches ground speed; the body dips by what a tilted leg loses, and blocky arms swing with the opposite leg.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Motion::setup", "Motion::process"],
+   "hooks": {"step": "game.cpp Game::process; creatures.cpp Mobs::process"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "yes", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": ["sim.cpp creature_motion: a quadruped's legs move in two diagonal pairs", "sandbox_checks.cpp: the owner's boomer: built-in blocky_human walks with its legs swinging"],
+   "hard_coded": ["stride = 4 x leg_len x sin(SWING)", "min speed 1 m/s for the phase"]
+  },
+  {
+   "id": "creature-humanoid-uses-player-clips",
+   "what": "A creature whose anim is humanoid is rebuilt as an Actor and plays the player's own clips (idle, walk, run, attack, hit, die) mapped from its state.",
+   "record_keys": [],
+   "data_files": ["sidecar \"anim\": \"humanoid\""],
+   "functions": ["Motion::setup", "Motion::process"],
+   "hooks": {"build": "game.cpp Game::_creatures; creatures.cpp (villager behaviour forced humanoid)", "step": "game.cpp Game::process", "draw": "game.cpp Game::draw (k.m.actor)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Actor::play/update/draw"],
+   "bot": "none",
+   "checked_by": ["sim.cpp creature_motion: a humanoid creature is an actor playing the player's own walk clip"],
+   "hard_coded": ["CLIPS map idle->idle, move->walk, alert->attack, hit->hit, die->die"]
+  },
+  {
+   "id": "critter-wander",
+   "what": "A placed item whose sidecar kind is critter strolls a 1.5 m circle at 0.4 m/s round where it was placed, following the ground height, and stands still while the camera is within 4 m.",
+   "record_keys": ["items[].glb (its sidecar kind \"critter\")"],
+   "data_files": ["sidecar \"kind\": \"critter\""],
+   "functions": ["Motion::process"],
+   "hooks": {"build": "game.cpp Game::_creatures (wander = kind == critter)", "step": "game.cpp Game::process (height from gen in an endless world)", "save": "game.cpp Game::save/load (home, round, off)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Game::gen.height (via the height callback)"],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": ["radius 1.5 m", "speed 0.4 m/s", "camera stop distance 4 m", "ground offset -0.04 m"]
+  },
+  {
+   "id": "blocky-human-model",
+   "what": "Builds and caches per colour set the built-in six-box humanoid (legs, torso, head, arms; 0.94 x 1.8 x 0.45 m), each box one flat colour from the part->hex map, default #bcbcbc.",
+   "record_keys": [],
+   "data_files": ["game/sandbox/creatures.json (\"builtin:blocky_human\" tints)"],
+   "functions": ["blocky_model"],
+   "hooks": {"build": "creatures.cpp Mobs spawn (builtin:blocky_human); sport.cpp render draws players with it"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "yes", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["hand.cpp godot_mesh", "texture_create"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp: the owner's boomer: built-in blocky_human (six boxes, 1.8 m), tinted #3fae3f"],
+   "hard_coded": ["part pivots, sizes and centres in the static table P", "BLOCKY_SIZE 0.94 x 1.8 x 0.45", "default colour #bcbcbc"]
+  }
+ ],
+ "overlaps": [
+  {"with": "game.cpp Game::creatures vs creatures.cpp Mobs", "what": "Two owners of Motion: level/chunk items animated by Game::process (and saved in Game::save) and AI creatures animated by Mobs (saved under \"anim\"); a placed creature is either one or the other, decided by different code."},
+  {"with": "game.cpp Game::_use turns", "what": "Placed item parts are animated both by Motion `local` overrides and by Game::process turn tweens writing node->local; both write the same Placed::local map."}
+ ],
+ "coupling": ["setup reads the model's node names (leg*, wing*, jaw*, lid, tail*, glow*, arm_l/arm_r/leg_l/leg_r) as the contract with asset makers", "creatures.cpp forces anim humanoid for behaviour \"villager\""],
+ "notes": "Humanoid motion edits the Actor's own node transforms (Actor::draw takes no overrides). Load restores state/velocity/timers and the actor clip, so a worker rebuild keeps gait phase. blocky_model cache is guarded by a mutex because worker threads build models. Floating point: process uses std::min(1, 12*delta) smoothing, order-dependent on frame delta."
+}

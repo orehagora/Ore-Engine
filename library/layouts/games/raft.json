@@ -1,0 +1,190 @@
+{
+ "key": "raft",
+ "title": "Start: floating home on open sea with first island; 7 more story islands",
+ "archetype": "sea_islands",
+ "grid": 2,
+ "speed": 3.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FLOATING HOME",
+   "rect": [
+    0,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "water",
+   "label": "OPEN SEA",
+   "rect": [
+    12,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FIRST ISLET",
+   "rect": [
+    28,
+    0,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "WRECK INTERIOR",
+   "rect": [
+    42,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RANDOM ISLET",
+   "rect": [
+    0,
+    -8,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    12,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    28,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    42,
+    1
+   ]
+  },
+  {
+   "from": "r0",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    1,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    5,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    19,
+    6
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    34,
+    6
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "key",
+   "at": [
+    46,
+    5
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    3,
+    -4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "goal",
+   "at": [
+    48,
+    5
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "optional": [
+  [
+   "r0",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

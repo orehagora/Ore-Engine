@@ -1,0 +1,256 @@
+{
+ "key": "ori_and_the_blind_forest",
+ "title": "tutorial region + first gated branch (about 10 regions)",
+ "archetype": "web_map",
+ "grid": 2,
+ "speed": 6,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TUTORIAL AREA",
+   "rect": [
+    0,
+    0,
+    24,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "REGION HUB",
+   "rect": [
+    24,
+    0,
+    18,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "ONE-WAY DROP",
+   "rect": [
+    42,
+    0,
+    6,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE BRANCH",
+   "rect": [
+    48,
+    0,
+    16,
+    14
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "ABILITY GATE",
+   "rect": [
+    56,
+    14,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SECRET NOOK",
+   "rect": [
+    48,
+    14,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ABILITY ROOM",
+   "rect": [
+    34,
+    14,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "TIMED ESCAPE",
+   "rect": [
+    10,
+    14,
+    24,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    42,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    48,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    63,
+    14
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    56,
+    15
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    48,
+    15
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    34,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    25,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    49,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "key",
+   "at": [
+    50,
+    2
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    49,
+    15
+   ],
+   "count": 2
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    35,
+    15
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    11,
+    15
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    12,
+    16
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "every region unlocks one ability, heavy backtracking",
+  "calm exploration then a timed escape"
+ ],
+ "mechanics": []
+}

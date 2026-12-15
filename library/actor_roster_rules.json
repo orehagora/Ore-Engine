@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "slots": [
+    {"id":"player","role":"player","label":"Player-controlled role","mechanics":[],"animations":["idle or ready","primary input action","interaction or result feedback"],"ai":"Player AI"},
+    {"id":"hostile","role":"enemy","label":"Hostile encounter actor","mechanics":["enemy-ai"],"animations":["idle","detect","move","attack tell","attack","recover","hit","defeat"],"ai":"Notice the player, approach, attack when in range, and return or despawn."},
+    {"id":"boss","role":"boss","label":"Boss encounter actor","mechanics":["bosses"],"animations":["idle","attack tell","attack","recover","hit","defeat"],"ai":"Choose an eligible encounter move and advance the encounter at the configured health or objective thresholds."},
+    {"id":"opponent","role":"rival","label":"Mode opponent","mechanics":["bot-opponents"],"animations":["ready","move or select","primary action","result reaction"],"ai":"Observe the game state, choose a legal action, and recover after it resolves."},
+    {"id":"companion","role":"ally","label":"Companion","mechanics":["companions"],"animations":["idle","follow","wait","assist","reaction"],"ai":"Follow or hold, react to the player or encounter, and assist when eligible."},
+    {"id":"catchable","role":"neutral","label":"Catchable fish","mechanics":["fishing"],"animations":["swim or float","bite cue","hooked struggle","landed or escape"],"ai":"NA"},
+    {"id":"tameable","role":"neutral","label":"Tameable creature","mechanics":["taming"],"animations":["idle","walk","approach or flee","accept offer","follow"],"ai":"Respond to proximity and offers. Follow and wait after taming."},
+    {"id":"trader","role":"neutral","label":"Trader or trading interface","mechanics":["trading"],"animations":["available","offer","accept or decline"],"ai":"NA"},
+    {"id":"goal","role":"object","label":"Required goal and result trigger","mechanics":["reach-goal"],"animations":["available","objective result","transition"],"ai":"NA"},
+    {"id":"switch","role":"object","label":"Reachable interactable","mechanics":["interact-use"],"animations":["ready","activate","reset or latch"],"ai":"NA"},
+    {"id":"key-gate","role":"object","label":"Key pickup and matching gate","mechanics":["keys-and-doors"],"animations":["pickup available","collected","locked","unlock","open"],"ai":"NA"},
+    {"id":"pickup","role":"object","label":"Optional collectible","mechanics":["collectibles"],"animations":["available","collected","removed"],"ai":"NA"},
+    {"id":"station","role":"object","label":"Crafting interface or station","mechanics":["crafting"],"animations":["available","craft action","craft result"],"ai":"NA"},
+    {"id":"farm","role":"object","label":"Farm plot and harvestable crop","mechanics":["farming"],"animations":["plant","growth stages","harvest"],"ai":"NA"},
+    {"id":"board","role":"object","label":"Matching board and pieces","mechanics":["match-3"],"animations":["select","swap","clear","refill"],"ai":"NA"},
+    {"id":"falling-board","role":"object","label":"Falling pieces and board","mechanics":["falling-blocks"],"animations":["spawn","shift","rotate","lock","clear"],"ai":"NA"},
+    {"id":"word-board","role":"object","label":"Word puzzle board","mechanics":["word-puzzle"],"animations":["enter letter","evaluate guess","reveal result"],"ai":"NA"},
+    {"id":"hand","role":"object","label":"Cards, hand and piles","mechanics":["card-hand"],"animations":["draw","select","play","resolve","discard"],"ai":"NA"},
+    {"id":"match-objective","role":"object","label":"Match objective and scoring point","mechanics":["objective-modes"],"animations":["available","interaction","contest or progress","result"],"ai":"NA"}
+  ]
+}

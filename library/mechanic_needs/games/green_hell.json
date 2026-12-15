@@ -1,0 +1,1968 @@
+{
+ "key": "green_hell",
+ "world": "large map",
+ "camera": [
+  "first person"
+ ],
+ "unit": "region",
+ "atoms": [
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "Eye-level camera with hands and held tool visible.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hands in view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "The mouse turns the view.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "view turns",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The survivor walks through dense terrain.",
+   "input": "WASD",
+   "numbers": {},
+   "feedback": "footsteps on mud and leaves",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sprint-stamina",
+   "group": "movement",
+   "what": "Sprinting drains energy faster.",
+   "input": "hold sprint",
+   "numbers": {},
+   "feedback": "heavier breathing",
+   "needs": [
+    "energy-sleep-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "A short jump over logs and roots.",
+   "input": "jump",
+   "numbers": {},
+   "feedback": "jump grunt",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "slide-down-slope",
+   "group": "movement",
+   "what": "On steep banks the survivor slides down.",
+   "input": "",
+   "numbers": {},
+   "feedback": "slide animation",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "climb-rope",
+   "group": "movement",
+   "what": "Ropes, lianas and some slopes can be climbed.",
+   "input": "use and move up",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swim-surface-and-dive",
+   "group": "movement",
+   "what": "The survivor swims in rivers and lakes; deep water hides dangers.",
+   "input": "move in water",
+   "numbers": {},
+   "feedback": "swim stroke",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "oxygen",
+   "group": "health",
+   "what": "Under water breath runs out, then drowning damage.",
+   "input": "",
+   "numbers": {
+    "breath": "unknown"
+   },
+   "feedback": "breath gauge",
+   "needs": [
+    "swim-surface-and-dive"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "oxygen",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "wrist-watch-hud",
+   "group": "ui-hud",
+   "what": "A wristwatch raised on demand shows time, health, nutrition, hydration, energy and sanity.",
+   "input": "raise watch",
+   "numbers": {},
+   "feedback": "watch face with dials",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "watch-compass-gps",
+   "group": "ui-hud",
+   "what": "The watch can switch to a compass and to coordinates for navigation.",
+   "input": "cycle watch face",
+   "numbers": {},
+   "feedback": "compass needle",
+   "needs": [
+    "wrist-watch-hud"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "compass",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-pins-markers",
+   "group": "ui-hud",
+   "what": "A paper map shows found places and markers; the world is not fully drawn.",
+   "input": "open map",
+   "numbers": {},
+   "feedback": "map sheet",
+   "needs": [
+    "watch-compass-gps"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "map-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-none",
+   "group": "ui-hud",
+   "what": "No minimap or permanent bars; status only shows on the watch and small icons.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clean view",
+   "needs": [
+    "wrist-watch-hud"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar",
+   "group": "health",
+   "what": "Health drains from wounds, illness and empty nutrients and returns with rest, food and medicine.",
+   "input": "",
+   "numbers": {
+    "max": "100"
+   },
+   "feedback": "health dial and red screen edges",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "food-groups-stock",
+   "group": "health",
+   "what": "Hunger is split into carbohydrates, fats and proteins; each drains over time and each empty bar drains health.",
+   "input": "",
+   "numbers": {
+    "bars": "3"
+   },
+   "feedback": "three nutrient dials on the watch",
+   "needs": [
+    "health-bar"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hunger",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "food-group-per-item",
+   "group": "health",
+   "what": "Each food gives different amounts of each nutrient group, so a varied diet is needed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "numbers on item tooltip",
+   "needs": [
+    "food-groups-stock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "thirst-water",
+   "group": "health",
+   "what": "Hydration drains over time and with effort; empty hydration drains health.",
+   "input": "",
+   "numbers": {
+    "max": "100"
+   },
+   "feedback": "hydration dial",
+   "needs": [
+    "health-bar"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "thirst",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "water-dirty-illness",
+   "group": "health",
+   "what": "Drinking unboiled or unfiltered water can give stomach parasites or poisoning.",
+   "input": "drink from river",
+   "numbers": {},
+   "feedback": "sickness icon",
+   "needs": [
+    "thirst-water"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drink-water-source",
+   "group": "interaction",
+   "what": "Water is drunk from rivers, containers, coconuts and fruit.",
+   "input": "use on water",
+   "numbers": {},
+   "feedback": "gulp sound",
+   "needs": [
+    "thirst-water"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "water-purify",
+   "group": "crafting",
+   "what": "Boiling water over a fire or using a filter makes it safe.",
+   "input": "place pot on fire",
+   "numbers": {},
+   "feedback": "steam, clean water item",
+   "needs": [
+    "campfire-fuel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "water-collector-rain",
+   "group": "building",
+   "what": "A built collector fills with clean rain water.",
+   "input": "build",
+   "numbers": {
+    "capacity": "unknown"
+   },
+   "feedback": "water level visible",
+   "needs": [
+    "building"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "energy-sleep-meter",
+   "group": "health",
+   "what": "Energy drains with activity and is restored by sleeping.",
+   "input": "",
+   "numbers": {},
+   "feedback": "energy dial",
+   "needs": [
+    "health-bar"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "sleep",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sleep-rest",
+   "group": "time",
+   "what": "Sleeping skips time and restores energy; sleeping on the ground causes skin worms and lowers sanity; a bed avoids it.",
+   "input": "use bed or ground",
+   "numbers": {
+    "hours": "chosen"
+   },
+   "feedback": "fade to black, time jump",
+   "needs": [
+    "energy-sleep-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sanity-meter",
+   "group": "health",
+   "what": "Sanity drops from bad food, dirty water, wounds, leeches, night far from camp and ground sleep; rises by fire, bed, cooked food and camp work.",
+   "input": "",
+   "numbers": {
+    "max": "100",
+    "hallucinate_below": "50 %"
+   },
+   "feedback": "sanity dial, whispers",
+   "needs": [
+    "health-bar"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "sanity",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sanity-low-effects",
+   "group": "status",
+   "what": "Below half sanity the survivor hears voices, sees fake figures and stats fall.",
+   "input": "",
+   "numbers": {},
+   "feedback": "colour shift, whispers",
+   "needs": [
+    "sanity-meter"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hallucination-attackers",
+   "group": "enemies",
+   "what": "At low sanity ghostly fighters appear, attack for real damage and vanish.",
+   "input": "",
+   "numbers": {},
+   "feedback": "figures fade in",
+   "needs": [
+    "sanity-low-effects"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "light-restores-sanity",
+   "group": "health",
+   "what": "Staying near a lit fire raises sanity, more at night.",
+   "input": "",
+   "numbers": {},
+   "feedback": "none",
+   "needs": [
+    "sanity-meter",
+    "campfire-fuel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "body-inspect-limbs",
+   "group": "interaction",
+   "what": "An inspect screen shows each limb with its cuts, bites, leeches, worms and breaks.",
+   "input": "open inventory, look at limbs",
+   "numbers": {},
+   "feedback": "highlighted limbs, magnifier icon when needed",
+   "needs": [
+    "health-bar"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inspect-alert-icon",
+   "group": "ui-hud",
+   "what": "A magnifier icon warns that something on the body needs a look.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icon above health",
+   "needs": [
+    "body-inspect-limbs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wound-cut-bleed",
+   "group": "status",
+   "what": "Hits, falls and bites make cuts that bleed health until bandaged.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blood on the limb",
+   "needs": [
+    "body-inspect-limbs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bandage-stop-bleed",
+   "group": "interaction",
+   "what": "A leaf bandage stops bleeding and protects a wound.",
+   "input": "apply on limb",
+   "numbers": {},
+   "feedback": "wrapped limb",
+   "needs": [
+    "wound-cut-bleed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wound-infection",
+   "group": "status",
+   "what": "An untreated wound becomes infected and harms health over time.",
+   "input": "",
+   "numbers": {
+    "delay": "unknown"
+   },
+   "feedback": "green-tinted wound",
+   "needs": [
+    "wound-cut-bleed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "maggots-clean-wound",
+   "group": "interaction",
+   "what": "Maggots placed on an infected wound clean it.",
+   "input": "apply maggots",
+   "numbers": {},
+   "feedback": "infection icon clears",
+   "needs": [
+    "wound-infection"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ants-stitch-wound",
+   "group": "interaction",
+   "what": "Ants are used to close deep cuts.",
+   "input": "apply ants",
+   "numbers": {},
+   "feedback": "cut closes",
+   "needs": [
+    "wound-cut-bleed"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fracture-sprain",
+   "group": "status",
+   "what": "Bad falls or hits sprain or break a limb, limiting movement until splinted or rested.",
+   "input": "",
+   "numbers": {},
+   "feedback": "limp",
+   "needs": [
+    "body-inspect-limbs"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "splint-craft-use",
+   "group": "crafting",
+   "what": "A splint from sticks and cord treats a fracture.",
+   "input": "craft and apply",
+   "numbers": {},
+   "feedback": "limb wrapped",
+   "needs": [
+    "fracture-sprain"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "leech-latch",
+   "group": "hazards",
+   "what": "Wading or walking through wet growth lets leeches latch on; they drain and lower sanity until pulled off.",
+   "input": "pull off in inspect",
+   "numbers": {},
+   "feedback": "leech on limb",
+   "needs": [
+    "body-inspect-limbs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skin-worms",
+   "group": "status",
+   "what": "Ground sleeping gives skin worms that must be pulled out with a bone needle, then bandaged.",
+   "input": "use needle",
+   "numbers": {},
+   "feedback": "worm under skin",
+   "needs": [
+    "sleep-rest"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stomach-parasites",
+   "group": "status",
+   "what": "Dirty water or raw food gives parasites that drain a nutrient bar quickly until cured by a certain mushroom.",
+   "input": "eat cure",
+   "numbers": {},
+   "feedback": "parasite icon",
+   "needs": [
+    "water-dirty-illness"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "venom-status",
+   "group": "status",
+   "what": "Snake, spider, scorpion and ray bites cause venom that kills if not cured by an antidote or a certain mushroom.",
+   "input": "",
+   "numbers": {
+    "kill_time": "unknown"
+   },
+   "feedback": "venom icon, vision blur",
+   "needs": [
+    "body-inspect-limbs"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "food-poisoning",
+   "group": "status",
+   "what": "Rotten food and some wrong plants cause poisoning cured by a certain flower.",
+   "input": "",
+   "numbers": {},
+   "feedback": "vomit, icon",
+   "needs": [
+    "food-spoil"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rash-insect",
+   "group": "status",
+   "what": "Ant and wasp stings cause a rash that lowers sanity and fades by itself.",
+   "input": "",
+   "numbers": {},
+   "feedback": "red skin",
+   "needs": [
+    "sanity-meter"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "food-spoil",
+   "group": "inventory",
+   "what": "Food has a freshness timer and becomes rotten; cooking, smoking and drying slow it.",
+   "input": "",
+   "numbers": {
+    "fresh": "unknown"
+   },
+   "feedback": "food icon turns grey",
+   "needs": [
+    "food-groups-stock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cook-on-fire",
+   "group": "crafting",
+   "what": "Meat, fish and plants are cooked on a fire spot, raising safety and value.",
+   "input": "place on fire",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "sizzle, colour change",
+   "needs": [
+    "campfire-fuel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cooking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "food-smoke-dry",
+   "group": "crafting",
+   "what": "A smoker or drying rack preserves food longer.",
+   "input": "place food",
+   "numbers": {},
+   "feedback": "smoke",
+   "needs": [
+    "food-spoil"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "campfire-fuel",
+   "group": "building",
+   "what": "A fire is lit from tinder with a bow drill or lighter and must be fed with fuel; rain can put it out.",
+   "input": "build and light",
+   "numbers": {
+    "burn": "unknown"
+   },
+   "feedback": "flames and fuel meter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fire-start-tool",
+   "group": "crafting",
+   "what": "A hand drill or found lighter starts fires; hand drills take effort.",
+   "input": "use on fire spot",
+   "numbers": {},
+   "feedback": "sparks",
+   "needs": [
+    "campfire-fuel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fire-rain-extinguish",
+   "group": "world",
+   "what": "Unsheltered fires go out in rain.",
+   "input": "",
+   "numbers": {},
+   "feedback": "smoke puff",
+   "needs": [
+    "campfire-fuel",
+    "rain-weather"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "torch-light-craft",
+   "group": "crafting",
+   "what": "Torches made from sticks and fibre light the dark and burn out.",
+   "input": "craft, light at fire",
+   "numbers": {
+    "burn": "unknown"
+   },
+   "feedback": "torch in hand",
+   "needs": [
+    "campfire-fuel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "torches-light",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gather-by-hand",
+   "group": "interaction",
+   "what": "Leaves, sticks, stones, fibres and fruit are picked up from the ground or plants.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "item to backpack",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gather-tree-chop",
+   "group": "interaction",
+   "what": "Trees and palms are cut with an axe or machete for logs and leaves.",
+   "input": "swing",
+   "numbers": {},
+   "feedback": "chips fly, tree falls",
+   "needs": [
+    "tool-durability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "forage-wild-items",
+   "group": "pickups",
+   "what": "Fruit, nuts, roots, mushrooms and water plants are gathered; some are poisonous or hallucinogenic.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "item added",
+   "needs": [
+    "gather-by-hand"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-unknown-until-learned",
+   "group": "inventory",
+   "what": "New plants and items are logged in a notebook once picked or used, showing their effects.",
+   "input": "",
+   "numbers": {},
+   "feedback": "notebook entry",
+   "needs": [
+    "forage-wild-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "notebook-journal",
+   "group": "ui-menus",
+   "what": "A notebook holds known recipes, constructions, plants, story notes and objectives.",
+   "input": "open notebook",
+   "numbers": {},
+   "feedback": "pages",
+   "needs": [
+    "item-unknown-until-learned"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "craft-in-bag-queue",
+   "group": "crafting",
+   "what": "Items are placed on a crafting area from the backpack; a valid combination shows the possible result.",
+   "input": "drag items to area",
+   "numbers": {},
+   "feedback": "result icon appears",
+   "needs": [
+    "inventory-backpack-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "crafting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory-backpack-slots",
+   "group": "inventory",
+   "what": "A backpack with separate sections for tools, food, materials and with a weight or space limit.",
+   "input": "open bag",
+   "numbers": {
+    "capacity": "unknown"
+   },
+   "feedback": "backpack screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "storage-chest",
+   "group": "building",
+   "what": "Built stores hold extra items; food in storage still spoils.",
+   "input": "build and use",
+   "numbers": {},
+   "feedback": "storage screen",
+   "needs": [
+    "building"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-durability",
+   "group": "inventory",
+   "what": "Tools and weapons wear down with use and break.",
+   "input": "",
+   "numbers": {
+    "uses": "unknown"
+   },
+   "feedback": "durability bar",
+   "needs": [
+    "craft-in-bag-queue"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "durability",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tools-stone-to-metal",
+   "group": "crafting",
+   "what": "Blades improve from stone to bone to metal, cutting faster.",
+   "input": "",
+   "numbers": {},
+   "feedback": "different blade models",
+   "needs": [
+    "tool-durability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "tool-tiers",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pottery-clay-molds",
+   "group": "crafting",
+   "what": "A pottery table and molds make clay pots, bowls and bricks.",
+   "input": "build table, use clay",
+   "numbers": {},
+   "feedback": "new pot",
+   "needs": [
+    "craft-in-bag-queue"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-from-blueprint-materials",
+   "group": "building",
+   "what": "Constructions from the notebook are placed as ghosts and completed by adding materials.",
+   "input": "place blueprint, add items",
+   "numbers": {
+    "constructions": "174+"
+   },
+   "feedback": "ghost outline fills in",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "building",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "building",
+   "group": "building",
+   "what": "Shelters, beds, racks, filters, traps, elevators and storage can be built.",
+   "input": "",
+   "numbers": {},
+   "feedback": "structure appears",
+   "needs": [
+    "build-from-blueprint-materials"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "building",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shelter-cover-rain",
+   "group": "building",
+   "what": "A roofed shelter keeps the survivor and fire dry.",
+   "input": "stand under",
+   "numbers": {},
+   "feedback": "rain stops on screen",
+   "needs": [
+    "building"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bed-sleep-safe",
+   "group": "building",
+   "what": "A built bed allows safe sleep without worms or sanity loss.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "sleep fade",
+   "needs": [
+    "sleep-rest",
+    "building"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "structure-decay-rain",
+   "group": "building",
+   "what": "Structures wear in rain and need repair.",
+   "input": "repair with materials",
+   "numbers": {},
+   "feedback": "worn look",
+   "needs": [
+    "building"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-spear-reach",
+   "group": "combat-melee",
+   "what": "A spear strikes at reach and can be thrown; tips range from wood to stone to obsidian.",
+   "input": "attack or hold to throw",
+   "numbers": {},
+   "feedback": "jab or throw",
+   "needs": [
+    "tool-durability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spear-throw",
+   "group": "combat-ranged",
+   "what": "A spear is thrown and must be recovered.",
+   "input": "hold and release",
+   "numbers": {},
+   "feedback": "spear flies",
+   "needs": [
+    "weapon-spear-reach"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-bow-draw",
+   "group": "combat-ranged",
+   "what": "A bow fires arrows with a draw; arrows can be picked up again.",
+   "input": "hold and release",
+   "numbers": {},
+   "feedback": "arrow flight",
+   "needs": [
+    "tool-durability"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blowpipe-sedate-dart",
+   "group": "combat-ranged",
+   "what": "A blowpipe with poisoned darts puts animals to sleep.",
+   "input": "aim and blow",
+   "numbers": {},
+   "feedback": "animal sways and drops",
+   "needs": [
+    "weapon-bow-draw"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-basic-attack",
+   "group": "combat-melee",
+   "what": "Swinging a blade, club or axe damages animals and people.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "swing and hit sound",
+   "needs": [
+    "tool-durability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "block-melee",
+   "group": "combat-melee",
+   "what": "Holding block raises the weapon to reduce incoming blows.",
+   "input": "hold block",
+   "numbers": {},
+   "feedback": "blocking pose",
+   "needs": [
+    "melee-basic-attack"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "blocking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-zones-body",
+   "group": "damage",
+   "what": "Enemy blows wound specific limbs, adding cuts and bleeding.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wound on limb",
+   "needs": [
+    "wound-cut-bleed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hunt-skin-animal",
+   "group": "interaction",
+   "what": "Killed animals are harvested with a blade for meat, bones and skin.",
+   "input": "use blade on carcass",
+   "numbers": {},
+   "feedback": "meat items",
+   "needs": [
+    "melee-basic-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trap-snare",
+   "group": "building",
+   "what": "Traps and snares placed on the ground catch small animals over time.",
+   "input": "place trap",
+   "numbers": {
+    "catch_time": "unknown"
+   },
+   "feedback": "caught animal in trap",
+   "needs": [
+    "building"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fishing-rod-spear",
+   "group": "interaction",
+   "what": "Fish are caught by spear, rod with bait, bow or fish traps.",
+   "input": "throw, cast, place",
+   "numbers": {},
+   "feedback": "fish on spear",
+   "needs": [
+    "weapon-spear-reach"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fishing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fishing-bait-rare",
+   "group": "interaction",
+   "what": "A rare fish takes only special bait and bites only at night.",
+   "input": "use bait",
+   "numbers": {},
+   "feedback": "bite",
+   "needs": [
+    "fishing-rod-spear"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "animal-tame-pen",
+   "group": "building",
+   "what": "A sedated animal is tied, carried home and kept in a pen where it is fed and bred.",
+   "input": "sedate, tie, carry",
+   "numbers": {},
+   "feedback": "animal in pen",
+   "needs": [
+    "blowpipe-sedate-dart"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "taming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "beehive-honey",
+   "group": "building",
+   "what": "A hive built with a queen gives honey over time.",
+   "input": "build with queen",
+   "numbers": {},
+   "feedback": "honey appears",
+   "needs": [
+    "building"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "garden-plant-grow",
+   "group": "building",
+   "what": "Seeds planted in a built bed grow into renewable food.",
+   "input": "plant and water",
+   "numbers": {},
+   "feedback": "plant stages",
+   "needs": [
+    "building"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "farming",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "skill-level-by-use",
+   "group": "progression",
+   "what": "Repeating actions such as crafting, fighting and cooking raises small skills that improve results.",
+   "input": "",
+   "numbers": {
+    "skills": "unknown"
+   },
+   "feedback": "skill notice",
+   "needs": [
+    "craft-in-bag-queue"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "phase-day-night-cycle",
+   "group": "time",
+   "what": "Days pass into very dark nights where a light is needed.",
+   "input": "",
+   "numbers": {
+    "day_length": "unknown"
+   },
+   "feedback": "sun and dark",
+   "needs": [
+    "world-open-jungle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "day-night",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rain-weather",
+   "group": "world",
+   "what": "Rain showers come and go; rain puts out fires and fills collectors.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rain particles and sound",
+   "needs": [
+    "phase-day-night-cycle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "weather",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "world-open-jungle",
+   "group": "world",
+   "what": "One large connected jungle with river, swamp, lake, hills, caves and camps.",
+   "input": "",
+   "numbers": {
+    "size": "several km2"
+   },
+   "feedback": "dense vegetation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "open-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loot-camp-abandoned",
+   "group": "pickups",
+   "what": "Abandoned camps and wrecks hold supplies, tools and notes.",
+   "input": "search",
+   "numbers": {},
+   "feedback": "items picked",
+   "needs": [
+    "world-open-jungle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-stalker-flank",
+   "group": "enemies",
+   "what": "Big cats stalk from cover and attack from close range with heavy cutting damage.",
+   "input": "",
+   "numbers": {
+    "sense": "8-20 m"
+   },
+   "feedback": "growl",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-water-lunge",
+   "group": "enemies",
+   "what": "A large river reptile is fast in water and lunges at the bank.",
+   "input": "",
+   "numbers": {},
+   "feedback": "splash and bite",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-swarm-water-zone",
+   "group": "enemies",
+   "what": "Infested water deals many small bites per second while the survivor swims there.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blood in water",
+   "needs": [
+    "swim-surface-and-dive"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-hidden-touch",
+   "group": "hazards",
+   "what": "Stingrays, spiders, scorpions, frogs and centipedes hide in fixed spots and hurt only on contact.",
+   "input": "",
+   "numbers": {},
+   "feedback": "warning sound then sting",
+   "needs": [
+    "venom-status"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-warn-then-bite",
+   "group": "enemies",
+   "what": "A snake rattles a warning, then bites with venom if the survivor stays close.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rattle",
+   "needs": [
+    "venom-status"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-nest-guard",
+   "group": "enemies",
+   "what": "Wasps and ants guard a nest, sting with rash damage and are cleared by fire.",
+   "input": "",
+   "numbers": {},
+   "feedback": "buzzing cloud",
+   "needs": [
+    "rash-insect"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-warn-charge-linger",
+   "group": "enemies",
+   "what": "An anteater warns near anthills and charges if the survivor lingers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hiss then charge",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ai",
+   "group": "enemies",
+   "what": "Animals sense the survivor within a radius and flee, stalk, warn or attack by kind.",
+   "input": "",
+   "numbers": {
+    "sense": "8-20 m",
+    "stalk_speed": "1.2x"
+   },
+   "feedback": "animal sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "wildlife-flee-player",
+   "group": "enemies",
+   "what": "Prey animals flee at double speed when they notice the survivor.",
+   "input": "",
+   "numbers": {
+    "flee_speed": "2x"
+   },
+   "feedback": "run away",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-roll-defence",
+   "group": "enemies",
+   "what": "Armoured small animals curl into a ball when approached.",
+   "input": "",
+   "numbers": {},
+   "feedback": "curled sprite",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ambient-wildlife",
+   "group": "world",
+   "what": "Birds, bats, butterflies and toads move around as scenery.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ambient-wildlife",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-human-camp",
+   "group": "enemies",
+   "what": "Hostile tribal warriors patrol near camps, see the survivor at a range and fight with spear, club or bow, blocking hits.",
+   "input": "",
+   "numbers": {
+    "sight": "20 m"
+   },
+   "feedback": "war cry",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ranged-kite",
+   "group": "enemies",
+   "what": "Archers shoot from clearings and back away when approached.",
+   "input": "",
+   "numbers": {},
+   "feedback": "arrows",
+   "needs": [
+    "enemy-human-camp"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spawn-by-biome-time",
+   "group": "world",
+   "what": "Animals spawn by biome and time of day with a population cap.",
+   "input": "",
+   "numbers": {
+    "cap": "unknown"
+   },
+   "feedback": "none",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "story-mode-chain",
+   "group": "quests",
+   "what": "An optional story leads the survivor through objectives, notes and radio calls to a final area, with all survival rules on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "objective text",
+   "needs": [
+    "world-open-jungle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "radio-walkie-talkie",
+   "group": "dialogue",
+   "what": "A radio gives voice calls that guide the story.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice and subtitle",
+   "needs": [
+    "story-mode-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "quest-log",
+   "group": "quests",
+   "what": "Objectives are listed in the notebook.",
+   "input": "open notebook",
+   "numbers": {},
+   "feedback": "objective page",
+   "needs": [
+    "notebook-journal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "Difficulty levels change damage, drain rates and spoilage; custom settings can toggle needs.",
+   "input": "",
+   "numbers": {
+    "levels": "4"
+   },
+   "feedback": "menu",
+   "needs": [
+    "health-bar"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-at-bed",
+   "group": "save",
+   "what": "The game saves by sleeping or at a manual save point; death loads the last save.",
+   "input": "sleep or save",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [
+    "sleep-rest"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "death-reload-save",
+   "group": "meta",
+   "what": "At zero health the survivor dies and the last save is loaded.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fade to black",
+   "needs": [
+    "save-at-bed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mode-survival-open",
+   "group": "match-rules",
+   "what": "Survival mode has no story goal; the aim is to stay alive as long as possible.",
+   "input": "",
+   "numbers": {},
+   "feedback": "days survived",
+   "needs": [
+    "world-open-jungle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "Main menu with story, survival and challenge modes and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "Pause with resume, options and quit.",
+   "input": "escape",
+   "numbers": {},
+   "feedback": "menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Audio, graphics and control settings.",
+   "input": "",
+   "numbers": {},
+   "feedback": "menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ambience-by-area",
+   "group": "audio-feedback",
+   "what": "Jungle sounds change by area and time; low sanity adds whispers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sound layers",
+   "needs": [
+    "world-open-jungle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "first-person",
+  "mouse-look",
+  "walking",
+  "sprint-stamina",
+  "jump",
+  "slide-down-slope",
+  "swim-surface-and-dive",
+  "wrist-watch-hud",
+  "watch-compass-gps",
+  "map-pins-markers",
+  "hud-none",
+  "health-bar",
+  "food-groups-stock",
+  "food-group-per-item",
+  "thirst-water",
+  "water-dirty-illness",
+  "drink-water-source",
+  "water-purify",
+  "energy-sleep-meter",
+  "sleep-rest",
+  "sanity-meter",
+  "light-restores-sanity",
+  "body-inspect-limbs",
+  "inspect-alert-icon",
+  "wound-cut-bleed",
+  "bandage-stop-bleed",
+  "wound-infection",
+  "leech-latch",
+  "food-spoil",
+  "cook-on-fire",
+  "campfire-fuel",
+  "fire-start-tool",
+  "fire-rain-extinguish",
+  "torch-light-craft",
+  "gather-by-hand",
+  "gather-tree-chop",
+  "forage-wild-items",
+  "item-unknown-until-learned",
+  "notebook-journal",
+  "craft-in-bag-queue",
+  "inventory-backpack-slots",
+  "tool-durability",
+  "tools-stone-to-metal",
+  "build-from-blueprint-materials",
+  "building",
+  "shelter-cover-rain",
+  "bed-sleep-safe",
+  "weapon-spear-reach",
+  "spear-throw",
+  "melee-basic-attack",
+  "hit-zones-body",
+  "hunt-skin-animal",
+  "fishing-rod-spear",
+  "skill-level-by-use",
+  "phase-day-night-cycle",
+  "rain-weather",
+  "world-open-jungle",
+  "loot-camp-abandoned",
+  "enemy-swarm-water-zone",
+  "hazard-hidden-touch",
+  "enemy-ai",
+  "wildlife-flee-player",
+  "ambient-wildlife",
+  "spawn-by-biome-time",
+  "story-mode-chain",
+  "radio-walkie-talkie",
+  "quest-log",
+  "difficulty-select",
+  "save-at-bed",
+  "death-reload-save",
+  "mode-survival-open",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "ambience-by-area"
+ ],
+ "not_sure": [
+  "Sanity gains and losses per action are mostly from guides; exact numbers unknown.",
+  "Save method details are from memory.",
+  "Fracture treatment details are from memory."
+ ]
+}

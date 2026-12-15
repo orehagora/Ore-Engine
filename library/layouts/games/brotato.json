@@ -1,0 +1,215 @@
+{
+ "key": "brotato",
+ "title": "the one arena, 20 waves",
+ "archetype": "closed_arena",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ARENA",
+   "rect": [
+    0,
+    0,
+    60,
+    60
+   ]
+  }
+ ],
+ "links": [],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    21,
+    19
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "spawn",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "spawn",
+   "at": [
+    59,
+    59
+   ]
+  },
+  {
+   "kind": "spawn",
+   "at": [
+    59,
+    1
+   ]
+  },
+  {
+   "kind": "spawn",
+   "at": [
+    1,
+    59
+   ]
+  },
+  {
+   "kind": "spawn",
+   "at": [
+    31,
+    1
+   ]
+  },
+  {
+   "kind": "spawn",
+   "at": [
+    31,
+    59
+   ]
+  },
+  {
+   "kind": "spawn",
+   "at": [
+    1,
+    31
+   ]
+  },
+  {
+   "kind": "spawn",
+   "at": [
+    59,
+    31
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    59,
+    37
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    1,
+    57
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    53,
+    9
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    57,
+    47
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    17,
+    7
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    25,
+    17
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    29,
+    37
+   ],
+   "floor": "f0",
+   "label": "COVER"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    3,
+    3
+   ],
+   "floor": "f0",
+   "label": "COVER"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    57,
+    17
+   ],
+   "floor": "f0",
+   "label": "COVER"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    19,
+    1
+   ],
+   "floor": "f0",
+   "label": "COVER"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    39,
+    23
+   ],
+   "floor": "f0",
+   "label": "SURVIVE / WIN"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "swarm",
+     "count": 40
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "arena",
+  "enemy-waves"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

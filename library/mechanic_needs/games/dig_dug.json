@@ -1,0 +1,688 @@
+{
+ "key": "dig_dug",
+ "world": "other: single screen side cut-away of diggable earth",
+ "camera": [
+  "screen"
+ ],
+ "unit": "round",
+ "atoms": [
+  {
+   "id": "single-screen",
+   "group": "world",
+   "what": "The whole play area fits on one fixed screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "single-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "side-scroller",
+   "group": "camera",
+   "what": "The world is seen from the side and scrolls with the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "The view is a fixed side-on cut-away that does not scroll.",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "side-scroller",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grid-step",
+   "group": "movement",
+   "what": "The player moves along a grid in four directions, turning only at cell lines.",
+   "input": "direction keys",
+   "numbers": {
+    "grid": "14 columns by 15 rows (fan report)"
+   },
+   "feedback": "step movement",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "grid-step",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dig-by-walking",
+   "group": "movement",
+   "what": "Moving into earth removes it and leaves an open tunnel behind; digging is slightly slower than walking in open tunnel.",
+   "input": "move into earth",
+   "numbers": {},
+   "feedback": "tunnel appears",
+   "needs": [
+    "grid-step"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dig-score-per-cell",
+   "group": "scoring",
+   "what": "Each chunk of earth dug adds a few points.",
+   "input": "",
+   "numbers": {
+    "points": "10 home port, 5 in one source"
+   },
+   "feedback": "score ticks",
+   "needs": [
+    "dig-by-walking",
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "pump-harpoon-attach",
+   "group": "combat-ranged",
+   "what": "The action button stops the player and shoots a short hose forward that sticks to the first enemy in line.",
+   "input": "fire button",
+   "numbers": {
+    "reach": "about 3 cells (memory)"
+   },
+   "feedback": "hose line",
+   "needs": [
+    "projectiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "projectiles",
+   "group": "combat-ranged",
+   "what": "Shots travel through space over time and hit what they reach.",
+   "input": "",
+   "numbers": {},
+   "feedback": "visible shot",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "projectiles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pump-pin-hold",
+   "group": "combat-ranged",
+   "what": "An enemy hit by the hose is held still while the hose is attached.",
+   "input": "",
+   "numbers": {},
+   "feedback": "enemy frozen",
+   "needs": [
+    "pump-harpoon-attach"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pump-inflate-burst",
+   "group": "combat-ranged",
+   "what": "Each press inflates the pinned enemy a stage until it bursts.",
+   "input": "press repeatedly",
+   "numbers": {
+    "pumps": "about 4 (memory)"
+   },
+   "feedback": "enemy swells, pops",
+   "needs": [
+    "pump-pin-hold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pump-deflate-stun",
+   "group": "combat-ranged",
+   "what": "If the hose drops the enemy slowly shrinks back and is harmless to touch while swollen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "enemy shrinks",
+   "needs": [
+    "pump-inflate-burst"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score",
+   "group": "scoring",
+   "what": "Actions add points to a running score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-counter",
+   "group": "ui-hud",
+   "what": "The current score is shown on screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score digits",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-by-depth-layer",
+   "group": "scoring",
+   "what": "A kill scores more the deeper the earth layer it happens in.",
+   "input": "",
+   "numbers": {
+    "layers": "4",
+    "points": "200, 300, 400, 500"
+   },
+   "feedback": "points popup",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-side-attack-bonus",
+   "group": "scoring",
+   "what": "One enemy kind scores double when killed from the side.",
+   "input": "",
+   "numbers": {
+    "points": "400 to 1000"
+   },
+   "feedback": "bigger popup",
+   "needs": [
+    "score-by-depth-layer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "falling-blocks",
+   "group": "level-pieces",
+   "what": "Blocks or rocks fall when their support is removed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "falling",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "falling-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rock-fall-when-undermined",
+   "group": "level-pieces",
+   "what": "A rock whose support is dug away wobbles then falls until it lands, crushing anything below, then breaks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wobble, fall, crumble",
+   "needs": [
+    "falling-blocks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "falling-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rock-multi-kill-score",
+   "group": "scoring",
+   "what": "Crushing several enemies with one rock scores a rising bonus.",
+   "input": "",
+   "numbers": {
+    "one": "1000",
+    "two": "2500",
+    "three": "4000"
+   },
+   "feedback": "big popup",
+   "needs": [
+    "rock-fall-when-undermined"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-item-after-events",
+   "group": "pickups",
+   "what": "After a set number of events in a round a bonus item appears for a short time, worth more each round.",
+   "input": "touch item",
+   "numbers": {
+    "trigger": "2 rocks fallen",
+    "stay": "about 10 s"
+   },
+   "feedback": "item in centre",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ai",
+   "group": "enemies",
+   "what": "Enemies sense, choose an action and move with their own rules.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-tunnel-hunter",
+   "group": "enemies",
+   "what": "An enemy follows open tunnels toward the player and re-plans its path when blocked.",
+   "input": "",
+   "numbers": {},
+   "feedback": "enemy chases",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ghost-through-walls",
+   "group": "enemies",
+   "what": "After a while an enemy turns to floating eyes that pass through solid earth toward the player, harmless and unharmable, then turns solid in open tunnel.",
+   "input": "",
+   "numbers": {},
+   "feedback": "eyes drift",
+   "needs": [
+    "enemy-tunnel-hunter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-fire-breath-row",
+   "group": "enemies",
+   "what": "An enemy stops, flashes, then breathes a short flame along its row that also reaches into earth.",
+   "input": "",
+   "numbers": {
+    "flame": "about 3 cells (memory)"
+   },
+   "feedback": "flash then flame",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-speed-up-fewer-left",
+   "group": "enemies",
+   "what": "The fewer enemies remain, the faster and bolder the rest become.",
+   "input": "",
+   "numbers": {},
+   "feedback": "faster enemies",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "last-enemy-flees",
+   "group": "enemies",
+   "what": "The last enemy stops hunting and runs to the surface and off screen, ending the round with no points for it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "enemy runs up",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "contact-kills-player",
+   "group": "damage",
+   "what": "Touching an active enemy kills the player at once.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death animation",
+   "needs": [
+    "lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "one-hit-death",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives",
+   "group": "match-rules",
+   "what": "The player has a number of tries; losing one restarts the section and losing all ends the game.",
+   "input": "",
+   "numbers": {
+    "start": "3 arcade, 5 home (summary)"
+   },
+   "feedback": "lives icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "extra-life-at-score",
+   "group": "match-rules",
+   "what": "Reaching set scores awards an extra life.",
+   "input": "",
+   "numbers": {
+    "first": "10000",
+    "then": "every 40000 (summary)"
+   },
+   "feedback": "jingle, life icon added",
+   "needs": [
+    "lives",
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "game-over",
+   "group": "match-rules",
+   "what": "When the lose condition is met play stops and a fail screen shows.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fail screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-clear",
+   "group": "match-rules",
+   "what": "A level ends with success when its goal is met.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clear jingle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-clear",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "round-count-loop",
+   "group": "progression",
+   "what": "Rounds follow one another, each harder; a counter shows the round and wraps at the end.",
+   "input": "",
+   "numbers": {
+    "rounds": "255"
+   },
+   "feedback": "round marker",
+   "needs": [
+    "level-clear"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "round-start-pockets",
+   "group": "level-pieces",
+   "what": "Each round starts with enemies in small pre-dug pockets and rocks placed in the earth.",
+   "input": "",
+   "numbers": {
+    "rocks": "about 3 to 5 (memory)"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-ramp-by-round",
+   "group": "meta",
+   "what": "Each new round raises enemy count, speed and how soon special behaviours start.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-animation-restart",
+   "group": "match-rules",
+   "what": "On death a short animation plays and the round resumes with progress kept.",
+   "input": "",
+   "numbers": {},
+   "feedback": "squash or burn animation",
+   "needs": [
+    "lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "high-score-stats",
+   "group": "scoring",
+   "what": "The best scores are kept and shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "high score table",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "high-score-stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-plays-while-moving",
+   "group": "audio-feedback",
+   "what": "A tune plays only while the player is moving and stops when standing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music stops and starts",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "attract-mode-demo",
+   "group": "ui-menus",
+   "what": "A demo of play and the score table loop while no game is running.",
+   "input": "",
+   "numbers": {},
+   "feedback": "demo play",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "insert-coin-start",
+   "group": "ui-menus",
+   "what": "A credit is added and a start button begins a game.",
+   "input": "coin, start",
+   "numbers": {},
+   "feedback": "credits count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "single-screen",
+  "side-scroller",
+  "grid-step",
+  "dig-by-walking",
+  "dig-score-per-cell",
+  "pump-harpoon-attach",
+  "projectiles",
+  "pump-pin-hold",
+  "pump-inflate-burst",
+  "pump-deflate-stun",
+  "score",
+  "score-counter",
+  "score-by-depth-layer",
+  "score-side-attack-bonus",
+  "falling-blocks",
+  "rock-fall-when-undermined",
+  "rock-multi-kill-score",
+  "bonus-item-after-events",
+  "enemy-ai",
+  "enemy-tunnel-hunter",
+  "enemy-ghost-through-walls",
+  "enemy-fire-breath-row",
+  "enemy-speed-up-fewer-left",
+  "last-enemy-flees",
+  "contact-kills-player",
+  "lives",
+  "extra-life-at-score",
+  "game-over",
+  "level-clear",
+  "round-count-loop",
+  "round-start-pockets",
+  "difficulty-ramp-by-round",
+  "death-animation-restart",
+  "high-score-stats",
+  "music-plays-while-moving",
+  "attract-mode-demo",
+  "insert-coin-start"
+ ],
+ "not_sure": [
+  "Arcade starting lives and bonus life thresholds (search summary only)",
+  "Pump reach and pumps to burst (3 cells and 4 pumps from memory)",
+  "Dig points per chunk (5 or 10)",
+  "Exact timer before enemies turn to ghosts",
+  "Whether the round restarts with dug earth kept after a death"
+ ]
+}

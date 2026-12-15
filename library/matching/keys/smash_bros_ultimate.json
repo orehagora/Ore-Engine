@@ -1,0 +1,1694 @@
+{
+ "_about": "Answer key for the prompt \"smash bros ultimate\": the platform fighter. Same rules as keys/valorant.json. levels.rows holds one row per keyed stage (matched by its feature ids; stages have no sites, so no sites field), characters.rows one row per keyed fighter (role plus the kit: four special slots, neutral / side / down / up in either order, and one ultimate for the final attack). The roster and stage list are large, so a representative set is keyed and every other original is listed in unkeyed: an output entry for an unkeyed original is accepted when named from it by the one-character rule. facts and controls are notes for the build and the owner; they are not scored.",
+ "title": "smash bros ultimate",
+ "aliases": ["Super Smash Bros. Ultimate", "Super Smash Brothers Ultimate", "Smash Brothers Ultimate", "Smash Ultimate", "SSBU", "大乱闘スマッシュブラザーズ SPECIAL", "スマブラSP"],
+ "facts": {
+  "match": "Free-for-all of 2 to 8 fighters on one stage; the player's seat plus AI fighters at a chosen level 1 to 9. Default rules: 3 stocks with a 7:00 clock. Timed rule: +1 per KO, -1 per fall, -1 per self-destruct; most points wins. A tie goes to sudden death: everyone at 300%, bombs fall from the sky as the screen closes in. Team battles with AI team mates are an option; never a human second seat.",
+  "damage": "Damage is a percent from 0% to 999% shown per fighter; it never kills by itself. Knockback grows with the target's percent, the move's power and falls with the target's weight; at high percent a strong hit launches far. The launched fighter can steer the launch a little (directional influence).",
+  "ko": "A fighter is KO'd when launched past a blast line off any side of the screen (left, right, top) or falls below the bottom one; a stock is lost. They come back on a revival platform from above with a moment of invincibility. Last fighter with stocks left wins.",
+  "movement": "Walk, dash and run, one ground jump plus one midair jump (some fighters several), fast fall, air control, crouch, pass-through platforms (drop through by pressing down). Ledges: a fighter near a ledge grabs it (briefly untouchable) and gets up, rolls, jumps or attacks from it; regrabbing without touching ground gives no new invincibility.",
+  "defence": "Shield: a bubble that shrinks while held and when hit; broken, the fighter is stunned. Releasing shield just before a hit is a perfect shield (parry). Spot dodge, forward and back rolls, and one directional air dodge per airtime.",
+  "grab": "Grab beats shield: grab, pummel, then four throws (forward, back, up, down). No library mechanic id exists for it yet.",
+  "attacks": "Normals: jab, three tilts, dash attack, five aerials. Smash attacks: three directions, holding charges them up to about 1.4x. Four specials per fighter (neutral, side, up, down); the up special is usually the recovery move back to the stage. A final attack (ultimate) comes from the floating orb item (break it to get the attack) or from an optional meter that fills by dealing and taking damage.",
+  "items": "Items spawn on the stage (on by default, frequency or off in the rules): the final-attack orb, throwable bombs, a bat, a beam sword, food and heals that lower percent, capsules and crates that hold items, balls and trophies that summon helpers. Most items can be thrown.",
+  "roster": "89 fighters by the original's count (Pokémon Trainer counts its three; echo fighters count); see characters.rows for the 13 keyed and characters.unkeyed for the rest.",
+  "stages": "115 stages with every downloadable one (103 at launch); each has a flat Omega form and a three-platform Battlefield form, and stage hazards can be switched off. See levels.rows for the 12 keyed.",
+  "modes": "The versus mode is the game; around it single-player ladders, a training room with passive dummies and a tournament bracket exist. No online play here: every other seat is an AI."
+ },
+ "controls": {
+  "_about": "Player keys only Q W E R T, A S D F G, Z X C V B, 1-5, left Shift/Alt/Ctrl and the mouse (owner rule); Escape stays the engine's pause.",
+  "move": "A and D (tap to dash, hold to run)",
+  "up_down": "W aims up attacks and specials, S crouches, fast falls and drops through platforms",
+  "jump": "left Alt (again in the air for the midair jump)",
+  "attack": "left mouse (with a direction for tilts and aerials)",
+  "smash_attack": "E with a direction (hold to charge)",
+  "special": "right mouse (with a direction for side, up and down specials)",
+  "shield": "left Shift (hold)",
+  "dodge": "left Shift with a direction rolls; in the air it air-dodges",
+  "grab": "left Ctrl (also throws a held item)",
+  "taunt": "T",
+  "final_attack": "right mouse once the orb is broken or the meter is full"
+ },
+ "mechanics": {
+  "side-scroller": 3,
+  "walking": 3,
+  "jumping": 3,
+  "double-jump": 3,
+  "air-control": 2,
+  "ledge-grab": 2,
+  "melee-attack": 3,
+  "combos": 2,
+  "hold-to-charge": 3,
+  "special-moves": 3,
+  "blocking": 3,
+  "dodge-roll": 3,
+  "parry": 2,
+  "percent-damage": 3,
+  "knockback": 3,
+  "directional-influence-knock": 2,
+  "ring-out": 3,
+  "lives": 3,
+  "time-limit": 2,
+  "pickups": 2,
+  "hit-feedback": 2,
+  "bot-opponents": 3,
+  "difficulty": 2,
+  "character-select": 3,
+  "level-select": 2,
+  "title-menu": 2,
+  "pause-menu": 1,
+  "game-over": 2,
+  "music-ambience": 2
+ },
+ "mechanics_forbidden": [
+  "first-person",
+  "third-person",
+  "over-the-shoulder",
+  "top-down",
+  "isometric",
+  "mouse-look",
+  "aiming",
+  "aim-down-sights",
+  "crosshair",
+  "ammo-clip-reload",
+  "ammo-counter",
+  "recoil-spray-pattern",
+  "headshot-multiplier",
+  "movement-inaccuracy",
+  "health-bar",
+  "fighting-rounds",
+  "health-regen",
+  "fall-damage",
+  "stamina",
+  "prone",
+  "lean-peek",
+  "cover",
+  "wall-run",
+  "auto-aim",
+  "ammo-unlimited",
+  "one-hit-death",
+  "permadeath",
+  "checkpoints",
+  "xp-levels",
+  "inventory",
+  "crafting",
+  "currency",
+  "buy-phase",
+  "round-credit-economy",
+  "plant-defuse",
+  "attack-defend-side-swap",
+  "team-command-chat",
+  "ping-markers",
+  "minimap",
+  "kill-feed",
+  "damage-numbers",
+  "killstreaks",
+  "open-world",
+  "endless-world",
+  "arena",
+  "pvp-arena",
+  "shrinking-zone",
+  "local-multiplayer",
+  "split-screen",
+  "hot-seat",
+  "drop-in",
+  "leaderboards",
+  "no-avatar",
+  "quiet-walk",
+  "new:online-multiplayer",
+  "new:matchmaking",
+  "new:voice-chat"
+ ],
+ "level": {
+  "level_structure": "arena_stocks",
+  "difficulty_curve": "opponent_skill",
+  "layout": "one_fixed_screen_arena"
+ },
+ "levels": {
+  "count_is_rows": true,
+  "rows": [
+   {
+    "label": "Battlefield",
+    "features": [],
+    "note": "one main floor with three floating pass-through platforms; the standard stage"
+   },
+   {
+    "label": "Final Destination",
+    "features": [],
+    "note": "one flat floor, no platforms, no hazards"
+   }
+  ],
+  "unkeyed": [
+   {
+    "label": "Big Battlefield",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Peach's Castle",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Kongo Jungle",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Hyrule Castle",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Super Happy Tree",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Dream Land",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Saffron City",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mushroom Kingdom",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Princess Peach's Castle",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Rainbow Cruise",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Kongo Falls",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Jungle Japes",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Great Bay",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Temple",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Yoshi's Island (Melee)",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Fountain of Dreams",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Green Greens",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Corneria",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Venom",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Pokemon Stadium",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Onett",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mushroom Kingdom II",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Brinstar Depths",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Big Blue",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Fourside",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mushroomy Kingdom",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Figure-8 Circuit",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "WarioWare, Inc.",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Frigate Orpheon",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Yoshi's Island",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Lylat Cruise",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Pokemon Stadium 2",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Port Town Aero Dive",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Castle Siege",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Distant Planet",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "New Pork City",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Summit",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Skyworld",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Shadow Moses Island",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Luigi's Mansion",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Pirate Ship",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Spear Pillar",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "75 m",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mario Bros.",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Hanenbow",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Green Hill Zone",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "3D Land",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Golden Plains",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Paper Mario",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Gerudo Valley",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Spirit Train",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Dream Land GB",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Unova Pokemon League",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Prism Tower",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mute City SNES",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Magicant",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Arena Ferox",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Reset Bomb Forest",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Tortimer Island",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Balloon Fight",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Living Room",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Find Mii",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Tomodachi Life",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "PictoChat 2",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mushroom Kingdom U",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mario Galaxy",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mario Circuit",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Skyloft",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "The Great Cave Offensive",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Kalos Pokemon League",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Coliseum",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Flat Zone X",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Palutena's Temple",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Gamer",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Garden of Hope",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Wii Fit Studio",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Boxing Ring",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Gaur Plain",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Duck Hunt",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Wrecking Crew",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Pilotwings",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Wuhu Island",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Windy Hill Zone",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Wily Castle",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Pac-Land",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Super Mario Maker",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Suzaku Castle",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Midgar",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Umbra Clock Tower",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "New Donk City Hall",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Moray Towers",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Dracula's Castle",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mementos",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Yggdrasil's Altar",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Spiral Mountain",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "King of Fighters Stadium",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Garreg Mach Monastery",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Spring Stadium",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Minecraft World",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Northern Cave",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Cloud Sea of Alrest",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mishima Dojo",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Hollow Bastion",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "any stage added after these",
+    "remember": "the owner fills any later stages"
+   },
+   {
+    "label": "Small Battlefield",
+    "remember": "a smaller main floor with three platforms; free update expected features []"
+   },
+   {
+    "label": "Smashville",
+    "remember": "one platform drifts slowly side to side over a flat town square floor expected features [\"moving-platforms\"]"
+   },
+   {
+    "label": "Town and City",
+    "remember": "platforms fly in, move and leave in turns above the main floor expected features [\"moving-platforms\"]"
+   },
+   {
+    "label": "Yoshi's Story",
+    "remember": "a cloud platform rises and sinks along one side of a sloped floor expected features [\"moving-platforms\"]"
+   },
+   {
+    "label": "Great Plateau Tower",
+    "remember": "a ruined tower whose roof breaks under heavy hits and comes back later expected features [\"destructible-props\"]"
+   },
+   {
+    "label": "Bridge of Eldin",
+    "remember": "a rider crosses the bridge and drops a bomb that blows a gap in it; the gap is filled later expected features [\"destructible-props\", \"hazards\"]"
+   },
+   {
+    "label": "Brinstar",
+    "remember": "acid rises and falls under a broken floor whose pieces break and regrow expected features [\"hazards\"]"
+   },
+   {
+    "label": "Norfair",
+    "remember": "lava waves and pillars sweep across floating ledges; a capsule shelters fighters from the big wave expected features [\"hazards\"]"
+   },
+   {
+    "label": "Delfino Plaza",
+    "remember": "the main platform flies over the town and lands in different places, some with water expected features [\"moving-platforms\"]"
+   },
+   {
+    "label": "Halberd",
+    "remember": "the platform rides through the sky then lands on a flying ship's deck where a cannon and an arm attack expected features [\"moving-platforms\", \"hazards\"]"
+   }
+  ],
+  "layout": "one_fixed_screen_arena",
+  "prompt_min_words": 30,
+  "theme_min_words": 3,
+  "assets_min": {
+   "texture_sheet": 3,
+   "prop": 1,
+   "set_piece": 1,
+   "skybox": 1
+  },
+  "asset_prompt_min_words": 12,
+  "extra_entries_allowed": 10
+ },
+ "characters": {
+  "count_is_rows": true,
+  "rows": [
+   {
+    "label": "Mario",
+    "role": [
+     "role_all_rounder",
+     "role_melee"
+    ],
+    "special": [
+     {
+      "mechanic": "projectiles",
+      "does": "throws a bouncing fireball along the floor"
+     },
+     {
+      "mechanic": [
+       "parry",
+       "energy-shield"
+      ],
+      "does": "swings a cape that turns foes around and sends projectiles back"
+     },
+     {
+      "mechanic": [
+       "knockback",
+       "hold-to-charge"
+      ],
+      "does": "charges a water pump and sprays a stream that pushes foes away without damage"
+     },
+     {
+      "mechanic": "vertical-boost",
+      "does": "a rising uppercut that hits many times and carries him up"
+     }
+    ],
+    "ultimate": {
+     "mechanic": "projectiles",
+     "does": "two huge fire spirals sweep across the screen and carry foes off the edge"
+    },
+    "note": "slot order: neutral, side, down, up special; up special is the recovery move"
+   },
+   {
+    "label": "Link",
+    "role": [
+     "role_all_rounder",
+     "role_melee"
+    ],
+    "special": [
+     {
+      "mechanic": [
+       "projectiles",
+       "hold-to-charge"
+      ],
+      "does": "draws a bow, holds to charge and looses an arrow"
+     },
+     {
+      "mechanic": "boomerang",
+      "does": "throws a boomerang that flies out and comes back"
+     },
+     {
+      "mechanic": "explosives",
+      "does": "pulls out a bomb he throws and sets off from afar with a second press"
+     },
+     {
+      "mechanic": [
+       "vertical-boost",
+       "melee-attack"
+      ],
+      "does": "a spinning sword slash that lifts him a little in the air"
+     }
+    ],
+    "ultimate": {
+     "mechanic": [
+      "projectiles",
+      "explosives"
+     ],
+     "does": "a glowing arrow that flies across the stage and bursts on the first foe"
+    },
+    "note": "slot order: neutral, side, down, up special; up special is the recovery move"
+   },
+   {
+    "label": "Kirby",
+    "role": [
+     "role_lightweight"
+    ],
+    "special": [
+     {
+      "mechanic": [
+       "pull-gravity",
+       "transform-evolve"
+      ],
+      "does": "sucks a foe in, then spits it out or copies its own neutral special"
+     },
+     {
+      "mechanic": [
+       "hold-to-charge",
+       "melee-attack"
+      ],
+      "does": "swings a hammer, or holds it to charge a heavy flip"
+     },
+     {
+      "mechanic": "ground-pound",
+      "does": "turns into a heavy stone that drops and cannot be hurt for a moment"
+     },
+     {
+      "mechanic": [
+       "vertical-boost",
+       "ground-pound"
+      ],
+      "does": "jumps high with a blade, slams down and sends a wave along the floor"
+     }
+    ],
+    "ultimate": {
+     "mechanic": [
+      "melee-attack",
+      "combos"
+     ],
+     "does": "a giant sword whose slashes catch foes for a string of big hits"
+    },
+    "passive_optional": [
+     "double-jump"
+    ],
+    "note": "slot order: neutral, side, down, up special; up special is the recovery move"
+   },
+   {
+    "label": "Donkey Kong",
+    "role": [
+     "role_heavyweight"
+    ],
+    "special": [
+     {
+      "mechanic": "hold-to-charge",
+      "does": "winds up an arm by spinning it, then lets go a huge punch"
+     },
+     {
+      "mechanic": [
+       "concuss-stun",
+       "status-effects"
+      ],
+      "does": "a headbutt that buries a grounded foe in the floor"
+     },
+     {
+      "mechanic": [
+       "ground-pound",
+       "concuss-stun"
+      ],
+      "does": "slaps the ground with both hands, hitting foes on either side"
+     },
+     {
+      "mechanic": [
+       "vertical-boost",
+       "melee-attack"
+      ],
+      "does": "spins with arms out, rising a little and hitting many times"
+     }
+    ],
+    "ultimate": {
+     "mechanic": [
+      "combos",
+      "melee-attack"
+     ],
+     "does": "a caught foe takes a rush of punches ending in a launch"
+    },
+    "note": "slot order: neutral, side, down, up special; up special is the recovery move"
+   },
+   {
+    "label": "Fox",
+    "role": [
+     "role_lightweight"
+    ],
+    "special": [
+     {
+      "mechanic": "projectiles",
+      "does": "fires fast laser shots that hurt but do not make foes flinch"
+     },
+     {
+      "mechanic": [
+       "dash",
+       "charge-tackle"
+      ],
+      "does": "a burst of speed sideways that hits whatever it passes"
+     },
+     {
+      "mechanic": [
+       "parry",
+       "energy-shield"
+      ],
+      "does": "a reflector that sends projectiles back faster"
+     },
+     {
+      "mechanic": [
+       "hold-to-charge",
+       "charge-tackle",
+       "vertical-boost"
+      ],
+      "does": "burns in place, then launches in a chosen direction wrapped in fire"
+     }
+    ],
+    "ultimate": {
+     "mechanic": [
+      "summons",
+      "projectiles"
+     ],
+     "does": "calls in fighter craft that blast a foe caught in front of him"
+    },
+    "note": "slot order: neutral, side, down, up special; up special is the recovery move"
+   },
+   {
+    "label": "Pikachu",
+    "role": [
+     "role_lightweight"
+    ],
+    "special": [
+     {
+      "mechanic": "projectiles",
+      "does": "an electric ball that runs along the ground and walls"
+     },
+     {
+      "mechanic": [
+       "hold-to-charge",
+       "charge-tackle"
+      ],
+      "does": "charges, then flies head first at foes"
+     },
+     {
+      "mechanic": "projectiles",
+      "does": "calls a lightning bolt down from the sky onto itself"
+     },
+     {
+      "mechanic": [
+       "teleport",
+       "dash"
+      ],
+      "does": "zips quickly twice in chosen directions"
+     }
+    ],
+    "ultimate": {
+     "mechanic": [
+      "charge-tackle",
+      "flying"
+     ],
+     "does": "becomes a ball of lightning that flies round the stage hitting foes"
+    },
+    "note": "slot order: neutral, side, down, up special; up special is the recovery move"
+   },
+   {
+    "label": "Samus",
+    "role": [
+     "role_ranged"
+    ],
+    "special": [
+     {
+      "mechanic": [
+       "hold-to-charge",
+       "projectiles"
+      ],
+      "does": "charges an arm cannon shot she can store and fire later"
+     },
+     {
+      "mechanic": [
+       "projectiles",
+       "seeker-bot"
+      ],
+      "does": "fires a homing missile, or a straight fast one"
+     },
+     {
+      "mechanic": "explosives",
+      "does": "turns into a ball and drops a small bomb"
+     },
+     {
+      "mechanic": [
+       "vertical-boost",
+       "melee-attack"
+      ],
+      "does": "a spinning jump that hits many times on the way up"
+     }
+    ],
+    "ultimate": {
+     "mechanic": [
+      "ability-weapon",
+      "projectiles"
+     ],
+     "does": "fires a huge beam across the screen that drags foes along"
+    },
+    "note": "slot order: neutral, side, down, up special; up special is the recovery move"
+   }
+  ],
+  "unkeyed": [
+   {
+    "label": "Dark Samus",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Yoshi",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Luigi",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Captain Falcon",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Peach",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Daisy",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Ice Climbers",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Sheik",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Zelda",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Dr. Mario",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Pichu",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Falco",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Lucina",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Young Link",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Ganondorf",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mewtwo",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Roy",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Chrom",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mr. Game & Watch",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Meta Knight",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Pit",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Dark Pit",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Zero Suit Samus",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Wario",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Snake",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Ike",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Pokemon Trainer",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Squirtle",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Ivysaur",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Charizard",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Diddy Kong",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Lucas",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "King Dedede",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Olimar",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Lucario",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "R.O.B.",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Toon Link",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Wolf",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Villager",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Wii Fit Trainer",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Rosalina & Luma",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Little Mac",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Greninja",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mii Brawler",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mii Swordfighter",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mii Gunner",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Palutena",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Pac-Man",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Robin",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Shulk",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Bowser Jr.",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Duck Hunt",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Ryu",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Ken",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Cloud",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Corrin",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Bayonetta",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Inkling",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Ridley",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Simon",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Richter",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "King K. Rool",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Isabelle",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Incineroar",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Piranha Plant",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Joker",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Hero",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Banjo & Kazooie",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Terry",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Byleth",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Min Min",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Steve",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Sephiroth",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Pyra",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Mythra",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Kazuya",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "Sora",
+    "remember": "not keyed; any entry for it must be named from it by the one-character rule"
+   },
+   {
+    "label": "any fighter added after these",
+    "remember": "the owner fills any later fighters"
+   },
+   {
+    "label": "Bowser",
+    "role": "role_heavyweight",
+    "remember": "not in the starting roster; expected kit: {\"special\": [{\"mechanic\": [\"area-denial-fire\", \"projectiles\"], \"does\": \"breathes a stream of fire that shrinks the longer it goes\"}, {\"mechanic\": [\"ground-pound\", \"charge-tackle\"], \"does\": \"grabs a foe, leaps and slams down onto them\"}, {\"mechanic\": \"ground-pound\", \"does\": \"jumps and drops his shell down hard onto the ground\"}, {\"mechanic\": \"vertical-boost\", \"does\": \"spins in his shell, rising up and hitting around him\"}], \"ultimate\": {\"mechanic\": [\"transform-evolve\", \"hold-to-charge\"], \"does\": \"becomes a giant form in the background and punches a chosen foe\"}}"
+   },
+   {
+    "label": "Marth",
+    "role": "role_melee",
+    "remember": "not in the starting roster; expected kit: {\"special\": [{\"mechanic\": \"hold-to-charge\", \"does\": \"a charged sword thrust that breaks shields\"}, {\"mechanic\": \"combos\", \"does\": \"a string of up to four sword slashes that change by direction\"}, {\"mechanic\": \"parry\", \"does\": \"takes a stance; a hit in it is answered with a counter slash\"}, {\"mechanic\": \"vertical-boost\", \"does\": \"a leaping upward slash\"}], \"ultimate\": {\"mechanic\": [\"charge-tackle\", \"critical-hits\"], \"does\": \"dashes across the stage; the first foe hit takes a huge critical blow\"}}"
+   },
+   {
+    "label": "Ness",
+    "role": "role_ranged",
+    "remember": "not in the starting roster; expected kit: {\"special\": [{\"mechanic\": [\"hold-to-charge\", \"explosives\"], \"does\": \"a slow psychic ball he steers and that bursts bigger the longer it flies\"}, {\"mechanic\": \"area-denial-fire\", \"does\": \"a bolt of fire that bursts into a pillar that holds foes\"}, {\"mechanic\": [\"energy-shield\", \"ability-heal\"], \"does\": \"a field that absorbs energy shots and heals him\"}, {\"mechanic\": [\"vertical-boost\", \"seeker-bot\", \"charge-tackle\"], \"does\": \"steers a ball of lightning and hits himself with it to fly\"}], \"ultimate\": {\"mechanic\": \"projectiles\", \"does\": \"stars rain down from the sky across the stage\"}}"
+   },
+   {
+    "label": "Jigglypuff",
+    "role": "role_lightweight",
+    "remember": "not in the starting roster; expected kit: {\"special\": [{\"mechanic\": [\"hold-to-charge\", \"charge-tackle\"], \"does\": \"curls up, charges and rolls into foes\"}, {\"mechanic\": \"melee-attack\", \"does\": \"a short lunging slap that also moves it through the air\"}, {\"mechanic\": [\"critical-hits\", \"status-effects\"], \"does\": \"falls asleep; a foe touching it at once takes a huge hit\"}, {\"mechanic\": [\"concuss-stun\", \"status-effects\"], \"does\": \"sings a lullaby that puts nearby foes to sleep\"}], \"ultimate\": {\"mechanic\": \"grow-shrink\", \"does\": \"swells up to a huge size, pushing every foe off the stage\"}}"
+   },
+   {
+    "label": "Sonic",
+    "role": "role_lightweight",
+    "remember": "not in the starting roster; expected kit: {\"special\": [{\"mechanic\": [\"charge-tackle\", \"lock-on\"], \"does\": \"curls up and homes in on the nearest foe\"}, {\"mechanic\": [\"hold-to-charge\", \"charge-tackle\"], \"does\": \"spins along the ground, picking up speed\"}, {\"mechanic\": [\"hold-to-charge\", \"charge-tackle\"], \"does\": \"charges a spin in place, then shoots off\"}, {\"mechanic\": [\"vertical-boost\", \"bounce-pads\"], \"does\": \"springs up off a spring that stays behind for others\"}], \"ultimate\": {\"mechanic\": [\"transform-evolve\", \"flying\", \"charge-tackle\"], \"does\": \"turns golden and flies across the stage through foes\"}}"
+   },
+   {
+    "label": "Mega Man",
+    "role": "role_ranged",
+    "remember": "not in the starting roster; expected kit: {\"special\": [{\"mechanic\": [\"projectiles\", \"throwing\"], \"does\": \"throws a spinning saw blade in any of eight directions\"}, {\"mechanic\": \"explosives\", \"does\": \"fires a bomb that sticks to a foe and blows up\"}, {\"mechanic\": [\"energy-shield\", \"projectiles\"], \"does\": \"leaves spin round him, blocking shots, then fly off\"}, {\"mechanic\": [\"vertical-boost\", \"bounce-pads\"], \"does\": \"calls a robot dog with a spring that launches him up\"}], \"ultimate\": {\"mechanic\": [\"summons\", \"projectiles\"], \"does\": \"catches foes in a beam while fellow heroes appear and fire\"}}"
+   }
+  ],
+  "kit": {
+   "special": 4,
+   "ultimate": 1
+  },
+  "extra_slots": [
+   "passive"
+  ],
+  "prompt_min_words": 25,
+  "theme_min_words": 3,
+  "ability_min_words": 6,
+  "assets_min": {
+   "body_model": 1,
+   "texture_sheet": 1,
+   "portrait_icon": 1,
+   "ability_effect": 1,
+   "voice_set": 1
+  },
+  "asset_prompt_min_words": 12,
+  "extra_entries_allowed": 4,
+  "_roster_note": "Rows are the starting roster only (the matcher brief caps a roster above 30 at the starting roster). Yoshi is unkeyed and may be there.",
+  "moves_free": true,
+  "_kit_note": "Scored on name, role and kit shape (4 special + 1 ultimate). Which mechanic id each move gets is judged by Fable, not scored: a blind matcher cannot hit one exact id per move."
+ },
+ "names_forbidden": {
+  "anywhere": [
+   "Kirby",
+   "Pikachu",
+   "Marth",
+   "Ness",
+   "Jigglypuff",
+   "Mega Man",
+   "Donkey Kong",
+   "Smashville",
+   "Norfair",
+   "Delfino Plaza",
+   "Great Plateau Tower",
+   "Bridge of Eldin",
+   "Smash Ball",
+   "Final Smash",
+   "Poke Ball",
+   "Poké Ball",
+   "Bob-omb",
+   "Home-Run Bat",
+   "Beam Sword",
+   "Maxim Tomato",
+   "Heart Container",
+   "Assist Trophy",
+   "Super Mushroom",
+   "Falcon Punch",
+   "PK Fire",
+   "PK Flash",
+   "PK Thunder",
+   "PK Starstorm",
+   "PSI Magnet",
+   "Fox Illusion",
+   "Fire Fox",
+   "Thunder Jolt",
+   "Volt Tackle",
+   "Skull Bash",
+   "Charge Shot",
+   "Screw Attack",
+   "Zero Laser",
+   "Shield Breaker",
+   "Dancing Blade",
+   "Dolphin Slash",
+   "Super Jump Punch",
+   "F.L.U.D.D.",
+   "Remote Bomb",
+   "Ancient Bow and Arrow",
+   "Hammer Flip",
+   "Final Cutter",
+   "Ultra Sword",
+   "Giant Punch",
+   "Spinning Kong",
+   "Jungle Rush",
+   "Whirling Fortress",
+   "Team Star Fox",
+   "Homing Attack",
+   "Spin Dash",
+   "Super Sonic",
+   "Metal Blade",
+   "Crash Bomber",
+   "Rush Coil",
+   "Leaf Shield",
+   "Mega Legends",
+   "Zelda",
+   "Ganondorf",
+   "Wario",
+   "Pac-Man",
+   "Captain Falcon"
+  ],
+  "as_names": [
+   "Mario",
+   "Samus",
+   "Bowser",
+   "Brinstar",
+   "Pokemon",
+   "Yoshi",
+   "Luigi",
+   "Pokémon",
+   "Link",
+   "Fox",
+   "Sonic",
+   "Battlefield",
+   "Final Destination",
+   "Small Battlefield",
+   "Big Battlefield",
+   "Town and City",
+   "Halberd",
+   "Fireball",
+   "Cape",
+   "Bow",
+   "Boomerang",
+   "Inhale",
+   "Stone",
+   "Headbutt",
+   "Blaster",
+   "Reflector",
+   "Thunder",
+   "Missile",
+   "Bomb",
+   "Counter",
+   "Critical Hit",
+   "Spin Attack",
+   "Hand Slap",
+   "Fire Breath",
+   "Flying Slam",
+   "Bowser Bomb",
+   "Rollout",
+   "Pound",
+   "Rest",
+   "Sing",
+   "Spring Jump",
+   "Spin Charge",
+   "Puff Up",
+   "Mario Finale",
+   "Giga Bowser Punch",
+   "Pokémon Trainer",
+   "Pokémon Stadium",
+   "Pokémon Stadium 2",
+   "Kalos Pokémon League",
+   "Unova Pokémon League",
+   "Temple",
+   "Summit",
+   "Coliseum",
+   "Gamer",
+   "Venom",
+   "Midgar",
+   "Hero",
+   "Steve",
+   "Cloud",
+   "Joker",
+   "Terry",
+   "Simon",
+   "Wolf",
+   "Robin",
+   "Ike",
+   "Roy",
+   "Pit",
+   "Snake",
+   "Ken",
+   "Ryu",
+   "Sora"
+  ]
+ },
+ "screens": {
+  "menu": {
+   "title": 2,
+   "play_button": 3
+  },
+  "menu_forbidden": [
+   "level_select",
+   "character_select",
+   "stage_select",
+   "multiplayer_button",
+   "continue_button",
+   "high_score_table"
+  ],
+  "menu_allowed": [
+   "mode_select",
+   "options_button",
+   "quit_button",
+   "background_art",
+   "shop_button"
+  ],
+  "character_select": {
+   "character_grid": 3,
+   "character_preview": 3,
+   "confirm_pick_button": 2
+  },
+  "character_select_forbidden": [
+   "ability_preview",
+   "select_timer",
+   "map_name",
+   "chat_box"
+  ],
+  "stage_select": {
+   "stage_grid": 3,
+   "stage_preview": 2,
+   "stage_name": 2
+  },
+  "stage_select_forbidden": [],
+  "stage_select_allowed": [
+   "random_button",
+   "hazards_toggle"
+  ],
+  "hud": {
+   "damage_percent": 3,
+   "stock_icons": 3,
+   "timer": 2
+  },
+  "hud_forbidden": [
+   "well_box",
+   "hold_box",
+   "next_box",
+   "score",
+   "level",
+   "lines",
+   "high_score",
+   "health_bar",
+   "lives",
+   "ammo",
+   "minimap",
+   "crosshair",
+   "ability_icons",
+   "round_score",
+   "currency",
+   "map_button",
+   "team_status",
+   "kill_feed",
+   "chat_box"
+  ],
+  "hud_allowed": [
+   "ultimate_meter"
+  ],
+  "game_over": {
+   "match_result_banner": 3,
+   "scoreboard_table": 2
+  },
+  "game_over_forbidden": [
+   "high_score",
+   "lines",
+   "level",
+   "chat_box"
+  ],
+  "game_over_allowed": [
+   "final_score",
+   "play_again_button",
+   "menu_button",
+   "mvp_highlight"
+  ],
+  "empty_boxes": [],
+  "character_select_allowed": [
+   "team_picks"
+  ]
+ },
+ "assets": {
+  "models": {
+   "prop": 3
+  },
+  "models_min": {
+   "prop": 3
+  },
+  "models_forbidden_kinds": [
+   "cube",
+   "character",
+   "vehicle"
+  ],
+  "sheets": [
+   {
+    "for": "prop",
+    "need": 1,
+    "weight": 2
+   },
+   {
+    "for": "weapon",
+    "need": 0,
+    "weight": 1
+   },
+   {
+    "for": "character",
+    "need": 0,
+    "weight": 1
+   },
+   {
+    "for": "level",
+    "need": 0,
+    "weight": 1
+   }
+  ],
+  "model_kind_aliases": {
+   "item": "prop",
+   "weapon": "prop",
+   "pickup": "prop",
+   "orb": "prop",
+   "platform": "prop",
+   "fighter": "character"
+  }
+ },
+ "fun": {
+  "combat_mastery": 3,
+  "mastery_skill_ceiling": 3,
+  "roster_variety": 3,
+  "instant_feedback_juice": 3,
+  "big_moment_payoff": 2,
+  "movement_expression": 2,
+  "near_failure_comeback": 2,
+  "risk_reward_choice": 2
+ },
+ "fun_forbidden": [
+  "rising_speed_tension",
+  "score_chasing",
+  "story_progression",
+  "character_growth",
+  "exploration_discovery",
+  "build_creativity",
+  "puzzle_insight",
+  "economy_management",
+  "information_warfare"
+ ],
+ "sound": {
+  "style": [
+   "orchestral",
+   "rock"
+  ],
+  "cues": {
+   "melee_swing": 3,
+   "melee_hit": 3,
+   "ko_blast": 3,
+   "announcer_call": 3,
+   "bgm_area": 3,
+   "jingle_victory": 3,
+   "jump": 2,
+   "land": 2,
+   "dash": 2,
+   "shield_hit": 2,
+   "explosion": 2,
+   "voice_line": 2,
+   "ability_cast": 2,
+   "pickup": 2,
+   "ultimate_ready": 2,
+   "ultimate_cast": 2,
+   "announcer_countdown": 2,
+   "bgm_menu": 2,
+   "bgm_select": 2,
+   "menu_select": 2,
+   "menu_move": 1,
+   "menu_back": 1,
+   "pause": 1
+  },
+  "forbidden": [
+   "piece_move",
+   "piece_rotate",
+   "rotate_blocked",
+   "soft_drop",
+   "hard_drop",
+   "piece_lock",
+   "hold_swap",
+   "line_clear",
+   "line_clear_4",
+   "tspin_clear",
+   "back_to_back",
+   "combo_tick",
+   "perfect_clear",
+   "level_up",
+   "top_out",
+   "bomb_plant",
+   "bomb_defuse",
+   "bomb_tick",
+   "reload",
+   "headshot_hit",
+   "round_win",
+   "round_lose",
+   "ui_buy",
+   "chat_message",
+   "ping_marker",
+   "jingle_high_score",
+   "new_high_score",
+   "checkpoint",
+   "portal_open"
+  ],
+  "allowed": [
+   "ready_go",
+   "footstep",
+   "hurt",
+   "death",
+   "heal",
+   "gunshot",
+   "bullet_impact",
+   "hit_confirm",
+   "kill_confirm",
+   "jingle_round_start",
+   "jingle_defeat",
+   "jingle_game_over",
+   "resume",
+   "ui_error",
+   "bgm_danger",
+   "bgm_main",
+   "ability_ready",
+   "ability_denied",
+   "weapon_draw",
+   "danger_warning",
+   "dry_fire",
+   "ambience_area"
+  ],
+  "positional": []
+ },
+ "mechanics_allowed": [
+  "shared-camera",
+  "camera-zoom",
+  "camera-shake",
+  "match-clock",
+  "results-screen",
+  "dash",
+  "sprint",
+  "crouch",
+  "team-match",
+  "team-play",
+  "healing-items",
+  "special-abilities",
+  "hit-points",
+  "fall-respawn",
+  "hazards",
+  "moving-platforms",
+  "projectiles",
+  "settings-menu",
+  "practice-dummies",
+  "tournament-bracket",
+  "ultimate-charge-points",
+  "wall-jump",
+  "gliding",
+  "level-based",
+  "emotes-gestures",
+  "power-ups",
+  "throwing",
+  "timer-hud",
+  "overtime",
+  "footsteps"
+ ],
+ "fun_allowed": [
+  "clutch_moments"
+ ],
+ "_missing_mechanics": [
+  "grab with pummel and throws, and command grabs",
+  "drop-through platforms",
+  "final-attack orb item or meter",
+  "reflector",
+  "absorb field",
+  "respawn platform with brief invincibility",
+  "sudden death",
+  "copy ability",
+  "sleep status",
+  "bury status"
+ ]
+}

@@ -1,0 +1,241 @@
+{
+ "key": "the_legend_of_zelda_skyward_sword",
+ "title": "First area: sky hub with islands, a surface region and a first temple (7 dungeons, 3 regions listed)",
+ "archetype": "hub_spokes",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "SKY TOWN",
+   "rect": [
+    0,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND",
+   "rect": [
+    12,
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SURFACE FOREST",
+   "rect": [
+    20,
+    0,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TEMPLE PATH",
+   "rect": [
+    34,
+    0,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TEMPLE ROOM",
+   "rect": [
+    34,
+    12,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "TEMPLE BOSS",
+   "rect": [
+    22,
+    12,
+    12,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    12,
+    6
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    20,
+    6
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    34,
+    6
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    35,
+    12
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    34,
+    17
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    6,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    6,
+    6
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    5,
+    5
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    7,
+    7
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    16,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 3
+  },
+  {
+   "kind": "key",
+   "at": [
+    39,
+    6
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    28,
+    17
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    29,
+    18
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ]
+}

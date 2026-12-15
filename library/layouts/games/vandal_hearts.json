@@ -1,0 +1,84 @@
+{
+ "key": "vandal_hearts",
+ "title": "First battle: rectangular grid of about 12 by 12 cells with 2-4 height levels, cover, deployment box one side (30 stages plus 6 trials)",
+ "archetype": "grid_battle",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "BATTLE GRID",
+   "rect": [
+    0,
+    0,
+    24,
+    24
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "DEPLOYMENT BOX",
+   "rect": [
+    24,
+    0,
+    6,
+    24
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    24,
+    12
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    12,
+    12
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    28,
+    13
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r0",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 8
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1"
+ ]
+}

@@ -1,0 +1,1603 @@
+{
+ "key": "tom_clancy_s_rainbow_six_siege",
+ "world": "tactical arena",
+ "camera": [
+  "first person"
+ ],
+ "unit": "map",
+ "atoms": [
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "The player sees from the eyes with the gun at the bottom of the view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "The mouse or right stick turns the view.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lean-peek",
+   "group": "camera",
+   "what": "The player leans left or right to peek round a corner without moving the feet.",
+   "input": "press lean left or right",
+   "numbers": {
+    "angle": "unknown"
+   },
+   "feedback": "view tilts",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spectator-camera",
+   "group": "camera",
+   "what": "A dead player watches teammates' views, drones and cameras until the round ends.",
+   "input": "cycle",
+   "numbers": {},
+   "feedback": "spectate overlay",
+   "needs": [
+    "one-life-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "spectator-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drone-camera-control",
+   "group": "camera",
+   "what": "The player steers a small wheeled scout drone from its own camera view.",
+   "input": "move and look",
+   "numbers": {},
+   "feedback": "drone view with static",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "Players walk, sprint and crouch; slower is quieter.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sprint",
+   "group": "movement",
+   "what": "Sprinting is fast and loud and lowers the gun.",
+   "input": "hold sprint",
+   "numbers": {},
+   "feedback": "gun lowered",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "crouch",
+   "group": "movement",
+   "what": "Crouching lowers the body and quiets steps.",
+   "input": "press crouch",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "crouch",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "prone",
+   "group": "movement",
+   "what": "Lying flat is the lowest and slowest stance.",
+   "input": "hold crouch",
+   "numbers": {},
+   "feedback": "flat view",
+   "needs": [
+    "crouch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "footstep-sounds",
+   "group": "audio-feedback",
+   "what": "Footsteps are heard through walls and floors with direction.",
+   "input": "",
+   "numbers": {},
+   "feedback": "positional steps",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "vault-mantle",
+   "group": "movement",
+   "what": "Players climb through windows and over low cover.",
+   "input": "press at edge",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "rappel-wall",
+   "group": "movement",
+   "what": "From a roof anchor the player hangs and moves down or across an outside wall, can hang upside down and shoot into rooms.",
+   "input": "press at anchor",
+   "numbers": {},
+   "feedback": "rope",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rappel-window-breach",
+   "group": "movement",
+   "what": "From a rappel the player kicks through a window into the room.",
+   "input": "press at window",
+   "numbers": {},
+   "feedback": "glass breaks",
+   "needs": [
+    "rappel-wall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "doors-open-close",
+   "group": "level-pieces",
+   "what": "Doors and hatches open and close.",
+   "input": "press use",
+   "numbers": {},
+   "feedback": "door swing",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "shooting",
+   "group": "combat-ranged",
+   "what": "Guns fire fast hitscan shots.",
+   "input": "press fire",
+   "numbers": {},
+   "feedback": "muzzle flash, hit marker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aim-down-sights",
+   "group": "combat-ranged",
+   "what": "Aiming through the sight tightens accuracy and slows movement.",
+   "input": "hold aim",
+   "numbers": {},
+   "feedback": "sight view",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "aim-down-sights",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "recoil-climb",
+   "group": "combat-ranged",
+   "what": "Each gun kicks upward in a set pattern while firing.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "view climbs",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-magazine-reload",
+   "group": "weapons",
+   "what": "Guns have a magazine and spare ammo; reloading takes time.",
+   "input": "press reload",
+   "numbers": {},
+   "feedback": "reload animation",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-counter",
+   "group": "ui-hud",
+   "what": "Magazine and spare counts are shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "numbers",
+   "needs": [
+    "ammo-magazine-reload"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ammo-counter",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loadout-primary-secondary-gadget",
+   "group": "weapons",
+   "what": "Each player brings one primary gun, one secondary and one gadget per round.",
+   "input": "pick before round",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "character-select-roster"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-switching",
+   "group": "weapons",
+   "what": "The player swaps between primary and secondary.",
+   "input": "press swap",
+   "numbers": {},
+   "feedback": "draw",
+   "needs": [
+    "loadout-primary-secondary-gadget"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "weapon-switching",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "grenade-throw-arc",
+   "group": "weapons",
+   "what": "Grenades, flash and smoke are thrown with a short arc.",
+   "input": "press throw",
+   "numbers": {},
+   "feedback": "arc",
+   "needs": [
+    "loadout-primary-secondary-gadget"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "status-flash-blind",
+   "group": "status",
+   "what": "A flash blinds and deafens those facing it for a short time.",
+   "input": "",
+   "numbers": {
+    "time": "few s (memory)"
+   },
+   "feedback": "white screen, ring",
+   "needs": [
+    "grenade-throw-arc"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "smoke-cloud-block",
+   "group": "level-pieces",
+   "what": "A smoke grenade makes a cloud that blocks sight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "grey cloud",
+   "needs": [
+    "grenade-throw-arc"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "A quick melee strike damages and breaks barricades.",
+   "input": "press melee",
+   "numbers": {},
+   "feedback": "strike",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "headshot-instant-kill",
+   "group": "damage",
+   "what": "A hit to the head kills in one shot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "head hit sound",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "Each body has low health and dies in few bullets.",
+   "input": "",
+   "numbers": {
+    "bullets to kill": "3-6"
+   },
+   "feedback": "health number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour-speed-tradeoff",
+   "group": "health",
+   "what": "A higher armour rating gives more health but less speed.",
+   "input": "",
+   "numbers": {
+    "ratings": "3"
+   },
+   "feedback": "armour pips",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "downed-revive",
+   "group": "health",
+   "what": "A hit can leave a player down: they crawl and bleed out unless a teammate revives them.",
+   "input": "teammate holds interact",
+   "numbers": {
+    "bleed out": "unknown"
+   },
+   "feedback": "bleeding overlay",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "downed-revive",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "one-life-per-round",
+   "group": "match-rules",
+   "what": "A dead player stays dead until the round ends.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death cam",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "friendly-fire",
+   "group": "damage",
+   "what": "Bullets hurt teammates in some modes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "team hit",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-feedback",
+   "group": "combat-ranged",
+   "what": "Hits show a hit marker and a sound.",
+   "input": "",
+   "numbers": {},
+   "feedback": "marker",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hit-feedback",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "kill-feed",
+   "group": "ui-hud",
+   "what": "A feed lists kills with the weapon used.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text list",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "prep-phase",
+   "group": "match-rules",
+   "what": "A short prep phase starts each round: attackers drone, defenders fortify.",
+   "input": "",
+   "numbers": {
+    "time": "45 s ranked, 30 s quick"
+   },
+   "feedback": "phase banner, timer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "action-phase",
+   "group": "match-rules",
+   "what": "The action phase follows prep with a round timer.",
+   "input": "",
+   "numbers": {
+    "time": "about 3 min"
+   },
+   "feedback": "round timer",
+   "needs": [
+    "prep-phase"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "round-win-conditions",
+   "group": "match-rules",
+   "what": "A round is won by eliminating the other team, completing the objective, or (defenders) by time running out.",
+   "input": "",
+   "numbers": {},
+   "feedback": "round won banner",
+   "needs": [
+    "action-phase"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "team-match",
+   "group": "match-rules",
+   "what": "Two teams of five fight; all other players here are AI.",
+   "input": "",
+   "numbers": {
+    "team": "5"
+   },
+   "feedback": "scoreboard",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "team-match",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "first-to-rounds-win",
+   "group": "match-rules",
+   "what": "The match is won by the first team to a set count of rounds.",
+   "input": "",
+   "numbers": {
+    "rounds": "first to 4 of 6 (unsure)"
+   },
+   "feedback": "score at top",
+   "needs": [
+    "round-win-conditions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "overtime-at-tie",
+   "group": "match-rules",
+   "what": "At a tie at the last round, extra rounds are played.",
+   "input": "",
+   "numbers": {},
+   "feedback": "overtime banner",
+   "needs": [
+    "first-to-rounds-win"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "side-swap-rounds",
+   "group": "match-rules",
+   "what": "Teams swap attack and defense between rounds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "side banner",
+   "needs": [
+    "first-to-rounds-win"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "attacker-spawn-choice",
+   "group": "match-rules",
+   "what": "Attackers pick one of several outdoor spawn points.",
+   "input": "",
+   "numbers": {
+    "points": "2-3"
+   },
+   "feedback": "spawn menu",
+   "needs": [
+    "team-match"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mode-defuse-bomb",
+   "group": "match-rules",
+   "what": "Attackers find one of two bomb sites and plant a defuser that defenders must stop.",
+   "input": "",
+   "numbers": {
+    "sites": "2"
+   },
+   "feedback": "site icons",
+   "needs": [
+    "round-win-conditions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "defuser-plant-hold",
+   "group": "interaction",
+   "what": "Planting the defuser takes a held press; once placed it runs a timer while defenders try to break it.",
+   "input": "hold interact",
+   "numbers": {
+    "plant": "7 s (memory)",
+    "timer": "45 s (memory)"
+   },
+   "feedback": "progress ring",
+   "needs": [
+    "mode-defuse-bomb"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mode-hostage-extract",
+   "group": "match-rules",
+   "what": "Attackers must carry a hostage out to an extraction zone.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hostage marker",
+   "needs": [
+    "round-win-conditions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-secure-area",
+   "group": "match-rules",
+   "what": "Attackers must hold a room alone for a time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "capture bar",
+   "needs": [
+    "round-win-conditions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "objective-site-fixed",
+   "group": "world",
+   "what": "Each map has fixed objective sites on different floors.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "destructible-soft-walls",
+   "group": "world",
+   "what": "Soft walls, floors and ceilings break into holes under explosives, shotgun fire and melee.",
+   "input": "",
+   "numbers": {},
+   "feedback": "holes and debris",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bullet-penetration",
+   "group": "world",
+   "what": "Bullets pass through soft walls and some materials.",
+   "input": "",
+   "numbers": {},
+   "feedback": "holes appear",
+   "needs": [
+    "destructible-soft-walls"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "wall-reinforce",
+   "group": "building",
+   "what": "Defenders turn a soft wall or hatch into a reinforced one during prep.",
+   "input": "hold interact on wall",
+   "numbers": {
+    "per player": "2 (memory)"
+   },
+   "feedback": "metal plates",
+   "needs": [
+    "destructible-soft-walls"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "barricade-door-window",
+   "group": "building",
+   "what": "Defenders block doors and windows with planks that can be shot through or broken.",
+   "input": "press at doorway",
+   "numbers": {},
+   "feedback": "planks",
+   "needs": [
+    "doors-open-close"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "breach-charge-soft",
+   "group": "weapons",
+   "what": "Attackers place a charge that blows a hole in a soft wall or door.",
+   "input": "place then detonate",
+   "numbers": {},
+   "feedback": "blast",
+   "needs": [
+    "destructible-soft-walls"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "breach-hard-wall",
+   "group": "weapons",
+   "what": "A special charge opens a reinforced wall; it can be stopped by a jammer.",
+   "input": "place and wait",
+   "numbers": {
+    "place": "2-3 s"
+   },
+   "feedback": "reinforced wall breaks",
+   "needs": [
+    "wall-reinforce"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drone-scout",
+   "group": "abilities",
+   "what": "Attackers start with small drones that spot defenders and can jump; defenders shoot them.",
+   "input": "deploy drone",
+   "numbers": {
+    "per player": "2 (memory)"
+   },
+   "feedback": "drone view",
+   "needs": [
+    "drone-camera-control"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ping-markers",
+   "group": "ui-hud",
+   "what": "Players mark spotted enemies or places for the team.",
+   "input": "press ping",
+   "numbers": {},
+   "feedback": "marker",
+   "needs": [
+    "drone-scout"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ping-markers",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "security-cameras",
+   "group": "level-pieces",
+   "what": "Fixed cameras around the building let defenders watch attackers; attackers can shoot them.",
+   "input": "switch view",
+   "numbers": {},
+   "feedback": "camera view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "security-cameras",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-select-roster",
+   "group": "meta",
+   "what": "Each player picks an operator with a unique gadget; no duplicates on a team.",
+   "input": "pick",
+   "numbers": {
+    "operators": "many"
+   },
+   "feedback": "roster screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gadget-charges-per-round",
+   "group": "abilities",
+   "what": "Each gadget has a fixed count per round with no pickups.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gadget count",
+   "needs": [
+    "character-select-roster"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "gadget-trap-wire",
+   "group": "abilities",
+   "what": "Barbed wire slows and makes noise for anyone crossing.",
+   "input": "place",
+   "numbers": {},
+   "feedback": "wire",
+   "needs": [
+    "gadget-charges-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gadget-proximity-mine",
+   "group": "abilities",
+   "what": "A hidden mine harms or slows attackers who step near.",
+   "input": "place",
+   "numbers": {},
+   "feedback": "blink",
+   "needs": [
+    "gadget-charges-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "gadget-shield-deploy",
+   "group": "abilities",
+   "what": "A deployable waist-high shield gives cover.",
+   "input": "place",
+   "numbers": {},
+   "feedback": "shield",
+   "needs": [
+    "gadget-charges-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "gadget-heartbeat-scan",
+   "group": "abilities",
+   "what": "A scanner shows living bodies through walls within range for a few seconds.",
+   "input": "hold scanner",
+   "numbers": {
+    "range": "about 10 m"
+   },
+   "feedback": "heartbeat icons",
+   "needs": [
+    "gadget-charges-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "gadget-camera-hack",
+   "group": "abilities",
+   "what": "A tool disables or turns defender cameras within range.",
+   "input": "use gadget",
+   "numbers": {},
+   "feedback": "static",
+   "needs": [
+    "security-cameras"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "gadget-emp-clear",
+   "group": "abilities",
+   "what": "A thrown EMP disables gadgets in an area.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "spark burst",
+   "needs": [
+    "gadget-charges-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "gadget-heal-dart",
+   "group": "abilities",
+   "what": "A healing dart or pad restores health and can revive at range.",
+   "input": "fire dart",
+   "numbers": {},
+   "feedback": "green flash",
+   "needs": [
+    "downed-revive"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "gadget-armour-crate",
+   "group": "abilities",
+   "what": "A crate gives teammates extra armour once each.",
+   "input": "place, teammates interact",
+   "numbers": {
+    "uses": "1-2"
+   },
+   "feedback": "plate icon",
+   "needs": [
+    "gadget-charges-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "gadget-breach-jammer",
+   "group": "abilities",
+   "what": "A jammer stops breach charges on a nearby reinforced wall.",
+   "input": "place on wall",
+   "numbers": {},
+   "feedback": "blue sparks",
+   "needs": [
+    "breach-hard-wall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gadget-auto-turret",
+   "group": "abilities",
+   "what": "A mounted gun fires at targets in a cone for a few seconds then reloads.",
+   "input": "place",
+   "numbers": {},
+   "feedback": "gun turns",
+   "needs": [
+    "gadget-charges-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "gadget-area-denial-burst",
+   "group": "abilities",
+   "what": "A trap burst makes a doorway lethal for a few seconds.",
+   "input": "trigger",
+   "numbers": {
+    "time": "5-8 s"
+   },
+   "feedback": "fire or electric burst",
+   "needs": [
+    "gadget-charges-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "gadget-drone-jammer",
+   "group": "abilities",
+   "what": "A box jams or destroys drones nearby.",
+   "input": "place",
+   "numbers": {},
+   "feedback": "static on drones",
+   "needs": [
+    "drone-scout"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "shield-bearer-kit",
+   "group": "abilities",
+   "what": "A bulletproof shield blocks frontal fire but slows the carrier and only allows a sidearm.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "shield",
+   "needs": [
+    "character-select-roster"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A small crosshair is shown when not aiming.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dot",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "crosshair",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar",
+   "group": "ui-hud",
+   "what": "Health number and armour are shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hud-round-timer",
+   "group": "ui-hud",
+   "what": "A timer shows prep or action time left.",
+   "input": "",
+   "numbers": {},
+   "feedback": "timer",
+   "needs": [
+    "prep-phase"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hud-score-team-rounds",
+   "group": "ui-hud",
+   "what": "Round score and alive players per team are shown at the top.",
+   "input": "",
+   "numbers": {},
+   "feedback": "portraits at top",
+   "needs": [
+    "team-match"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "gadget-count-hud",
+   "group": "ui-hud",
+   "what": "The gadget icon shows charges left.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icon with number",
+   "needs": [
+    "gadget-charges-per-round"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "end-match-screen",
+   "group": "ui-menus",
+   "what": "After the match a scoreboard shows kills, deaths and score per player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "scoreboard",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "scoreboard-hold",
+   "group": "ui-hud",
+   "what": "A held key shows the live scoreboard.",
+   "input": "hold",
+   "numbers": {},
+   "feedback": "table",
+   "needs": [
+    "team-match"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "map-ban-pick",
+   "group": "ui-menus",
+   "what": "Before a match maps are banned and one picked.",
+   "input": "vote",
+   "numbers": {},
+   "feedback": "map cards",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-team-roles",
+   "group": "allies",
+   "what": "Each bot takes a role (entry, support, anchor, roamer) and follows the round script.",
+   "input": "",
+   "numbers": {},
+   "feedback": "role icon",
+   "needs": [
+    "team-match"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-reaction-delay",
+   "group": "enemies",
+   "what": "Bots react with a human delay and an aim error that shrinks while still.",
+   "input": "",
+   "numbers": {
+    "reaction": "0.25-0.5 s",
+    "aim error": "0.04-0.08 rad"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-team-roles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-ping-share",
+   "group": "allies",
+   "what": "Bot sightings become pings that other bots read and route by.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pings",
+   "needs": [
+    "ping-markers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-skill-tiers",
+   "group": "enemies",
+   "what": "Bots come in three skill tiers.",
+   "input": "",
+   "numbers": {
+    "tiers": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-reaction-delay"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-prep-script",
+   "group": "enemies",
+   "what": "In prep, bot defenders reinforce, place traps and sit; bot attackers drone and call.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "prep-phase"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-flank-roam",
+   "group": "enemies",
+   "what": "Roamer bots leave the site to flank through side walls late in the round.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-team-roles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "practice-dummies",
+   "group": "ui-menus",
+   "what": "A shooting range lets the player try guns and gadgets.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "practice-dummies",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "Title and match list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A menu with settings during a match.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Sensitivity, audio and display options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "first-person",
+  "mouse-look",
+  "lean-peek",
+  "spectator-camera",
+  "drone-camera-control",
+  "walking",
+  "sprint",
+  "crouch",
+  "prone",
+  "footstep-sounds",
+  "vault-mantle",
+  "rappel-wall",
+  "rappel-window-breach",
+  "doors-open-close",
+  "shooting",
+  "aim-down-sights",
+  "recoil-climb",
+  "ammo-magazine-reload",
+  "ammo-counter",
+  "loadout-primary-secondary-gadget",
+  "weapon-switching",
+  "grenade-throw-arc",
+  "status-flash-blind",
+  "smoke-cloud-block",
+  "melee-attack",
+  "headshot-instant-kill",
+  "hit-points",
+  "armour-speed-tradeoff",
+  "downed-revive",
+  "one-life-per-round",
+  "friendly-fire",
+  "hit-feedback",
+  "kill-feed",
+  "prep-phase",
+  "action-phase",
+  "round-win-conditions",
+  "team-match",
+  "first-to-rounds-win",
+  "overtime-at-tie",
+  "side-swap-rounds",
+  "attacker-spawn-choice",
+  "mode-defuse-bomb",
+  "defuser-plant-hold",
+  "mode-hostage-extract",
+  "mode-secure-area",
+  "objective-site-fixed",
+  "destructible-soft-walls",
+  "bullet-penetration",
+  "wall-reinforce",
+  "barricade-door-window",
+  "breach-charge-soft",
+  "breach-hard-wall",
+  "drone-scout",
+  "ping-markers",
+  "security-cameras",
+  "character-select-roster",
+  "gadget-charges-per-round",
+  "gadget-trap-wire",
+  "gadget-proximity-mine",
+  "gadget-shield-deploy",
+  "gadget-heartbeat-scan",
+  "gadget-camera-hack",
+  "gadget-emp-clear",
+  "gadget-heal-dart",
+  "gadget-armour-crate",
+  "gadget-breach-jammer",
+  "gadget-auto-turret",
+  "gadget-area-denial-burst",
+  "gadget-drone-jammer",
+  "shield-bearer-kit",
+  "crosshair",
+  "health-bar",
+  "hud-round-timer",
+  "hud-score-team-rounds",
+  "gadget-count-hud",
+  "end-match-screen",
+  "scoreboard-hold",
+  "map-ban-pick",
+  "bot-team-roles",
+  "bot-reaction-delay",
+  "bot-ping-share",
+  "bot-skill-tiers",
+  "bot-prep-script",
+  "bot-flank-roam",
+  "practice-dummies",
+  "title-menu",
+  "pause-menu",
+  "settings-menu"
+ ],
+ "not_sure": [
+  "Round count to win the match (first to 4 of 6, or first to 5) and current prep and action times disagree between sources.",
+  "Whether a down-but-not-out state exists in every mode is from memory.",
+  "Damage and magazine numbers per gun were not looked up."
+ ]
+}

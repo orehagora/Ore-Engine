@@ -1,0 +1,175 @@
+{
+ "key": "sega_bass_fishing",
+ "title": "Stage 1: lake with shoreline, dock, bridge, rocks, shallows and deep water, fixed casting spot; 7 more stages",
+ "archetype": "lake",
+ "grid": 2,
+ "speed": 3.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BANK SPOT",
+   "rect": [
+    0,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "water",
+   "label": "SHALLOWS",
+   "rect": [
+    12,
+    0,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "water",
+   "label": "DEEP WATER",
+   "rect": [
+    28,
+    0,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "DOCK",
+   "rect": [
+    12,
+    -6,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "b1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROCKS",
+   "rect": [
+    28,
+    -6,
+    8,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    12,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    28,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    13,
+    0
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "b1",
+   "kind": "door",
+   "at": [
+    29,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    5,
+    5
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    19,
+    5
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    35,
+    5
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "goal",
+   "at": [
+    37,
+    5
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2"
+ ],
+ "optional": [
+  [
+   "r1",
+   "b0"
+  ],
+  [
+   "r2",
+   "b1"
+  ]
+ ],
+ "notes": []
+}

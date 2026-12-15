@@ -1,0 +1,256 @@
+{
+ "key": "the_legend_of_zelda_ocarina_of_time",
+ "title": "First dungeon: hub room with wings, small keys, mini-boss half way, boss door (9 main dungeons listed)",
+ "archetype": "dungeon_hub",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FIELD",
+   "rect": [
+    0,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "DUNGEON HUB",
+   "rect": [
+    14,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "WING 1",
+   "rect": [
+    24,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "MINI-BOSS",
+   "rect": [
+    34,
+    0,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "WING 2",
+   "rect": [
+    42,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "FLOOR 2",
+   "rect": [
+    42,
+    10,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS ROOM",
+   "rect": [
+    30,
+    10,
+    12,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    14,
+    5
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    24,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    34,
+    5
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    42,
+    5
+   ],
+   "key": "B"
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    43,
+    10
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    42,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    7,
+    5
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "key",
+   "at": [
+    19,
+    5
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "key",
+   "at": [
+    29,
+    5
+   ],
+   "key": "B",
+   "label": "KEY B"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    38,
+    5
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    36,
+    15
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    37,
+    16
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ]
+}

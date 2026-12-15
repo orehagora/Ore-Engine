@@ -1,0 +1,221 @@
+{
+ "key": "super_mario_64",
+ "title": "Castle hub: first floor with no gate, number doors, first course as one open toy with central landmark; 14 more courses",
+ "archetype": "hub_courses",
+ "grid": 2,
+ "speed": 5.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "CASTLE HUB",
+   "rect": [
+    0,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COURSE 1 BASE",
+   "rect": [
+    20,
+    0,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COURSE 1 SATELLITE",
+   "rect": [
+    44,
+    0,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COURSE 1 MID RING",
+   "rect": [
+    60,
+    0,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COURSE 1 LANDMARK",
+   "rect": [
+    60,
+    16,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STAR DOOR ROOM",
+   "rect": [
+    0,
+    -8,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    44,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    60,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    79,
+    16
+   ]
+  },
+  {
+   "from": "r0",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    1,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    9,
+    8
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    9,
+    8
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    31,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    51,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    71,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    69,
+    24
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    71,
+    24
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [
+  [
+   "r0",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

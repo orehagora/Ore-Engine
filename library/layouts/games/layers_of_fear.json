@@ -1,0 +1,191 @@
+{
+ "key": "layers_of_fear",
+ "title": "chapter 1 of 3 (house of 6 rooms per chapter)",
+ "archetype": "room_chain",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ENTRY HALL",
+   "rect": [
+    0,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE ROOM",
+   "rect": [
+    12,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "LONG HALL",
+   "rect": [
+    20,
+    0,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STUDIO",
+   "rect": [
+    24,
+    10,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "LOCKED DOOR HALL",
+   "rect": [
+    14,
+    10,
+    10,
+    4
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STEP ROOM",
+   "rect": [
+    2,
+    10,
+    12,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    12,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    35,
+    10
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    24,
+    11
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    14,
+    11
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    13,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "key",
+   "at": [
+    25,
+    11
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    26,
+    12
+   ],
+   "count": 1
+  },
+  {
+   "kind": "goal",
+   "at": [
+    3,
+    11
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "notes": [
+  "calm, scare, transformation, reveal each chapter",
+  "doors close behind you"
+ ],
+ "mechanics": []
+}

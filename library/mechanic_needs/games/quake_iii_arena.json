@@ -1,0 +1,1875 @@
+{
+ "key": "quake_iii_arena",
+ "world": "tactical arena",
+ "camera": [
+  "first person"
+ ],
+ "unit": "map",
+ "atoms": [
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "Eye above the hull centre; lower when crouched; the weapon shows lower middle.",
+   "input": "",
+   "numbers": {
+    "eye": "26 units",
+    "crouch_eye": "12 units"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "The mouse or right stick turns the view; vertical look is clamped.",
+   "input": "mouse / right stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "view-toggle-first-third",
+   "group": "camera",
+   "what": "An option shows the player from behind instead.",
+   "input": "view key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "Ground running at a high speed with set acceleration and friction; no sprint.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "320 units/s (memory)",
+    "accel": "10",
+    "friction": "6"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crouch",
+   "group": "movement",
+   "what": "Crouching lowers the hull and slows to a quarter speed.",
+   "input": "hold crouch",
+   "numbers": {
+    "hull": "56 to 40 units",
+    "speed": "25%"
+   },
+   "feedback": "lower view or body",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "strafe",
+   "group": "movement",
+   "what": "The body steps sideways while still facing forward.",
+   "input": "strafe keys",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "air-control",
+   "group": "movement",
+   "what": "Small air acceleration lets the player steer in the air.",
+   "input": "stick in air",
+   "numbers": {
+    "air_accel": "1"
+   },
+   "feedback": "",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "strafe-jump-speed",
+   "group": "movement",
+   "what": "Holding strafe and turning while chaining jumps builds speed past the run speed.",
+   "input": "strafe + turn in air",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "strafe",
+    "air-control"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jumping",
+   "group": "movement",
+   "what": "A jump under strong gravity.",
+   "input": "jump button",
+   "numbers": {
+    "gravity": "800 units/s2",
+    "jump": "270 units/s (memory)"
+   },
+   "feedback": "jump and land animation, sound",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "step-up-small",
+   "group": "movement",
+   "what": "Low steps are climbed by walking into them; steeper than about 45 degrees cannot be walked.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rocket-jump",
+   "group": "movement",
+   "what": "The player's own blast pushes them high or far, at a cost in health.",
+   "input": "fire a blast at the feet and jump",
+   "numbers": {},
+   "feedback": "blast, launch",
+   "needs": [
+    "splash-damage",
+    "self-damage-own-blast"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swimming",
+   "group": "movement",
+   "what": "Swimming at half speed.",
+   "input": "move in water",
+   "numbers": {},
+   "feedback": "swim animation, splashes",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "swimming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drown-breath",
+   "group": "hazards",
+   "what": "Air lasts a set time under water, then damage rises each second and ignores armour.",
+   "input": "stay underwater",
+   "numbers": {
+    "air": "12 s",
+    "damage": "2 rising to 15/s"
+   },
+   "feedback": "breath bar, warning",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fall-damage",
+   "group": "damage",
+   "what": "Medium and far falls hurt; a hard landing blocks jumping briefly.",
+   "input": "",
+   "numbers": {
+    "medium": "5",
+    "far": "10",
+    "block": "250 ms"
+   },
+   "feedback": "hurt sound, health drop",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-lava-damage",
+   "group": "hazards",
+   "what": "Lava and slime hurt each tick by how deep the player is.",
+   "input": "",
+   "numbers": {
+    "lava": "30",
+    "slime": "10"
+   },
+   "feedback": "burn sound, flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bounce-pad",
+   "group": "level-pieces",
+   "what": "Floor pads fling the player along a set arc to another part of the arena.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "teleporter-pad-pair",
+   "group": "level-pieces",
+   "what": "Walking into a teleporter moves the player to its exit at once.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "portals",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "telefrag",
+   "group": "combat-ranged",
+   "what": "Arriving by teleport onto anyone standing at the exit kills them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "teleporter-pad-pair"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grappling-hook",
+   "group": "movement",
+   "what": "A hook fires to a wall and pulls the player to it.",
+   "input": "hook key",
+   "numbers": {},
+   "feedback": "beam line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "grappling-hook",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "gibs-ragdoll",
+   "group": "audio-feedback",
+   "what": "A body taken far below zero bursts into pieces.",
+   "input": "",
+   "numbers": {
+    "threshold": "-40 health"
+   },
+   "feedback": "gore",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "blood-gore-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-switching",
+   "group": "weapons",
+   "what": "Number keys and wheel pick from nine weapons in a fixed order.",
+   "input": "number keys / wheel",
+   "numbers": {},
+   "feedback": "weapon lowers and raises",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "weapon-switching",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-melee-axe",
+   "group": "weapons",
+   "what": "A melee tool always held: a short-reach hit that needs no ammo.",
+   "input": "fire",
+   "numbers": {
+    "damage": "50",
+    "reach": "32 units",
+    "rate": "0.4 s (memory)"
+   },
+   "feedback": "swing",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-machinegun-hitscan",
+   "group": "weapons",
+   "what": "A starting hitscan gun fires fast bullets with a little spread.",
+   "input": "hold fire",
+   "numbers": {
+    "damage": "7 (5 in team play)",
+    "spread": "200"
+   },
+   "feedback": "",
+   "needs": [
+    "hitscan-shot",
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-shotgun-pellets",
+   "group": "weapons",
+   "what": "A spread of hitscan pellets per shell.",
+   "input": "fire",
+   "numbers": {
+    "pellets": "11x10",
+    "spread": "700",
+    "rate": "1 s (memory)"
+   },
+   "feedback": "blast",
+   "needs": [
+    "hitscan-shot",
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grenade-launcher-bounce",
+   "group": "weapons",
+   "what": "Grenades bounce and explode after a fuse or on touching a player.",
+   "input": "fire",
+   "numbers": {
+    "direct": "100",
+    "splash": "100",
+    "radius": "150 units",
+    "speed": "700",
+    "fuse": "2.5 s"
+   },
+   "feedback": "",
+   "needs": [
+    "projectile-shot",
+    "splash-damage",
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-projectile-rocket",
+   "group": "weapons",
+   "what": "Rockets fly straight and explode with splash that also pushes and hurts the shooter.",
+   "input": "",
+   "numbers": {
+    "direct": "100",
+    "splash": "100",
+    "radius": "120 units",
+    "speed": "900",
+    "rate": "0.8 s (memory)"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-lightning-beam",
+   "group": "weapons",
+   "what": "A short beam deals damage every tick while held.",
+   "input": "hold fire",
+   "numbers": {
+    "damage": "8 per tick",
+    "range": "768 units",
+    "ticks": "20/s (memory)"
+   },
+   "feedback": "crackling beam",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-rail-pierce",
+   "group": "weapons",
+   "what": "A slow-firing hitscan slug hits up to four targets in a line and leaves a visible trail.",
+   "input": "fire",
+   "numbers": {
+    "damage": "100",
+    "pierce": "4",
+    "rate": "1.5 s (memory)"
+   },
+   "feedback": "spiral trail",
+   "needs": [
+    "hitscan-shot",
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-plasma-bolts",
+   "group": "weapons",
+   "what": "A rapid gun fires fast glowing bolts with a small splash.",
+   "input": "hold fire",
+   "numbers": {
+    "direct": "20",
+    "splash": "15 radius 20",
+    "speed": "2000",
+    "rate": "0.1 s (memory)"
+   },
+   "feedback": "bolt stream",
+   "needs": [
+    "projectile-shot",
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-big-blast-gun",
+   "group": "weapons",
+   "what": "A rare heavy gun fires fast bolts with heavy direct and splash damage.",
+   "input": "fire",
+   "numbers": {
+    "direct": "100",
+    "splash": "100 radius 120",
+    "rate": "0.2 s (memory)"
+   },
+   "feedback": "big ball",
+   "needs": [
+    "projectile-shot",
+    "splash-damage",
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "start-loadout-melee-mg",
+   "group": "weapons",
+   "what": "Every spawn starts with the melee tool and the hitscan gun with some bullets.",
+   "input": "",
+   "numbers": {
+    "bullets": "100 (memory)"
+   },
+   "feedback": "",
+   "needs": [
+    "weapon-melee-axe",
+    "weapon-machinegun-hitscan"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo-pool-per-weapon",
+   "group": "weapons",
+   "what": "Each weapon has its own ammunition pool.",
+   "input": "",
+   "numbers": {
+    "kinds": "8"
+   },
+   "feedback": "ammo number",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-pickup",
+   "group": "pickups",
+   "what": "Ammo boxes add a fixed amount to one weapon's pool.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "sound, counter rises",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-pickup",
+   "group": "pickups",
+   "what": "Picking up a weapon also adds its ammo.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "sound, message",
+   "needs": [
+    "weapon-switching"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour-shard-combat-body",
+   "group": "health",
+   "what": "Armour comes as small shards and bigger pieces; armour absorbs two thirds of damage.",
+   "input": "walk over",
+   "numbers": {
+    "shard": "5",
+    "combat": "50",
+    "body": "100",
+    "absorb": "0.66"
+   },
+   "feedback": "armour number",
+   "needs": [
+    "armour"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-pickups-sizes",
+   "group": "health",
+   "what": "Health pickups come in small, medium and large sizes; the small and mega ones can go above the max.",
+   "input": "walk over",
+   "numbers": {
+    "sizes": "5,25,50,100"
+   },
+   "feedback": "health number",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "overheal-decay-to-max",
+   "group": "health",
+   "what": "Health and armour above 100 drain one per second back to 100, up to twice the max.",
+   "input": "",
+   "numbers": {
+    "decay": "1/s",
+    "cap": "200"
+   },
+   "feedback": "number ticks down",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "powerup-quad-damage",
+   "group": "abilities",
+   "what": "A pickup multiplies all damage dealt for a short time.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "glow, special sound on firing",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "powerup-damage-halve-suit",
+   "group": "abilities",
+   "what": "A pickup halves damage taken and stops splash, drowning and hazard damage for a time.",
+   "input": "walk over",
+   "numbers": {
+    "time": "30 s"
+   },
+   "feedback": "glow",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "powerup-haste",
+   "group": "abilities",
+   "what": "A pickup makes the player move and fire faster for a time.",
+   "input": "walk over",
+   "numbers": {
+    "speed": "1.3x",
+    "time": "30 s"
+   },
+   "feedback": "trail",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "powerup-invisible",
+   "group": "abilities",
+   "what": "A pickup makes the player nearly invisible so enemies lose track.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "only eyes show",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "powerup-regeneration",
+   "group": "abilities",
+   "what": "A pickup restores health every second for a time, beyond the max up to double.",
+   "input": "walk over",
+   "numbers": {
+    "below_max": "15/s",
+    "above": "5/s",
+    "time": "30 s"
+   },
+   "feedback": "glow",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "powerup-flight",
+   "group": "abilities",
+   "what": "A pickup lets the player fly freely for a time.",
+   "input": "jump to rise",
+   "numbers": {
+    "time": "60 s"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "holdable-teleporter",
+   "group": "inventory",
+   "what": "A carried one-use item teleports the player to a random spawn point.",
+   "input": "use key",
+   "numbers": {},
+   "feedback": "flash",
+   "needs": [
+    "spawn-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "holdable-medkit",
+   "group": "inventory",
+   "what": "A carried one-use item heals the player to full.",
+   "input": "use key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "powerup-timer-warning",
+   "group": "ui-hud",
+   "what": "A powerup's icon shows on the bar and a sound warns before it ends.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icon, fade sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pickup-respawn",
+   "group": "pickups",
+   "what": "Each item comes back on its own timer.",
+   "input": "",
+   "numbers": {
+    "weapons": "5 s",
+    "ammo": "40 s",
+    "health": "35 s",
+    "armour": "25 s",
+    "powerups": "120 s (memory)"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "splash-damage",
+   "group": "damage",
+   "what": "An explosion hurts everything inside its radius, less with distance.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blast, smoke",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "self-damage-own-blast",
+   "group": "damage",
+   "what": "The player's own explosions hurt the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "splash-damage"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "knockback",
+   "group": "damage",
+   "what": "A hit pushes the target away from the hit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "target slides",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "knockback",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pvp-arena",
+   "group": "match-rules",
+   "what": "Players fight each other in a closed arena under match rules.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pvp-arena",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "match-free-for-all",
+   "group": "match-rules",
+   "what": "Every player fights alone; each kill scores a point.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pvp-arena",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "match-duel",
+   "group": "match-rules",
+   "what": "A one-on-one match where the waiting players queue for the winner.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "pvp-arena"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "match-team-deathmatch",
+   "group": "match-rules",
+   "what": "Two teams score by kills; the first to the score limit or the higher at time wins.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score and timer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "team-match",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "match-capture-flag",
+   "group": "match-rules",
+   "what": "Two teams each have a flag in a base; taking the enemy flag home while yours is at home scores a capture.",
+   "input": "touch flags",
+   "numbers": {},
+   "feedback": "flag icon, announcer",
+   "needs": [
+    "team-match"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "flag-drop-return",
+   "group": "match-rules",
+   "what": "A killed carrier drops the flag; touching your own dropped flag returns it, or it returns by itself after a time.",
+   "input": "touch",
+   "numbers": {
+    "timeout": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "match-capture-flag"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "team-match",
+   "group": "match-rules",
+   "what": "Players are split into teams; the team result decides the winner.",
+   "input": "",
+   "numbers": {},
+   "feedback": "team colours, team score",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "team-match",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "frag-limit",
+   "group": "match-rules",
+   "what": "A match ends at a kill limit, a time limit or a capture limit.",
+   "input": "",
+   "numbers": {
+    "frags": "20 (memory)",
+    "time": "20 min (memory)"
+   },
+   "feedback": "",
+   "needs": [
+    "pvp-arena"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "match-clock",
+   "group": "match-rules",
+   "what": "A match or round runs for a set time and ends at zero.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clock",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "match-clock",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "respawn-instant-random",
+   "group": "match-rules",
+   "what": "A dead player respawns on a button press, or by force after a delay, at a spawn point.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "spawn-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spawn-points",
+   "group": "match-rules",
+   "what": "Players appear at one of several set spawn points, often the one furthest from foes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "single-player-tier-ladder",
+   "group": "progression",
+   "what": "Single play is a ladder of tiers of arenas against bots of rising skill; winning a tier opens the next.",
+   "input": "",
+   "numbers": {
+    "tiers": "8",
+    "maps": "3-4 per tier (memory)"
+   },
+   "feedback": "tier screen",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-pool-rotation",
+   "group": "match-rules",
+   "what": "Matches move to the next arena in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "map vote or next map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "difficulty",
+   "group": "ui-menus",
+   "what": "Five bot skill levels from easy to the hardest.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-status-bar-shooter",
+   "group": "ui-hud",
+   "what": "Health, armour, ammo and the current weapon show at the bottom.",
+   "input": "",
+   "numbers": {},
+   "feedback": "top status bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-weapon-bar",
+   "group": "ui-hud",
+   "what": "A row of owned weapons appears when switching.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icons",
+   "needs": [
+    "weapon-switching"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-frag-score",
+   "group": "ui-hud",
+   "what": "Own score and the leader's score show in a corner.",
+   "input": "",
+   "numbers": {},
+   "feedback": "numbers",
+   "needs": [
+    "frag-limit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "powerup-hud-timer",
+   "group": "ui-hud",
+   "what": "Active powerups show with seconds left.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icon and seconds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A mark in the screen centre shows where shots go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crosshair",
+   "needs": [
+    "aiming"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "crosshair",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scoreboard",
+   "group": "ui-hud",
+   "what": "A table of every player's kills, deaths or points, shown on a key and at the end.",
+   "input": "hold key",
+   "numbers": {},
+   "feedback": "table",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kill-feed",
+   "group": "ui-hud",
+   "what": "A corner list names who killed whom with what.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "announcer-voice",
+   "group": "audio-feedback",
+   "what": "A voice calls frag counts left, lead changes, flag events and powerup pickups.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-sound-confirm",
+   "group": "audio-feedback",
+   "what": "A sound confirms each hit on another player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ding",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "chat-text",
+   "group": "ui-hud",
+   "what": "Players type short text messages seen by others.",
+   "input": "chat key",
+   "numbers": {},
+   "feedback": "chat lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "taunt-gesture",
+   "group": "meta",
+   "what": "A key plays a taunt animation and sound.",
+   "input": "taunt key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "controls-rebind",
+   "group": "ui-menus",
+   "what": "Each action's key or button can be changed in the options.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "settings-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-opponents",
+   "group": "allies",
+   "what": "Every other player is an AI bot with a skill level and a personality.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-aim-error-by-skill",
+   "group": "allies",
+   "what": "Bot aim and reaction time come from skill: slow and loose at the bottom, near perfect at the top.",
+   "input": "",
+   "numbers": {
+    "reaction": "1 s to 0.2 s"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-item-timing-loop",
+   "group": "allies",
+   "what": "Bots loop round armour, big health and powerups on their respawn timers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents",
+    "pickup-respawn"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-best-weapon-range",
+   "group": "allies",
+   "what": "Bots fight with their best weapon at its preferred range.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-retreat-low-health",
+   "group": "allies",
+   "what": "Bots under about 30 health look for health and armour and avoid fights.",
+   "input": "",
+   "numbers": {
+    "health": "30"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-rocket-jump",
+   "group": "allies",
+   "what": "Bots rocket-jump to reach powerups or high spots.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "rocket-jump",
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-weapon-preference",
+   "group": "allies",
+   "what": "Each bot has a favourite weapon and a style (pinpoint, splash, beam rush, plasma spam, close rush).",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-dodge-projectiles",
+   "group": "allies",
+   "what": "Good bots strafe and dodge projectiles and splash.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-use-pads-teleporters",
+   "group": "allies",
+   "what": "Bots know where pads and teleporters lead and use them to cross the map.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-avoid-hazards",
+   "group": "allies",
+   "what": "Bots avoid lava and slime and leave water for air.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-powerup-aggression",
+   "group": "allies",
+   "what": "A bot holding a powerup fights hard while it lasts, then backs off.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-ctf-roles",
+   "group": "allies",
+   "what": "In team flag play bots take offence, defence, roaming, carrier, escort or carrier-chaser roles.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents",
+    "match-capture-flag"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-chat-lines",
+   "group": "allies",
+   "what": "Bots type short scripted lines and team calls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "chat lines",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-strafe-jump-move",
+   "group": "allies",
+   "what": "Skilled bots strafe-jump between items.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents",
+    "strafe-jump-speed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "Each player has 100 health; damage lowers it and death comes at zero.",
+   "input": "",
+   "numbers": {
+    "max": "100"
+   },
+   "feedback": "health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour",
+   "group": "health",
+   "what": "An armour value soaks part of each hit before health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "armour number",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "armour",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo",
+   "group": "weapons",
+   "what": "Each gun uses ammunition; at zero it cannot fire.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo counter",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooting",
+   "group": "combat-ranged",
+   "what": "Firing sends a shot from the weapon toward the aim.",
+   "input": "fire button",
+   "numbers": {},
+   "feedback": "muzzle flash, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aiming",
+   "group": "combat-ranged",
+   "what": "The aim follows the view or a reticle; shots go where it points.",
+   "input": "mouse / stick",
+   "numbers": {},
+   "feedback": "reticle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "aiming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hitscan-shot",
+   "group": "combat-ranged",
+   "what": "The shot hits the first thing on its line at once, with no travel time.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "impact puff",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "projectile-shot",
+   "group": "combat-ranged",
+   "what": "The shot is an object that travels at a set speed and hits what it touches.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "visible shot",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "A close-range strike hurts what is in front of the body.",
+   "input": "attack button",
+   "numbers": {},
+   "feedback": "swing, hit sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "first-person",
+  "mouse-look",
+  "view-toggle-first-third",
+  "walking",
+  "crouch",
+  "strafe",
+  "air-control",
+  "strafe-jump-speed",
+  "jumping",
+  "step-up-small",
+  "rocket-jump",
+  "swimming",
+  "drown-breath",
+  "fall-damage",
+  "hazard-lava-damage",
+  "bounce-pad",
+  "teleporter-pad-pair",
+  "telefrag",
+  "grappling-hook",
+  "gibs-ragdoll",
+  "weapon-switching",
+  "weapon-melee-axe",
+  "weapon-machinegun-hitscan",
+  "weapon-shotgun-pellets",
+  "grenade-launcher-bounce",
+  "weapon-projectile-rocket",
+  "weapon-lightning-beam",
+  "weapon-rail-pierce",
+  "weapon-plasma-bolts",
+  "weapon-big-blast-gun",
+  "start-loadout-melee-mg",
+  "ammo-pool-per-weapon",
+  "ammo-pickup",
+  "weapon-pickup",
+  "armour-shard-combat-body",
+  "health-pickups-sizes",
+  "overheal-decay-to-max",
+  "powerup-quad-damage",
+  "powerup-damage-halve-suit",
+  "powerup-haste",
+  "powerup-invisible",
+  "powerup-regeneration",
+  "powerup-flight",
+  "holdable-teleporter",
+  "holdable-medkit",
+  "powerup-timer-warning",
+  "pickup-respawn",
+  "splash-damage",
+  "self-damage-own-blast",
+  "knockback",
+  "pvp-arena",
+  "match-free-for-all",
+  "match-duel",
+  "match-team-deathmatch",
+  "match-capture-flag",
+  "flag-drop-return",
+  "team-match",
+  "frag-limit",
+  "match-clock",
+  "respawn-instant-random",
+  "spawn-points",
+  "single-player-tier-ladder",
+  "map-pool-rotation",
+  "difficulty",
+  "hud-status-bar-shooter",
+  "hud-weapon-bar",
+  "hud-frag-score",
+  "powerup-hud-timer",
+  "crosshair",
+  "scoreboard",
+  "kill-feed",
+  "announcer-voice",
+  "hit-sound-confirm",
+  "chat-text",
+  "taunt-gesture",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "controls-rebind",
+  "bot-opponents",
+  "bot-aim-error-by-skill",
+  "bot-item-timing-loop",
+  "bot-best-weapon-range",
+  "bot-retreat-low-health",
+  "bot-rocket-jump",
+  "bot-weapon-preference",
+  "bot-dodge-projectiles",
+  "bot-use-pads-teleporters",
+  "bot-avoid-hazards",
+  "bot-powerup-aggression",
+  "bot-ctf-roles",
+  "bot-chat-lines",
+  "bot-strafe-jump-move",
+  "hit-points",
+  "armour",
+  "ammo",
+  "shooting",
+  "aiming",
+  "hitscan-shot",
+  "projectile-shot",
+  "melee-attack"
+ ],
+ "not_sure": [
+  "Refire times, item respawn times, run speed, jump velocity and frag/time limit defaults are from memory.",
+  "Powerup durations are inferred from item quantities in the source, not confirmed.",
+  "Bot skill level names, map count, flag return time and the start loadout are from memory.",
+  "Whether the grappling hook belongs in the base game or only behind a server rule is unsure."
+ ]
+}

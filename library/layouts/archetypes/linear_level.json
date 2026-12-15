@@ -1,0 +1,409 @@
+{
+ "key": "archetype:linear_level",
+ "title": "archetype example",
+ "archetype": "linear_level",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "START",
+   "rect": [
+    0,
+    0,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "AREA 2",
+   "rect": [
+    20,
+    2,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    16,
+    6,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ARENA",
+   "rect": [
+    38,
+    -2,
+    26,
+    20
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    34,
+    6,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "AREA 4",
+   "rect": [
+    68,
+    2,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    64,
+    6,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "AREA 5",
+   "rect": [
+    84,
+    2,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    80,
+    6,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ARENA",
+   "rect": [
+    104,
+    -2,
+    26,
+    20
+   ]
+  },
+  {
+   "id": "r11",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    100,
+    6,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r12",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS ROOM",
+   "rect": [
+    106,
+    26,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r13",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    116,
+    18,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "r14",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "SIDE ROOM",
+   "rect": [
+    22,
+    -6,
+    10,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    16,
+    9
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    20,
+    9
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    34,
+    9
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    38,
+    9
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    64,
+    9
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    68,
+    9
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r9",
+   "kind": "door",
+   "at": [
+    80,
+    9
+   ]
+  },
+  {
+   "from": "r9",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    84,
+    9
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r11",
+   "kind": "door",
+   "at": [
+    100,
+    9
+   ]
+  },
+  {
+   "from": "r11",
+   "to": "r10",
+   "kind": "door",
+   "at": [
+    104,
+    9
+   ]
+  },
+  {
+   "from": "r10",
+   "to": "r13",
+   "kind": "door",
+   "at": [
+    119,
+    18
+   ]
+  },
+  {
+   "from": "r13",
+   "to": "r12",
+   "kind": "door",
+   "at": [
+    119,
+    26
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r14",
+   "kind": "door",
+   "at": [
+    29,
+    2
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    3,
+    3
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    45,
+    9
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    97,
+    7
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    115,
+    43
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    29,
+    -3
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    127,
+    35
+   ],
+   "floor": "f0"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "soldier",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r8",
+   "enemies": [
+    {
+     "kind": "soldier",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r10",
+   "enemies": [
+    {
+     "kind": "soldier",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r4",
+  "r6",
+  "r8",
+  "r10",
+  "r12"
+ ],
+ "optional": [
+  [
+   "r2",
+   "r14"
+  ]
+ ],
+ "notes": [],
+ "mechanics": [
+  "checkpoints",
+  "enemy-waves"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

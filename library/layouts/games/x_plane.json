@@ -1,0 +1,105 @@
+{
+ "key": "x_plane",
+ "title": "Minimum playable area: one airfield with runway, taxiway and pattern circuit, and a second airfield beyond (planet-scale world, 12 to 20 fields in ours)",
+ "archetype": "flight_map",
+ "grid": 2,
+ "speed": 60,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AIRFIELD A",
+   "rect": [
+    0,
+    0,
+    20,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "PATTERN CIRCUIT",
+   "rect": [
+    20,
+    0,
+    30,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AIRFIELD B",
+   "rect": [
+    30,
+    10,
+    20,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    20,
+    5
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    31,
+    10
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    10,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    10,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 1
+  },
+  {
+   "kind": "goal",
+   "at": [
+    41,
+    16
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2"
+ ]
+}

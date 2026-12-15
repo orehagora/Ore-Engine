@@ -1,0 +1,218 @@
+{
+ "key": "turbo_golf_racing",
+ "title": "First course: tee, fairway with turns, bunker, boost pads, ring, shortcut and hole (85 courses listed)",
+ "archetype": "race_track",
+ "grid": 2,
+ "speed": 20,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "track",
+   "label": "TEE",
+   "rect": [
+    0,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "track",
+   "label": "FAIRWAY",
+   "rect": [
+    8,
+    0,
+    16,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BUNKER",
+   "rect": [
+    24,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "track",
+   "label": "TURN",
+   "rect": [
+    34,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "track",
+   "label": "BOOST PAD LANE",
+   "rect": [
+    28,
+    8,
+    14,
+    8
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "track",
+   "label": "RING GATE",
+   "rect": [
+    20,
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "track",
+   "label": "HOLE",
+   "rect": [
+    12,
+    8,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    8,
+    4
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    24,
+    4
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    34,
+    4
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    35,
+    8
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    28,
+    12
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    20,
+    12
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    4,
+    4
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    16,
+    4
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    29,
+    4
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    35,
+    12
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    34,
+    11
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    17,
+    13
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ]
+}

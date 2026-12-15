@@ -1,0 +1,442 @@
+{
+ "_about": "a thing drawn on a level sheet -> its model(s) from open-air sets A and B (30 Nov 2026): tintable parts with default tints (#bcbcbc = full-colour texture, shown as painted), footprint [x, depth] and height in metres of the first model, and how to place it. Engine axes: x right, y up, z back.",
+ "rock ground": {
+  "models": [
+   "oa_ground_2",
+   "oa_ground_4",
+   "oa_ground_8",
+   "oa_ground_8_b"
+  ],
+  "parts": {
+   "ground": "#bcbcbc"
+  },
+  "footprint": [
+   2.0,
+   2.0
+  ],
+  "height": 0.2,
+  "place": "tile top = cliff height H: place at H - 0.2 (tiles are 0.2 m thick); any quarter turn"
+ },
+ "worn path": {
+  "models": [
+   "oa_path_straight",
+   "oa_path_bend",
+   "oa_path_widen"
+  ],
+  "parts": {
+   "ground": "#bcbcbc"
+  },
+  "footprint": [
+   2.0,
+   2.0
+  ],
+  "height": 0.2,
+  "place": "replaces oa_ground_2 on the path cells, at H - 0.2; turn to join neighbours (oa_kit.py path_piece)"
+ },
+ "cliff": {
+  "models": [
+   "oa_cliff_straight_4",
+   "oa_cliff_straight_8",
+   "oa_cliff_straight_8_b",
+   "oa_cliff_straight_8_c",
+   "oa_cliff_straight_8_d",
+   "oa_cliff_straight_16",
+   "oa_cliff_straight_16_b",
+   "oa_cliff_straight_16_c",
+   "oa_cliff_straight_16_d"
+  ],
+  "parts": {
+   "rock": "#bcbcbc",
+   "top": "#bcbcbc"
+  },
+  "footprint": [
+   2.0,
+   1.75
+  ],
+  "height": 4.0,
+  "place": "on the 2 m grid: a piece sits on vertex (2i, 2j); its kind and quarter turns come from which of the 4 squares round the vertex are rock (oa_kit.py piece_at); bottom at the island base z, height H = 4, 8 or 16; straight variant = (i + j) % 4; lip oa_cliff_lip on top at z + H"
+ },
+ "cliff corner": {
+  "models": [
+   "oa_cliff_outer_8",
+   "oa_cliff_inner_8",
+   "oa_cliff_diag_outer_8",
+   "oa_cliff_diag_inner_8",
+   "oa_cliff_outer_4",
+   "oa_cliff_inner_4",
+   "oa_cliff_diag_outer_4",
+   "oa_cliff_diag_inner_4",
+   "oa_cliff_outer_16",
+   "oa_cliff_inner_16",
+   "oa_cliff_diag_outer_16",
+   "oa_cliff_diag_inner_16"
+  ],
+  "parts": {
+   "rock": "#bcbcbc",
+   "top": "#bcbcbc"
+  },
+  "footprint": [
+   1.75,
+   1.75
+  ],
+  "height": 8.0,
+  "place": "on the 2 m grid: a piece sits on vertex (2i, 2j); its kind and quarter turns come from which of the 4 squares round the vertex are rock (oa_kit.py piece_at); diag = 45-degree cut; matching lip (oa_cliff_lip_outer / _inner / _diag_*) at z + H"
+ },
+ "underside": {
+  "models": [
+   "oa_underside_straight",
+   "oa_underside_outer",
+   "oa_underside_inner",
+   "oa_underside_diag_outer",
+   "oa_underside_diag_inner",
+   "oa_underside_full",
+   "oa_underside_full_2",
+   "oa_underside_full_3"
+  ],
+  "parts": {
+   "rock": "#bcbcbc"
+  },
+  "footprint": [
+   2.0,
+   1.75
+  ],
+  "height": 2.53,
+  "place": "on the 2 m grid: a piece sits on vertex (2i, 2j); its kind and quarter turns come from which of the 4 squares round the vertex are rock (oa_kit.py piece_at); hangs below the island base z; inner cells use full / full_2 / full_3 by steps from the edge (deeper toward the middle)"
+ },
+ "rock arch": {
+  "models": [
+   "oa_rock_arch"
+  ],
+  "parts": {
+   "rock": "#bcbcbc",
+   "top": "#bcbcbc"
+  },
+  "footprint": [
+   13.05,
+   4.73
+  ],
+  "height": 7.95,
+  "place": "stands on the ground top; the path runs through the hole"
+ },
+ "boulder": {
+  "models": [
+   "oa_boulder_s",
+   "oa_boulder_m",
+   "oa_boulder_l"
+  ],
+  "parts": {
+   "rock": "#bcbcbc",
+   "top": "#bcbcbc"
+  },
+  "footprint": [
+   1.18,
+   0.83
+  ],
+  "height": 0.66,
+  "place": "stands on the ground top"
+ },
+ "stone bridge": {
+  "models": [
+   "oa_bridge_deck",
+   "oa_bridge_balustrade",
+   "oa_bridge_ramp"
+  ],
+  "parts": {
+   "stone": "#bcbcbc",
+   "deck": "#bcbcbc",
+   "cap": "#bcbcbc"
+  },
+  "footprint": [
+   3.24,
+   2.0
+  ],
+  "height": 0.5,
+  "place": "deck segments 2 m long at the cliff top H, laid along the span; balustrades at x +-1.42 from the deck centre, z H + 0.5; a ramp at each end (the far one turned 2 quarter turns)"
+ },
+ "bridge pier": {
+  "models": [
+   "oa_bridge_pier"
+  ],
+  "parts": {
+   "stone": "#bcbcbc"
+  },
+  "footprint": [
+   2.1,
+   2.1
+  ],
+  "height": 4.0,
+  "place": "deck on pier: pier bottom at H - 4 so its top meets the deck (stack two for 8 m)"
+ },
+ "pool": {
+  "models": [
+   "oa_water_2",
+   "oa_water_4"
+  ],
+  "parts": {
+   "water": "#bcbcbc"
+  },
+  "footprint": [
+   2.0,
+   2.0
+  ],
+  "height": 0.0,
+  "place": "water at rim base + 0.4"
+ },
+ "pool rim": {
+  "models": [
+   "oa_water_rim_straight",
+   "oa_water_rim_outer",
+   "oa_water_rim_inner",
+   "oa_water_rim_diag_outer",
+   "oa_water_rim_diag_inner",
+   "oa_water_edge_straight",
+   "oa_water_edge_outer",
+   "oa_water_edge_inner",
+   "oa_water_edge_diag_outer",
+   "oa_water_edge_diag_inner"
+  ],
+  "parts": {
+   "rock": "#bcbcbc",
+   "top": "#bcbcbc",
+   "water": "#bcbcbc"
+  },
+  "footprint": [
+   2.0,
+   1.16
+  ],
+  "height": 1.4,
+  "place": "on the 2 m grid: a piece sits on vertex (2i, 2j); its kind and quarter turns come from which of the 4 squares round the vertex are rock (oa_kit.py piece_at) (land minus pool squares); rim at the rim base z (sunk about 1.4 m below the ground top), its oa_water_edge_* at rim base + 0.4"
+ },
+ "domed tower": {
+  "models": [
+   "b_dome_tower"
+  ],
+  "parts": {
+   "walls": "#6f6480",
+   "trim": "#c8962e",
+   "roof": "#d8aa38",
+   "door": "#1c161c",
+   "glow_windows": "#ffcc48"
+  },
+  "footprint": [
+   6.18,
+   6.55
+  ],
+  "height": 11.0,
+  "place": "stands on the ground top; doorway faces +Z (engine)"
+ },
+ "stepped hut": {
+  "models": [
+   "b_hut_stepped"
+  ],
+  "parts": {
+   "walls": "#6f6480",
+   "roof": "#6f6480",
+   "trim": "#c8962e",
+   "door": "#1c161c",
+   "glow_windows": "#ffcc48"
+  },
+  "footprint": [
+   4.2,
+   4.32
+  ],
+  "height": 3.65,
+  "place": "stands on the ground top; doorway faces +Z (engine)"
+ },
+ "market hut": {
+  "models": [
+   "b_hut_market"
+  ],
+  "parts": {
+   "walls": "#c4987c",
+   "roof": "#b84e46",
+   "posts": "#6a4a36",
+   "door": "#1c161c",
+   "glow_windows": "#ffcc48"
+  },
+  "footprint": [
+   4.12,
+   3.32
+  ],
+  "height": 3.64,
+  "place": "stands on the ground top; doorway faces +Z (engine)"
+ },
+ "hangar": {
+  "models": [
+   "b_hangar_walkin"
+  ],
+  "parts": {
+   "walls": "#6f6480",
+   "roof": "#7a6e8a",
+   "trim": "#c8962e",
+   "door": "#2a2228",
+   "glow_lights": "#ffcc48"
+  },
+  "footprint": [
+   12.24,
+   9.59
+  ],
+  "height": 5.34,
+  "place": "stands on the ground top; doorway faces +Z (engine): turn it so the path runs into the doorway; needs a 14 m plateau edge; sidecar solid_boxes leave the doorway and inside walkable, sidecar goal = the trigger just inside"
+ },
+ "landing pad": {
+  "models": [
+   "b_pad_octagon"
+  ],
+  "parts": {
+   "slabs": "#6c5e68",
+   "trim": "#e6b23c",
+   "glow_lights": "#ffcc48"
+  },
+  "footprint": [
+   8.0,
+   8.0
+  ],
+  "height": 0.36,
+  "place": "stands on the ground top; 8 m (4 x 4 cells)"
+ },
+ "parked craft": {
+  "models": [
+   "v_shuttle_small"
+  ],
+  "parts": {
+   "hull": "#d2c0a8",
+   "panels": "#56565e",
+   "stripe": "#d86a28",
+   "glass": "#2a3a4c",
+   "glow_engines": "#8cd0ff"
+  },
+  "footprint": [
+   4.8,
+   5.18
+  ],
+  "height": 2.55,
+  "place": "on a landing pad: bottom at pad top (+0.36); nose faces -Z (engine)"
+ },
+ "sidearm": {
+  "models": [
+   "gun_sidearm"
+  ],
+  "parts": {
+   "body": "#3c3e44",
+   "parts": "#787a80",
+   "grip": "#5e4430",
+   "glow_light": "#48e0ff",
+   "accent": "#e07a20"
+  },
+  "footprint": [
+   0.05,
+   0.23
+  ],
+  "height": 0.25,
+  "place": "held, not placed: origin = the hand point (middle of the firing fist on the grip); barrel along -Z (engine), up +Y; sidecar hand2 (support hand) and muzzle in the same axes"
+ },
+ "smg": {
+  "models": [
+   "gun_smg"
+  ],
+  "parts": {
+   "body": "#3c3e44",
+   "parts": "#787a80",
+   "grip": "#5e4430",
+   "glow_light": "#48e0ff",
+   "accent": "#30b0a0"
+  },
+  "footprint": [
+   0.06,
+   0.6
+  ],
+  "height": 0.37,
+  "place": "held, not placed: origin = the hand point (middle of the firing fist on the grip); barrel along -Z (engine), up +Y; sidecar hand2 (support hand) and muzzle in the same axes"
+ },
+ "shotgun": {
+  "models": [
+   "gun_shotgun"
+  ],
+  "parts": {
+   "body": "#3c3e44",
+   "parts": "#787a80",
+   "grip": "#5e4430",
+   "glow_light": "#48e0ff",
+   "accent": "#c83030"
+  },
+  "footprint": [
+   0.11,
+   1.12
+  ],
+  "height": 0.27,
+  "place": "held, not placed: origin = the hand point (middle of the firing fist on the grip); barrel along -Z (engine), up +Y; sidecar hand2 (support hand) and muzzle in the same axes"
+ },
+ "rifle": {
+  "models": [
+   "gun_rifle"
+  ],
+  "parts": {
+   "body": "#3c3e44",
+   "parts": "#787a80",
+   "grip": "#5e4430",
+   "glow_light": "#48e0ff",
+   "accent": "#d8a820"
+  },
+  "footprint": [
+   0.08,
+   1.07
+  ],
+  "height": 0.4,
+  "place": "held, not placed: origin = the hand point (middle of the firing fist on the grip); barrel along -Z (engine), up +Y; sidecar hand2 (support hand) and muzzle in the same axes"
+ },
+ "heavy gun": {
+  "models": [
+   "gun_heavy"
+  ],
+  "parts": {
+   "body": "#3c3e44",
+   "parts": "#787a80",
+   "grip": "#5e4430",
+   "glow_light": "#48e0ff",
+   "accent": "#40a050"
+  },
+  "footprint": [
+   0.15,
+   1.15
+  ],
+  "height": 0.52,
+  "place": "held, not placed: origin = the hand point (middle of the firing fist on the grip); barrel along -Z (engine), up +Y; sidecar hand2 (support hand) and muzzle in the same axes"
+ },
+ "sniper": {
+  "models": [
+   "gun_sniper"
+  ],
+  "parts": {
+   "body": "#3c3e44",
+   "parts": "#787a80",
+   "grip": "#5e4430",
+   "glow_light": "#48e0ff",
+   "accent": "#3878d8"
+  },
+  "footprint": [
+   0.12,
+   1.34
+  ],
+  "height": 0.41,
+  "place": "held, not placed: origin = the hand point (middle of the firing fist on the grip); barrel along -Z (engine), up +Y; sidecar hand2 (support hand) and muzzle in the same axes"
+ },
+ "launcher": {
+  "models": [
+   "gun_launcher"
+  ],
+  "parts": {
+   "body": "#3c3e44",
+   "parts": "#787a80",
+   "grip": "#5e4430",
+   "glow_light": "#48e0ff",
+   "accent": "#e0b020"
+  },
+  "footprint": [
+   0.33,
+   1.15
+  ],
+  "height": 0.41,
+  "place": "held, not placed: origin = the hand point (middle of the firing fist on the grip); barrel along -Z (engine), up +Y; sidecar hand2 (support hand) and muzzle in the same axes"
+ }
+}

@@ -1,0 +1,216 @@
+{
+ "key": "mass_effect_2",
+ "title": "one mission (10-12 story, 10 recruit, 12 loyalty more)",
+ "archetype": "wave_arenas",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LANDING",
+   "rect": [
+    0,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "WAVE ARENA 1",
+   "rect": [
+    16,
+    0,
+    26,
+    18
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "AMBUSH HALLWAY",
+   "rect": [
+    42,
+    0,
+    20,
+    18
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "WAVE ARENA 2",
+   "rect": [
+    36,
+    18,
+    26,
+    18
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "track",
+   "label": "HOVER SEQUENCE",
+   "rect": [
+    6,
+    18,
+    30,
+    6
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "FINAL ARENA",
+   "rect": [
+    -20,
+    18,
+    26,
+    18
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    42,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    61,
+    18
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    36,
+    19
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    6,
+    19
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    17,
+    1
+   ]
+  },
+  {
+   "kind": "boss",
+   "at": [
+    -19,
+    19
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -18,
+    20
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "notes": [
+  "waves of 2-3 groups per arena, 3 cover rows",
+  "15-25 min"
+ ],
+ "mechanics": []
+}

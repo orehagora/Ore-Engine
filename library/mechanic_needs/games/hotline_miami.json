@@ -1,0 +1,1395 @@
+{
+ "key": "hotline_miami",
+ "world": "fixed levels",
+ "camera": [
+  "top-down"
+ ],
+ "unit": "chapter",
+ "atoms": [
+  {
+   "id": "cam-top-down",
+   "group": "camera",
+   "what": "The camera looks straight down or steeply down on the play area and follows the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "top-down",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-look-ahead-pull",
+   "group": "camera",
+   "what": "Holding a key slides the view toward the cursor to see farther ahead.",
+   "input": "hold key and move mouse",
+   "numbers": {
+    "distance": "unknown"
+   },
+   "feedback": "view slides",
+   "needs": [
+    "cam-top-down"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cam-sway-tilt",
+   "group": "camera",
+   "what": "The view slowly sways and rotates a little all the time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "swaying",
+   "needs": [
+    "cam-top-down"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "screen-warp-colours",
+   "group": "audio-feedback",
+   "what": "The screen colours pulse and warp in a dream-like way.",
+   "input": "",
+   "numbers": {},
+   "feedback": "colour pulse",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "screen-warp-effect",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walk-eight-way",
+   "group": "movement",
+   "what": "The avatar walks freely on the floor plane in any direction; there is no jump or sprint.",
+   "input": "WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation",
+   "needs": [],
+   "excludes": [
+    "jump"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "aim-at-cursor",
+   "group": "combat-ranged",
+   "what": "The avatar always faces the mouse cursor; attacks go that way.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "body turns",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "twin-stick-aim",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "lock-on-target",
+   "group": "combat-melee",
+   "what": "A key locks the aim onto the nearest enemy without moving the mouse.",
+   "input": "lock key",
+   "numbers": {},
+   "feedback": "marker on target",
+   "needs": [
+    "aim-at-cursor"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "lock-on",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-one-hit-death",
+   "group": "health",
+   "what": "Any single hit kills the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death effect",
+   "needs": [],
+   "excludes": [
+    "health-points"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "one-hit-death",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-one-hit-kill",
+   "group": "damage",
+   "what": "Almost every enemy dies from one hit of any weapon.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "one-hit-death",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "A button swings a close-range attack that damages what it hits in front.",
+   "input": "attack button",
+   "numbers": {
+    "damage": "unknown",
+    "range": "unknown"
+   },
+   "feedback": "swing animation, hit sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-punch-knockdown",
+   "group": "combat-melee",
+   "what": "Unarmed punches knock an enemy to the floor instead of killing.",
+   "input": "punch",
+   "numbers": {},
+   "feedback": "enemy falls",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "melee-blunt-vs-edged",
+   "group": "weapons",
+   "what": "Blunt weapons sometimes only knock down; edged weapons kill outright.",
+   "input": "swing",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "finish-downed-enemy",
+   "group": "combat-melee",
+   "what": "A knocked-down enemy can be finished by standing over it and pressing a button for a kill animation.",
+   "input": "button over downed enemy",
+   "numbers": {
+    "presses": "1 to several"
+   },
+   "feedback": "kill animation",
+   "needs": [
+    "melee-punch-knockdown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stealth-takedown",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "downed-enemy-gets-up",
+   "group": "enemies",
+   "what": "A knocked-down enemy stands up again after a few seconds if not finished.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "melee-punch-knockdown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "door-knockdown",
+   "group": "combat-melee",
+   "what": "Opening a door into an enemy standing behind it knocks them down.",
+   "input": "walk through door",
+   "numbers": {},
+   "feedback": "door swings, enemy falls",
+   "needs": [
+    "door-swing-push"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "door-swing-push",
+   "group": "level-pieces",
+   "what": "Doors swing open when walked into and swing back.",
+   "input": "walk into door",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "level-pieces",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "wall-slam-kill",
+   "group": "combat-melee",
+   "what": "A grabbed or knocked enemy next to a wall can be slammed into it to kill.",
+   "input": "button by wall",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "human-shield-grab",
+   "group": "combat-melee",
+   "what": "A person can be grabbed and held in front as a shield; guards may hold fire.",
+   "input": "grab action",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shoot-aim",
+   "group": "combat-ranged",
+   "what": "The player points a weapon at a spot and fires a shot that travels or hits instantly toward it.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "muzzle flash, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-pickup-swap",
+   "group": "weapons",
+   "what": "Weapons lie on the floor and drop from killed enemies; picking one drops the held one.",
+   "input": "pick up button",
+   "numbers": {
+    "carry": "1"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pickups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-no-reload-throw",
+   "group": "weapons",
+   "what": "Guns hold a fixed number of shots with no reload; an empty gun is only good for throwing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [
+    "ammo-clip-reload"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "throw-held-weapon",
+   "group": "combat-ranged",
+   "what": "The held weapon can be thrown; it stuns or kills whoever it hits.",
+   "input": "throw button",
+   "numbers": {},
+   "feedback": "spinning weapon",
+   "needs": [
+    "weapon-pickup-swap"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "throwing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-spread-shotgun",
+   "group": "weapons",
+   "what": "A shotgun fires a spread of pellets that can kill several.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-automatic",
+   "group": "weapons",
+   "what": "A rifle fires while the button is held.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "auto-fire",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-silenced",
+   "group": "weapons",
+   "what": "A silenced gun makes no noise that draws other enemies.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "noise-alerts",
+   "group": "stealth",
+   "what": "Shots, falls and breaking things make noise; people within hearing range turn to look or come to check.",
+   "input": "",
+   "numbers": {
+    "range": "by noise"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "noise-detection",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "gunshot-noise-draw",
+   "group": "stealth",
+   "what": "A loud gunshot draws every enemy in hearing range toward the sound.",
+   "input": "fire loud gun",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "enemies come running",
+   "needs": [
+    "noise-alerts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "vision-cone-sight",
+   "group": "stealth",
+   "what": "People see in a cone ahead within a range; walls block their sight.",
+   "input": "",
+   "numbers": {
+    "range": "unknown",
+    "angle": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "vision-cones",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mask-pick-per-chapter",
+   "group": "inventory",
+   "what": "Before each chapter the player picks one mask from those unlocked.",
+   "input": "pick mask",
+   "numbers": {
+    "masks": "26"
+   },
+   "feedback": "mask choice screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "power-ups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mask-ability-modifier",
+   "group": "abilities",
+   "what": "Each mask gives one small change: start with a weapon, faster finishes, longer combo, see further, dogs friendly, lethal doors, and so on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "mask-pick-per-chapter"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mask-unlock-score-or-find",
+   "group": "progression",
+   "what": "Masks are unlocked by high scores or found hidden in floors.",
+   "input": "",
+   "numbers": {},
+   "feedback": "unlock notice",
+   "needs": [
+    "mask-pick-per-chapter"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "unlockables",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-unlock-score",
+   "group": "progression",
+   "what": "High scores unlock more weapons that then appear in levels.",
+   "input": "",
+   "numbers": {},
+   "feedback": "unlock notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "unlockables",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-kill-points",
+   "group": "scoring",
+   "what": "Each kill gives points, more for varied and showy kills.",
+   "input": "",
+   "numbers": {},
+   "feedback": "floating points",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "combo-chain-timer",
+   "group": "scoring",
+   "what": "Kills in quick succession build a chain multiplier until a short timer runs out.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "combo counter",
+   "needs": [
+    "score-kill-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "killstreaks",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "score-style-bonuses",
+   "group": "scoring",
+   "what": "Bonuses are given for things like flexibility, boldness, mobility and short time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tally lines",
+   "needs": [
+    "score-kill-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "chapter-grade-screen",
+   "group": "ui-menus",
+   "what": "At the end of a chapter a tally screen shows points, bonuses, a letter grade and a play-style label.",
+   "input": "",
+   "numbers": {},
+   "feedback": "grade screen",
+   "needs": [
+    "score-style-bonuses"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-bonus-tally",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-counter-hud",
+   "group": "ui-hud",
+   "what": "The current score is shown as a number.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-counter-hud",
+   "group": "ui-hud",
+   "what": "A number shows ammunition in the weapon and in reserve.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo numbers",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "ammo-counter",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "floor-clear-to-advance",
+   "group": "match-rules",
+   "what": "Every enemy on a floor must die before the stairs lead to the next floor.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text prompt to go",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "floor-stairs-exit",
+   "group": "level-pieces",
+   "what": "Stairs or an exit move to the next floor once it is clear.",
+   "input": "walk onto stairs",
+   "numbers": {},
+   "feedback": "fade",
+   "needs": [
+    "floor-clear-to-advance"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "reach-goal",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "return-to-vehicle-end",
+   "group": "level-pieces",
+   "what": "After the last floor the player walks back out to the vehicle to end the chapter.",
+   "input": "walk to vehicle",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "floor-restart-on-death",
+   "group": "save",
+   "what": "Dying restarts the current floor at once with enemies reset; a key press restarts.",
+   "input": "press restart",
+   "numbers": {
+    "delay": "near zero"
+   },
+   "feedback": "death screen text",
+   "needs": [
+    "health-one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "instant-retry",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "floor-checkpoint-per-floor",
+   "group": "save",
+   "what": "Each cleared floor acts as a checkpoint for the chapter.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "floor-restart-on-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "checkpoints",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-layout-shuffle",
+   "group": "enemies",
+   "what": "On a restart enemies may stand in slightly different places or hold different weapons.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "floor-restart-on-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "chapter-chain-order",
+   "group": "progression",
+   "what": "Chapters are played in a fixed order, each opened by finishing the last; finished ones can be replayed.",
+   "input": "",
+   "numbers": {
+    "chapters": "19"
+   },
+   "feedback": "chapter select",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chapter-phone-brief",
+   "group": "dialogue",
+   "what": "Each chapter starts with a phone message giving an address and a job.",
+   "input": "",
+   "numbers": {},
+   "feedback": "message text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interlude-shop-visit",
+   "group": "world",
+   "what": "Between chapters the avatar visits a small shop or place and talks to a clerk.",
+   "input": "walk and talk",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "dialogue-box"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "second-fighter-knife-only",
+   "group": "match-rules",
+   "what": "Later chapters swap to a different fighter who uses only a knife and different rules.",
+   "input": "",
+   "numbers": {
+    "chapters": "4"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hidden-letter-pickup",
+   "group": "pickups",
+   "what": "Hidden pieces in floors are collected toward an extra ending.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "collectibles",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-melee-guard",
+   "group": "enemies",
+   "what": "A melee guard walks toward the avatar once it notices and swings to kill.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-chase-on-sight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-chase-on-sight",
+   "group": "enemies",
+   "what": "An enemy that sees the player moves toward them.",
+   "input": "",
+   "numbers": {
+    "sight_range": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-gun-guard",
+   "group": "enemies",
+   "what": "A gun guard shoots at the avatar on sight from range; one bullet kills.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-ranged-shot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ranged-shot",
+   "group": "enemies",
+   "what": "An enemy fires projectiles at the player from range.",
+   "input": "",
+   "numbers": {},
+   "feedback": "projectile and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-burst-fire",
+   "group": "enemies",
+   "what": "Soldiers fire in short bursts with spread.",
+   "input": "",
+   "numbers": {},
+   "feedback": "muzzle flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-patrol-route",
+   "group": "enemies",
+   "what": "An enemy walks a set route or back and forth until it notices the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "patrol-ai",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-dog-fast-bite",
+   "group": "enemies",
+   "what": "A dog runs fast at the avatar and bites; it cannot be punched down, only killed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-chase-on-sight"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-heavy-two-hit",
+   "group": "enemies",
+   "what": "A heavy thug survives one blunt hit and hits hard; edged weapons or guns kill it.",
+   "input": "",
+   "numbers": {
+    "hits": "2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-sleeper-idle",
+   "group": "enemies",
+   "what": "Some enemies sit, sleep or stand idle until noise or sight wakes them.",
+   "input": "",
+   "numbers": {
+    "wake_time": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "noise-alerts"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-alert-shout",
+   "group": "enemies",
+   "what": "A guard who sees the avatar shouts and turns nearby guards toward it.",
+   "input": "",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-pick-up-weapon",
+   "group": "enemies",
+   "what": "An unarmed or disarmed enemy runs to pick up a weapon from the floor.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "weapon-pickup-swap"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-turn-reaction-delay",
+   "group": "enemies",
+   "what": "Enemies take a short moment to react after seeing the avatar.",
+   "input": "",
+   "numbers": {
+    "delay": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-arena-lock",
+   "group": "bosses",
+   "what": "Entering a boss room closes the way out until the boss is beaten.",
+   "input": "",
+   "numbers": {},
+   "feedback": "doors close",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-room-pattern",
+   "group": "bosses",
+   "what": "A boss in a closed room follows a set pattern that must be read and punished.",
+   "input": "",
+   "numbers": {
+    "bosses": "about 4"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-arena-lock"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "blood-gore-pool",
+   "group": "audio-feedback",
+   "what": "Kills leave blood pools and bodies that stay on the floor.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blood",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "blood-gore-effects",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hit-flash",
+   "group": "audio-feedback",
+   "what": "A struck character flashes or tints for a moment and a hit sound plays.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-feedback",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "world",
+   "what": "A non-interactive scene plays between play parts; it can usually be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "full scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-stops-on-clear",
+   "group": "audio-feedback",
+   "what": "When a floor is cleared the music stops, leaving a quiet hum.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music cut",
+   "needs": [
+    "music-per-area"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo-reserve",
+   "group": "weapons",
+   "what": "A weapon uses ammunition from a limited supply; at zero it cannot fire.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "ammo counter",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dialogue-box",
+   "group": "dialogue",
+   "what": "A character's lines appear in a text box, advanced by a button.",
+   "input": "advance button",
+   "numbers": {},
+   "feedback": "text box, voice or beeps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "dialogue",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tutorial-prompt",
+   "group": "ui-hud",
+   "what": "Short on-screen hints teach a control the first time it is needed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hint text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "tutorial-prompts",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "loading-screen",
+   "group": "ui-menus",
+   "what": "A loading screen shows while the next area loads.",
+   "input": "",
+   "numbers": {},
+   "feedback": "loading screen, hints",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "loading-screen",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-death-effect",
+   "group": "enemies",
+   "what": "A killed enemy plays a death effect and disappears.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst or fall animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hard-mode-unlock",
+   "group": "match-rules",
+   "what": "Finishing the game unlocks a harder mode with tougher enemy mixes.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "no",
+   "existing_id": "difficulty",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "floor-rooms-corridors",
+   "group": "world",
+   "what": "Each floor is a flat plan of rooms joined by doors and corridors with loose weapons and 6-20 enemies.",
+   "input": "",
+   "numbers": {
+    "enemies": "6 to 20 per floor"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-top-down",
+  "cam-sway-tilt",
+  "screen-warp-colours",
+  "walk-eight-way",
+  "aim-at-cursor",
+  "health-one-hit-death",
+  "enemy-one-hit-kill",
+  "melee-attack",
+  "melee-punch-knockdown",
+  "melee-blunt-vs-edged",
+  "finish-downed-enemy",
+  "downed-enemy-gets-up",
+  "door-knockdown",
+  "door-swing-push",
+  "shoot-aim",
+  "weapon-pickup-swap",
+  "ammo-no-reload-throw",
+  "throw-held-weapon",
+  "noise-alerts",
+  "gunshot-noise-draw",
+  "vision-cone-sight",
+  "score-kill-points",
+  "combo-chain-timer",
+  "score-style-bonuses",
+  "chapter-grade-screen",
+  "score-counter-hud",
+  "ammo-counter-hud",
+  "floor-clear-to-advance",
+  "floor-stairs-exit",
+  "return-to-vehicle-end",
+  "floor-restart-on-death",
+  "floor-checkpoint-per-floor",
+  "enemy-layout-shuffle",
+  "chapter-chain-order",
+  "chapter-phone-brief",
+  "enemy-melee-guard",
+  "enemy-chase-on-sight",
+  "enemy-gun-guard",
+  "enemy-ranged-shot",
+  "enemy-patrol-route",
+  "enemy-alert-shout",
+  "enemy-turn-reaction-delay",
+  "blood-gore-pool",
+  "hit-flash",
+  "cutscene-play",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "music-per-area",
+  "music-stops-on-clear",
+  "achievements-list",
+  "autosave",
+  "ammo-reserve",
+  "dialogue-box",
+  "tutorial-prompt",
+  "loading-screen",
+  "enemy-death-effect",
+  "floor-rooms-corridors"
+ ],
+ "not_sure": [
+  "The camera pull key and its distance are from memory.",
+  "Whether guns can ever be reloaded or only thrown when empty is from memory.",
+  "Combo timer length is unknown.",
+  "Exact grade letters and the play-style label rules are not known.",
+  "Which enemies take two hits (heavy thugs) is from memory."
+ ]
+}

@@ -1,0 +1,460 @@
+{
+ "key": "chrome_dinosaur_runner",
+ "world": "side view",
+ "camera": [
+  "side",
+  "fixed"
+ ],
+ "unit": "run",
+ "atoms": [
+  {
+   "id": "camera-side-fixed-runner",
+   "group": "camera",
+   "what": "A fixed side camera with the runner at a set spot near the left; the ground scrolls past.",
+   "input": "",
+   "numbers": {
+    "screen": "600 x 150 px",
+    "runner_x": "50 px"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "side-scroller",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "auto-run",
+   "group": "movement",
+   "what": "The player character runs forward by itself; the player only jumps and ducks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "auto-run",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump-one-button",
+   "group": "movement",
+   "what": "One button makes a fixed-arc jump.",
+   "input": "jump button or tap",
+   "numbers": {
+    "v0": "-10 px/frame",
+    "gravity": "0.6 px/frame2",
+    "peak": "about 83 px"
+   },
+   "feedback": "jump sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump-early-release-cut",
+   "group": "movement",
+   "what": "Releasing jump early stops the rise.",
+   "input": "release jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "variable-jump",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "duck-low-profile",
+   "group": "movement",
+   "what": "Holding down ducks into a long low body that fits under fliers.",
+   "input": "hold down",
+   "numbers": {
+    "box": "59 x 25 px"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fast-fall-in-air",
+   "group": "movement",
+   "what": "Pressing down in the air falls much faster.",
+   "input": "down in air",
+   "numbers": {
+    "fall_multiplier": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "speed-ramp-endless",
+   "group": "match-rules",
+   "what": "Run speed rises every frame up to a cap.",
+   "input": "",
+   "numbers": {
+    "start": "6 px/frame",
+    "add": "0.001 a frame",
+    "cap": "13"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-distance",
+   "group": "scoring",
+   "what": "The score is distance run times a factor.",
+   "input": "",
+   "numbers": {
+    "factor": "0.025 per px"
+   },
+   "feedback": "score counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-milestone-flash",
+   "group": "ui-hud",
+   "what": "The score flashes and pings at every hundred points.",
+   "input": "",
+   "numbers": {
+    "every": "100 points"
+   },
+   "feedback": "flash and ping",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-saved",
+   "group": "save",
+   "what": "The best score is kept between plays.",
+   "input": "",
+   "numbers": {},
+   "feedback": "HI score shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "high-score-stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spawn-gap-by-speed",
+   "group": "hazards",
+   "what": "The gap between obstacles grows with speed plus randomness.",
+   "input": "",
+   "numbers": {
+    "coefficient": "0.6"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spawn-clear-start",
+   "group": "hazards",
+   "what": "No obstacle appears for the first moments of a run.",
+   "input": "",
+   "numbers": {
+    "time": "3 s"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "obstacle-cluster",
+   "group": "hazards",
+   "what": "Ground obstacles appear in clusters of up to three.",
+   "input": "",
+   "numbers": {
+    "max": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spawn-no-triple-repeat",
+   "group": "hazards",
+   "what": "The same obstacle kind may not appear more than twice in a row.",
+   "input": "",
+   "numbers": {
+    "max_repeat": "2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "obstacle-unlock-by-speed",
+   "group": "hazards",
+   "what": "Harder obstacle kinds start only above set speeds: big clusters, then low fliers at set heights.",
+   "input": "",
+   "numbers": {
+    "clusters": "speed 4 and 7",
+    "fliers": "speed 8.5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hitbox-two-stage",
+   "group": "damage",
+   "what": "Collision checks a loose outer box first, then smaller inner boxes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "one-hit-death",
+   "group": "health",
+   "what": "Any bullet or blast kills a foot soldier outright, on both sides.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death scream",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "one-hit-death",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run-over-restart-delay",
+   "group": "match-rules",
+   "what": "A hit stops the run and shows a game over panel; restart waits briefly to avoid accidental presses.",
+   "input": "",
+   "numbers": {
+    "delay": "750 ms"
+   },
+   "feedback": "restart icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "instant-restart",
+   "group": "match-rules",
+   "what": "One press starts a new run at once with no loading.",
+   "input": "jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "instant-retry",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "day-night-invert-score",
+   "group": "world",
+   "what": "At a score step the colours invert to night with a slow fade, and back later.",
+   "input": "",
+   "numbers": {
+    "at": "700 points",
+    "fade": "12 s"
+   },
+   "feedback": "stars and moon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "day-night",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "parallax-clouds-ground",
+   "group": "world",
+   "what": "Clouds drift slowly and the ground strip repeats.",
+   "input": "",
+   "numbers": {
+    "clouds": "max 6",
+    "speed": "0.2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "idle-intro-run-in",
+   "group": "ui-menus",
+   "what": "Before the first press the runner idles and blinks; the first press runs it in.",
+   "input": "first press",
+   "numbers": {
+    "intro": "1.5 s"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sfx-jump-hit-ping",
+   "group": "audio-feedback",
+   "what": "Short sounds for jump, hit and score milestone.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "slow-mode-option",
+   "group": "ui-menus",
+   "what": "An easier setting starts slower with a lower cap.",
+   "input": "",
+   "numbers": {
+    "start": "4.2",
+    "cap": "9"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "accessibility-toggles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-jump-duck-timing",
+   "group": "allies",
+   "what": "The auto-player jumps or ducks by the distance to the next obstacle at the current speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "bot-explorer",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "camera-side-fixed-runner",
+  "auto-run",
+  "jump-one-button",
+  "jump-early-release-cut",
+  "duck-low-profile",
+  "fast-fall-in-air",
+  "speed-ramp-endless",
+  "score-distance",
+  "score-milestone-flash",
+  "high-score-saved",
+  "spawn-gap-by-speed",
+  "spawn-clear-start",
+  "obstacle-cluster",
+  "spawn-no-triple-repeat",
+  "obstacle-unlock-by-speed",
+  "hitbox-two-stage",
+  "one-hit-death",
+  "run-over-restart-delay",
+  "instant-restart",
+  "day-night-invert-score",
+  "parallax-clouds-ground",
+  "idle-intro-run-in",
+  "sfx-jump-hit-ping",
+  "slow-mode-option",
+  "bot-jump-duck-timing"
+ ],
+ "not_sure": [
+  "Large obstacle size, flier heights, sounds and early-release jump rule are from memory.",
+  "Jump launch speed differs between source versions."
+ ]
+}

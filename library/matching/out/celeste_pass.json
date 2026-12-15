@@ -1,0 +1,1660 @@
+{
+ "title": "celeste",
+ "mechanics": [
+  {
+   "id": "side-scroller",
+   "weight": 3,
+   "why": "Camera on one plane that follows the climber room by room; the view mode the whole game is played in."
+  },
+  {
+   "id": "walking",
+   "weight": 3,
+   "why": "Parent of every ground move: running along the floor of a room with A and D."
+  },
+  {
+   "id": "ground-running",
+   "weight": 3,
+   "why": "Fixed quick run speed left and right, with fast acceleration and stop, the base of precise platforming."
+  },
+  {
+   "id": "jumping",
+   "weight": 3,
+   "why": "Jump on C from the ground; the main input along with the air burst and the grab."
+  },
+  {
+   "id": "variable-jump",
+   "weight": 3,
+   "why": "Holding C longer rises higher, letting go early cuts the rise: how jump height is controlled."
+  },
+  {
+   "id": "dash",
+   "weight": 3,
+   "why": "Burst on X in any of eight directions held with W A S D, once per air time, refilled on landing or by a crystal; the signature move."
+  },
+  {
+   "id": "climbing",
+   "weight": 3,
+   "why": "Holding Z on a wall grabs it; W and S move up and down the wall while the grip lasts."
+  },
+  {
+   "id": "stamina",
+   "weight": 3,
+   "why": "A grip meter drained while holding or climbing a wall, flashing before it runs out, refilled on the ground."
+  },
+  {
+   "id": "wall-jump",
+   "weight": 3,
+   "why": "C while on a wall kicks off it, neutral up or away; a main route-finding move."
+  },
+  {
+   "id": "level-based",
+   "weight": 3,
+   "why": "The fixed authored chapters and their rooms are the play field of the game."
+  },
+  {
+   "id": "room-graph",
+   "weight": 3,
+   "why": "Each chapter is a chain of single-screen rooms joined at their edges, the camera cutting from one to the next."
+  },
+  {
+   "id": "reach-goal",
+   "weight": 3,
+   "why": "A room or chapter is passed by leaving through its far edge or touching the final flag."
+  },
+  {
+   "id": "hazards",
+   "weight": 3,
+   "why": "Spikes, pits and crushing parts kill the climber in every chapter."
+  },
+  {
+   "id": "one-hit-death",
+   "weight": 3,
+   "why": "Any touch of a hazard is an instant death, no health."
+  },
+  {
+   "id": "instant-retry",
+   "weight": 3,
+   "why": "After a death the climber is back at the start of the room in well under a second with the room reset."
+  },
+  {
+   "id": "checkpoints",
+   "weight": 3,
+   "why": "The start of each room is the respawn point, so progress is never lost."
+  },
+  {
+   "id": "power-ups",
+   "weight": 3,
+   "why": "Refill crystals restore the air burst in mid-air and come back after a short wait; most room puzzles are built on them."
+  },
+  {
+   "id": "pickups",
+   "weight": 2,
+   "why": "Parent of the crystal and berry pickups: touched to collect."
+  },
+  {
+   "id": "collectibles",
+   "weight": 2,
+   "why": "Optional berries hidden in hard routes, counted on the plate and on the chapter-complete card."
+  },
+  {
+   "id": "fall-respawn",
+   "weight": 2,
+   "why": "Falling into a pit below the room is a death with the same quick restart."
+  },
+  {
+   "id": "air-control",
+   "weight": 2,
+   "why": "Horizontal steering while airborne, slightly softer than on the ground."
+  },
+  {
+   "id": "wall-slide",
+   "weight": 2,
+   "why": "Pressing into a wall without grabbing slows the fall."
+  },
+  {
+   "id": "coyote-time",
+   "weight": 2,
+   "why": "A jump pressed a few frames after leaving a ledge still works, a forgiving timer."
+  },
+  {
+   "id": "jump-buffer",
+   "weight": 2,
+   "why": "A jump pressed a few frames before landing fires on landing."
+  },
+  {
+   "id": "bounce-pads",
+   "weight": 2,
+   "why": "Springs found in several chapters throw the climber upwards or sideways."
+  },
+  {
+   "id": "falling-platforms",
+   "weight": 2,
+   "why": "Crumbling blocks give way a moment after being stood on, then return."
+  },
+  {
+   "id": "moving-platforms",
+   "weight": 2,
+   "why": "Blocks that ride along a track when touched or on a loop carry the climber between rooms."
+  },
+  {
+   "id": "new:crush-block",
+   "weight": 2,
+   "why": "A large block that slams in the direction the climber air-bursts at it, travelling until it hits a wall and then returning slowly; can be used as a moving floor or wall."
+  },
+  {
+   "id": "new:dream-block",
+   "weight": 2,
+   "why": "A block whose inside the climber can pass through only during the air burst, losing control until exiting; touching its inside without a burst kills."
+  },
+  {
+   "id": "gliding",
+   "weight": 2,
+   "why": "A held floaty creature that slows a fall and lets the climber glide across a gap."
+  },
+  {
+   "id": "enemy-flier-swoop",
+   "weight": 2,
+   "why": "Pursuing flier enemies that track the climber at slow speed and charge in a straight line."
+  },
+  {
+   "id": "enemy-ai",
+   "weight": 2,
+   "why": "Parent of pursuing enemies and bosses: they react to where the climber is."
+  },
+  {
+   "id": "bosses",
+   "weight": 2,
+   "why": "Two timed chase or boss sections where a pursuer follows the climber through a chapter."
+  },
+  {
+   "id": "contact-damage",
+   "weight": 2,
+   "why": "Touching a pursuer or an enemy kills the climber at once."
+  },
+  {
+   "id": "bullet-patterns",
+   "weight": 2,
+   "why": "The late boss section fires a set pattern of orbs the climber must avoid and use."
+  },
+  {
+   "id": "dialogue",
+   "weight": 2,
+   "why": "Short conversations with sprite portraits and tick sounds; people the climber meets on the mountain."
+  },
+  {
+   "id": "title-menu",
+   "weight": 2,
+   "why": "Start screen with the title and a play button."
+  },
+  {
+   "id": "level-select",
+   "weight": 2,
+   "why": "Chapters are picked from a chapter grid with a preview, with later ones opening when the previous is finished."
+  },
+  {
+   "id": "level-clear",
+   "weight": 2,
+   "why": "A chapter-complete card shows the result of finishing a chapter: time, berries, deaths."
+  },
+  {
+   "id": "music-ambience",
+   "weight": 2,
+   "why": "Each chapter has its own looping synth music and soft ambient wind, so music follows the area."
+  },
+  {
+   "id": "area-names",
+   "weight": 1,
+   "why": "A name card flashes when a new chapter starts."
+  },
+  {
+   "id": "camera-shake",
+   "weight": 1,
+   "why": "Light screen shake on landing hard, on crushing blocks and on the boss hits."
+  },
+  {
+   "id": "footsteps",
+   "weight": 1,
+   "why": "Soft steps while running, snow or stone by surface, heard from the side."
+  },
+  {
+   "id": "pause-menu",
+   "weight": 1,
+   "why": "The game can be paused with a small menu: resume, restart room, back to chapters."
+  },
+  {
+   "id": "timer-hud",
+   "weight": 1,
+   "why": "A chapter clock readout shown on the screen."
+  },
+  {
+   "id": "high-score-stats",
+   "weight": 1,
+   "why": "Best time, deaths and berries per chapter are stored and shown on the chapter card."
+  },
+  {
+   "id": "cutscenes",
+   "weight": 1,
+   "why": "Short story scenes at the start and end of chapters, skippable."
+  },
+  {
+   "id": "save-slots",
+   "weight": 1,
+   "why": "Three save files keep chapters and berries."
+  },
+  {
+   "id": "difficulty",
+   "weight": 1,
+   "why": "Assist options: slow game speed, infinite air bursts, invincible, so anyone can finish."
+  },
+  {
+   "id": "unlockables",
+   "weight": 1,
+   "why": "Harder alternate versions of chapters open after collecting a key item in the chapter."
+  }
+ ],
+ "level": {
+  "level_structure": "level_select_stages",
+  "difficulty_curve": "authored_per_level",
+  "layout": "side_scroll_rooms",
+  "theme": "snowy mountain climb through ruins, caves and sky",
+  "layout_notes": "Ten chapters picked from a chapter grid; each is a chain of single-screen rooms joined at their edges, with the camera cutting from room to room and the player restarting at the room start after every death."
+ },
+ "screens": {
+  "menu": {
+   "elements": [
+    "title",
+    "play_button"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n                                                                                                \n                        +----------------------------------------------+                        \n                        |                                              |                        \n                        |                                              |                        \n                        |                   CELESTE                    |                        \n                        |                                              |                        \n                        |                                              |                        \n                        +----------------------------------------------+                        \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                      +------------------+                                      \n                                      |                  |                                      \n                                      |       PLAY       |                                      \n                                      |                  |                                      \n                                      +------------------+                                      \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Draw the start menu screen as a 16:9 image copying this ASCII layout exactly: every box in the same position, size and proportion, each label standing for that element and not painted as text unless it is a plain heading. The title box shows the game title in large capitals; the PLAY button holds the word PLAY; nothing else appears on the screen. Style for every screen: dark navy backdrop with faint falling snow, 3 px pale-pink frame with a one-step bevel, off-white pixel-style lettering, soft pink highlights, flat shapes with no gradients.\n                                                                                                \n                                                                                                \n                                                                                                \n                        +----------------------------------------------+                        \n                        |                                              |                        \n                        |                                              |                        \n                        |                   CELESTE                    |                        \n                        |                                              |                        \n                        |                                              |                        \n                        +----------------------------------------------+                        \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                      +------------------+                                      \n                                      |                  |                                      \n                                      |       PLAY       |                                      \n                                      |                  |                                      \n                                      +------------------+                                      \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                "
+  },
+  "stage_select": {
+   "elements": [
+    "stage_grid",
+    "stage_preview",
+    "stage_name"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n  +--------------------------------------------------------+  +------------------------------+  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |        STAGE PREVIEW         |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                       STAGE GRID                       |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  +------------------------------+  \n  |                                                        |                                    \n  |                                                        |  +------------------------------+  \n  |                                                        |  |                              |  \n  |                                                        |  |          STAGE NAME          |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  +--------------------------------------------------------+  +------------------------------+  \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Draw the chapter select screen as a 16:9 image copying this ASCII layout exactly: every box in the same position, size and proportion, each label standing for that element and not painted as text unless it is a plain heading. The STAGE GRID holds ten equal square chapter tiles in two rows of five, tiles left blank for the engine; STAGE PREVIEW is left empty for a live picture; STAGE NAME is a blank text strip. Style for every screen: dark navy backdrop with faint falling snow, 3 px pale-pink frame with a one-step bevel, off-white pixel-style lettering, soft pink highlights, flat shapes with no gradients.\n                                                                                                \n                                                                                                \n  +--------------------------------------------------------+  +------------------------------+  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |        STAGE PREVIEW         |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                       STAGE GRID                       |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  |                                                        |  +------------------------------+  \n  |                                                        |                                    \n  |                                                        |  +------------------------------+  \n  |                                                        |  |                              |  \n  |                                                        |  |          STAGE NAME          |  \n  |                                                        |  |                              |  \n  |                                                        |  |                              |  \n  +--------------------------------------------------------+  +------------------------------+  \n                                                                                                \n                                                                                                "
+  },
+  "hud": {
+   "elements": [
+    "currency",
+    "timer"
+   ],
+   "empty_boxes": [],
+   "code_art": "                                                                                                \n  +----------------+                                                        +----------------+  \n  |    CURRENCY    |                                                        |     TIMER      |  \n  +----------------+                                                        +----------------+  \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Draw the in-play overlay screen as a 16:9 image copying this ASCII layout exactly: every box in the same position, size and proportion, each label standing for that element and not painted as text unless it is a plain heading. Only two small blank plates appear, top left for the berry count and top right for the clock; both are left blank, the labels are positions only, and the whole rest of the picture stays fully transparent for the play view. Style for every screen: dark navy backdrop with faint falling snow, 3 px pale-pink frame with a one-step bevel, off-white pixel-style lettering, soft pink highlights, flat shapes with no gradients.\n                                                                                                \n  +----------------+                                                        +----------------+  \n  |    CURRENCY    |                                                        |     TIMER      |  \n  +----------------+                                                        +----------------+  \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                "
+  },
+  "game_over": {
+   "elements": [
+    "match_result_banner",
+    "high_score",
+    "menu_button"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n                    +------------------------------------------------------+                    \n                    |                                                      |                    \n                    |                                                      |                    \n                    |                 MATCH RESULT BANNER                  |                    \n                    |                                                      |                    \n                    |                                                      |                    \n                    +------------------------------------------------------+                    \n                                                                                                \n                                                                                                \n                              +----------------------------------+                              \n                              |                                  |                              \n                              |            HIGH SCORE            |                              \n                              |                                  |                              \n                              +----------------------------------+                              \n                                                                                                \n                                                                                                \n                                                                                                \n                                      +------------------+                                      \n                                      |                  |                                      \n                                      |       MENU       |                                      \n                                      |                  |                                      \n                                      +------------------+                                      \n                                                                                                \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Draw the chapter complete screen as a 16:9 image copying this ASCII layout exactly: every box in the same position, size and proportion, each label standing for that element and not painted as text unless it is a plain heading. The banner and the best-time plate are left blank for the engine to write text; the MENU button holds the word MENU. Style for every screen: dark navy backdrop with faint falling snow, 3 px pale-pink frame with a one-step bevel, off-white pixel-style lettering, soft pink highlights, flat shapes with no gradients.\n                                                                                                \n                                                                                                \n                    +------------------------------------------------------+                    \n                    |                                                      |                    \n                    |                                                      |                    \n                    |                 MATCH RESULT BANNER                  |                    \n                    |                                                      |                    \n                    |                                                      |                    \n                    +------------------------------------------------------+                    \n                                                                                                \n                                                                                                \n                              +----------------------------------+                              \n                              |                                  |                              \n                              |            HIGH SCORE            |                              \n                              |                                  |                              \n                              +----------------------------------+                              \n                                                                                                \n                                                                                                \n                                                                                                \n                                      +------------------+                                      \n                                      |                  |                                      \n                                      |       MENU       |                                      \n                                      |                  |                                      \n                                      +------------------+                                      \n                                                                                                \n                                                                                                \n                                                                                                "
+  }
+ },
+ "assets": {
+  "models": [
+   {
+    "kind": "hazard",
+    "name": "spike row",
+    "prompt": "Low-poly row of metal spikes, sharp triangular teeth on a flat base, grey with a bright tip, one metre wide, flat shaded, rotatable for floor, wall and ceiling."
+   },
+   {
+    "kind": "pickup",
+    "name": "Dasu Crystal",
+    "prompt": "Low-poly green diamond crystal floating over a small ring, faceted, glowing edge, about half a metre tall, gentle bobbing pivot, flat shaded."
+   },
+   {
+    "kind": "pickup",
+    "name": "Strawberrv",
+    "prompt": "Low-poly red berry with small yellow seeds and a green leaf cap, plump round shape, about half a metre, flat shaded, a pair of tiny wings option."
+   },
+   {
+    "kind": "prop",
+    "name": "spring pad",
+    "prompt": "Low-poly spring pad: red coil under a round yellow plate, one metre wide, compresses when stood on, flat shaded, wall and floor versions."
+   },
+   {
+    "kind": "prop",
+    "name": "crumble block",
+    "prompt": "Low-poly cracked stone block, one metre cube with deep grooves and loose pebbles, that falls apart when stood on, flat shaded."
+   },
+   {
+    "kind": "prop",
+    "name": "moving platform",
+    "prompt": "Low-poly metal block platform with end gear teeth and a shaded top face, two by one metres, rides on a visible track line, flat shaded."
+   },
+   {
+    "kind": "prop",
+    "name": "Dream Blok",
+    "prompt": "Low-poly translucent block with a starry dark inner and a glowing white dotted border, two by two metres, flat shaded, pulsating edge."
+   }
+  ],
+  "sheet_rule": "One sheet per shared prop is applied to its model at run time; chapter looks come from each chapter's own floor, wall and trim sheets, never one sheet per combination.",
+  "texture_sheets": [
+   {
+    "id": "spike_sheet",
+    "for": "prop:spike row",
+    "description": "64x64 px sheet of dark grey steel spikes with bright pale tips and a shaded base strip, hard pixel shading, light top edge, tiles horizontally."
+   },
+   {
+    "id": "crystal_sheet",
+    "for": "prop:Dasu Crystal",
+    "description": "64x64 px sheet of a green faceted crystal with a bright white edge highlight, a deep green inner and darker facet lines, hard pixel shading, tiles on all edges."
+   },
+   {
+    "id": "berry_sheet",
+    "for": "prop:Strawberrv",
+    "description": "64x64 px sheet of a red berry with small yellow seed dots and a green leaf cap, bright rim light, hard pixel shading, no tiling needed."
+   },
+   {
+    "id": "spring_sheet",
+    "for": "prop:spring pad",
+    "description": "64x64 px sheet with a red coil, yellow plate and a dark steel base, bright upper edge, hard pixel shading, tiles horizontally."
+   },
+   {
+    "id": "crumble_sheet",
+    "for": "prop:crumble block",
+    "description": "64x64 px sheet of cracked pale stone with deep dark grooves and a light top bevel, hard pixel shading, tiles on all four edges."
+   },
+   {
+    "id": "platform_sheet",
+    "for": "prop:moving platform",
+    "description": "64x64 px sheet of riveted grey steel with a yellow stripe and shaded bottom edge, hard pixel shading, tiles on all four edges."
+   },
+   {
+    "id": "dream_sheet",
+    "for": "prop:Dream Blok",
+    "description": "64x64 px sheet of dark navy with tiny white stars and a glowing white dotted border, soft pixel shading, tiles on all four edges."
+   }
+  ]
+ },
+ "levels": [
+  {
+   "name": "Prologua",
+   "layout": "side_scroll_rooms",
+   "theme": "frozen trail below the peak",
+   "prompt": "A single side-scrolling trail of about seven connected rooms on one plane, rising gently from a snow-covered trailhead at the left through a rope-and-plank footbridge over a gorge to a rocky overhang at the right. Platforms are two to six metres wide with one short wall near the end for the first grab. No hazards except the pit under the bridge; the camera frames each room fully and sight lines run flat left to right.",
+   "spawns": [
+    "player_spawn",
+    "platforms",
+    "ledges"
+   ],
+   "chokepoints": [
+    "the bridge crossing"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Prologua floor",
+     "prompt": "64x64 px tiling floor sheet of packed snow with ice patches, muted palette matching frozen trail below the peak, hard pixel edges, a light top bevel and dark underside shadow, seamless on all edges."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Prologua walls",
+     "prompt": "64x64 px tiling wall sheet of grey rock face with horizontal strata, darker than the floor so the walls read as background, coarse pixel shading, seamless on all four edges with no repeated stubs."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Prologua trim",
+     "prompt": "64x64 px tiling trim sheet of wooden plank edging and rope, thin strip detail with a bright upper edge and shaded lower edge, seamless along its length."
+    },
+    {
+     "kind": "prop",
+     "name": "rope bridge span",
+     "prompt": "Low-poly rope bridge span for frozen trail below the peak, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "trail marker post",
+     "prompt": "Low-poly trail marker post for frozen trail below the peak, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "snow-capped boulder",
+     "prompt": "Low-poly snow-capped boulder for frozen trail below the peak, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "set_piece",
+     "name": "a plank-and-rope crossing that sags under the climber",
+     "prompt": "Large low-poly set piece: a plank-and-rope crossing that sags under the climber, built to frame the chapter and sit behind the play plane, flat shaded with few polygons, clear silhouette from the side."
+    },
+    {
+     "kind": "skybox",
+     "name": "Prologua sky",
+     "prompt": "Wide side-on skybox: pale blue winter morning with thin streaks of cloud, soft banded colours with a few pixel-style stars or flakes, seamless horizontally."
+    },
+    {
+     "kind": "ambience",
+     "name": "Prologua ambience",
+     "prompt": "Looping ambience: light wind and a distant creaking bridge, quiet and soft so it sits under the music, about twenty seconds, seamless loop."
+    }
+   ]
+  },
+  {
+   "name": "Forsaken Citi",
+   "layout": "side_scroll_rooms",
+   "theme": "ruined tram depot under snow",
+   "prompt": "A chain of about twenty side-scroll rooms through a snow-buried depot: broken platforms of concrete, rusted girders and tram arches stacked up the screen. Early rooms are flat with spikes in floor gaps; later rooms climb tall shafts using walls on both sides, with crumbling blocks on the girders and springs at the sides. The chapter ends on a high roof with a long open view to the right.",
+   "spawns": [
+    "player_spawn",
+    "platforms",
+    "hazard_zone"
+   ],
+   "chokepoints": [
+    "narrow wall shafts"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Forsaken Citi floor",
+     "prompt": "64x64 px tiling floor sheet of cracked concrete with snow drifts, muted palette matching ruined tram depot under snow, hard pixel edges, a light top bevel and dark underside shadow, seamless on all edges."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Forsaken Citi walls",
+     "prompt": "64x64 px tiling wall sheet of rusted girders and brick with peeling paint, darker than the floor so the walls read as background, coarse pixel shading, seamless on all four edges with no repeated stubs."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Forsaken Citi trim",
+     "prompt": "64x64 px tiling trim sheet of frosted steel edge rails, thin strip detail with a bright upper edge and shaded lower edge, seamless along its length."
+    },
+    {
+     "kind": "prop",
+     "name": "broken tram carriage shell",
+     "prompt": "Low-poly broken tram carriage shell for ruined tram depot under snow, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "rusty girder stack",
+     "prompt": "Low-poly rusty girder stack for ruined tram depot under snow, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "dead street lamp",
+     "prompt": "Low-poly dead street lamp for ruined tram depot under snow, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "set_piece",
+     "name": "a toppled arch of girders forming a climbing shaft",
+     "prompt": "Large low-poly set piece: a toppled arch of girders forming a climbing shaft, built to frame the chapter and sit behind the play plane, flat shaded with few polygons, clear silhouette from the side."
+    },
+    {
+     "kind": "skybox",
+     "name": "Forsaken Citi sky",
+     "prompt": "Wide side-on skybox: grey overcast with drifting flakes and a dim sun disc, soft banded colours with a few pixel-style stars or flakes, seamless horizontally."
+    },
+    {
+     "kind": "ambience",
+     "name": "Forsaken Citi ambience",
+     "prompt": "Looping ambience: steady wind with metal creaks and drips, quiet and soft so it sits under the music, about twenty seconds, seamless loop."
+    }
+   ]
+  },
+  {
+   "name": "Old Sitr",
+   "layout": "side_scroll_rooms",
+   "theme": "derelict mine camp at dusk",
+   "prompt": "Rooms strung through a hillside mine camp: wooden winch sheds, narrow ore carts and dark tunnel mouths. The path alternates between cramped tunnel rooms with spikes along the ceiling and open ledge rooms with long gaps; one section is a void of angular dream-like panels. The chapter ends on a long chase through a narrowing tunnel with a hulking snow beast following behind the climber.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn",
+    "hazard_zone"
+   ],
+   "chokepoints": [
+    "tunnel mouths",
+    "chase corridor"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Old Sitr floor",
+     "prompt": "64x64 px tiling floor sheet of dark timber boards over gravel, muted palette matching derelict mine camp at dusk, hard pixel edges, a light top bevel and dark underside shadow, seamless on all edges."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Old Sitr walls",
+     "prompt": "64x64 px tiling wall sheet of shored earth with timber props, darker than the floor so the walls read as background, coarse pixel shading, seamless on all four edges with no repeated stubs."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Old Sitr trim",
+     "prompt": "64x64 px tiling trim sheet of iron brackets and chain, thin strip detail with a bright upper edge and shaded lower edge, seamless along its length."
+    },
+    {
+     "kind": "prop",
+     "name": "ore cart",
+     "prompt": "Low-poly ore cart for derelict mine camp at dusk, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "winch shed frame",
+     "prompt": "Low-poly winch shed frame for derelict mine camp at dusk, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "hanging oil lamp",
+     "prompt": "Low-poly hanging oil lamp for derelict mine camp at dusk, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "set_piece",
+     "name": "a tunnel mouth split by a glowing violet void strip",
+     "prompt": "Large low-poly set piece: a tunnel mouth split by a glowing violet void strip, built to frame the chapter and sit behind the play plane, flat shaded with few polygons, clear silhouette from the side."
+    },
+    {
+     "kind": "skybox",
+     "name": "Old Sitr sky",
+     "prompt": "Wide side-on skybox: deep orange dusk fading to indigo, soft banded colours with a few pixel-style stars or flakes, seamless horizontally."
+    },
+    {
+     "kind": "ambience",
+     "name": "Old Sitr ambience",
+     "prompt": "Looping ambience: low wind through tunnels with distant dripping, quiet and soft so it sits under the music, about twenty seconds, seamless loop."
+    }
+   ]
+  },
+  {
+   "name": "Celestial Resorc",
+   "layout": "side_scroll_rooms",
+   "theme": "abandoned alpine lodge interior",
+   "prompt": "A tall stacked lodge seen from the side: laundry rooms, corridors, a ballroom and a roof ledge, linked by vertical shafts and balconies. Rooms are wide enough for three horizontal jumps, with keys opening locked doors and a drifting lantern-wisp chasing in set sections. Dusty furniture blocks the floor, sooty patches act as hazards, and the roof exit lies top right.",
+   "spawns": [
+    "player_spawn",
+    "doors",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "locked doors",
+    "corridor between wings"
+   ],
+   "features": [
+    "keys-and-doors"
+   ],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Celestial Resorc floor",
+     "prompt": "64x64 px tiling floor sheet of worn carpet over wooden boards, muted palette matching abandoned alpine lodge interior, hard pixel edges, a light top bevel and dark underside shadow, seamless on all edges."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Celestial Resorc walls",
+     "prompt": "64x64 px tiling wall sheet of faded striped wallpaper with wainscot, darker than the floor so the walls read as background, coarse pixel shading, seamless on all four edges with no repeated stubs."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Celestial Resorc trim",
+     "prompt": "64x64 px tiling trim sheet of brass rails and skirting, thin strip detail with a bright upper edge and shaded lower edge, seamless along its length."
+    },
+    {
+     "kind": "prop",
+     "name": "laundry cart",
+     "prompt": "Low-poly laundry cart for abandoned alpine lodge interior, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "tall wardrobe",
+     "prompt": "Low-poly tall wardrobe for abandoned alpine lodge interior, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "ceiling chandelier",
+     "prompt": "Low-poly ceiling chandelier for abandoned alpine lodge interior, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "set_piece",
+     "name": "a ballroom stage with collapsing balcony",
+     "prompt": "Large low-poly set piece: a ballroom stage with collapsing balcony, built to frame the chapter and sit behind the play plane, flat shaded with few polygons, clear silhouette from the side."
+    },
+    {
+     "kind": "skybox",
+     "name": "Celestial Resorc sky",
+     "prompt": "Wide side-on skybox: grey-violet evening seen through frosted windows, soft banded colours with a few pixel-style stars or flakes, seamless horizontally."
+    },
+    {
+     "kind": "ambience",
+     "name": "Celestial Resorc ambience",
+     "prompt": "Looping ambience: muffled wind with a faint ticking clock, quiet and soft so it sits under the music, about twenty seconds, seamless loop."
+    }
+   ]
+  },
+  {
+   "name": "Golden Rudge",
+   "layout": "side_scroll_rooms",
+   "theme": "windy ridge at sunset",
+   "prompt": "A long ridge of terraced stone ledges in open air. Strong gusts push the climber sideways and upward between rooms, with stone pillars to hold, thin overhangs and wide gaps over cloud. Springs and moving blocks link terraces, and a hollow in the ridge shelters one quiet room before a final steep run up to a flag line at the top right.",
+   "spawns": [
+    "player_spawn",
+    "ledges",
+    "platforms"
+   ],
+   "chokepoints": [
+    "pillar gaps"
+   ],
+   "features": [
+    "new:wind-gust"
+   ],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Golden Rudge floor",
+     "prompt": "64x64 px tiling floor sheet of sun-warmed pale stone slabs, muted palette matching windy ridge at sunset, hard pixel edges, a light top bevel and dark underside shadow, seamless on all edges."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Golden Rudge walls",
+     "prompt": "64x64 px tiling wall sheet of cliff face in ochre layers, darker than the floor so the walls read as background, coarse pixel shading, seamless on all four edges with no repeated stubs."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Golden Rudge trim",
+     "prompt": "64x64 px tiling trim sheet of knotted prayer-cord edging, thin strip detail with a bright upper edge and shaded lower edge, seamless along its length."
+    },
+    {
+     "kind": "prop",
+     "name": "stone cairn",
+     "prompt": "Low-poly stone cairn for windy ridge at sunset, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "flag pole with torn banner",
+     "prompt": "Low-poly flag pole with torn banner for windy ridge at sunset, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "wind-bent pine",
+     "prompt": "Low-poly wind-bent pine for windy ridge at sunset, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "set_piece",
+     "name": "a bridge of stone slabs hung in the sky",
+     "prompt": "Large low-poly set piece: a bridge of stone slabs hung in the sky, built to frame the chapter and sit behind the play plane, flat shaded with few polygons, clear silhouette from the side."
+    },
+    {
+     "kind": "skybox",
+     "name": "Golden Rudge sky",
+     "prompt": "Wide side-on skybox: saturated amber sunset with long cloud bands, soft banded colours with a few pixel-style stars or flakes, seamless horizontally."
+    },
+    {
+     "kind": "ambience",
+     "name": "Golden Rudge ambience",
+     "prompt": "Looping ambience: strong wind gusts with distant bells, quiet and soft so it sits under the music, about twenty seconds, seamless loop."
+    }
+   ]
+  },
+  {
+   "name": "Mirror Tempte",
+   "layout": "side_scroll_rooms",
+   "theme": "dark cave shrine with lanterns",
+   "prompt": "A dim cavern shrine cut in black stone, with rooms lit only by wall lanterns and glowing glass panels. Pursuing flying watchers circle in several rooms, large crush blocks open some passages, and switches turn lanterns on to reveal paths. Pits of darkness lie under bridges, and the final room is a tall shaft climbed with careful timing.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn",
+    "hazard_zone"
+   ],
+   "chokepoints": [
+    "lantern bridges",
+    "hall doorways"
+   ],
+   "features": [
+    "limited-light"
+   ],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Mirror Tempte floor",
+     "prompt": "64x64 px tiling floor sheet of polished black stone tiles, muted palette matching dark cave shrine with lanterns, hard pixel edges, a light top bevel and dark underside shadow, seamless on all edges."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Mirror Tempte walls",
+     "prompt": "64x64 px tiling wall sheet of carved basalt with glyph rows, darker than the floor so the walls read as background, coarse pixel shading, seamless on all four edges with no repeated stubs."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Mirror Tempte trim",
+     "prompt": "64x64 px tiling trim sheet of inlaid glass and bronze lines, thin strip detail with a bright upper edge and shaded lower edge, seamless along its length."
+    },
+    {
+     "kind": "prop",
+     "name": "standing lantern",
+     "prompt": "Low-poly standing lantern for dark cave shrine with lanterns, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "carved stone pillar",
+     "prompt": "Low-poly carved stone pillar for dark cave shrine with lanterns, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "glass panel on a frame",
+     "prompt": "Low-poly glass panel on a frame for dark cave shrine with lanterns, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "set_piece",
+     "name": "a vast dark hall with a floating lantern bridge",
+     "prompt": "Large low-poly set piece: a vast dark hall with a floating lantern bridge, built to frame the chapter and sit behind the play plane, flat shaded with few polygons, clear silhouette from the side."
+    },
+    {
+     "kind": "skybox",
+     "name": "Mirror Tempte sky",
+     "prompt": "Wide side-on skybox: nearly black ceiling with a few cold sparks, soft banded colours with a few pixel-style stars or flakes, seamless horizontally."
+    },
+    {
+     "kind": "ambience",
+     "name": "Mirror Tempte ambience",
+     "prompt": "Looping ambience: deep hum with slow drips and chimes, quiet and soft so it sits under the music, about twenty seconds, seamless loop."
+    }
+   ]
+  },
+  {
+   "name": "Reflectiom",
+   "layout": "side_scroll_rooms",
+   "theme": "glowing crystal cavern",
+   "prompt": "Rooms inside a violet and ice-blue crystal cavern, with tall prisms as walls and floating shards as platforms. Held glider creatures carry the climber across wide gaps, while a clockwork puppet fires patterned orbs in the central rooms, ending in a multi-stage fight in a round chamber where the climber must reach hit-spots. The exit lies up a straight shaft on the right.",
+   "spawns": [
+    "player_spawn",
+    "boss_room",
+    "platforms"
+   ],
+   "chokepoints": [
+    "arena entrance"
+   ],
+   "features": [
+    "boss-phases"
+   ],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Reflectiom floor",
+     "prompt": "64x64 px tiling floor sheet of faceted dark crystal slabs, muted palette matching glowing crystal cavern, hard pixel edges, a light top bevel and dark underside shadow, seamless on all edges."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Reflectiom walls",
+     "prompt": "64x64 px tiling wall sheet of translucent violet prisms, darker than the floor so the walls read as background, coarse pixel shading, seamless on all four edges with no repeated stubs."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Reflectiom trim",
+     "prompt": "64x64 px tiling trim sheet of glowing cyan veins, thin strip detail with a bright upper edge and shaded lower edge, seamless along its length."
+    },
+    {
+     "kind": "prop",
+     "name": "floating shard",
+     "prompt": "Low-poly floating shard for glowing crystal cavern, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "crystal cluster",
+     "prompt": "Low-poly crystal cluster for glowing crystal cavern, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "glider cage",
+     "prompt": "Low-poly glider cage for glowing crystal cavern, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "set_piece",
+     "name": "a round arena of crystal petals",
+     "prompt": "Large low-poly set piece: a round arena of crystal petals, built to frame the chapter and sit behind the play plane, flat shaded with few polygons, clear silhouette from the side."
+    },
+    {
+     "kind": "skybox",
+     "name": "Reflectiom sky",
+     "prompt": "Wide side-on skybox: drifting teal and magenta glow with tiny particles, soft banded colours with a few pixel-style stars or flakes, seamless horizontally."
+    },
+    {
+     "kind": "ambience",
+     "name": "Reflectiom ambience",
+     "prompt": "Looping ambience: shimmering tones with slow low hum, quiet and soft so it sits under the music, about twenty seconds, seamless loop."
+    }
+   ]
+  },
+  {
+   "name": "Summat",
+   "layout": "side_scroll_rooms",
+   "theme": "high exposed rock spires",
+   "prompt": "A tall climb through thin air up bare rock spires: ledge rooms with strong winds, feather pickups that give a short free-flying burst, hovering stones and tricky tight gaps. Rooms are longer and more demanding than in earlier chapters, with several stretches asking for a chain of bursts. The final room is a bare tip with a flag on the peak.",
+   "spawns": [
+    "player_spawn",
+    "ledges",
+    "platforms"
+   ],
+   "chokepoints": [
+    "narrow spire tips"
+   ],
+   "features": [
+    "new:feather-flight"
+   ],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Summat floor",
+     "prompt": "64x64 px tiling floor sheet of grey granite shelves with snow dust, muted palette matching high exposed rock spires, hard pixel edges, a light top bevel and dark underside shadow, seamless on all edges."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Summat walls",
+     "prompt": "64x64 px tiling wall sheet of steep cliff walls with ice streaks, darker than the floor so the walls read as background, coarse pixel shading, seamless on all four edges with no repeated stubs."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Summat trim",
+     "prompt": "64x64 px tiling trim sheet of frozen rope and piton rings, thin strip detail with a bright upper edge and shaded lower edge, seamless along its length."
+    },
+    {
+     "kind": "prop",
+     "name": "rock spire",
+     "prompt": "Low-poly rock spire for high exposed rock spires, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "wind-torn flag",
+     "prompt": "Low-poly wind-torn flag for high exposed rock spires, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "ice shelf",
+     "prompt": "Low-poly ice shelf for high exposed rock spires, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "set_piece",
+     "name": "the narrow top ridge with a flag",
+     "prompt": "Large low-poly set piece: the narrow top ridge with a flag, built to frame the chapter and sit behind the play plane, flat shaded with few polygons, clear silhouette from the side."
+    },
+    {
+     "kind": "skybox",
+     "name": "Summat sky",
+     "prompt": "Wide side-on skybox: crisp blue-black high-altitude gradient with bright stars, soft banded colours with a few pixel-style stars or flakes, seamless horizontally."
+    },
+    {
+     "kind": "ambience",
+     "name": "Summat ambience",
+     "prompt": "Looping ambience: thin wind and silence, quiet and soft so it sits under the music, about twenty seconds, seamless loop."
+    }
+   ]
+  },
+  {
+   "name": "Cure",
+   "layout": "side_scroll_rooms",
+   "theme": "split hot and cold cavern",
+   "prompt": "A cavern whose rooms switch between a warm red rock half and a cold blue ice half with each toggle; fireballs or ice orbs roll through the matching state. Round bumpers rebound the climber, and each room has a switch the player hits with the air burst. Long rooms stack three heights; the exit is a bright vent at the top right.",
+   "spawns": [
+    "player_spawn",
+    "hazard_zone",
+    "platforms"
+   ],
+   "chokepoints": [
+    "the switchboard room"
+   ],
+   "features": [
+    "new:hot-cold-toggle",
+    "new:bumper"
+   ],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Cure floor",
+     "prompt": "64x64 px tiling floor sheet of red basalt and blue ice slabs, muted palette matching split hot and cold cavern, hard pixel edges, a light top bevel and dark underside shadow, seamless on all edges."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Cure walls",
+     "prompt": "64x64 px tiling wall sheet of split red and blue rock, darker than the floor so the walls read as background, coarse pixel shading, seamless on all four edges with no repeated stubs."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Cure trim",
+     "prompt": "64x64 px tiling trim sheet of glowing orange seams and white frost, thin strip detail with a bright upper edge and shaded lower edge, seamless along its length."
+    },
+    {
+     "kind": "prop",
+     "name": "spinning bumper",
+     "prompt": "Low-poly spinning bumper for split hot and cold cavern, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "toggle crystal",
+     "prompt": "Low-poly toggle crystal for split hot and cold cavern, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "ember pillar",
+     "prompt": "Low-poly ember pillar for split hot and cold cavern, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "set_piece",
+     "name": "a central switchboard pillar between heat and frost",
+     "prompt": "Large low-poly set piece: a central switchboard pillar between heat and frost, built to frame the chapter and sit behind the play plane, flat shaded with few polygons, clear silhouette from the side."
+    },
+    {
+     "kind": "skybox",
+     "name": "Cure sky",
+     "prompt": "Wide side-on skybox: a dark ceiling with orange and blue glow bands, soft banded colours with a few pixel-style stars or flakes, seamless horizontally."
+    },
+    {
+     "kind": "ambience",
+     "name": "Cure ambience",
+     "prompt": "Looping ambience: rumbling lava bubbling and cold wind in turns, quiet and soft so it sits under the music, about twenty seconds, seamless loop."
+    }
+   ]
+  },
+  {
+   "name": "Farewelt",
+   "layout": "side_scroll_rooms",
+   "theme": "floating ruins in dawn sky",
+   "prompt": "Chains of floating stone islands under a pale dawn sky, reached through very long rooms that combine every move learned before: bursts, wall climbs, springs, moving blocks and crystals in tight sequences. Each section ends on a calm island with a flag, and the whole route is one long staircase of platforms going up and to the right.",
+   "spawns": [
+    "player_spawn",
+    "platforms",
+    "ledges"
+   ],
+   "chokepoints": [
+    "island hops"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Farewelt floor",
+     "prompt": "64x64 px tiling floor sheet of weathered pale marble slabs, muted palette matching floating ruins in dawn sky, hard pixel edges, a light top bevel and dark underside shadow, seamless on all edges."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Farewelt walls",
+     "prompt": "64x64 px tiling wall sheet of broken columns and carved arches, darker than the floor so the walls read as background, coarse pixel shading, seamless on all four edges with no repeated stubs."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Farewelt trim",
+     "prompt": "64x64 px tiling trim sheet of glowing white edge lines, thin strip detail with a bright upper edge and shaded lower edge, seamless along its length."
+    },
+    {
+     "kind": "prop",
+     "name": "floating island chunk",
+     "prompt": "Low-poly floating island chunk for floating ruins in dawn sky, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "broken column",
+     "prompt": "Low-poly broken column for floating ruins in dawn sky, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "prop",
+     "name": "arched gateway",
+     "prompt": "Low-poly arched gateway for floating ruins in dawn sky, chunky silhouette readable from the side, flat colours from the chapter palette, about two metres tall, no animation, no text."
+    },
+    {
+     "kind": "set_piece",
+     "name": "the final stair of linked islands",
+     "prompt": "Large low-poly set piece: the final stair of linked islands, built to frame the chapter and sit behind the play plane, flat shaded with few polygons, clear silhouette from the side."
+    },
+    {
+     "kind": "skybox",
+     "name": "Farewelt sky",
+     "prompt": "Wide side-on skybox: soft peach and lavender dawn with thin clouds, soft banded colours with a few pixel-style stars or flakes, seamless horizontally."
+    },
+    {
+     "kind": "ambience",
+     "name": "Farewelt ambience",
+     "prompt": "Looping ambience: gentle wind and a distant choir-like hum, quiet and soft so it sits under the music, about twenty seconds, seamless loop."
+    }
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Madelyne",
+   "role": "role_player_avatar",
+   "theme": "small hooded hill climber",
+   "prompt": "A small low-poly climber in a long teal parka with a deep hood, narrow orange scarf, short dark trousers and thick boots, a chalk bag at the back; squat rounded body, large mitten hands, slightly forward lean, bright scarf to show the direction faced, low-poly style with flat shading.",
+   "abilities": [
+    {
+     "name": "Jumb",
+     "slot": "basic",
+     "mechanic": "jumping",
+     "does": "Jumps on C from the ground, higher when C is held, with a short grace after leaving an edge."
+    },
+    {
+     "name": "Climd",
+     "slot": "basic",
+     "mechanic": "climbing",
+     "does": "Holds Z on a wall and climbs up or down it until the grip meter runs out."
+    },
+    {
+     "name": "Dasu",
+     "slot": "special",
+     "mechanic": "dash",
+     "does": "Bursts in any of eight held directions once per air time, refilled by landing or a crystal."
+    }
+   ],
+   "mechanics": [
+    "jumping",
+    "climbing",
+    "dash"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Madelyne body",
+     "prompt": "Low-poly climber body, about 1.2 m tall, teal parka, orange scarf, large mitten hands, rig-ready T pose, flat colours."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Madelyne texture",
+     "prompt": "128x128 px sheet: teal parka with pale seam lines, orange scarf, dark trousers, brown boots, hard pixel shading with a light top edge, tiles not required."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Madelyne portrait",
+     "prompt": "Square portrait of the hooded climber, teal hood, warm orange scarf, determined small face, pixel style, flat background of dark navy."
+    }
+   ]
+  },
+  {
+   "name": "Badelina",
+   "role": "role_boss",
+   "theme": "clockwork mirror puppet",
+   "prompt": "A low-poly clockwork puppet that copies the climber's moves: a tall brass-and-copper frame with exposed gears at the joints, a round glass lantern for a head glowing amber, thin jointed limbs on visible wires, a tattered bronze sash, hovering just above the ground, flat shaded with warm metal colours.",
+   "abilities": [
+    {
+     "name": "Shadow Rush",
+     "slot": "basic",
+     "mechanic": "contact-damage",
+     "does": "Pursues the climber along the chapter and kills on touch, never stopping."
+    },
+    {
+     "name": "Dark Orbs",
+     "slot": "special",
+     "mechanic": "bullet-patterns",
+     "does": "Fires a fixed pattern of glowing orbs in the boss chamber that the climber must avoid."
+    }
+   ],
+   "mechanics": [
+    "contact-damage",
+    "bullet-patterns"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Badelina body",
+     "prompt": "Low-poly clockwork puppet body, brass frame, glass lantern head glowing amber, wire-jointed limbs, floating pose, flat shaded."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Badelina texture",
+     "prompt": "128x128 px sheet: brass and copper plates with dark gear lines, amber glass head, bronze sash, hard pixel shading."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Badelina portrait",
+     "prompt": "Square portrait of a clockwork puppet with a glowing amber glass head and brass plates, dark navy background, pixel style."
+    }
+   ]
+  },
+  {
+   "name": "Oshiko",
+   "role": "role_boss",
+   "theme": "hulking snow beast",
+   "prompt": "A low-poly hulking snow beast on all fours: a broad shaggy white and slate-blue body, curved grey horns, a flat wide muzzle with small yellow eyes, huge forepaws with blunt claws, a short stubby tail, about three metres long, lumbering low to the ground, flat shaded.",
+   "abilities": [
+    {
+     "name": "Haunt Drift",
+     "slot": "basic",
+     "mechanic": "enemy-ai",
+     "does": "Chases through the rooms in set sections, bounding toward the climber at a steady pace."
+    }
+   ],
+   "mechanics": [
+    "enemy-ai"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Oshiko body",
+     "prompt": "Low-poly snow beast body on all fours, shaggy white and slate-blue fur, curved horns, blunt claws, flat shaded."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Oshiko texture",
+     "prompt": "128x128 px sheet: shaggy white and slate-blue fur tufts, grey horns, small yellow eyes, hard pixel shading."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Oshiko portrait",
+     "prompt": "Square portrait of a snow beast face with curved grey horns and small yellow eyes, slate-blue fur, pixel style."
+    }
+   ]
+  },
+  {
+   "name": "Grunny",
+   "role": "role_npc",
+   "theme": "talkative mountain goat guide",
+   "prompt": "A low-poly upright mountain goat guide with cream and tan fur, short curled horns, a green patchwork saddlebag across the back, a small brass bell at the neck, hooves in sturdy wrapped boots, calm half-closed eyes, medium height, flat shaded, stands at the trail edge.",
+   "abilities": [
+    {
+     "name": "Trail Advice",
+     "slot": "basic",
+     "mechanic": "dialogue",
+     "does": "Talks to the climber with short lines of advice and warnings along the trail."
+    }
+   ],
+   "mechanics": [
+    "dialogue"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Grunny body",
+     "prompt": "Low-poly upright goat guide body, cream and tan fur, curled horns, green saddlebag, brass bell, flat shaded."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Grunny texture",
+     "prompt": "128x128 px sheet: cream and tan fur, green patchwork saddlebag, brass bell, wrapped boots, hard pixel shading."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Grunny portrait",
+     "prompt": "Square portrait of a calm goat with curled horns and a brass bell, cream fur, warm light, pixel style."
+    }
+   ]
+  },
+  {
+   "name": "Thea",
+   "role": "role_npc",
+   "theme": "chatty courier robot",
+   "prompt": "A low-poly small courier robot with a rounded silver body, red stripes on the arms, a square satchel on its back, a round screen face showing simple eyes, thin antenna, wheeled feet under a short skirt plate, friendly open stance, flat shaded.",
+   "abilities": [
+    {
+     "name": "Camera Chat",
+     "slot": "basic",
+     "mechanic": "dialogue",
+     "does": "Chats with the climber in short friendly scenes at rest spots."
+    }
+   ],
+   "mechanics": [
+    "dialogue"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Thea body",
+     "prompt": "Low-poly courier robot body, rounded silver shell, red arm stripes, satchel, screen face, flat shaded."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Thea texture",
+     "prompt": "128x128 px sheet: brushed silver shell, red stripes, brown satchel, glowing screen face, hard pixel shading."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Thea portrait",
+     "prompt": "Square portrait of a small silver robot with a screen face showing friendly eyes, red stripe, pixel style."
+    }
+   ]
+  },
+  {
+   "name": "Seekar",
+   "role": "role_enemy",
+   "theme": "slow flying eye watcher",
+   "prompt": "A low-poly floating one-eyed watcher: a round dark violet body with a single large glowing red eye, six spiky fins around it, about one metre wide, hovering slightly, stiff and menacing, with a pale scar line across its body, flat shaded.",
+   "abilities": [
+    {
+     "name": "Eye Charge",
+     "slot": "basic",
+     "mechanic": "enemy-flier-swoop",
+     "does": "Tracks the climber slowly then charges in a straight line, stunned by hitting walls."
+    }
+   ],
+   "mechanics": [
+    "enemy-flier-swoop"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Seekar body",
+     "prompt": "Low-poly floating eye watcher body, round violet shell with six spiky fins and a red eye, flat shaded."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Seekar texture",
+     "prompt": "64x64 px sheet: dark violet shell with lighter plate lines, glowing red eye, pale scar, hard pixel shading."
+    }
+   ]
+  },
+  {
+   "name": "Kevir",
+   "role": "role_enemy",
+   "theme": "angry slamming stone block",
+   "prompt": "A low-poly square stone block with a grumpy carved face, thick grey slab body with moss-coloured edges, four metal studs at corners, about two metres wide, a deep visible seam where its face opens to show angry eyes, flat shaded and heavy.",
+   "abilities": [
+    {
+     "name": "Block Slam",
+     "slot": "basic",
+     "mechanic": "new:crush-block",
+     "does": "Slams in the direction the climber air-bursts at it, then returns to its place slowly."
+    }
+   ],
+   "mechanics": [
+    "new:crush-block"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Kevir body",
+     "prompt": "Low-poly square stone block with a carved angry face, four metal studs, flat shaded, heavy slab look."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Kevir texture",
+     "prompt": "128x128 px sheet: grey stone face with mossy edges, studs, carved angry eyes, hard pixel shading."
+    }
+   ]
+  },
+  {
+   "name": "Dusc Bunny",
+   "role": "role_enemy",
+   "theme": "fuzzy soot creature cluster",
+   "prompt": "A low-poly round soot creature: a fuzzy dark grey ball of spiky tufts with two small white eyes peeking out, about half a metre wide, hovering gently in place, with a slight rotation, no limbs, flat shaded with spiky silhouette.",
+   "abilities": [
+    {
+     "name": "Soot Drift",
+     "slot": "basic",
+     "mechanic": "hazards",
+     "does": "Floats in place in lodge rooms and kills the climber on touch."
+    }
+   ],
+   "mechanics": [
+    "hazards"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Dusc Bunny body",
+     "prompt": "Low-poly fuzzy soot ball with spiky tufts and two small white eyes, flat shaded."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Dusc Bunny texture",
+     "prompt": "64x64 px sheet: dark grey fuzzy tufts, small white eyes, light rim, hard pixel shading."
+    }
+   ]
+  }
+ ],
+ "sound": {
+  "style": "electronic",
+  "cues": [
+   {
+    "id": "bgm_area",
+    "kind": "music",
+    "weight": 3,
+    "loop": true,
+    "positional": false,
+    "seconds": 90,
+    "plays_when": "in each chapter",
+    "prompt": "Slow dreamy synth pad with a soft arpeggio and light percussion, about 90 BPM, calm and hopeful, a different key per chapter, loops cleanly while a chapter is played."
+   },
+   {
+    "id": "bgm_menu",
+    "kind": "music",
+    "weight": 2,
+    "loop": true,
+    "positional": false,
+    "seconds": 40,
+    "plays_when": "on the start and chapter select screens",
+    "prompt": "Gentle sparse synth piano over a warm pad, about 70 BPM, quiet and lonely, loops while the menu is open."
+   },
+   {
+    "id": "bgm_boss",
+    "kind": "music",
+    "weight": 2,
+    "loop": true,
+    "positional": false,
+    "seconds": 60,
+    "plays_when": "during chase and boss sections",
+    "prompt": "Driving electronic bass pulse with fast arpeggios and a tense synth lead, about 140 BPM, urgent, loops during chases."
+   },
+   {
+    "id": "jump",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "when the climber jumps",
+    "prompt": "Short soft upward electronic blip with a light noise puff, pitch rising slightly, 0.2 seconds."
+   },
+   {
+    "id": "land",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.15,
+    "plays_when": "when the climber lands",
+    "prompt": "Short low thud with a muted noise tail, quick fall in pitch, 0.15 seconds."
+   },
+   {
+    "id": "footstep",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.1,
+    "plays_when": "each step while running",
+    "prompt": "Tiny soft crunch of snow or stone, short filtered noise tick, 0.1 seconds, varies by surface."
+   },
+   {
+    "id": "dash",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "when the air burst is used",
+    "prompt": "Fast rising whoosh of filtered noise with a sharp electronic chirp at the start, 0.3 seconds, a second pitch up for a refilled burst."
+   },
+   {
+    "id": "new:wall_grab",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.12,
+    "plays_when": "when the climber grabs a wall",
+    "prompt": "Short dry scrape with a low click, quiet, 0.12 seconds, followed by a tiny sliding rasp while holding."
+   },
+   {
+    "id": "new:stamina_low",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": true,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "when the grip meter is nearly empty",
+    "prompt": "Repeating anxious high beep every 0.2 seconds with a falling tone, loops while the meter flashes."
+   },
+   {
+    "id": "danger_warning",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "when a chase section begins",
+    "prompt": "Rising dissonant synth sweep over a low pulse, 0.4 seconds, heard before a chase starts."
+   },
+   {
+    "id": "new:crystal_refill",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.35,
+    "plays_when": "when a refill crystal is touched",
+    "prompt": "Bright glassy two-note chime rising a fifth, short echo, 0.35 seconds."
+   },
+   {
+    "id": "new:crystal_return",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.25,
+    "plays_when": "when a crystal returns after a wait",
+    "prompt": "Very soft rising pluck with a small shimmer, 0.25 seconds, quieter than the pickup chime."
+   },
+   {
+    "id": "pickup",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "when a berry is collected",
+    "prompt": "Cheerful glassy arpeggio of three rising notes with a sparkle tail, 0.4 seconds."
+   },
+   {
+    "id": "new:spring_bounce",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.25,
+    "plays_when": "when a spring is triggered",
+    "prompt": "Rubbery spring boing with a quick upward pitch bend and a small click, 0.25 seconds."
+   },
+   {
+    "id": "new:crumble_block",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.5,
+    "plays_when": "when a crumbling block gives way",
+    "prompt": "Dry rumble of falling pebbles with a low crack at the start, 0.5 seconds, heard by direction."
+   },
+   {
+    "id": "new:crush_block_slam",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.45,
+    "plays_when": "when a crush block slams",
+    "prompt": "Heavy stone thud with a metallic ring and a short low boom, 0.45 seconds, heard by direction."
+   },
+   {
+    "id": "new:zip_block_move",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": true,
+    "positional": true,
+    "seconds": 1.0,
+    "plays_when": "while a moving platform travels",
+    "prompt": "Soft mechanical grinding hum with a faint rhythmic click, loops while moving, heard by direction."
+   },
+   {
+    "id": "death",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.6,
+    "plays_when": "when the climber dies",
+    "prompt": "Sharp descending glass-like crash with a short noise burst and a falling tone, 0.6 seconds."
+   },
+   {
+    "id": "new:respawn",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "when the climber returns to the room start",
+    "prompt": "Soft rising shimmer pop that reforms the climber, 0.4 seconds, light and quick."
+   },
+   {
+    "id": "checkpoint",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.5,
+    "plays_when": "when a new room is entered",
+    "prompt": "Small soft two-note rising ping with a gentle echo, 0.5 seconds."
+   },
+   {
+    "id": "new:wind_loop",
+    "kind": "ambience",
+    "weight": 1,
+    "loop": true,
+    "positional": false,
+    "seconds": 10,
+    "plays_when": "in windy chapters",
+    "prompt": "Looping breathy wind with slow gusts and faint whistling, 10 seconds, rises and falls in volume."
+   },
+   {
+    "id": "ambience_area",
+    "kind": "ambience",
+    "weight": 2,
+    "loop": true,
+    "positional": false,
+    "seconds": 20,
+    "plays_when": "in each chapter",
+    "prompt": "Quiet loop of mountain air: soft wind, distant drips or bells depending on chapter, 20 seconds."
+   },
+   {
+    "id": "new:dialogue_blip",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.05,
+    "plays_when": "for each spoken character in a conversation",
+    "prompt": "Tiny short square-wave blip at a pitch fixed per speaker, 0.05 seconds, repeated per letter."
+   },
+   {
+    "id": "menu_move",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.08,
+    "plays_when": "when moving the menu cursor",
+    "prompt": "Very short soft tick with a slight pitch rise, 0.08 seconds."
+   },
+   {
+    "id": "menu_select",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "when a menu choice is confirmed",
+    "prompt": "Warm two-note rising chime with a short tail, 0.3 seconds."
+   },
+   {
+    "id": "menu_back",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "when stepping back in a menu",
+    "prompt": "Soft falling two-note blip, 0.2 seconds, quieter than confirm."
+   },
+   {
+    "id": "pause",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.25,
+    "plays_when": "when the game is paused",
+    "prompt": "Muffled falling thump with the music low-passed, 0.25 seconds."
+   },
+   {
+    "id": "resume",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "when the game resumes",
+    "prompt": "Quick rising soft click with the music returning, 0.2 seconds."
+   },
+   {
+    "id": "jingle_victory",
+    "kind": "jingle",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 5,
+    "plays_when": "when a chapter is completed",
+    "prompt": "Warm rising synth fanfare with a bright arpeggio and a calm final chord, about 5 seconds, hopeful and relieved."
+   }
+  ]
+ },
+ "fun": [
+  {
+   "tag": "mastery_skill_ceiling",
+   "weight": 3,
+   "rule": "D03",
+   "how": "Precise jump and burst control with fast restarts lets players execute harder and harder routes."
+  },
+  {
+   "tag": "movement_expression",
+   "weight": 3,
+   "rule": "D03",
+   "how": "Eight-direction bursts, wall climbs and jumps combine into routes each player chooses their own way."
+  },
+  {
+   "tag": "quick_retry",
+   "weight": 2,
+   "rule": "D06",
+   "how": "Death returns the player to the room start almost at once so failing costs no time."
+  },
+  {
+   "tag": "puzzle_insight",
+   "weight": 2,
+   "rule": "B02",
+   "how": "Each room is a short puzzle of burst refills and wall holds that the player reads, then executes."
+  },
+  {
+   "tag": "near_failure_comeback",
+   "weight": 1,
+   "rule": "B02",
+   "how": "Clinging to a wall with the grip nearly gone and reaching a ledge is the tense recovery."
+  },
+  {
+   "tag": "instant_feedback_juice",
+   "weight": 2,
+   "rule": "D01",
+   "how": "Landing shake, burst trails and crystal chimes make every action feel sharp."
+  },
+  {
+   "tag": "flow_state_loop",
+   "weight": 2,
+   "rule": "D17",
+   "how": "Quick room transitions chain attempts into a flow of continuous progress."
+  },
+  {
+   "tag": "collection_completion",
+   "weight": 1,
+   "rule": "B01",
+   "how": "Berries sit on harder routes, so reaching them is a risk the player chooses."
+  },
+  {
+   "tag": "story_progression",
+   "weight": 2,
+   "rule": "D06",
+   "how": "Short conversations and scenes move the climb story forward between chapters."
+  }
+ ],
+ "missing": [
+  "The burst mechanic: the library burst is one direction and a 0.5 s wait; the game needs eight held directions, a brief freeze at the start, a refill on landing or crystals, and a carried speed after upward bursts.",
+  "climbing: the library entry covers ladders; the game needs grabbing any wall, a grip meter, a small hop over ledges and slipping, per its stamina entry.",
+  "checkpoints/instant-retry: the library has per-level checkpoints; a per-room respawn with room reset is needed.",
+  "room-graph: the library entry builds floors of rooms; the game needs hand-authored single-screen rooms with camera cuts at their edges.",
+  "new:crush-block: block hit by a burst that slams in the hit direction, then returns slowly.",
+  "new:dream-block: block passable only during the air burst, dies otherwise.",
+  "new:wind-gust: gusts pushing the climber sideways and upward in a chapter.",
+  "new:feather-flight: a feather pickup that gives a short free-flying burst with eight-way steering.",
+  "new:hot-cold-toggle: a switch that swaps the whole room between a red and a blue state with matching hazards.",
+  "new:bumper: a round bumper that rebounds the climber away on touch.",
+  "limited-light, keys-and-doors, gliding, enemy-flier-swoop: library versions are partial for these room uses.",
+  "Cut: the extra harder alternate chapters with their key items, the end-of-chapter collectible heart and the optional side chapter.",
+  "Sound cues with new: ids (wall_grab, stamina_low, crystal_refill, crystal_return, spring_bounce, crumble_block, crush_block_slam, zip_block_move, respawn, wind_loop, dialogue_blip) are missing from vocab sound_cues."
+ ]
+}

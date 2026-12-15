@@ -1,0 +1,117 @@
+{
+ "key": "john_madden_football",
+ "title": "the field (one field for all games)",
+ "archetype": "sports_field",
+ "grid": 2,
+ "speed": 6,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "END ZONE",
+   "rect": [
+    0,
+    0,
+    20,
+    36
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "FIELD OF PLAY",
+   "rect": [
+    -40,
+    36,
+    60,
+    36
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "END ZONE 2",
+   "rect": [
+    -40,
+    72,
+    20,
+    36
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    19,
+    36
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    -39,
+    72
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -39,
+    73
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 11
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 11
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "notes": [
+  "11 a side, 4 quarters, 113 plays"
+ ],
+ "mechanics": []
+}

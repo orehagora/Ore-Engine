@@ -1,0 +1,15 @@
+{
+ "_about": "Body kinds for the rigid_body_and_ball_physics base (engine/game/physics.h). A record's physics.bodies entry names a kind and may set any of these numbers over it. shape ball (r) or box (size); mass kg; bounce 0-1; friction 0-1; roll: rolling slow-down per second; breaks: the impact speed in m/s that breaks it (0 never); carry: can be picked up; model and tints: the placeholder look (the model is scaled to the body); density kg/m3: floats under 1000 in a record with \"swim\" (absent: mass over size).",
+ "kinds": {
+  "ball": {"shape": "ball", "r": 0.3, "mass": 0.45, "bounce": 0.65, "friction": 0.5, "roll": 0.35, "carry": true,
+           "model": "res://assets/props/boulder_round/boulder_round.glb", "tints": {"rock": "#e8e4d8"}},
+  "boulder": {"shape": "ball", "r": 0.8, "mass": 300, "density": 2600, "bounce": 0.15, "friction": 0.7, "roll": 0.2, "carry": false,
+              "model": "res://assets/props/boulder_round/boulder_round.glb"},
+  "crate": {"shape": "box", "size": [0.9, 0.9, 0.9], "mass": 12, "bounce": 0.1, "friction": 0.6, "carry": true, "breaks": 0,
+            "model": "res://assets/level/crate/crate.glb"},
+  "pot": {"shape": "box", "size": [0.5, 0.5, 0.5], "mass": 3, "bounce": 0.05, "friction": 0.6, "carry": true, "breaks": 7,
+          "model": "res://assets/level/crate/crate.glb", "tints": {"wood": "#b05a3a"}},
+  "stone_block": {"shape": "box", "size": [1, 1, 1], "mass": 80, "density": 2400, "bounce": 0.0, "friction": 0.7, "carry": false,
+                  "model": "res://assets/level/crate/crate.glb", "tints": {"wood": "#80807a"}}
+ }
+}

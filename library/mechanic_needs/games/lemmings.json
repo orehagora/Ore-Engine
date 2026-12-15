@@ -1,0 +1,817 @@
+{
+ "key": "lemmings",
+ "world": "side view",
+ "camera": [
+  "side"
+ ],
+ "unit": "level",
+ "atoms": [
+  {
+   "id": "cam-side-scroll",
+   "group": "camera",
+   "what": "The camera looks at the play plane from the side and scrolls to keep the avatar in view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "side-scroller",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-scroll-cursor-edge",
+   "group": "camera",
+   "what": "Moving the cursor to the screen edge or using keys scrolls the view along the wide level.",
+   "input": "cursor at edge",
+   "numbers": {
+    "level_width": "about 10 screens"
+   },
+   "feedback": "",
+   "needs": [
+    "cam-side-scroll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "minimap-click-jump",
+   "group": "ui-hud",
+   "what": "A small map of the whole level shows walkers as dots; clicking it moves the view there.",
+   "input": "click map",
+   "numbers": {},
+   "feedback": "minimap with dots",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "minimap",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cursor-select-unit",
+   "group": "interaction",
+   "what": "A cursor box over a walker highlights it; clicking gives it the chosen skill.",
+   "input": "mouse click",
+   "numbers": {},
+   "feedback": "cursor changes shape over a walker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cursor-pick-priority",
+   "group": "interaction",
+   "what": "When walkers overlap under the cursor, one is picked by a rule (the one without a job or facing the cursor).",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cursor-select-unit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "cursor-speed-key",
+   "group": "interaction",
+   "what": "A key speeds up or slows the cursor for precise picks.",
+   "input": "key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cursor-select-unit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "pause-assign",
+   "group": "interaction",
+   "what": "Play can be paused and skills chosen while time stands still.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "frozen walkers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fast-forward",
+   "group": "interaction",
+   "what": "A button speeds up time to skip waiting.",
+   "input": "button",
+   "numbers": {},
+   "feedback": "faster animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "skill-panel-counts",
+   "group": "ui-hud",
+   "what": "A panel of skill buttons shows how many of each are left; one is picked before clicking walkers.",
+   "input": "click button",
+   "numbers": {
+    "skills": "8"
+   },
+   "feedback": "numbers on buttons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-limited-stock",
+   "group": "puzzles",
+   "what": "Each level gives a fixed number of each skill; at zero that skill cannot be given.",
+   "input": "",
+   "numbers": {
+    "max": "0-99 each"
+   },
+   "feedback": "number reaches 0",
+   "needs": [
+    "skill-panel-counts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "release-rate-control",
+   "group": "puzzles",
+   "what": "Buttons raise or lower how fast walkers drop from the entrance, never below the level's starting rate.",
+   "input": "plus and minus",
+   "numbers": {
+    "range": "1-99"
+   },
+   "feedback": "rate number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walker-auto-march",
+   "group": "enemies",
+   "what": "Every walker walks forward on its own at a constant pace; the player cannot steer it.",
+   "input": "",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk cycle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walker-turn-at-wall",
+   "group": "enemies",
+   "what": "A walker turns around at a wall too high to step up, and steps up small bumps.",
+   "input": "",
+   "numbers": {
+    "step": "3-4 px"
+   },
+   "feedback": "",
+   "needs": [
+    "walker-auto-march"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "walker-fall-death-height",
+   "group": "hazards",
+   "what": "A walker falling farther than a set height dies on landing unless it floats.",
+   "input": "",
+   "numbers": {
+    "height": "about 3 body lengths"
+   },
+   "feedback": "splat",
+   "needs": [
+    "walker-auto-march"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "entrance-hatch-spawn",
+   "group": "level-pieces",
+   "what": "A hatch opens at level start and drops walkers one by one at the release rate until the count runs out.",
+   "input": "",
+   "numbers": {
+    "entrances": "1-3"
+   },
+   "feedback": "hatch opens",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "exit-door-save",
+   "group": "level-pieces",
+   "what": "A walker entering the exit door is saved and counted.",
+   "input": "",
+   "numbers": {
+    "exits": "1-2"
+   },
+   "feedback": "jingle, counter rises",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-quota",
+   "group": "match-rules",
+   "what": "A level is won only if the saved share reaches its set quota.",
+   "input": "",
+   "numbers": {
+    "quota": "per level percent"
+   },
+   "feedback": "saved versus needed",
+   "needs": [
+    "exit-door-save"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walker-count-total",
+   "group": "match-rules",
+   "what": "Each level has a fixed number of walkers released in total.",
+   "input": "",
+   "numbers": {
+    "count": "up to 100"
+   },
+   "feedback": "out and in counters",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "time-limit-level",
+   "group": "time",
+   "what": "Each level has a countdown; when it ends the remaining walkers explode.",
+   "input": "",
+   "numbers": {
+    "time": "up to 99 min"
+   },
+   "feedback": "clock",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "time-limit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "nuke-all",
+   "group": "match-rules",
+   "what": "A button turns every remaining walker into a bomber, ending the level.",
+   "input": "double press",
+   "numbers": {},
+   "feedback": "all countdowns, blasts",
+   "needs": [
+    "skill-bomber"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-climber",
+   "group": "abilities",
+   "what": "A climber walker climbs any wall it meets; permanent for that walker.",
+   "input": "assign",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [
+    "skill-limited-stock"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-floater",
+   "group": "abilities",
+   "what": "A floater opens an umbrella when falling and survives any drop; permanent.",
+   "input": "assign",
+   "numbers": {},
+   "feedback": "umbrella",
+   "needs": [
+    "skill-limited-stock"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-stack-permanent",
+   "group": "abilities",
+   "what": "A walker can hold climber and floater at once along with one active job.",
+   "input": "assign both",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "skill-climber",
+    "skill-floater"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "skill-bomber",
+   "group": "abilities",
+   "what": "A bomber counts down and then explodes, killing itself and blasting a round hole in soft ground.",
+   "input": "assign",
+   "numbers": {
+    "fuse": "5 s",
+    "radius": "about 12 px"
+   },
+   "feedback": "number over head, blast",
+   "needs": [
+    "skill-limited-stock"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-blocker",
+   "group": "abilities",
+   "what": "A blocker stands still with arms out and turns back every walker that meets it, until freed.",
+   "input": "assign",
+   "numbers": {},
+   "feedback": "arms-out pose",
+   "needs": [
+    "skill-limited-stock"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-builder",
+   "group": "abilities",
+   "what": "A builder lays a rising stair of a set number of steps, then stops and shrugs.",
+   "input": "assign",
+   "numbers": {
+    "steps": "12"
+   },
+   "feedback": "brick lay sound, last-steps warning",
+   "needs": [
+    "skill-limited-stock"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-basher",
+   "group": "abilities",
+   "what": "A basher punches a tunnel straight ahead until it breaks through or meets hard material.",
+   "input": "assign",
+   "numbers": {},
+   "feedback": "dig animation",
+   "needs": [
+    "skill-limited-stock"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-miner",
+   "group": "abilities",
+   "what": "A miner digs a tunnel diagonally down ahead until it breaks out or meets hard material.",
+   "input": "assign",
+   "numbers": {},
+   "feedback": "pick swing",
+   "needs": [
+    "skill-limited-stock"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-digger",
+   "group": "abilities",
+   "what": "A digger digs straight down until it breaks through or meets hard material.",
+   "input": "assign",
+   "numbers": {},
+   "feedback": "digging",
+   "needs": [
+    "skill-limited-stock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-one-job-at-a-time",
+   "group": "abilities",
+   "what": "A walker holds only one active job; giving another replaces it.",
+   "input": "assign",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "terrain-destructible-pixel",
+   "group": "world",
+   "what": "The ground is made of small pieces that tools remove and builders add to.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dirt removed",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "destructible-terrain",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "terrain-steel",
+   "group": "level-pieces",
+   "what": "Hard patches stop every digging tool.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clink sound",
+   "needs": [
+    "terrain-destructible-pixel"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "terrain-one-way",
+   "group": "level-pieces",
+   "what": "Arrow-marked walls can be dug only in the arrow's direction.",
+   "input": "",
+   "numbers": {},
+   "feedback": "arrows",
+   "needs": [
+    "terrain-destructible-pixel"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-liquid-kill",
+   "group": "hazards",
+   "what": "Water or lava kills any walker that falls in.",
+   "input": "",
+   "numbers": {},
+   "feedback": "drowning animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-fire-kill",
+   "group": "hazards",
+   "what": "Fire pits burn any walker that walks in.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burn",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hazard-trap-timed",
+   "group": "hazards",
+   "what": "A trap kills one walker that walks in, then resets after a short time.",
+   "input": "",
+   "numbers": {
+    "reset": "1-2 s"
+   },
+   "feedback": "crusher or spinner animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "level-result-screen",
+   "group": "scoring",
+   "what": "When a level ends a message shows saved versus needed and a comment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "result text",
+   "needs": [
+    "save-quota"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "retry-level",
+   "group": "save",
+   "what": "A failed level can be tried again at once.",
+   "input": "button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "level-password",
+   "group": "save",
+   "what": "Each level has a code that jumps straight to it later.",
+   "input": "type code",
+   "numbers": {},
+   "feedback": "code shown on result",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "tier-difficulty-sets",
+   "group": "progression",
+   "what": "Levels come in four difficulty sets played in order; each level opens after the last is passed.",
+   "input": "",
+   "numbers": {
+    "tiers": "4",
+    "levels": "120"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-preview-screen",
+   "group": "ui-menus",
+   "what": "Before a level a screen shows its name, walker count, quota, release rate and time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "info screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mode-two-player-split",
+   "group": "match-rules",
+   "what": "A head-to-head mode with two walker colours and two cursors on a split screen.",
+   "input": "",
+   "numbers": {
+    "levels": "20"
+   },
+   "feedback": "split screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walker-voice-quips",
+   "group": "audio-feedback",
+   "what": "Walkers make little cries for a bomber's countdown and on falling deaths.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice blips",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "music-per-level",
+   "group": "audio-feedback",
+   "what": "Each level plays one looping tune.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "low"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-side-scroll",
+  "cam-scroll-cursor-edge",
+  "minimap-click-jump",
+  "cursor-select-unit",
+  "cursor-pick-priority",
+  "cursor-speed-key",
+  "pause-assign",
+  "fast-forward",
+  "skill-panel-counts",
+  "skill-limited-stock",
+  "release-rate-control",
+  "walker-auto-march",
+  "walker-turn-at-wall",
+  "walker-fall-death-height",
+  "entrance-hatch-spawn",
+  "exit-door-save",
+  "save-quota",
+  "walker-count-total",
+  "time-limit-level",
+  "nuke-all",
+  "skill-digger",
+  "skill-one-job-at-a-time",
+  "terrain-destructible-pixel",
+  "level-result-screen",
+  "retry-level",
+  "level-password",
+  "tier-difficulty-sets",
+  "level-preview-screen",
+  "title-menu",
+  "mode-two-player-split",
+  "walker-voice-quips",
+  "music-per-level",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "Walker speed, the climbable step height and the deadly fall height are memory only.",
+  "Number of levels per tier (30 assumed by even split) and the time limit range are memory.",
+  "Which walker the cursor picks when several overlap is memory."
+ ]
+}

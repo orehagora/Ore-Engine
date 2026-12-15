@@ -1,0 +1,257 @@
+{
+ "key": "l_a_noire",
+ "title": "one case: hub city edge + 4 scene sites (dozens of cases)",
+ "archetype": "hub_sites",
+ "grid": 2,
+ "speed": 10,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "building",
+   "label": "STATION",
+   "rect": [
+    0,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CITY STREETS",
+   "rect": [
+    16,
+    0,
+    40,
+    24
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCENE SITE 1 FLAT",
+   "rect": [
+    56,
+    0,
+    12,
+    24
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SCENE SITE 2 STREET",
+   "rect": [
+    48,
+    24,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SCENE SITE 3 YARD",
+   "rect": [
+    28,
+    24,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "track",
+   "label": "TAIL CHASE",
+   "rect": [
+    -2,
+    24,
+    30,
+    14
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "INTERVIEW ROOM",
+   "rect": [
+    -2,
+    38,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ARREST SITE",
+   "rect": [
+    10,
+    38,
+    14,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    56,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    67,
+    24
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    48,
+    25
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    28,
+    25
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    -1,
+    38
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    10,
+    39
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "npc",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    57,
+    1
+   ],
+   "count": 3
+  },
+  {
+   "kind": "key",
+   "at": [
+    58,
+    2
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    49,
+    25
+   ],
+   "count": 3
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    29,
+    25
+   ],
+   "count": 2
+  },
+  {
+   "kind": "npc",
+   "at": [
+    -1,
+    39
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    11,
+    39
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "scene search, questions, lead, second scene, chase, interview, arrest",
+  "20-60 min a case"
+ ],
+ "mechanics": []
+}

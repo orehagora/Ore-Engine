@@ -1,0 +1,170 @@
+{
+ "key": "five_nights_at_freddy_s",
+ "title": "the office and the rooms the cameras see (11 cameras)",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STAGE",
+   "rect": [
+    0,
+    0,
+    8,
+    20
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "DINING HALL",
+   "rect": [
+    8,
+    0,
+    12,
+    20
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "CORRIDORS + DOORS",
+   "rect": [
+    20,
+    0,
+    6,
+    20
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "OFFICE 3x3",
+   "rect": [
+    26,
+    0,
+    6,
+    20
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    8,
+    11
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    20,
+    11
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    26,
+    11
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "spawn",
+   "at": [
+    5,
+    13
+   ],
+   "floor": "f0",
+   "label": "STALKERS START"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    17,
+    11
+   ],
+   "floor": "f0",
+   "label": "CAMERA"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    21,
+    1
+   ],
+   "floor": "f0",
+   "label": "DOOR (power)"
+  },
+  {
+   "kind": "start",
+   "at": [
+    1,
+    17
+   ],
+   "floor": "f0",
+   "label": "OFFICE"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    27,
+    7
+   ],
+   "floor": "f0",
+   "label": "6 AM"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "stalker",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "single-screen",
+  "score"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

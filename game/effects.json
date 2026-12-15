@@ -1,0 +1,26 @@
+{
+	"_about": "Status effect kinds (engine/game/effects.h has every field). Nothing here starts on its own: a record's \"effects\" says what gives them. Our own names and numbers.",
+	"kinds": {
+		"poison": {"hp": -1, "every": 1.25, "secs": 10, "floor": 1, "stack": "refresh", "harm": true, "cured_by": ["cure"], "tint": "#5ac85a"},
+		"burn": {"hp": -1, "every": 1, "secs": 4, "stack": "refresh", "harm": true, "tag": "fire", "cured_by": ["water", "cure"], "flames": true, "tint": "#ff8a2a"},
+		"wither": {"hp": -1, "every": 2, "secs": 10, "stack": "refresh", "harm": true, "cured_by": ["cure"], "tint": "#4a4050"},
+		"regen": {"hp": 1, "every": 1, "secs": 8, "stack": "refresh", "tint": "#e8607a"},
+		"slow": {"stat": "speed", "mag": -0.15, "secs": 6, "stack": "add", "max_stacks": 4, "harm": true, "cured_by": ["cure"], "tint": "#6a8ad8"},
+		"haste": {"stat": "speed", "mag": 0.3, "secs": 10, "stack": "refresh", "tint": "#f0e060"},
+		"stun": {"stat": "stun", "mag": 1, "secs": 1.5, "stack": "refresh", "then_immune": 3, "harm": true, "tint": "#f4f4f4"},
+		"strength": {"stat": "damage", "mag": 0.5, "secs": 20, "stack": "refresh", "group": "might", "tint": "#d84a2a"},
+		"weakness": {"stat": "damage", "mag": -0.4, "secs": 15, "stack": "refresh", "group": "might", "harm": true, "cured_by": ["cure"], "tint": "#7a6a5a"},
+		"guard": {"stat": "taken", "mag": -0.3, "secs": 20, "stack": "refresh", "tint": "#c8ccd8"},
+		"toxin": {"hp": -0.0625, "pct": true, "grow": 0.0625, "every": 1, "secs": 15, "stack": "refresh", "harm": true, "cured_by": ["cure"], "tint": "#8a3ac8"},
+		"wet": {"stat": "speed", "mag": 0, "secs": 4, "stack": "refresh", "tag": "wet", "tint": "#5a9ad8"}
+	},
+	"_example_record": {
+		"effects": {
+			"creatures": {"giant_beetle": {"effect": {"kind": "poison", "secs": 8}}, "lamplight": {"immune": ["fire"]}},
+			"items": {"bread": {"cures": ["cure"]}, "fruit": {"on_eat": "regen"}, "torch": {"on_hit": "burn"}},
+			"blocks": {"melt": "burn"},
+			"player": {"immune": []},
+			"kinds": {"venom": {"hp": -2, "every": 1, "secs": 5, "harm": true}}
+		}
+	}
+}

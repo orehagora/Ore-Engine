@@ -1,0 +1,1572 @@
+{
+ "key": "kill_switch",
+ "world": "fixed levels",
+ "camera": [
+  "third person follow"
+ ],
+ "unit": "mission",
+ "atoms": [
+  {
+   "id": "cam-third-person-follow",
+   "group": "camera",
+   "what": "A camera stays behind and above the avatar and follows it.",
+   "input": "",
+   "numbers": {
+    "distance": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-orbit-stick",
+   "group": "camera",
+   "what": "The second stick or mouse turns the follow camera around the avatar.",
+   "input": "right stick or mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-orbit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-shoulder-swap-exposed",
+   "group": "camera",
+   "what": "When aiming from cover the camera swings to the shoulder on the exposed side.",
+   "input": "",
+   "numbers": {},
+   "feedback": "camera shifts sideways",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "over-the-shoulder",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-wall-avoid",
+   "group": "camera",
+   "what": "The camera moves in closer when a wall would come between it and the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "run",
+   "group": "movement",
+   "what": "The avatar's normal ground speed is a run; no separate button is needed.",
+   "input": "stick or keys",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "run animation",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "crouch",
+   "group": "movement",
+   "what": "A button lowers the avatar, making it shorter and slower.",
+   "input": "crouch button",
+   "numbers": {},
+   "feedback": "lower pose",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "turn-to-move-direction",
+   "group": "movement",
+   "what": "The avatar faces the direction it moves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "body turns",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cover-snap-to-wall",
+   "group": "combat-ranged",
+   "what": "One press near a wall, crate, pillar or corner presses the body flat against it.",
+   "input": "cover button near cover",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "body snaps to cover",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cover-slide-along",
+   "group": "movement",
+   "what": "While in cover, moving slides the body along the cover's edge without leaving it.",
+   "input": "stick sideways",
+   "numbers": {},
+   "feedback": "side-step animation",
+   "needs": [
+    "cover-snap-to-wall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cover-low-crouched",
+   "group": "combat-ranged",
+   "what": "Low cover protects only when the body is crouched behind it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cover-snap-to-wall",
+    "crouch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cover-release-roll-out",
+   "group": "movement",
+   "what": "Releasing cover steps away from it; a quick tap rolls sideways out of it.",
+   "input": "release or tap",
+   "numbers": {},
+   "feedback": "roll animation",
+   "needs": [
+    "cover-snap-to-wall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "dodge-roll",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cover-corner-swap",
+   "group": "movement",
+   "what": "At the end of a piece of cover the body can move round the corner or dash to the next cover.",
+   "input": "stick at edge plus button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cover-snap-to-wall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "cover-peek-aim",
+   "group": "combat-ranged",
+   "what": "Holding aim in cover leans the body out to aim and shoot; letting go snaps back to safety.",
+   "input": "hold aim in cover",
+   "numbers": {},
+   "feedback": "lean animation",
+   "needs": [
+    "cover-snap-to-wall",
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cover-blind-fire",
+   "group": "combat-ranged",
+   "what": "Firing from cover without aiming pokes only the gun out; spread is wide and the body is almost never hit.",
+   "input": "fire in cover without aim",
+   "numbers": {
+    "spread": "large"
+   },
+   "feedback": "gun pokes out",
+   "needs": [
+    "cover-snap-to-wall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cover-destructible-light",
+   "group": "level-pieces",
+   "what": "Light cover (wood, glass, thin metal) is shot apart over time, leaving the body exposed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "splinters, holes",
+   "needs": [
+    "cover-snap-to-wall"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "destructible-props",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shoot-aim",
+   "group": "combat-ranged",
+   "what": "The player points a weapon at a spot and fires a shot that travels or hits instantly toward it.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "muzzle flash, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A mark in the centre of the view or at the cursor shows where shots go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crosshair",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "crosshair",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aim-assist-soft-lock",
+   "group": "combat-ranged",
+   "what": "Aiming near an enemy pulls the aim onto the nearest one.",
+   "input": "aim",
+   "numbers": {},
+   "feedback": "crosshair snaps",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "auto-aim",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "headshot-bonus-damage",
+   "group": "combat-ranged",
+   "what": "A hit to the head does extra damage.",
+   "input": "aim at head",
+   "numbers": {
+    "multiplier": "unknown"
+   },
+   "feedback": "head hit sound",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "critical-hits",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-sound-identity",
+   "group": "audio-feedback",
+   "what": "Each gun has its own sound so the player can tell what is firing at them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "distinct gunshots",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-points",
+   "group": "health",
+   "what": "The avatar has a pool of health; damage lowers it and at zero the avatar dies.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "health bar or icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar-hud",
+   "group": "ui-hud",
+   "what": "A bar or row of icons on screen shows current health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-regen-partial",
+   "group": "health",
+   "what": "Waiting out of danger refills part of the health bar; how much depends on damage taken.",
+   "input": "stay safe",
+   "numbers": {
+    "delay": "unknown",
+    "share": "unknown"
+   },
+   "feedback": "bar refills partly",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "health-regen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "medkit-pickup-full",
+   "group": "pickups",
+   "what": "Medkits hidden in easy-to-miss spots fill the health bar completely.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "bar fills, sound",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-reserve",
+   "group": "weapons",
+   "what": "A weapon uses ammunition from a limited supply; at zero it cannot fire.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "ammo counter",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-clip-reload",
+   "group": "weapons",
+   "what": "A weapon holds a clip; when it runs out or on a button, a reload refills it from the reserve over a short time.",
+   "input": "reload button",
+   "numbers": {
+    "clip": "unknown",
+    "reload_time": "unknown"
+   },
+   "feedback": "reload animation",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo-scarce-supply",
+   "group": "weapons",
+   "what": "Supplies run out fast; the main source of ammo is what enemies drop.",
+   "input": "",
+   "numbers": {
+    "max_rounds": "about 150",
+    "heavy": "25"
+   },
+   "feedback": "low ammo warning",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-counter-hud",
+   "group": "ui-hud",
+   "what": "A number shows ammunition in the weapon and in reserve.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo numbers",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "ammo-counter",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-pickup-from-dead",
+   "group": "pickups",
+   "what": "Fallen enemies drop their weapon and ammo to be picked up.",
+   "input": "walk over or use",
+   "numbers": {},
+   "feedback": "weapon icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "loot-drops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "carry-two-guns",
+   "group": "weapons",
+   "what": "The soldier carries two main guns plus grenades; picking a new gun swaps one out.",
+   "input": "pick up",
+   "numbers": {
+    "slots": "2"
+   },
+   "feedback": "weapon icons",
+   "needs": [
+    "weapon-switch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "equipment",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-switch",
+   "group": "weapons",
+   "what": "The player cycles or picks among carried weapons.",
+   "input": "number keys or cycle button",
+   "numbers": {},
+   "feedback": "weapon change animation, HUD icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "weapon-switching",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "reload-safe-in-cover",
+   "group": "weapons",
+   "what": "Reloading behind cover keeps the body hidden.",
+   "input": "reload in cover",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cover-snap-to-wall",
+    "ammo-clip-reload"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-pistol",
+   "group": "weapons",
+   "what": "A one-hand semi-automatic gun, one shot per press.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-assault-rifle",
+   "group": "weapons",
+   "what": "A two-hand automatic rifle.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-smg",
+   "group": "weapons",
+   "what": "A one-hand automatic gun with fast weak shots.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-shotgun",
+   "group": "weapons",
+   "what": "A close-range gun firing a spread of pellets.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-machine-gun",
+   "group": "weapons",
+   "what": "A heavy automatic gun with a large magazine.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-sniper-scope",
+   "group": "weapons",
+   "what": "A long-range rifle with a zoomed scope view.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "scope view",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "aim-down-sights",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "underbarrel-grenade-launcher",
+   "group": "weapons",
+   "what": "One rifle carries a launcher under the barrel that fires explosive grenades.",
+   "input": "alt fire",
+   "numbers": {},
+   "feedback": "arc, blast",
+   "needs": [
+    "weapon-assault-rifle"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-rocket-launcher",
+   "group": "weapons",
+   "what": "A launcher fires an explosive rocket good against vehicles.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "rocket trail, blast",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grenade-throw",
+   "group": "weapons",
+   "what": "A thrown grenade explodes after a short delay.",
+   "input": "throw button",
+   "numbers": {
+    "fuse": "unknown"
+   },
+   "feedback": "arc, blast",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grenade-frag-launch",
+   "group": "weapons",
+   "what": "A frag grenade's blast can throw enemies into the air.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "bodies fly",
+   "needs": [
+    "grenade-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grenade-sticky",
+   "group": "weapons",
+   "what": "A sticky grenade sticks to what it hits before exploding.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "sticks with a beep",
+   "needs": [
+    "grenade-throw"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grenade-mini",
+   "group": "weapons",
+   "what": "A small grenade with a smaller blast.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "grenade-throw"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "grenade-flash-blind",
+   "group": "weapons",
+   "what": "A flash grenade blinds enemies, who aim at the ceiling; too close it blinds the player too.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "white flash, ringing",
+   "needs": [
+    "grenade-throw"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grenade-arc-preview",
+   "group": "ui-hud",
+   "what": "While holding a grenade a line shows where it will land.",
+   "input": "hold throw",
+   "numbers": {},
+   "feedback": "arc line",
+   "needs": [
+    "grenade-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "plant-explosive-target",
+   "group": "interaction",
+   "what": "At a marked target the soldier plants a charge that blows it up.",
+   "input": "use at marker",
+   "numbers": {},
+   "feedback": "charge placed, countdown, blast",
+   "needs": [
+    "interact-prompt"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "interact-prompt",
+   "group": "interaction",
+   "what": "Near a usable thing a prompt appears; pressing the button uses it.",
+   "input": "use button",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "prompt icon or text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "interact-use",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "objective-assassinate",
+   "group": "quests",
+   "what": "A stage ends when a guarded target character is killed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "objective text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "objective-destroy",
+   "group": "quests",
+   "what": "A stage asks to blow up a set of marked targets.",
+   "input": "",
+   "numbers": {},
+   "feedback": "objective markers",
+   "needs": [
+    "plant-explosive-target"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "objective-reach-point",
+   "group": "quests",
+   "what": "A stage asks to reach a set exit point.",
+   "input": "",
+   "numbers": {},
+   "feedback": "objective marker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "reach-goal",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "objective-text",
+   "group": "ui-hud",
+   "what": "The current goal is shown as a line of text.",
+   "input": "",
+   "numbers": {},
+   "feedback": "objective line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "objective-marker",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "stage-countdown",
+   "group": "time",
+   "what": "Some stages have a countdown; the stage fails when it reaches zero.",
+   "input": "",
+   "numbers": {
+    "stages": "2"
+   },
+   "feedback": "clock",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "time-limit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "timer-hud",
+   "group": "ui-hud",
+   "what": "A clock on screen shows elapsed or remaining time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clock",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-take-cover",
+   "group": "enemies",
+   "what": "Soldiers move to cover and shoot from behind it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-burst-fire",
+   "group": "enemies",
+   "what": "Soldiers fire in short bursts with spread.",
+   "input": "",
+   "numbers": {},
+   "feedback": "muzzle flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-lean-out-interval",
+   "group": "enemies",
+   "what": "An enemy in cover leans out to shoot at intervals, ducking back when hit.",
+   "input": "",
+   "numbers": {
+    "interval": "2-4 s"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-take-cover"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-duck-when-hit-reload",
+   "group": "enemies",
+   "what": "An enemy that is hit or reloading drops behind its cover.",
+   "input": "",
+   "numbers": {},
+   "feedback": "duck animation",
+   "needs": [
+    "enemy-take-cover"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-suppress-cover",
+   "group": "enemies",
+   "what": "An enemy keeps firing at the player's cover so they cannot peek, until they are out of sight for a while.",
+   "input": "",
+   "numbers": {
+    "hold": "about 3 s"
+   },
+   "feedback": "rounds hit the cover",
+   "needs": [
+    "enemy-take-cover"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-flank-reposition",
+   "group": "enemies",
+   "what": "When flanked, an enemy moves to better cover.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-take-cover"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-shout-callouts",
+   "group": "enemies",
+   "what": "Enemies shout warnings and calls to each other.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-hold-post",
+   "group": "enemies",
+   "what": "Enemies stay at their post unless forced to move.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-rush-flush-out",
+   "group": "enemies",
+   "what": "A close-range enemy runs up to drive the player out of cover.",
+   "input": "",
+   "numbers": {
+    "range": "under 6 m"
+   },
+   "feedback": "charge",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-grenade-at-cover",
+   "group": "enemies",
+   "what": "An enemy throws a grenade at the player's cover after a pause, forcing them out.",
+   "input": "",
+   "numbers": {
+    "pause": "unknown"
+   },
+   "feedback": "grenade warning",
+   "needs": [
+    "grenade-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-sniper-single-shot",
+   "group": "enemies",
+   "what": "A sniper waits, fires one accurate shot and reloads slowly.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glint",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-turret-shielded",
+   "group": "enemies",
+   "what": "A fixed accurate gun has a shield in front; only headshots can kill its gunner.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shield sparks",
+   "needs": [
+    "headshot-bonus-damage"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-heavy-armoured",
+   "group": "enemies",
+   "what": "Heavy troops are slow with much health and a big gun.",
+   "input": "",
+   "numbers": {
+    "health": "10-20 hits"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-rocket-oneshot",
+   "group": "enemies",
+   "what": "Rocket troops in the last stages fire one-hit-kill rockets from cover.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rocket trail",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-gunship-invulnerable",
+   "group": "enemies",
+   "what": "A gunship that cannot be destroyed patrols and fires at the player; staying out of its sight is the only defence.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rotor noise, searchlight",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-outnumber-five-to-one",
+   "group": "enemies",
+   "what": "Rooms place many enemies against the one player, about five to one.",
+   "input": "",
+   "numbers": {
+    "ratio": "about 5 to 1"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-scripted-rush",
+   "group": "enemies",
+   "what": "At set points enemies rush in from doors in a scripted wave.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "scripted-triggers",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-death-effect",
+   "group": "enemies",
+   "what": "A killed enemy plays a death effect and disappears.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst or fall animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loot-drop-from-enemy",
+   "group": "pickups",
+   "what": "A killed enemy may drop an item or currency.",
+   "input": "",
+   "numbers": {
+    "chance": "unknown"
+   },
+   "feedback": "item pops out",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "loot-drops",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cover-room-sequence",
+   "group": "level-pieces",
+   "what": "A stage is a line of rooms, each with cover facing enemy firing spots, then a door to the next.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-restart-stage",
+   "group": "save",
+   "what": "At zero health the stage restarts from its beginning, with no limit on tries.",
+   "input": "",
+   "numbers": {
+    "continues": "unlimited"
+   },
+   "feedback": "",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [
+    "lives-counter"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "instant-retry",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-on-stage-clear",
+   "group": "save",
+   "what": "Progress is saved only when a stage is finished.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "training-simulator-stage",
+   "group": "quests",
+   "what": "The first mission is a training simulation teaching cover, aim and weapons.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tutorial hints",
+   "needs": [
+    "tutorial-prompt"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tutorial-prompt",
+   "group": "ui-hud",
+   "what": "Short on-screen hints teach a control the first time it is needed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hint text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "tutorial-prompts",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "The player picks a difficulty that changes enemy toughness or timing windows.",
+   "input": "menu choice",
+   "numbers": {
+    "levels": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "world",
+   "what": "A non-interactive scene plays between play parts; it can usually be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "full scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loading-screen",
+   "group": "ui-menus",
+   "what": "A loading screen shows while the next area loads.",
+   "input": "",
+   "numbers": {},
+   "feedback": "loading screen, hints",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "loading-screen",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "level-clear-tally",
+   "group": "scoring",
+   "what": "At the end of a level a screen tallies the results (score, time, collectibles).",
+   "input": "",
+   "numbers": {},
+   "feedback": "tally screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-bonus-tally",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "hit-flash",
+   "group": "audio-feedback",
+   "what": "A struck character flashes or tints for a moment and a hit sound plays.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-feedback",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cam-shake-on-impact",
+   "group": "camera",
+   "what": "Hits, explosions and heavy landings shake the view for a moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "screen shake",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-shake",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-third-person-follow",
+  "cam-orbit-stick",
+  "cam-shoulder-swap-exposed",
+  "cam-wall-avoid",
+  "walk",
+  "run",
+  "crouch",
+  "turn-to-move-direction",
+  "cover-snap-to-wall",
+  "cover-slide-along",
+  "cover-low-crouched",
+  "cover-release-roll-out",
+  "cover-corner-swap",
+  "cover-peek-aim",
+  "cover-blind-fire",
+  "shoot-aim",
+  "crosshair",
+  "aim-assist-soft-lock",
+  "headshot-bonus-damage",
+  "weapon-sound-identity",
+  "health-points",
+  "health-bar-hud",
+  "health-regen-partial",
+  "medkit-pickup-full",
+  "ammo-reserve",
+  "ammo-clip-reload",
+  "ammo-scarce-supply",
+  "ammo-counter-hud",
+  "weapon-pickup-from-dead",
+  "carry-two-guns",
+  "weapon-switch",
+  "reload-safe-in-cover",
+  "weapon-pistol",
+  "weapon-assault-rifle",
+  "weapon-smg",
+  "weapon-shotgun",
+  "grenade-throw",
+  "grenade-frag-launch",
+  "grenade-arc-preview",
+  "interact-prompt",
+  "objective-reach-point",
+  "objective-text",
+  "enemy-take-cover",
+  "enemy-burst-fire",
+  "enemy-lean-out-interval",
+  "enemy-duck-when-hit-reload",
+  "enemy-suppress-cover",
+  "enemy-shout-callouts",
+  "enemy-hold-post",
+  "enemy-grenade-at-cover",
+  "enemy-outnumber-five-to-one",
+  "enemy-scripted-rush",
+  "enemy-death-effect",
+  "loot-drop-from-enemy",
+  "cover-room-sequence",
+  "death-restart-stage",
+  "save-on-stage-clear",
+  "training-simulator-stage",
+  "tutorial-prompt",
+  "difficulty-select",
+  "cutscene-play",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "loading-screen",
+  "level-clear-tally",
+  "hit-flash",
+  "cam-shake-on-impact",
+  "music-per-area"
+ ],
+ "not_sure": [
+  "Enemy lean-out interval (2-4 s), suppressor hold time (3 s) and shotgunner range (6 m) are from memory.",
+  "Whether light cover breaks under fire is from memory.",
+  "Carry limit (two main guns plus grenades) is from memory.",
+  "Stage count is unclear: six missions with several stages each, or 15 scenarios."
+ ]
+}

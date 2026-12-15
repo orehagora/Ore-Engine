@@ -1,0 +1,269 @@
+{
+ "key": "gone_home",
+ "title": "whole house (loose chain, 2-3 floors, 15-25 rooms)",
+ "archetype": "hub_wings",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "FOYER",
+   "rect": [
+    0,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "WING HALL A",
+   "rect": [
+    14,
+    0,
+    20,
+    4
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BEDROOM",
+   "rect": [
+    34,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HIDDEN PANEL ROOM",
+   "rect": [
+    44,
+    0,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LOCKER ROOM",
+   "rect": [
+    42,
+    10,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "WING HALL B",
+   "rect": [
+    22,
+    10,
+    20,
+    4
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CELLAR",
+   "rect": [
+    8,
+    10,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ATTIC",
+   "rect": [
+    -6,
+    10,
+    14,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    14,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    34,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    44,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    51,
+    10
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    42,
+    11
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    22,
+    11
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    8,
+    11
+   ],
+   "key": "B"
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    15,
+    1
+   ],
+   "count": 3
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    35,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "key",
+   "at": [
+    45,
+    1
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "switch",
+   "at": [
+    43,
+    11
+   ],
+   "id": "A",
+   "label": "SWITCH A"
+  },
+  {
+   "kind": "key",
+   "at": [
+    44,
+    12
+   ],
+   "key": "B",
+   "label": "KEY B"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    23,
+    11
+   ],
+   "count": 3
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    9,
+    11
+   ],
+   "count": 2
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -5,
+    11
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "slow pacing, clues, attic last"
+ ],
+ "mechanics": []
+}

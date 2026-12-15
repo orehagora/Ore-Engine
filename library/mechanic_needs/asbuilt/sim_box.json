@@ -1,0 +1,71 @@
+{
+  "file": "engine/game/sim_box.cpp",
+  "lines": 251,
+  "summary": "Test harness, not a mechanic: --sim box_bot / box_mobs / box_fight parity dumps of the block sandbox (auto-player, creatures, scripted fights) on the 'minecraft' record, plus tv_frame, the shared off-screen TV picture used by ~40 checks and some runtime files.",
+  "atoms": [
+    {
+      "id": "sim-sandbox-bot-run",
+      "what": "Runs the block-world auto-player on the 'minecraft' record for N seconds at 1/60 s (optionally drawing every tick from dusk, day_start 0.40), recording task decisions, a per-second trace (pos, task, yaw, hp, hunger, day, mobs, note, realm), mined/placed/crafted/killed totals, deaths, stuck_waits, new bot_log rows, longest idle and Watch no-progress stalls, tick times and earned achievements to a json.",
+      "record_keys": ["sandbox.seed", "sandbox.day_start"],
+      "data_files": ["library/bot_log.json", "game/genres.json (record(\"minecraft\"))"],
+      "functions": ["box_bot", "Box::Box", "total", "r3"],
+      "hooks": {"step": "sim.cpp:1374 --sim box_bot -> box_bot -> step(g) each 1/60 s", "events": "replaces g.happened with a counter/log"},
+      "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+      "reaches_into": ["Game::box (Sandbox::bot.task/huts, stats, life, mobs.live, realm.here, inv, vox.sync)", "Game::stuck_waits", "Game::happened", "SandboxWorld::SAVE_DIR", "Watch::frame", "sim_achievements (sim.cpp)"],
+      "bot": "it is the auto-player's measuring run; Game side equivalent is sim.cpp's walk runs (--sim walk), a separate harness",
+      "checked_by": ["engine/tools/stage4b2_*.py (Godot parity diff, outside the C++ checks)"],
+      "hard_coded": ["record 'minecraft'", "RNG seed 7 for quiet()", "idle reset at 3 m moved", "20 ms long-tick threshold (frame_report)", "33 ms tick count", "TRACE_FROM / TRACE_TO env vars"]
+    },
+    {
+      "id": "sim-sandbox-creatures-scene",
+      "what": "Stops time (sandbox.day 1e9) at day 0.25 or night 0.75, or travels into a realm (kiln/steppe) and waits for its chunks, keeps the player alive and still, and dumps every creature (name, cell, mode, hp) each second.",
+      "record_keys": ["sandbox.seed", "sandbox.day", "sandbox.day_start"],
+      "data_files": ["game/sandbox/creatures.json", "game/sandbox/realms.json"],
+      "functions": ["box_mobs", "mob_rows"],
+      "hooks": {"step": "sim.cpp:1375 --sim box_mobs -> step(g)"},
+      "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "untested", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+      "reaches_into": ["Sandbox::realm.travel", "Sandbox::ready_to_show", "Sandbox::life.hp", "Sandbox::mobs.live", "Game::want", "Game::set_ai"],
+      "bot": "none (human mode, want zeroed)",
+      "checked_by": ["engine/tools/stage4b2_*.py (Godot parity diff)"],
+      "hard_coded": ["realm names 'kiln', 'steppe'", "600-frame chunk wait with 300 us sleeps (real time)"]
+    },
+    {
+      "id": "sim-sandbox-scripted-fight",
+      "what": "Reads a fights script (name, day, realm, give, armour, steps with spawn/dragon/select/ring/frames/pin/aim/near/hold LMB|RMB/heal) and after each step dumps hp, deaths, xp, inventory, creatures, events and realm bosses down.",
+      "record_keys": ["sandbox.day", "sandbox.day_start"],
+      "data_files": ["<script.json given on the command line>", "game/sandbox/creatures.json", "game/sandbox/items.json"],
+      "functions": ["box_fight"],
+      "hooks": {"step": "sim.cpp:1376 --sim box_fight -> step(g)"},
+      "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "no", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+      "reaches_into": ["Sandbox::mobs._spawn_t", "Sandbox::mobs.spawn", "Sandbox::inv", "Sandbox::armour", "Sandbox::_lmb/_rmb", "Sandbox::realm.ring", "Sandbox::realm.down", "Game::yaw/pitch", "Game::player.position", "Sandbox::vel"],
+      "bot": "none (scripted inputs)",
+      "checked_by": ["engine/tools/stage4b2_*.py (Godot parity diff)"],
+      "hard_coded": ["near-distance 2.5 m", "bell search box 16x4x16", "'bell_stone' block name", "'dragon' behaviour name"]
+    },
+    {
+      "id": "tv-frame-capture",
+      "what": "Draws one 276x191 off-screen frame as the television shows it (level env, sandbox env, Clock::env, swim tint, fov from top-down/orbit/fp/stance, the hand, then the HUD) and reads the pixels back.",
+      "record_keys": [],
+      "data_files": [],
+      "functions": ["tv_frame"],
+      "hooks": {"draw": "called by ~40 *_checks.cpp screenshots and at runtime by combat.cpp:597, orbit.cpp:428, progress.cpp:316, side.cpp:455, sim.cpp:176"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "yes", "first_person": "yes", "third_person": "yes", "side_view": "yes", "top_down": "yes", "tactical_match": "yes", "screen_mode": "untested"},
+      "reaches_into": ["Game::level.env", "Game::box->env", "Clock::env", "Game::swim->tint", "Game::top->fov", "Game::orbit->fov_now", "Game::fp", "Game::stance->fov", "hand_draw", "hud_draw", "camera(g)"],
+      "bot": "none",
+      "checked_by": ["used by the screenshot checks of every *_checks.cpp that declares it (boss, bots, build, cams, map, match, ...)"],
+      "hard_coded": ["276x191 picture", "fov 70 first person / 50 otherwise", "near 0.2, far 120"]
+    }
+  ],
+  "overlaps": [
+    {"with": "game/main.cpp frame()", "what": "tv_frame copies main.cpp's frame (env, Clock::env, swim tint, fov chain top/orbit/fp/stance, hand, HUD); any new camera/fov or tint mechanic must be added in both or checks see a different picture than play."},
+    {"with": "engine/game/sim.cpp", "what": "box_bot duplicates the walking-sim --sim run harness (sim_achievements, idle/stall accounting) for the block world; two harnesses for two auto-players."},
+    {"with": "engine/game/game.cpp Watch (no-progress flag)", "what": "box_bot drives Watch::frame itself to count stalls, the same takeover watch live play uses; Game side runs use the same Watch in sim.cpp."}
+  ],
+  "coupling": [
+    "Hard-wired to the 'minecraft' record and to Sandbox internals (bot.task, mobs._spawn_t, _lmb/_rmb, realm.travel/ring/down, vox.sync)",
+    "Realm names 'kiln'/'steppe', block 'bell_stone' and behaviour 'dragon' named in code",
+    "tv_frame (a test helper in this file) is called from runtime files combat.cpp, orbit.cpp, progress.cpp, side.cpp: production code depends on a sim file",
+    "Must stay alike engine/tools/godot_sandbox_mobs.gd and engine/tools/stage4b2_*.py (Godot parity)"
+  ],
+  "notes": "Not a game mechanic; a parity/measurement harness. Atoms here are sim tools, not switchable game behaviour. box_mobs/box_fight sleep real time (300 us) while waiting for realm chunks. SAVE_DIR is cleared so nothing is saved. Block-world only: none of this runs a walking-sim record; the walking-sim equivalent harness is sim.cpp. tv_frame should move to a shared render-helper file if sim files are split from the runtime."
+}

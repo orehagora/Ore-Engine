@@ -1,0 +1,175 @@
+{
+ "key": "job_simulator",
+ "title": "museum hub and one booth (3 more booths)",
+ "archetype": "hub_booths",
+ "grid": 2,
+ "speed": 2,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "MUSEUM HUB",
+   "rect": [
+    0,
+    0,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "KIOSK",
+   "rect": [
+    20,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BOOTH ROOM",
+   "rect": [
+    28,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE STEP",
+   "rect": [
+    34,
+    14,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TASK LIST END",
+   "rect": [
+    26,
+    14,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    28,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    41,
+    14
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    34,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "npc",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    29,
+    1
+   ],
+   "count": 12
+  },
+  {
+   "kind": "switch",
+   "at": [
+    30,
+    2
+   ],
+   "id": "A",
+   "label": "SWITCH A"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    35,
+    15
+   ],
+   "count": 2
+  },
+  {
+   "kind": "goal",
+   "at": [
+    27,
+    15
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "notes": [
+  "booth-sized, all props within 1.5 m of the player",
+  "8-12 steps, ~30 min a job"
+ ],
+ "mechanics": []
+}

@@ -1,0 +1,248 @@
+{
+ "key": "super_mario_sunshine",
+ "title": "Hub with 40 tokens and first level: one open area 200-300 m box, episode goals; 6 more levels",
+ "archetype": "hub_levels",
+ "grid": 2,
+ "speed": 5.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "HUB PLAZA",
+   "rect": [
+    0,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LEVEL 1 SHORE",
+   "rect": [
+    20,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LEVEL 1 TOWN",
+   "rect": [
+    40,
+    0,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LEVEL 1 HEIGHTS",
+   "rect": [
+    64,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LEVEL 1 TOP",
+   "rect": [
+    64,
+    16,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SECRET SKY",
+   "rect": [
+    0,
+    -8,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "gap",
+   "at": [
+    64,
+    1
+   ],
+   "needs": "HOVER"
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    79,
+    16
+   ]
+  },
+  {
+   "from": "r0",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    1,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    9,
+    8
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    9,
+    8
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    10,
+    8
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    29,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    51,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "boss",
+   "at": [
+    71,
+    24
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    72,
+    24
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    3,
+    -4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    53,
+    7
+   ],
+   "gives": "HOVER",
+   "label": "ABILITY"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    73,
+    24
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [
+  [
+   "r0",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

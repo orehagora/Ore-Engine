@@ -1,0 +1,215 @@
+{
+ "key": "the_simpsons_game",
+ "title": "First episode: linear corridor of 5 arenas, a lock puzzle, small fights, a boss arena (16 episodes listed)",
+ "archetype": "linear_levels",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "WALK",
+   "rect": [
+    0,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LOCK PUZZLE",
+   "rect": [
+    14,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "SMALL FIGHT",
+   "rect": [
+    24,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE ROOM",
+   "rect": [
+    36,
+    0,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "SET PIECE",
+   "rect": [
+    30,
+    10,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS ARENA",
+   "rect": [
+    16,
+    10,
+    14,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    14,
+    5
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    24,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    36,
+    5
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    37,
+    10
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    30,
+    16
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "switch",
+   "at": [
+    19,
+    5
+   ],
+   "label": "SWITCH",
+   "id": "sw1"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    30,
+    5
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    40,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "boss",
+   "at": [
+    23,
+    16
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    24,
+    17
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ]
+}

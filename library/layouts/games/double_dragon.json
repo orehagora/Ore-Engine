@@ -1,0 +1,307 @@
+{
+ "key": "double_dragon",
+ "title": "mission 1 of 4",
+ "archetype": "side_scroll_stage",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "START",
+   "rect": [
+    0,
+    0,
+    26,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCREEN 2",
+   "rect": [
+    26,
+    0,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCREEN 3",
+   "rect": [
+    50,
+    0,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ARENA",
+   "rect": [
+    74,
+    -2,
+    38,
+    18
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCREEN 5",
+   "rect": [
+    112,
+    0,
+    22,
+    12
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCREEN 6",
+   "rect": [
+    110,
+    24,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    122,
+    12,
+    4,
+    12
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS ROOM",
+   "rect": [
+    74,
+    22,
+    36,
+    18
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    26,
+    7
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    50,
+    7
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    74,
+    7
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    112,
+    7
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    125,
+    12
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    125,
+    24
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    110,
+    31
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    15,
+    11
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    99,
+    -1
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    107,
+    25
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    91,
+    25
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    47,
+    1
+   ],
+   "floor": "f0",
+   "label": "PIT"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    99,
+    7
+   ],
+   "floor": "f0",
+   "label": "PIT"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    125,
+    25
+   ],
+   "floor": "f0",
+   "label": "PIT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    39,
+    5
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    121,
+    9
+   ],
+   "floor": "f0"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "thug",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "thug",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "thug",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r8"
+ ],
+ "optional": [],
+ "notes": [
+  "side view: x runs along the stage, each box is one screen; the strip wraps to the next row"
+ ],
+ "mechanics": [
+  "jumping",
+  "checkpoints"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

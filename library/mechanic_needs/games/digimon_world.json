@@ -1,0 +1,1727 @@
+{
+ "key": "digimon_world",
+ "world": "other: island of linked zones around a hub town",
+ "camera": [
+  "third person follow",
+  "fixed"
+ ],
+ "unit": "zone",
+ "atoms": [
+  {
+   "id": "third-person",
+   "group": "camera",
+   "what": "The camera follows behind the player body at a set distance and height.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "third-person",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "camera-fixed-per-area",
+   "group": "camera",
+   "what": "Each area uses a set camera angle behind and above, changing at area edges.",
+   "input": "",
+   "numbers": {},
+   "feedback": "camera cuts",
+   "needs": [
+    "fixed-camera"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fixed-camera",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "fixed-camera",
+   "group": "camera",
+   "what": "The camera stays at set positions and angles rather than following freely.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fixed view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fixed-camera",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The player walks on the ground in the pressed direction at a set speed, following slopes.",
+   "input": "move keys or left stick",
+   "numbers": {},
+   "feedback": "footstep sounds, head bob",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "partner-follows-player",
+   "group": "allies",
+   "what": "The player's creature walks with the player through the world.",
+   "input": "",
+   "numbers": {},
+   "feedback": "partner beside player",
+   "needs": [
+    "companions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "companions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "companions",
+   "group": "allies",
+   "what": "A friendly character follows and helps the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "companion near player",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "companions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "area-doors-loading",
+   "group": "world",
+   "what": "Areas join through gates and doors that load the next area.",
+   "input": "walk through",
+   "numbers": {},
+   "feedback": "load fade",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "area-form-restriction",
+   "group": "level-pieces",
+   "what": "Some areas let in only certain partner kinds or need a recruit, notice or item.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blocked message",
+   "needs": [
+    "goal-gates"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "goal-gates",
+   "group": "progression",
+   "what": "A door or route stays shut until a goal or count is reached.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lock with requirement",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "goal-gates",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fast-travel-paid-ride",
+   "group": "world",
+   "what": "A recruited helper carries the player to a visited area for a fee.",
+   "input": "talk and pay",
+   "numbers": {
+    "price": "1000 to 2500"
+   },
+   "feedback": "travel cutscene",
+   "needs": [
+    "fast-travel"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "fast-travel",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fast-travel",
+   "group": "world",
+   "what": "Unlocked locations can be jumped to instantly under conditions.",
+   "input": "choose destination",
+   "numbers": {},
+   "feedback": "loading fade",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "fast-travel",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "world-clock-hours",
+   "group": "time",
+   "what": "An in-game clock runs hours and days, driving events, stock, sleep and needs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clock display",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "real-time",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "day-night",
+   "group": "world",
+   "what": "Light changes through day and night over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sky and light change",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "day-night",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "virtual-pet",
+   "group": "health",
+   "what": "A pet creature has needs and moods that must be looked after.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pet status",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "virtual-pet",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "virtual-pet-care",
+   "group": "health",
+   "what": "The player feeds, cleans, rests and disciplines the pet by commands.",
+   "input": "care menu",
+   "numbers": {},
+   "feedback": "pet reacts",
+   "needs": [
+    "virtual-pet"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "virtual-pet-care",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pet-life-stages",
+   "group": "progression",
+   "what": "The pet grows through set life stages, each with new forms and stats.",
+   "input": "",
+   "numbers": {
+    "stages": "5"
+   },
+   "feedback": "evolution sequence",
+   "needs": [
+    "virtual-pet"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "transform-evolve",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pet-lifespan-countdown",
+   "group": "time",
+   "what": "The pet has a lifespan in game hours that ticks down faster when unhappy and ends in death.",
+   "input": "",
+   "numbers": {
+    "base": "360 h",
+    "natural_top_form_bonus": "96 h",
+    "unhappy_loss": "up to 5 h per hour"
+   },
+   "feedback": "lifespan in status",
+   "needs": [
+    "virtual-pet",
+    "world-clock-hours"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pet-rebirth-egg-carryover",
+   "group": "progression",
+   "what": "When the pet dies it returns as an egg keeping a share of its stats and moves by trainer level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "egg hatching",
+   "needs": [
+    "pet-lifespan-countdown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trainer-level-meta",
+   "group": "progression",
+   "what": "A player level rises with achievements and falls with neglect, setting how much carries to the next pet.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level shown",
+   "needs": [
+    "pet-rebirth-egg-carryover"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "meta-progression",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hunger",
+   "group": "health",
+   "what": "A hunger meter falls over time and must be refilled with food.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hunger bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hunger",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pet-hunger-feed",
+   "group": "health",
+   "what": "Hunger drains each game hour; feeding fills it, with liked foods giving more and boosting mood.",
+   "input": "feed item",
+   "numbers": {
+    "liked_food": "+40 percent energy, +2 happiness"
+   },
+   "feedback": "eating animation",
+   "needs": [
+    "virtual-pet"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hunger",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pet-toilet-timer",
+   "group": "health",
+   "what": "The pet needs a toilet on a timer; a window to reach one depends on discipline; missing it makes a floor mess.",
+   "input": "lead to toilet",
+   "numbers": {
+    "interval": "3, 4 or 6 h by stage",
+    "window": "12 to 72 s by discipline"
+   },
+   "feedback": "warning icon",
+   "needs": [
+    "virtual-pet"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pet-care-mistakes",
+   "group": "health",
+   "what": "Neglect (floor mess, hunger timeout, missed sleep) counts as a care mistake, reset at each evolution.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mistake counter",
+   "needs": [
+    "virtual-pet"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pet-sleep-schedule",
+   "group": "health",
+   "what": "The pet sleeps in set hours by its kind; sleep heals and lowers tiredness; missing it is a mistake.",
+   "input": "rest at bed",
+   "numbers": {
+    "patterns": "6"
+   },
+   "feedback": "sleep animation",
+   "needs": [
+    "virtual-pet",
+    "world-clock-hours"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "sleep",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pet-tiredness",
+   "group": "health",
+   "what": "Training and fighting raise tiredness; high tiredness cuts mood and training results.",
+   "input": "",
+   "numbers": {
+    "tired_at": "80"
+   },
+   "feedback": "tired icon",
+   "needs": [
+    "virtual-pet"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pet-happiness-discipline",
+   "group": "health",
+   "what": "Happiness and discipline values shift with praise, scolding and care; happiness lengthens life, discipline raises obedience.",
+   "input": "",
+   "numbers": {
+    "happiness": "-100 to 100",
+    "discipline": "0 to 100"
+   },
+   "feedback": "mood readout",
+   "needs": [
+    "virtual-pet"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "praise-scold-command",
+   "group": "interaction",
+   "what": "Praising or scolding after an act changes happiness and discipline, with fair and unfair results.",
+   "input": "praise or scold",
+   "numbers": {},
+   "feedback": "pet reacts",
+   "needs": [
+    "pet-happiness-discipline"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "obedience-by-discipline",
+   "group": "allies",
+   "what": "A low-discipline pet may ignore commands.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ignored command",
+   "needs": [
+    "pet-happiness-discipline"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pet-weight",
+   "group": "health",
+   "what": "The pet has a weight that changes with food, sleep and messes and matters for evolution.",
+   "input": "",
+   "numbers": {
+    "evolution_window": "within 5 of target"
+   },
+   "feedback": "weight number",
+   "needs": [
+    "virtual-pet"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "place-like-dislike",
+   "group": "world",
+   "what": "Each pet form likes and dislikes areas, changing mood and tiredness per hour there.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mood icon",
+   "needs": [
+    "virtual-pet"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pet-sickness-injury",
+   "group": "status",
+   "what": "Fights and neglect can make the pet sick or hurt; items or a clinic cure it.",
+   "input": "use cure",
+   "numbers": {
+    "bandage": "400",
+    "medicine": "1200"
+   },
+   "feedback": "sick icon",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-effects",
+   "group": "status",
+   "what": "Timed conditions change what a target can do or how much it takes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stats",
+   "group": "progression",
+   "what": "Numbered character attributes change how well actions work.",
+   "input": "",
+   "numbers": {
+    "stats": "6",
+    "cap": "999"
+   },
+   "feedback": "stats screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stat-training-gym",
+   "group": "progression",
+   "what": "Training at a gym station raises one chosen stat by a set amount with modifiers.",
+   "input": "choose station",
+   "numbers": {
+    "per_session": "health 10, magic 7, offence 9, defence 9, speed 8, brains 6"
+   },
+   "feedback": "stat gain popup",
+   "needs": [
+    "stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "training-multipliers",
+   "group": "progression",
+   "what": "Gains are changed by pet kind preference, stage, items, helpers and boosts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bonus text",
+   "needs": [
+    "stat-training-gym"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-roll-minigame",
+   "group": "meta",
+   "what": "After training a quick slot-style try multiplies or halves the gain.",
+   "input": "press to stop",
+   "numbers": {
+    "outcomes": "x0.5, x2, x4, x10"
+   },
+   "feedback": "reels",
+   "needs": [
+    "stat-training-gym"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "nested-mini-game",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-stat-gain",
+   "group": "progression",
+   "what": "Stats may rise after fights depending on enemy stats and what happened.",
+   "input": "",
+   "numbers": {
+    "group_factor": "1, 1.2, 1.6"
+   },
+   "feedback": "stat gain popup",
+   "needs": [
+    "stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "evolution-requirements",
+   "group": "progression",
+   "what": "A form change happens when most of several conditions (stats, weight, mistakes, bonus) are met after a minimum time.",
+   "input": "",
+   "numbers": {
+    "groups": "4, 3 must hold"
+   },
+   "feedback": "evolution scene",
+   "needs": [
+    "pet-life-stages"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "evolution-min-time",
+   "group": "progression",
+   "what": "Each stage needs a minimum number of hours before it can change.",
+   "input": "",
+   "numbers": {
+    "hours": "6, 24, 72, 144"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "pet-life-stages",
+   "existing_id": "n/a",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "evolution-forced-bad-form",
+   "group": "progression",
+   "what": "Waiting too long or neglect forces a weak form that loses stats on leaving it.",
+   "input": "",
+   "numbers": {
+    "rookie_wait": "96 h",
+    "stat_loss": "20 or 50 percent"
+   },
+   "feedback": "sad form",
+   "needs": [
+    "evolution-requirements"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "evolution-item-trigger",
+   "group": "progression",
+   "what": "Some items force an evolution to a set form.",
+   "input": "use item",
+   "numbers": {},
+   "feedback": "evolution scene",
+   "needs": [
+    "pet-life-stages"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "auto-battle-partner",
+   "group": "combat-melee",
+   "what": "The pet fights on its own in real time choosing its moves; the player only gives commands.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fight plays out",
+   "needs": [
+    "virtual-pet"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-arena-circle",
+   "group": "combat-melee",
+   "what": "A fight turns the spot into a circular arena around both sides.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ring forms",
+   "needs": [
+    "auto-battle-partner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-commands-limited",
+   "group": "combat-melee",
+   "what": "The player sends commands (attack, back off, change target, flee) whose number per fight depends on the pet's brains stat.",
+   "input": "command menu",
+   "numbers": {},
+   "feedback": "command icons",
+   "needs": [
+    "auto-battle-partner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "squad-command",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-free-will-mode",
+   "group": "combat-melee",
+   "what": "A mode leaves all choices to the pet; some boss fights force it.",
+   "input": "choose mode",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "auto-battle-partner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "flee-battle",
+   "group": "combat-melee",
+   "what": "The player can order a retreat that ends the fight.",
+   "input": "run command",
+   "numbers": {},
+   "feedback": "run animation",
+   "needs": [
+    "auto-battle-partner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-chance-speed",
+   "group": "combat-melee",
+   "what": "Move accuracy is reduced by the speed difference between fighters, and blocks can happen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "miss text",
+   "needs": [
+    "auto-battle-partner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "special-abilities",
+   "group": "abilities",
+   "what": "Character powers used from keys with their own rules and cooldowns.",
+   "input": "ability keys",
+   "numbers": {},
+   "feedback": "ability icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "special-abilities",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "techniques-learn-by-seeing",
+   "group": "abilities",
+   "what": "The pet learns moves by seeing enemies use them or from trainers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "learned popup",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "technique-slots-finisher",
+   "group": "abilities",
+   "what": "The pet carries a few moves in slots, one being a finisher that needs a full gauge.",
+   "input": "move menu",
+   "numbers": {},
+   "feedback": "slots",
+   "needs": [
+    "techniques-learn-by-seeing"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "finisher-gauge-charge",
+   "group": "abilities",
+   "what": "A gauge charges over time and from hits and blocks; when full the finisher can fire.",
+   "input": "",
+   "numbers": {
+    "charge_target": "3000 minus speed"
+   },
+   "feedback": "gauge on screen",
+   "needs": [
+    "technique-slots-finisher"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "Damage lowers a health number; at zero the owner dies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mana-pool",
+   "group": "abilities",
+   "what": "A mana pool pays for spells and refills slowly or by potion.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mana orb",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "encounter-on-contact",
+   "group": "enemies",
+   "what": "Wild creatures walk the map and a fight starts when the player touches one.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fight begins",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ai",
+   "group": "enemies",
+   "what": "Enemies sense, choose an action and move with their own rules.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-group-fight",
+   "group": "enemies",
+   "what": "Some fights have two or three foes at once, ganging up on one target.",
+   "input": "",
+   "numbers": {},
+   "feedback": "several foes",
+   "needs": [
+    "encounter-on-contact"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-tech-caster",
+   "group": "enemies",
+   "what": "An enemy uses magic-costing moves and stops when its magic runs out.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spell effects",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-melee-rusher",
+   "group": "enemies",
+   "what": "A small fast enemy runs at the player and bites or strikes up close.",
+   "input": "",
+   "numbers": {},
+   "feedback": "screech, swarm",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-slow-tough",
+   "group": "enemies",
+   "what": "A slow enemy with high health and strong hits.",
+   "input": "",
+   "numbers": {},
+   "feedback": "heavy steps",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flying-dive-pack",
+   "group": "enemies",
+   "what": "Small flying enemies hover then dive at the player in groups.",
+   "input": "",
+   "numbers": {},
+   "feedback": "buzzing",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-night-only",
+   "group": "enemies",
+   "what": "Some creatures appear only at night.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "enemy-ai,world-clock-hours",
+   "existing_id": "yes",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-poison-moves",
+   "group": "enemies",
+   "what": "An enemy's moves poison the target.",
+   "input": "",
+   "numbers": {},
+   "feedback": "green tint",
+   "needs": [
+    "enemy-ai",
+    "status-poison"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "status-poison",
+   "group": "status",
+   "what": "A poisoned target loses health over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "green tint",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-item-mimic",
+   "group": "enemies",
+   "what": "An enemy disguises itself as an item until touched.",
+   "input": "",
+   "numbers": {},
+   "feedback": "item becomes creature",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-stationary-turret-plant",
+   "group": "enemies",
+   "what": "A rooted enemy shoots at players it sees.",
+   "input": "",
+   "numbers": {},
+   "feedback": "projectiles",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bosses",
+   "group": "bosses",
+   "what": "A large enemy with much health ends a section.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "area-guardian-recruit",
+   "group": "bosses",
+   "what": "A strong creature blocks a path; beating it recruits it and opens the way.",
+   "input": "fight",
+   "numbers": {
+    "guardians": "about 8"
+   },
+   "feedback": "guardian joins",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-phases",
+   "group": "bosses",
+   "what": "A boss changes behaviour at health thresholds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "phase change effect",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "boss-phases",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "recruit-to-town",
+   "group": "progression",
+   "what": "Beaten or helped creatures move to the hub town and take a job.",
+   "input": "win or help",
+   "numbers": {
+    "residents": "about 50"
+   },
+   "feedback": "resident joins",
+   "needs": [
+    "town-grows"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "town-grows",
+   "group": "building",
+   "what": "The hub town adds buildings and services as residents join.",
+   "input": "",
+   "numbers": {},
+   "feedback": "new building",
+   "needs": [
+    "recruit-to-town"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "town-prosperity",
+   "group": "progression",
+   "what": "Every resident adds prosperity points toward an ending goal.",
+   "input": "",
+   "numbers": {},
+   "feedback": "prosperity value",
+   "needs": [
+    "town-grows"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bulletin-hint-board",
+   "group": "ui-hud",
+   "what": "Boards and a guide character say which residents are still missing.",
+   "input": "read board",
+   "numbers": {},
+   "feedback": "hint text",
+   "needs": [
+    "recruit-to-town"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "economy",
+   "group": "economy",
+   "what": "Money is earned and spent.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "money-currency",
+   "group": "economy",
+   "what": "Money is earned and spent at shops and services.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money count",
+   "needs": [
+    "economy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shops",
+   "group": "economy",
+   "what": "A vendor sells items for currency.",
+   "input": "vendor menu",
+   "numbers": {},
+   "feedback": "item list",
+   "needs": [
+    "economy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-stock-by-hour",
+   "group": "economy",
+   "what": "Shop stock rotates by clock shifts.",
+   "input": "",
+   "numbers": {
+    "shifts": "4 of 6 h"
+   },
+   "feedback": "different items",
+   "needs": [
+    "shops",
+    "world-clock-hours"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bank-item-storage",
+   "group": "inventory",
+   "what": "A bank stores up to 99 of each item.",
+   "input": "bank menu",
+   "numbers": {
+    "cap": "99 each"
+   },
+   "feedback": "storage list",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory",
+   "group": "inventory",
+   "what": "The player holds a list of items to use, equip or drop.",
+   "input": "inventory screen",
+   "numbers": {},
+   "feedback": "item list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "daily-free-food",
+   "group": "economy",
+   "what": "A farm gives free food each day with a chance of extra.",
+   "input": "visit farm",
+   "numbers": {
+    "daily": "3, 10 percent chance of 5"
+   },
+   "feedback": "food items",
+   "needs": [
+    "world-clock-hours"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "farming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "restaurant-meal-random-stats",
+   "group": "economy",
+   "what": "Paid meals give a random package of stat gains.",
+   "input": "buy meal",
+   "numbers": {
+    "prices": "1000, 2500, 5000"
+   },
+   "feedback": "stat popups",
+   "needs": [
+    "shops"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "treasure-hunt-plan",
+   "group": "economy",
+   "what": "Paying for a timed treasure plan gives a reward after some game days.",
+   "input": "pay",
+   "numbers": {
+    "plans": "3 days for 1000, 10 days for 5000"
+   },
+   "feedback": "reward later",
+   "needs": [
+    "world-clock-hours"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "treasure-maps",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "nested-mini-game",
+   "group": "meta",
+   "what": "A small separate game inside the main game.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mini game screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "nested-mini-game",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "minigame-curling",
+   "group": "meta",
+   "what": "A sliding throw mini game spends an item for a chance at a rare reward.",
+   "input": "aim and throw",
+   "numbers": {
+    "rare_chance": "12.5 percent"
+   },
+   "feedback": "score",
+   "needs": [
+    "nested-mini-game"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "nested-mini-game",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "job-carry-earn",
+   "group": "economy",
+   "what": "A repeated carrying job earns money and small stat gains.",
+   "input": "carry",
+   "numbers": {
+    "per_trip": "+50 health, +5 offence, +5 defence, +500 money"
+   },
+   "feedback": "stats and money",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clinic-cure-heal",
+   "group": "economy",
+   "what": "A clinic cures sickness and injury for a fee and lowers tiredness.",
+   "input": "visit clinic",
+   "numbers": {
+    "cure": "300"
+   },
+   "feedback": "cured",
+   "needs": [
+    "pet-sickness-injury"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arena-ranked-fights",
+   "group": "match-rules",
+   "what": "Arena fights give a rank and rewards and do not count for evolution.",
+   "input": "enter arena",
+   "numbers": {
+    "ranks": "S A B"
+   },
+   "feedback": "rank result",
+   "needs": [
+    "auto-battle-partner"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "healing-items",
+   "group": "health",
+   "what": "Picked up or used items restore health.",
+   "input": "pick up or use",
+   "numbers": {},
+   "feedback": "health rises",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-screen-pet",
+   "group": "ui-menus",
+   "what": "A screen lists the pet's stats, needs, mood, weight, mistakes and life left.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "status page",
+   "needs": [
+    "virtual-pet"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue",
+   "group": "dialogue",
+   "what": "Characters speak lines shown as subtitles; the player advances or listens.",
+   "input": "",
+   "numbers": {},
+   "feedback": "speech",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "dialogue",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "Game state is written to disk and read back to continue later.",
+   "input": "menu or automatic",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-slots",
+   "group": "save",
+   "what": "Several separate save files can be kept and chosen.",
+   "input": "save or load menu",
+   "numbers": {},
+   "feedback": "slot list",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-slots",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A start screen with new game, continue, settings and quit.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key pauses play and opens a menu to resume, change settings or quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "game frozen, menu shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A screen to change controls, sound volumes, video and other options.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "settings screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cutscenes",
+   "group": "meta",
+   "what": "Non-interactive scripted scenes play between parts.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "cinematic",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound play and change with places and events.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "third-person",
+  "camera-fixed-per-area",
+  "fixed-camera",
+  "walking",
+  "partner-follows-player",
+  "companions",
+  "area-doors-loading",
+  "world-clock-hours",
+  "day-night",
+  "virtual-pet",
+  "virtual-pet-care",
+  "pet-life-stages",
+  "pet-lifespan-countdown",
+  "pet-rebirth-egg-carryover",
+  "trainer-level-meta",
+  "hunger",
+  "pet-hunger-feed",
+  "pet-toilet-timer",
+  "pet-care-mistakes",
+  "pet-sleep-schedule",
+  "pet-tiredness",
+  "pet-happiness-discipline",
+  "praise-scold-command",
+  "obedience-by-discipline",
+  "pet-weight",
+  "place-like-dislike",
+  "pet-sickness-injury",
+  "status-effects",
+  "stats",
+  "stat-training-gym",
+  "training-multipliers",
+  "bonus-roll-minigame",
+  "battle-stat-gain",
+  "evolution-requirements",
+  "evolution-min-time",
+  "auto-battle-partner",
+  "battle-arena-circle",
+  "battle-commands-limited",
+  "battle-free-will-mode",
+  "flee-battle",
+  "hit-chance-speed",
+  "special-abilities",
+  "techniques-learn-by-seeing",
+  "technique-slots-finisher",
+  "finisher-gauge-charge",
+  "hit-points",
+  "mana-pool",
+  "encounter-on-contact",
+  "enemy-ai",
+  "enemy-tech-caster",
+  "enemy-melee-rusher",
+  "recruit-to-town",
+  "town-grows",
+  "town-prosperity",
+  "bulletin-hint-board",
+  "economy",
+  "money-currency",
+  "shops",
+  "shop-stock-by-hour",
+  "inventory",
+  "healing-items",
+  "status-screen-pet",
+  "dialogue",
+  "save-load",
+  "save-slots",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "cutscenes",
+  "music-ambience"
+ ],
+ "not_sure": [
+  "Exact technique slot count and finisher slot rule",
+  "Which zones are reserved for which partner forms",
+  "Full ending flags (town prosperity level needed)",
+  "Exact battle command list and order",
+  "Whether undead zone creatures only appear at night"
+ ]
+}

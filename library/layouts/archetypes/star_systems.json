@@ -1,0 +1,311 @@
+{
+ "key": "archetype:star_systems",
+ "title": "archetype example",
+ "archetype": "star_systems",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HOME SYSTEM",
+   "rect": [
+    46,
+    96,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STATION",
+   "rect": [
+    4,
+    72,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BELT",
+   "rect": [
+    32,
+    72,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BELT",
+   "rect": [
+    60,
+    72,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "OUTPOST",
+   "rect": [
+    88,
+    72,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BELT",
+   "rect": [
+    18,
+    48,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BELT",
+   "rect": [
+    74,
+    48,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STATION",
+   "rect": [
+    4,
+    24,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BELT",
+   "rect": [
+    32,
+    24,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "room",
+   "label": "OUTPOST",
+   "rect": [
+    60,
+    24,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r11",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BELT",
+   "rect": [
+    88,
+    24,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r12",
+   "floor": "f0",
+   "kind": "room",
+   "label": "FAR SYSTEM",
+   "rect": [
+    46,
+    0,
+    20,
+    16
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r1",
+   "to": "r5",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r1",
+   "to": "r3",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r1",
+   "to": "r4",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r2",
+   "to": "r6",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r3",
+   "to": "r6",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r3",
+   "to": "r7",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r4",
+   "to": "r7",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r5",
+   "to": "r7",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r6",
+   "to": "r8",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r6",
+   "to": "r10",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r7",
+   "to": "r10",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r7",
+   "to": "r11",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r7",
+   "to": "r9",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r8",
+   "to": "r12",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r9",
+   "to": "r12",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r10",
+   "to": "r12",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r11",
+   "to": "r12",
+   "kind": "warp",
+   "oneway": true
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    65,
+    109
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    59,
+    1
+   ],
+   "floor": "f0"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r6",
+  "r8",
+  "r12"
+ ],
+ "optional": [],
+ "notes": [
+  "each box is a star system; joined boxes are jump lanes or gates"
+ ],
+ "mechanics": [
+  "spaceflight",
+  "trading"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

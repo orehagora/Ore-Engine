@@ -1,0 +1,346 @@
+{
+ "key": "crimson_skies",
+ "title": "mission 1 of 24",
+ "archetype": "mission_field",
+ "grid": 2,
+ "speed": 80,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COAST",
+   "rect": [
+    0,
+    0,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    200,
+    0,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CANYON",
+   "rect": [
+    400,
+    0,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    0,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CITY",
+   "rect": [
+    200,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    400,
+    200,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HILLS",
+   "rect": [
+    0,
+    400,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    200,
+    400,
+    200,
+    200
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MOUNTAIN",
+   "rect": [
+    400,
+    400,
+    200,
+    200
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r5",
+   "to": "r8",
+   "kind": "opening",
+   "at": [
+    301,
+    400
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    400,
+    301
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    200,
+    301
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    101,
+    400
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    301,
+    200
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    101,
+    200
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r9",
+   "kind": "opening",
+   "at": [
+    501,
+    400
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r9",
+   "kind": "opening",
+   "at": [
+    400,
+    501
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    501,
+    200
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    400,
+    101
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    55,
+    39
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    3,
+    293
+   ],
+   "floor": "f0",
+   "label": "LANDMARK 1"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    59,
+    523
+   ],
+   "floor": "f0",
+   "label": "LANDMARK 2"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    99,
+    147
+   ],
+   "floor": "f0",
+   "label": "LANDMARK 3"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    159,
+    537
+   ],
+   "floor": "f0",
+   "label": "REST POINT"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    261,
+    135
+   ],
+   "floor": "f0",
+   "label": "REST POINT"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    339,
+    129
+   ],
+   "floor": "f0",
+   "label": "DUNGEON / BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    533,
+    541
+   ],
+   "floor": "f0"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "fighter",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "fighter",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "fighter",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "room": "r8",
+   "enemies": [
+    {
+     "kind": "fighter",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r4",
+  "r5",
+  "r8",
+  "r9"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "flight-only",
+  "missions"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

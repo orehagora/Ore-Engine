@@ -1,0 +1,1190 @@
+{
+ "key": "lego_island",
+ "world": "large map",
+ "camera": [
+  "first person",
+  "fixed"
+ ],
+ "unit": "area",
+ "atoms": [
+  {
+   "id": "cam-first-person",
+   "group": "camera",
+   "what": "The view is from the avatar's eyes.",
+   "input": "",
+   "numbers": {
+    "fov": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-mouse-look",
+   "group": "camera",
+   "what": "Mouse or right stick turns the view freely in yaw and pitch.",
+   "input": "mouse or right stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-look-lock-toggle",
+   "group": "camera",
+   "what": "A key switches between free mouse look and a fixed straight-ahead view.",
+   "input": "toggle key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-mouse-look"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "interior-click-screens",
+   "group": "camera",
+   "what": "Building interiors are fixed picture screens; clicking arrow signs moves between them.",
+   "input": "click arrow",
+   "numbers": {},
+   "feedback": "fixed screen, arrow cursor",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-vehicle-cockpit",
+   "group": "camera",
+   "what": "While driving, the view is from the vehicle seat looking ahead.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tank-controls",
+   "group": "movement",
+   "what": "Left and right rotate the avatar; forward and back move along its facing.",
+   "input": "stick or keys",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "turn-to-move-direction"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enter-building-by-walk",
+   "group": "interaction",
+   "what": "Walking into a doorway or clicking an entrance moves the player inside to the interior screens.",
+   "input": "walk in or click",
+   "numbers": {},
+   "feedback": "fade to interior",
+   "needs": [
+    "interior-click-screens"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skateboard-ride",
+   "group": "movement",
+   "what": "One playable character can ride a skateboard instead of walking, moving faster.",
+   "input": "toggle",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "board under feet",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "vehicle-drive-car",
+   "group": "vehicles",
+   "what": "Road vehicles steer left and right and accelerate and brake on the ground.",
+   "input": "arrows or mouse",
+   "numbers": {},
+   "feedback": "engine sound pitch",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "driving",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-water-ski",
+   "group": "vehicles",
+   "what": "A water vehicle moves only on water with the same steering.",
+   "input": "arrows",
+   "numbers": {},
+   "feedback": "spray, engine",
+   "needs": [
+    "vehicle-drive-car"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-offroad-buggy",
+   "group": "vehicles",
+   "what": "An off-road vehicle drives over sand and grass as well as roads.",
+   "input": "arrows",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vehicle-drive-car"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "vehicle-helicopter-fly",
+   "group": "vehicles",
+   "what": "A flying vehicle moves forward, turns and climbs or drops freely over the island.",
+   "input": "arrows, up and down keys",
+   "numbers": {
+    "max_height": "unknown"
+   },
+   "feedback": "rotor sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "flying",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-enter-exit",
+   "group": "vehicles",
+   "what": "The player gets into a parked vehicle by clicking it and out with a key, leaving it where it stops.",
+   "input": "click vehicle, exit key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "vehicle-no-damage",
+   "group": "vehicles",
+   "what": "Vehicles never take damage; bumping into things only stops them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bump sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "vehicle-builder-parts",
+   "group": "building",
+   "what": "At a workshop the player builds a vehicle by placing parts from a pile in order onto a frame.",
+   "input": "click part, place",
+   "numbers": {
+    "parts": "unknown"
+   },
+   "feedback": "part snaps on",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "building",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "builder-colour-pick",
+   "group": "building",
+   "what": "Parts of the vehicle being built can be painted from a small colour set.",
+   "input": "click colour, click part",
+   "numbers": {
+    "colours": "unknown"
+   },
+   "feedback": "part recolours",
+   "needs": [
+    "vehicle-builder-parts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "builder-shape-choice",
+   "group": "building",
+   "what": "Some parts come in a few alternative shapes to choose from.",
+   "input": "click alternatives",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vehicle-builder-parts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "builder-finish-drive",
+   "group": "building",
+   "what": "Finishing a build puts the vehicle outside ready to drive.",
+   "input": "finish button",
+   "numbers": {},
+   "feedback": "vehicle appears",
+   "needs": [
+    "vehicle-builder-parts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-saved-per-profile",
+   "group": "save",
+   "what": "A finished vehicle design is kept for that player profile.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vehicle-builder-parts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "builder-helper-npc",
+   "group": "allies",
+   "what": "A helper stands at each workshop and explains how to build.",
+   "input": "click helper",
+   "numbers": {},
+   "feedback": "spoken help",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "click-npc-recolour",
+   "group": "interaction",
+   "what": "Clicking a citizen or a plant changes its colours or look; clicking again cycles further.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "colour change, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "click-npc-react-line",
+   "group": "interaction",
+   "what": "Clicking almost any person makes them say a line or do a small action.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "voice line, animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-select-five",
+   "group": "ui-menus",
+   "what": "The player picks one of five citizens to play; each does the same tasks at different spots.",
+   "input": "click portrait",
+   "numbers": {
+    "characters": "5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-switch-anytime",
+   "group": "ui-menus",
+   "what": "The played character can be changed at the information building at any time.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "character-select-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "task-per-character-variant",
+   "group": "quests",
+   "what": "Each task's start or delivery spot depends on which character is played.",
+   "input": "",
+   "numbers": {
+    "tasks": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "character-select-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "race-laps",
+   "group": "match-rules",
+   "what": "A race runs a set number of laps on a circuit against AI racers; finishing place decides the reward.",
+   "input": "drive",
+   "numbers": {
+    "laps": "2",
+    "racers": "3"
+   },
+   "feedback": "lap counter, place",
+   "needs": [
+    "vehicle-drive-car"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "racing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "race-water",
+   "group": "match-rules",
+   "what": "A race on water follows marker buoys against AI racers.",
+   "input": "drive",
+   "numbers": {},
+   "feedback": "buoys",
+   "needs": [
+    "vehicle-water-ski",
+    "race-laps"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "race-ai-racing-line",
+   "group": "allies",
+   "what": "AI racers follow a set line at a speed a little below a good player and never ram.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "race-laps"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "delivery-carry-to-spot",
+   "group": "quests",
+   "what": "The player takes an item from a shop and must bring it to a marked person.",
+   "input": "pick up, go to spot",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "delivery-blocked-route",
+   "group": "quests",
+   "what": "Obstacles sometimes block the shortest route, making the player find another way.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "delivery-carry-to-spot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "tow-job",
+   "group": "quests",
+   "what": "With a tow vehicle the player reaches a stuck vehicle and brings it back to the station.",
+   "input": "drive",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vehicle-drive-car"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ambulance-job",
+   "group": "quests",
+   "what": "With an ambulance the player reaches hurt people and brings them to the hospital.",
+   "input": "drive",
+   "numbers": {},
+   "feedback": "siren",
+   "needs": [
+    "vehicle-drive-car"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "task-reward-tiered",
+   "group": "scoring",
+   "what": "Each finished task gives a token whose colour shows how well it went.",
+   "input": "",
+   "numbers": {
+    "tiers": "3"
+   },
+   "feedback": "token jingle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-board-grid",
+   "group": "ui-menus",
+   "what": "A display shows tokens earned per character per task as a grid.",
+   "input": "open at hub",
+   "numbers": {
+    "cells": "25"
+   },
+   "feedback": "coloured grid",
+   "needs": [
+    "task-reward-tiered"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "task-retry-anytime",
+   "group": "quests",
+   "what": "Any task can be started again at once; nothing is lost on failure.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-fail-no-lives",
+   "group": "health",
+   "what": "There are no lives, health, timer or game over.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "lives-counter",
+    "health-points",
+    "game-over-screen"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "story-flag-trigger",
+   "group": "quests",
+   "what": "The story starts only when a set condition is met: the right character delivers while a certain vehicle exists.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cutscene",
+   "needs": [
+    "story-flags"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "story-flags",
+   "group": "world",
+   "what": "Earlier choices and events set flags that later scenes read to change what happens.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "world",
+   "what": "A non-interactive scene plays between play parts; it can usually be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "full scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "escapee-path-runner",
+   "group": "enemies",
+   "what": "A runaway rides a set path through the island toward a goal, changing vehicles on the way.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "escapee-drop-parts",
+   "group": "enemies",
+   "what": "The runaway drops pieces of a wrecked vehicle at set spots along his path.",
+   "input": "",
+   "numbers": {
+    "pieces": "unknown"
+   },
+   "feedback": "pieces on ground",
+   "needs": [
+    "escapee-path-runner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "escapee-strip-buildings",
+   "group": "enemies",
+   "what": "As the runaway passes, buildings lose blocks and look stripped.",
+   "input": "",
+   "numbers": {},
+   "feedback": "buildings change",
+   "needs": [
+    "escapee-path-runner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "collect-parts-rebuild",
+   "group": "building",
+   "what": "Collecting the dropped pieces lets the player rebuild the vehicle in the workshop.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "count",
+   "needs": [
+    "escapee-drop-parts",
+    "vehicle-builder-parts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "drop-projectile-from-air",
+   "group": "combat-ranged",
+   "what": "From the flying vehicle the player drops items onto the runaway to slow him.",
+   "input": "drop key",
+   "numbers": {},
+   "feedback": "item falls, hit sound",
+   "needs": [
+    "vehicle-helicopter-fly"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "escapee-slow-on-hit",
+   "group": "enemies",
+   "what": "A hit on the runaway's vehicle slows it for a while.",
+   "input": "",
+   "numbers": {
+    "slow_time": "unknown"
+   },
+   "feedback": "wobble",
+   "needs": [
+    "drop-projectile-from-air"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "npc-follow-lead-catch",
+   "group": "allies",
+   "what": "Two helpers follow the player's vehicle and make the catch when led to the runaway.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "endings-two",
+   "group": "progression",
+   "what": "A catch gives the good ending; the runaway reaching his goal gives a bad ending.",
+   "input": "",
+   "numbers": {
+    "endings": "2"
+   },
+   "feedback": "ending scene",
+   "needs": [
+    "story-flags"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-taunt-window",
+   "group": "world",
+   "what": "A locked-up character taunts through a window when the player is near.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "npc-citizen-path-walk",
+   "group": "world",
+   "what": "Citizens walk set paths between spots and turn to face the player when close.",
+   "input": "",
+   "numbers": {
+    "count": "20-30"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "npc-step-aside-vehicle",
+   "group": "world",
+   "what": "Citizens step out of the way of a vehicle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "npc-citizen-path-walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "npc-stand-and-talk",
+   "group": "world",
+   "what": "Fixed people stand at their spot and give lines when clicked.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "click-npc-react-line"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-timed-show",
+   "group": "world",
+   "what": "Performers play a short act on a timer and ignore the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ambient-animal-loops",
+   "group": "world",
+   "what": "Birds and fish move on fixed loops with no reaction.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "jukebox-song",
+   "group": "audio-feedback",
+   "what": "A music box plays a song when used until it ends or the player goes inside.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "song",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "guide-npc-help",
+   "group": "dialogue",
+   "what": "A guide character greets the player and gives help and menu access.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "spoken lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-voice-only",
+   "group": "dialogue",
+   "what": "Characters speak voiced lines with no text box.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "open-island-no-gates",
+   "group": "world",
+   "what": "The whole island is open from the start; areas sit on a road loop.",
+   "input": "",
+   "numbers": {
+    "areas": "9"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hidden-easter-eggs",
+   "group": "world",
+   "what": "Hidden spots and secret reactions reward exploring.",
+   "input": "",
+   "numbers": {
+    "count": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "sky-fixed-time",
+   "group": "world",
+   "what": "The sky stays at one time of day.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "profile-sign-in",
+   "group": "save",
+   "what": "The player signs in by typing a name; progress is kept per name.",
+   "input": "type name",
+   "numbers": {
+    "profiles": "unknown"
+   },
+   "feedback": "sign-in book",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "engine-sound-pitch",
+   "group": "audio-feedback",
+   "what": "Vehicle engine sounds rise in pitch with speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "engine",
+   "needs": [
+    "vehicle-drive-car"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "low"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-first-person",
+  "cam-mouse-look",
+  "cam-look-lock-toggle",
+  "interior-click-screens",
+  "cam-vehicle-cockpit",
+  "walk",
+  "tank-controls",
+  "enter-building-by-walk",
+  "skateboard-ride",
+  "vehicle-drive-car",
+  "vehicle-water-ski",
+  "vehicle-offroad-buggy",
+  "vehicle-helicopter-fly",
+  "vehicle-enter-exit",
+  "vehicle-no-damage",
+  "vehicle-builder-parts",
+  "builder-colour-pick",
+  "builder-shape-choice",
+  "builder-finish-drive",
+  "build-saved-per-profile",
+  "builder-helper-npc",
+  "click-npc-recolour",
+  "click-npc-react-line",
+  "character-select-five",
+  "character-switch-anytime",
+  "task-per-character-variant",
+  "race-laps",
+  "race-water",
+  "race-ai-racing-line",
+  "delivery-carry-to-spot",
+  "delivery-blocked-route",
+  "tow-job",
+  "ambulance-job",
+  "task-reward-tiered",
+  "score-board-grid",
+  "task-retry-anytime",
+  "no-fail-no-lives",
+  "story-flag-trigger",
+  "story-flags",
+  "cutscene-play",
+  "escapee-path-runner",
+  "escapee-drop-parts",
+  "escapee-strip-buildings",
+  "collect-parts-rebuild",
+  "drop-projectile-from-air",
+  "escapee-slow-on-hit",
+  "npc-follow-lead-catch",
+  "endings-two",
+  "npc-taunt-window",
+  "npc-citizen-path-walk",
+  "npc-step-aside-vehicle",
+  "npc-stand-and-talk",
+  "npc-timed-show",
+  "ambient-animal-loops",
+  "jukebox-song",
+  "guide-npc-help",
+  "dialogue-voice-only",
+  "open-island-no-gates",
+  "hidden-easter-eggs",
+  "sky-fixed-time",
+  "profile-sign-in",
+  "autosave",
+  "title-menu",
+  "settings-menu",
+  "music-per-area",
+  "engine-sound-pitch",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "Number of citizens walking the island, number of save profiles and the exact tow and ambulance task steps are memory only.",
+  "Is the ranking for a reward based on finish place (race) and on time (deliveries), and how many reward tiers per task (three colours assumed)?",
+  "Does the hero's skateboard move faster than walking, and can any vehicle be damaged?",
+  "How many opponents run in the water race?"
+ ]
+}

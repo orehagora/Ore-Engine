@@ -1,0 +1,163 @@
+{
+ "key": "gradius",
+ "title": "stage 1 (6 more, then loop)",
+ "archetype": "side_scroll_corridor",
+ "grid": 2,
+ "speed": 10,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "OPENING WAVES",
+   "rect": [
+    0,
+    0,
+    40,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "TERRAIN SQUEEZE",
+   "rect": [
+    0,
+    8,
+    40,
+    4
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "GUN FIELD",
+   "rect": [
+    0,
+    12,
+    40,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS ROOM",
+   "rect": [
+    16,
+    20,
+    24,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    39,
+    8
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    1,
+    12
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    39,
+    20
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    1,
+    9
+   ]
+  },
+  {
+   "kind": "boss",
+   "at": [
+    17,
+    21
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    18,
+    22
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 8
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "notes": [
+  "ceiling and floor terrain, restart at checkpoint",
+  "1.5-3 min"
+ ],
+ "mechanics": []
+}

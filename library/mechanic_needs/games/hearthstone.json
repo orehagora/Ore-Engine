@@ -1,0 +1,1801 @@
+{
+ "key": "hearthstone",
+ "world": "screen or cards",
+ "camera": [
+  "screen"
+ ],
+ "unit": "match",
+ "atoms": [
+  {
+   "id": "turn-based-alternate",
+   "group": "match-rules",
+   "what": "The two sides take whole turns one after the other; only the side whose turn it is may act.",
+   "input": "press end turn",
+   "numbers": {},
+   "feedback": "end-turn button glows when nothing is left to do",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-first-player-coin-toss",
+   "group": "match-rules",
+   "what": "A coin toss picks who takes the first turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coin flip animation at match start",
+   "needs": [
+    "turn-based-alternate"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-deck-fixed-size",
+   "group": "cards",
+   "what": "Each side plays from its own shuffled deck of a fixed card count.",
+   "input": "",
+   "numbers": {
+    "deck_size": "30"
+   },
+   "feedback": "deck stack beside the board shrinks as cards are drawn",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "card-hand",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-deck-copy-limit",
+   "group": "cards",
+   "what": "A deck may hold at most two copies of a card and one copy of a top-rarity card.",
+   "input": "deck builder",
+   "numbers": {
+    "copies": "2",
+    "top_rarity_copies": "1"
+   },
+   "feedback": "deck builder refuses the extra copy",
+   "needs": [
+    "card-deck-fixed-size"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-shuffle-seeded",
+   "group": "cards",
+   "what": "The deck is shuffled at the start of the match from a seed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "none",
+   "needs": [
+    "card-deck-fixed-size"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "card-mulligan-replace",
+   "group": "cards",
+   "what": "At the start each side sees its opening cards and may send any back to be replaced by random others from the deck.",
+   "input": "click cards to mark, confirm",
+   "numbers": {
+    "first_player_cards": "3",
+    "second_player_cards": "4"
+   },
+   "feedback": "marked cards show a cross, replacements slide in",
+   "needs": [
+    "card-deck-fixed-size"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-second-player-bonus-card",
+   "group": "cards",
+   "what": "The side going second receives an extra free card that gives one temporary extra mana.",
+   "input": "play it",
+   "numbers": {
+    "bonus_mana": "1"
+   },
+   "feedback": "coin card in hand",
+   "needs": [
+    "card-mulligan-replace",
+    "mana-crystals-grow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-draw-per-turn",
+   "group": "cards",
+   "what": "At the start of each turn the active side draws one card.",
+   "input": "",
+   "numbers": {
+    "cards": "1"
+   },
+   "feedback": "card flies from deck into hand",
+   "needs": [
+    "card-deck-fixed-size"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-hand-limit-burn",
+   "group": "cards",
+   "what": "The hand holds at most ten cards; a card drawn with a full hand is shown and destroyed.",
+   "input": "",
+   "numbers": {
+    "hand_max": "10"
+   },
+   "feedback": "burned card shown then burns away",
+   "needs": [
+    "card-draw-per-turn"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-fatigue-damage",
+   "group": "cards",
+   "what": "Drawing from an empty deck deals damage to the hero, one more each time.",
+   "input": "",
+   "numbers": {
+    "first": "1",
+    "step": "1"
+   },
+   "feedback": "fatigue card with damage number",
+   "needs": [
+    "card-draw-per-turn",
+    "hero-health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mana-crystals-grow",
+   "group": "economy",
+   "what": "Each side gains one mana crystal per turn up to a cap, and all mana refills at the start of the turn; unspent mana is lost.",
+   "input": "",
+   "numbers": {
+    "start": "1",
+    "per_turn": "1",
+    "max": "10"
+   },
+   "feedback": "row of crystals lights up",
+   "needs": [
+    "turn-based-alternate"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-cost-mana",
+   "group": "cards",
+   "what": "Playing a card spends its mana cost; cards too costly cannot be played and are not highlighted.",
+   "input": "drag card to board or target",
+   "numbers": {
+    "cost": "0-10"
+   },
+   "feedback": "playable cards get a green edge",
+   "needs": [
+    "mana-crystals-grow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-play-drag-to-board",
+   "group": "interaction",
+   "what": "Cards are played by dragging them from the hand onto the board or onto a target.",
+   "input": "mouse drag and drop",
+   "numbers": {},
+   "feedback": "card lifts, arrow to target, flies to board",
+   "needs": [
+    "card-cost-mana"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cursor-picking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "target-pick-arrow",
+   "group": "interaction",
+   "what": "Effects and attacks that need a target show an arrow from the source; only legal targets can be picked.",
+   "input": "click target",
+   "numbers": {},
+   "feedback": "curved arrow, illegal targets greyed",
+   "needs": [
+    "card-play-drag-to-board"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hero-health-pool",
+   "group": "health",
+   "what": "Each hero has a health total; reaching zero loses the match.",
+   "input": "",
+   "numbers": {
+    "health": "30"
+   },
+   "feedback": "health number on portrait, hero portrait cracks on death",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hero-armour-stack",
+   "group": "health",
+   "what": "Armour stacks on the hero above health and is lost first when damaged.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "shield icon with number on portrait",
+   "needs": [
+    "hero-health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "armour",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "match-tie-both-dead",
+   "group": "match-rules",
+   "what": "If both heroes reach zero at the same time the match is a tie.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tie banner",
+   "needs": [
+    "hero-health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "match-turn-cap-tie",
+   "group": "match-rules",
+   "what": "The match ends in a tie at the start of a set turn number.",
+   "input": "",
+   "numbers": {
+    "turn": "90"
+   },
+   "feedback": "tie banner",
+   "needs": [
+    "turn-based-alternate"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-timer-fuse",
+   "group": "match-rules",
+   "what": "Each turn has a time limit; a burning rope shows in the last seconds and the turn ends by itself.",
+   "input": "",
+   "numbers": {
+    "turn": "75 s",
+    "fuse": "20 s"
+   },
+   "feedback": "burning rope across the board",
+   "needs": [
+    "turn-based-alternate"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-timer-shrink-on-idle",
+   "group": "match-rules",
+   "what": "A turn passed with no action leaves only a few seconds on the next turn.",
+   "input": "",
+   "numbers": {
+    "next_turn": "7 s"
+   },
+   "feedback": "short fuse appears at once",
+   "needs": [
+    "turn-timer-fuse"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "board-slot-limit",
+   "group": "cards",
+   "what": "Each side may have at most seven creatures on the board.",
+   "input": "drop between creatures to choose position",
+   "numbers": {
+    "slots": "7"
+   },
+   "feedback": "cards cannot be dropped on a full row",
+   "needs": [
+    "card-type-creature"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-type-creature",
+   "group": "cards",
+   "what": "A creature card stays on the board with attack and health values until its health reaches zero.",
+   "input": "play to board",
+   "numbers": {
+    "attack": "0-12",
+    "health": "1-12"
+   },
+   "feedback": "creature token with attack and health gems",
+   "needs": [
+    "card-cost-mana"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-summoning-sickness",
+   "group": "cards",
+   "what": "A creature cannot attack on the turn it arrives.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sleeping marks over it",
+   "needs": [
+    "card-type-creature"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-attack-once-per-turn",
+   "group": "combat-melee",
+   "what": "Each creature may attack once per turn.",
+   "input": "click creature then target",
+   "numbers": {},
+   "feedback": "creature lunges at the target",
+   "needs": [
+    "card-type-creature",
+    "target-pick-arrow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-trade-simultaneous",
+   "group": "combat-melee",
+   "what": "When a creature attacks a creature both deal their attack to each other at the same moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "both shake, damage numbers on both",
+   "needs": [
+    "creature-attack-once-per-turn"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-attack-hero",
+   "group": "combat-melee",
+   "what": "A creature may attack the enemy hero directly unless a guard rule forbids it; the hero does not hit back unless armed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hero portrait shakes, damage number",
+   "needs": [
+    "creature-attack-once-per-turn",
+    "hero-health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-damage-persists",
+   "group": "cards",
+   "what": "Damage on a creature stays between turns; its health number turns red while below maximum.",
+   "input": "",
+   "numbers": {},
+   "feedback": "red health number",
+   "needs": [
+    "card-type-creature"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "creature-death-remove",
+   "group": "cards",
+   "what": "A creature at zero health is destroyed and leaves the board; the row closes up.",
+   "input": "",
+   "numbers": {},
+   "feedback": "creature crumbles away",
+   "needs": [
+    "card-type-creature"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-type-spell",
+   "group": "cards",
+   "what": "A spell card makes a one-time effect and is then gone.",
+   "input": "play onto target or board",
+   "numbers": {},
+   "feedback": "spell effect burst",
+   "needs": [
+    "card-cost-mana",
+    "effect-interpreter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-type-weapon",
+   "group": "weapons",
+   "what": "A weapon card gives the hero an attack value for a set number of uses.",
+   "input": "play to weapon slot",
+   "numbers": {
+    "uses": "unknown"
+   },
+   "feedback": "weapon icon beside the hero with attack and uses",
+   "needs": [
+    "card-cost-mana"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hero-attack-with-weapon",
+   "group": "combat-melee",
+   "what": "A hero with attack above zero may attack once a turn and takes the target's attack back as damage; each attack spends one weapon use.",
+   "input": "click hero then target",
+   "numbers": {},
+   "feedback": "hero lunges, weapon use count drops",
+   "needs": [
+    "card-type-weapon",
+    "hero-health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-type-hero-replace",
+   "group": "cards",
+   "what": "A hero card replaces the hero, adds armour and gives a new power.",
+   "input": "play",
+   "numbers": {},
+   "feedback": "hero portrait swaps",
+   "needs": [
+    "hero-armour-stack",
+    "hero-power-button"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "card-type-location",
+   "group": "cards",
+   "what": "A location stays on the board and can be used a few times, with a pause between uses.",
+   "input": "click to use",
+   "numbers": {
+    "uses": "unknown"
+   },
+   "feedback": "location card with use count",
+   "needs": [
+    "card-cost-mana"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "hero-power-button",
+   "group": "abilities",
+   "what": "Each hero has one power usable once per turn for a small mana cost.",
+   "input": "click power button",
+   "numbers": {
+    "cost": "2 mana",
+    "cheap_class_cost": "1 mana"
+   },
+   "feedback": "power button flips when used",
+   "needs": [
+    "mana-crystals-grow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hero-class-pick",
+   "group": "meta",
+   "what": "The player picks a class; each class has its own hero power and its own cards.",
+   "input": "class select screen",
+   "numbers": {
+    "classes": "11"
+   },
+   "feedback": "class portraits",
+   "needs": [
+    "hero-power-button"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-secret-hidden-trigger",
+   "group": "cards",
+   "what": "A secret is played face down and fires on the opponent's turn when its condition happens; at most five, no duplicates, resolved in play order.",
+   "input": "",
+   "numbers": {
+    "max": "5"
+   },
+   "feedback": "hidden token on the hero, flash when it fires",
+   "needs": [
+    "card-type-spell",
+    "card-trigger-stack"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-guard-taunt",
+   "group": "cards",
+   "what": "An enemy creature with the guard keyword must be attacked before other creatures or the hero.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stone frame around the creature",
+   "needs": [
+    "card-type-creature"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-charge",
+   "group": "cards",
+   "what": "A creature with this keyword can attack the turn it arrives, including the hero.",
+   "input": "",
+   "numbers": {},
+   "feedback": "no sleep marks",
+   "needs": [
+    "creature-summoning-sickness"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-rush",
+   "group": "cards",
+   "what": "A creature with this keyword can attack creatures the turn it arrives but not the hero.",
+   "input": "",
+   "numbers": {},
+   "feedback": "green attack glow only on creatures",
+   "needs": [
+    "creature-summoning-sickness"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-stealth",
+   "group": "cards",
+   "what": "A creature with this keyword cannot be targeted by the enemy until it attacks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shimmer over the creature",
+   "needs": [
+    "card-type-creature"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-shield-first-hit",
+   "group": "cards",
+   "what": "The first damage the creature would take is blocked and the shield is lost.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gold bubble that pops",
+   "needs": [
+    "card-type-creature"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-double-attack",
+   "group": "cards",
+   "what": "A creature with this keyword may attack twice per turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wind swirl around it",
+   "needs": [
+    "creature-attack-once-per-turn"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-freeze",
+   "group": "status",
+   "what": "A frozen character skips its next attack chance.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ice block over it",
+   "needs": [
+    "card-type-creature"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-poison-kill",
+   "group": "cards",
+   "what": "Any creature damaged by a creature with this keyword is destroyed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "green drip",
+   "needs": [
+    "card-type-creature"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-lifesteal",
+   "group": "cards",
+   "what": "Damage dealt by the card heals its own hero by the same amount.",
+   "input": "",
+   "numbers": {},
+   "feedback": "red heal sparkles on own hero",
+   "needs": [
+    "hero-health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-silence",
+   "group": "cards",
+   "what": "Silence removes all text and effects from a creature.",
+   "input": "",
+   "numbers": {},
+   "feedback": "creature card text greys out",
+   "needs": [
+    "card-type-creature"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-spell-damage",
+   "group": "cards",
+   "what": "While this creature lives, spells deal extra damage.",
+   "input": "",
+   "numbers": {
+    "bonus": "1"
+   },
+   "feedback": "spell damage numbers higher",
+   "needs": [
+    "card-type-spell"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-on-play-effect",
+   "group": "cards",
+   "what": "An effect fires when the card is played from the hand.",
+   "input": "",
+   "numbers": {},
+   "feedback": "effect burst on play",
+   "needs": [
+    "effect-interpreter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-on-death-effect",
+   "group": "cards",
+   "what": "An effect fires when the creature is destroyed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "skull marker, effect on death",
+   "needs": [
+    "effect-interpreter",
+    "creature-death-remove"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-overload-lock",
+   "group": "cards",
+   "what": "Playing the card locks some mana crystals for the next turn.",
+   "input": "",
+   "numbers": {
+    "locked": "1-3"
+   },
+   "feedback": "locked crystals shown with chains",
+   "needs": [
+    "mana-crystals-grow"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-combo-bonus",
+   "group": "cards",
+   "what": "An extra effect happens if another card was already played this turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "card glows yellow when combo is ready",
+   "needs": [
+    "effect-interpreter"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-echo-copy",
+   "group": "cards",
+   "what": "After being played a copy returns to the hand for this turn only.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ghost copy in hand",
+   "needs": [
+    "effect-interpreter"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-choose-one-of-three",
+   "group": "cards",
+   "what": "The card offers three random cards and the player keeps one.",
+   "input": "click one",
+   "numbers": {},
+   "feedback": "three cards fan out",
+   "needs": [
+    "effect-interpreter"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "effect-interpreter",
+   "group": "cards",
+   "what": "Card effects (damage, heal, draw, buff, summon, transform, destroy) are data read by one rule runner.",
+   "input": "",
+   "numbers": {},
+   "feedback": "effect animations",
+   "needs": [
+    "card-type-creature"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "effect-interpreter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "effect-damage-target",
+   "group": "cards",
+   "what": "Deal set damage to a chosen or random character.",
+   "input": "",
+   "numbers": {
+    "amount": "1-10"
+   },
+   "feedback": "projectile then damage number",
+   "needs": [
+    "effect-interpreter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "effect-damage-all",
+   "group": "cards",
+   "what": "Deal damage to all characters or all enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wave across the board",
+   "needs": [
+    "effect-interpreter"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "effect-heal",
+   "group": "cards",
+   "what": "Restore health to a character up to its maximum.",
+   "input": "",
+   "numbers": {},
+   "feedback": "green number",
+   "needs": [
+    "effect-interpreter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "effect-draw-cards",
+   "group": "cards",
+   "what": "Draw extra cards from the deck.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cards fly to hand",
+   "needs": [
+    "effect-interpreter",
+    "card-draw-per-turn"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "effect-buff-stats",
+   "group": "cards",
+   "what": "Raise a creature's attack and or health, until end of turn or for good.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stat gems pulse green",
+   "needs": [
+    "effect-interpreter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "effect-summon-token",
+   "group": "cards",
+   "what": "Put extra creature tokens on the board, up to the slot limit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tokens pop in",
+   "needs": [
+    "effect-interpreter",
+    "board-slot-limit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "effect-transform",
+   "group": "cards",
+   "what": "Turn a creature into a different one, losing everything it had.",
+   "input": "",
+   "numbers": {},
+   "feedback": "puff and swap",
+   "needs": [
+    "effect-interpreter"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "effect-destroy",
+   "group": "cards",
+   "what": "Destroy a creature outright.",
+   "input": "",
+   "numbers": {},
+   "feedback": "creature shatters",
+   "needs": [
+    "effect-interpreter"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "effect-aura-neighbours",
+   "group": "cards",
+   "what": "While the creature lives, nearby or all friendly creatures get extra stats.",
+   "input": "",
+   "numbers": {},
+   "feedback": "aura glow on affected creatures",
+   "needs": [
+    "effect-interpreter"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-trigger-stack",
+   "group": "cards",
+   "what": "Triggered effects (on death, secrets, start or end of turn) queue and resolve in a fixed order.",
+   "input": "",
+   "numbers": {},
+   "feedback": "effects play one after the other",
+   "needs": [
+    "effect-interpreter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "effect-start-end-of-turn",
+   "group": "cards",
+   "what": "Some cards fire an effect at the start or end of their owner's turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "card flashes at turn change",
+   "needs": [
+    "card-trigger-stack"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hand-card-fan",
+   "group": "ui-hud",
+   "what": "The hand is shown as a fan of cards at the bottom; the opponent's hand shows card backs.",
+   "input": "hover enlarges a card",
+   "numbers": {},
+   "feedback": "card enlarges on hover",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "card-hover-zoom",
+   "group": "ui-hud",
+   "what": "Hovering a card on board or in hand shows a large readable version.",
+   "input": "hover",
+   "numbers": {},
+   "feedback": "large card preview",
+   "needs": [
+    "hand-card-fan"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-mana-row",
+   "group": "ui-hud",
+   "what": "A row of mana crystals shows available, spent and locked mana.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crystal row with number",
+   "needs": [
+    "mana-crystals-grow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-hero-portraits",
+   "group": "ui-hud",
+   "what": "Each hero portrait shows health, armour, attack and the weapon slot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "portrait with numbers",
+   "needs": [
+    "hero-health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-deck-count",
+   "group": "ui-hud",
+   "what": "Hovering the deck shows how many cards remain.",
+   "input": "hover deck",
+   "numbers": {},
+   "feedback": "count tooltip",
+   "needs": [
+    "card-deck-fixed-size"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "end-turn-button",
+   "group": "ui-hud",
+   "what": "A button ends the turn; it turns green when nothing affordable is left.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "button changes colour",
+   "needs": [
+    "turn-based-alternate"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "play-history-strip",
+   "group": "ui-hud",
+   "what": "A strip at the side shows the last cards and attacks; hovering repeats their detail.",
+   "input": "hover",
+   "numbers": {},
+   "feedback": "small icons stack",
+   "needs": [
+    "turn-based-alternate"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "emote-wheel",
+   "group": "meta",
+   "what": "A few short greeting and taunt lines can be sent to the opponent.",
+   "input": "right-click own hero",
+   "numbers": {},
+   "feedback": "speech bubble and voice",
+   "needs": [
+    "hero-health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "emotes-gestures",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "opponent-turn-planner",
+   "group": "enemies",
+   "what": "The AI lists legal plays and attacks, takes lethal if available, otherwise spends the most mana and makes even trades, keeping blockers when low.",
+   "input": "",
+   "numbers": {},
+   "feedback": "the AI's arrows and plays animate one by one",
+   "needs": [
+    "effect-interpreter",
+    "creature-attack-once-per-turn"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "strategy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-mulligan-cheap-keep",
+   "group": "enemies",
+   "what": "The AI keeps cheap cards it can play early and replaces the rest.",
+   "input": "",
+   "numbers": {
+    "keep_cost<": "3"
+   },
+   "feedback": "cards swap at match start",
+   "needs": [
+    "card-mulligan-replace"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-lethal-check",
+   "group": "enemies",
+   "what": "The AI sums its available damage against the enemy hero health and goes face when it is enough.",
+   "input": "",
+   "numbers": {},
+   "feedback": "all attacks on the hero",
+   "needs": [
+    "opponent-turn-planner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-trade-value",
+   "group": "enemies",
+   "what": "The AI prefers attacks that kill a bigger or equal creature without losing more value.",
+   "input": "",
+   "numbers": {},
+   "feedback": "creature attacks creature",
+   "needs": [
+    "opponent-turn-planner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-defend-when-low",
+   "group": "enemies",
+   "what": "When its hero is low the AI keeps creatures back and plays guards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fewer face attacks",
+   "needs": [
+    "opponent-turn-planner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-think-time-cap",
+   "group": "enemies",
+   "what": "The AI finishes its turn within a short thinking cap.",
+   "input": "",
+   "numbers": {
+    "cap": "5 s"
+   },
+   "feedback": "short pauses between plays",
+   "needs": [
+    "opponent-turn-planner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-difficulty-level",
+   "group": "enemies",
+   "what": "Difficulty changes how far ahead the AI looks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "none",
+   "needs": [
+    "opponent-turn-planner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-rule-change",
+   "group": "bosses",
+   "what": "Solo bosses have fixed decks, extra health or armour, and one special rule that changes mana, powers or draws.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss intro with its rule text",
+   "needs": [
+    "opponent-turn-planner"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-constructed-duel",
+   "group": "match-rules",
+   "what": "A duel with a deck built from the owned collection.",
+   "input": "mode select",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-deck-fixed-size"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-draft-run",
+   "group": "match-rules",
+   "what": "Draft a deck by picking one of three offered cards thirty times, then play until a win cap or a loss cap.",
+   "input": "click one of three",
+   "numbers": {
+    "picks": "30",
+    "choices": "3",
+    "win_cap": "12",
+    "loss_cap": "3"
+   },
+   "feedback": "three-card pick screen, run record of wins and losses",
+   "needs": [
+    "card-draft"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "card-draft",
+   "group": "cards",
+   "what": "Pick one card from a small random offer, repeatedly, to build a deck.",
+   "input": "click card",
+   "numbers": {
+    "choices": "3"
+   },
+   "feedback": "three cards shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "card-draft",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-solo-wings",
+   "group": "progression",
+   "what": "A solo run of scripted opponents in wings; winning opens the next opponent, a boss ends each wing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "map of fights with locks",
+   "needs": [
+    "boss-rule-change"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "deck-builder-screen",
+   "group": "ui-menus",
+   "what": "A screen to pick a class and fill a deck from the collection, with copy limits and a mana curve.",
+   "input": "click cards to add or remove",
+   "numbers": {
+    "deck_size": "30"
+   },
+   "feedback": "count bar and mana curve chart",
+   "needs": [
+    "card-deck-copy-limit"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "collection-browser",
+   "group": "ui-menus",
+   "what": "A paged browser of owned cards with filters by class, cost and search.",
+   "input": "page, filter",
+   "numbers": {},
+   "feedback": "card grid pages",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "deck-slots-saved",
+   "group": "save",
+   "what": "Several named decks are saved and chosen before a match.",
+   "input": "pick deck",
+   "numbers": {},
+   "feedback": "deck boxes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "save-collection-progress",
+   "group": "save",
+   "what": "Collection, decks, solo progress and draft run state are saved on the account.",
+   "input": "",
+   "numbers": {},
+   "feedback": "none",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A main menu leads to the duel, draft and solo modes, collection and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "title board",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "An options menu allows concede, settings and quit.",
+   "input": "escape",
+   "numbers": {},
+   "feedback": "menu panel",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "concede-loss",
+   "group": "match-rules",
+   "what": "Conceding ends the match at once as a loss.",
+   "input": "menu concede",
+   "numbers": {},
+   "feedback": "hero portrait explodes",
+   "needs": [
+    "pause-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "match-result-screen",
+   "group": "ui-menus",
+   "what": "At the end the winning hero stays and the loser's portrait breaks, then a victory or defeat banner shows.",
+   "input": "click to continue",
+   "numbers": {},
+   "feedback": "victory or defeat banner",
+   "needs": [
+    "hero-health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "board-clickable-props",
+   "group": "world",
+   "what": "Corner props on the board react with small animations and sounds when clicked.",
+   "input": "click props",
+   "numbers": {},
+   "feedback": "prop animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "card-play-sounds",
+   "group": "audio-feedback",
+   "what": "Cards and attacks have play, attack and death sounds; heroes speak short lines.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sound per event",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "A calm looping table music plays during matches.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Achievement goals such as wins per class, full board and wins at one health are tracked.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup on unlock",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tutorial-prompts",
+   "group": "ui-menus",
+   "what": "First matches are guided against scripted opponents with hints.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hint bubbles",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "tutorial-prompts",
+   "source": "memory",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "turn-based-alternate",
+  "turn-first-player-coin-toss",
+  "card-deck-fixed-size",
+  "card-deck-copy-limit",
+  "card-shuffle-seeded",
+  "card-mulligan-replace",
+  "card-second-player-bonus-card",
+  "card-draw-per-turn",
+  "card-hand-limit-burn",
+  "card-fatigue-damage",
+  "mana-crystals-grow",
+  "card-cost-mana",
+  "card-play-drag-to-board",
+  "target-pick-arrow",
+  "hero-health-pool",
+  "hero-armour-stack",
+  "match-tie-both-dead",
+  "match-turn-cap-tie",
+  "turn-timer-fuse",
+  "turn-timer-shrink-on-idle",
+  "board-slot-limit",
+  "card-type-creature",
+  "creature-summoning-sickness",
+  "creature-attack-once-per-turn",
+  "creature-trade-simultaneous",
+  "creature-attack-hero",
+  "creature-damage-persists",
+  "creature-death-remove",
+  "card-type-spell",
+  "card-type-weapon",
+  "hero-attack-with-weapon",
+  "hero-power-button",
+  "hero-class-pick",
+  "keyword-guard-taunt",
+  "keyword-charge",
+  "keyword-on-play-effect",
+  "keyword-on-death-effect",
+  "effect-interpreter",
+  "effect-damage-target",
+  "effect-heal",
+  "effect-draw-cards",
+  "effect-buff-stats",
+  "effect-summon-token",
+  "card-trigger-stack",
+  "hand-card-fan",
+  "card-hover-zoom",
+  "hud-mana-row",
+  "hud-hero-portraits",
+  "hud-deck-count",
+  "end-turn-button",
+  "opponent-turn-planner",
+  "ai-mulligan-cheap-keep",
+  "ai-lethal-check",
+  "ai-trade-value",
+  "ai-defend-when-low",
+  "ai-think-time-cap",
+  "ai-difficulty-level",
+  "mode-constructed-duel",
+  "save-collection-progress",
+  "title-menu",
+  "pause-menu",
+  "concede-loss",
+  "match-result-screen",
+  "card-play-sounds",
+  "music-ambience",
+  "tutorial-prompts"
+ ],
+ "not_sure": [
+  "Location card use counts and the pause between uses were not looked up.",
+  "Weapon use counts per card are per-card data, not a rule.",
+  "Draft run caps differ between versions (12 wins or 3 losses versus shorter runs).",
+  "How AI difficulty is split (look-ahead depth only or also deck quality) is unknown."
+ ]
+}

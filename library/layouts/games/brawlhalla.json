@@ -1,0 +1,164 @@
+{
+ "key": "brawlhalla",
+ "title": "one stage (about 55 listed)",
+ "archetype": "closed_arena",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "STAGE (open edges)",
+   "rect": [
+    0,
+    0,
+    40,
+    20
+   ]
+  }
+ ],
+ "links": [],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    17,
+    15
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "spawn",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "spawn",
+   "at": [
+    39,
+    19
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    15,
+    9
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    19,
+    13
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    29,
+    19
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    21,
+    17
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    39,
+    17
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    3,
+    17
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    39,
+    1
+   ],
+   "floor": "f0",
+   "label": "COVER"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    9,
+    7
+   ],
+   "floor": "f0",
+   "label": "COVER"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    9,
+    17
+   ],
+   "floor": "f0",
+   "label": "COVER"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    13,
+    5
+   ],
+   "floor": "f0",
+   "label": "SURVIVE / WIN"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "fighter",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "arena",
+  "enemy-waves"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

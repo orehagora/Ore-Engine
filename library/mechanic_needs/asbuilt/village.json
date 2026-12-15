@@ -1,0 +1,55 @@
+{
+ "file": "engine/game/village.cpp",
+ "lines": 84,
+ "summary": "Plans the block sandbox's one village from the seed before the first chunks: a flat dry site near the start, a ring of huts with doors, beds, torches and a loot chest, and a wheat field, written into Voxel::structures.",
+ "atoms": [
+  {
+   "id": "village-site-pick",
+   "what": "Twelve seeded tries at a random angle and a distance in village.json distance (40-64 m) from the start; the one whose 27 x 27 m sample (every 2 m) is all above water + 1 with the smallest height range wins; none found means no village.",
+   "record_keys": ["sandbox.village", "sandbox.seed", "start"],
+   "data_files": ["game/sandbox/village.json (distance)"],
+   "functions": ["Village::plan"],
+   "hooks": {"build": "sandbox.cpp:61-63 Sandbox::prepare sets vox.plan -> Village::plan (unless sandbox.village is false)"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Voxel::top", "Voxel::water"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp: stage4: a village of ... huts is planned near the start"],
+   "hard_coded": ["12 tries", "27 x 27 m sample on a 2 m step", "rng seed + 41"]
+  },
+  {
+   "id": "village-huts",
+   "what": "village.json huts [lo, hi] huts are put on a 10 m ring round the site, each a 5 x 5 room raised on dirt to its highest ground, walls two high of 'wall' (stone_bricks), a 'roof' (planks) layer, cleared air above, an open door facing the middle, a glass window opposite, a torch and a bed inside; the first hut also gets a chest (Village::chests).",
+   "record_keys": [],
+   "data_files": ["game/sandbox/village.json (huts, wall, roof)"],
+   "functions": ["Village::plan", "Village::_hut", "Village::_put"],
+   "hooks": {"build": "Voxel::setup -> plan"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Voxel::structures", "Voxel::ids"],
+   "bot": "none (villagers go home to them at night in creatures.cpp _villager)",
+   "checked_by": ["sandbox_checks.cpp: stage4: the huts have open doors and roofs; the chest holds loot the first time; one villager per hut", "sandbox_checks.cpp: stage4: at night a villager goes into its hut"],
+   "hard_coded": ["ring radius 10 m", "hut 5 x 5, walls 2 high, roof at +2, air to +5", "block names door_open, door_z_open, glass, torch, bed, chest, dirt", "only the first hut has a chest"]
+  },
+  {
+   "id": "village-wheat-field",
+   "what": "The middle of the village gets a 5 x 3 farmland field with alternating ripe (wheat_3) and half-grown (wheat_2) wheat and three cells of air above.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Village::plan"],
+   "hooks": {"build": "Voxel::setup -> plan"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Voxel::structures"],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": ["5 x 3 field", "block names farmland, wheat_3, wheat_2"]
+  }
+ ],
+ "overlaps": [
+  {"with": "life.cpp", "what": "a starter village exists twice: this seeded block village (huts, villagers in creatures.cpp, trades in sandbox.cpp) and the walking sim's life.cpp starter village from game/life.json"},
+  {"with": "creatures.cpp / sandbox.cpp", "what": "the village is spread over four files: plan here, villagers and their night homing in creatures.cpp, first-opening chest loot and trades in sandbox.cpp use_press"}
+ ],
+ "coupling": [
+  "writes Voxel::structures directly; needs Voxel::top and the noise set before the first chunk (called only from the vox.plan callback)",
+  "hard-coded block names must exist in blocks.json or ids.at throws"
+ ],
+ "notes": "Runs once inside Voxel::setup before the first chunk is generated (possibly off the render thread); same seed gives the same village as Godot (GodotRng seed + 41, Vector2.from_angle, roundi). The village is not saved: it is re-planned from the seed and laid under the save's edits."
+}

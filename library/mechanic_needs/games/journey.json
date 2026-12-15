@@ -1,0 +1,1029 @@
+{
+ "key": "journey",
+ "world": "fixed levels",
+ "camera": [
+  "third person follow"
+ ],
+ "unit": "section",
+ "atoms": [
+  {
+   "id": "cam-third-person-follow",
+   "group": "camera",
+   "what": "A camera stays behind and above the avatar and follows it.",
+   "input": "",
+   "numbers": {
+    "distance": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-orbit-stick",
+   "group": "camera",
+   "what": "The second stick or mouse turns the follow camera around the avatar.",
+   "input": "right stick or mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-orbit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-motion-tilt",
+   "group": "camera",
+   "what": "Tilting the controller turns the camera as an option to the stick.",
+   "input": "tilt controller",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-scenic-framing",
+   "group": "camera",
+   "what": "At set spots the camera pulls out or swings to frame the far goal or a scenic view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wide shot",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk-analog-speed",
+   "group": "movement",
+   "what": "Partial stick tilt moves slower, full tilt moves at full speed.",
+   "input": "partial stick tilt",
+   "numbers": {},
+   "feedback": "walk blends to run",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "turn-to-move-direction",
+   "group": "movement",
+   "what": "The avatar faces the direction it moves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "body turns",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "sand-trudge-slow",
+   "group": "movement",
+   "what": "Walking in deep sand is slow and leaves a trail.",
+   "input": "",
+   "numbers": {},
+   "feedback": "trail in the sand",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "sand-slope-slide",
+   "group": "movement",
+   "what": "On steep sand slopes the figure slides downhill fast, steering left and right.",
+   "input": "stick on slope",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "surf pose, sand spray",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "slide",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "A button launches the avatar upward from the ground; gravity brings it back.",
+   "input": "jump button",
+   "numbers": {
+    "height": "unknown"
+   },
+   "feedback": "jump animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scarf-flight-charge",
+   "group": "movement",
+   "what": "Holding jump in the air spends scarf charge to rise in a brief flight; with no charge the figure only falls.",
+   "input": "hold jump in air",
+   "numbers": {
+    "time_per_charge": "about 1-2 s"
+   },
+   "feedback": "glowing runes on the scarf dim",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [
+    "jump-double"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "flying",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scarf-charge-runes-gauge",
+   "group": "ui-hud",
+   "what": "The scarf's glowing runes are the only gauge, showing how much flight charge is left.",
+   "input": "",
+   "numbers": {},
+   "feedback": "runes glow or go dark",
+   "needs": [
+    "scarf-flight-charge"
+   ],
+   "excludes": [
+    "health-bar-hud"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scarf-length-collect",
+   "group": "progression",
+   "what": "Touching a hidden glowing symbol makes the scarf longer, giving more flight charge.",
+   "input": "walk into symbol",
+   "numbers": {
+    "symbols": "21"
+   },
+   "feedback": "symbol flies into scarf, chime",
+   "needs": [
+    "scarf-flight-charge"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scarf-recharge-cloth",
+   "group": "pickups",
+   "what": "Touching floating cloth strips or cloth creatures refills scarf charge.",
+   "input": "walk or fly into it",
+   "numbers": {},
+   "feedback": "runes light up, tinkle",
+   "needs": [
+    "scarf-flight-charge"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scarf-recharge-companion",
+   "group": "allies",
+   "what": "Two travellers near each other refill each other's scarf charge.",
+   "input": "stay close",
+   "numbers": {
+    "range": "about 3 m"
+   },
+   "feedback": "runes light up",
+   "needs": [
+    "scarf-flight-charge"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scarf-glide-descent",
+   "group": "movement",
+   "what": "With charge left, holding jump while falling slows the fall to a glide.",
+   "input": "hold jump while falling",
+   "numbers": {},
+   "feedback": "scarf streams",
+   "needs": [
+    "scarf-flight-charge"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "gliding",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "call-note-hold",
+   "group": "interaction",
+   "what": "One button sings a note in tune with the music; holding longer makes the call longer and louder.",
+   "input": "hold call button",
+   "numbers": {},
+   "feedback": "glowing symbol burst, note sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "call-radius-by-hold",
+   "group": "interaction",
+   "what": "A fuller call reaches farther, waking cloth and companions in a bigger circle.",
+   "input": "hold longer",
+   "numbers": {
+    "radius": "unknown"
+   },
+   "feedback": "larger burst",
+   "needs": [
+    "call-note-hold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "call-wake-cloth",
+   "group": "puzzles",
+   "what": "Calling near dull cloth turns it bright, releasing cloth creatures, forming a bridge or opening a gate.",
+   "input": "call nearby",
+   "numbers": {},
+   "feedback": "cloth turns red, rises",
+   "needs": [
+    "call-note-hold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cloth-bridge-form",
+   "group": "level-pieces",
+   "what": "Woken cloth stretches into a bridge across a gap.",
+   "input": "call near it",
+   "numbers": {},
+   "feedback": "cloth unrolls into a walkway",
+   "needs": [
+    "call-wake-cloth"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cloth-lift-updraft",
+   "group": "level-pieces",
+   "what": "Woken cloth or cloth creatures lift the figure upward when it stands on or touches them.",
+   "input": "stand in it",
+   "numbers": {},
+   "feedback": "figure rises",
+   "needs": [
+    "call-wake-cloth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "bounce-pads",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gate-wake-all-cloth",
+   "group": "puzzles",
+   "what": "A section's gate opens once all the cloth pieces tied to it are woken.",
+   "input": "wake the pieces",
+   "numbers": {
+    "pieces": "unknown"
+   },
+   "feedback": "murals light, gate opens",
+   "needs": [
+    "call-wake-cloth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "goal-gates",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "companion-call-only-talk",
+   "group": "allies",
+   "what": "The only way to communicate with the other traveller is calls; symbols show above their head when they call.",
+   "input": "call",
+   "numbers": {},
+   "feedback": "symbol above head",
+   "needs": [
+    "call-note-hold"
+   ],
+   "excludes": [
+    "dialogue-box"
+   ],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "companion-meet-at-points",
+   "group": "allies",
+   "what": "The other traveller appears at set meeting points and walks the same route.",
+   "input": "",
+   "numbers": {},
+   "feedback": "figure appears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "companions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ally-follow-leader",
+   "group": "allies",
+   "what": "AI teammates stay within a short distance of the player along the route.",
+   "input": "",
+   "numbers": {
+    "range": "5-10 m"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "companion-wait-at-gate",
+   "group": "allies",
+   "what": "The companion waits at gates and when the player falls behind or gets lost.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "companion-meet-at-points"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "companion-call-back",
+   "group": "allies",
+   "what": "The companion answers when called and calls on its own every 15 to 25 seconds.",
+   "input": "",
+   "numbers": {
+    "interval": "15-25 s"
+   },
+   "feedback": "symbol and note",
+   "needs": [
+    "companion-call-only-talk"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "companion-cannot-harm-block",
+   "group": "allies",
+   "what": "The companion cannot push, block or hurt the player, and the route never needs its help.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "companion-meet-at-points"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "companion-pair-carry-over",
+   "group": "allies",
+   "what": "Finishing a section together keeps the pair together in the next; otherwise a new companion may or may not appear.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "companion-meet-at-points"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "companion-leave",
+   "group": "allies",
+   "what": "The companion may leave at a section end or by chance.",
+   "input": "",
+   "numbers": {},
+   "feedback": "figure fades",
+   "needs": [
+    "companion-meet-at-points"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "creature-cloth-drifter",
+   "group": "allies",
+   "what": "Small cloth creatures drift in loops; some approach to give a ride or a charge; harmless.",
+   "input": "touch",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-cloth-ride",
+   "group": "movement",
+   "what": "Some large cloth creatures carry the figure along their path when touched.",
+   "input": "stand on or touch",
+   "numbers": {},
+   "feedback": "figure rides along",
+   "needs": [
+    "creature-cloth-drifter"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "creature-scripted-flyby",
+   "group": "world",
+   "what": "A big flying creature passes along a fixed path in a scripted moment; harmless.",
+   "input": "",
+   "numbers": {},
+   "feedback": "swoop past",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ambient-animal-loops",
+   "group": "world",
+   "what": "Birds and fish move on fixed loops with no reaction.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "air-fish-paths",
+   "group": "world",
+   "what": "Glowing fish-like cloth swim through the air on fixed paths in a cave; harmless.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-guardian-cone-patrol",
+   "group": "enemies",
+   "what": "Stone guardians patrol or stand, sweeping a sight cone and beam; they cannot be killed.",
+   "input": "",
+   "numbers": {
+    "sight": "about 12 m"
+   },
+   "feedback": "sweeping light beam",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "vision-cones",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-charge-on-sight",
+   "group": "enemies",
+   "what": "A guardian that sees the player charges straight at them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "screech, charge",
+   "needs": [
+    "enemy-guardian-cone-patrol"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-tear-scarf",
+   "group": "enemies",
+   "what": "A guardian's hit tears pieces off the scarf, lowering flight charge; there is no other damage.",
+   "input": "",
+   "numbers": {
+    "pieces": "unknown"
+   },
+   "feedback": "scarf pieces fly off",
+   "needs": [
+    "scarf-flight-charge"
+   ],
+   "excludes": [
+    "health-points"
+   ],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-fly-spotlight-dive",
+   "group": "enemies",
+   "what": "Larger flying guardians circle over open ground with a spotlight and dive at a player caught in the open.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spotlight, dive screech",
+   "needs": [
+    "enemy-tear-scarf"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hide-under-shelter",
+   "group": "stealth",
+   "what": "Standing behind a wall or under a shelter hides the figure from guardians.",
+   "input": "stand in cover",
+   "numbers": {},
+   "feedback": "guardian loses interest",
+   "needs": [
+    "enemy-guardian-cone-patrol"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "hiding",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sand-creature-set-piece",
+   "group": "hazards",
+   "what": "A huge creature rises from the sand in one section and slides past under the player as a set piece.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rumble, sand wave",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "wind-push-zone",
+   "group": "hazards",
+   "what": "Strong wind in the cold section pushes the figure back and slows walking.",
+   "input": "",
+   "numbers": {},
+   "feedback": "snow streaks, howl",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cold-slowdown-collapse",
+   "group": "hazards",
+   "what": "In the final cold climb the figure slows more and more until it collapses; the game then continues.",
+   "input": "",
+   "numbers": {},
+   "feedback": "figure falls in snow",
+   "needs": [
+    "wind-push-zone"
+   ],
+   "excludes": [
+    "game-over-screen"
+   ],
+   "first_unit": 6,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "no-death",
+   "group": "match-rules",
+   "what": "Nothing can die; hazards only take scarf charge or slow the figure.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "health-points",
+    "lives-counter"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "glyph-mural-hidden",
+   "group": "pickups",
+   "what": "Hidden murals in small detours can be uncovered by walking up to them.",
+   "input": "walk to it",
+   "numbers": {
+    "glyphs": "10"
+   },
+   "feedback": "mural lights up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "section-exit-doorway",
+   "group": "level-pieces",
+   "what": "A section ends when the figure reaches a marked doorway; there is no going back.",
+   "input": "reach it",
+   "numbers": {},
+   "feedback": "fade, short scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "reach-goal",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "section-end-vision",
+   "group": "world",
+   "what": "At the end of each section a short vision scene shows the story so far as murals.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mural scene",
+   "needs": [
+    "section-exit-doorway"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "summit-ending-loop",
+   "group": "progression",
+   "what": "Reaching the summit ends the run and the game returns to the first dune for a new run.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fade to white, credits",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "credits-met-companions",
+   "group": "ui-menus",
+   "what": "The credits list the companions met during the run.",
+   "input": "",
+   "numbers": {},
+   "feedback": "name list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "robe-pattern-unlock",
+   "group": "progression",
+   "what": "Robe patterns are earned across runs; the white robe needs every symbol.",
+   "input": "",
+   "numbers": {},
+   "feedback": "robe colour changes",
+   "needs": [
+    "scarf-length-collect"
+   ],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "no",
+   "existing_id": "wearable-cosmetics",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-hud",
+   "group": "ui-hud",
+   "what": "There is no on-screen HUD; only the scarf shows state.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "controls-picture-hints",
+   "group": "ui-hud",
+   "what": "Controls are taught with button pictures, never text.",
+   "input": "",
+   "numbers": {},
+   "feedback": "button icon floats",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "tutorial-prompts",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "section-select-chapter",
+   "group": "ui-menus",
+   "what": "Sections already reached can be replayed from a menu or meditation spot.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-select",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "checkpoint-section-end",
+   "group": "save",
+   "what": "The game saves at the end of each section; a run is 2 to 3 hours.",
+   "input": "",
+   "numbers": {
+    "run": "2-3 h"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-follows-progress",
+   "group": "audio-feedback",
+   "what": "The music swells with progress and answers the player's calls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [
+    "music-per-area"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-third-person-follow",
+  "cam-orbit-stick",
+  "cam-motion-tilt",
+  "cam-scenic-framing",
+  "walk",
+  "walk-analog-speed",
+  "turn-to-move-direction",
+  "sand-trudge-slow",
+  "jump",
+  "scarf-flight-charge",
+  "scarf-charge-runes-gauge",
+  "scarf-length-collect",
+  "scarf-recharge-cloth",
+  "scarf-glide-descent",
+  "call-note-hold",
+  "call-radius-by-hold",
+  "call-wake-cloth",
+  "cloth-lift-updraft",
+  "gate-wake-all-cloth",
+  "creature-cloth-drifter",
+  "ambient-animal-loops",
+  "no-death",
+  "section-exit-doorway",
+  "section-end-vision",
+  "no-hud",
+  "controls-picture-hints",
+  "section-select-chapter",
+  "checkpoint-section-end",
+  "music-follows-progress",
+  "music-per-area",
+  "title-menu",
+  "pause-menu"
+ ],
+ "not_sure": [
+  "The number of sections (seven) and their order are from memory.",
+  "Flight time per scarf charge and how the scarf length scales it are not known.",
+  "Guardian sight range (about 12 m) and companion follow distance (about 10 m) are from memory.",
+  "Whether the cold wind drains the scarf or only slows the walk is from memory."
+ ]
+}

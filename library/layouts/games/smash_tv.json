@@ -1,0 +1,203 @@
+{
+ "key": "smash_tv",
+ "title": "Arena 1: one single-screen room with a door in each wall; 8-12 rooms chained, boss room at the end",
+ "archetype": "arena_chain",
+ "grid": 2,
+ "speed": 6.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ARENA ROOM 1",
+   "rect": [
+    0,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ARENA ROOM 2",
+   "rect": [
+    14,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "CALM ROOM",
+   "rect": [
+    28,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "HAZARD ROOM",
+   "rect": [
+    42,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS ROOM",
+   "rect": [
+    42,
+    14,
+    20,
+    14
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    14,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    28,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    42,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    55,
+    14
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    6,
+    7
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    34,
+    7
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    35,
+    7
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    48,
+    7
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    51,
+    21
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    53,
+    21
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r0",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [],
+ "notes": []
+}

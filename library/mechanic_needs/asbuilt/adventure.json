@@ -1,0 +1,149 @@
+{
+ "file": "engine/game/adventure.cpp",
+ "lines": 355,
+ "summary": "Base adventure_interaction: hotspots in the level to look at, read, take into the pack, use an item on, present evidence to, plus combining two carried items; outcomes are trigger action lists; driven by the examine key, a cursor right-click, a text parser and an auto-player.",
+ "atoms": [
+  {
+   "id": "inspect-items",
+   "what": "Looking at a hotspot says its \"look\" text and sets flag looked_<id>; reading says its \"read\" text and sets read_<id>.",
+   "record_keys": ["adventure", "adventure.spots", "adventure.spots[].id", "adventure.spots[].name", "adventure.spots[].at", "adventure.spots[].look", "adventure.spots[].read", "adventure.no"],
+   "data_files": [],
+   "functions": ["Adv::look", "Adv::read", "Adv::_say"],
+   "hooks": {"build": "game.cpp:566 Adv::make, game.cpp:577 adv->setup", "step": "game.cpp:982 adv->tick (state play, not paused)", "events": "happened(\"examine\", spot), happened(\"read\", spot); flags via Trig::set_flag; say via Trig::run_steps"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Trig::set_flag", "Trig::run_steps", "Game::happened"],
+   "bot": "looks at and reads every spot after the real steps",
+   "checked_by": ["adventure_checks.cpp: adventure: the parser looks, reads, takes, combines, uses and presents", "adventure_checks.cpp: adventure: the auto-player took, combined, used and presented"],
+   "hard_coded": ["default replies \"You see nothing like that.\", \"Nothing special.\", \"There is nothing to read.\""]
+  },
+  {
+   "id": "hotspot-take-item",
+   "what": "Taking a hotspot with \"take\" puts n of the item into the pack if there is room, removes the spot, hides the placed model of the same id and sets taken_<id>.",
+   "record_keys": ["adventure.spots[].take", "adventure.spots[].take.item", "adventure.spots[].take.n"],
+   "data_files": [],
+   "functions": ["Adv::take"],
+   "hooks": {"events": "happened(\"got\", item); Trig {\"hide\": id}"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::pack (room, add, called)", "Trig::run_steps"],
+   "bot": "takes items first (nearest)",
+   "checked_by": ["adventure_checks.cpp: adventure: F takes the rope at the spot the body stands by"],
+   "hard_coded": ["\"Your bag is full.\""]
+  },
+  {
+   "id": "use-item-on",
+   "what": "Using a carried item on a hotspot whose \"use\" table names it runs the rule's trigger actions and say text, uses the item up unless keep, and records it done.",
+   "record_keys": ["adventure.spots[].use", "adventure.spots[].use.<item>.do", "adventure.spots[].use.<item>.say", "adventure.spots[].use.<item>.keep"],
+   "data_files": [],
+   "functions": ["Adv::use", "Adv::_rule"],
+   "hooks": {"events": "happened(\"use\", spot) (trigger rules may wait on it)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::pack (count, take)", "Trig::run_steps"],
+   "bot": "uses a carried item on the spot that has a rule for it",
+   "checked_by": ["adventure_checks.cpp: adventure: the parser ... a rule sets its flags and uses its item up"],
+   "hard_coded": []
+  },
+  {
+   "id": "present-evidence",
+   "what": "Presenting a carried item to a hotspot whose \"present\" table names it runs that rule the same way as a use.",
+   "record_keys": ["adventure.spots[].present"],
+   "data_files": [],
+   "functions": ["Adv::present", "Adv::_rule"],
+   "hooks": {"events": "happened(\"present\", spot)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::pack", "Trig::run_steps"],
+   "bot": "presents a carried item to the spot that has a rule for it",
+   "checked_by": ["adventure_checks.cpp: adventure: the parser ... presents", "adventure_checks.cpp: adventure: the auto-player took, combined, used and presented"],
+   "hard_coded": []
+  },
+  {
+   "id": "combine-items",
+   "what": "Two carried items matching a recipe (either order) make its \"gives\" item, both used up unless keep.",
+   "record_keys": ["adventure.recipes", "adventure.recipes[].a", "adventure.recipes[].b", "adventure.recipes[].gives", "adventure.recipes[].say", "adventure.recipes[].keep"],
+   "data_files": [],
+   "functions": ["Adv::combine"],
+   "hooks": {"events": "happened(\"combine\", made), happened(\"got\", made)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::pack (count, take, add, called)"],
+   "bot": "combines any recipe it holds both parts of, without walking",
+   "checked_by": ["adventure_checks.cpp: adventure: the parser ... combines"],
+   "hard_coded": []
+  },
+  {
+   "id": "hotspot-gated-by-flag",
+   "what": "A spot with \"needs\" exists only once that flag is set in the one flag store.",
+   "record_keys": ["adventure.spots[].needs"],
+   "data_files": [],
+   "functions": ["Adv::here"],
+   "hooks": {},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Trig::flag"],
+   "bot": "skips spots not there yet",
+   "checked_by": [],
+   "hard_coded": []
+  },
+  {
+   "id": "interact-key-nearest-hotspot",
+   "what": "The examine key (or a cursor right-click within 1.5 m or the spot's r) acts on the nearest spot in reach (2.2 m or the spot's r): take, else use or present a carried item with a rule not done, else read once, else look.",
+   "record_keys": ["adventure.reach", "adventure.spots[].r"],
+   "data_files": [],
+   "functions": ["Adv::tick", "Adv::act", "Adv::near"],
+   "hooks": {"keys": "key table \"examine\" (game.cpp:303, default R, live with adv); Cursor::orders right-clicks"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::player.position", "Game::held", "Cursor::orders"],
+   "bot": "none (the bot path is separate)",
+   "checked_by": ["adventure_checks.cpp: adventure: F takes the rope at the spot the body stands by; far from every spot nothing is in reach", "adventure_checks.cpp: adventure: a record's \"adventure\" turns hotspots on"],
+   "hard_coded": ["reach 2.2 m default", "right-click radius 1.5 m"]
+  },
+  {
+   "id": "text-parser-verbs",
+   "what": "A typed line is parsed (articles dropped, case and underscores ignored) into look/examine/x/inspect, read, take/get/grab/pick, use A on/with/in B, combine/mix/join A with/and/to B, present/show/give A to/at/on B, matching items and spots by id or shown name.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Adv::command"],
+   "hooks": {},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::pack"],
+   "bot": "none",
+   "checked_by": ["adventure_checks.cpp: adventure: the parser looks, reads, takes, combines, uses and presents"],
+   "hard_coded": ["English verb and link word lists", "\"Say what?\", \"I do not understand that.\""]
+  },
+  {
+   "id": "adventure-auto-player",
+   "what": "The auto-player combines what it can, then at the spot it stands by does what waits there, else walks to the nearest spot with a take/use/present step, then the nearest unlooked/unread one, acting every 0.7 s; its plan line names the step.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Adv::tick", "Adv::aim", "next_step"],
+   "hooks": {"bot": "game.cpp:1408 adv->aim in the walking sim's target chain", "plan": "game.cpp:1760 adv->doing"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::ai", "Game::arena (life.dead)", "Game::pack"],
+   "bot": "plays the whole puzzle",
+   "checked_by": ["adventure_checks.cpp: adventure: the auto-player took, combined, used and presented ...; its plan names the spot"],
+   "hard_coded": ["act cooldown 0.7 s"]
+  },
+  {
+   "id": "adventure-achievements",
+   "what": "A record with adventure gains Look Closely (/ev/examine) and, as its data allows, Right Tool (/ev/use), Tinkerer (/ev/combine) and Objection (/ev/present).",
+   "record_keys": ["adventure.spots[].use", "adventure.spots[].present", "adventure.recipes"],
+   "data_files": [],
+   "functions": ["adventure_achievements"],
+   "hooks": {"events": "achievements.cpp Ach::list"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "earns them",
+   "checked_by": ["adventure_checks.cpp: adventure: the auto-player took, combined, used and presented (4 of 4 achievements)"],
+   "hard_coded": ["achievement names and texts in English"]
+  }
+ ],
+ "overlaps": [
+  {"with": "pack.cpp", "what": "taking and combining items is done here on the pack's bag; the pack also has its own pickups and shop, so two ways to add items."},
+  {"with": "talk.cpp", "what": "presenting evidence to a person-spot and talking to a resident are separate systems for the same NPC idea."},
+  {"with": "game.cpp key table / charbuild.cpp", "what": "the examine key defaults to R (game.cpp:303) while the header says / and the check says F; ability keys from a character kit are reserved first by settle_keys and can displace it."},
+  {"with": "crafting (sandbox)", "what": "combine-items is a second two-into-one recipe system beside the sandbox's crafting (refused in the block sandbox for that reason)."}
+ ],
+ "coupling": [
+  "Requires \"pack\" and refuses genre \"Block sandbox\".",
+  "Outcomes, flags and on-screen text all go through triggers.cpp (Trig::run_steps, set_flag, flag).",
+  "Reads g.arena->life.dead to stop the auto-player while knocked out."
+ ],
+ "notes": "Adv state (gone, looked, done) IS in Game::save/load (game.cpp:1635/1706). The flags it sets live in the trigger flag store. adv->tick is before the sandbox return but Adv::make never builds in the sandbox."
+}

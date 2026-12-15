@@ -1,0 +1,319 @@
+{
+ "key": "path_of_exile",
+ "title": "Act 1: town hub then a chain of 7 linear zones ending at boss arena; 9 more acts",
+ "archetype": "zone_chain",
+ "grid": 2,
+ "speed": 5.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "TOWN",
+   "rect": [
+    0,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COAST FIELD",
+   "rect": [
+    16,
+    0,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CAVE",
+   "rect": [
+    40,
+    0,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "WIDE PASS",
+   "rect": [
+    60,
+    0,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RUINS",
+   "rect": [
+    60,
+    12,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FOREST",
+   "rect": [
+    36,
+    12,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CRYPT",
+   "rect": [
+    16,
+    12,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "BOSS ARENA",
+   "rect": [
+    -8,
+    12,
+    24,
+    16
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    60,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    79,
+    12
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    60,
+    13
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    36,
+    13
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    16,
+    13
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    7,
+    6
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    8,
+    6
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    9,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    49,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    69,
+    19
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    25,
+    18
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    3,
+    20
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    5,
+    20
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 7
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "optional": [],
+ "notes": []
+}

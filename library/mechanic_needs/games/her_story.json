@@ -1,0 +1,647 @@
+{
+ "key": "her_story",
+ "world": "screen or cards",
+ "camera": [
+  "screen"
+ ],
+ "unit": "screen",
+ "atoms": [
+  {
+   "id": "desktop-screen",
+   "group": "world",
+   "what": "Play is a single fixed screen made to look like an old computer desktop with icons and windows; there is no avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "desktop with icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "no-avatar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-only-cursor",
+   "group": "interaction",
+   "what": "Everything is done by moving a mouse cursor and clicking windows, icons and list rows.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "cursor",
+   "needs": [
+    "desktop-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cursor-picking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "desktop-window-open-close",
+   "group": "ui-menus",
+   "what": "Icons on the desktop open movable windows that can be closed again.",
+   "input": "double-click icon, click close",
+   "numbers": {},
+   "feedback": "window appears",
+   "needs": [
+    "desktop-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "text-entry-field",
+   "group": "interaction",
+   "what": "A text box takes typed words from the keyboard.",
+   "input": "keyboard",
+   "numbers": {
+    "max_chars": "unknown"
+   },
+   "feedback": "typed letters, blinking caret",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "search-transcript-keyword",
+   "group": "puzzles",
+   "what": "A search matches the typed words against the spoken-word transcript of every clip.",
+   "input": "type words and press search",
+   "numbers": {},
+   "feedback": "result list fills",
+   "needs": [
+    "text-entry-field",
+    "clip-database"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "search-multi-term-and",
+   "group": "puzzles",
+   "what": "Several words in one search narrow the results to clips whose transcript holds all of them.",
+   "input": "type several words",
+   "numbers": {},
+   "feedback": "fewer results",
+   "needs": [
+    "search-transcript-keyword"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "search-result-cap",
+   "group": "puzzles",
+   "what": "Only the first few matching clips are shown; the total number of matches is shown so the player knows to refine.",
+   "input": "",
+   "numbers": {
+    "cap": "5 clips"
+   },
+   "feedback": "result count text",
+   "needs": [
+    "search-transcript-keyword"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "search-sort-by-date",
+   "group": "puzzles",
+   "what": "Results are ordered by when the clip was recorded, not by relevance.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "search-transcript-keyword"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "search-text-only",
+   "group": "puzzles",
+   "what": "Only the words of the transcript and the player's tags count for a match, not the picture or tone.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "search-transcript-keyword"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "clip-database",
+   "group": "world",
+   "what": "The game's content is a database of many short video fragments, out of story order.",
+   "input": "",
+   "numbers": {
+    "clips": "271"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clip-fragment-short",
+   "group": "world",
+   "what": "Each clip is a short piece of a longer interview; whole interviews can never be watched in one go.",
+   "input": "",
+   "numbers": {
+    "length": "a few seconds to about a minute"
+   },
+   "feedback": "",
+   "needs": [
+    "clip-database"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clip-play-window",
+   "group": "interaction",
+   "what": "Picking a result plays its clip in a window with sound, showing its date.",
+   "input": "click a result",
+   "numbers": {},
+   "feedback": "video window, date and time",
+   "needs": [
+    "clip-database"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clip-replay-close",
+   "group": "interaction",
+   "what": "A playing clip can be replayed, paused or closed.",
+   "input": "buttons",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "clip-play-window"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "clip-seen-mark",
+   "group": "progression",
+   "what": "A clip once watched is marked as seen in result lists.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mark beside the row",
+   "needs": [
+    "clip-play-window"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clip-checker-list",
+   "group": "ui-menus",
+   "what": "A checker screen lists every clip slot and turns each from red to green once seen.",
+   "input": "open checker",
+   "numbers": {},
+   "feedback": "grid of red and green marks",
+   "needs": [
+    "clip-seen-mark"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clip-session-list",
+   "group": "ui-menus",
+   "what": "Clips found in earlier searches stay collected in a viewed list to reopen later.",
+   "input": "open list",
+   "numbers": {},
+   "feedback": "list",
+   "needs": [
+    "clip-play-window"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "clip-tag-add",
+   "group": "puzzles",
+   "what": "The player types own tag words onto a selected clip.",
+   "input": "select clip, type tag",
+   "numbers": {},
+   "feedback": "tag text under the clip",
+   "needs": [
+    "text-entry-field"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clip-tag-searchable",
+   "group": "puzzles",
+   "what": "Tags the player added count as searchable words.",
+   "input": "search a tag word",
+   "numbers": {},
+   "feedback": "tagged clips appear",
+   "needs": [
+    "clip-tag-add",
+    "search-transcript-keyword"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "desktop-text-files",
+   "group": "ui-menus",
+   "what": "Text files on the desktop explain how the system works.",
+   "input": "open the file",
+   "numbers": {},
+   "feedback": "text window",
+   "needs": [
+    "desktop-window-open-close"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "side-minigame-board",
+   "group": "puzzles",
+   "what": "A small two-player disc-flipping board game against the computer sits on the desktop as a side activity.",
+   "input": "click squares",
+   "numbers": {
+    "board": "8x8"
+   },
+   "feedback": "board window",
+   "needs": [
+    "desktop-window-open-close"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "nested-mini-game",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "side-minigame-ai",
+   "group": "allies",
+   "what": "The computer opponent in the side board game picks its own moves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "side-minigame-board"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "no-goal-no-timer",
+   "group": "match-rules",
+   "what": "There is no goal text, no timer and no fail state; the player decides what to search and when to stop.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "time-limit",
+    "game-over-screen"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ending-threshold-hidden",
+   "group": "progression",
+   "what": "A hidden count of what has been uncovered decides when the ending can be offered.",
+   "input": "",
+   "numbers": {
+    "threshold": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "clip-seen-mark"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ending-chat-prompt",
+   "group": "dialogue",
+   "what": "Once the threshold is passed a chat window pops up asking whether the player is finished; yes ends the game.",
+   "input": "answer yes or no",
+   "numbers": {},
+   "feedback": "chat window",
+   "needs": [
+    "ending-threshold-hidden"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ending-reveal",
+   "group": "progression",
+   "what": "Answering yes plays a short ending reveal and the credits.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ending text",
+   "needs": [
+    "ending-chat-prompt"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "continue-after-ending",
+   "group": "progression",
+   "what": "The player may keep searching after the ending prompt if they answer no.",
+   "input": "answer no",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ending-chat-prompt"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "screen-reflection-glare",
+   "group": "audio-feedback",
+   "what": "A faint reflection and glare lie over the monitor, flickering with lights.",
+   "input": "",
+   "numbers": {},
+   "feedback": "overlay",
+   "needs": [
+    "desktop-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "screen-filters",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "save-seen-and-tags",
+   "group": "save",
+   "what": "Seen marks, tags and the search history are kept between sessions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "autosave"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ambient-computer-hum",
+   "group": "audio-feedback",
+   "what": "A quiet fan hum and room sound play; there is no music.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "clip-audio",
+   "group": "audio-feedback",
+   "what": "Clips play the speaker's voice and the off-screen interviewer's questions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice",
+   "needs": [
+    "clip-play-window"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "typing-click-sounds",
+   "group": "audio-feedback",
+   "what": "Keys and mouse clicks make soft computer sounds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clicks",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-search-explorer",
+   "group": "meta",
+   "what": "The auto-player picks new search words from transcripts of clips it has seen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "search-transcript-keyword"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "subtitles",
+   "group": "ui-menus",
+   "what": "Spoken lines can be shown as subtitles.",
+   "input": "settings toggle",
+   "numbers": {},
+   "feedback": "subtitle text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "subtitles-language",
+   "source": "memory",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "desktop-screen",
+  "mouse-only-cursor",
+  "desktop-window-open-close",
+  "text-entry-field",
+  "search-transcript-keyword",
+  "search-multi-term-and",
+  "search-result-cap",
+  "search-sort-by-date",
+  "search-text-only",
+  "clip-database",
+  "clip-fragment-short",
+  "clip-play-window",
+  "clip-replay-close",
+  "clip-seen-mark",
+  "clip-checker-list",
+  "clip-session-list",
+  "clip-tag-add",
+  "clip-tag-searchable",
+  "desktop-text-files",
+  "side-minigame-board",
+  "side-minigame-ai",
+  "no-goal-no-timer",
+  "ending-threshold-hidden",
+  "ending-chat-prompt",
+  "ending-reveal",
+  "continue-after-ending",
+  "screen-reflection-glare",
+  "autosave",
+  "save-seen-and-tags",
+  "ambient-computer-hum",
+  "clip-audio",
+  "typing-click-sounds",
+  "achievements-list",
+  "bot-search-explorer",
+  "subtitles"
+ ],
+ "not_sure": [
+  "How many clips must be seen before the ending prompt appears is hidden; we only know there is a threshold.",
+  "Whether the ending prompt is triggered by clips seen, by time played or by specific clips is not confirmed.",
+  "Whether results are capped by count of clips per search or also deduplicated against already-seen clips is not settled.",
+  "Whether search accepts quoted phrases or wildcards is not known."
+ ]
+}

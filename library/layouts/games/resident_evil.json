@@ -1,0 +1,332 @@
+{
+ "key": "resident_evil",
+ "title": "Main building ring: central hall, wings locked, key shortcut, save rooms; grounds, annex, cave, lab out of scope",
+ "archetype": "ring_building",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "CENTRAL HALL",
+   "rect": [
+    0,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "WEST WING",
+   "rect": [
+    14,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "WEST CORRIDOR",
+   "rect": [
+    24,
+    0,
+    12,
+    4
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "KEY ROOM",
+   "rect": [
+    36,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SAVE ROOM 1",
+   "rect": [
+    46,
+    0,
+    8,
+    14
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "EAST WING",
+   "rect": [
+    46,
+    14,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "EAST CORRIDOR",
+   "rect": [
+    34,
+    14,
+    12,
+    4
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "KEY ROOM B",
+   "rect": [
+    24,
+    14,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BASEMENT STAIR",
+   "rect": [
+    16,
+    14,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ARCHIVE",
+   "rect": [
+    4,
+    14,
+    12,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "door",
+   "at": [
+    14,
+    1
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    36,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    46,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    53,
+    14
+   ],
+   "key": "B"
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    46,
+    15
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    34,
+    15
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "opening",
+   "at": [
+    24,
+    15
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r9",
+   "kind": "opening",
+   "at": [
+    16,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    6,
+    7
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    6,
+    7
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "key",
+   "at": [
+    7,
+    7
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "key",
+   "at": [
+    40,
+    5
+   ],
+   "key": "B",
+   "label": "KEY B"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    49,
+    7
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    28,
+    19
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    19,
+    18
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    9,
+    20
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    11,
+    20
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8",
+  "r9"
+ ],
+ "optional": [],
+ "notes": []
+}

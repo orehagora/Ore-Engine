@@ -1,0 +1,143 @@
+{
+ "key": "theme_park",
+ "title": "Minimum playable area: one rectangular plot with entrance gate, bus stop and footpaths (no fixed levels, a chain of plots bought after each sale)",
+ "archetype": "build_plot",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ENTRANCE GATE",
+   "rect": [
+    0,
+    0,
+    10,
+    14
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FOOTPATH",
+   "rect": [
+    10,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OPEN PLOT",
+   "rect": [
+    24,
+    0,
+    18,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BUS STOP",
+   "rect": [
+    42,
+    0,
+    8,
+    14
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    10,
+    7
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    24,
+    7
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    42,
+    7
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    7
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    5,
+    7
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    17,
+    7
+   ],
+   "label": "PICKUPS",
+   "count": 3
+  },
+  {
+   "kind": "npc",
+   "at": [
+    33,
+    7
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    47,
+    8
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3"
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "key": "left_4_dead",
+ "title": "level 1 of a 5-level campaign (20 levels in 4 campaigns)",
+ "archetype": "one_way_route",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "START ROOM",
+   "rect": [
+    0,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "STREET ROUTE",
+   "rect": [
+    10,
+    0,
+    24,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE ROOM LOOT",
+   "rect": [
+    34,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "OPEN AREA",
+   "rect": [
+    42,
+    0,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "ALLEY",
+   "rect": [
+    46,
+    16,
+    20,
+    4
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE ROOM LOOT 2",
+   "rect": [
+    38,
+    16,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "LAST ROUTE",
+   "rect": [
+    18,
+    16,
+    20,
+    6
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "SAFE ROOM",
+   "rect": [
+    8,
+    16,
+    10,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    10,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    34,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    42,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    65,
+    16
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    46,
+    17
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    38,
+    17
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    18,
+    17
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    35,
+    1
+   ],
+   "count": 3
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    43,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    39,
+    17
+   ],
+   "count": 2
+  },
+  {
+   "kind": "goal",
+   "at": [
+    9,
+    17
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 12
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r7",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "long mostly one-way route, one or two open areas for big mobs",
+  "safe room unlocks next level"
+ ],
+ "mechanics": []
+}

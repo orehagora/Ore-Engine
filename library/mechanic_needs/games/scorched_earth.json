@@ -1,0 +1,1290 @@
+{
+ "key": "scorched_earth",
+ "world": "side view",
+ "camera": [
+  "side",
+  "fixed"
+ ],
+ "unit": "round",
+ "atoms": [
+  {
+   "id": "camera-fixed-arena-whole",
+   "group": "camera",
+   "what": "The whole battlefield fits on one fixed side-on screen; no scrolling.",
+   "input": "",
+   "numbers": {},
+   "feedback": "whole field visible",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sky-backdrop-choice",
+   "group": "world",
+   "what": "The sky style is picked per game or at random; it is looks only except the stormy sky that adds lightning.",
+   "input": "option",
+   "numbers": {
+    "kinds": "8"
+   },
+   "feedback": "sky picture",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tank-spawn-spread",
+   "group": "world",
+   "what": "Each player's tank starts at a random spot along the ground, spaced from the others.",
+   "input": "",
+   "numbers": {
+    "tanks": "2-10"
+   },
+   "feedback": "tanks drop in",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-order-fixed",
+   "group": "match-rules",
+   "what": "Players take turns one at a time; the order can be random, losers first, winners first or round-robin.",
+   "input": "option",
+   "numbers": {},
+   "feedback": "turn marker on the active tank",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-mode-simultaneous",
+   "group": "match-rules",
+   "what": "Optional modes: all players aim and fire at once, or all aim then all shots fly together.",
+   "input": "option",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "turn-order-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "aim-angle-power",
+   "group": "combat-ranged",
+   "what": "The active tank sets a barrel angle and a firing power with keys or mouse, then fires.",
+   "input": "arrows change angle and power, fire key",
+   "numbers": {
+    "angle": "0-180 degrees",
+    "power": "0-1000"
+   },
+   "feedback": "barrel turns, power number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "power-limited-by-health",
+   "group": "combat-ranged",
+   "what": "A tank's maximum firing power falls as its health falls; batteries add power back.",
+   "input": "",
+   "numbers": {
+    "battery": "+10 power"
+   },
+   "feedback": "power cap shown",
+   "needs": [
+    "aim-angle-power"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ballistic-gravity-arc",
+   "group": "combat-ranged",
+   "what": "Shells fly on a gravity arc set by the angle and power.",
+   "input": "",
+   "numbers": {
+    "gravity": "0.05-10, default 0.2"
+   },
+   "feedback": "shell drawn in flight",
+   "needs": [
+    "aim-angle-power"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wind-push-shots",
+   "group": "combat-ranged",
+   "what": "Wind pushes shells sideways; its strength and direction are shown and may change between shots.",
+   "input": "",
+   "numbers": {
+    "max": "0-500, default 200"
+   },
+   "feedback": "wind arrow and number",
+   "needs": [
+    "ballistic-gravity-arc"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "air-viscosity-drag",
+   "group": "combat-ranged",
+   "what": "An optional air drag slows shells in flight.",
+   "input": "option",
+   "numbers": {
+    "range": "0-20, default 0"
+   },
+   "feedback": "",
+   "needs": [
+    "ballistic-gravity-arc"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shot-wall-behaviour",
+   "group": "level-pieces",
+   "what": "The screen sides and top act by option: open, concrete stop, padded absorb, rubber or spring bounce, wrap round, random or erratic.",
+   "input": "option",
+   "numbers": {
+    "kinds": "7"
+   },
+   "feedback": "wall kind shown",
+   "needs": [
+    "ballistic-gravity-arc"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shot-offscreen-track",
+   "group": "combat-ranged",
+   "what": "Shells that leave the screen top keep flying and come back; ones far past the sides count as a miss.",
+   "input": "",
+   "numbers": {
+    "borders": "75 units"
+   },
+   "feedback": "marker at the screen edge",
+   "needs": [
+    "ballistic-gravity-arc"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "explosion-area-damage",
+   "group": "damage",
+   "what": "A shell bursts in a circle; tanks inside lose health by distance from the centre.",
+   "input": "",
+   "numbers": {
+    "radius": "10-75 units"
+   },
+   "feedback": "expanding fire circle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "terrain-carve-crater",
+   "group": "world",
+   "what": "Every blast removes the ground in a circle and the ground above it falls down.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crater appears, dirt drops",
+   "needs": [
+    "explosion-area-damage"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "terrain-procedural-hills",
+   "group": "world",
+   "what": "Each round makes a new random landscape from bumpiness and slope settings, or a mountain range shape.",
+   "input": "option",
+   "numbers": {
+    "bumpiness": "0-100, default 20",
+    "slope": "0-100, default 20"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dirt-suspend-chance",
+   "group": "world",
+   "what": "Loose ground left hanging may fall or stay, by a chance setting.",
+   "input": "option",
+   "numbers": {
+    "default": "0 %"
+   },
+   "feedback": "",
+   "needs": [
+    "terrain-carve-crater"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tank-fall-when-undermined",
+   "group": "world",
+   "what": "A tank with no ground under it slides or falls down; the fall hurts it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tank tumbles",
+   "needs": [
+    "terrain-carve-crater"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fall-damage",
+   "group": "damage",
+   "what": "Falling a long way costs health; can be turned off.",
+   "input": "option",
+   "numbers": {},
+   "feedback": "health drops",
+   "needs": [
+    "tank-fall-when-undermined"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "parachute-auto",
+   "group": "abilities",
+   "what": "An owned parachute opens by itself when a fall would be longer than a threshold.",
+   "input": "",
+   "numbers": {
+    "threshold": "5 units"
+   },
+   "feedback": "chute opens",
+   "needs": [
+    "tank-fall-when-undermined"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "Each tank has health lost to blasts and falls; at zero it blows up.",
+   "input": "",
+   "numbers": {
+    "start": "100"
+   },
+   "feedback": "health in the status bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "death-burst-ring",
+   "group": "damage",
+   "what": "A destroyed tank explodes with its own blast that can hurt neighbours.",
+   "input": "",
+   "numbers": {},
+   "feedback": "big explosion",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-unlimited-basic",
+   "group": "weapons",
+   "what": "The smallest missile is unlimited for every player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "count shows infinite",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-select-cycle",
+   "group": "weapons",
+   "what": "The active tank picks which owned weapon to fire next from its stock.",
+   "input": "key or menu",
+   "numbers": {},
+   "feedback": "weapon name in the status bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-bundle-count",
+   "group": "inventory",
+   "what": "Weapons are owned as counts; firing one uses one.",
+   "input": "",
+   "numbers": {
+    "bundle": "1-25"
+   },
+   "feedback": "count beside the name",
+   "needs": [
+    "weapon-select-cycle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-blast-sizes",
+   "group": "weapons",
+   "what": "Plain explosive shells come in sizes from small to screen-shaking.",
+   "input": "",
+   "numbers": {
+    "radius": "10-75 units"
+   },
+   "feedback": "blast size",
+   "needs": [
+    "explosion-area-damage"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-split-mirv",
+   "group": "weapons",
+   "what": "A shell splits at the top of its arc into several shells that fall apart.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shells fan out",
+   "needs": [
+    "ballistic-gravity-arc"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-bounce-hops",
+   "group": "weapons",
+   "what": "A shell bursts and bounces on in several further hops.",
+   "input": "",
+   "numbers": {
+    "hops": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "ballistic-gravity-arc"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-cluster-scatter",
+   "group": "weapons",
+   "what": "A shell bursts into many small blasts scattered around.",
+   "input": "",
+   "numbers": {},
+   "feedback": "many small blasts",
+   "needs": [
+    "explosion-area-damage"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-napalm-flow",
+   "group": "weapons",
+   "what": "Burning liquid spreads downhill from the hit and burns tanks it reaches; a hotter kind lasts longer.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flowing fire",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-roller-downhill",
+   "group": "weapons",
+   "what": "A shell lands, rolls downhill into the lowest point, then explodes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rolling bomb",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-digger-tunnel",
+   "group": "weapons",
+   "what": "A shell tunnels through the ground carving passages instead of a crater.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wiggling tunnels",
+   "needs": [
+    "terrain-carve-crater"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-ring-clear",
+   "group": "weapons",
+   "what": "A shell removes a ring of ground with little harm to tanks, used to dig out buried tanks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "terrain-carve-crater"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-dirt-add",
+   "group": "weapons",
+   "what": "A shell adds a ball or flow of dirt that can bury a tank.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mound appears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-ground-raise-lower",
+   "group": "weapons",
+   "what": "A shell lifts or lowers the ground where it lands.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-energy-battery",
+   "group": "weapons",
+   "what": "Energy weapons fire straight beams or plasma and use batteries as ammunition.",
+   "input": "",
+   "numbers": {},
+   "feedback": "beam",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-tracer-preview",
+   "group": "weapons",
+   "what": "A no-damage shot shows the path; a smoke kind leaves a trail.",
+   "input": "",
+   "numbers": {
+    "damage": "0"
+   },
+   "feedback": "trail line",
+   "needs": [
+    "ballistic-gravity-arc"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shield-energy-absorb",
+   "group": "abilities",
+   "what": "Shields absorb blast damage until their energy runs out; stronger kinds hold more.",
+   "input": "activate from items",
+   "numbers": {
+    "kinds": "5"
+   },
+   "feedback": "glowing bubble",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shield-deflect-shots",
+   "group": "abilities",
+   "what": "Magnetic shields push incoming shells away from the tank.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shells veer off",
+   "needs": [
+    "shield-energy-absorb"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tank-drive-fuel",
+   "group": "movement",
+   "what": "A tank with fuel can drive a short way left or right on its turn.",
+   "input": "move keys",
+   "numbers": {
+    "fuel": "10 units per tank"
+   },
+   "feedback": "fuel gauge drops",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shot-guidance-kinds",
+   "group": "weapons",
+   "what": "Bought guidance steers the next shell after launch toward a target height, line or heat.",
+   "input": "pick guidance",
+   "numbers": {
+    "kinds": "4"
+   },
+   "feedback": "",
+   "needs": [
+    "ballistic-gravity-arc"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shot-contact-trigger",
+   "group": "weapons",
+   "what": "A trigger makes the shell explode on first contact instead of digging in.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aim-auto-nearest",
+   "group": "combat-ranged",
+   "what": "A bought item sets angle and power to hit a chosen target automatically.",
+   "input": "item",
+   "numbers": {},
+   "feedback": "barrel snaps to the solution",
+   "needs": [
+    "aim-angle-power"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "defence-auto-buy",
+   "group": "economy",
+   "what": "In simultaneous modes an option buys shields and parachutes automatically.",
+   "input": "option",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "sky-hazard-events",
+   "group": "hazards",
+   "what": "With the hostile option, lightning and falling rocks can strike tanks at random.",
+   "input": "option",
+   "numbers": {},
+   "feedback": "flash and strike",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "round-last-alive-wins",
+   "group": "match-rules",
+   "what": "A round ends when one tank or one team is left.",
+   "input": "",
+   "numbers": {},
+   "feedback": "round result banner",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "round-count-setting",
+   "group": "match-rules",
+   "what": "The host sets the number of rounds and players.",
+   "input": "option",
+   "numbers": {
+    "rounds": "1-1000, default 10",
+    "players": "2-10"
+   },
+   "feedback": "round number shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "team-play",
+   "group": "match-rules",
+   "what": "Tanks can be grouped in teams, with a shared bank option.",
+   "input": "option",
+   "numbers": {},
+   "feedback": "team colours",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "team-play",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-gold",
+   "group": "economy",
+   "what": "Players earn money for kills, hits and surviving a round.",
+   "input": "",
+   "numbers": {
+    "start": "0"
+   },
+   "feedback": "cash shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-between-rounds",
+   "group": "economy",
+   "what": "Between rounds each player spends money on weapons and gear in a shop screen.",
+   "input": "menu",
+   "numbers": {
+    "price": "10-40000"
+   },
+   "feedback": "item list with prices",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-sell",
+   "group": "economy",
+   "what": "Items can be bought and sold back in the shop.",
+   "input": "buy and sell keys",
+   "numbers": {},
+   "feedback": "cash updates",
+   "needs": [
+    "shop-between-rounds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "interest-on-savings",
+   "group": "economy",
+   "what": "Unspent money earns interest between rounds.",
+   "input": "",
+   "numbers": {
+    "rate": "0-30 %, default 5 %"
+   },
+   "feedback": "",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "market-prices-float",
+   "group": "economy",
+   "what": "With the free market option prices rise on popular items and fall on unpopular ones.",
+   "input": "option",
+   "numbers": {},
+   "feedback": "price changes",
+   "needs": [
+    "shop-between-rounds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scoring-mode-choice",
+   "group": "scoring",
+   "what": "Score by kills and survival, by damage dealt, or by total worth.",
+   "input": "option",
+   "numbers": {
+    "modes": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "final-ranking-screen",
+   "group": "ui-menus",
+   "what": "After the last round all players are ranked and the winner shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ranking list",
+   "needs": [
+    "scoring-mode-choice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-status-bar-shooter",
+   "group": "ui-hud",
+   "what": "A bar shows the active tank's name, weapon, angle, power, wind and fuel.",
+   "input": "",
+   "numbers": {},
+   "feedback": "top status bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hot-seat-turns",
+   "group": "match-rules",
+   "what": "Several people can share one machine, each on their own turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "turn-order-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "seats-ai-fill",
+   "group": "match-rules",
+   "what": "Any seat can be a computer player of a chosen skill type.",
+   "input": "option",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-aim-random",
+   "group": "enemies",
+   "what": "The weakest bot fires with a random angle and power, even at its own side.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "aim-angle-power"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-aim-direct-line",
+   "group": "enemies",
+   "what": "A bot aims accurately at the nearest tank only when no hill blocks the line.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "aim-angle-power"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-aim-wall-bounce",
+   "group": "enemies",
+   "what": "A bot plans one-bounce shots off elastic walls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shot-wall-behaviour"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-aim-correct-each-miss",
+   "group": "enemies",
+   "what": "A bot starts with a guess and corrects by the last miss's error each turn until it hits.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "aim-angle-power"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-aim-pick-method",
+   "group": "enemies",
+   "what": "A bot uses whichever aiming method fits the situation best.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-aim-direct-line",
+    "bot-aim-correct-each-miss"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-aim-exact-solve",
+   "group": "enemies",
+   "what": "A bot solves the arc exactly with wind and gravity but fails under air drag.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "wind-push-shots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-target-grudge",
+   "group": "enemies",
+   "what": "A bot picks targets: weakest tank, the leader, or whoever hit it last.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-aim-exact-solve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-type-hidden-random",
+   "group": "enemies",
+   "what": "A bot can draw a random type and keep it secret.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-shop-by-type",
+   "group": "enemies",
+   "what": "Bots buy the best weapon they can pay for and a defence, the weaker types buying little.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shop-between-rounds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "fire-delay-pacing",
+   "group": "time",
+   "what": "Short pauses between shots and falls let players watch each result.",
+   "input": "option",
+   "numbers": {
+    "fire delay": "100",
+    "fall delay": "10"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "options-many-settings",
+   "group": "ui-menus",
+   "what": "A long options screen sets physics, economy, terrain, walls and play order.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title menu starts a game, sets players and opens options.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "A game between rounds can be saved and loaded.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "sfx-action-cues",
+   "group": "audio-feedback",
+   "what": "Firing, blasts and tank deaths have sounds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "camera-fixed-arena-whole",
+  "sky-backdrop-choice",
+  "tank-spawn-spread",
+  "turn-order-fixed",
+  "turn-mode-simultaneous",
+  "aim-angle-power",
+  "power-limited-by-health",
+  "ballistic-gravity-arc",
+  "wind-push-shots",
+  "air-viscosity-drag",
+  "shot-wall-behaviour",
+  "shot-offscreen-track",
+  "explosion-area-damage",
+  "terrain-carve-crater",
+  "terrain-procedural-hills",
+  "dirt-suspend-chance",
+  "tank-fall-when-undermined",
+  "fall-damage",
+  "parachute-auto",
+  "hit-points",
+  "death-burst-ring",
+  "weapon-unlimited-basic",
+  "weapon-select-cycle",
+  "weapon-bundle-count",
+  "weapon-blast-sizes",
+  "weapon-split-mirv",
+  "weapon-bounce-hops",
+  "weapon-cluster-scatter",
+  "weapon-napalm-flow",
+  "weapon-roller-downhill",
+  "weapon-digger-tunnel",
+  "weapon-ring-clear",
+  "weapon-dirt-add",
+  "weapon-ground-raise-lower",
+  "weapon-energy-battery",
+  "weapon-tracer-preview",
+  "shield-energy-absorb",
+  "shield-deflect-shots",
+  "tank-drive-fuel",
+  "shot-guidance-kinds",
+  "shot-contact-trigger",
+  "aim-auto-nearest",
+  "defence-auto-buy",
+  "sky-hazard-events",
+  "round-last-alive-wins",
+  "round-count-setting",
+  "team-play",
+  "currency-gold",
+  "shop-between-rounds",
+  "shop-buy-sell",
+  "interest-on-savings",
+  "market-prices-float",
+  "scoring-mode-choice",
+  "final-ranking-screen",
+  "hud-status-bar-shooter",
+  "hot-seat-turns",
+  "seats-ai-fill",
+  "bot-aim-random",
+  "bot-aim-direct-line",
+  "bot-aim-wall-bounce",
+  "bot-aim-correct-each-miss",
+  "bot-aim-pick-method",
+  "bot-aim-exact-solve",
+  "bot-target-grudge",
+  "bot-type-hidden-random",
+  "bot-shop-by-type",
+  "fire-delay-pacing",
+  "options-many-settings",
+  "title-menu",
+  "sfx-action-cues"
+ ],
+ "not_sure": [
+  "How much health does a tank start with (100 is from memory)?",
+  "Exact fall-damage rule per pixel fallen is not known.",
+  "How each bot type shops is from memory only."
+ ]
+}

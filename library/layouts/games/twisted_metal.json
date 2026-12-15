@@ -1,0 +1,193 @@
+{
+ "key": "twisted_metal",
+ "title": "First arena: open city blocks with freeway, rooftop ramps, warehouse and river edge, ring of pickups, health stations (6 arenas plus a secret one)",
+ "archetype": "vehicle_arena",
+ "grid": 2,
+ "speed": 20,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FREEWAY",
+   "rect": [
+    0,
+    0,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROOFTOP RAMPS",
+   "rect": [
+    24,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "WAREHOUSE",
+   "rect": [
+    22,
+    10,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RIVER EDGE",
+   "rect": [
+    8,
+    10,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SUBURB BLOCK",
+   "rect": [
+    -8,
+    10,
+    16,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    24,
+    5
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    25,
+    10
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    22,
+    15
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    8,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    12,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    12,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    31,
+    5
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    30,
+    15
+   ],
+   "label": "PICKUPS",
+   "count": 3
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    15,
+    15
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    0,
+    15
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "goal",
+   "at": [
+    1,
+    16
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ]
+}

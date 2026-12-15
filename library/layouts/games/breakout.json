@@ -1,0 +1,128 @@
+{
+ "key": "breakout",
+ "title": "the one wall",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "building",
+   "label": "BRICK WALL 8 x 14",
+   "rect": [
+    0,
+    0,
+    28,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "GAP",
+   "rect": [
+    0,
+    8,
+    28,
+    18
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "PADDLE LINE",
+   "rect": [
+    0,
+    26,
+    28,
+    4
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    15,
+    8
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    15,
+    26
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "pickup",
+   "at": [
+    1,
+    5
+   ],
+   "floor": "f0",
+   "label": "FAST ROWS"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    11,
+    29
+   ],
+   "floor": "f0",
+   "label": "MISS = LOSE BALL"
+  },
+  {
+   "kind": "start",
+   "at": [
+    13,
+    27
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    17,
+    3
+   ],
+   "floor": "f0",
+   "label": "CLEAR WALL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r3",
+  "r2",
+  "r1"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "single-screen",
+  "score"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

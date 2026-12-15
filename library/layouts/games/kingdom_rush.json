@@ -1,0 +1,200 @@
+{
+ "key": "kingdom_rush",
+ "title": "one level, one screen (12 levels)",
+ "archetype": "tower_defense_road",
+ "grid": 2,
+ "speed": 2,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SPAWN",
+   "rect": [
+    0,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "ROAD A",
+   "rect": [
+    12,
+    0,
+    30,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BEND PADS",
+   "rect": [
+    42,
+    0,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "track",
+   "label": "ROAD B",
+   "rect": [
+    28,
+    16,
+    30,
+    6
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BEND PADS 2",
+   "rect": [
+    12,
+    16,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "GOAL GATE",
+   "rect": [
+    0,
+    16,
+    12,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    12,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    42,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    57,
+    16
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    28,
+    17
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    12,
+    17
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    43,
+    1
+   ],
+   "count": 4
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    13,
+    17
+   ],
+   "count": 4
+  },
+  {
+   "kind": "goal",
+   "at": [
+    1,
+    17
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 10
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 8
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "notes": [
+  "tower pads at bends cover two road sections",
+  "8-20 waves, one new enemy kind per level"
+ ],
+ "mechanics": []
+}

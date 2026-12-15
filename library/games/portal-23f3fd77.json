@@ -1,0 +1,213 @@
+{
+	"achievement_plan": [
+		{
+			"condition": "Complete the required objective of the planned playable scope and trigger its result.",
+			"id": "first-objective",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Required objective and result or transition trigger"
+				}
+			],
+			"mechanics": [
+				"reach-goal"
+			],
+			"scope": "objective",
+			"tier": "completion"
+		}
+	],
+	"achievements": [
+		{
+			"at": "/wins",
+			"kind": "wins"
+		}
+	],
+	"actor_roster": {
+		"achievement_bindings": [
+			{
+				"achievement_id": "first-objective",
+				"sections": [
+					"area1"
+				],
+				"slot_ids": [
+					"goal"
+				]
+			}
+		],
+		"actors": [
+			{
+				"achievement_ids": [],
+				"ai": "Player AI",
+				"animations": [
+					"idle or ready",
+					"primary input action",
+					"interaction or result feedback"
+				],
+				"autonomous": false,
+				"id": "player",
+				"label": "Player-controlled role",
+				"mechanics": [
+					"reach-goal"
+				],
+				"role": "player",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Player-controlled role"
+			},
+			{
+				"achievement_ids": [
+					"first-objective"
+				],
+				"ai": "NA",
+				"animations": [
+					"available",
+					"objective result",
+					"transition"
+				],
+				"autonomous": false,
+				"id": "goal",
+				"label": "Required goal and result trigger",
+				"mechanics": [
+					"reach-goal"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Required goal and result trigger"
+			}
+		],
+		"non_player_ai": "NA"
+	},
+	"base_genre": "Walking sim",
+	"features": [],
+	"key": "portal",
+	"layout": "",
+	"layout_style": "",
+	"level_count": 0,
+	"levels": [
+		{
+			"id": "area1",
+			"level": "res://library/layouts/levels/portal_chamber_00.json",
+			"level_from": "portal",
+			"match": 0,
+			"name": "Test Chamber 00",
+			"needs": []
+		}
+	],
+	"mechanics": [],
+	"missing": [],
+	"passed": false,
+	"prompt": "portal",
+	"removed": [],
+	"stage": 1,
+	"steam": {
+		"appid": "400",
+		"name": "Portal",
+		"reviews": 201804.0
+	},
+	"steam_details": {
+		"archive_fields": [
+			"genres"
+		],
+		"census_release_date": "2007-10-10",
+		"developers": [
+			"Valve"
+		],
+		"early_access": false,
+		"feature_ids": [
+			22.0,
+			13.0,
+			65.0,
+			67.0,
+			68.0,
+			69.0,
+			70.0,
+			79.0,
+			17.0,
+			16.0,
+			14.0,
+			41.0,
+			42.0,
+			62.0
+		],
+		"franchises": [],
+		"free_to_play": false,
+		"genres": [
+			"Action"
+		],
+		"historical_achievement_count": 15.0,
+		"mechanic_research_leads": [
+			{
+				"ore_mechanic": "first-person",
+				"steam_tag": "First-Person"
+			}
+		],
+		"mode_ids": [
+			2.0
+		],
+		"modes": [
+			"Single-player"
+		],
+		"name": "Portal",
+		"negative_reviews": 2967.0,
+		"original_release_date": "2007-10-10",
+		"platforms": [
+			"Windows",
+			"SteamOS / Linux"
+		],
+		"positive_reviews": 198837.0,
+		"publishers": [
+			"Valve"
+		],
+		"reviews": 201804.0,
+		"steam_achievements": {
+			"count": null,
+			"source": "https://steamcommunity.com/achievements/400/"
+		},
+		"steam_genre_tags": [
+			"Puzzle",
+			"Action",
+			"Platformer",
+			"Adventure"
+		],
+		"steam_release_date": "2007-10-10",
+		"store_name": "Portal",
+		"store_status": "available",
+		"store_url": "https://store.steampowered.com/app/400/",
+		"tag_ids": [
+			1664.0,
+			5537.0,
+			3839.0,
+			5395.0,
+			4182.0,
+			3942.0,
+			1719.0,
+			7208.0,
+			3968.0,
+			4136.0,
+			19.0,
+			1693.0,
+			1742.0,
+			1625.0,
+			5794.0,
+			4166.0,
+			5923.0,
+			4234.0,
+			1663.0,
+			21.0
+		],
+		"unverified_planning_fields": [
+			"mechanics",
+			"layout_and_progression",
+			"actor_roster",
+			"achievement_plan",
+			"playtime_targets"
+		]
+	},
+	"title": "steam_400",
+	"title_from": "steam",
+	"title_ref": "Portal",
+	"ui": []
+}

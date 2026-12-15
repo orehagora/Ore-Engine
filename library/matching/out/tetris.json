@@ -1,0 +1,594 @@
+{
+ "title": "tetris",
+ "mechanics": [
+  {
+   "id": "falling-blocks",
+   "weight": 3,
+   "why": "the core loop: shapes fall into a well and stack"
+  },
+  {
+   "id": "well-grid",
+   "weight": 3,
+   "why": "the 10 x 20 play field with hidden rows above, where the whole game happens"
+  },
+  {
+   "id": "piece-shapes",
+   "weight": 3,
+   "why": "the seven four-square tetrominoes I O T S Z J L, each in its guideline colour"
+  },
+  {
+   "id": "piece-spawn-top",
+   "weight": 3,
+   "why": "how pieces enter play: top centre in spawn orientation"
+  },
+  {
+   "id": "piece-slide-repeat",
+   "weight": 3,
+   "why": "left/right control with auto-repeat after a delay"
+  },
+  {
+   "id": "piece-rotate",
+   "weight": 3,
+   "why": "turn clockwise and counter-clockwise, a core control"
+  },
+  {
+   "id": "soft-drop",
+   "weight": 3,
+   "why": "hold down to fall faster, 1 point per row"
+  },
+  {
+   "id": "hard-drop",
+   "weight": 3,
+   "why": "instant drop and lock, 2 points per row; a modern signature control"
+  },
+  {
+   "id": "hold-piece-swap",
+   "weight": 3,
+   "why": "store the falling piece once per piece; defines the modern game"
+  },
+  {
+   "id": "randomiser-bag-seven",
+   "weight": 3,
+   "why": "7-bag randomiser: how pieces come, defines the modern game"
+  },
+  {
+   "id": "gravity-by-level",
+   "weight": 3,
+   "why": "fall speed climbs with level, the difficulty curve"
+  },
+  {
+   "id": "line-clear",
+   "weight": 3,
+   "why": "full rows clear and the stack drops, the core payoff"
+  },
+  {
+   "id": "score-by-lines",
+   "weight": 3,
+   "why": "single/double/triple/tetris points times level"
+  },
+  {
+   "id": "level-up-by-lines",
+   "weight": 3,
+   "why": "every 10 lines the level and speed rise"
+  },
+  {
+   "id": "top-out-game-over",
+   "weight": 3,
+   "why": "the failure state: stack reaches the spawn area"
+  },
+  {
+   "id": "rotate-wall-kick",
+   "weight": 2,
+   "why": "SRS kicks so blocked turns still fit; a play aid players notice when missing"
+  },
+  {
+   "id": "lock-delay",
+   "weight": 2,
+   "why": "0.5 s on the ground before lock, reset by moves up to 15 times"
+  },
+  {
+   "id": "next-piece-preview",
+   "weight": 2,
+   "why": "shows the coming pieces (modern shows several)"
+  },
+  {
+   "id": "ghost-landing-outline",
+   "weight": 2,
+   "why": "dim outline where the piece will land"
+  },
+  {
+   "id": "t-spin-scoring",
+   "weight": 2,
+   "why": "named technique announced on screen with its own sound"
+  },
+  {
+   "id": "title-menu",
+   "weight": 2,
+   "why": "start screen with PLAY"
+  },
+  {
+   "id": "game-over",
+   "weight": 2,
+   "why": "results screen with final score and PLAY AGAIN"
+  },
+  {
+   "id": "high-score-stats",
+   "weight": 2,
+   "why": "best score kept and shown on HUD and results"
+  },
+  {
+   "id": "no-avatar",
+   "weight": 2,
+   "why": "engine switch: no player character, screen mode"
+  },
+  {
+   "id": "music-ambience",
+   "weight": 2,
+   "why": "engine switch: looping background music"
+  },
+  {
+   "id": "back-to-back-bonus",
+   "weight": 1,
+   "why": "x1.5 for consecutive tetrises or T-spin clears, a bonus layer"
+  },
+  {
+   "id": "combo-chain-bonus",
+   "weight": 1,
+   "why": "consecutive clearing pieces add a growing bonus"
+  },
+  {
+   "id": "perfect-clear-bonus",
+   "weight": 1,
+   "why": "rare full-clear bonus"
+  },
+  {
+   "id": "danger-warning",
+   "weight": 1,
+   "why": "stack near the top tints the well, plays a warning and danger music"
+  },
+  {
+   "id": "line-clear-entry-delay",
+   "weight": 1,
+   "why": "short pause before the next piece after a lock or clear"
+  },
+  {
+   "id": "pause-menu",
+   "weight": 1,
+   "why": "pause the run"
+  }
+ ],
+ "level": {
+  "level_structure": "single_endless_run",
+  "difficulty_curve": "speed_by_lines",
+  "layout": "one_fixed_screen_well",
+  "theme": "clean neon-lit space backdrop behind a single glowing well; block look changes per level band",
+  "layout_notes": "10 wide x 20 tall well with 2 hidden rows above, hold box left, next queue right, score/high/level/lines under hold; level up every 10 lines"
+ },
+ "screens": {
+  "menu": {
+   "elements": [
+    "title",
+    "play_button"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n                                                                                                \n                        +----------------------------------------------+                        \n                        |                                              |                        \n                        |                                              |                        \n                        |                                              |                        \n                        |                 T E T R I S                  |                        \n                        |                                              |                        \n                        |                                              |                        \n                        |                                              |                        \n                        +----------------------------------------------+                        \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                      +------------------+                                      \n                                      |                  |                                      \n                                      |       PLAY       |                                      \n                                      |                  |                                      \n                                      +------------------+                                      \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Copy this 96x27 layout exactly as a PS1-style title screen: a wide title box with the word TETRIS in large bevelled block letters, and one PLAY button below it. Nothing else on screen, plain dark backdrop."
+  },
+  "hud": {
+   "elements": [
+    "well_box",
+    "hold_box",
+    "next_box",
+    "score",
+    "high_score",
+    "level",
+    "lines"
+   ],
+   "empty_boxes": [
+    "well_box",
+    "hold_box",
+    "next_box"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n                     +-HOLD-----+    +-WELL---------------+    +-NEXT-----+                     \n                     |          |    |                    |    |          |                     \n                     |          |    |                    |    |          |                     \n                     |          |    |                    |    |          |                     \n                     |          |    |                    |    |          |                     \n                     +----------+    |                    |    |          |                     \n                                     |                    |    |          |                     \n                     +----------+    |                    |    |          |                     \n                     |  SCORE   |    |                    |    |          |                     \n                     | 0000000  |    |                    |    |          |                     \n                     +----------+    |                    |    |          |                     \n                     +----------+    |                    |    +----------+                     \n                     |   HIGH   |    |                    |                                     \n                     | 0000000  |    |                    |                                     \n                     +----------+    |                    |                                     \n                     +----------+    |                    |                                     \n                     |  LEVEL   |    |                    |                                     \n                     |    01    |    |                    |                                     \n                     +----------+    |                    |                                     \n                     +----------+    |                    |                                     \n                     |  LINES   |    |                    |                                     \n                     |   000    |    +--------------------+                                     \n                     +----------+                                                               \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Copy this 96x27 layout exactly as a PS1-style puzzle HUD. The WELL box is twice as tall as it is wide (10x20 cells) and stays completely empty; the HOLD and NEXT boxes stay empty too, the engine draws pieces into all three. Box names sit in the top border. SCORE, HIGH, LEVEL and LINES boxes show their label and number. Keep every box at its exact position and size."
+  },
+  "game_over": {
+   "elements": [
+    "final_score",
+    "high_score",
+    "play_again_button"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n                              +----------------------------------+                              \n                              |                                  |                              \n                              |            GAME OVER             |                              \n                              |                                  |                              \n                              +----------------------------------+                              \n                                                                                                \n                              +---------------+  +---------------+                              \n                              |     FINAL     |  |     HIGH      |                              \n                              |    0000000    |  |    0000000    |                              \n                              |               |  |               |                              \n                              +---------------+  +---------------+                              \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                    +----------------------+                                    \n                                    |                      |                                    \n                                    |      PLAY AGAIN      |                                    \n                                    |                      |                                    \n                                    +----------------------+                                    \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Copy this 96x27 layout exactly as a PS1-style results screen: GAME OVER banner, FINAL score and HIGH score boxes side by side, one PLAY AGAIN button below. Nothing else."
+  }
+ },
+ "assets": {
+  "models": [
+   {
+    "kind": "cube",
+    "name": "mino_block",
+    "prompt": "one low-poly PS1-style bevelled cube, 1 x 1 x 1 unit, 26 faces with a small chamfer on every edge so light catches the bevels, UVs so each face takes one full 64x64 texture, reused for every cell of every piece, the ghost and the stack"
+   }
+  ],
+  "sheet_rule": "The piece sheet is the base colour of each cube; the current level band sheet is a greyscale overlay multiplied on top, so 7 piece sheets x 5 band sheets give every look without one sheet per combination. The ghost uses its own sheet; line flashes and danger tint are colour only.",
+  "texture_sheets": [
+   {
+    "id": "mino_I",
+    "for": "piece:I",
+    "description": "64x64 px seamless tiling texture for one cube face of the I tetromino: saturated cyan base, smooth glossy face with a faint inner square inset, bright bevelled highlight on the top and left edges and a darker bevel shade on the bottom and right edges, PS1-style low-res pixels, tiles edge to edge."
+   },
+   {
+    "id": "mino_O",
+    "for": "piece:O",
+    "description": "64x64 px seamless tiling texture for one cube face of the O tetromino: saturated yellow base, smooth glossy face with a faint inner square inset, bright bevelled highlight on the top and left edges and a darker bevel shade on the bottom and right edges, PS1-style low-res pixels, tiles edge to edge."
+   },
+   {
+    "id": "mino_T",
+    "for": "piece:T",
+    "description": "64x64 px seamless tiling texture for one cube face of the T tetromino: saturated purple base, smooth glossy face with a faint inner square inset, bright bevelled highlight on the top and left edges and a darker bevel shade on the bottom and right edges, PS1-style low-res pixels, tiles edge to edge."
+   },
+   {
+    "id": "mino_S",
+    "for": "piece:S",
+    "description": "64x64 px seamless tiling texture for one cube face of the S tetromino: saturated green base, smooth glossy face with a faint inner square inset, bright bevelled highlight on the top and left edges and a darker bevel shade on the bottom and right edges, PS1-style low-res pixels, tiles edge to edge."
+   },
+   {
+    "id": "mino_Z",
+    "for": "piece:Z",
+    "description": "64x64 px seamless tiling texture for one cube face of the Z tetromino: saturated red base, smooth glossy face with a faint inner square inset, bright bevelled highlight on the top and left edges and a darker bevel shade on the bottom and right edges, PS1-style low-res pixels, tiles edge to edge."
+   },
+   {
+    "id": "mino_J",
+    "for": "piece:J",
+    "description": "64x64 px seamless tiling texture for one cube face of the J tetromino: saturated blue base, smooth glossy face with a faint inner square inset, bright bevelled highlight on the top and left edges and a darker bevel shade on the bottom and right edges, PS1-style low-res pixels, tiles edge to edge."
+   },
+   {
+    "id": "mino_L",
+    "for": "piece:L",
+    "description": "64x64 px seamless tiling texture for one cube face of the L tetromino: saturated orange base, smooth glossy face with a faint inner square inset, bright bevelled highlight on the top and left edges and a darker bevel shade on the bottom and right edges, PS1-style low-res pixels, tiles edge to edge."
+   },
+   {
+    "id": "ghost_outline",
+    "for": "ghost",
+    "description": "64x64 px seamless tiling texture for the landing ghost cube: fully transparent centre with a thin 3 px light grey semi-transparent border line and soft inner glow along the edges, no fill colour, no bevel shading, tiles edge to edge on every face."
+   },
+   {
+    "id": "band_1",
+    "for": "level:1",
+    "description": "64x64 px seamless tiling greyscale overlay for every block cube during levels 1-3: smooth polished plastic with a soft vertical sheen, mid-grey base so it multiplies over the piece colour, light bevel on top and left edges and dark bevel on bottom and right, PS1 low-res dithered pixels, tiles edge to edge."
+   },
+   {
+    "id": "band_2",
+    "for": "level:2",
+    "description": "64x64 px seamless tiling greyscale overlay for every block cube during levels 4-6: brushed metal with fine horizontal grain lines, mid-grey base so it multiplies over the piece colour, light bevel on top and left edges and dark bevel on bottom and right, PS1 low-res dithered pixels, tiles edge to edge."
+   },
+   {
+    "id": "band_3",
+    "for": "level:3",
+    "description": "64x64 px seamless tiling greyscale overlay for every block cube during levels 7-9: faceted crystal with small diagonal sparkle facets, mid-grey base so it multiplies over the piece colour, light bevel on top and left edges and dark bevel on bottom and right, PS1 low-res dithered pixels, tiles edge to edge."
+   },
+   {
+    "id": "band_4",
+    "for": "level:4",
+    "description": "64x64 px seamless tiling greyscale overlay for every block cube during levels 10-12: circuit board traces and tiny solder dots, mid-grey base so it multiplies over the piece colour, light bevel on top and left edges and dark bevel on bottom and right, PS1 low-res dithered pixels, tiles edge to edge."
+   },
+   {
+    "id": "band_5",
+    "for": "level:5",
+    "description": "64x64 px seamless tiling greyscale overlay for every block cube during levels 13-15+: molten glass with swirling bright streaks, mid-grey base so it multiplies over the piece colour, light bevel on top and left edges and dark bevel on bottom and right, PS1 low-res dithered pixels, tiles edge to edge."
+   }
+  ]
+ },
+ "sound": {
+  "style": "chiptune_8bit",
+  "cues": [
+   {
+    "id": "bgm_main",
+    "kind": "music",
+    "weight": 3,
+    "loop": true,
+    "seconds": 64,
+    "plays_when": "during play",
+    "prompt": "8-bit chiptune, two pulse-wave lead and harmony over a triangle-wave bass and noise-channel hi-hats, 150 BPM, bright driving minor-key folk-dance feel, original melody, seamless loop"
+   },
+   {
+    "id": "bgm_danger",
+    "kind": "music",
+    "weight": 2,
+    "loop": true,
+    "seconds": 32,
+    "plays_when": "while the stack is near the top",
+    "prompt": "8-bit chiptune, same instruments as the main theme but 180 BPM, tense repeating pulse arpeggio climbing in semitones, urgent noise-channel snare, seamless loop"
+   },
+   {
+    "id": "bgm_menu",
+    "kind": "music",
+    "weight": 2,
+    "loop": true,
+    "seconds": 32,
+    "plays_when": "on the title menu",
+    "prompt": "8-bit chiptune, calm 110 BPM pulse-wave melody with soft triangle bass, light and inviting, original tune, seamless loop"
+   },
+   {
+    "id": "jingle_game_over",
+    "kind": "jingle",
+    "weight": 2,
+    "loop": false,
+    "seconds": 3,
+    "plays_when": "after top out on the results screen",
+    "prompt": "8-bit chiptune, slow descending pulse-wave phrase of five notes over a falling triangle bass, sad and final, 3 s, no loop"
+   },
+   {
+    "id": "new_high_score",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "seconds": 1.5,
+    "plays_when": "results screen when the best score is beaten",
+    "prompt": "8-bit chiptune, quick rising pulse-wave fanfare arpeggio ending on a held high note, 1.5 s, brighter than the game-over jingle"
+   },
+   {
+    "id": "menu_move",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "seconds": 0.06,
+    "plays_when": "cursor moves in a menu",
+    "prompt": "8-bit chiptune, single very short square-wave blip, mid pitch, 0.06 s"
+   },
+   {
+    "id": "menu_select",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "seconds": 0.25,
+    "plays_when": "PLAY or PLAY AGAIN pressed",
+    "prompt": "8-bit chiptune, two-note rising square-wave confirm chirp, 0.25 s, fuller than the menu move blip"
+   },
+   {
+    "id": "ready_go",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "seconds": 1.2,
+    "plays_when": "run start before the first piece",
+    "prompt": "8-bit chiptune, two pulse beeps then a higher longer beep, 1.2 s"
+   },
+   {
+    "id": "pause",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "seconds": 0.3,
+    "plays_when": "pause pressed",
+    "prompt": "8-bit chiptune, short two-note falling square-wave tone, 0.3 s, music stops"
+   },
+   {
+    "id": "resume",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "seconds": 0.3,
+    "plays_when": "unpause",
+    "prompt": "8-bit chiptune, short two-note rising square-wave tone, 0.3 s, mirror of pause"
+   },
+   {
+    "id": "piece_move",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "seconds": 0.04,
+    "plays_when": "piece slides one column",
+    "prompt": "8-bit chiptune, tiny dry square-wave tick, low-mid pitch, 0.04 s, quieter than rotate"
+   },
+   {
+    "id": "piece_rotate",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "seconds": 0.08,
+    "plays_when": "piece turns",
+    "prompt": "8-bit chiptune, short pulse-wave chirp sliding up a few semitones, 0.08 s, brighter than the move tick"
+   },
+   {
+    "id": "rotate_blocked",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "seconds": 0.06,
+    "plays_when": "a turn is refused",
+    "prompt": "8-bit chiptune, short low dull square-wave buzz, 0.06 s, flat pitch"
+   },
+   {
+    "id": "soft_drop",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "seconds": 0.05,
+    "plays_when": "each row of soft drop",
+    "prompt": "8-bit chiptune, soft noise-channel tap, low, 0.05 s, repeats quickly while held"
+   },
+   {
+    "id": "hard_drop",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "seconds": 0.2,
+    "plays_when": "hard drop slams the piece",
+    "prompt": "8-bit chiptune, fast downward pulse-wave sweep into a punchy noise-channel thud, 0.2 s, heavier than the lock click"
+   },
+   {
+    "id": "piece_lock",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "seconds": 0.08,
+    "plays_when": "piece locks in place",
+    "prompt": "8-bit chiptune, short noise-channel click with a low triangle knock, 0.08 s"
+   },
+   {
+    "id": "hold_swap",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "seconds": 0.15,
+    "plays_when": "hold used",
+    "prompt": "8-bit chiptune, quick two-note pulse-wave swap blip, up then down, 0.15 s"
+   },
+   {
+    "id": "line_clear",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "seconds": 0.4,
+    "plays_when": "1 to 3 rows clear",
+    "prompt": "8-bit chiptune, pulse-wave arpeggio upward plus noise-channel sweep, 0.4 s; doubles and triples add one and two higher notes so bigger clears sound bigger"
+   },
+   {
+    "id": "line_clear_4",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "seconds": 0.9,
+    "plays_when": "four rows clear at once",
+    "prompt": "8-bit chiptune, big bright two-pulse fanfare arpeggio over a triangle bass leap and long noise shimmer, 0.9 s, clearly the biggest clear sound"
+   },
+   {
+    "id": "tspin_clear",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "seconds": 0.6,
+    "plays_when": "T-spin scored",
+    "prompt": "8-bit chiptune, spinning pulse-wave warble that rises in a fast vibrato then a sharp chime, 0.6 s, distinct from plain clears"
+   },
+   {
+    "id": "back_to_back",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "seconds": 0.5,
+    "plays_when": "back-to-back bonus applies",
+    "prompt": "8-bit chiptune, two quick echoing high pulse chimes layered over the clear, 0.5 s"
+   },
+   {
+    "id": "combo_tick",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "seconds": 0.15,
+    "plays_when": "each combo step",
+    "prompt": "8-bit chiptune, short pulse-wave ping that rises one semitone per combo step, 0.15 s"
+   },
+   {
+    "id": "perfect_clear",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "seconds": 1.5,
+    "plays_when": "whole well emptied",
+    "prompt": "8-bit chiptune, sparkling pulse-wave glissando up two octaves with triangle bass and noise shimmer, 1.5 s, the most celebratory cue"
+   },
+   {
+    "id": "level_up",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "seconds": 0.8,
+    "plays_when": "level rises",
+    "prompt": "8-bit chiptune, rising four-note pulse-wave arpeggio ending on a bright held note, 0.8 s"
+   },
+   {
+    "id": "danger_warning",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "seconds": 0.5,
+    "plays_when": "stack enters the top rows",
+    "prompt": "8-bit chiptune, two-tone alternating square-wave alarm, high-low, 0.5 s, repeats while in danger"
+   },
+   {
+    "id": "top_out",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "seconds": 1.0,
+    "plays_when": "stack tops out",
+    "prompt": "8-bit chiptune, long falling pulse-wave pitch dive into a crunchy noise-channel burst, 1.0 s"
+   }
+  ]
+ },
+ "fun": [
+  {
+   "tag": "rising_speed_tension",
+   "weight": 3,
+   "rule": "D06",
+   "how": "gravity climbs every 10 lines until pieces fall in a blink"
+  },
+  {
+   "tag": "risk_reward_choice",
+   "weight": 3,
+   "rule": "B01",
+   "how": "leave a well open and stack high waiting for the I piece for a tetris or set up a T-spin slot, risking a top out"
+  },
+  {
+   "tag": "score_chasing",
+   "weight": 3,
+   "rule": "C23",
+   "how": "points times level and a best score shown on the HUD and results"
+  },
+  {
+   "tag": "planning_ahead_info",
+   "weight": 3,
+   "rule": "C03",
+   "how": "next queue and hold let the player plan several pieces ahead"
+  },
+  {
+   "tag": "flow_state_loop",
+   "weight": 3,
+   "rule": "B11",
+   "how": "move, turn, drop, clear repeats in a tight rhythm"
+  },
+  {
+   "tag": "near_failure_comeback",
+   "weight": 2,
+   "rule": "B02",
+   "how": "a stack near the top can be dug back down with good clears; danger music marks the squeeze"
+  },
+  {
+   "tag": "big_moment_payoff",
+   "weight": 2,
+   "rule": "D01",
+   "how": "tetris, T-spin and perfect clear get flashes, announcements and big sounds"
+  },
+  {
+   "tag": "rescue_tool",
+   "weight": 2,
+   "rule": "B06",
+   "how": "hold saves a bad piece; hard drop and kicks rescue tight spots"
+  },
+  {
+   "tag": "quick_retry",
+   "weight": 2,
+   "rule": "B14",
+   "how": "PLAY AGAIN starts a new run at once"
+  },
+  {
+   "tag": "mastery_skill_ceiling",
+   "weight": 2,
+   "rule": "B27",
+   "how": "T-spins, back-to-back and combos reward skilled stacking"
+  },
+  {
+   "tag": "instant_feedback_juice",
+   "weight": 1,
+   "rule": "H01",
+   "how": "each move, lock and clear has an immediate sound and flash"
+  }
+ ],
+ "missing": [
+  "next-piece-preview shows up to three pieces; modern guideline shows five or six",
+  "line-clear-entry-delay is one fixed delay, not longer by lock height",
+  "pause-menu is the walking-sim pause (controls, options, save); tetris needs only RESUME",
+  "no on-screen announcement text mechanic for TETRIS / T-SPIN / BACK-TO-BACK / COMBO callouts"
+ ]
+}

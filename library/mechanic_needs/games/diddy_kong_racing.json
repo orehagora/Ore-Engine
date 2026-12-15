@@ -1,0 +1,1520 @@
+{
+ "key": "diddy_kong_racing",
+ "world": "other: hub island plus closed race tracks",
+ "camera": [
+  "third person follow"
+ ],
+ "unit": "world",
+ "atoms": [
+  {
+   "id": "chase-camera",
+   "group": "camera",
+   "what": "The camera follows behind the vehicle, swinging with its turns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "view behind vehicle",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "chase-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rear-view-camera",
+   "group": "camera",
+   "what": "A held button shows the view behind the vehicle.",
+   "input": "hold button",
+   "numbers": {},
+   "feedback": "rear view",
+   "needs": [
+    "chase-camera"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "driving",
+   "group": "vehicles",
+   "what": "The player drives a land vehicle with throttle, brake and steering.",
+   "input": "drive keys",
+   "numbers": {},
+   "feedback": "vehicle moves",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "driving",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arcade-handling",
+   "group": "vehicles",
+   "what": "Vehicles grip and turn sharply with simple, forgiving physics.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "arcade-handling",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "accelerate-brake-reverse",
+   "group": "vehicles",
+   "what": "Separate inputs speed up, brake and reverse.",
+   "input": "throttle, brake",
+   "numbers": {},
+   "feedback": "engine pitch",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "drifting",
+   "group": "vehicles",
+   "what": "Holding a button while turning slides the vehicle round corners.",
+   "input": "hold drift and steer",
+   "numbers": {},
+   "feedback": "tyre smoke",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "drifting",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hop-button",
+   "group": "vehicles",
+   "what": "A button makes the vehicle hop slightly, used to start slides.",
+   "input": "hop",
+   "numbers": {},
+   "feedback": "small jump",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "wall-bump-slow",
+   "group": "vehicles",
+   "what": "Hitting a wall slows the vehicle sharply.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bump sound",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "offroad-slow",
+   "group": "vehicles",
+   "what": "Driving off the road slows cars; hover vehicles ignore water.",
+   "input": "",
+   "numbers": {},
+   "feedback": "slow, dust",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hovercraft-water-land",
+   "group": "vehicles",
+   "what": "A hover vehicle floats over water and land with loose steering and wide slides.",
+   "input": "drive",
+   "numbers": {},
+   "feedback": "hover spray",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "hover-craft-ride",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "planes",
+   "group": "vehicles",
+   "what": "The player flies an aircraft.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "plane",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "planes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "plane-pitch-roll",
+   "group": "vehicles",
+   "what": "A plane flies with pitch and roll controls inside course limits.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "plane banks",
+   "needs": [
+    "planes"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "planes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "plane-altitude-cap-stall",
+   "group": "vehicles",
+   "what": "Flying above a height cap makes the plane stall and drop.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stall warning",
+   "needs": [
+    "plane-pitch-roll"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "vehicle-type-per-track",
+   "group": "vehicles",
+   "what": "Each track fixes which vehicle type is used; free modes may allow a choice.",
+   "input": "",
+   "numbers": {},
+   "feedback": "vehicle shown on track card",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-select",
+   "group": "meta",
+   "what": "A screen to choose which character to play.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "character roster",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "character-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "racer-stats-accel-turn-speed",
+   "group": "vehicles",
+   "what": "Each racer has acceleration, turning and top speed ratings and a weight class.",
+   "input": "",
+   "numbers": {
+    "scale": "out of 5"
+   },
+   "feedback": "stat bars on select",
+   "needs": [
+    "character-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weight-class-bump",
+   "group": "vehicles",
+   "what": "Heavier racers push lighter ones aside in collisions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bump",
+   "needs": [
+    "racer-stats-accel-turn-speed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pickups",
+   "group": "pickups",
+   "what": "Items picked up by touching them.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "pickup sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pickups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "banana-speed-collect",
+   "group": "pickups",
+   "what": "Collecting up to a cap of bananas raises top speed; being hit loses some.",
+   "input": "drive through",
+   "numbers": {
+    "cap": "10",
+    "lost_per_hit": "2"
+   },
+   "feedback": "banana count",
+   "needs": [
+    "pickups"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-lose-collectibles",
+   "group": "damage",
+   "what": "Taking a hit makes the racer lose some speed collectibles.",
+   "input": "",
+   "numbers": {},
+   "feedback": "items scatter",
+   "needs": [
+    "banana-speed-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spin-out-on-hit",
+   "group": "damage",
+   "what": "A hit spins the vehicle and stops it briefly.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spin animation",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "boost",
+   "group": "vehicles",
+   "what": "A short burst of extra speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "speed lines, flame",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "boost",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boost-pad-zipper",
+   "group": "level-pieces",
+   "what": "A pad on the track gives a burst of speed when driven over.",
+   "input": "drive over pad",
+   "numbers": {},
+   "feedback": "speed lines",
+   "needs": [
+    "boost"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "boost",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "zipper-timing-bonus",
+   "group": "vehicles",
+   "what": "Releasing throttle just before a boost pad gives a bigger boost.",
+   "input": "release throttle on time",
+   "numbers": {},
+   "feedback": "bigger flame",
+   "needs": [
+    "boost-pad-zipper"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "start-grid-countdown",
+   "group": "match-rules",
+   "what": "Racers line up on a grid and a countdown starts the race.",
+   "input": "",
+   "numbers": {},
+   "feedback": "3-2-1-go",
+   "needs": [
+    "racing-laps"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "start-boost-timed-throttle",
+   "group": "vehicles",
+   "what": "Pressing throttle at the right moment of the countdown gives a boost start.",
+   "input": "throttle on cue",
+   "numbers": {},
+   "feedback": "boost flame",
+   "needs": [
+    "start-grid-countdown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "fall-respawn",
+   "group": "hazards",
+   "what": "Falling off the track puts the racer back at the last checkpoint after a short delay.",
+   "input": "",
+   "numbers": {},
+   "feedback": "respawn fade",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "fall-respawn",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "kart-items",
+   "group": "weapons",
+   "what": "Item boxes on the track give a random weapon or tool to use on rivals.",
+   "input": "drive through box, fire",
+   "numbers": {},
+   "feedback": "item icon",
+   "needs": [
+    "pickups"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "kart-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-one-held",
+   "group": "weapons",
+   "what": "Only one item is held at a time; it is fired forward or dropped behind.",
+   "input": "fire or hold back",
+   "numbers": {},
+   "feedback": "item slot",
+   "needs": [
+    "kart-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "item-colour-upgrade-stack",
+   "group": "weapons",
+   "what": "Taking the same item colour again upgrades the held item up to level 3; a different colour replaces it.",
+   "input": "collect same colour",
+   "numbers": {
+    "levels": "3",
+    "colours": "5"
+   },
+   "feedback": "item level pips",
+   "needs": [
+    "kart-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-missile-forward",
+   "group": "weapons",
+   "what": "A missile fires straight ahead; upgraded versions home or fire a volley.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "rocket",
+   "needs": [
+    "kart-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-homing-missile",
+   "group": "weapons",
+   "what": "A missile locks onto the racer ahead.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "homing trail",
+   "needs": [
+    "item-missile-forward"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-boost-self",
+   "group": "weapons",
+   "what": "An item gives the user a speed boost of a size by level.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "boost flame",
+   "needs": [
+    "kart-items",
+    "boost"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-shield-timed",
+   "group": "weapons",
+   "what": "An item shields the user from hits for a time by level.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "bubble",
+   "needs": [
+    "kart-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-drop-hazard-behind",
+   "group": "weapons",
+   "what": "An item drops a slick, mine or trap bubble behind for rivals to hit.",
+   "input": "drop",
+   "numbers": {},
+   "feedback": "hazard on road",
+   "needs": [
+    "kart-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-magnet-pull",
+   "group": "weapons",
+   "what": "An item pulls the user toward the racer ahead, the top level dragging rivals back.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "magnet beam",
+   "needs": [
+    "kart-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-box-respawn",
+   "group": "level-pieces",
+   "what": "Item boxes reappear a short time after being taken.",
+   "input": "",
+   "numbers": {},
+   "feedback": "box reappears",
+   "needs": [
+    "kart-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "racing-laps",
+   "group": "match-rules",
+   "what": "Races run a set number of laps of a closed track.",
+   "input": "",
+   "numbers": {
+    "laps": "3 (memory)"
+   },
+   "feedback": "lap counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "racing-laps",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "race-track",
+   "group": "level-pieces",
+   "what": "A closed course with checkpoints, start grid and finish line.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "race-track",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "race-checkpoints-order",
+   "group": "match-rules",
+   "what": "Hidden checkpoints must be passed in order for a lap to count.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wrong way sign",
+   "needs": [
+    "racing-laps"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "race-position-place",
+   "group": "ui-hud",
+   "what": "The racer's current place among all racers is shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "place number",
+   "needs": [
+    "racing-laps"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "race-ai",
+   "group": "allies",
+   "what": "AI racers follow a racing line by their stats, take items and fire them by simple rules.",
+   "input": "",
+   "numbers": {
+    "racers": "8 (memory)"
+   },
+   "feedback": "rivals race",
+   "needs": [
+    "racing-laps"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "race-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "race-ai-rubber-band",
+   "group": "allies",
+   "what": "AI racers speed up when behind and ease off when far ahead to keep the pack close.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pack stays close",
+   "needs": [
+    "race-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "race-ai-item-rules",
+   "group": "allies",
+   "what": "AI racers fire forward weapons when someone is ahead and shield when a missile comes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rival item use",
+   "needs": [
+    "race-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "race-ai-difficulty-tier",
+   "group": "allies",
+   "what": "Harder events use faster AI racers with sharper item use.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-lap-place-items",
+   "group": "ui-hud",
+   "what": "The race HUD shows place, lap, speed collectible count, held item and coins.",
+   "input": "",
+   "numbers": {},
+   "feedback": "HUD",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "minimap-track",
+   "group": "ui-hud",
+   "what": "A small track map shows racer positions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dots on map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "minimap",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "race-results-screen",
+   "group": "ui-menus",
+   "what": "After a race the finishing order and times are shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "results table",
+   "needs": [
+    "racing-laps"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hub-world",
+   "group": "world",
+   "what": "A safe social space joins the playable areas and holds vendors.",
+   "input": "walk",
+   "numbers": {},
+   "feedback": "hub",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hub-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hub-world-drive",
+   "group": "world",
+   "what": "A hub map is driven around to reach doors to worlds and tracks.",
+   "input": "drive",
+   "numbers": {},
+   "feedback": "hub island",
+   "needs": [
+    "hub-world"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hub-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "collect-gate-count",
+   "group": "progression",
+   "what": "Doors open only when a total of a collected thing reaches a number.",
+   "input": "collect",
+   "numbers": {
+    "world_gates": "1, 2, 10, 16",
+    "track_gates": "up to 42"
+   },
+   "feedback": "count on door",
+   "needs": [
+    "goal-gates"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "goal-gates",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "goal-gates",
+   "group": "progression",
+   "what": "A door or route stays shut until a goal or count is reached.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lock with requirement",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "goal-gates",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "win-race-earn-token",
+   "group": "progression",
+   "what": "Winning a race earns a token that counts toward gates.",
+   "input": "finish first",
+   "numbers": {
+    "tokens": "47"
+   },
+   "feedback": "token animation",
+   "needs": [
+    "collect-gate-count"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "coin-challenge-repeat",
+   "group": "quests",
+   "what": "A repeat race requires collecting all set coins on the track and winning for a second token.",
+   "input": "collect coins and win",
+   "numbers": {
+    "coins": "8 per track"
+   },
+   "feedback": "coin counter",
+   "needs": [
+    "win-race-earn-token"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "collectibles",
+   "group": "pickups",
+   "what": "Optional items hidden in levels are counted toward a total.",
+   "input": "pick up",
+   "numbers": {},
+   "feedback": "counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-race",
+   "group": "bosses",
+   "what": "A boss is beaten by outracing it on a special track; a second harder race adds hazards.",
+   "input": "race",
+   "numbers": {
+    "bosses": "6"
+   },
+   "feedback": "boss on track",
+   "needs": [
+    "racing-laps"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-race-hazards-thrown",
+   "group": "bosses",
+   "what": "A racing boss drops or throws hazards (rocks, mines, ash) behind or ahead.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hazards on track",
+   "needs": [
+    "boss-race"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bosses",
+   "group": "bosses",
+   "what": "A large enemy with much health ends a section.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazards",
+   "group": "hazards",
+   "what": "Dangerous level spots harm the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hazards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-rolling-boulder",
+   "group": "hazards",
+   "what": "Boulders roll along a path on a timer and flatten whoever they hit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rumble",
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-falling-pillar",
+   "group": "hazards",
+   "what": "Pillars or objects fall from above onto the track.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shadow, crash",
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "roadside-creature-obstacle",
+   "group": "hazards",
+   "what": "Creatures on or beside the track slow a racer on contact.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bump",
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "trophy-cup-series",
+   "group": "match-rules",
+   "what": "Several races in a row award points by place, giving gold, silver or bronze.",
+   "input": "enter cup",
+   "numbers": {
+    "races": "4"
+   },
+   "feedback": "points table",
+   "needs": [
+    "racing-laps"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "tournament-bracket",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "points-by-place",
+   "group": "scoring",
+   "what": "Each finishing place gives a set number of points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "points table",
+   "needs": [
+    "trophy-cup-series"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "keys-and-doors",
+   "group": "level-pieces",
+   "what": "A locked door opens only with its matching key.",
+   "input": "use with key",
+   "numbers": {},
+   "feedback": "unlock sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "keys-and-doors",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "key-hidden-on-track",
+   "group": "pickups",
+   "what": "A hidden key on a track opens a world's challenge level.",
+   "input": "find and drive through",
+   "numbers": {
+    "keys": "4"
+   },
+   "feedback": "key collected",
+   "needs": [
+    "keys-and-doors"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "challenge-level-battle",
+   "group": "match-rules",
+   "what": "Arena events: collect eggs to a nest, last one standing with speed items as health, or bank items in a chest.",
+   "input": "enter challenge",
+   "numbers": {
+    "levels": "4"
+   },
+   "feedback": "rule card",
+   "needs": [
+    "local-multiplayer"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pieces-collect-unlock-final",
+   "group": "progression",
+   "what": "Collecting all pieces of a set opens the final event.",
+   "input": "collect pieces",
+   "numbers": {
+    "pieces": "4 per amulet",
+    "amulets": "2"
+   },
+   "feedback": "set display",
+   "needs": [
+    "collect-gate-count"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-challenge-guide",
+   "group": "quests",
+   "what": "A hub helper sets short vehicle tasks that give a token the first time.",
+   "input": "talk to helper",
+   "numbers": {
+    "tasks": "3"
+   },
+   "feedback": "task text",
+   "needs": [
+    "hub-world-drive"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mirror-mode-second-quest",
+   "group": "progression",
+   "what": "After the ending a second pass uses mirrored tracks and harder collectible placements.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mirrored tracks",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "time-trial",
+   "group": "match-rules",
+   "what": "Solo laps against the clock with best times saved.",
+   "input": "choose time trial",
+   "numbers": {},
+   "feedback": "timer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-trial",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "replay-ghost",
+   "group": "match-rules",
+   "what": "A see-through copy of a past best run races alongside.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ghost vehicle",
+   "needs": [
+    "time-trial"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "replay-ghost",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-ghost-unlock",
+   "group": "progression",
+   "what": "Beating a set ghost time unlocks a hidden character.",
+   "input": "beat time",
+   "numbers": {},
+   "feedback": "unlock message",
+   "needs": [
+    "replay-ghost"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "unlockables",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "unlockables",
+   "group": "progression",
+   "what": "Characters, modes or items open after meeting conditions.",
+   "input": "",
+   "numbers": {
+    "unlockable_racers": "2 of 10"
+   },
+   "feedback": "unlock message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "unlockables",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "track-select",
+   "group": "ui-menus",
+   "what": "A menu to pick a track for free modes.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "track list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-select",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "local-multiplayer",
+   "group": "match-rules",
+   "what": "Several players share one game at once.",
+   "input": "",
+   "numbers": {
+    "players": "4"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "local-multiplayer",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "split-screen",
+   "group": "match-rules",
+   "what": "The screen splits so each local player has their own view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "split screen",
+   "needs": [
+    "local-multiplayer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "split-screen",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "battle-arena-deathmatch",
+   "group": "match-rules",
+   "what": "Racers fight in a closed arena with items until one is left.",
+   "input": "drive and fire",
+   "numbers": {
+    "modes": "4"
+   },
+   "feedback": "health count",
+   "needs": [
+    "kart-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cheat-codes",
+   "group": "meta",
+   "what": "Typed codes switch on hidden options.",
+   "input": "enter code",
+   "numbers": {
+    "codes": "24"
+   },
+   "feedback": "confirmation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cheat-codes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "Game state is written to disk and read back to continue later.",
+   "input": "menu or automatic",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A start screen with new game, continue, settings and quit.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A screen to change controls, sound volumes, video and other options.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "settings screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key pauses play and opens a menu to resume, change settings or quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "game frozen, menu shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound play and change with places and events.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cutscenes",
+   "group": "meta",
+   "what": "Non-interactive scripted scenes play between parts.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "cinematic",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "chase-camera",
+  "rear-view-camera",
+  "driving",
+  "arcade-handling",
+  "accelerate-brake-reverse",
+  "drifting",
+  "hop-button",
+  "wall-bump-slow",
+  "offroad-slow",
+  "vehicle-type-per-track",
+  "character-select",
+  "racer-stats-accel-turn-speed",
+  "weight-class-bump",
+  "pickups",
+  "banana-speed-collect",
+  "hit-lose-collectibles",
+  "spin-out-on-hit",
+  "boost",
+  "boost-pad-zipper",
+  "zipper-timing-bonus",
+  "start-grid-countdown",
+  "start-boost-timed-throttle",
+  "fall-respawn",
+  "kart-items",
+  "item-one-held",
+  "item-colour-upgrade-stack",
+  "item-missile-forward",
+  "item-homing-missile",
+  "item-boost-self",
+  "item-shield-timed",
+  "item-drop-hazard-behind",
+  "item-magnet-pull",
+  "item-box-respawn",
+  "racing-laps",
+  "race-track",
+  "race-checkpoints-order",
+  "race-position-place",
+  "race-ai",
+  "race-ai-rubber-band",
+  "race-ai-item-rules",
+  "race-ai-difficulty-tier",
+  "hud-lap-place-items",
+  "minimap-track",
+  "race-results-screen",
+  "hub-world",
+  "hub-world-drive",
+  "collect-gate-count",
+  "goal-gates",
+  "win-race-earn-token",
+  "coin-challenge-repeat",
+  "collectibles",
+  "boss-race",
+  "boss-race-hazards-thrown",
+  "bosses",
+  "hazards",
+  "hazard-rolling-boulder",
+  "roadside-creature-obstacle",
+  "keys-and-doors",
+  "vehicle-challenge-guide",
+  "time-trial",
+  "replay-ghost",
+  "staff-ghost-unlock",
+  "unlockables",
+  "track-select",
+  "local-multiplayer",
+  "split-screen",
+  "battle-arena-deathmatch",
+  "cheat-codes",
+  "save-load",
+  "title-menu",
+  "settings-menu",
+  "pause-menu",
+  "music-ambience",
+  "cutscenes"
+ ],
+ "not_sure": [
+  "Number of laps and racers per race (3 and 8 from memory)",
+  "Trophy race points per place",
+  "Plane altitude cap and stall rule",
+  "Exact drift behaviour on cars",
+  "Stats of the five cast racers not looked up",
+  "Balloon box respawn time"
+ ]
+}

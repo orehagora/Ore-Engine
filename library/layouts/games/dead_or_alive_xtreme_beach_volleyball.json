@@ -1,0 +1,190 @@
+{
+ "key": "dead_or_alive_xtreme_beach_volleyball",
+ "title": "the one resort island and its venues",
+ "archetype": "islands",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "water",
+   "label": "SEA",
+   "rect": [
+    0,
+    0,
+    80,
+    80
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HOME ISLAND",
+   "rect": [
+    -20,
+    12,
+    20,
+    22
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 2",
+   "rect": [
+    80,
+    16,
+    18,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 3",
+   "rect": [
+    16,
+    -20,
+    22,
+    20
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLAND 4",
+   "rect": [
+    12,
+    80,
+    22,
+    18
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    0,
+    25
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    80,
+    25
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    29,
+    0
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    25,
+    80
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    33,
+    29
+   ],
+   "floor": "f0",
+   "label": "BOAT"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    -9,
+    21
+   ],
+   "floor": "f0",
+   "label": "DOCK"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    33,
+    91
+   ],
+   "floor": "f0",
+   "label": "BEACH COURT"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "rival",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "rival",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "rival",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r2",
+  "r1",
+  "r5"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "boats",
+  "open-world"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

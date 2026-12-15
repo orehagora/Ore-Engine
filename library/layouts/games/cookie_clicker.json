@@ -1,0 +1,129 @@
+{
+ "key": "cookie_clicker",
+ "title": "the one screen of three columns",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "CLICK COLUMN",
+   "rect": [
+    0,
+    0,
+    10,
+    24
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "VIEW + MINIGAMES",
+   "rect": [
+    10,
+    0,
+    14,
+    24
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "shop",
+   "label": "STORE: 20 ROWS",
+   "rect": [
+    24,
+    0,
+    10,
+    24
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    10,
+    13
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    24,
+    13
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "pickup",
+   "at": [
+    17,
+    13
+   ],
+   "floor": "f0",
+   "label": "LUCKY BONUS"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    33,
+    17
+   ],
+   "floor": "f0",
+   "label": "UPGRADES"
+  },
+  {
+   "kind": "start",
+   "at": [
+    9,
+    21
+   ],
+   "floor": "f0",
+   "label": "THE BIG CLICK"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    27,
+    11
+   ],
+   "floor": "f0",
+   "label": "NEXT BUILDING"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "single-screen",
+  "score"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

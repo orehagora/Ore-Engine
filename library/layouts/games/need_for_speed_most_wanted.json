@@ -1,0 +1,256 @@
+{
+ "key": "need_for_speed_most_wanted",
+ "title": "first district of 3 (open city, ring highway, harbour yard)",
+ "archetype": "open_city",
+ "grid": 2,
+ "speed": 25,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "building",
+   "label": "START GARAGE",
+   "rect": [
+    0,
+    0,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "TWO-LANE STREETS",
+   "rect": [
+    14,
+    0,
+    40,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "track",
+   "label": "ALLEY SHORTCUT",
+   "rect": [
+    54,
+    0,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SAFE SPOT BLOCK",
+   "rect": [
+    50,
+    12,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "track",
+   "label": "RING HIGHWAY",
+   "rect": [
+    0,
+    12,
+    50,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HARBOUR YARD",
+   "rect": [
+    -30,
+    12,
+    30,
+    20
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "DISTRICT GATE",
+   "rect": [
+    -30,
+    32,
+    16,
+    8
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RIVAL POINT",
+   "rect": [
+    -14,
+    32,
+    20,
+    16
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    14,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    54,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    73,
+    12
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    50,
+    13
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    0,
+    13
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    -29,
+    32
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    -14,
+    33
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    55,
+    1
+   ],
+   "count": 1
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    51,
+    13
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    1,
+    13
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    -29,
+    13
+   ],
+   "count": 2
+  },
+  {
+   "kind": "key",
+   "at": [
+    -28,
+    14
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -13,
+    33
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "each district opens at a ladder point",
+  "race route is a path through the road net"
+ ],
+ "mechanics": []
+}

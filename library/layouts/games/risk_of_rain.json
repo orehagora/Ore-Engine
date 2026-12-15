@@ -1,0 +1,240 @@
+{
+ "key": "risk_of_rain",
+ "title": "Level 1: wide open cavern, vertical platform tiers, ropes, 10-25 chests, one teleporter; 5 more levels",
+ "archetype": "platform_tiers",
+ "grid": 2,
+ "speed": 5.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LOWER TIER",
+   "rect": [
+    0,
+    0,
+    24,
+    8
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MIDDLE TIER",
+   "rect": [
+    24,
+    0,
+    24,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "UPPER TIER",
+   "rect": [
+    48,
+    0,
+    24,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROPE SHAFT",
+   "rect": [
+    48,
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TELEPORTER TIER",
+   "rect": [
+    24,
+    8,
+    24,
+    8
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HIDDEN ALCOVE",
+   "rect": [
+    48,
+    -6,
+    6,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    48,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    55,
+    8
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    48,
+    9
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    49,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    11,
+    4
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    11,
+    4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    35,
+    4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    59,
+    4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "boss",
+   "at": [
+    35,
+    12
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    50,
+    -3
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "goal",
+   "at": [
+    37,
+    12
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r0",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [
+  [
+   "r2",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

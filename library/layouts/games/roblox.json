@@ -1,0 +1,264 @@
+{
+ "key": "roblox",
+ "title": "Style 1 obstacle course: start platform, stages in a line, checkpoint every 5-10 stages, finish; 4 more styles",
+ "archetype": "obstacle_course",
+ "grid": 2,
+ "speed": 3.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "START PLATFORM",
+   "rect": [
+    0,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "STAGE GAPS",
+   "rect": [
+    8,
+    0,
+    12,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "STAGE MOVING",
+   "rect": [
+    20,
+    0,
+    12,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "STAGE SPINNERS",
+   "rect": [
+    32,
+    0,
+    12,
+    6
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "STAGE LAVA",
+   "rect": [
+    44,
+    0,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "STAGE TILES",
+   "rect": [
+    44,
+    8,
+    12,
+    6
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "STAGE LADDERS",
+   "rect": [
+    32,
+    8,
+    12,
+    6
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FINISH PLATFORM",
+   "rect": [
+    22,
+    8,
+    10,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    8,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    32,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    44,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    55,
+    8
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    44,
+    9
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    32,
+    9
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    3,
+    4
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    13,
+    3
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    25,
+    3
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    37,
+    3
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    38,
+    3
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    49,
+    4
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    49,
+    11
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    37,
+    11
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    28,
+    12
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "optional": [],
+ "notes": []
+}

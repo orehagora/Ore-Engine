@@ -1,0 +1,248 @@
+{
+ "key": "jalopy",
+ "title": "first of 6 road regions (5 borders)",
+ "archetype": "road_chain",
+ "grid": 2,
+ "speed": 15,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "START TOWN",
+   "rect": [
+    0,
+    0,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "ROAD 1",
+   "rect": [
+    24,
+    0,
+    40,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FUEL STOP",
+   "rect": [
+    64,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "track",
+   "label": "ROAD 2",
+   "rect": [
+    80,
+    0,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "MOTEL",
+   "rect": [
+    106,
+    12,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "track",
+   "label": "ROAD 3",
+   "rect": [
+    66,
+    12,
+    40,
+    6
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "BORDER CROSSING",
+   "rect": [
+    54,
+    12,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "area",
+   "label": "NEXT REGION EDGE",
+   "rect": [
+    38,
+    12,
+    16,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    64,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    80,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    119,
+    12
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    106,
+    13
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    66,
+    13
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    54,
+    13
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    65,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    66,
+    2
+   ],
+   "count": 2
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    107,
+    13
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    39,
+    13
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r7",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "a day of driving ends at a motel",
+  "generated road with towns, fuel stations, motels"
+ ],
+ "mechanics": []
+}

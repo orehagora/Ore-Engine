@@ -1,0 +1,18 @@
+{
+	"_about": "Base local_multiplayer_split_screen (engine/game/seats.cpp): a walking sim record's \"seats\" object switches it on; its keys win over \"defaults\" here. count 2..4; view split | shared | hotseat; split stack | side (two seats; three or four: a 2 x 2 grid). spread m between seats at the start (along x); leash m a seat may go from the middle (shared) or from seat 0 (an endless world, whose chunks are made round seat 0); fit: the shared camera's extra distance per m of spread; far: each view's draw distance (m); turn: hotseat s per turn. Every seat but seat 0 is the auto-player (owner, 29 Nov 2026: no human two-player or co-op). achievements: added to a seats game's list (views: only for those views).",
+	"defaults": {
+		"count": 2,
+		"view": "split",
+		"split": "stack",
+		"spread": 1.5,
+		"leash": 30,
+		"fit": 1.2,
+		"far": 120,
+		"turn": 30,
+		"colours": ["#e04040", "#4080f0", "#40c040", "#e0c020"]
+	},
+	"achievements": [
+		{"id": "seat_goal", "name": "Couch Rival", "at": "/ev/seat_goal", "plan": "play the other seats to the goal"},
+		{"id": "seat_turns", "name": "Pass The Pad", "at": "/ev/turn", "n": 2, "plan": "take turns: each seat plays its turn", "views": ["hotseat"]}
+	]
+}

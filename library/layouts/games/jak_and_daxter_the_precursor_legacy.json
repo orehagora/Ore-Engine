@@ -1,0 +1,262 @@
+{
+ "key": "jak_and_daxter_the_precursor_legacy",
+ "title": "tutorial village + first open areas (about 16 areas)",
+ "archetype": "open_gated_world",
+ "grid": 2,
+ "speed": 6,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TUTORIAL VILLAGE",
+   "rect": [
+    0,
+    0,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "PATH",
+   "rect": [
+    30,
+    0,
+    24,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AREA CHOICE A",
+   "rect": [
+    54,
+    0,
+    50,
+    40
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AREA CHOICE B",
+   "rect": [
+    54,
+    40,
+    50,
+    40
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "CELL GATE 20",
+   "rect": [
+    42,
+    40,
+    12,
+    6
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS ARENA",
+   "rect": [
+    12,
+    40,
+    30,
+    40
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "GATED AREA",
+   "rect": [
+    12,
+    80,
+    50,
+    40
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    30,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    54,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    103,
+    40
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    54,
+    41
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    42,
+    41
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    13,
+    80
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "npc",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    3,
+    1
+   ],
+   "count": 4
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    55,
+    1
+   ],
+   "count": 7
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    55,
+    41
+   ],
+   "count": 7
+  },
+  {
+   "kind": "key",
+   "at": [
+    56,
+    42
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    13,
+    41
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    13,
+    81
+   ],
+   "count": 7
+  },
+  {
+   "kind": "goal",
+   "at": [
+    14,
+    82
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "notes": [
+  "cell thresholds 20, 36, 72, 90, 100 open stretches",
+  "each area about 7 cells, 7 flies, 50-150 orbs"
+ ],
+ "mechanics": []
+}

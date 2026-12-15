@@ -1,0 +1,127 @@
+{
+ "key": "galaga",
+ "title": "one stage screen (stages unlimited, rise to ~15 then plateau)",
+ "archetype": "arena_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "FORMATION",
+   "rect": [
+    0,
+    0,
+    30,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "PLAYER LANE",
+   "rect": [
+    0,
+    10,
+    30,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BONUS WAVE",
+   "rect": [
+    0,
+    16,
+    30,
+    4
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    29,
+    10
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    1,
+    16
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    11
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    1,
+    17
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 20
+    }
+   ]
+  },
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 16
+    }
+   ]
+  },
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "boss",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "notes": [
+  "5 rows, 40 enemies, entry waves of 8",
+  "stage lasts 30-60 s"
+ ],
+ "mechanics": []
+}

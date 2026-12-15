@@ -1,0 +1,208 @@
+{
+ "key": "rimworld",
+ "title": "One 120x120 cell temperate map: mountain with ore caves, river, lake, ruins, landing spot",
+ "archetype": "colony_map",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LANDING MEADOW",
+   "rect": [
+    0,
+    0,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "water",
+   "label": "RIVER",
+   "rect": [
+    24,
+    0,
+    12,
+    20
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MOUNTAIN ORE CAVES",
+   "rect": [
+    36,
+    0,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RUINS",
+   "rect": [
+    36,
+    20,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LAKE SHORE",
+   "rect": [
+    24,
+    20,
+    12,
+    20
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BUILD PLOT",
+   "rect": [
+    0,
+    20,
+    24,
+    20
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    36,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    59,
+    20
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    36,
+    21
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    24,
+    21
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    11,
+    10
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    11,
+    10
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    47,
+    10
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    47,
+    30
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "shop",
+   "at": [
+    11,
+    30
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    13,
+    30
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "optional": [],
+ "notes": []
+}

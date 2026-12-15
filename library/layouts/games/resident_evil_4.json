@@ -1,0 +1,239 @@
+{
+ "key": "resident_evil_4",
+ "title": "Chapter 1 open village: hub buildings, lock and key, merchant; 4 more chapters of 3-4 sub-chapters",
+ "archetype": "village",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "VILLAGE ROAD",
+   "rect": [
+    0,
+    0,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "VILLAGE SQUARE",
+   "rect": [
+    20,
+    0,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HUB HOUSE",
+   "rect": [
+    40,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BARN YARD",
+   "rect": [
+    50,
+    0,
+    16,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LOCKED CHURCH",
+   "rect": [
+    50,
+    14,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CELLAR",
+   "rect": [
+    40,
+    -6,
+    6,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    50,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    61,
+    14
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r2",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    41,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    9,
+    7
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    29,
+    7
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "key",
+   "at": [
+    44,
+    5
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    57,
+    7
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    55,
+    20
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    42,
+    -3
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "goal",
+   "at": [
+    57,
+    20
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r0",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [
+  [
+   "r2",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

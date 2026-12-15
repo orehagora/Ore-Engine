@@ -1,0 +1,81 @@
+{
+ "file": "engine/game/achievements.cpp",
+ "lines": 221,
+ "summary": "Achievements: a per-genre list from library/genres.json (or the record's own), extended by about twenty mechanics' list functions, earned when a JSON pointer into a stats view (world stats, event tally, Ui vars, economy, snap, factory, level) reaches n; told once a second, kept per prompt in user achievements.json; the first unearned one is the auto-players' goal.",
+ "atoms": [
+  {
+   "id": "achievements",
+   "what": "Once a second in play each unearned entry whose value at \"at\" (a number, or an object summed, or with \"distinct\" its key count) reaches \"n\" (default 1) is earned (one a second), marked bot or human, said on screen for 4 s and sent as an \"achievement\" event.",
+   "record_keys": ["achievements", "achievements[].id", "achievements[].name", "achievements[].text", "achievements[].at", "achievements[].n", "achievements[].distinct", "achievements[].plan", "genre"],
+   "data_files": ["library/genres.json (bases[].achievements)"],
+   "functions": ["Ach::list", "Ach::tick", "have"],
+   "hooks": {"build": "main.cpp:542 Ach::on (live worker only; null in sims and checks unless a check calls it); game.cpp:556 Ach::hear re-adds the listener per record", "step": "game.cpp:883 Ach::tick (top of Game::physics, every mode, before the pause and sandbox returns)", "draw": "Sandbox::tell or Game::hud/hud_t", "events": "listens to every Game::happened; emits happened(\"achievement\", name)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::ach", "Game::happened", "Game::hud/hud_t", "Game::ach_goal/ach_plan/ach_have", "Sandbox::stats", "Sandbox::tell", "Sandbox::life", "Arena::stats", "Game::cb (level)", "Game::discoveries", "Game::wins", "Game::gen (biomes)", "Ui::ach_view", "Snap::ach_view", "Factory::ach_view", "Econ::ach_view"],
+   "bot": "see achievement-goal-for-bot",
+   "checked_by": ["achievements.cpp achievement_checks: achievements: a set stat earns once ..., by the bot", "achievements.cpp achievement_checks: achievements: distinct counts different things seen", "battle_checks.cpp: battle: the auto-player wins ... and earns the battles_won goal", "effects_checks.cpp: effects: the auto-player ... earns Clean Blood"],
+   "hard_coded": ["check interval 1 s", "one told per second", "on-screen 4 s", "ACHIEVEMENT: prefix"]
+  },
+  {
+   "id": "achievement-event-tally",
+   "what": "Every Game::happened(event, what) is counted in a tally readable as /ev/<event>/<what>; the walking sim's starting biome is added to /ev/biome.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Ach::hear", "Ach::on"],
+   "hooks": {"events": "g.happened.add(\"achievements\", ...)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "yes", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::happened", "Game::gen.spec[\"biomes\"]", "Game::player.position"],
+   "bot": "none",
+   "checked_by": ["achievements.cpp achievement_checks: achievements: an event tally counts (/ev/use/coin)"],
+   "hard_coded": []
+  },
+  {
+   "id": "achievement-save-per-prompt",
+   "what": "Earned entries and the event tally are kept per record prompt (else title) in user_file(\"achievements.json\") and read back when the record changes; nothing is told again.",
+   "record_keys": ["prompt", "title"],
+   "data_files": ["user://achievements.json"],
+   "functions": ["save", "sync"],
+   "hooks": {"save": "own file, written each tick when dirty (not Game::save)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "yes", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": ["achievements.cpp achievement_checks: achievements: saved and read back"],
+   "hard_coded": []
+  },
+  {
+   "id": "achievement-goal-for-bot",
+   "what": "The first unearned entry is the goal: its name and progress go into Game::ach_goal/ach_plan/ach_have for the plan line, and Ach::aim returns its \"at\" pointer, which about thirty mechanics read to choose what the auto-player does.",
+   "record_keys": ["achievements[].plan"],
+   "data_files": [],
+   "functions": ["Ach::aim", "Ach::tick"],
+   "hooks": {"plan": "game.cpp:1785 ach_goal leads the plan line", "bot": "Ach::aim read in build, clock, combat, economy, factory, guns, life, loot, melee, pack, physics, platformer, roads, run, sandbox_bot, sections, snap, stance, swim, talk, traverse, ui_kit, vehicle, versus, charbuild, game.cpp:771"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "yes", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::ach_goal", "Game::ach_plan", "Game::ach_have"],
+   "bot": "the auto-players aim at the goal entry",
+   "checked_by": ["achievements.cpp achievement_checks: ... the goal moves on to \"Goal: Two Coins 0/2\""],
+   "hard_coded": []
+  },
+  {
+   "id": "achievement-list-per-mechanic",
+   "what": "Without a record list, the genre's base list is extended by each present mechanic's own entries (shot, sport, board, platformer, seats, loot, run, stealth, adventure, stalker, squad, scroll, cams, life, roads, versus, build, standin, sections, traverse); a record list replaces it (sections may still add).",
+   "record_keys": ["achievements", "genre"],
+   "data_files": ["library/genres.json"],
+   "functions": ["Ach::list", "Ach::achievable"],
+   "hooks": {},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Shot::achievements", "Sport::achievements", "Board::achievements", "plat_achievements", "seat_achievements", "Loot::achievements", "Run::achievements", "stealth_achievements", "adventure_achievements", "stalker_achievements", "squad_achievements", "scroll_achievements", "cams_achievements", "Life::achievements", "Roads::achievements", "Versus::achievements", "Build::achievements", "standin_achievements", "Sections::achievements", "trav_achievements"],
+   "bot": "none",
+   "checked_by": ["achievements.cpp achievement_checks: achievements: a record's own list replaces its base's (3; bases 19 block sandbox, 6 walking sim)", "achievements.cpp achievement_checks: achievements: not achievable until every entry is proven"],
+   "hard_coded": ["the nesting order of the twenty list functions", "default genre Walking sim"]
+  }
+ ],
+ "overlaps": [
+  {"with": "quest.cpp", "what": "both are goal lists the auto-player follows from the plan line (Quest::plan leads before ach_goal at game.cpp:1784-1785)."},
+  {"with": "economy.cpp, snap.cpp, factory.cpp, ui_kit.cpp", "what": "each adds its own pointer roots into the stats view (ach_view): the view's namespace is assembled by four files."}
+ ],
+ "coupling": [
+  "Includes and calls the achievement list functions of twenty mechanics directly in one nested expression: adding a mechanic means editing this file.",
+  "Builds its view from g.box->stats or g.arena->stats, g.cb level, g.gen biomes: knows the sandbox, arena, character build and endless world by name."
+ ],
+ "notes": "Ach::tick runs at the top of Game::physics, before the pause return, in every mode (it checks state == play). Lists are read from genres.json straight from disk every record change (the build thread may hold Lib's cache). The listener is re-added per record because load_record clears happened.list. Progress lives outside Game::save, so a live worker rebuild keeps it through the file."
+}

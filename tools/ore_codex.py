@@ -1,0 +1,321 @@
+"""Fresh Codex Sol assignments and local FLUX reference sheets for Ore's Claude workers."""
+import argparse
+import json
+import math
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from urllib.error import HTTPError
+
+from ore_flux import generate
+from ore_usage import track_call
+from ore_background import background_console
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_MODEL = "gpt-6.2-sol"
+MODEL_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}")
+CREDIT_EXHAUSTED = re.compile(r"\bcredit_balance_exhausted\b|\bcredit balance exhausted\b", re.I)
+
+
+class CreditBalanceExhausted(RuntimeError):
+    pass
+
+
+def key():
+    value = os.getenv("OPENAI_API_KEY")
+    if not value:
+        value = (ROOT / "library" / "codex_key.txt").read_text(encoding="utf-8-sig")
+    if not value.strip():
+        raise ValueError("The OpenAI API key is empty")
+    return value.strip()
+
+
+def image(prompt, output, reference=None):
+    if output.exists():
+        raise ValueError("Choose a new PNG path in the workspace")
+    generate(prompt, output, reference, width=1536, height=1024)
+    print(output)
+
+
+def _token_count(usage, field):
+    value = usage.get(field)
+    return value if type(value) is int and value >= 0 else None
+
+
+def _reported_cost(usage):
+    value = usage.get("cost_usd")
+    return value if type(value) in (int, float) and math.isfinite(value) and value >= 0 else None
+
+
+def _model_id(value):
+    return value if isinstance(value, str) and MODEL_ID.fullmatch(value) else None
+
+
+def configured_cli_model(directory):
+    """Identify the default model for an unprofiled exec without launching another CLI."""
+    try:
+        import tomllib as toml
+    except ImportError:
+        try:
+            import tomli as toml
+        except ImportError:
+            return "unknown"
+    try:
+        workdir = Path(directory).resolve()
+        codex_home = Path(os.environ["CODEX_HOME"]) if os.getenv("CODEX_HOME") else Path.home() / ".codex"
+        user_config = (codex_home / "config.toml").resolve()
+        project_configs = (parent / ".codex/config.toml" for parent in (workdir, *workdir.parents))
+        if any(path.exists() and path.resolve() != user_config for path in project_configs):
+            # Project configuration is scoped by trust, which this wrapper does not resolve.
+            return "unknown"
+        with user_config.open("rb") as source:
+            settings = toml.load(source)
+        if settings.get("profile") or settings.get("model_provider") not in (None, "openai"):
+            return "unknown"
+        return _model_id(settings.get("model")) or "unknown"
+    except (OSError, RuntimeError, ValueError):
+        return "unknown"
+
+
+def _event_model(event):
+    for field in ("usage", "metadata"):
+        details = event.get(field)
+        if isinstance(details, dict):
+            model = _model_id(details.get("model"))
+            if model:
+                return model
+    return _model_id(event.get("model"))
+
+
+def _codex_events(stream, output, errors, call, configured_model, on_thread=None):
+    """Keep the final answer and diagnostics, and read Codex's latest cumulative usage."""
+    totals = {}
+    final = None
+    model = configured_model
+    priced_model = None
+    ambiguous_model = False
+    exhausted = False
+    started_work = False
+    try:
+        for line in stream:
+            raw = line.decode("utf-8", errors="replace").strip()
+            if not raw:
+                continue
+            try:
+                event = json.loads(raw)
+            except ValueError:
+                print(raw, file=errors, flush=True)
+                continue
+            if not isinstance(event, dict):
+                continue
+            kind = event.get("type")
+            if on_thread and kind == "thread.started":
+                on_thread(event.get("thread_id"))
+            if kind in ("error", "turn.failed"):
+                exhausted |= bool(CREDIT_EXHAUSTED.search(raw))
+            if kind in ("thread.started", "turn.started", "turn.completed", "turn.failed"):
+                model = _event_model(event) or model
+                if not totals and not ambiguous_model and kind in ("thread.started", "turn.started"):
+                    call.set_model(model)
+            if kind in ("turn.completed", "turn.failed") and isinstance(event.get("usage"), dict):
+                started_work |= any(_codex_usage(event["usage"]).values())
+                totals.pop("cost_usd", None)
+                totals.update(event["usage"])
+                counts = _codex_usage(totals)
+                if any(value is not None for value in counts.values()):
+                    ambiguous_model |= priced_model is not None and priced_model != model
+                    priced_model = model
+                    call.set_model("unknown" if ambiguous_model else model)
+                    call.set_totals(**counts)
+            if kind in ("item.started", "item.updated", "item.completed") and isinstance(event.get("item"), dict):
+                started_work |= event["item"].get("type") not in ("error", "reasoning")
+            if kind == "item.completed" and isinstance(event.get("item"), dict):
+                item = event["item"]
+                if item.get("type") == "agent_message" and isinstance(item.get("text"), str):
+                    final = item["text"]
+                elif item.get("type") == "error" and isinstance(item.get("message"), str):
+                    message = item["message"]
+                    exhausted |= bool(CREDIT_EXHAUSTED.search(message))
+                    if message.startswith("model rerouted: "):
+                        # Codex exposes a single accumulated usage total across reroutes.
+                        ambiguous_model = True
+                        call.set_model("unknown")
+                        if totals:
+                            call.set_totals(**_codex_usage(totals))
+                    print(message, file=errors, flush=True)
+            if kind == "error" and event.get("message"):
+                print(event["message"], file=errors, flush=True)
+            if kind == "turn.failed" and isinstance(event.get("error"), dict) and event["error"].get("message"):
+                print(event["error"]["message"], file=errors, flush=True)
+    finally:
+        if final is not None:
+            print(final, file=output, flush=True)
+    return exhausted and not started_work
+
+
+def _codex_usage(totals):
+    cache_read = _token_count(totals, "cached_input_tokens")
+    cache_write = _token_count(totals, "cache_write_input_tokens")
+    input_total = _token_count(totals, "input_tokens")
+    return {"input_tokens": None if input_total is None else max(0, input_total - (cache_read or 0) - (cache_write or 0)),
+            "output_tokens": _token_count(totals, "output_tokens"),
+            "cache_read_tokens": cache_read, "cache_write_tokens": cache_write, "cost_usd": _reported_cost(totals)}
+
+
+def _codex_lines(stream, process, command, timeout):
+    deadline = time.monotonic() + timeout
+    pending = bytearray()
+    timed_out = False
+    while True:
+        running = process.poll() is None
+        if running and time.monotonic() >= deadline:
+            process.kill()
+            process.wait()
+            running = False
+            timed_out = True
+        block = stream.read(65536)
+        if block:
+            first, separator, tail = block.partition(b"\n")
+            pending.extend(first)
+            if separator:
+                yield pending
+                *lines, last = tail.split(b"\n")
+                yield from lines
+                pending = bytearray(last)
+        elif running:
+            time.sleep(0.05)
+        else:
+            if pending:
+                yield pending
+            if timed_out:
+                raise subprocess.TimeoutExpired(command, timeout)
+            return
+
+
+def run_codex(command, *, model="unknown", log=None, timeout, input=None, stdin=None, on_thread=None,
+              fallback_on_exhaustion=False, **options):
+    """Run an exec --json command and consume any events emitted before a failure or timeout."""
+    options.update(background_console(options.pop("creationflags", 0)))
+    if "env" not in options and "exec" in command:
+        index = command.index("exec")
+        options["env"] = subscription_environment(command[:index])
+        command = command[:index] + ["-c", 'model_provider="openai"'] + command[index:]
+    # Independent offsets let us tail JSONL live and retain partial output after killing a timed-out child.
+    with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryFile() as prompt:
+        if input is not None:
+            prompt.write(input)
+            prompt.seek(0)
+            stdin = prompt
+        events = Path(directory) / "events.jsonl"
+        with events.open("wb") as writer, events.open("rb") as reader, track_call("codex", model) as call:
+            with subprocess.Popen(command, stdin=stdin, stdout=writer, stderr=log, **options) as process:
+                lines = _codex_lines(reader, process, command, timeout)
+                exhausted = _codex_events(lines, log, log if log is not None else sys.stderr, call, model, on_thread)
+                status = process.wait()
+                if status and exhausted and fallback_on_exhaustion:
+                    raise CreditBalanceExhausted("OpenAI API credits are exhausted")
+                return status
+
+
+def subscription_environment(command):
+    env = os.environ.copy()
+    for name in ("OPENAI_API_KEY", "CODEX_API_KEY", "ANTHROPIC_API_KEY"):
+        env.pop(name, None)
+    for name in ("CODEX_ACCESS_TOKEN", "OPENAI_ACCESS_TOKEN", "OPENAI_BASE_URL"):
+        env.pop(name, None)
+    auth = subprocess.run(command + ["login", "status"], cwd=ROOT, env=env, capture_output=True, text=True,
+                          timeout=15, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if auth.returncode or "logged in using chatgpt" not in (auth.stdout + auth.stderr).lower():
+        raise RuntimeError("Ore needs a local ChatGPT sign-in for this Codex job. Run codex login, then try again.")
+    print("Ore Codex is using your ChatGPT sign-in.", file=sys.stderr, flush=True)
+    return env
+
+
+def dispatch(mode, prompt, reference, model=DEFAULT_MODEL, effort="medium", *, directory=ROOT, output=None, on_thread=None, log=None):
+    if mode == "image":
+        if output is None:
+            raise ValueError("Image jobs require an explicit PNG output. Use tools/ore_flux.py image --out PATH.")
+        generate(prompt, output, reference, log=log)
+        return 0
+    js = Path(os.getenv("APPDATA", "")) / "npm/node_modules/@openai/codex/bin/codex.js"
+    executable = shutil.which("codex.exe") or (shutil.which("codex") if os.name != "nt" else None)
+    if executable:
+        command = [executable]
+    elif js.is_file() and shutil.which("node"):
+        command = ["node", str(js)]
+    else:
+        raise RuntimeError("Codex CLI was not found")
+    sandbox = "read-only" if mode == "research" else "workspace-write"
+    args = ["-a", "never", "exec", "--json", "--ephemeral", "-m", model,
+                "-c", "model_reasoning_effort=" + json.dumps(effort),
+                "-s", sandbox, "-C", str(directory), "-c", 'web_search="live"',
+                "-c", 'shell_environment_policy.exclude=["OPENAI_API_KEY","CODEX_API_KEY","ANTHROPIC_API_KEY"]']
+    if reference:
+        args += ["--image", str(reference)]
+    if directory != ROOT:
+        args.append("--skip-git-repo-check")
+    if output:
+        args += ["--output-last-message", str(output)]
+    env = subscription_environment(command)
+    options = dict(model=model, input=prompt.encode("utf-8"), cwd=ROOT, timeout=1800, log=log)
+    invocation = command + ["-c", 'model_provider="openai"'] + args + ["-"]
+    if mode != "model" or reference is None:
+        return run_codex(invocation, env=env, on_thread=on_thread, **options)
+    from ore_model_fallback import blocker, handoff
+    with tempfile.TemporaryFile(mode="w+", encoding="utf-8") as diagnostics:
+        options["log"] = diagnostics
+        status = run_codex(invocation, env=env, on_thread=on_thread, **options)
+        diagnostics.seek(0)
+        report = diagnostics.read()
+    print(report, file=log, end="", flush=True)
+    reason = blocker(report)
+    if reason:
+        return handoff("codex", reason, reference, prompt, log=log, output=output)
+    return status
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("mode", choices=("research", "image", "model", "ui"))
+    parser.add_argument("--model", choices=(DEFAULT_MODEL,), help="Codex worker model for Fable assignments")
+    parser.add_argument("--effort", choices=("low", "medium", "high", "xhigh", "max", "ultra"),
+                        help="Codex reasoning effort for this assignment (default: medium)")
+    parser.add_argument("--prompt-file", type=Path, help="UTF-8 assignment, or pipe it on stdin")
+    parser.add_argument("--image", type=Path, help="Reference sheet for a modeling or UI assignment")
+    parser.add_argument("--out", type=Path, help="New PNG path for image mode")
+    args = parser.parse_args()
+    if args.mode == "image" and (args.model or args.effort):
+        parser.error("--model and --effort apply to Codex assignments")
+    if args.mode == "ui" and args.image and not args.image.is_file():
+        parser.error("--image must point to a readable UI reference")
+    if args.mode == "image" and (not args.out or args.out.suffix.lower() != ".png"):
+        parser.error("image requires --out pointing to a new PNG in the workspace")
+    if args.mode == "model" and (not args.image or not args.image.is_file()):
+        parser.error("model requires --image pointing to the assigned reference sheet")
+    prompt = args.prompt_file.read_text(encoding="utf-8-sig") if args.prompt_file else sys.stdin.buffer.read().decode("utf-8-sig")
+    if not prompt.strip():
+        parser.error("provide the assignment")
+    if args.mode == "image":
+        output = args.out.resolve()
+        if not output.is_relative_to(ROOT) or output.exists():
+            parser.error("choose a new PNG path in the workspace")
+        image(prompt, output, args.image)
+        return 0
+    reference = args.image.resolve() if args.mode in ("model", "ui") and args.image else None
+    return dispatch(args.mode, prompt, reference, args.model or DEFAULT_MODEL, args.effort or "medium")
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except HTTPError as error:
+        sys.exit("OpenAI Images API returned HTTP %d" % error.code)
+    except (OSError, RuntimeError, ValueError, KeyError, IndexError, subprocess.TimeoutExpired) as error:
+        if isinstance(error, subprocess.TimeoutExpired):
+            sys.exit("Codex assignment timed out")
+        sys.exit(str(error))

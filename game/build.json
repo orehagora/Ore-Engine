@@ -1,0 +1,19 @@
+{
+  "_about": "grid_build_mode (engine/game/build.h): the kinds a record's \"build\" \"kinds\" names by id (its own keys win), the defaults, and the goals added to a game with \"build\". Placeholder models only.",
+  "defaults": {"refund": 0.5, "bot": {"max": 8, "line": 4}},
+  "kinds": {
+    "road": {"called": "ROAD", "class": "road", "box": "#3b3b40", "h": 0.06, "solid": false, "line": true, "cost": {"money": 1}},
+    "rail": {"called": "RAIL", "class": "rail", "model": "res://assets/level/mine_cart_rail/mine_cart_rail.glb", "h": 0.3, "solid": false, "line": true, "cost": {"money": 2}},
+    "wall": {"called": "WALL", "class": "wall", "model": "res://assets/level/stone_wall_segment/stone_wall_segment.glb", "h": 1.5, "line": true, "cost": {"money": 2}},
+    "fence": {"called": "FENCE", "class": "wall", "model": "res://assets/level/fence_segment/fence_segment.glb", "h": 1.1, "line": true, "cost": {"money": 1}},
+    "house": {"called": "HOUSE", "class": "building", "model": "res://assets/level/house_small/house_small.glb", "size": [2, 2], "h": 3, "cost": {"money": 10}, "producer": "house"},
+    "tower": {"called": "TOWER", "class": "building", "model": "res://assets/level/watchtower/watchtower.glb", "size": [1, 1], "h": 6, "cost": {"money": 15}, "producer": "tower"},
+    "mill": {"called": "MILL", "class": "machine", "model": "res://assets/level/windmill/windmill.glb", "size": [2, 2], "h": 6, "cost": {"money": 20}, "producer": "mill"},
+    "silo": {"called": "SILO", "class": "machine", "model": "res://assets/level/silo/silo.glb", "size": [1, 1], "h": 5, "cost": {"money": 12}, "producer": "silo"}
+  },
+  "achievements": [
+    {"id": "groundbreaker", "name": "Groundbreaker", "text": "Place five things on the grid.", "at": "/ev/built", "n": 5, "plan": "place buildings on the grid"},
+    {"id": "town_planner", "name": "Town Planner", "text": "Place three different kinds.", "at": "/ev/built", "distinct": true, "n": 3, "plan": "place different kinds of building"},
+    {"id": "clean_slate", "name": "Clean Slate", "text": "Remove something you built.", "at": "/ev/removed", "n": 1, "plan": "remove a building"}
+  ]
+}

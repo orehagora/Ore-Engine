@@ -1,0 +1,2073 @@
+{
+ "key": "satisfactory",
+ "world": "large map",
+ "camera": [
+  "first person"
+ ],
+ "unit": "tier",
+ "atoms": [
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "The view is from the player's eyes with the body hidden.",
+   "input": "",
+   "numbers": {
+    "eye": "1.8 m standing"
+   },
+   "feedback": "eye-height view",
+   "needs": [
+    "mouse-look"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "The mouse turns the view with pitch clamped.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The player walks with direction keys.",
+   "input": "WASD",
+   "numbers": {},
+   "feedback": "footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sprint",
+   "group": "movement",
+   "what": "Holding a key runs faster with no stamina cost.",
+   "input": "hold sprint",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "The player jumps.",
+   "input": "jump key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crouch",
+   "group": "movement",
+   "what": "The player crouches lower.",
+   "input": "crouch key",
+   "numbers": {
+    "height": "0.8 m"
+   },
+   "feedback": "lower view",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "slide-from-sprint",
+   "group": "movement",
+   "what": "Crouching while sprinting slides along the ground keeping speed.",
+   "input": "crouch while sprinting",
+   "numbers": {
+    "height": "0.8 m"
+   },
+   "feedback": "low view sliding",
+   "needs": [
+    "sprint"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "fall-damage",
+   "group": "damage",
+   "what": "Long falls cost health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health drops",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "health-pool",
+   "group": "health",
+   "what": "The player has a health pool.",
+   "input": "",
+   "numbers": {
+    "max": "100"
+   },
+   "feedback": "health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-regen-slow",
+   "group": "health",
+   "what": "Health slowly comes back by itself.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar refills",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "healing-items",
+   "group": "health",
+   "what": "Eating food or using an inhaler heals faster.",
+   "input": "use item",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-hunger",
+   "group": "health",
+   "what": "There is no hunger or thirst.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-respawn-base",
+   "group": "health",
+   "what": "On death the player returns to the main base or start point, keeping equipped gear.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fade and respawn",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "death-drop-crate",
+   "group": "inventory",
+   "what": "Items carried at death stay in a crate at the death spot to be picked up.",
+   "input": "walk to it",
+   "numbers": {},
+   "feedback": "crate marker",
+   "needs": [
+    "death-respawn-base"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "interact-reach",
+   "group": "interaction",
+   "what": "The player can use things within a short reach, longer while hovering with a tool.",
+   "input": "use key",
+   "numbers": {
+    "reach": "3.5 m",
+    "hover reach": "20 m"
+   },
+   "feedback": "highlight",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gather-by-hand",
+   "group": "crafting",
+   "what": "Ore nodes, plants and small rocks can be mined or picked by hand for a few items each use.",
+   "input": "hold use",
+   "numbers": {},
+   "feedback": "items added",
+   "needs": [
+    "interact-reach"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "resource-node-purity",
+   "group": "world",
+   "what": "Fixed ore nodes have a purity that multiplies how fast they can be mined.",
+   "input": "",
+   "numbers": {
+    "impure": "0.5x",
+    "normal": "1x",
+    "pure": "2x"
+   },
+   "feedback": "purity label when scanned",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fluid-resource-wells",
+   "group": "world",
+   "what": "Water and oil come from fixed deposits or wells that need extractor buildings.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "machine-miner-auto",
+   "group": "building",
+   "what": "A miner placed on a node produces items by itself at a rate set by its tier and the node purity.",
+   "input": "build",
+   "numbers": {
+    "rate": "60/120/240 items a minute normal",
+    "start-up": "10 s",
+    "power": "5/15/45 MW"
+   },
+   "feedback": "items appear in its output",
+   "needs": [
+    "resource-node-purity",
+    "power-grid-link"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "machine-recipe-production",
+   "group": "crafting",
+   "what": "Production machines take inputs, make an output on a timer with a recipe the player chooses, and need power.",
+   "input": "pick recipe",
+   "numbers": {},
+   "feedback": "progress bar",
+   "needs": [
+    "power-grid-link"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "machine-input-output-ports",
+   "group": "building",
+   "what": "Each machine has input and output ports that belts or pipes connect to; it stalls when full or starved.",
+   "input": "",
+   "numbers": {},
+   "feedback": "status light",
+   "needs": [
+    "machine-recipe-production"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "machine-overclock-shards",
+   "group": "crafting",
+   "what": "A machine's clock can be lowered for free or raised with power shards; output scales with clock and power grows faster.",
+   "input": "set clock, insert shards",
+   "numbers": {
+    "range": "50-250 %"
+   },
+   "feedback": "clock percent",
+   "needs": [
+    "machine-recipe-production"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alternate-recipes-research",
+   "group": "progression",
+   "what": "Researching found data drives unlocks alternate recipes with different input ratios.",
+   "input": "research",
+   "numbers": {
+    "count": "106"
+   },
+   "feedback": "recipe added",
+   "needs": [
+    "research-station"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "conveyor-belt-flow",
+   "group": "building",
+   "what": "Belts carry items between ports at a fixed rate per tier.",
+   "input": "build gun",
+   "numbers": {
+    "rate": "60-1200 items a minute",
+    "segment": "56 m max",
+    "slope": "35 degrees max"
+   },
+   "feedback": "items move on belt",
+   "needs": [
+    "build-gun-place"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "belt-split-merge",
+   "group": "building",
+   "what": "Splitters and mergers divide or join item flows; smart kinds sort by rules.",
+   "input": "build, set rules",
+   "numbers": {
+    "ways": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "conveyor-belt-flow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "belt-lift-vertical",
+   "group": "building",
+   "what": "A lift carries a belt straight up or down.",
+   "input": "build",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "conveyor-belt-flow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pipe-fluid-flow",
+   "group": "building",
+   "what": "Pipes carry fluids at a rate per tier; fluid needs head lift to rise and pumps add it.",
+   "input": "build",
+   "numbers": {
+    "rate": "300/600 m3 a minute"
+   },
+   "feedback": "flow shown on pipe",
+   "needs": [
+    "build-gun-place"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pipe-valve-throttle",
+   "group": "building",
+   "what": "Valves set a fluid flow limit.",
+   "input": "set value",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "pipe-fluid-flow"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "power-grid-link",
+   "group": "building",
+   "what": "Poles and lines link generators and machines into one circuit.",
+   "input": "build",
+   "numbers": {},
+   "feedback": "power line drawn",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "power-trip-overload",
+   "group": "building",
+   "what": "If demand beats supply and storage is empty the whole circuit trips off until reset at a switch or generator.",
+   "input": "reset",
+   "numbers": {},
+   "feedback": "lights go out, alarm",
+   "needs": [
+    "power-grid-link"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "power-generator-fuel",
+   "group": "building",
+   "what": "Generators make power while fed fuel by hand, belt or pipe.",
+   "input": "load fuel",
+   "numbers": {
+    "30-2500 MW by kind": "unknown"
+   },
+   "feedback": "power number",
+   "needs": [
+    "power-grid-link"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "power-storage-battery",
+   "group": "building",
+   "what": "Power storage charges from surplus and covers shortfalls.",
+   "input": "",
+   "numbers": {
+    "capacity": "100 MWh",
+    "rate": "100 MW"
+   },
+   "feedback": "charge bar",
+   "needs": [
+    "power-grid-link"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "power-geothermal-node",
+   "group": "building",
+   "what": "A generator on a geothermal node gives power with no fuel, by node purity.",
+   "input": "",
+   "numbers": {
+    "50-600 MW": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "power-grid-link"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "nuclear-waste-storage",
+   "group": "building",
+   "what": "Some generators produce waste that must be carried away and stored.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "power-generator-fuel"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "build-gun-place",
+   "group": "building",
+   "what": "A build tool shows a ghost of the chosen building that can be rotated and placed if the player has the parts.",
+   "input": "build menu, rotate, click",
+   "numbers": {},
+   "feedback": "ghost turns red or green",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-snap-grid",
+   "group": "building",
+   "what": "Buildings snap to foundation grids and to each other.",
+   "input": "",
+   "numbers": {
+    "foundation": "8 m"
+   },
+   "feedback": "snaps on place",
+   "needs": [
+    "build-gun-place"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "build-dismantle-refund",
+   "group": "building",
+   "what": "A dismantle mode removes buildings and returns their parts.",
+   "input": "dismantle mode",
+   "numbers": {},
+   "feedback": "parts returned",
+   "needs": [
+    "build-gun-place"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-architecture-pieces",
+   "group": "building",
+   "what": "Foundations, ramps, walls, windows, roofs, pillars, stairs and walkways can be placed freely.",
+   "input": "build",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "build-gun-place"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "build-paint-swatches",
+   "group": "building",
+   "what": "Buildings can be coloured with swatches and patterns.",
+   "input": "paint tool",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "build-gun-place"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "blueprint-save-place",
+   "group": "building",
+   "what": "A group of buildings can be saved as a named blueprint and placed again elsewhere.",
+   "input": "blueprint designer",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "build-gun-place"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "storage-container-slots",
+   "group": "inventory",
+   "what": "Storage containers hold item stacks and can be chained by belts.",
+   "input": "open",
+   "numbers": {
+    "slots": "24 or 48"
+   },
+   "feedback": "grid of slots",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "item-stack-sizes",
+   "group": "inventory",
+   "what": "Items stack up to a limit by kind.",
+   "input": "",
+   "numbers": {
+    "stack": "100/200/500"
+   },
+   "feedback": "count on slot",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "inventory-grid",
+   "group": "inventory",
+   "what": "The player carries a backpack of slots; research adds more slots.",
+   "input": "inventory key",
+   "numbers": {},
+   "feedback": "slot grid",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "equipment-slots",
+   "group": "inventory",
+   "what": "Equipment goes in slots for hand, body, back, head and legs.",
+   "input": "equip",
+   "numbers": {
+    "slots": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "inventory-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "milestone-tiers-deliver",
+   "group": "progression",
+   "what": "Each tier holds milestones; delivering their item lists at the main base unlocks buildings, recipes and gear.",
+   "input": "deliver at terminal",
+   "numbers": {
+    "tiers": "10",
+    "milestones": "48"
+   },
+   "feedback": "unlock list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "milestone-phase-gate",
+   "group": "progression",
+   "what": "From the middle tiers on, new tiers are gated by shipping project parts in phases.",
+   "input": "load and send",
+   "numbers": {
+    "phases": "5"
+   },
+   "feedback": "phase progress bar",
+   "needs": [
+    "milestone-tiers-deliver"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "project-cost-scale",
+   "group": "progression",
+   "what": "The cost of project parts can be scaled when a new game is set up.",
+   "input": "setup option",
+   "numbers": {
+    "scale": "0.25x-100x"
+   },
+   "feedback": "",
+   "needs": [
+    "milestone-phase-gate"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "research-station",
+   "group": "progression",
+   "what": "A research building turns delivered items into research in branches; some research takes a set time.",
+   "input": "deliver items",
+   "numbers": {
+    "scan": "about 10 minutes"
+   },
+   "feedback": "timer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sink-points-coupons",
+   "group": "economy",
+   "what": "A disposal building turns any item into points that become coupons for a cosmetic and extras shop.",
+   "input": "feed items",
+   "numbers": {},
+   "feedback": "points bar",
+   "needs": [
+    "shop-buy-with-currency"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "Coupons buy unlocks in a shop.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "collectible-drive-wrecks",
+   "group": "pickups",
+   "what": "Crashed wrecks across the map hold one data drive each, sometimes needing power or items to open.",
+   "input": "interact",
+   "numbers": {
+    "count": "118"
+   },
+   "feedback": "",
+   "needs": [
+    "research-station"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "collectible-shard-slugs",
+   "group": "pickups",
+   "what": "Glowing collectibles of three grades turn into power shards.",
+   "input": "pick up",
+   "numbers": {
+    "grades": "1/2/5 shards",
+    "count": "1242"
+   },
+   "feedback": "",
+   "needs": [
+    "machine-overclock-shards"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "collectible-rare-boosts",
+   "group": "pickups",
+   "what": "Rare collectibles boost a machine or unlock late recipes.",
+   "input": "pick up",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "hand-scanner-ping",
+   "group": "abilities",
+   "what": "A scanner pings the nearest resource node or collectible of a chosen kind.",
+   "input": "scan key, pick kind",
+   "numbers": {},
+   "feedback": "markers on screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-wheeled-fuelled",
+   "group": "vehicles",
+   "what": "Wheeled vehicles burn fuel and can carry cargo.",
+   "input": "enter, drive",
+   "numbers": {
+    "kinds": "5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-path-record-loop",
+   "group": "vehicles",
+   "what": "A vehicle can record a driven path and then drive it by itself in a loop, stopping to load at stations.",
+   "input": "record, start",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vehicle-wheeled-fuelled"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "train-rail-timetable",
+   "group": "vehicles",
+   "what": "Locomotives and cars run on built rails to a station timetable, loading at stations; they cannot derail.",
+   "input": "set timetable",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "power-grid-link"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drone-port-shuttle",
+   "group": "vehicles",
+   "what": "A drone carries items between two ports on a fixed trip time.",
+   "input": "set destination",
+   "numbers": {
+    "trip": "about 51 s"
+   },
+   "feedback": "",
+   "needs": [
+    "power-grid-link"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hypertube-launch",
+   "group": "movement",
+   "what": "Tube networks fling the player at speed; extra entrances add speed.",
+   "input": "enter",
+   "numbers": {
+    "54-114 km/h": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "power-grid-link"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jetpack-fuel-boost",
+   "group": "movement",
+   "what": "A jetpack lets the player rise and glide while its fuel lasts.",
+   "input": "hold jump in air",
+   "numbers": {},
+   "feedback": "fuel bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hoverpack-on-grid",
+   "group": "movement",
+   "what": "A hover pack lets the player float near power lines.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "power-grid-link"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "parachute-slow-fall",
+   "group": "movement",
+   "what": "A parachute slows falling.",
+   "input": "jump in air",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "zipline-power-lines",
+   "group": "movement",
+   "what": "The player can ride along power lines.",
+   "input": "jump at line",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "power-grid-link"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "speed-boots",
+   "group": "movement",
+   "what": "Boots raise run speed and jump height.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "equipment-slots"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "A short-range hit tool stuns and hurts creatures.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-hitscan-rifle",
+   "group": "combat-ranged",
+   "what": "A rifle fires magazine shots.",
+   "input": "fire",
+   "numbers": {
+    "damage": "5 a shot",
+    "magazine": "15",
+    "rate": "5 a second",
+    "reload": "3.2 s"
+   },
+   "feedback": "ammo counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-magazine-reload",
+   "group": "combat-ranged",
+   "what": "Magazines empty and must be reloaded.",
+   "input": "reload key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "weapon-hitscan-rifle"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-timed-bomb",
+   "group": "weapons",
+   "what": "Thrown bombs stick and explode on a trigger.",
+   "input": "throw, detonate",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "chainsaw-clear-plants",
+   "group": "crafting",
+   "what": "A chainsaw clears trees and plants in a wide area for biomass.",
+   "input": "hold use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "portable-miner",
+   "group": "crafting",
+   "what": "A small portable miner placed on a node fills its own storage slowly.",
+   "input": "place on node",
+   "numbers": {
+    "20/40/80 items a minute": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "resource-node-purity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gas-mask-filter",
+   "group": "status",
+   "what": "A mask with filters protects from poison gas while filters last.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "filter count",
+   "needs": [
+    "hazard-poison-gas"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazmat-radiation",
+   "group": "status",
+   "what": "A suit with filters protects from radiation.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hazard-radiation"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-poison-gas",
+   "group": "hazards",
+   "what": "Poison gas areas and clouds hurt the player each second inside.",
+   "input": "",
+   "numbers": {},
+   "feedback": "green fog, damage tick",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-radiation",
+   "group": "hazards",
+   "what": "Radioactive items and areas hurt by distance.",
+   "input": "",
+   "numbers": {},
+   "feedback": "geiger sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-water-drown",
+   "group": "hazards",
+   "what": "Deep water can be swum in but is slow and the player loses breath.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "world-kill-floor-ceiling",
+   "group": "hazards",
+   "what": "Going far below or above the map kills the player.",
+   "input": "",
+   "numbers": {
+    "below": "-244 m",
+    "above": "1997 m"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "large-map-biomes",
+   "group": "world",
+   "what": "One large hand-made open map with biome regions, caves, cliffs and lakes.",
+   "input": "",
+   "numbers": {
+    "size": "about 30 km2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spawn-area-choice",
+   "group": "world",
+   "what": "A new game starts at one of several chosen start areas.",
+   "input": "menu",
+   "numbers": {
+    "count": "4"
+   },
+   "feedback": "",
+   "needs": [
+    "large-map-biomes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "richer-nodes-farther",
+   "group": "world",
+   "what": "Better nodes and rarer resources lie farther from the start areas and in dangerous spots.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "resource-node-purity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "phase-day-night-cycle",
+   "group": "time",
+   "what": "Day and night pass.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sky light changes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-melee-rusher",
+   "group": "enemies",
+   "what": "A ground creature charges at close range and retaliates when hit.",
+   "input": "",
+   "numbers": {
+    "hp": "20-60"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ranged-rock-thrower",
+   "group": "enemies",
+   "what": "A sturdy creature hits in melee and lobs rocks at range.",
+   "input": "",
+   "numbers": {
+    "hp": "100"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-radiation-aura",
+   "group": "enemies",
+   "what": "A creature carries a radiation damage zone around itself.",
+   "input": "",
+   "numbers": {
+    "hp": "150"
+   },
+   "feedback": "",
+   "needs": [
+    "hazard-radiation"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ranged-two-shot",
+   "group": "enemies",
+   "what": "A ranged creature has two shot kinds with long cooldown on the same kind; it leads the player's motion, flees when hit up close and returns to its spawn.",
+   "input": "",
+   "numbers": {
+    "hp": "20-100"
+   },
+   "feedback": "fireball",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ignore-vehicle",
+   "group": "enemies",
+   "what": "Some creatures ignore a player inside a vehicle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-territory-leash",
+   "group": "enemies",
+   "what": "Creatures return to their spawn spot after a chase.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-swarm-chaser",
+   "group": "enemies",
+   "what": "Small fast swarmers slash only and die to one hit.",
+   "input": "",
+   "numbers": {
+    "hp": "10"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-leap-crush",
+   "group": "enemies",
+   "what": "A creature leaps a long way to land on the player, hurting what is near the landing.",
+   "input": "",
+   "numbers": {
+    "hp": "50",
+    "leap": "50 m"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-poison-cloud",
+   "group": "enemies",
+   "what": "A leaper leaves poison clouds that hurt everything but its own kind.",
+   "input": "",
+   "numbers": {
+    "radius": "15 m",
+    "lasts": "25 s",
+    "damage": "5 a second"
+   },
+   "feedback": "gas cloud",
+   "needs": [
+    "hazard-poison-gas"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-nest-spawner",
+   "group": "enemies",
+   "what": "A fixed nest wakes when the player comes near and spawns tiny fliers until destroyed.",
+   "input": "",
+   "numbers": {
+    "hp": "20-40"
+   },
+   "feedback": "eggs pop",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flying-melee",
+   "group": "enemies",
+   "what": "Tiny fliers attack constantly until their nest is gone.",
+   "input": "",
+   "numbers": {
+    "hp": "1"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-nest-spawner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-gas-plant-trigger",
+   "group": "hazards",
+   "what": "A fixed plant releases poison gas when anything moves close; animals flee it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gas puff",
+   "needs": [
+    "hazard-poison-gas"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-infighting-kinds",
+   "group": "enemies",
+   "what": "Most hostile kinds ignore each other, but one kind attacks the others when no player is near.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "pet-tame-by-food",
+   "group": "allies",
+   "what": "A passive creature can be befriended with a food item and then follows the player.",
+   "input": "give food",
+   "numbers": {},
+   "feedback": "heart",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pet-produce-items",
+   "group": "allies",
+   "what": "A tamed creature makes items at random times.",
+   "input": "",
+   "numbers": {},
+   "feedback": "item drop",
+   "needs": [
+    "pet-tame-by-food"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wildlife-flee-player",
+   "group": "enemies",
+   "what": "Small birds fly off when the player sprints near or attacks.",
+   "input": "",
+   "numbers": {
+    "hp": "10"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bounce-creature-launch",
+   "group": "level-pieces",
+   "what": "Jumping on a large passive creature throws the player high, even after it dies.",
+   "input": "jump on it",
+   "numbers": {
+    "hp": "200"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ambient-flyers-patrol",
+   "group": "world",
+   "what": "Huge flying creatures follow patrol paths in the sky.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "The game saves on a timer.",
+   "input": "",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-manual-slots",
+   "group": "save",
+   "what": "Manual saves go to named slots.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "Single player can pause.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creative-no-cost",
+   "group": "meta",
+   "what": "An optional mode removes build costs.",
+   "input": "setup option",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-crosshair-interact",
+   "group": "ui-hud",
+   "what": "A centre dot and a prompt show what is targeted and its use.",
+   "input": "",
+   "numbers": {},
+   "feedback": "prompt text",
+   "needs": [
+    "interact-reach"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-health-bar",
+   "group": "ui-hud",
+   "what": "A health bar shows player health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-hotbar-builds",
+   "group": "ui-hud",
+   "what": "A hotbar holds chosen buildings and items for quick selection.",
+   "input": "number keys",
+   "numbers": {},
+   "feedback": "slot row",
+   "needs": [
+    "build-gun-place"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-menu-categories",
+   "group": "ui-menus",
+   "what": "A build menu lists unlocked buildings by category with their part costs.",
+   "input": "build key",
+   "numbers": {},
+   "feedback": "cost list",
+   "needs": [
+    "build-gun-place"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "machine-status-panel",
+   "group": "ui-menus",
+   "what": "Opening a machine shows its recipe, rates, inputs, outputs and clock.",
+   "input": "use on machine",
+   "numbers": {},
+   "feedback": "panel with rates",
+   "needs": [
+    "machine-recipe-production"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "power-grid-graph",
+   "group": "ui-menus",
+   "what": "A power panel shows production, use and capacity over time.",
+   "input": "use on pole or generator",
+   "numbers": {},
+   "feedback": "graph",
+   "needs": [
+    "power-grid-link"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-screen",
+   "group": "ui-menus",
+   "what": "A full map shows explored areas and markers.",
+   "input": "map key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "map-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "compass-markers-hud",
+   "group": "ui-hud",
+   "what": "A compass strip shows directions and placed or found markers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "top strip",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ping-markers",
+   "group": "ui-hud",
+   "what": "The player can place a marker in the world.",
+   "input": "ping key",
+   "numbers": {},
+   "feedback": "marker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ping-markers",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "recipe-tracker-hud",
+   "group": "ui-hud",
+   "what": "A chosen recipe or milestone's costs can be pinned on screen.",
+   "input": "pin",
+   "numbers": {},
+   "feedback": "list in corner",
+   "needs": [
+    "milestone-tiers-deliver"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "voice-guide-messages",
+   "group": "dialogue",
+   "what": "A company voice gives instructions and comments at milestones.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice line and text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tutorial-onboarding-steps",
+   "group": "progression",
+   "what": "Early steps guide the player through the first tasks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "task list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Achievement goals across building, travel and finding things.",
+   "input": "",
+   "numbers": {
+    "count": "24"
+   },
+   "feedback": "unlock banner",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Settings cover controls, graphics and sound.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "first-person",
+  "mouse-look",
+  "walking",
+  "sprint",
+  "jump",
+  "crouch",
+  "slide-from-sprint",
+  "fall-damage",
+  "health-pool",
+  "health-regen-slow",
+  "healing-items",
+  "no-hunger",
+  "death-respawn-base",
+  "death-drop-crate",
+  "interact-reach",
+  "gather-by-hand",
+  "resource-node-purity",
+  "fluid-resource-wells",
+  "machine-miner-auto",
+  "machine-recipe-production",
+  "machine-input-output-ports",
+  "machine-overclock-shards",
+  "conveyor-belt-flow",
+  "belt-split-merge",
+  "belt-lift-vertical",
+  "power-grid-link",
+  "power-trip-overload",
+  "power-generator-fuel",
+  "build-gun-place",
+  "build-snap-grid",
+  "build-dismantle-refund",
+  "build-architecture-pieces",
+  "storage-container-slots",
+  "item-stack-sizes",
+  "inventory-grid",
+  "equipment-slots",
+  "milestone-tiers-deliver",
+  "shop-buy-with-currency",
+  "collectible-drive-wrecks",
+  "collectible-shard-slugs",
+  "hand-scanner-ping",
+  "melee-attack",
+  "portable-miner",
+  "hazard-poison-gas",
+  "hazard-water-drown",
+  "world-kill-floor-ceiling",
+  "large-map-biomes",
+  "spawn-area-choice",
+  "richer-nodes-farther",
+  "phase-day-night-cycle",
+  "enemy-melee-rusher",
+  "enemy-ranged-rock-thrower",
+  "enemy-radiation-aura",
+  "enemy-ranged-two-shot",
+  "enemy-ignore-vehicle",
+  "enemy-territory-leash",
+  "enemy-swarm-chaser",
+  "enemy-leap-crush",
+  "enemy-poison-cloud",
+  "enemy-nest-spawner",
+  "enemy-flying-melee",
+  "hazard-gas-plant-trigger",
+  "enemy-infighting-kinds",
+  "pet-tame-by-food",
+  "pet-produce-items",
+  "wildlife-flee-player",
+  "bounce-creature-launch",
+  "ambient-flyers-patrol",
+  "autosave",
+  "save-manual-slots",
+  "pause-menu",
+  "hud-crosshair-interact",
+  "hud-health-bar",
+  "hud-hotbar-builds",
+  "build-menu-categories",
+  "machine-status-panel",
+  "power-grid-graph",
+  "map-screen",
+  "compass-markers-hud",
+  "ping-markers",
+  "recipe-tracker-hud",
+  "voice-guide-messages",
+  "tutorial-onboarding-steps",
+  "achievements-list",
+  "settings-menu"
+ ],
+ "not_sure": [
+  "Fall damage amounts and the death-crate rule are from memory.",
+  "The full list of machine kinds and fluid kinds is from memory.",
+  "Container sizes and item stack sizes are from memory.",
+  "Foundation size 8 m is from memory."
+ ]
+}

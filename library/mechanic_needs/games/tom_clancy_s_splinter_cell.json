@@ -1,0 +1,1622 @@
+{
+ "key": "tom_clancy_s_splinter_cell",
+ "world": "fixed levels",
+ "camera": [
+  "third person follow",
+  "first person"
+ ],
+ "unit": "mission",
+ "atoms": [
+  {
+   "id": "third-person",
+   "group": "camera",
+   "what": "The camera follows the agent from behind.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-free-look-stick",
+   "group": "camera",
+   "what": "The right stick orbits the camera around the agent freely.",
+   "input": "right stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "third-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "camera-aim-first-person",
+   "group": "camera",
+   "what": "Aiming a weapon switches to an over-the-shoulder or first-person aim view.",
+   "input": "hold aim",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "third-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-wall-peek",
+   "group": "camera",
+   "what": "Pressed flat to a wall, the camera swings to see around the corner.",
+   "input": "press against wall",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "third-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "walk-analog-speed",
+   "group": "movement",
+   "what": "Walking speed follows how far the stick is pushed; more speed is louder.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "footstep loudness",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crouch",
+   "group": "movement",
+   "what": "Crouch-walking is slower and quieter.",
+   "input": "press crouch",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "walk-analog-speed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run-loud",
+   "group": "movement",
+   "what": "Running is fast but loud enough to draw guards.",
+   "input": "full stick",
+   "numbers": {},
+   "feedback": "loud steps",
+   "needs": [
+    "walk-analog-speed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wall-hug-cover",
+   "group": "movement",
+   "what": "The agent presses flat against a wall to edge along it.",
+   "input": "press at wall",
+   "numbers": {},
+   "feedback": "back to wall",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The agent moves on foot over floors and stairs.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ledge-grab",
+   "group": "movement",
+   "what": "The agent grabs ledges and pulls up.",
+   "input": "jump at ledge",
+   "numbers": {},
+   "feedback": "hang animation",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ledge-grab",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jumping",
+   "group": "movement",
+   "what": "A short jump clears gaps and reaches ledges.",
+   "input": "press jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "climbing",
+   "group": "movement",
+   "what": "Ladders, fences and pipes are climbed.",
+   "input": "press at climbable",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pipe-hang-traverse",
+   "group": "movement",
+   "what": "The agent hangs from horizontal pipes and moves hand over hand, lifting legs to pass over obstacles.",
+   "input": "jump to pipe",
+   "numbers": {},
+   "feedback": "hang animation",
+   "needs": [
+    "climbing"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "zip-lines",
+   "group": "movement",
+   "what": "The agent slides down sloped wires.",
+   "input": "jump to wire",
+   "numbers": {},
+   "feedback": "slide",
+   "needs": [
+    "climbing"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "zip-lines",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "split-jump-wall",
+   "group": "movement",
+   "what": "Between two close walls the agent jumps into a wedged split, can hang there and drop on enemies below.",
+   "input": "jump between walls",
+   "numbers": {},
+   "feedback": "split pose",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rappel-wall",
+   "group": "movement",
+   "what": "At set points the agent rappels down walls and can kick through windows.",
+   "input": "interact at anchor",
+   "numbers": {},
+   "feedback": "rope",
+   "needs": [
+    "climbing"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "door-peek-open",
+   "group": "interaction",
+   "what": "Doors can be opened slowly a crack to look through before entering.",
+   "input": "hold use",
+   "numbers": {},
+   "feedback": "door creaks open",
+   "needs": [
+    "interact-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "interact-use",
+   "group": "interaction",
+   "what": "One button uses doors, switches, terminals and items in reach.",
+   "input": "press use",
+   "numbers": {},
+   "feedback": "context prompt",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "interact-use",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interact-prompt",
+   "group": "ui-hud",
+   "what": "A context menu lists actions for the object in reach.",
+   "input": "",
+   "numbers": {},
+   "feedback": "action list",
+   "needs": [
+    "interact-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "light-meter",
+   "group": "stealth",
+   "what": "A HUD bar shows how lit the agent is; guards spot a lit agent much sooner.",
+   "input": "",
+   "numbers": {},
+   "feedback": "light bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shadow-hide",
+   "group": "stealth",
+   "what": "Standing still in deep shadow makes the agent almost unseen even near guards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "meter dark",
+   "needs": [
+    "light-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "noise-detection",
+   "group": "stealth",
+   "what": "Movement speed and floor type make noise; guards hear loud steps within a radius.",
+   "input": "",
+   "numbers": {
+    "speeds": "3"
+   },
+   "feedback": "noise reading",
+   "needs": [
+    "walk-analog-speed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "noise-detection",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "noise-floor-type",
+   "group": "stealth",
+   "what": "Hard and metal floors are louder than carpet or grass.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "light-shoot-out",
+   "group": "interaction",
+   "what": "Shooting a lamp breaks it and turns its area dark.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "glass breaks, darkness",
+   "needs": [
+    "light-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "light-switch-off",
+   "group": "interaction",
+   "what": "Switches turn room lights off; guards may come to switch them on.",
+   "input": "use switch",
+   "numbers": {},
+   "feedback": "room goes dark",
+   "needs": [
+    "light-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "vision-goggles-night",
+   "group": "abilities",
+   "what": "Night vision makes dark areas visible in green.",
+   "input": "toggle",
+   "numbers": {},
+   "feedback": "green view",
+   "needs": [
+    "light-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vision-goggles-thermal",
+   "group": "abilities",
+   "what": "Thermal vision shows heat bodies through smoke and fog.",
+   "input": "toggle",
+   "numbers": {},
+   "feedback": "heat view",
+   "needs": [
+    "vision-goggles-night"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stealth-takedown",
+   "group": "combat-melee",
+   "what": "Coming from behind, the agent grabs a guard.",
+   "input": "press near guard back",
+   "numbers": {},
+   "feedback": "grab animation",
+   "needs": [
+    "stealth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stealth-takedown",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stealth",
+   "group": "stealth",
+   "what": "Being unseen and unheard is the main goal; the game rewards not raising alerts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stealth",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grab-interrogate",
+   "group": "interaction",
+   "what": "A grabbed guard can be made to talk, giving a code or hint.",
+   "input": "press talk",
+   "numbers": {},
+   "feedback": "dialogue",
+   "needs": [
+    "stealth-takedown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grab-knockout",
+   "group": "combat-melee",
+   "what": "A grabbed guard can be knocked out silently.",
+   "input": "press",
+   "numbers": {},
+   "feedback": "guard drops",
+   "needs": [
+    "stealth-takedown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "human-shield",
+   "group": "combat-ranged",
+   "what": "A grabbed guard is held as a shield while the agent fires a pistol; others hold fire.",
+   "input": "hold grab and aim",
+   "numbers": {},
+   "feedback": "shield pose",
+   "needs": [
+    "stealth-takedown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grab-use-retinal",
+   "group": "interaction",
+   "what": "A grabbed guard can be dragged to a retinal scanner to open it.",
+   "input": "drag to scanner",
+   "numbers": {},
+   "feedback": "door opens",
+   "needs": [
+    "stealth-takedown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "melee-elbow",
+   "group": "combat-melee",
+   "what": "A quick melee hit knocks a guard down from the front.",
+   "input": "press melee",
+   "numbers": {},
+   "feedback": "strike",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "body-carry-hide",
+   "group": "stealth",
+   "what": "Downed guards can be carried and dropped in shadow so they are not found.",
+   "input": "pick up body",
+   "numbers": {},
+   "feedback": "carry pose",
+   "needs": [
+    "stealth-takedown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "body-discovery-alarm",
+   "group": "enemies",
+   "what": "A guard who finds a downed body goes to alert.",
+   "input": "",
+   "numbers": {},
+   "feedback": "alert shout",
+   "needs": [
+    "body-carry-hide"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "weapon-pistol-suppressed",
+   "group": "weapons",
+   "what": "A suppressed pistol with limited ammo.",
+   "input": "aim and fire",
+   "numbers": {
+    "ammo": "limited"
+   },
+   "feedback": "quiet shot",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-rifle-suppressed",
+   "group": "weapons",
+   "what": "A suppressed rifle with a scope zoom in some missions.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "scope",
+   "needs": [
+    "weapon-pistol-suppressed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-zoom-hold-breath",
+   "group": "weapons",
+   "what": "Holding breath while zoomed steadies the aim for a few seconds.",
+   "input": "hold button",
+   "numbers": {
+    "time": "few s (memory)"
+   },
+   "feedback": "sway stops",
+   "needs": [
+    "weapon-rifle-suppressed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo",
+   "group": "weapons",
+   "what": "Ammo is scarce and refilled only from pickups.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-counter",
+   "group": "ui-hud",
+   "what": "Ammo count is shown on the HUD.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ammo-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-ring-round",
+   "group": "weapons",
+   "what": "A launcher round stuns a guard by impact.",
+   "input": "fire launcher",
+   "numbers": {},
+   "feedback": "guard falls",
+   "needs": [
+    "weapon-grenade-launcher"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-grenade-launcher",
+   "group": "weapons",
+   "what": "A rifle attachment fires special non-lethal rounds.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "launcher view",
+   "needs": [
+    "weapon-rifle-suppressed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-sticky-shocker",
+   "group": "weapons",
+   "what": "A sticky round shocks and knocks out a guard; in water it shocks all nearby.",
+   "input": "fire launcher",
+   "numbers": {},
+   "feedback": "sparks",
+   "needs": [
+    "weapon-grenade-launcher"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-gas-grenade",
+   "group": "weapons",
+   "what": "A gas round knocks out guards in a cloud.",
+   "input": "fire launcher",
+   "numbers": {},
+   "feedback": "gas cloud",
+   "needs": [
+    "weapon-grenade-launcher"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-sticky-camera",
+   "group": "weapons",
+   "what": "A sticky camera can be shot onto a wall and steered remotely; it can make noise or release gas.",
+   "input": "fire then control",
+   "numbers": {},
+   "feedback": "camera view",
+   "needs": [
+    "weapon-grenade-launcher"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gadget-distraction-noise",
+   "group": "weapons",
+   "what": "Thrown objects or camera noise lure guards to a spot.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "noise-detection"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "throwing",
+   "group": "weapons",
+   "what": "Small objects like bottles and cans can be picked up and thrown.",
+   "input": "pick up then throw",
+   "numbers": {},
+   "feedback": "clatter",
+   "needs": [
+    "gadget-distraction-noise"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "throwing",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "gadget-wall-mine",
+   "group": "weapons",
+   "what": "A wall mine is stuck to a wall and explodes when someone passes.",
+   "input": "place",
+   "numbers": {},
+   "feedback": "blinking light",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "gadget-flare",
+   "group": "weapons",
+   "what": "A thrown flare draws attention and hot-seekers.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "light",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "gadget-optic-cable",
+   "group": "interaction",
+   "what": "A cable slid under a door shows the room beyond.",
+   "input": "use at door",
+   "numbers": {},
+   "feedback": "fish-eye view",
+   "needs": [
+    "door-peek-open"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lockpicking",
+   "group": "puzzles",
+   "what": "Locks are picked with a small rotation-and-jiggle mini-game.",
+   "input": "turn stick",
+   "numbers": {},
+   "feedback": "pin clicks",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lockpicking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "lockpick-pins",
+   "group": "puzzles",
+   "what": "Each pin is found by turning the stick until it vibrates, then set in turn.",
+   "input": "stick turn",
+   "numbers": {},
+   "feedback": "rumble",
+   "needs": [
+    "lockpicking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lockpick-pins",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "code-lock-panel",
+   "group": "puzzles",
+   "what": "Keypads need a code learned from interrogation or files.",
+   "input": "type code",
+   "numbers": {},
+   "feedback": "keypad",
+   "needs": [
+    "grab-interrogate"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "code-lock-panel",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hacking-terminal",
+   "group": "puzzles",
+   "what": "Computers give data or open doors when used.",
+   "input": "use computer",
+   "numbers": {},
+   "feedback": "screen text",
+   "needs": [
+    "interact-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hacking-terminal",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "door-flag-gated",
+   "group": "level-pieces",
+   "what": "Locked doors and codes gate the next area of a mission.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-pool",
+   "group": "health",
+   "what": "The agent has a health bar; shots reduce it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar",
+   "group": "ui-hud",
+   "what": "A health bar is shown on the HUD.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "healing-items",
+   "group": "health",
+   "what": "Medkits restore health.",
+   "input": "use from inventory",
+   "numbers": {},
+   "feedback": "health refill",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "healing-items",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "inventory",
+   "group": "inventory",
+   "what": "A quick inventory wheel lists gadgets and launcher rounds.",
+   "input": "open wheel",
+   "numbers": {},
+   "feedback": "item icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alarm-budget",
+   "group": "match-rules",
+   "what": "Each raised alarm counts; too many fail the mission.",
+   "input": "",
+   "numbers": {
+    "limit": "3 (memory)"
+   },
+   "feedback": "alarm counter",
+   "needs": [
+    "enemy-alert-state"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-alert-state",
+   "group": "enemies",
+   "what": "Guards go from calm to searching to alert; alerts make them more aggressive.",
+   "input": "",
+   "numbers": {},
+   "feedback": "alert music",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alarm-armour-up",
+   "group": "enemies",
+   "what": "After alarms, guards put on body armour and take more hits.",
+   "input": "",
+   "numbers": {},
+   "feedback": "armoured guards",
+   "needs": [
+    "alarm-budget"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "alarm-panel-guard",
+   "group": "enemies",
+   "what": "An alerted guard may run to an alarm panel to raise the alarm.",
+   "input": "",
+   "numbers": {},
+   "feedback": "guard runs to panel",
+   "needs": [
+    "enemy-alert-state"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ai",
+   "group": "enemies",
+   "what": "Guards see in a cone, hear noise and shoot on sight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vision-cones",
+   "group": "enemies",
+   "what": "Guards see within a forward cone; light level sets how fast they notice.",
+   "input": "",
+   "numbers": {
+    "angle": "about 90 degrees (memory)"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-ai",
+    "light-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "vision-cones",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "patrol-ai",
+   "group": "enemies",
+   "what": "Guards walk fixed loops in groups of two to four.",
+   "input": "",
+   "numbers": {
+    "group": "2-4"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "patrol-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-investigate-noise",
+   "group": "enemies",
+   "what": "A guard who hears a noise walks to its source and looks around before returning.",
+   "input": "",
+   "numbers": {},
+   "feedback": "question callout",
+   "needs": [
+    "noise-detection",
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-sleep-wake",
+   "group": "enemies",
+   "what": "Some guards stand still or doze and wake on noise.",
+   "input": "",
+   "numbers": {},
+   "feedback": "snore",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-call-others",
+   "group": "enemies",
+   "what": "A guard who sees the agent calls nearby guards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shout",
+   "needs": [
+    "enemy-alert-state"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-relight-lamp",
+   "group": "enemies",
+   "what": "Guards may come to turn lights back on or carry flashlights.",
+   "input": "",
+   "numbers": {},
+   "feedback": "torch beam",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "security-cameras",
+   "group": "enemies",
+   "what": "Wall cameras sweep or hold still and trigger an alarm on sight; most can be shot out, armoured ones cannot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "camera light",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "security-cameras",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-turret",
+   "group": "enemies",
+   "what": "Turrets fire on sight in an arc.",
+   "input": "",
+   "numbers": {},
+   "feedback": "muzzle flash",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "civilian-no-kill",
+   "group": "match-rules",
+   "what": "Shooting a civilian, hostage or friendly guard fails the mission.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mission failed",
+   "needs": [
+    "npc-fleeing-runner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-fleeing-runner",
+   "group": "enemies",
+   "what": "Civilians cower and follow orders.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "no-kill-mission-rule",
+   "group": "match-rules",
+   "what": "Some missions forbid killing anyone.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fail message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "missions",
+   "group": "quests",
+   "what": "Each mission has a list of tasks given by radio: hack, steal, rescue, destroy.",
+   "input": "",
+   "numbers": {
+    "missions": "9 plus training"
+   },
+   "feedback": "objective list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "objective-list-update",
+   "group": "quests",
+   "what": "New objectives are added mid-mission by radio.",
+   "input": "",
+   "numbers": {},
+   "feedback": "objective popup",
+   "needs": [
+    "missions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "radio-handler-voice",
+   "group": "dialogue",
+   "what": "A handler speaks objectives and hints over the radio.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice line",
+   "needs": [
+    "missions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "timed-escape",
+   "group": "quests",
+   "what": "Some sections must be left before a timer runs out.",
+   "input": "",
+   "numbers": {},
+   "feedback": "timer",
+   "needs": [
+    "missions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "level-based",
+   "group": "world",
+   "what": "The game is a straight run of self-contained missions loaded in a few parts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "loading screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "checkpoints",
+   "group": "save",
+   "what": "Missions save at checkpoints.",
+   "input": "",
+   "numbers": {},
+   "feedback": "save text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "checkpoints",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "save-anywhere-limited",
+   "group": "save",
+   "what": "The player may quick save, with a count limit on harder difficulty.",
+   "input": "press save",
+   "numbers": {
+    "limit": "by difficulty"
+   },
+   "feedback": "save text",
+   "needs": [
+    "checkpoints"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "Several difficulties change guard alertness and save counts.",
+   "input": "pick",
+   "numbers": {
+    "levels": "3 (memory)"
+   },
+   "feedback": "menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "game-over-screen",
+   "group": "ui-menus",
+   "what": "Death or failure shows a fail screen with the reason and a retry.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fail screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "training-course",
+   "group": "quests",
+   "what": "A first training mission teaches each move at stations along a course.",
+   "input": "",
+   "numbers": {
+    "stations": "about 8"
+   },
+   "feedback": "prompts",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tutorial-prompts",
+   "group": "ui-hud",
+   "what": "On-screen prompts teach each move during training.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text prompts",
+   "needs": [
+    "training-course"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "tutorial-prompts",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A pause menu shows objectives, notes and settings.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "data-notes-collect",
+   "group": "inventory",
+   "what": "Read emails and notes are stored for codes and story.",
+   "input": "",
+   "numbers": {},
+   "feedback": "notes list",
+   "needs": [
+    "hacking-terminal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cutscenes",
+   "group": "dialogue",
+   "what": "Short scenes play between missions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "Title screen with new game, load and settings.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "third-person",
+  "camera-free-look-stick",
+  "camera-aim-first-person",
+  "camera-wall-peek",
+  "walk-analog-speed",
+  "crouch",
+  "run-loud",
+  "wall-hug-cover",
+  "walking",
+  "ledge-grab",
+  "jumping",
+  "climbing",
+  "pipe-hang-traverse",
+  "zip-lines",
+  "split-jump-wall",
+  "rappel-wall",
+  "door-peek-open",
+  "interact-use",
+  "interact-prompt",
+  "light-meter",
+  "shadow-hide",
+  "noise-detection",
+  "noise-floor-type",
+  "light-shoot-out",
+  "light-switch-off",
+  "vision-goggles-night",
+  "vision-goggles-thermal",
+  "stealth-takedown",
+  "stealth",
+  "grab-interrogate",
+  "grab-knockout",
+  "human-shield",
+  "grab-use-retinal",
+  "melee-elbow",
+  "body-carry-hide",
+  "body-discovery-alarm",
+  "weapon-pistol-suppressed",
+  "weapon-rifle-suppressed",
+  "weapon-zoom-hold-breath",
+  "ammo",
+  "ammo-counter",
+  "weapon-ring-round",
+  "weapon-grenade-launcher",
+  "weapon-sticky-shocker",
+  "weapon-gas-grenade",
+  "weapon-sticky-camera",
+  "gadget-distraction-noise",
+  "throwing",
+  "gadget-wall-mine",
+  "gadget-flare",
+  "gadget-optic-cable",
+  "lockpicking",
+  "lockpick-pins",
+  "code-lock-panel",
+  "hacking-terminal",
+  "door-flag-gated",
+  "health-pool",
+  "health-bar",
+  "healing-items",
+  "inventory",
+  "alarm-budget",
+  "enemy-alert-state",
+  "alarm-armour-up",
+  "alarm-panel-guard",
+  "enemy-ai",
+  "vision-cones",
+  "patrol-ai",
+  "enemy-investigate-noise",
+  "enemy-sleep-wake",
+  "enemy-call-others",
+  "enemy-relight-lamp",
+  "security-cameras",
+  "enemy-turret",
+  "civilian-no-kill",
+  "npc-fleeing-runner",
+  "no-kill-mission-rule",
+  "missions",
+  "objective-list-update",
+  "radio-handler-voice",
+  "timed-escape",
+  "level-based",
+  "checkpoints",
+  "save-anywhere-limited",
+  "difficulty-select",
+  "game-over-screen",
+  "training-course",
+  "tutorial-prompts",
+  "pause-menu",
+  "data-notes-collect",
+  "cutscenes",
+  "title-menu"
+ ],
+ "not_sure": [
+  "Exact alarm limit per mission (often 3) is from memory.",
+  "Whether guards react to bodies in this first game, or only in sequels, is unsure.",
+  "Save count limits per difficulty are from memory."
+ ]
+}

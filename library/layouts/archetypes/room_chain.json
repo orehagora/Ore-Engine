@@ -1,0 +1,489 @@
+{
+ "key": "archetype:room_chain",
+ "title": "archetype example",
+ "archetype": "room_chain",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "START",
+   "rect": [
+    0,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM 2",
+   "rect": [
+    14,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    10,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM 3",
+   "rect": [
+    28,
+    0,
+    14,
+    8
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    24,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM 4",
+   "rect": [
+    46,
+    0,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    42,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM 5",
+   "rect": [
+    62,
+    -2,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    58,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM 6",
+   "rect": [
+    82,
+    0,
+    16,
+    8
+   ]
+  },
+  {
+   "id": "r11",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    78,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r12",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM 7",
+   "rect": [
+    102,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r13",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    98,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r14",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM 8",
+   "rect": [
+    114,
+    -4,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r15",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    110,
+    2,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r16",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "SIDE ROOM",
+   "rect": [
+    16,
+    -8,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "r17",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "SIDE ROOM",
+   "rect": [
+    64,
+    -10,
+    12,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    10,
+    5
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    14,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    24,
+    5
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    28,
+    5
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    42,
+    5
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    46,
+    5
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r6",
+   "to": "r9",
+   "kind": "door",
+   "at": [
+    58,
+    5
+   ]
+  },
+  {
+   "from": "r9",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    62,
+    5
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r11",
+   "kind": "door",
+   "at": [
+    78,
+    5
+   ]
+  },
+  {
+   "from": "r11",
+   "to": "r10",
+   "kind": "door",
+   "at": [
+    82,
+    5
+   ],
+   "key": "B"
+  },
+  {
+   "from": "r10",
+   "to": "r13",
+   "kind": "door",
+   "at": [
+    98,
+    5
+   ]
+  },
+  {
+   "from": "r13",
+   "to": "r12",
+   "kind": "door",
+   "at": [
+    102,
+    5
+   ]
+  },
+  {
+   "from": "r12",
+   "to": "r15",
+   "kind": "door",
+   "at": [
+    110,
+    5
+   ]
+  },
+  {
+   "from": "r15",
+   "to": "r14",
+   "kind": "door",
+   "at": [
+    114,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r16",
+   "kind": "door",
+   "at": [
+    21,
+    0
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r17",
+   "kind": "door",
+   "at": [
+    71,
+    -2
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    9,
+    1
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "key",
+   "at": [
+    23,
+    1
+   ],
+   "floor": "f0",
+   "key": "A"
+  },
+  {
+   "kind": "key",
+   "at": [
+    51,
+    1
+   ],
+   "floor": "f0",
+   "key": "B"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    63,
+    1
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    17,
+    -3
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    69,
+    -7
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    123,
+    3
+   ],
+   "floor": "f0"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "stalker",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r8",
+   "enemies": [
+    {
+     "kind": "stalker",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r12",
+   "enemies": [
+    {
+     "kind": "stalker",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r4",
+  "r6",
+  "r8",
+  "r10",
+  "r12",
+  "r14"
+ ],
+ "optional": [
+  [
+   "r2",
+   "r16"
+  ],
+  [
+   "r8",
+   "r17"
+  ]
+ ],
+ "notes": [],
+ "mechanics": [
+  "keys-and-doors",
+  "checkpoints"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

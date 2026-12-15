@@ -1,0 +1,156 @@
+{
+ "key": "centipede",
+ "title": "the one field and the player strip",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ENTRY ROW",
+   "rect": [
+    0,
+    0,
+    30,
+    4
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OBSTACLE FIELD (about 30)",
+   "rect": [
+    0,
+    4,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "PLAYER STRIP (bottom fifth)",
+   "rect": [
+    0,
+    28,
+    30,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    17,
+    4
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    17,
+    28
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "spawn",
+   "at": [
+    15,
+    3
+   ],
+   "floor": "f0",
+   "label": "CHAIN ENTERS"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    21,
+    13
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    3,
+    15
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    7,
+    19
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "start",
+   "at": [
+    17,
+    33
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    19,
+    1
+   ],
+   "floor": "f0",
+   "label": "CLEAR CHAIN"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "segment",
+     "count": 12
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r3",
+  "r2",
+  "r1"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "single-screen",
+  "score"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

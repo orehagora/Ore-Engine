@@ -1,0 +1,123 @@
+{
+ "key": "zone_of_the_enders",
+ "title": "First area: an open air zone over a small district with a hangar interior, groups of 3-8 enemies, a boss ends the arc (6-8 areas on a hub map)",
+ "archetype": "open_arena",
+ "grid": 2,
+ "speed": 15,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AIR ZONE",
+   "rect": [
+    0,
+    0,
+    22,
+    16
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HANGAR",
+   "rect": [
+    22,
+    0,
+    10,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS VOLUME",
+   "rect": [
+    32,
+    0,
+    14,
+    16
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    22,
+    8
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    32,
+    8
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    11,
+    8
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    27,
+    8
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "boss",
+   "at": [
+    39,
+    8
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    40,
+    9
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r0",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2"
+ ]
+}

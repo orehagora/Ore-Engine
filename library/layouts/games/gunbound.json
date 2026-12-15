@@ -1,0 +1,70 @@
+{
+ "key": "gunbound",
+ "title": "one map, about 2-3 screens wide (about 6 terrains)",
+ "archetype": "side_arena",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "WIDE ARENA",
+   "rect": [
+    0,
+    0,
+    80,
+    24
+   ]
+  }
+ ],
+ "links": [],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    3,
+    1
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1"
+ ],
+ "notes": [
+  "hills and gaps, death below, spawns across top"
+ ],
+ "mechanics": []
+}

@@ -1,0 +1,912 @@
+{
+ "key": "i_m_on_observation_duty",
+ "world": "screen or cards",
+ "camera": [
+  "first person",
+  "fixed"
+ ],
+ "unit": "night",
+ "atoms": [
+  {
+   "id": "desk-locked-view",
+   "group": "camera",
+   "what": "The player sits at a desk looking at a monitor; the body never moves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "walk"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "no-avatar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-click-controls",
+   "group": "interaction",
+   "what": "Everything is done with a mouse: clicking camera buttons and the report form.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "cursor",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cursor-picking",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "security-camera-feeds",
+   "group": "camera",
+   "what": "Each room is watched by one fixed camera whose picture is shown on the monitor.",
+   "input": "",
+   "numbers": {
+    "rooms": "5 to 8"
+   },
+   "feedback": "camera picture",
+   "needs": [
+    "desk-locked-view"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "security-cameras",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-switch-select",
+   "group": "camera",
+   "what": "The player picks which room camera to show full size; the others show as small buttons.",
+   "input": "click camera button or arrows",
+   "numbers": {},
+   "feedback": "picture swaps",
+   "needs": [
+    "security-camera-feeds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "camera-angle-fixed",
+   "group": "camera",
+   "what": "A room camera never moves, so any change in its picture is a change in the room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "security-camera-feeds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "fixed-camera",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "camera-zoom-inspect",
+   "group": "camera",
+   "what": "The picture can be zoomed a little to inspect corners.",
+   "input": "wheel",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "security-camera-feeds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-zoom",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "camera-grain-timestamp",
+   "group": "audio-feedback",
+   "what": "Feeds look grainy and dim with a date and time stamp.",
+   "input": "",
+   "numbers": {},
+   "feedback": "grain overlay",
+   "needs": [
+    "security-camera-feeds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "screen-filters",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "camera-static-on-switch",
+   "group": "audio-feedback",
+   "what": "Switching cameras flashes a short burst of static.",
+   "input": "",
+   "numbers": {},
+   "feedback": "static",
+   "needs": [
+    "camera-switch-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "reference-look-start",
+   "group": "puzzles",
+   "what": "At the start of the night the player can look at every room in its normal state to memorise it.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "security-camera-feeds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "memory-compare-no-highlight",
+   "group": "puzzles",
+   "what": "Changes are never highlighted; the player must notice them by remembering each room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "reference-look-start"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "anomaly-director-timer",
+   "group": "world",
+   "what": "Anomalies appear on a timer through the night, picking a random kind and room each time.",
+   "input": "",
+   "numbers": {
+    "interval": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "security-camera-feeds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "random-events",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "anomaly-rate-rises",
+   "group": "time",
+   "what": "The rate of new anomalies grows through the night to a peak.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "anomaly-object-moved",
+   "group": "puzzles",
+   "what": "A prop in a room moves or turns a little.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "anomaly-object-vanished",
+   "group": "puzzles",
+   "what": "A prop disappears from a room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "anomaly-object-added",
+   "group": "puzzles",
+   "what": "A new prop appears or a prop changes its look.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "anomaly-light-on",
+   "group": "puzzles",
+   "what": "A light that was off turns on or gets brighter.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "anomaly-light-dim",
+   "group": "puzzles",
+   "what": "A room gets darker as a light goes out.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "anomaly-camera-fault",
+   "group": "puzzles",
+   "what": "One camera's picture breaks up, shifts colour or goes to static.",
+   "input": "",
+   "numbers": {},
+   "feedback": "static wash",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "anomaly-intruder-stand",
+   "group": "enemies",
+   "what": "A figure stands still in a corner or doorway, sometimes facing the camera.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "anomaly-intruder-approach",
+   "group": "enemies",
+   "what": "A figure moves closer to the camera, or into rooms nearer the player, over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "anomaly-intruder-stand"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "anomaly-intruder-hidden",
+   "group": "enemies",
+   "what": "A figure squats or half hides behind furniture.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "anomaly-intruder-stand"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "anomaly-door-swing",
+   "group": "puzzles",
+   "what": "A door in a room is suddenly open or shut.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "anomaly-device-on",
+   "group": "puzzles",
+   "what": "A television or radio switches itself on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "anomaly-picture-changed",
+   "group": "puzzles",
+   "what": "A picture on a wall changes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "anomaly-escalate-old",
+   "group": "puzzles",
+   "what": "An anomaly left unreported for long may grow worse.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "anomaly-sound-cue",
+   "group": "audio-feedback",
+   "what": "Some anomalies make a sound when they appear.",
+   "input": "",
+   "numbers": {},
+   "feedback": "creak or sting",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "report-form",
+   "group": "ui-menus",
+   "what": "A report button opens a form where the player chooses an anomaly type and a room.",
+   "input": "click report, pick type and room",
+   "numbers": {},
+   "feedback": "form window",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "report-type-list",
+   "group": "ui-menus",
+   "what": "The type list holds object moved, object gone, extra object, intruder, light, camera fault and other.",
+   "input": "pick one",
+   "numbers": {
+    "types": "about 6"
+   },
+   "feedback": "list",
+   "needs": [
+    "report-form"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "report-match-type-room",
+   "group": "puzzles",
+   "what": "A report is right only if both the type and the room match an open anomaly.",
+   "input": "send report",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "report-form"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "report-right-clears",
+   "group": "puzzles",
+   "what": "A right report removes the anomaly and the room goes back to normal.",
+   "input": "",
+   "numbers": {},
+   "feedback": "message: anomaly fixed",
+   "needs": [
+    "report-match-type-room"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "report-wrong-penalty",
+   "group": "puzzles",
+   "what": "A wrong report finds nothing and counts against the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "message: no anomaly found",
+   "needs": [
+    "report-match-type-room"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "report-processing-delay",
+   "group": "puzzles",
+   "what": "Filing a report takes a short while during which no other report can be sent.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "progress text",
+   "needs": [
+    "report-form"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "report-log",
+   "group": "ui-hud",
+   "what": "A list of past reports with times and results is kept.",
+   "input": "",
+   "numbers": {},
+   "feedback": "log",
+   "needs": [
+    "report-form"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "open-anomaly-limit",
+   "group": "match-rules",
+   "what": "Too many unreported anomalies at once ends the night in failure.",
+   "input": "",
+   "numbers": {
+    "limit": "unknown"
+   },
+   "feedback": "warning text",
+   "needs": [
+    "anomaly-director-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "open-anomaly-warning",
+   "group": "ui-hud",
+   "what": "When open anomalies near the limit a warning is shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "warning",
+   "needs": [
+    "open-anomaly-limit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "night-clock",
+   "group": "time",
+   "what": "A clock runs through the night from a start time to morning.",
+   "input": "",
+   "numbers": {
+    "end": "6 AM",
+    "length": "15 to 30 min"
+   },
+   "feedback": "clock on screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "time-limit",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "win-reach-morning",
+   "group": "match-rules",
+   "what": "Reaching morning with open anomalies under the limit wins the night.",
+   "input": "",
+   "numbers": {},
+   "feedback": "morning screen",
+   "needs": [
+    "night-clock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "game-over-screen",
+   "group": "ui-menus",
+   "what": "Losing shows a short frightening fail scene and a game-over screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "jump scare",
+   "needs": [
+    "open-anomaly-limit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "game-over",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "jump-scare-on-fail",
+   "group": "audio-feedback",
+   "what": "The fail scene ends with a figure lunging at the camera with a loud sound.",
+   "input": "",
+   "numbers": {},
+   "feedback": "jump scare",
+   "needs": [
+    "game-over-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "jump-scares",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "night-result-screen",
+   "group": "ui-menus",
+   "what": "At the end a screen shows right and wrong reports and missed anomalies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "result list",
+   "needs": [
+    "win-reach-morning"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-bonus-tally",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hard-night-variant",
+   "group": "match-rules",
+   "what": "A harder night or mode has more anomalies and a faster rate.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "difficulty",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "secrets-hidden",
+   "group": "pickups",
+   "what": "Secret findings can be discovered on the cameras.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "radio-voice-hint",
+   "group": "dialogue",
+   "what": "A voice or note gives short instructions at the start.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text or voice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "tutorial-prompts",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "ambient-drone-creaks",
+   "group": "audio-feedback",
+   "what": "A low drone, creaks and a clock tick play all night.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "anomaly-sting",
+   "group": "audio-feedback",
+   "what": "A short sting can play as an anomaly appears or is fixed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sting",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-results-only",
+   "group": "save",
+   "what": "Results and achievements are kept; a night cannot be saved part way.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-report-anomaly",
+   "group": "meta",
+   "what": "The auto-player compares each feed to its stored reference and files a report for each difference.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "report-form"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "desk-locked-view",
+  "mouse-click-controls",
+  "security-camera-feeds",
+  "camera-switch-select",
+  "camera-angle-fixed",
+  "camera-zoom-inspect",
+  "camera-grain-timestamp",
+  "camera-static-on-switch",
+  "reference-look-start",
+  "memory-compare-no-highlight",
+  "anomaly-director-timer",
+  "anomaly-rate-rises",
+  "anomaly-object-moved",
+  "anomaly-object-vanished",
+  "anomaly-object-added",
+  "anomaly-light-on",
+  "anomaly-light-dim",
+  "anomaly-camera-fault",
+  "anomaly-intruder-stand",
+  "anomaly-intruder-approach",
+  "anomaly-intruder-hidden",
+  "anomaly-door-swing",
+  "anomaly-device-on",
+  "anomaly-picture-changed",
+  "anomaly-escalate-old",
+  "anomaly-sound-cue",
+  "report-form",
+  "report-type-list",
+  "report-match-type-room",
+  "report-right-clears",
+  "report-wrong-penalty",
+  "report-processing-delay",
+  "report-log",
+  "open-anomaly-limit",
+  "open-anomaly-warning",
+  "night-clock",
+  "win-reach-morning",
+  "game-over-screen",
+  "jump-scare-on-fail",
+  "night-result-screen",
+  "secrets-hidden",
+  "radio-voice-hint",
+  "ambient-drone-creaks",
+  "anomaly-sting",
+  "title-menu",
+  "settings-menu",
+  "achievements-list",
+  "save-results-only",
+  "bot-report-anomaly"
+ ],
+ "not_sure": [
+  "The first game's room count, camera count, night length and anomaly count are from memory.",
+  "Whether a wrong report has a penalty beyond a cooldown, and how long the cooldown is, is not known.",
+  "Whether the first game has one night or several, and a harder mode, is not settled.",
+  "Which anomaly kinds (TV on, painting changed) are only in later games of the series.",
+  "The number of open anomalies that ends the night is unknown."
+ ]
+}

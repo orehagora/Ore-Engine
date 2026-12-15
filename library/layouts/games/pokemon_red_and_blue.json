@@ -1,0 +1,315 @@
+{
+ "key": "pokemon_red_and_blue",
+ "title": "Start town, route with 3-9 trainers, second town with gym, one gated shortcut; 11 towns, 25 routes in all",
+ "archetype": "town_route",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "START TOWN",
+   "rect": [
+    0,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROUTE 1",
+   "rect": [
+    12,
+    0,
+    16,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "TOWN 2",
+   "rect": [
+    28,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROUTE 2",
+   "rect": [
+    40,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "GYM",
+   "rect": [
+    40,
+    12,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROUTE 3",
+   "rect": [
+    24,
+    12,
+    16,
+    6
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "TOWN 3",
+   "rect": [
+    12,
+    12,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SHORTCUT PATCH",
+   "rect": [
+    40,
+    -6,
+    6,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    12,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    28,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "gap",
+   "at": [
+    40,
+    1
+   ],
+   "needs": "CUT"
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    53,
+    12
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    40,
+    13
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    24,
+    13
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    41,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    5,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    6,
+    6
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    33,
+    6
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    34,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    46,
+    18
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    17,
+    18
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    18,
+    18
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    42,
+    -3
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    35,
+    5
+   ],
+   "gives": "CUT",
+   "label": "ABILITY"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    19,
+    18
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "optional": [
+  [
+   "r3",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

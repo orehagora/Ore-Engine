@@ -1,0 +1,137 @@
+{
+ "file": "engine/game/board.cpp",
+ "lines": 298,
+ "summary": "Board trick sports on the vehicle mover's 'board' ride kind: ramps that raise the floor, flips and spins in the air with clean-landing rules, rail grinds with a balance minigame, a combo score banked after a window, bails with stun; the auto-player rides the course.",
+ "atoms": [
+  {
+   "id": "ramp-surface",
+   "what": "Each ramp is a wedge rising 'height' over its length along its yaw; the mover's ground query takes the ramp top where the rider is not below it by more than 0.5 m (a higher side is a wall).",
+   "record_keys": ["board", "board.ramps", "board.ramps[].at", "board.ramps[].size", "board.ramps[].yaw", "board.ramps[].height", "vehicles"],
+   "data_files": ["game/vehicles.json"],
+   "functions": ["Board::make", "Board::setup", "Board::floor", "Board::render"],
+   "hooks": {"build": "game.cpp:581 Board::make (only with g.rides) + board->setup", "step": "vehicle.cpp:216 env ground asks board->floor", "draw": "game.cpp:1567 board->render"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g.rides (list, home.y for the base height)"],
+   "bot": "rides from 6 m before each ramp to 4 m past it",
+   "checked_by": ["board_checks.cpp: board: the ramp is N m high in the middle, at its foot; nothing beside it; a rise above the rider's height is a wall", "board_checks.cpp: board: up the ramp the board climbs and leaves the lip airborne"],
+   "hard_coded": ["0.5 m wall threshold", "ramp/rail colours", "flat course: one base height from the board's home"]
+  },
+  {
+   "id": "air-flip-trick",
+   "what": "In the air, pressing 'trick' (Space) after 0.03 s starts a flip that takes flip_time (0.45 s); a finished flip is a 'kickflip' worth points.flip (150); landing mid-flip is a bail.",
+   "record_keys": ["board.flip_time", "board.points.flip", "keys"],
+   "data_files": [],
+   "functions": ["Board::tick", "Board::_land"],
+   "hooks": {"after_move": "game.cpp:1071 board->tick (after _move)", "keys": "game.cpp:274 trick Space (while g.board)", "events": "happened(\"trick\", name), happened(\"landed_trick\", n)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Ride pitch, yaw, cam_yaw", "g.held"],
+   "bot": "flips once when its estimated air time is 0.5 s or more",
+   "checked_by": ["board_checks.cpp: board: landed clean after a flip and N degrees of spin: 2 tricks in the combo"],
+   "hard_coded": ["0.03 s minimum air before a flip (min_air is documented but never read)", "trick name 'kickflip'"]
+  },
+  {
+   "id": "air-spin-trick",
+   "what": "A / D in the air spin the rider at spin_rate (540 deg/s); every completed half turn adds a '180', '360'... trick worth points.spin (100); the camera keeps its take-off yaw.",
+   "record_keys": ["board.spin_rate", "board.points.spin"],
+   "data_files": [],
+   "functions": ["Board::tick"],
+   "hooks": {"after_move": "game.cpp:1071 board->tick"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g.keys raw A/D/arrows", "Ride yaw, cam_yaw"],
+   "bot": "spins to 180 or 360 by its estimated air time (gravity and height)",
+   "checked_by": ["board_checks.cpp: board: landed clean after a flip and N degrees of spin"],
+   "hard_coded": ["raw A/D/arrow scancodes", "bot air-time bands 0.5 s / 0.95 s"]
+  },
+  {
+   "id": "landing-clean-or-bail",
+   "what": "A landing after tricks is clean only within 0.8 rad of a whole half turn and with no flip in progress; otherwise it is a bail: combo lost, speed cut to 15%, 1 s stun with no riding.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Board::clean", "Board::_land", "Board::_bail"],
+   "hooks": {"events": "happened(\"bail\", why)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Ride vel, yaw, pitch"],
+   "bot": "caps its spin at the target so it lands clean",
+   "checked_by": ["board_checks.cpp: board: a landing is clean within 0.8 rad of a half turn", "board_checks.cpp: board: a quarter turn at the landing is a bail, the combo is gone"],
+   "hard_coded": ["tolerance 0.8 rad", "stun 1 s", "speed kept 0.15, 0.9 per step while stunned"]
+  },
+  {
+   "id": "rail-grind",
+   "what": "Coming down low onto a rail going along it (within 0.7 m, under 0.35 m above, at least 2 m/s, 0.6 aligned) starts a grind worth points.grind plus points.grind_s per second, sliding along at least 4 m/s and hopping off the end.",
+   "record_keys": ["board.rails", "board.rails[].from", "board.rails[].to", "board.rails[].height", "board.points.grind", "board.points.grind_s"],
+   "data_files": [],
+   "functions": ["Board::_rail_under", "Board::_land", "Board::_grind", "Board::render"],
+   "hooks": {"after_move": "game.cpp:1071 board->tick", "events": "happened(\"grind\", index)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Ride pos/prev/vel/yaw/cam_yaw/ground/air", "g.player.position / velocity / on_floor (written directly)"],
+   "bot": "rides to the rail's near end and ollies just before it (jump from the ride's 'jump')",
+   "checked_by": ["board_checks.cpp: board: the auto-player in N s: tricks, grinds, combos"],
+   "hard_coded": ["rail entry window numbers 0.7 / 0.35 / 0.2 m, 2 m/s, 0.6 alignment, 0.02-0.98 along", "min grind speed 4 m/s, end hop 3 m/s"]
+  },
+  {
+   "id": "grind-balance",
+   "what": "While grinding a balance value drifts by a sine wave and its own lean (unstable) and is pushed back by A/D (control); reaching +/-1 falls off the rail as a bail; a balance bar shows it.",
+   "record_keys": ["board.balance", "board.balance.drift", "board.balance.unstable", "board.balance.control"],
+   "data_files": [],
+   "functions": ["Board::lean", "Board::_grind", "Board::hud"],
+   "hooks": {"draw": "hud.cpp:314 board->hud"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g.keys raw A/D/arrows"],
+   "bot": "steers against its lean (-bal x 6 clamped)",
+   "checked_by": ["board_checks.cpp: board: left alone the lean passes the rail's edge; held against it (A and D) it stays within", "board_checks.cpp: board: the score and the balance bar draw"],
+   "hard_coded": ["sine frequency 3.1"]
+  },
+  {
+   "id": "combo",
+   "what": "Tricks landed within 'window' (2 s) of the last landing chain into a combo; when the window closes the sum times the number of tricks is banked into the score (best kept); a bail loses the chain.",
+   "record_keys": ["board.window"],
+   "data_files": [],
+   "functions": ["Board::_add", "Board::_bank", "Board::hud"],
+   "hooks": {"after_move": "game.cpp:1071 board->tick", "draw": "hud.cpp:314 board->hud (SCORE, COMBO xN)", "events": "happened(\"combo\", multiplier) when 2+"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": [],
+   "bot": "chains tricks off the ramp and the rail",
+   "checked_by": ["board_checks.cpp: board: the window closes and the combo banks (150 + 100) x 2 = 500"],
+   "hard_coded": []
+  },
+  {
+   "id": "board-course-auto-player",
+   "what": "The auto-player on a board rides each ramp and rail in turn (approach point, then exit point, giving up on a stage after 14 s), and Board::aim feeds that target into the walking bot.",
+   "record_keys": ["board.ramps", "board.rails"],
+   "data_files": [],
+   "functions": ["Board::tick", "Board::aim"],
+   "hooks": {"bot": "game.cpp:1409 board->aim overrides the bot's target", "plan": "game.cpp:1769 board->goal_line / doing"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g.rides->riding"],
+   "bot": "this is the bot",
+   "checked_by": ["board_checks.cpp: board: the auto-player earns First Trick, Grinder and Combo"],
+   "hard_coded": ["approach 6 m before / 4 m after", "stage timeout 14 s", "arrive 2.5 m / -1.5 m"]
+  },
+  {
+   "id": "achievement-set-board",
+   "what": "Records with board + vehicles get First Trick (/ev/trick), Grinder (/ev/grind) and Combo (/ev/combo).",
+   "record_keys": ["board", "vehicles"],
+   "data_files": [],
+   "functions": ["Board::achievements"],
+   "hooks": {"build": "achievements.cpp:43 Ach::list"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": [],
+   "bot": "earns them",
+   "checked_by": ["board_checks.cpp: board: the auto-player earns First Trick, Grinder and Combo"],
+   "hard_coded": ["achievement ids, names and plans in code"]
+  }
+ ],
+ "overlaps": [
+  {"with": "vehicle.cpp", "what": "Board drives Ride state (pos, vel, yaw, pitch, ground, air) directly and writes g.player position/velocity during a grind, beside the vehicle mover that owns the same fields; ollie/jump, slopes and chase camera are the mover's."},
+  {"with": "melee.cpp / combos", "what": "A second 'combo' scorer (melee combo strings); combo windows exist twice."},
+  {"with": "game.cpp key table", "what": "trick (Space) shares Space with jump (the ollie); A/D spin and balance read raw scancodes that also steer the ride."},
+  {"with": "game.cpp draw", "what": "game.cpp:1567-1568 'if (board) board->render(); else if (...) body.draw();' so with a board present the walking body is never drawn by that line."}
+ ],
+ "coupling": [
+  "Needs g.rides with a ride whose kind is board.kind ('board'); Board::make returns null without rec 'vehicles'.",
+  "Assumes a flat course at the board's home height.",
+  "vehicle.cpp calls back into board->floor for the ground height.",
+  "Writes g.player position/velocity/on_floor directly while grinding."
+ ],
+ "notes": "Not saved in Game::save nor a Progress part: score, combo and run are lost on a live rebuild. 'min_air' is documented in board.h but never read (0.03 s and 0.05 s fixed). board->tick runs after _move (after-move hook) and after the sandbox early return."
+}

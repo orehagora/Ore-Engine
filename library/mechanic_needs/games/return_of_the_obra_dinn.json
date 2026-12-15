@@ -1,0 +1,1022 @@
+{
+ "key": "return_of_the_obra_dinn",
+ "world": "fixed levels",
+ "camera": [
+  "first person"
+ ],
+ "unit": "chapter",
+ "atoms": [
+  {
+   "id": "level-based",
+   "group": "world",
+   "what": "One single closed multi-floor location; no level chain, all progress is in the book.",
+   "input": "",
+   "numbers": {
+    "floors": "3-5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "The view is from eye height with no body or hands shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "The mouse or right stick turns the view; vertical look is clamped.",
+   "input": "mouse / right stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The investigator walks slowly about the location.",
+   "input": "WASD / stick",
+   "numbers": {
+    "speed": "about 3 m/s"
+   },
+   "feedback": "footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run-hold",
+   "group": "movement",
+   "what": "A run key moves faster.",
+   "input": "hold run",
+   "numbers": {},
+   "feedback": "run animation",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "sprint",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "jump-disabled",
+   "group": "movement",
+   "what": "There is no jump and no crouch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "jumping"
+   ],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ladder-climb",
+   "group": "movement",
+   "what": "Ladders and stairs join the floors; ladders are climbed by walking into them.",
+   "input": "walk into ladder",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interact-use",
+   "group": "interaction",
+   "what": "One button picks up, opens or uses what is looked at.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "prompt",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "interact-use",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hover-target-highlight",
+   "group": "ui-hud",
+   "what": "Usable things highlight when looked at.",
+   "input": "look at",
+   "numbers": {},
+   "feedback": "outline",
+   "needs": [
+    "interact-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "door-open",
+   "group": "level-pieces",
+   "what": "Doors open when used or approached and let the body through.",
+   "input": "use / walk in",
+   "numbers": {},
+   "feedback": "door anim, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "door-locked-key",
+   "group": "level-pieces",
+   "what": "A few doors stay locked until a key-like item is found or a story step is reached.",
+   "input": "use door",
+   "numbers": {},
+   "feedback": "locked sound",
+   "needs": [
+    "inventory-key-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory-key-items",
+   "group": "inventory",
+   "what": "A few key items are kept; there is no other inventory.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "peephole-view",
+   "group": "level-pieces",
+   "what": "A viewing hole shows a room that cannot be entered.",
+   "input": "use peephole",
+   "numbers": {},
+   "feedback": "close view",
+   "needs": [
+    "interact-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "secret-area",
+   "group": "world",
+   "what": "A hidden passage links some rooms.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "replay-device-use",
+   "group": "puzzles",
+   "what": "A device used on a body or its remains starts the replay of that person's last moment.",
+   "input": "use device on remains",
+   "numbers": {},
+   "feedback": "device opens, glow",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "replay-sound-first",
+   "group": "audio-feedback",
+   "what": "A replay starts on a dark screen with the sound of the last seconds (talk, shouts, bangs), then the picture fades in.",
+   "input": "",
+   "numbers": {},
+   "feedback": "black screen, voices",
+   "needs": [
+    "replay-device-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "replay-frozen-snapshot",
+   "group": "puzzles",
+   "what": "The replay is one held moment: every figure is frozen mid-action and the player walks freely among them.",
+   "input": "walk",
+   "numbers": {},
+   "feedback": "frozen scene, particles hanging",
+   "needs": [
+    "replay-device-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "replay-area-wide",
+   "group": "puzzles",
+   "what": "The frozen moment covers the rooms and floors around the death, not only the one room, up to an edge.",
+   "input": "walk",
+   "numbers": {},
+   "feedback": "edge fades out",
+   "needs": [
+    "replay-frozen-snapshot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "replay-chain-bodies",
+   "group": "puzzles",
+   "what": "Bodies seen inside a snapshot can be used too, opening their own earlier snapshot, so deaths form a tree.",
+   "input": "use device on body in scene",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "replay-frozen-snapshot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "replay-exit-return",
+   "group": "puzzles",
+   "what": "Leaving the snapshot, or its time running out, returns to the present at the first body.",
+   "input": "device button",
+   "numbers": {},
+   "feedback": "fade",
+   "needs": [
+    "replay-frozen-snapshot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "replay-timer-exit",
+   "group": "time",
+   "what": "A snapshot can only be explored for a short time before it ends by itself.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sound cue",
+   "needs": [
+    "replay-frozen-snapshot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "replay-revisit-from-book",
+   "group": "ui-menus",
+   "what": "A seen snapshot can be replayed later from the book.",
+   "input": "book page",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "journal-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scene-order-time",
+   "group": "puzzles",
+   "what": "Each snapshot is a moment in time; the book sorts them in time order although they are found in any order.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "journal-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chapter-unlock-by-progress",
+   "group": "progression",
+   "what": "Scenes belong to chapters; later chapters open as earlier parts are finished, and found chapters can be done in any order.",
+   "input": "",
+   "numbers": {
+    "chapters": "about 10"
+   },
+   "feedback": "new page",
+   "needs": [
+    "journal-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "journal-book",
+   "group": "ui-menus",
+   "what": "A book opened at any time holds the roster, a floor plan, portraits and the answer pages.",
+   "input": "book key",
+   "numbers": {},
+   "feedback": "book pages",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "portrait-sketch-pages",
+   "group": "ui-menus",
+   "what": "Each person has a drawn portrait that appears once seen alive or dead in a snapshot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sketch appears",
+   "needs": [
+    "journal-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "roster-list",
+   "group": "ui-menus",
+   "what": "A list of everyone aboard with rank and job, but not which face is which name.",
+   "input": "book",
+   "numbers": {
+    "people": "60 (ours 40)"
+   },
+   "feedback": "",
+   "needs": [
+    "journal-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "floor-plan-pages",
+   "group": "ui-menus",
+   "what": "Plan sheets of each floor show where each snapshot happened.",
+   "input": "book",
+   "numbers": {},
+   "feedback": "marks on plan",
+   "needs": [
+    "journal-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tag-person-in-scene",
+   "group": "interaction",
+   "what": "Looking at a figure in a snapshot and pressing the book key opens their page.",
+   "input": "book key while looking",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "journal-book",
+    "replay-frozen-snapshot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "name-pick-from-list",
+   "group": "puzzles",
+   "what": "Each person is named by picking from the list of names; names already confirmed drop off for bodies.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "name list",
+   "needs": [
+    "journal-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fate-pick-from-list",
+   "group": "puzzles",
+   "what": "How each person ended is chosen from a fixed list of specific causes, sometimes more than one being right.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "cause list",
+   "needs": [
+    "journal-book"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "killer-pick",
+   "group": "puzzles",
+   "what": "When the cause involves someone or something, the one who did it must also be named.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "name list",
+   "needs": [
+    "fate-pick-from-list"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fate-missing-alive",
+   "group": "puzzles",
+   "what": "A person who did not die gets a fate of where they ended up instead of a cause.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "fate-pick-from-list"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "batch-confirm-three",
+   "group": "puzzles",
+   "what": "The book marks fates right only three at a time, when three full entries are correct together.",
+   "input": "",
+   "numbers": {
+    "batch": "3"
+   },
+   "feedback": "sting, entries go solid",
+   "needs": [
+    "name-pick-from-list",
+    "fate-pick-from-list"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-wrong-feedback",
+   "group": "puzzles",
+   "what": "There is no hint and no per-entry wrong mark; an entry is only right or not yet.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "batch-confirm-three"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "win-fate-count",
+   "group": "match-rules",
+   "what": "The game ends when almost every fate is right.",
+   "input": "",
+   "numbers": {
+    "needed": "58 of 60"
+   },
+   "feedback": "closing scene",
+   "needs": [
+    "batch-confirm-three"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clue-looks",
+   "group": "puzzles",
+   "what": "Faces, builds, clothes, hats and marks link snapshots of the same person.",
+   "input": "look",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "replay-frozen-snapshot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clue-speech-language",
+   "group": "puzzles",
+   "what": "Spoken names, titles, languages and accents tell who someone is.",
+   "input": "listen",
+   "numbers": {},
+   "feedback": "subtitles",
+   "needs": [
+    "replay-sound-first"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clue-place-job",
+   "group": "puzzles",
+   "what": "Where someone stands, sleeps and works, and who they are with, hints at their job.",
+   "input": "look",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "replay-frozen-snapshot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clue-belongings",
+   "group": "puzzles",
+   "what": "Items held or left behind tie a person to a place or trade.",
+   "input": "look",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "replay-frozen-snapshot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clue-elimination",
+   "group": "puzzles",
+   "what": "When others are placed, the last free name fits the remaining face.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "name-pick-from-list"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-frozen-pose",
+   "group": "allies",
+   "what": "Figures never move; each is a posed body with at most one voice line at scene start.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "replay-frozen-snapshot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-fail-state",
+   "group": "meta",
+   "what": "No death, no time limit, no lose state.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "death-reload-save",
+    "lives-counter",
+    "game-over-screen"
+   ],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-none",
+   "group": "ui-hud",
+   "what": "No HUD; only the book shows progress.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clean screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dither-two-tone-look",
+   "group": "world",
+   "what": "The whole picture is two colours with ordered dither and sharp edges.",
+   "input": "",
+   "numbers": {
+    "colours": "2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "palette-choice",
+   "group": "ui-menus",
+   "what": "The two colours can be picked from a few palettes.",
+   "input": "settings",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "dither-two-tone-look"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "motion-dither-smoothing",
+   "group": "ui-menus",
+   "what": "A smoothing of the dither while moving reduces motion sickness.",
+   "input": "settings",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "dither-two-tone-look"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Very little music; quiet live ambience.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-cue-trigger",
+   "group": "audio-feedback",
+   "what": "Sparse music; a sting plays at each confirmed set and at scene starts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music swells",
+   "needs": [
+    "music-ambience"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Book entries and progress save by themselves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "The game state is written to a save and can be loaded back.",
+   "input": "menu / automatic",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "subtitles-language",
+   "group": "ui-menus",
+   "what": "Spoken lines show as subtitles; text language can be chosen.",
+   "input": "settings",
+   "numbers": {},
+   "feedback": "subtitle text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "subtitles-language",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cutscenes",
+   "group": "meta",
+   "what": "A short opening and a closing sequence frame the work.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Doing set feats records an achievement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "level-based",
+  "first-person",
+  "mouse-look",
+  "walking",
+  "run-hold",
+  "jump-disabled",
+  "ladder-climb",
+  "interact-use",
+  "hover-target-highlight",
+  "door-open",
+  "door-locked-key",
+  "inventory-key-items",
+  "peephole-view",
+  "secret-area",
+  "replay-device-use",
+  "replay-sound-first",
+  "replay-frozen-snapshot",
+  "replay-area-wide",
+  "replay-chain-bodies",
+  "replay-exit-return",
+  "replay-timer-exit",
+  "replay-revisit-from-book",
+  "scene-order-time",
+  "chapter-unlock-by-progress",
+  "journal-book",
+  "portrait-sketch-pages",
+  "roster-list",
+  "floor-plan-pages",
+  "tag-person-in-scene",
+  "name-pick-from-list",
+  "fate-pick-from-list",
+  "killer-pick",
+  "fate-missing-alive",
+  "batch-confirm-three",
+  "no-wrong-feedback",
+  "win-fate-count",
+  "clue-looks",
+  "clue-speech-language",
+  "clue-place-job",
+  "clue-belongings",
+  "clue-elimination",
+  "npc-frozen-pose",
+  "no-fail-state",
+  "hud-none",
+  "dither-two-tone-look",
+  "palette-choice",
+  "motion-dither-smoothing",
+  "music-ambience",
+  "music-cue-trigger",
+  "autosave",
+  "save-load",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "subtitles-language",
+  "cutscenes",
+  "achievements"
+ ],
+ "not_sure": [
+  "The run key, the chapter count (about 10) and autosave of book entries are from memory.",
+  "Number of snapshot scenes (about 50-60) and people per scene (1-15) are memory estimates.",
+  "The size of the cause-of-death list is not known.",
+  "The end-game batch size rule (\"last six in sets of two\") is ambiguous in the source."
+ ]
+}

@@ -1,0 +1,939 @@
+{
+ "file": "engine/core/mechanics.cpp",
+ "lines": 527,
+ "summary": "The keyword engine for game prompts: phrase table from genres/mechanics/learned words, longest-phrase match with clash groups, base/title pick, merge of each kept mechanic's record block by genre, look words, 'A in B', missing-mechanic queue, word learning, and the stage-1 game plan (skeleton). No header of its own: declared in library.h namespace Mech.",
+ "atoms": [
+  {
+   "id": "prompt-word-tokens",
+   "what": "Lower-cases the prompt, drops ' and the curly apostrophe, turns every non a-z0-9 byte into a space and splits into words (ASCII only: accented letters become breaks).",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Mech::_tokens"
+   ],
+   "hooks": {
+    "build": "mechanics.cpp:122 Mech::game, mechanics.cpp:440 Mech::skeleton, library.cpp:679 Lib::understood, explain.cpp:115 Lib::explain; explain.cpp:198 save_word (game)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: mechanics_checks 'FPS GTA!' resolves like 'fps gta'"
+   ],
+   "hard_coded": [
+    "ASCII a-z0-9 only"
+   ]
+  },
+  {
+   "id": "word-table-build",
+   "what": "Builds the phrase table: genres[].word and .also, then aliases[].word (by means), then words_learned genres (means a genre, or a list of known mechanic ids), then each mechanic's id and words; the first writer of a phrase wins; records the longest phrase length, the ignore set and the bases that have a genre.",
+   "record_keys": [],
+   "data_files": [
+    "library/genres.json (genres[].word/also/mechanics, aliases[].word/means, ignore, bases[].genre/has)",
+    "library/mechanics.json (mechanics[].id/words)",
+    "library/words_learned.json (genres.<word>.means|mechanics)"
+   ],
+   "functions": [
+    "Mech::build"
+   ],
+   "hooks": {
+    "build": "mechanics.cpp:30 Mech::data"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: mechanics_checks 'private table' (Mech::build on a hand table)",
+    "engine/tests/ore_tests.cpp: mechanics_checks 'a long game name is one word'"
+   ],
+   "hard_coded": [
+    "priority order genres > aliases > learned > mechanic names is code, not data"
+   ]
+  },
+  {
+   "id": "word-table-cache-by-stamp",
+   "what": "Keeps the built table in a static and rebuilds it when the write time of genres.json, mechanics.json or words_learned.json changes (titles.json is not stamped).",
+   "record_keys": [],
+   "data_files": [
+    "library/genres.json",
+    "library/mechanics.json",
+    "library/words_learned.json"
+   ],
+   "functions": [
+    "Mech::data"
+   ],
+   "hooks": {
+    "build": "Mech::game/resolve/status_line/queue when no table passed; explain.cpp:114"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Lib::read",
+    "Lib::read_ref",
+    "Lib::path_of",
+    "Lib::_at"
+   ],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": [
+    "static g_cache, no lock (called from the worker's build thread and tests)"
+   ]
+  },
+  {
+   "id": "prompt-phrase-match-longest",
+   "what": "Walks the tokens left to right taking the longest known phrase (up to 'longest' words); a token with no phrase is 'unknown' unless in genres.json ignore; each hit adds its mechanic ids once, remembering the word each came from.",
+   "record_keys": [],
+   "data_files": [
+    "library/genres.json (ignore)"
+   ],
+   "functions": [
+    "Mech::resolve"
+   ],
+   "hooks": {
+    "build": "mechanics.cpp:122 Mech::game, mechanics.cpp:440 Mech::skeleton, library.cpp:679 Lib::understood, explain.cpp:115 Lib::explain"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: mechanics_checks 'gta fps', 'three genre words, fillers skipped', 'an unknown word is reported', 'no-group mechanic added once'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "mechanic-clash-group-first-wins",
+   "what": "A mechanic whose clash group (mechanics.json group) is already held by an earlier one is dropped and listed with the word that won (earlier word wins: 'gta fps' third person, 'fps gta' first person).",
+   "record_keys": [],
+   "data_files": [
+    "library/mechanics.json (group)"
+   ],
+   "functions": [
+    "Mech::resolve"
+   ],
+   "hooks": {
+    "build": "mechanics.cpp:122 Mech::game, mechanics.cpp:440 Mech::skeleton, library.cpp:679 Lib::understood, explain.cpp:115 Lib::explain"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: mechanics_checks 'gta fps drops first person for third person (camera)', 'fps gta drops third person'",
+    "engine/tests/ore_tests.cpp: game_box_checks 'gta fps plays in third person, fps gta in first person'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "mechanic-status-split",
+   "what": "Sorts each kept mechanic into done / partial / not_done by its mechanics.json status (missing status counts as not done).",
+   "record_keys": [],
+   "data_files": [
+    "library/mechanics.json (status)"
+   ],
+   "functions": [
+    "Mech::resolve"
+   ],
+   "hooks": {
+    "build": "mechanics.cpp:122 Mech::game, mechanics.cpp:440 Mech::skeleton, library.cpp:679 Lib::understood, explain.cpp:115 Lib::explain"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: mechanics_checks 'gta fps split', 'block sandbox is built'"
+   ],
+   "hard_coded": [
+    "'not done' default"
+   ]
+  },
+  {
+   "id": "look-word-recolour",
+   "what": "Look words (genres.json looks[].word/.also) found among the unknown words are taken out of unknown and their looks[].record is merged into the record last; on a record with tactical.maps it is merged into every map too, since tactical copies the chosen map's sky and light over the record.",
+   "record_keys": [
+    "tactical.maps[]",
+    "<any key in genres.json looks[].record, e.g. sky, ambient, sandbox.palette, player_tints>"
+   ],
+   "data_files": [
+    "library/genres.json (looks[].word/also/record)"
+   ],
+   "functions": [
+    "Mech::game",
+    "put_in"
+   ],
+   "hooks": {
+    "build": "library.cpp:220 Lib::resolve -> Mech::game (called by boxes.cpp:21 Boxes::apply, sim.cpp:97 record(), sim.cpp:957, room/judge.cpp:128 for area game)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Lib::read_ref"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: combined prompts check (line ~1979) 'valorant with toys' starts from the saved valorant with the toy look"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "base-world-pick",
+   "what": "Picks the world the game starts in: the first named mechanic (not not_done) that exactly one genres.json base lists in 'has' picks that base; otherwise bases[0].",
+   "record_keys": [
+    "genre"
+   ],
+   "data_files": [
+    "library/genres.json (bases[].genre/has)"
+   ],
+   "functions": [
+    "pick_base"
+   ],
+   "hooks": {
+    "build": "library.cpp:220 Lib::resolve -> Mech::game (called by boxes.cpp:21 Boxes::apply, sim.cpp:97 record(), sim.cpp:957, room/judge.cpp:128 for area game); mechanics.cpp:455 Mech::skeleton"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: game_box_checks 'a game name with another word gives that game's genre'",
+    "engine/tests/ore_tests.cpp: swim_builder_checks 'minecraft with swimming' block world"
+   ],
+   "hard_coded": [
+    "bases[0] fallback"
+   ]
+  },
+  {
+   "id": "title-in-prompt-start-record",
+   "what": "When a genres.json alias that is also a saved prompts.json game key appears as whole words inside a longer prompt and that saved game is of the picked genre, the longest such title's saved record is the start (the exact title alone never reaches here).",
+   "record_keys": [
+    "genre"
+   ],
+   "data_files": [
+    "library/genres.json (aliases[].word)",
+    "library/prompts.json (game.<key>)"
+   ],
+   "functions": [
+    "Mech::game"
+   ],
+   "hooks": {
+    "build": "library.cpp:220 Lib::resolve -> Mech::game (called by boxes.cpp:21 Boxes::apply, sim.cpp:97 record(), sim.cpp:957, room/judge.cpp:128 for area game)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Lib::PROMPTS via lib arg"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: combined prompts 'valorant with toys', 'valorant with zorgle'"
+   ],
+   "hard_coded": [
+    "'Walking sim' default genre"
+   ]
+  },
+  {
+   "id": "title-guest-in-host",
+   "what": "'A in B' (genres.json in.words between two saved titles): B's saved record is the base; every key listed in in.takes that A's record has is copied whole from A (replacing B's); when the two genres differ in.hands.<A genre>.record is merged and its gives count as built; host genre picks the base.",
+   "record_keys": [
+    "<keys named in genres.json in.takes, e.g. body/mover/camera/guns keys>",
+    "genre"
+   ],
+   "data_files": [
+    "library/genres.json (in.words/takes/hands.<genre>.gives/record/called, aliases)",
+    "library/prompts.json"
+   ],
+   "functions": [
+    "Mech::game"
+   ],
+   "hooks": {
+    "build": "library.cpp:220 Lib::resolve -> Mech::game (called by boxes.cpp:21 Boxes::apply, sim.cpp:97 record(), sim.cpp:957, room/judge.cpp:128 for area game)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: combined prompts 'minecraft in valorant', 'valorant in minecraft' (lines ~1963-2001)"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "mechanic-kept-by-base",
+   "what": "A resolved mechanic is kept when it is in the base's has and not not_done, or it is done and writes a record for 'any' or this genre, or the guest's hands give it; done/partial ones not kept are named 'Not in the <genre> yet' and (with a title) queued as missing.",
+   "record_keys": [],
+   "data_files": [
+    "library/genres.json (bases[].has)",
+    "library/mechanics.json (status, record)"
+   ],
+   "functions": [
+    "Mech::game"
+   ],
+   "hooks": {
+    "build": "library.cpp:220 Lib::resolve -> Mech::game (called by boxes.cpp:21 Boxes::apply, sim.cpp:97 record(), sim.cpp:957, room/judge.cpp:128 for area game)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: game_box_checks 'the status line names what was built'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "record-start-closest-or-genre-base",
+   "what": "Without a title the start record is the saved game of the same genre sharing most >3-letter words with the prompt (Lib::_closest, at least 2 hits), else the genre's base record (first saved game of that genre not made by 'by').",
+   "record_keys": [
+    "genre",
+    "tags",
+    "by"
+   ],
+   "data_files": [
+    "library/prompts.json (game)"
+   ],
+   "functions": [
+    "Mech::game",
+    "Lib::_closest",
+    "Lib::_game_base"
+   ],
+   "hooks": {
+    "build": "library.cpp:220 Lib::resolve -> Mech::game (called by boxes.cpp:21 Boxes::apply, sim.cpp:97 record(), sim.cpp:957, room/judge.cpp:128 for area game)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Lib::_closest",
+    "Lib::_game_base",
+    "Lib::norm"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: game_box_checks 'the title stays the base's own'"
+   ],
+   "hard_coded": [
+    "hits > 1",
+    "word length > 3"
+   ]
+  },
+  {
+   "id": "mechanic-record-merge-by-genre",
+   "what": "For each kept mechanic (in prompt order) its mechanics.json record.any then record.<genre> is merged into the start record: objects merge, lists join without duplicates, anything else is replaced; a saved title's (or guest's) own mechanics are skipped.",
+   "record_keys": [
+    "<every key any mechanics.json record block writes, e.g. swim, squad, combat, character, open_world, single_screen, roads, cover, bots, guns, vehicle_only, vehicles, fp>"
+   ],
+   "data_files": [
+    "library/mechanics.json (mechanics[].record.any / record.<genre>)"
+   ],
+   "functions": [
+    "writes",
+    "put_in",
+    "Mech::game"
+   ],
+   "hooks": {
+    "build": "library.cpp:220 Lib::resolve -> Mech::game (called by boxes.cpp:21 Boxes::apply, sim.cpp:97 record(), sim.cpp:957, room/judge.cpp:128 for area game)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: extras_c_builder_checks, swim_builder_checks, squad_builder_checks, charbuild_builder_checks, loot/stealth/adventure/stalker/physics/tactical builder checks (each: words get their record key, a plain prompt none)"
+   ],
+   "hard_coded": [
+    "merge rule (scalar later-wins) fixed in code"
+   ]
+  },
+  {
+   "id": "block-world-seed-from-prompt",
+   "what": "A composed record with a 'sandbox' block gets sandbox.seed = gd_hash(norm(prompt)) mod 100000 so each prompt is a world of its own.",
+   "record_keys": [
+    "sandbox.seed"
+   ],
+   "data_files": [],
+   "functions": [
+    "Mech::game"
+   ],
+   "hooks": {
+    "build": "library.cpp:220 Lib::resolve -> Mech::game (called by boxes.cpp:21 Boxes::apply, sim.cpp:97 record(), sim.cpp:957, room/judge.cpp:128 for area game)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Lib::norm"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: game_box_checks 'a world of its own' (minecraft fps seed differs)"
+   ],
+   "hard_coded": [
+    "100000"
+   ]
+  },
+  {
+   "id": "record-stamp-prompt-by",
+   "what": "A composed record gets prompt (first 150 chars) and by = 'keywords'; it is not saved to prompts.json.",
+   "record_keys": [
+    "prompt",
+    "by"
+   ],
+   "data_files": [],
+   "functions": [
+    "Mech::game"
+   ],
+   "hooks": {
+    "build": "library.cpp:220 Lib::resolve -> Mech::game (called by boxes.cpp:21 Boxes::apply, sim.cpp:97 record(), sim.cpp:957, room/judge.cpp:128 for area game)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: game_box_checks 'a game built from words is not saved'"
+   ],
+   "hard_coded": [
+    "150",
+    "'keywords'"
+   ]
+  },
+  {
+   "id": "build-status-note",
+   "what": "Writes the note: 'Built: <genre> with ...', the saved title started from, what the guest brought, look words, not built / partly built / left out (status_line), 'Not in the <genre> yet', 'Did not understand'.",
+   "record_keys": [],
+   "data_files": [
+    "library/mechanics.json (name)"
+   ],
+   "functions": [
+    "Mech::game",
+    "Mech::status_line",
+    "name_of"
+   ],
+   "hooks": {
+    "build": "library.cpp:220 Lib::resolve -> Mech::game (called by boxes.cpp:21 Boxes::apply, sim.cpp:97 record(), sim.cpp:957, room/judge.cpp:128 for area game)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: mechanics_checks 'status line'",
+    "engine/tests/ore_tests.cpp: game_box_checks 'an unknown word is named and queued once'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "missing-mechanic-queue",
+   "what": "Appends one requests.json entry per not-built mechanic id (area 'mechanic'), adding the word and up to 10 censored prompts to an existing one.",
+   "record_keys": [],
+   "data_files": [
+    "library/requests.json"
+   ],
+   "functions": [
+    "Mech::queue"
+   ],
+   "hooks": {
+    "build": "mechanics.cpp:194 Mech::game"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Lib::read",
+    "Lib::write",
+    "Lib::REQUESTS",
+    "Lib::censor"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: mechanics_checks 'missing mechanics queued once', 'the queue keeps words and prompts'"
+   ],
+   "hard_coded": [
+    "10 prompts",
+    "150 chars"
+   ]
+  },
+  {
+   "id": "word-learn-teach",
+   "what": "Teaches a word: means a known genre, or a list of up to 8 known mechanic ids, or a new mechanic (id regex, known clash group) appended as text before the last '\\n\\t]' of mechanics.json as 'not done'; stored under words_learned.json genres and the cache dropped.",
+   "record_keys": [],
+   "data_files": [
+    "library/words_learned.json (genres)",
+    "library/mechanics.json (written as text)"
+   ],
+   "functions": [
+    "Mech::learn"
+   ],
+   "hooks": {
+    "build": "no engine caller: only ore_tests.cpp:646-648 (the editor uses explain.cpp save_word instead)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Lib::read",
+    "Lib::write",
+    "Lib::censor",
+    "Lib::_at"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: mechanics_checks 'a learned word means a genre', 'a bad answer is refused', 'a new mechanic is added as not done'"
+   ],
+   "hard_coded": [
+    "40 chars",
+    "8 ids",
+    "name 40, notes 120",
+    "file shape '\\n\\t]'"
+   ]
+  },
+  {
+   "id": "game-plan-path",
+   "what": "The stage-1 plan file for a prompt: library/games/<a-z0-9 runs joined by '-', 60 chars>-<first 8 hex of SHA1(norm prompt)>.json (Windows BCrypt).",
+   "record_keys": [],
+   "data_files": [
+    "library/games/<name>-<sha1>.json"
+   ],
+   "functions": [
+    "Mech::plan_path"
+   ],
+   "hooks": {
+    "plan": "library.cpp:1168 Lib::plan (after Boxes::apply, boxes.cpp:26) and library.cpp:196 _planned (record has plan_level)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Lib::norm",
+    "Lib::HOME"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: 'plan: an unseen game prompt writes one stage-1 plan where game_plan.py puts it'"
+   ],
+   "hard_coded": [
+    "60 chars",
+    "8 hex",
+    "same as tools/game_plan.py"
+   ]
+  },
+  {
+   "id": "game-plan-removed-words",
+   "what": "In the plan, 'without/no/minus/remove/except X' up to the next joining word (and/with/but/plus/or/in/on) resolves X and removes its mechanics; clash-dropped ids are also removed.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Mech::skeleton"
+   ],
+   "hooks": {
+    "plan": "library.cpp:1168 Lib::plan (after Boxes::apply, boxes.cpp:26) and library.cpp:196 _planned (record has plan_level)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: \"stage one: 'celeste without dash' plans from the known title\""
+   ],
+   "hard_coded": [
+    "NEG and JOIN word lists"
+   ]
+  },
+  {
+   "id": "game-plan-closest-title",
+   "what": "Finds the known title: the longest titles.json key found as whole words (one-word keys under 4 letters ignored), else the title sharing most resolved mechanics (3 or more, ties to the smaller title).",
+   "record_keys": [],
+   "data_files": [
+    "library/titles.json (titles.<stem>.keys/mechanics)"
+   ],
+   "functions": [
+    "closest_title"
+   ],
+   "hooks": {
+    "plan": "library.cpp:1168 Lib::plan (after Boxes::apply, boxes.cpp:26) and library.cpp:196 _planned (record has plan_level)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: stage one celeste / valorant plan checks"
+   ],
+   "hard_coded": [
+    "min 3 shared",
+    "4 letters"
+   ]
+  },
+  {
+   "id": "game-plan-base-by-title",
+   "what": "With a known title, the plan's base is the genres.json base that runs most of the title's mechanics (runs_in: status done and in base.has or record has 'any' or the base genre).",
+   "record_keys": [],
+   "data_files": [
+    "library/genres.json (bases)",
+    "library/titles.json",
+    "library/mechanics.json (status, record)"
+   ],
+   "functions": [
+    "Mech::skeleton",
+    "runs_in"
+   ],
+   "hooks": {
+    "plan": "library.cpp:1168 Lib::plan (after Boxes::apply, boxes.cpp:26) and library.cpp:196 _planned (record has plan_level)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": []
+  },
+  {
+   "id": "game-plan-mechanic-list",
+   "what": "Lists the plan's mechanics from the prompt, then the title, then (no title) the base's built ones: removed ones and a clash group's later holder skipped; runs_in -> {id, from, score 100}, else 'missing'.",
+   "record_keys": [],
+   "data_files": [
+    "library/mechanics.json",
+    "library/titles.json"
+   ],
+   "functions": [
+    "Mech::skeleton"
+   ],
+   "hooks": {
+    "plan": "library.cpp:1168 Lib::plan (after Boxes::apply, boxes.cpp:26) and library.cpp:196 _planned (record has plan_level)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: 'plan:' and 'stage one:' checks (lines 1576-1651)"
+   ],
+   "hard_coded": [
+    "score 100"
+   ]
+  },
+  {
+   "id": "game-plan-level-area",
+   "what": "A known title gets area1 with its converted level (titles.json level), else the same-archetype title's level that shares most mechanics; record = the prompt key when a saved record exists; missing lists hand-built area 1, areas 2..count and models.",
+   "record_keys": [],
+   "data_files": [
+    "library/titles.json (level, archetype, layout, count.n/of, models)",
+    "library/prompts.json"
+   ],
+   "functions": [
+    "Mech::skeleton"
+   ],
+   "hooks": {
+    "plan": "library.cpp:1168 Lib::plan (after Boxes::apply, boxes.cpp:26) and library.cpp:196 _planned (record has plan_level)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Lib::PROMPTS"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: \"stage one: a title with no converted level gets the same-style title's level\""
+   ],
+   "hard_coded": [
+    "'area1'",
+    "'Area 1'"
+   ]
+  },
+  {
+   "id": "game-plan-ui-achievements-features",
+   "what": "Fills the plan's achievements from titles.json kind_of/kinds ('wins' when an area is planned), ui from ui_of (one per label), and features = names of planned mechanics with no ui whose category is not camera/movement/combat/autoplayer/time; writes the plan unless one exists or Lib::dry.",
+   "record_keys": [],
+   "data_files": [
+    "library/titles.json (kinds, kind_of, ui_of)",
+    "library/games/*.json (written)"
+   ],
+   "functions": [
+    "Mech::skeleton"
+   ],
+   "hooks": {
+    "plan": "library.cpp:1168 Lib::plan (after Boxes::apply, boxes.cpp:26) and library.cpp:196 _planned (record has plan_level)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Lib::dry",
+    "Lib::path_of",
+    "Lib::_at"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: 'stage one: the HUD the switched-on mechanics need is in the plan's ui', 'plan: an existing plan is not overwritten', 'plan: a prompt with an exact record writes none'"
+   ],
+   "hard_coded": [
+    "NOT_FEATURES list",
+    "'wins'"
+   ]
+  }
+ ],
+ "overlaps": [
+  {
+   "with": "engine/core/mechanics.cpp (itself)",
+   "what": "Clash-group first-wins is written twice: Mech::resolve group_of and Mech::skeleton add() groups."
+  },
+  {
+   "with": "engine/core/mechanics.cpp (itself)",
+   "what": "'Does this base run this mechanic' has two rules: Mech::game has() (in base.has and not not_done, or done with a non-empty record.any/<genre>, or hands.gives) vs skeleton runs_in (status done and (in has, or record has an 'any'/<genre> key even if empty)); a partial mechanic in base.has is built by game() but 'missing' in the plan."
+  },
+  {
+   "with": "engine/core/mechanics.cpp (itself)",
+   "what": "Base picked twice: pick_base for the built record vs skeleton's 'base that runs most title mechanics', so plan base_genre can differ from the played record's genre."
+  },
+  {
+   "with": "engine/core/mechanics.cpp (itself)",
+   "what": "Title named in a prompt found two ways: Mech::game via genres.json aliases that are saved prompts.json game keys; skeleton via titles.json keys (closest_title)."
+  },
+  {
+   "with": "engine/core/explain.cpp",
+   "what": "Teaching a game word twice: Mech::learn writes words_learned.json genres; Lib::save_word('game') writes a genres.json alias. Both feed Mech::build with different priority (aliases before learned)."
+  },
+  {
+   "with": "engine/core/library.cpp",
+   "what": "Three tokenizers for one prompt: Mech::_tokens (drops ' and -), Lib::_tokens/_words (keeps ' and -, applies SYNONYMS), Lib::norm (spaces only); Lib::understood mixes Mech::resolve with Lib::_words."
+  },
+  {
+   "with": "engine/core/library.cpp",
+   "what": "Both read-modify-write library/requests.json (Mech::queue, Lib::_queue_words, Lib::resolve queued prompt, Lib::_queue_gear, from_claude) with no shared queue helper; LEARNED is declared in both namespaces (Mech uses its 'genres', Lib its 'words'/'none')."
+  },
+  {
+   "with": "engine/game/game.cpp",
+   "what": "Lib::_planned (fed by skeleton levels[0].level) overwrites record keys with the level file's 'level' block, while game.cpp:159 with_level_file only fills keys the record lacks: two level-into-record paths with opposite precedence."
+  }
+ ],
+ "coupling": [
+  "Mech::game special-cases the 'tactical' record key (tactical.maps gets the look because tactical.h copies the map's sky/light over the record).",
+  "Mech::game special-cases the 'sandbox' key (block sandbox) for the per-prompt seed.",
+  "'Walking sim' is the hard default genre for saved games without 'genre' (Mech::game, Lib::_closest, Lib::_game_base).",
+  "Depends on Lib::_closest, Lib::_game_base, Lib::norm, Lib::censor, Lib::REQUESTS/PROMPTS/HOME/dry from library.cpp.",
+  "plan_path uses Windows BCrypt SHA1 (bcrypt.h) to match tools/game_plan.py."
+ ],
+ "notes": "Order dependence: kept mechanics merge in prompt-word order and scalars are later-wins, so 'A B' and 'B A' can differ beyond the clash group; looks merge after all mechanics; 'in.takes' keys replace whole (no merge). g_cache in Mech::data is an unlocked static used from the worker build thread. titles.json changes do not drop the cache (not needed: skeleton reads it directly). Mech::learn edits mechanics.json as text by finding the last '\\n\\t]'. Records record keys only through mechanics.json/genres.json data: the code itself names only genre, prompt, by, sandbox.seed, tactical.maps."
+}

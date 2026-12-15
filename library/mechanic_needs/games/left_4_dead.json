@@ -1,0 +1,2209 @@
+{
+ "key": "left_4_dead",
+ "world": "fixed levels",
+ "camera": [
+  "first person"
+ ],
+ "unit": "level",
+ "atoms": [
+  {
+   "id": "cam-first-person",
+   "group": "camera",
+   "what": "The view is from the avatar's eyes.",
+   "input": "",
+   "numbers": {
+    "fov": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-mouse-look",
+   "group": "camera",
+   "what": "Mouse or right stick turns the view freely in yaw and pitch.",
+   "input": "mouse or right stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "outline-allies-through-walls",
+   "group": "ui-hud",
+   "what": "Teammates are drawn as a coloured outline when a wall hides them, tinted by their health state.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured silhouette",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "outline-items-nearby",
+   "group": "ui-hud",
+   "what": "Usable items near the player glow with an outline so they can be spotted.",
+   "input": "",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "item outline",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "pain-screen-edge",
+   "group": "ui-hud",
+   "what": "When hurt the edges of the view turn red, stronger with lower health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "red vignette",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "downed-view-greyscale",
+   "group": "ui-hud",
+   "what": "While incapacitated the view loses colour and darkens.",
+   "input": "",
+   "numbers": {},
+   "feedback": "grey screen",
+   "needs": [
+    "incapacitated-state"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run",
+   "group": "movement",
+   "what": "The avatar's normal ground speed is a run; no separate button is needed.",
+   "input": "stick or keys",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "run animation",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "crouch",
+   "group": "movement",
+   "what": "A button lowers the avatar, making it shorter and slower.",
+   "input": "crouch button",
+   "numbers": {},
+   "feedback": "lower pose",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "A button launches the avatar upward from the ground; gravity brings it back.",
+   "input": "jump button",
+   "numbers": {
+    "height": "unknown"
+   },
+   "feedback": "jump animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-sprint",
+   "group": "movement",
+   "what": "There is no sprint; the normal move speed is the top speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "sprint"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "slow-when-hurt",
+   "group": "movement",
+   "what": "Below a set share of health the survivor moves slower and limps.",
+   "input": "",
+   "numbers": {
+    "threshold": "40 hp"
+   },
+   "feedback": "limp",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "climb-ladder",
+   "group": "movement",
+   "what": "At a ladder the avatar climbs up and down along it.",
+   "input": "up/down at ladder",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ledge-hang-fall-risk",
+   "group": "movement",
+   "what": "A survivor who slips off an edge hangs from it and cannot pull up alone; after a while the grip fails and they fall.",
+   "input": "",
+   "numbers": {
+    "hang_time": "unknown"
+   },
+   "feedback": "hanging pose, grip bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ledge-help-up",
+   "group": "interaction",
+   "what": "A teammate standing at a hanging survivor holds use to pull them up.",
+   "input": "hold use",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "progress bar",
+   "needs": [
+    "ledge-hang-fall-risk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "shove-melee",
+   "group": "combat-melee",
+   "what": "A button shoves with the weapon, pushing back and staggering close enemies; repeated shoves tire and slow down.",
+   "input": "shove button",
+   "numbers": {
+    "cooldown": "grows with repeats"
+   },
+   "feedback": "swing, enemies stagger",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "shove-free-pinned-ally",
+   "group": "combat-melee",
+   "what": "Shoving a pinning enemy off a teammate frees them.",
+   "input": "shove",
+   "numbers": {},
+   "feedback": "enemy knocked off",
+   "needs": [
+    "shove-melee",
+    "enemy-pounce-pin"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shoot-aim",
+   "group": "combat-ranged",
+   "what": "The player points a weapon at a spot and fires a shot that travels or hits instantly toward it.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "muzzle flash, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-hitscan",
+   "group": "combat-ranged",
+   "what": "Gun shots hit instantly along a line from the muzzle.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "tracer, impact puff",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-spread-move-crouch",
+   "group": "combat-ranged",
+   "what": "Shot spread grows while moving and firing and shrinks when standing still or crouched.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crosshair widens",
+   "needs": [
+    "weapon-hitscan"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "headshot-instant-kill",
+   "group": "combat-ranged",
+   "what": "A hit to the head of a common enemy kills it at once.",
+   "input": "aim at head",
+   "numbers": {},
+   "feedback": "head burst",
+   "needs": [
+    "weapon-hitscan"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-zones-body",
+   "group": "combat-ranged",
+   "what": "Damage depends on the part hit (head more, limbs less).",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "weapon-hitscan"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pistol-unlimited-ammo",
+   "group": "weapons",
+   "what": "The starting sidearm never runs out of reserve ammo; it still reloads.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ammo-clip-reload"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pistol-dual-wield",
+   "group": "weapons",
+   "what": "Picking up a second sidearm doubles fire rate and clip.",
+   "input": "use on pistol",
+   "numbers": {},
+   "feedback": "two pistols shown",
+   "needs": [
+    "pistol-unlimited-ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-smg",
+   "group": "weapons",
+   "what": "A light automatic gun: fast fire, low damage per shot, large clip.",
+   "input": "hold fire",
+   "numbers": {
+    "clip": "50"
+   },
+   "feedback": "",
+   "needs": [
+    "weapon-hitscan"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-pump-shotgun",
+   "group": "weapons",
+   "what": "A shotgun fires a spread of pellets per shot and reloads one shell at a time.",
+   "input": "fire",
+   "numbers": {
+    "pellets": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "weapon-hitscan"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-assault-rifle",
+   "group": "weapons",
+   "what": "An automatic rifle with higher damage and accuracy found later.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "weapon-hitscan"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-auto-shotgun",
+   "group": "weapons",
+   "what": "A semi-automatic shotgun that fires a pellet spread each pull without pumping.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "weapon-pump-shotgun"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-hunting-rifle",
+   "group": "weapons",
+   "what": "A semi-automatic rifle with a zoom scope, high damage, passes through several enemies.",
+   "input": "fire, zoom",
+   "numbers": {},
+   "feedback": "scope view",
+   "needs": [
+    "weapon-hitscan"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scope-zoom",
+   "group": "weapons",
+   "what": "A button zooms the view through a rifle scope.",
+   "input": "zoom button",
+   "numbers": {},
+   "feedback": "scope overlay",
+   "needs": [
+    "weapon-hunting-rifle"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shot-penetration",
+   "group": "combat-ranged",
+   "what": "A powerful round passes through a target to hit others behind.",
+   "input": "",
+   "numbers": {
+    "targets": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "weapon-hitscan"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-tier-choice-start",
+   "group": "weapons",
+   "what": "At the start the player chooses one first-tier gun from a pair laid out.",
+   "input": "pick up",
+   "numbers": {
+    "choices": "2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-swap-on-floor",
+   "group": "weapons",
+   "what": "Using a weapon lying in the world swaps it for the carried one of that slot, leaving the old one.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-reserve",
+   "group": "weapons",
+   "what": "A weapon uses ammunition from a limited supply; at zero it cannot fire.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "ammo counter",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-clip-reload",
+   "group": "weapons",
+   "what": "A weapon holds a clip; when it runs out or on a button, a reload refills it from the reserve over a short time.",
+   "input": "reload button",
+   "numbers": {
+    "clip": "unknown",
+    "reload_time": "unknown"
+   },
+   "feedback": "reload animation",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-pile-refill",
+   "group": "pickups",
+   "what": "A stack of ammunition can be used again and again to fill the main gun's reserve.",
+   "input": "use",
+   "numbers": {
+    "uses": "unlimited"
+   },
+   "feedback": "ammo counter fills",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-switch",
+   "group": "weapons",
+   "what": "The player cycles or picks among carried weapons.",
+   "input": "number keys or cycle button",
+   "numbers": {},
+   "feedback": "weapon change animation, HUD icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "weapon-switching",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "carry-slots-fixed",
+   "group": "inventory",
+   "what": "The survivor has one slot each for main gun, sidearm, throwable, medical kit and pills; one item per slot.",
+   "input": "",
+   "numbers": {
+    "slots": "5"
+   },
+   "feedback": "slot row icons",
+   "needs": [],
+   "excludes": [
+    "inventory-list"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "throwable-fire-bottle",
+   "group": "weapons",
+   "what": "A thrown bottle bursts into a patch of fire that burns enemies passing through for some seconds.",
+   "input": "throw",
+   "numbers": {
+    "burn_time": "unknown"
+   },
+   "feedback": "flames, burning enemies",
+   "needs": [
+    "carry-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "throwable-noise-lure",
+   "group": "weapons",
+   "what": "A thrown beeping device draws all common enemies nearby to it, then explodes.",
+   "input": "throw",
+   "numbers": {
+    "fuse": "unknown"
+   },
+   "feedback": "beeping light, blast",
+   "needs": [
+    "carry-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "throw-arc",
+   "group": "combat-ranged",
+   "what": "Throwables fly on an arc from the view direction.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "burn-damage-over-time",
+   "group": "damage",
+   "what": "A burning target loses health over time and spreads nothing more.",
+   "input": "",
+   "numbers": {
+    "dps": "unknown"
+   },
+   "feedback": "flames on body",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "friendly-fire-scaled",
+   "group": "damage",
+   "what": "Shots hurt teammates for a share of damage that grows with difficulty.",
+   "input": "",
+   "numbers": {
+    "share": "unknown"
+   },
+   "feedback": "teammate yelps",
+   "needs": [
+    "weapon-hitscan"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "health-points",
+   "group": "health",
+   "what": "The avatar has a pool of health; damage lowers it and at zero the avatar dies.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "health bar or icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "health-max-100",
+   "group": "health",
+   "what": "Each survivor has 100 health.",
+   "input": "",
+   "numbers": {
+    "max": "100"
+   },
+   "feedback": "",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "medkit-heal-self",
+   "group": "health",
+   "what": "Holding use with the medical kit out heals the survivor by most of the missing health after a short channel.",
+   "input": "hold fire with kit",
+   "numbers": {
+    "heal": "80 percent of missing",
+    "time": "5 s"
+   },
+   "feedback": "progress bar",
+   "needs": [
+    "carry-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "medkit-heal-ally",
+   "group": "health",
+   "what": "Aiming the medical kit at a teammate and holding heals them instead.",
+   "input": "hold alt with kit",
+   "numbers": {},
+   "feedback": "progress bar on both",
+   "needs": [
+    "medkit-heal-self"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "temp-health-pills",
+   "group": "health",
+   "what": "Pills give a buffer of temporary health that drains away over time.",
+   "input": "use pills",
+   "numbers": {
+    "amount": "50",
+    "drain": "unknown"
+   },
+   "feedback": "separate bar colour",
+   "needs": [
+    "carry-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "item-give-ally",
+   "group": "inventory",
+   "what": "Pills can be handed to a teammate who has a free slot.",
+   "input": "use at ally",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "carry-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "incapacitated-state",
+   "group": "health",
+   "what": "At zero health the survivor falls down instead of dying; they can only shoot the sidearm and slowly bleed out.",
+   "input": "",
+   "numbers": {
+    "downed_health": "300"
+   },
+   "feedback": "downed pose",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [
+    "health-one-hit-death"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "revive-ally",
+   "group": "interaction",
+   "what": "Holding use on a downed teammate raises them back up with low health.",
+   "input": "hold use",
+   "numbers": {
+    "time": "5 s",
+    "health_after": "30"
+   },
+   "feedback": "progress bar",
+   "needs": [
+    "incapacitated-state"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "third-down-death",
+   "group": "health",
+   "what": "A survivor downed twice since their last heal dies on the third down.",
+   "input": "",
+   "numbers": {
+    "downs": "3"
+   },
+   "feedback": "view turns grey, heartbeat on last life",
+   "needs": [
+    "incapacitated-state"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "heartbeat-last-life",
+   "group": "audio-feedback",
+   "what": "On the last life before death a heartbeat sound plays.",
+   "input": "",
+   "numbers": {},
+   "feedback": "heartbeat",
+   "needs": [
+    "third-down-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "rescue-closet-respawn",
+   "group": "health",
+   "what": "A dead survivor later reappears locked in a small room along the route and joins again when a teammate opens it.",
+   "input": "open door",
+   "numbers": {},
+   "feedback": "knock from inside",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "team-wipe-restart",
+   "group": "save",
+   "what": "If all survivors are down or dead the level restarts from its safe room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "failure screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "safe-room-end",
+   "group": "level-pieces",
+   "what": "Each level ends at a safe room; closing its door with all living survivors inside ends the level.",
+   "input": "close door",
+   "numbers": {},
+   "feedback": "door shuts, level end",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "safe-room-resupply",
+   "group": "level-pieces",
+   "what": "Safe rooms hold medical kits, guns and ammo for the next level.",
+   "input": "use items",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "safe-room-end"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "safe-room-start-door",
+   "group": "level-pieces",
+   "what": "Each level starts in a safe room whose door opens to the route.",
+   "input": "open door",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "progress-carries-between-levels",
+   "group": "save",
+   "what": "Health and items carry from one level to the next inside a campaign.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "director-intensity",
+   "group": "world",
+   "what": "A hidden stress value per survivor rises with damage, nearby enemies, downs and pins, and decays when calm.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "director-phases",
+   "group": "world",
+   "what": "The pacer cycles build-up, peak, fade and relax; enemies spawn only in build-up and peak.",
+   "input": "",
+   "numbers": {
+    "build_min": "15 s",
+    "peak": "5-10 s",
+    "relax": "30-45 s"
+   },
+   "feedback": "",
+   "needs": [
+    "director-intensity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "director-mob-timer",
+   "group": "world",
+   "what": "A timer during build-up sends a sudden horde of common enemies from all sides.",
+   "input": "",
+   "numbers": {
+    "mob_size": "30"
+   },
+   "feedback": "horde music cue",
+   "needs": [
+    "director-phases"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "director-spawn-out-of-sight",
+   "group": "world",
+   "what": "Enemies are created only where no survivor can see, near the route ahead or behind.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "director-phases"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "director-special-caps",
+   "group": "world",
+   "what": "Each special enemy kind has a limit alive at once and a delay between spawns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "director-phases"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "director-item-placement",
+   "group": "world",
+   "what": "Health, ammo and weapons placed along the route vary each run by the team's state.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "director-intensity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "director-no-spawn-safe-room",
+   "group": "world",
+   "what": "No enemies spawn while the team is inside a safe room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "director-phases"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "panic-event-trigger",
+   "group": "level-pieces",
+   "what": "Pressing an alarm, lift or gate button starts a long wave of hordes until the event ends.",
+   "input": "use button",
+   "numbers": {
+    "duration": "unknown"
+   },
+   "feedback": "alarm, horde music",
+   "needs": [
+    "director-mob-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "car-alarm-trap",
+   "group": "hazards",
+   "what": "Shooting a certain parked car sets off its alarm, calling a horde.",
+   "input": "shoot it",
+   "numbers": {},
+   "feedback": "alarm, flashing lights",
+   "needs": [
+    "panic-event-trigger"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "finale-hold-out",
+   "group": "level-pieces",
+   "what": "The last level of a campaign has a call for rescue, then waves and giants until the rescue vehicle arrives and must be boarded.",
+   "input": "use radio",
+   "numbers": {
+    "waves": "unknown"
+   },
+   "feedback": "rescue countdown",
+   "needs": [
+    "panic-event-trigger"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "explosive-barrel-tank",
+   "group": "level-pieces",
+   "what": "Gas cans and propane tanks can be carried and shot to explode or burn.",
+   "input": "carry, shoot",
+   "numbers": {},
+   "feedback": "blast or fire",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "carry-object-drop-weapon",
+   "group": "interaction",
+   "what": "Carrying a can or tank takes both hands; the gun is away until it is dropped or thrown.",
+   "input": "use, drop",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "explosive-barrel-tank"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mounted-machine-gun",
+   "group": "weapons",
+   "what": "A fixed heavy gun can be manned; it never runs out but overheats if fired too long.",
+   "input": "use, fire",
+   "numbers": {},
+   "feedback": "heat gauge",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "flashlight-toggle",
+   "group": "interaction",
+   "what": "A light on the gun can be switched on and off; it angers the startled sitter.",
+   "input": "flashlight key",
+   "numbers": {},
+   "feedback": "cone of light",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "door-open",
+   "group": "level-pieces",
+   "what": "A door opens when the avatar uses or approaches it.",
+   "input": "use or walk into",
+   "numbers": {},
+   "feedback": "door swings, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "door-close-block",
+   "group": "level-pieces",
+   "what": "Closing a door holds enemies until they break it down.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "door-open"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "breakable-door",
+   "group": "level-pieces",
+   "what": "Enemies and survivors can smash doors apart.",
+   "input": "hits",
+   "numbers": {},
+   "feedback": "splinters",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-common-sight-sound-notice",
+   "group": "enemies",
+   "what": "Idle common enemies notice a survivor by sight or noise within range and start running.",
+   "input": "",
+   "numbers": {
+    "range": "15 m"
+   },
+   "feedback": "scream",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-common-sprint-swarm",
+   "group": "enemies",
+   "what": "Common enemies run very fast at survivors and claw for small damage each hit.",
+   "input": "",
+   "numbers": {
+    "damage": "2"
+   },
+   "feedback": "swarm",
+   "needs": [
+    "enemy-common-sight-sound-notice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-idle-groups",
+   "group": "enemies",
+   "what": "Common enemies stand, sit or stagger about in loose groups while unalerted.",
+   "input": "",
+   "numbers": {},
+   "feedback": "idle poses",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-climb-obstacles",
+   "group": "enemies",
+   "what": "Common enemies climb over fences and up walls to reach survivors.",
+   "input": "",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-lure-to-noise",
+   "group": "enemies",
+   "what": "Common enemies drop their target and run to a noise lure.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "throwable-noise-lure"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-stagger-on-shove",
+   "group": "enemies",
+   "what": "A shoved enemy stumbles back and cannot attack briefly.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "stumble",
+   "needs": [
+    "shove-melee"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-pounce-pin",
+   "group": "enemies",
+   "what": "A special enemy crouches, leaps from range onto a survivor, pins them and claws until a teammate knocks it off.",
+   "input": "",
+   "numbers": {
+    "leap_range": "unknown"
+   },
+   "feedback": "growl before, screech in leap",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-tongue-drag",
+   "group": "enemies",
+   "what": "A special enemy at range catches a survivor with a long lash and drags them away; shooting it or the lash frees them.",
+   "input": "",
+   "numbers": {
+    "range": "10-15 m"
+   },
+   "feedback": "cough cue, line visible",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-death-cloud",
+   "group": "enemies",
+   "what": "When the lash enemy dies it leaves a cloud that blocks sight and makes survivors cough.",
+   "input": "",
+   "numbers": {},
+   "feedback": "grey cloud",
+   "needs": [
+    "enemy-tongue-drag"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-vomit-blind-attract",
+   "group": "enemies",
+   "what": "A slow bloated enemy spews on survivors, blurring their view and calling a horde to them.",
+   "input": "",
+   "numbers": {
+    "blind_time": "unknown"
+   },
+   "feedback": "green screen smear",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-burst-on-death",
+   "group": "enemies",
+   "what": "Killing the bloated enemy up close bursts it and covers nearby survivors in the same bile.",
+   "input": "",
+   "numbers": {
+    "radius": "unknown"
+   },
+   "feedback": "splash",
+   "needs": [
+    "enemy-vomit-blind-attract"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-giant-charge",
+   "group": "enemies",
+   "what": "A huge rare enemy runs at a survivor, punching them across the area with heavy damage.",
+   "input": "",
+   "numbers": {
+    "health": "thousands"
+   },
+   "feedback": "music cue, ground shake",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-throw-debris",
+   "group": "enemies",
+   "what": "The giant tears up a chunk of ground and throws it at a survivor.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rock in flight",
+   "needs": [
+    "enemy-giant-charge"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-burns-slowly",
+   "group": "enemies",
+   "what": "Fire damages the giant over time but it keeps fighting until its health runs out.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-giant-charge",
+    "burn-damage-over-time"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-startled-sitter",
+   "group": "enemies",
+   "what": "A sitting enemy weeps in place; light, noise, shots or nearness make it angry, then it charges the one who startled it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sobbing, rising anger",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-sitter-single-charge",
+   "group": "enemies",
+   "what": "The startled enemy runs at one target, downs them in a hit or two, and does not chase anyone else far.",
+   "input": "",
+   "numbers": {
+    "swipes": "1-2"
+   },
+   "feedback": "scream",
+   "needs": [
+    "enemy-startled-sitter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-death-effect",
+   "group": "enemies",
+   "what": "A killed enemy plays a death effect and disappears.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst or fall animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "special-enemy-sound-cue",
+   "group": "audio-feedback",
+   "what": "Each special enemy kind has its own sound and music sting so it can be heard before seen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "growl, music sting",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ally-follow-leader",
+   "group": "allies",
+   "what": "AI teammates stay within a short distance of the player along the route.",
+   "input": "",
+   "numbers": {
+    "range": "5-10 m"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ally-shoot-nearest",
+   "group": "allies",
+   "what": "AI teammates shoot enemies in view, special ones first.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "weapon-hitscan"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ally-rescue-pinned",
+   "group": "allies",
+   "what": "AI teammates shoot or shove off an enemy pinning or dragging someone before anything else.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-pounce-pin"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ally-revive-downed",
+   "group": "allies",
+   "what": "AI teammates revive downed and hanging survivors.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "revive-ally"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ally-heal-when-low",
+   "group": "allies",
+   "what": "AI teammates use medical kits on the player or themselves below a health share.",
+   "input": "",
+   "numbers": {
+    "threshold": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "medkit-heal-ally"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ally-pick-up-items",
+   "group": "allies",
+   "what": "AI teammates take ammo, health and better guns they pass.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ally-throw-at-horde",
+   "group": "allies",
+   "what": "AI teammates throw a lure or a fire bottle at a large horde.",
+   "input": "",
+   "numbers": {
+    "min_enemies": "10"
+   },
+   "feedback": "",
+   "needs": [
+    "throwable-noise-lure"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "ally-wait-at-safe-room",
+   "group": "allies",
+   "what": "AI teammates do not close the safe-room door without the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "safe-room-end"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ally-voice-callouts",
+   "group": "audio-feedback",
+   "what": "Teammates shout warnings, item finds and reloads in voice lines.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar-hud",
+   "group": "ui-hud",
+   "what": "A bar or row of icons on screen shows current health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "team-health-bars",
+   "group": "ui-hud",
+   "what": "The health of every teammate is shown as a small bar with their name.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bars in a corner",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-slot-row-hud",
+   "group": "ui-hud",
+   "what": "A row of icons shows the carried items in each slot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "item icons",
+   "needs": [
+    "carry-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-counter-hud",
+   "group": "ui-hud",
+   "what": "A number shows ammunition in the weapon and in reserve.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo numbers",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "ammo-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A mark in the centre of the view or at the cursor shows where shots go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crosshair",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "crosshair",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair-dynamic-spread",
+   "group": "ui-hud",
+   "what": "The crosshair arms spread apart with current inaccuracy.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spreading crosshair",
+   "needs": [
+    "weapon-spread-move-crouch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "level-title-card",
+   "group": "ui-hud",
+   "what": "A level's name appears when it starts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "title text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-direction-indicator",
+   "group": "ui-hud",
+   "what": "When hit, a mark shows the direction the damage came from.",
+   "input": "",
+   "numbers": {},
+   "feedback": "red arc",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "The player picks a difficulty that changes enemy toughness or timing windows.",
+   "input": "menu choice",
+   "numbers": {
+    "levels": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "campaign-select-screen",
+   "group": "ui-menus",
+   "what": "A screen picks the campaign and difficulty before play.",
+   "input": "menu",
+   "numbers": {
+    "campaigns": "4"
+   },
+   "feedback": "campaign list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-chain-campaign",
+   "group": "progression",
+   "what": "A campaign is five levels in a fixed order linked by safe rooms.",
+   "input": "",
+   "numbers": {
+    "levels": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "safe-room-end"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "campaign-end-stats",
+   "group": "scoring",
+   "what": "At the end of a level and a campaign a screen lists each survivor's kills, damage, rescues and awards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stats screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-survival",
+   "group": "match-rules",
+   "what": "A survival mode holds one area against endless waves; the time survived is the score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "timer",
+   "needs": [
+    "director-mob-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-dynamic-intensity",
+   "group": "audio-feedback",
+   "what": "Music rises with the pacer's phase and horde arrivals.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music swells",
+   "needs": [
+    "director-phases"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-first-person",
+  "cam-mouse-look",
+  "outline-allies-through-walls",
+  "outline-items-nearby",
+  "pain-screen-edge",
+  "downed-view-greyscale",
+  "walk",
+  "run",
+  "crouch",
+  "jump",
+  "no-sprint",
+  "slow-when-hurt",
+  "climb-ladder",
+  "ledge-hang-fall-risk",
+  "ledge-help-up",
+  "shove-melee",
+  "shove-free-pinned-ally",
+  "shoot-aim",
+  "weapon-hitscan",
+  "weapon-spread-move-crouch",
+  "headshot-instant-kill",
+  "hit-zones-body",
+  "pistol-unlimited-ammo",
+  "pistol-dual-wield",
+  "weapon-smg",
+  "weapon-pump-shotgun",
+  "weapon-tier-choice-start",
+  "weapon-swap-on-floor",
+  "ammo-reserve",
+  "ammo-clip-reload",
+  "ammo-pile-refill",
+  "weapon-switch",
+  "carry-slots-fixed",
+  "throwable-fire-bottle",
+  "throwable-noise-lure",
+  "throw-arc",
+  "burn-damage-over-time",
+  "friendly-fire-scaled",
+  "health-points",
+  "health-max-100",
+  "medkit-heal-self",
+  "medkit-heal-ally",
+  "temp-health-pills",
+  "item-give-ally",
+  "incapacitated-state",
+  "revive-ally",
+  "third-down-death",
+  "heartbeat-last-life",
+  "rescue-closet-respawn",
+  "team-wipe-restart",
+  "safe-room-end",
+  "safe-room-resupply",
+  "safe-room-start-door",
+  "progress-carries-between-levels",
+  "director-intensity",
+  "director-phases",
+  "director-mob-timer",
+  "director-spawn-out-of-sight",
+  "director-special-caps",
+  "director-item-placement",
+  "director-no-spawn-safe-room",
+  "panic-event-trigger",
+  "car-alarm-trap",
+  "explosive-barrel-tank",
+  "carry-object-drop-weapon",
+  "flashlight-toggle",
+  "door-open",
+  "door-close-block",
+  "breakable-door",
+  "enemy-common-sight-sound-notice",
+  "enemy-common-sprint-swarm",
+  "enemy-idle-groups",
+  "enemy-climb-obstacles",
+  "enemy-lure-to-noise",
+  "enemy-stagger-on-shove",
+  "enemy-pounce-pin",
+  "enemy-tongue-drag",
+  "enemy-death-cloud",
+  "enemy-vomit-blind-attract",
+  "enemy-burst-on-death",
+  "enemy-giant-charge",
+  "enemy-throw-debris",
+  "enemy-burns-slowly",
+  "enemy-startled-sitter",
+  "enemy-sitter-single-charge",
+  "enemy-death-effect",
+  "special-enemy-sound-cue",
+  "ally-follow-leader",
+  "ally-shoot-nearest",
+  "ally-rescue-pinned",
+  "ally-revive-downed",
+  "ally-heal-when-low",
+  "ally-pick-up-items",
+  "ally-throw-at-horde",
+  "ally-wait-at-safe-room",
+  "ally-voice-callouts",
+  "health-bar-hud",
+  "team-health-bars",
+  "item-slot-row-hud",
+  "ammo-counter-hud",
+  "crosshair",
+  "crosshair-dynamic-spread",
+  "level-title-card",
+  "hit-direction-indicator",
+  "difficulty-select",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "campaign-select-screen",
+  "level-chain-campaign",
+  "campaign-end-stats",
+  "achievements-list",
+  "mode-survival",
+  "music-per-area",
+  "music-dynamic-intensity"
+ ],
+ "not_sure": [
+  "Health numbers for common and special enemies, shove cooldown growth and friendly-fire scaling per difficulty are from memory.",
+  "Pacing director relax length (30-45 s) and special spawn caps are memory; the developer paper was not readable.",
+  "Does the downed survivor's health bleed out over time, and at what rate (memory says yes, about 300 downed health)?",
+  "How many swipes of the startled sitter incapacitate on the normal difficulty?"
+ ]
+}

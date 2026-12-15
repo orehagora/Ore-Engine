@@ -1,0 +1,1018 @@
+{
+ "key": "time_crisis",
+ "world": "fixed levels",
+ "camera": [
+  "first person"
+ ],
+ "unit": "area",
+ "atoms": [
+  {
+   "id": "on-rails",
+   "group": "camera",
+   "what": "The view moves by itself between firing positions; the player only aims and ducks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "on-rails",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "The player sees from the eyes; no body or gun model is needed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rail-advance-on-clear",
+   "group": "movement",
+   "what": "After a group is cleared the view travels to the next firing position.",
+   "input": "",
+   "numbers": {},
+   "feedback": "camera glide",
+   "needs": [
+    "on-rails"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scripted-entrance",
+   "group": "camera",
+   "what": "A stage opens with a short scripted ride before the first fight and an action cue.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cue text",
+   "needs": [
+    "on-rails"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "aim-at-cursor",
+   "group": "combat-ranged",
+   "what": "The gun aims wherever the pointer is on screen.",
+   "input": "move pointer",
+   "numbers": {},
+   "feedback": "crosshair",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair-cursor",
+   "group": "ui-hud",
+   "what": "A crosshair marks the pointer position.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crosshair",
+   "needs": [
+    "aim-at-cursor"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooting",
+   "group": "combat-ranged",
+   "what": "A press fires one shot at the pointer.",
+   "input": "press fire",
+   "numbers": {
+    "damage": "1 hit"
+   },
+   "feedback": "muzzle flash, hit spark",
+   "needs": [
+    "aim-at-cursor"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cover-duck-toggle",
+   "group": "movement",
+   "what": "Holding or toggling a pedal ducks behind cover; releasing stands to shoot.",
+   "input": "hold duck",
+   "numbers": {},
+   "feedback": "view drops behind cover",
+   "needs": [
+    "on-rails"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cover-immune",
+   "group": "health",
+   "what": "While ducked the player cannot be hit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bullets hit cover",
+   "needs": [
+    "cover-duck-toggle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "reload-in-cover-only",
+   "group": "weapons",
+   "what": "Ducking refills the magazine at once; there is no other reload.",
+   "input": "duck",
+   "numbers": {
+    "magazine": "about 6 (memory)"
+   },
+   "feedback": "reload sound",
+   "needs": [
+    "cover-duck-toggle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-unlimited-magazine",
+   "group": "weapons",
+   "what": "Ammo is unlimited; only the magazine runs out.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo pips",
+   "needs": [
+    "reload-in-cover-only"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-ammo",
+   "group": "ui-hud",
+   "what": "Bullet icons show shots left in the magazine and a reload prompt when empty.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bullet icons, RELOAD text",
+   "needs": [
+    "ammo-unlimited-magazine"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "lives",
+   "group": "health",
+   "what": "A set number of lives per credit; a hit or a missed hazard costs one.",
+   "input": "",
+   "numbers": {
+    "lives": "3 (memory)"
+   },
+   "feedback": "life icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-lives",
+   "group": "ui-hud",
+   "what": "Lives are shown as icons.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icons",
+   "needs": [
+    "lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-shot-tell",
+   "group": "enemies",
+   "what": "An enemy shows a visible tell before a shot; the shot lands a set time after unless the player ducks.",
+   "input": "",
+   "numbers": {
+    "tell": "0.5-1 s (memory)"
+   },
+   "feedback": "flash or red mark",
+   "needs": [
+    "cover-immune"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hazard-telegraphed-dodge",
+   "group": "hazards",
+   "what": "Falling objects, vehicle charges and blasts cost a life unless the player ducks in time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "warning",
+   "needs": [
+    "cover-duck-toggle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "time-limit",
+   "group": "time",
+   "what": "Each area starts with a clock; it runs through transitions and ends the game at zero.",
+   "input": "",
+   "numbers": {
+    "start": "60 s"
+   },
+   "feedback": "countdown",
+   "needs": [
+    "on-rails"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-limit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "time-bonus-clear",
+   "group": "time",
+   "what": "Clearing a gunfight adds time to the clock.",
+   "input": "",
+   "numbers": {
+    "add": "unknown"
+   },
+   "feedback": "time plus popup",
+   "needs": [
+    "time-limit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "time-bonus-quick-targets",
+   "group": "time",
+   "what": "Shooting some optional targets quickly adds a few seconds.",
+   "input": "",
+   "numbers": {
+    "add": "few s"
+   },
+   "feedback": "popup",
+   "needs": [
+    "time-limit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-timer",
+   "group": "ui-hud",
+   "what": "The area clock is shown large on screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clock",
+   "needs": [
+    "time-limit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "destructible-explosive",
+   "group": "level-pieces",
+   "what": "Barrels and crates explode when shot and kill enemies near them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "explosion",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-health-bar-top",
+   "group": "ui-hud",
+   "what": "Tougher enemies and bosses show a bar that empties with hits.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-pop-out-cover",
+   "group": "enemies",
+   "what": "Riflemen pop out of cover, aim briefly, fire, then hide again; they die in one or two hits.",
+   "input": "",
+   "numbers": {
+    "hits": "1-2"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-shot-tell"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-melee-rusher",
+   "group": "enemies",
+   "what": "Close rushers run across the lane and strike if they arrive.",
+   "input": "",
+   "numbers": {},
+   "feedback": "charge",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-throw-projectile-shootable",
+   "group": "enemies",
+   "what": "Throwers lob slow grenades or rockets that can be shot out of the air.",
+   "input": "",
+   "numbers": {},
+   "feedback": "slow projectile",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-armoured-heavy",
+   "group": "enemies",
+   "what": "Armoured gunners take several hits and fire continuously.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-sniper-far",
+   "group": "enemies",
+   "what": "Elevated shooters fire from far with a long tell and a small target.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glint",
+   "needs": [
+    "enemy-shot-tell"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-vehicle-strafe",
+   "group": "enemies",
+   "what": "Fliers and vehicles strafe and drop troops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "engine noise",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-reposition-while-hidden",
+   "group": "enemies",
+   "what": "While the player is hidden, enemies move to new firing spots so waiting does not stall them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "new layout on pop-up",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-run-in-to-mark",
+   "group": "enemies",
+   "what": "Enemies run in from the sides, stop at a mark and fire; some run past.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-spawn-doors-waves",
+   "group": "enemies",
+   "what": "Enemies appear in fixed doorways and windows in timed waves, the next after the first is cleared.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-fire-stagger",
+   "group": "enemies",
+   "what": "Gunners in a group never fire together; each waits a different delay after its tell.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-shot-tell"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-hit-stagger",
+   "group": "enemies",
+   "what": "A hit staggers an enemy briefly without cancelling a started shot; a kill drops it from cover or a ledge.",
+   "input": "",
+   "numbers": {
+    "stagger": "0.3 s (memory)"
+   },
+   "feedback": "flinch, fall",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-colour-variant",
+   "group": "enemies",
+   "what": "Common soldiers come in colours that set their accuracy or toughness.",
+   "input": "",
+   "numbers": {},
+   "feedback": "uniform colour",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-ai",
+   "group": "enemies",
+   "what": "Enemies follow scripted spawn and attack lists per position.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bosses",
+   "group": "bosses",
+   "what": "Each stage ends with a boss with a health bar and a signature weapon.",
+   "input": "",
+   "numbers": {
+    "bosses": "3"
+   },
+   "feedback": "boss bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-weak-spot",
+   "group": "bosses",
+   "what": "Bosses have weak points that take more damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash on hit",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-pattern-cycle",
+   "group": "bosses",
+   "what": "Bosses cycle a few attack patterns, each with a tell.",
+   "input": "",
+   "numbers": {
+    "patterns": "3 (memory)"
+   },
+   "feedback": "",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-spawns-adds",
+   "group": "bosses",
+   "what": "A boss fight adds guards at set health marks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hostage-dont-shoot",
+   "group": "hazards",
+   "what": "Some scenes include hostages or civilians that cost a life if shot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "scream",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "score",
+   "group": "scoring",
+   "what": "Hits and kills add to a score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "score-counter-hud",
+   "group": "ui-hud",
+   "what": "The score is shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-streak-life",
+   "group": "scoring",
+   "what": "A run of hits without a miss awards an extra life.",
+   "input": "",
+   "numbers": {
+    "hits": "40 (unconfirmed)"
+   },
+   "feedback": "life popup",
+   "needs": [
+    "lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "level-based",
+   "group": "world",
+   "what": "Three stages of three areas each, each a corridor of firing positions.",
+   "input": "stages=3;areas=9",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stage-intro-banner",
+   "group": "ui-hud",
+   "what": "An area starts with a banner and an action cue.",
+   "input": "",
+   "numbers": {},
+   "feedback": "banner",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "game-over",
+   "group": "match-rules",
+   "what": "Running out of lives or time ends the game.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over screen",
+   "needs": [
+    "lives",
+    "time-limit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "continue-screen",
+   "group": "ui-menus",
+   "what": "After game over a countdown offers a continue.",
+   "input": "press start",
+   "numbers": {
+    "countdown": "10 s (memory)"
+   },
+   "feedback": "countdown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "local-multiplayer",
+   "group": "match-rules",
+   "what": "Two guns play together with a shared clock and separate lives; here the second gun is AI.",
+   "input": "",
+   "numbers": {},
+   "feedback": "two crosshairs",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "local-multiplayer",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "time-trial",
+   "group": "match-rules",
+   "what": "A time attack mode replays one stage with unlimited lives and a tight clock.",
+   "input": "pick stage",
+   "numbers": {},
+   "feedback": "timer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-trial",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stage-select",
+   "group": "ui-menus",
+   "what": "Time attack lets the player pick one of three stages.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "time-trial"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "end-of-run-summary",
+   "group": "ui-menus",
+   "what": "At the end the run shows accuracy, hits and time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "results",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "high-score-table",
+   "group": "ui-menus",
+   "what": "Top scores and times are kept in a table.",
+   "input": "",
+   "numbers": {},
+   "feedback": "table",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "high-score-initials",
+   "group": "ui-menus",
+   "what": "A top score enters three initials.",
+   "input": "pick letters",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "high-score-table"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "attract-mode",
+   "group": "ui-menus",
+   "what": "An attract loop plays a demo between games.",
+   "input": "",
+   "numbers": {},
+   "feedback": "demo",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen leads to modes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hit-feedback",
+   "group": "audio-feedback",
+   "what": "Hits spark and sound; a player hit flashes the screen red.",
+   "input": "",
+   "numbers": {},
+   "feedback": "red flash, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hit-feedback",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "on-rails",
+  "first-person",
+  "rail-advance-on-clear",
+  "scripted-entrance",
+  "aim-at-cursor",
+  "crosshair-cursor",
+  "shooting",
+  "cover-duck-toggle",
+  "cover-immune",
+  "reload-in-cover-only",
+  "ammo-unlimited-magazine",
+  "hud-ammo",
+  "lives",
+  "hud-lives",
+  "enemy-shot-tell",
+  "hazard-telegraphed-dodge",
+  "time-limit",
+  "time-bonus-clear",
+  "time-bonus-quick-targets",
+  "hud-timer",
+  "destructible-explosive",
+  "enemy-health-bar-top",
+  "enemy-pop-out-cover",
+  "enemy-melee-rusher",
+  "enemy-throw-projectile-shootable",
+  "enemy-armoured-heavy",
+  "enemy-sniper-far",
+  "enemy-vehicle-strafe",
+  "enemy-reposition-while-hidden",
+  "enemy-run-in-to-mark",
+  "enemy-spawn-doors-waves",
+  "enemy-fire-stagger",
+  "enemy-hit-stagger",
+  "enemy-colour-variant",
+  "enemy-ai",
+  "bosses",
+  "boss-weak-spot",
+  "boss-pattern-cycle",
+  "boss-spawns-adds",
+  "hostage-dont-shoot",
+  "score",
+  "score-counter-hud",
+  "hit-streak-life",
+  "level-based",
+  "stage-intro-banner",
+  "game-over",
+  "continue-screen",
+  "local-multiplayer",
+  "time-trial",
+  "stage-select",
+  "end-of-run-summary",
+  "high-score-table",
+  "high-score-initials",
+  "attract-mode",
+  "title-menu",
+  "hit-feedback"
+ ],
+ "not_sure": [
+  "Whether the clock at zero ends the game or drains health is unconfirmed.",
+  "Extra life rule (40 hits, or 10 in a row) is unconfirmed.",
+  "Magazine size (about 6) and enemy tell time are from memory."
+ ]
+}

@@ -1,0 +1,68 @@
+{
+	"_about": "Base forced_scroll_stage (engine/game/scroll.cpp): a walking sim record's \"scroll\" object makes the stage run forward on its own; its keys win over \"defaults\" here. Speeds m/s, distances m, times s, angles degrees. \"segments\" is an object or the name of one of \"segments\" here. A box's \"at\" is [along, up from the ground, across] from the segment's start (its middle along and across, its bottom up), \"size\" [along, up, across]. achievements: added to a game's base list (needs: the record key that must be set).",
+	"defaults": {
+		"mode": "push",
+		"speed": 6,
+		"ramp": 0,
+		"max": 12,
+		"window": [4, 4, 6],
+		"catch": 3,
+		"pit": 4,
+		"lanes": [],
+		"flap": 0,
+		"lift": 0,
+		"ceiling": 0,
+		"floor": "",
+		"length": 0,
+		"fail_damage": 4,
+		"grace": 1,
+		"face": false,
+		"spawn_ahead": 14,
+		"mark": 50
+	},
+	"segments": {
+		"runner": {
+			"start": -6, "ahead": 60, "behind": 14, "pool": 64, "seed": 7, "calm": 2,
+			"list": [
+				{"len": 12, "weight": 3, "boxes": [
+					{"floor": true, "at": [6, -0.5, 0], "size": [12, 0.5, 7], "c": "#7a6a52"}]},
+				{"len": 12, "weight": 3, "boxes": [
+					{"floor": true, "at": [6, -0.5, 0], "size": [12, 0.5, 7], "c": "#7a6a52"},
+					{"at": [6, 0, 0], "lane": true, "size": [0.6, 0.6, 1.6], "hurt": true, "solid": false, "c": "#c8502a"}]},
+				{"len": 12, "weight": 3, "boxes": [
+					{"floor": true, "at": [6, -0.5, 0], "size": [12, 0.5, 7], "c": "#7a6a52"},
+					{"at": [6, 0, 0], "lane": true, "size": [1, 2.5, 1.6], "hurt": true, "c": "#5a5a66"}]},
+				{"len": 12, "weight": 1, "boxes": [
+					{"floor": true, "at": [4.5, -0.5, 0], "size": [9, 0.5, 7], "c": "#7a6a52"},
+					{"floor": true, "at": [11.5, -0.5, 0], "size": [1, 0.5, 7], "c": "#7a6a52"}]}
+			]
+		},
+		"floor": {
+			"start": -8, "ahead": 50, "behind": 14, "pool": 12, "seed": 1, "calm": 0,
+			"list": [
+				{"len": 12, "boxes": [
+					{"floor": true, "at": [6, -0.5, 0], "size": [12, 0.5, 16], "c": "#4a5a6a"}]}
+			]
+		},
+		"gates": {
+			"start": 10, "ahead": 40, "behind": 10, "pool": 32, "seed": 3, "calm": 0,
+			"list": [
+				{"len": 6, "rise": [0, 4], "boxes": [
+					{"at": [3, -12, 0], "size": [1.2, 13, 2], "hurt": true, "c": "#3f8a3a"},
+					{"at": [3, 4.4, 0], "size": [1.2, 12, 2], "hurt": true, "c": "#3f8a3a"}]}
+			]
+		}
+	},
+	"shapes": {
+		"aimed": {"count": 1, "arc": 0, "aim": true},
+		"fan": {"count": 5, "arc": 60, "aim": true},
+		"ring": {"count": 12, "arc": 360, "aim": false},
+		"spiral": {"count": 4, "arc": 360, "aim": false, "spin": 14, "every": 0.25}
+	},
+	"pattern": {"shape": "aimed", "speed": 7, "every": 1.6, "range": 18, "damage": 1, "life": 4, "spin": 0},
+	"achievements": [
+		{"id": "scroll_far", "name": "Far Along", "text": "Keep up with the stage for 200 m.", "at": "/ev/distance", "n": 4, "plan": "keep up with the stage: every 50 m counts", "needs": "scroll"},
+		{"id": "scroll_through", "name": "Threading Through", "text": "Get past ten obstacles.", "at": "/ev/passed", "n": 10, "plan": "get past what the stage puts in the way", "needs": "segments"},
+		{"id": "scroll_clear", "name": "End of the Line", "text": "Reach the end of the stage.", "at": "/ev/stage_clear", "plan": "reach the end of the stage", "needs": "length"}
+	]
+}

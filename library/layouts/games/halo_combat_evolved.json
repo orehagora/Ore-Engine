@@ -1,0 +1,232 @@
+{
+ "key": "halo_combat_evolved",
+ "title": "one mission (7-9 shorter missions more)",
+ "archetype": "encounter_chain",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LANDING",
+   "rect": [
+    0,
+    0,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "OPEN ARENA 1",
+   "rect": [
+    24,
+    0,
+    50,
+    30
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "CORRIDOR LINK",
+   "rect": [
+    74,
+    0,
+    20,
+    30
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "OPEN ARENA 2",
+   "rect": [
+    44,
+    30,
+    50,
+    30
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "QUIET WALK",
+   "rect": [
+    20,
+    30,
+    24,
+    6
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "SET PIECE",
+   "rect": [
+    -20,
+    30,
+    40,
+    24
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    74,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    93,
+    30
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    44,
+    31
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    20,
+    31
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    25,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    75,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    45,
+    31
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    21,
+    31
+   ],
+   "count": 2
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -19,
+    31
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "boss",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "notes": [
+  "checkpoint every 2-4 encounters",
+  "weapon cache and health pack near each fight"
+ ],
+ "mechanics": []
+}

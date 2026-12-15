@@ -1,0 +1,1203 @@
+{
+ "key": "job_simulator",
+ "world": "other: one booth-sized room per job plus a hub hall",
+ "camera": [
+  "first person"
+ ],
+ "unit": "job",
+ "atoms": [
+  {
+   "id": "cam-first-person",
+   "group": "camera",
+   "what": "The view is from the avatar's eyes.",
+   "input": "",
+   "numbers": {
+    "fov": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-head-tracked-standing",
+   "group": "camera",
+   "what": "The view sits at standing head height in a fixed small play space; the player only leans or slides a little, never walks freely.",
+   "input": "lean keys or head motion",
+   "numbers": {
+    "play_space": "2 m by 1.5 m"
+   },
+   "feedback": "",
+   "needs": [
+    "cam-first-person"
+   ],
+   "excludes": [
+    "walk",
+    "click-to-move"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hands-tracked-pair",
+   "group": "interaction",
+   "what": "Two hands float in front of the view and each can be moved and closed by itself.",
+   "input": "controllers or mouse plus keys",
+   "numbers": {
+    "hands": "2"
+   },
+   "feedback": "hand models open and close",
+   "needs": [
+    "cam-first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hand-mouse-plane-depth",
+   "group": "interaction",
+   "what": "The pointer moves the active hand across the room's plane and the wheel moves it nearer or farther.",
+   "input": "mouse move and wheel",
+   "numbers": {},
+   "feedback": "hand follows the pointer",
+   "needs": [
+    "hands-tracked-pair"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hand-swap-key",
+   "group": "interaction",
+   "what": "A key switches which hand the pointer drives, or releases what a hand holds.",
+   "input": "key",
+   "numbers": {},
+   "feedback": "active hand highlighted",
+   "needs": [
+    "hand-mouse-plane-depth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "grab-hold-object",
+   "group": "interaction",
+   "what": "Closing a hand near a loose object picks it up; the object sticks to the hand at its natural hold point.",
+   "input": "grab button",
+   "numbers": {
+    "reach": "about 1.5 m"
+   },
+   "feedback": "object follows the hand",
+   "needs": [
+    "hands-tracked-pair"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "physics-objects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grab-natural-offset",
+   "group": "interaction",
+   "what": "Each object has a set grip point and turn (a mug by its handle) that it snaps to when held.",
+   "input": "",
+   "numbers": {},
+   "feedback": "object sits in the hand correctly",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "throw-release-velocity",
+   "group": "interaction",
+   "what": "Opening the hand drops the object; the hand's speed at that moment becomes the throw speed.",
+   "input": "release grab while moving",
+   "numbers": {},
+   "feedback": "object flies, landing sound",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "throwing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hand-pass-between",
+   "group": "interaction",
+   "what": "An object held in one hand can be taken by the other hand.",
+   "input": "grab with other hand",
+   "numbers": {},
+   "feedback": "object changes hands",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-on-held-item",
+   "group": "interaction",
+   "what": "A tool held in one hand acts on an item held or placed elsewhere (a knife cuts bread, a scanner reads an item).",
+   "input": "bring tool to item",
+   "numbers": {},
+   "feedback": "item changes state, sound",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "use-item-on",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "physics-prop-weight",
+   "group": "world",
+   "what": "Loose props have weight, bounce, tip over and stack on each other.",
+   "input": "",
+   "numbers": {
+    "props": "a few hundred per room"
+   },
+   "feedback": "props settle, clatter sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "physics-objects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "liquid-pour-splash",
+   "group": "world",
+   "what": "Containers with liquid pour when tipped and fill other containers; spilled liquid splashes.",
+   "input": "tip a container",
+   "numbers": {},
+   "feedback": "stream of liquid, splash",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "breakable-prop-shatter",
+   "group": "level-pieces",
+   "what": "Some props (plates, bottles, fruit) shatter or squash when hit hard or dropped.",
+   "input": "throw or drop hard",
+   "numbers": {},
+   "feedback": "pieces, crash sound",
+   "needs": [
+    "physics-prop-weight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "destructible-props",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "anything-as-tool",
+   "group": "interaction",
+   "what": "Objects are not locked to their job: any held thing can be thrown, put on food or used in odd ways and the game still reacts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fixture-button-press",
+   "group": "level-pieces",
+   "what": "Fixed buttons and keys on appliances are pressed by pushing a hand against them.",
+   "input": "push with hand",
+   "numbers": {},
+   "feedback": "button sinks, click",
+   "needs": [
+    "hands-tracked-pair"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "switches",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fixture-lever-pull",
+   "group": "level-pieces",
+   "what": "Fixed levers and handles are pulled by grabbing and moving the hand.",
+   "input": "grab and drag",
+   "numbers": {},
+   "feedback": "lever moves",
+   "needs": [
+    "hands-tracked-pair"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "switches",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "fixture-dial-turn",
+   "group": "level-pieces",
+   "what": "Dials and knobs are turned by grabbing and twisting.",
+   "input": "grab and twist",
+   "numbers": {},
+   "feedback": "dial rotates, ticks",
+   "needs": [
+    "hands-tracked-pair"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "switches",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "drop-zone-accept",
+   "group": "level-pieces",
+   "what": "Bins, trays, boxes and shelves accept objects put in them; the right object in the right place ticks a task step.",
+   "input": "place object in zone",
+   "numbers": {},
+   "feedback": "zone glows or task ticks",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "eat-drink-to-mouth",
+   "group": "interaction",
+   "what": "Bringing food or drink to the face consumes it in bites or sips.",
+   "input": "move item to mouth",
+   "numbers": {
+    "bites": "unknown"
+   },
+   "feedback": "bite marks, chewing sound",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "eat-anything-food-tagged",
+   "group": "interaction",
+   "what": "Any food-tagged object can be eaten, including food from the bin, and may get a joke reaction.",
+   "input": "",
+   "numbers": {},
+   "feedback": "reaction line",
+   "needs": [
+    "eat-drink-to-mouth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "item-spawner-restock",
+   "group": "level-pieces",
+   "what": "Supply spots (a drawer, a fridge) give a fresh object when the last one is taken, so tasks cannot be blocked.",
+   "input": "take item",
+   "numbers": {},
+   "feedback": "new item appears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "object-respawn-out-of-reach",
+   "group": "world",
+   "what": "An object needed for a task that is thrown out of reach is put back near the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "item reappears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "task-list-board",
+   "group": "quests",
+   "what": "A board or screen shows the current job steps; each is ticked when done; the job ends when all are ticked.",
+   "input": "",
+   "numbers": {
+    "steps": "8-12"
+   },
+   "feedback": "ticks, chime",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "task-optional-side",
+   "group": "quests",
+   "what": "Some extra steps can be done or skipped without blocking the main list.",
+   "input": "",
+   "numbers": {
+    "optional": "2-3 per job"
+   },
+   "feedback": "separate list line",
+   "needs": [
+    "task-list-board"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "no-fail-state",
+   "group": "match-rules",
+   "what": "Nothing can be lost: no damage, no timer fail, no score loss, no firing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "health-points",
+    "game-over-screen"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hub-kiosk-select",
+   "group": "world",
+   "what": "A hub hall holds one kiosk per job; using a kiosk starts that job and returning marks it done.",
+   "input": "use kiosk",
+   "numbers": {
+    "kiosks": "4"
+   },
+   "feedback": "kiosk lights, room changes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "hub-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hub-free-order",
+   "group": "progression",
+   "what": "Every job can be picked from the start in any order.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hub-kiosk-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "job-done-mark",
+   "group": "progression",
+   "what": "A finished job stays marked as done in the hub.",
+   "input": "",
+   "numbers": {},
+   "feedback": "kiosk shows done",
+   "needs": [
+    "hub-kiosk-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-flags",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "order-arrive-ask-react-leave",
+   "group": "interaction",
+   "what": "A customer arrives on a track at a mark, shows or says a request, takes the result, reacts with a line and leaves; the next one comes after a short pause.",
+   "input": "serve the request",
+   "numbers": {
+    "pause": "unknown"
+   },
+   "feedback": "order card, reaction line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "order-serving",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "order-card-display",
+   "group": "ui-hud",
+   "what": "A request is shown as a card listing the wanted items (toppings, size, crossed-out ingredient).",
+   "input": "",
+   "numbers": {},
+   "feedback": "card at a window",
+   "needs": [
+    "order-arrive-ask-react-leave"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "order-match-check",
+   "group": "interaction",
+   "what": "A served result is compared with the order; matches and mismatches each get their own reaction.",
+   "input": "hand over result",
+   "numbers": {},
+   "feedback": "happy or complaint line",
+   "needs": [
+    "order-card-display"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-talk-at-mark",
+   "group": "allies",
+   "what": "A character stays at a set spot, turns to face the player when near and speaks fixed lines.",
+   "input": "",
+   "numbers": {
+    "stay_range": "3 m"
+   },
+   "feedback": "head turns, subtitle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-react-to-thrown",
+   "group": "allies",
+   "what": "Characters notice objects thrown at them or wasted and answer with a line, flinching.",
+   "input": "hit them with a thrown item",
+   "numbers": {},
+   "feedback": "flinch, angry or joke line",
+   "needs": [
+    "throw-release-velocity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-react-to-goofing",
+   "group": "allies",
+   "what": "Characters comment on silly actions (eating from the bin, odd ingredients, idling) with a line.",
+   "input": "",
+   "numbers": {},
+   "feedback": "joke line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "npc-guide-voice",
+   "group": "allies",
+   "what": "A guide voice explains controls, says which kiosk to use and comments on progress.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice and subtitle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-boss-orders",
+   "group": "allies",
+   "what": "A boss on a screen gives the next task by voice, sometimes a silly or naughty order, and never moves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "screen face, voice",
+   "needs": [
+    "task-list-board"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-naughty-request",
+   "group": "quests",
+   "what": "The boss sometimes asks for a mischievous optional task (sabotage, stripping a car for parts) and reacts with delight when it is done.",
+   "input": "do the task",
+   "numbers": {},
+   "feedback": "delighted line",
+   "needs": [
+    "npc-boss-orders",
+    "task-optional-side"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "phone-call-transfer",
+   "group": "interaction",
+   "what": "A ringing phone shows a request to be put through to one of several extensions; a wrong choice gets a complaint, with no timer.",
+   "input": "press extension buttons",
+   "numbers": {
+    "extensions": "unknown"
+   },
+   "feedback": "ring, screen text, complaint line",
+   "needs": [
+    "fixture-button-press"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "computer-screen-cursor",
+   "group": "interaction",
+   "what": "A desk computer screen has a cursor and buttons worked by the hand for reviews and transfers.",
+   "input": "touch or press keys",
+   "numbers": {},
+   "feedback": "screen changes",
+   "needs": [
+    "fixture-button-press"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "candidate-review-stamp",
+   "group": "interaction",
+   "what": "A candidate rolls in on a rail, shows a short trait list, and the player stamps hire or fire on a form; it reacts and leaves.",
+   "input": "stamp the form",
+   "numbers": {},
+   "feedback": "stamp mark, reaction",
+   "needs": [
+    "order-arrive-ask-react-leave"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "photo-share-cooler",
+   "group": "interaction",
+   "what": "Taking a picture and showing it at a spot gets a reaction from coworkers.",
+   "input": "hold camera and press",
+   "numbers": {},
+   "feedback": "flash, picture",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "photography",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "cook-appliance-state",
+   "group": "crafting",
+   "what": "Food put in an appliance (oven, pan, microwave) changes state over time: raw, cooked, burnt.",
+   "input": "put in and switch on",
+   "numbers": {
+    "cook_time": "unknown"
+   },
+   "feedback": "colour change, sizzle",
+   "needs": [
+    "fixture-button-press"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "cooking",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cook-assemble-on-base",
+   "group": "crafting",
+   "what": "Any item laid on a dish base (a pizza, a cake) becomes part of it.",
+   "input": "place items",
+   "numbers": {},
+   "feedback": "item stuck on the dish",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "cooking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cook-cut-with-knife",
+   "group": "crafting",
+   "what": "A knife held against food cuts it into pieces.",
+   "input": "move knife through item",
+   "numbers": {},
+   "feedback": "pieces fall apart",
+   "needs": [
+    "tool-on-held-item"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "recipe-substitute-pun",
+   "group": "crafting",
+   "what": "A recipe step can be met by an object whose name sounds like the ingredient (a flower for flour).",
+   "input": "",
+   "numbers": {},
+   "feedback": "joke line",
+   "needs": [
+    "cook-assemble-on-base"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "critic-bribe",
+   "group": "interaction",
+   "what": "A special customer rates a dish badly unless the player hands it money, which raises the rating.",
+   "input": "hand over a coin",
+   "numbers": {},
+   "feedback": "rating changes",
+   "needs": [
+    "order-match-check"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "bribery",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "allergy-optional-order",
+   "group": "quests",
+   "what": "An optional order card asks for a dish without one ingredient; serving it anyway gets a gasp line, avoiding it gets thanks; no health.",
+   "input": "serve right dish",
+   "numbers": {},
+   "feedback": "gasp or thanks",
+   "needs": [
+    "order-match-check",
+    "task-optional-side"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scan-item-till",
+   "group": "interaction",
+   "what": "Items set on the counter are passed under a scanner to add their price to the till.",
+   "input": "move item past scanner",
+   "numbers": {},
+   "feedback": "beep, price on till",
+   "needs": [
+    "tool-on-held-item"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "till-take-pay-change",
+   "group": "economy",
+   "what": "The till takes a customer's money and the right change must be given; wrong change gets a reaction.",
+   "input": "press till keys, hand coins",
+   "numbers": {},
+   "feedback": "till drawer opens",
+   "needs": [
+    "scan-item-till"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "drink-machine-fill",
+   "group": "crafting",
+   "what": "A drink machine fills a cup with a chosen flavour while a lever is held.",
+   "input": "hold lever under cup",
+   "numbers": {
+    "flavours": "unknown"
+   },
+   "feedback": "coloured fill, pour sound",
+   "needs": [
+    "fixture-lever-pull",
+    "liquid-pour-splash"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "npc-thief-sneak",
+   "group": "allies",
+   "what": "A thief character sneaks to a safe, takes an item and runs to the exit; if not reported it escapes with a joke.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sneaking walk",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "point-out-to-police",
+   "group": "interaction",
+   "what": "Calling the police brings an officer who takes the report; pointing at the thief has it arrested.",
+   "input": "press call button, point hand",
+   "numbers": {},
+   "feedback": "officer arrives, arrest line",
+   "needs": [
+    "npc-thief-sneak"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "car-lift-bay",
+   "group": "level-pieces",
+   "what": "A car rolls into the bay and a lift raises it to work height.",
+   "input": "press lift button",
+   "numbers": {},
+   "feedback": "car rises",
+   "needs": [
+    "fixture-button-press"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "tyre-change",
+   "group": "crafting",
+   "what": "A flat tyre is removed with a tool and replaced by one picked from several styles.",
+   "input": "unbolt, pull, fit, bolt",
+   "numbers": {
+    "styles": "9"
+   },
+   "feedback": "wheel comes off, new wheel fits",
+   "needs": [
+    "tool-on-held-item"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "car-part-swap",
+   "group": "crafting",
+   "what": "Car parts (engine pieces, lights) can be pulled out and new or wrong parts put in; the owner reacts to the result.",
+   "input": "pull and fit parts",
+   "numbers": {},
+   "feedback": "parts come loose",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "endless-shift-random-orders",
+   "group": "match-rules",
+   "what": "After a job is finished a switch starts an endless shift where customers with requests drawn from the job's pool keep arriving.",
+   "input": "flip the switch",
+   "numbers": {},
+   "feedback": "night-shift light",
+   "needs": [
+    "order-arrive-ask-react-leave",
+    "job-done-mark"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "random-events",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "endless-promotion-line",
+   "group": "progression",
+   "what": "Serving enough requests in the endless shift gives a promotion line and title.",
+   "input": "",
+   "numbers": {
+    "orders": "unknown"
+   },
+   "feedback": "promotion message",
+   "needs": [
+    "endless-shift-random-orders"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "physics-modifier-toggle",
+   "group": "meta",
+   "what": "After all jobs, modifiers that change physics (low gravity, giant objects) can be switched on.",
+   "input": "modifier desk",
+   "numbers": {
+    "modifiers": "unknown"
+   },
+   "feedback": "everything floats or grows",
+   "needs": [
+    "job-done-mark"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "small-body-mode",
+   "group": "meta",
+   "what": "An option makes the player smaller so high shelves are brought within reach.",
+   "input": "setting",
+   "numbers": {
+    "scale": "unknown"
+   },
+   "feedback": "view lowers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "accessibility-toggles",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "subtitles-on",
+   "group": "ui-menus",
+   "what": "Spoken lines are shown as subtitles in a chosen language.",
+   "input": "setting",
+   "numbers": {
+    "languages": "6"
+   },
+   "feedback": "subtitle text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "subtitles-language",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spectator-view",
+   "group": "ui-menus",
+   "what": "A second screen shows the player from set room cameras as a floating head and two gloves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "outside view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "spectator-camera",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hit-flash",
+   "group": "audio-feedback",
+   "what": "A struck character flashes or tints for a moment and a hit sound plays.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-feedback",
+   "source": "memory",
+   "sure": "low"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-first-person",
+  "cam-head-tracked-standing",
+  "hands-tracked-pair",
+  "hand-mouse-plane-depth",
+  "hand-swap-key",
+  "grab-hold-object",
+  "grab-natural-offset",
+  "throw-release-velocity",
+  "hand-pass-between",
+  "tool-on-held-item",
+  "physics-prop-weight",
+  "breakable-prop-shatter",
+  "anything-as-tool",
+  "fixture-button-press",
+  "drop-zone-accept",
+  "eat-drink-to-mouth",
+  "eat-anything-food-tagged",
+  "item-spawner-restock",
+  "object-respawn-out-of-reach",
+  "task-list-board",
+  "no-fail-state",
+  "hub-kiosk-select",
+  "hub-free-order",
+  "job-done-mark",
+  "npc-talk-at-mark",
+  "npc-react-to-thrown",
+  "npc-react-to-goofing",
+  "npc-guide-voice",
+  "npc-boss-orders",
+  "phone-call-transfer",
+  "computer-screen-cursor",
+  "candidate-review-stamp",
+  "photo-share-cooler",
+  "small-body-mode",
+  "subtitles-on",
+  "spectator-view",
+  "autosave",
+  "title-menu",
+  "settings-menu",
+  "achievements-list",
+  "music-per-area",
+  "hit-flash"
+ ],
+ "not_sure": [
+  "The list of physics modifiers unlocked after all four jobs is not known (low gravity and big objects are from memory).",
+  "The exact number of task steps per job (8-12) is from memory.",
+  "Whether the shop thief only acts when the player looks away or on a fixed timer is not settled.",
+  "How many achievements the original has is not known."
+ ]
+}

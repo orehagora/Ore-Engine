@@ -1,0 +1,112 @@
+{
+ "key": "mario_golf",
+ "title": "one hole of one 18-hole course (6 courses + 2 mini courses)",
+ "archetype": "golf_hole",
+ "grid": 2,
+ "speed": 3,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TEE BOX",
+   "rect": [
+    0,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FAIRWAY",
+   "rect": [
+    -22,
+    8,
+    30,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "GREEN AREA",
+   "rect": [
+    -22,
+    18,
+    12,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    7,
+    8
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    -21,
+    18
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    -21,
+    9
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    -21,
+    19
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -20,
+    20
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "notes": [
+  "par 4 with a hazard and a bunker"
+ ],
+ "mechanics": []
+}

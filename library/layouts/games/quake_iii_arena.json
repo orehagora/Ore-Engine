@@ -1,0 +1,190 @@
+{
+ "key": "quake_iii_arena",
+ "title": "One arena map: multi-floor loop, jump pads, heavy weapon in risky spot, ledge item; 25+ more maps",
+ "archetype": "arena_loop",
+ "grid": 2,
+ "speed": 6.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "CENTRE HALL",
+   "rect": [
+    0,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "WEST LEDGE",
+   "rect": [
+    14,
+    0,
+    10,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ARMOUR ROOM",
+   "rect": [
+    24,
+    0,
+    10,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "EAST LEDGE",
+   "rect": [
+    34,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SEALED POWERUP",
+   "rect": [
+    0,
+    -6,
+    6,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    14,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    34,
+    1
+   ]
+  },
+  {
+   "from": "r0",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    1,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    6,
+    7
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    6,
+    7
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    18,
+    7
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    28,
+    7
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    40,
+    7
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    2,
+    -3
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    42,
+    7
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "optional": [
+  [
+   "r0",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

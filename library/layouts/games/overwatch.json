@@ -1,0 +1,206 @@
+{
+ "key": "overwatch",
+ "title": "one assault-type map (6 maps of 80-120 m)",
+ "archetype": "arena_map",
+ "grid": 2,
+ "speed": 6,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "ATTACKER SPAWN",
+   "rect": [
+    0,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "CHOKEPOINT",
+   "rect": [
+    16,
+    0,
+    8,
+    20
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "FLANK ROUTE",
+   "rect": [
+    24,
+    0,
+    30,
+    20
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "POINT A ARENA",
+   "rect": [
+    24,
+    20,
+    30,
+    20
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HIGH GROUND",
+   "rect": [
+    10,
+    20,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "DEFENDER SPAWN",
+   "rect": [
+    -6,
+    20,
+    16,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    53,
+    20
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    24,
+    21
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    10,
+    21
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    25,
+    1
+   ],
+   "count": 1
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    25,
+    21
+   ],
+   "count": 3
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    26,
+    22
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    11,
+    21
+   ],
+   "count": 1
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -5,
+    21
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "notes": [
+  "narrow chokepoints, flank paths, health packs in side rooms",
+  "spawn doors only for owners"
+ ],
+ "mechanics": []
+}

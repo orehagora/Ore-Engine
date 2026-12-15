@@ -1,0 +1,113 @@
+{
+ "key": "you_don_t_know_jack",
+ "title": "Minimum playable area: one question-card screen and a final fast round (7 or 21 questions, no levels)",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "QUESTION CARD",
+   "rect": [
+    0,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SPECIAL CARD",
+   "rect": [
+    14,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "FINAL FAST ROUND",
+   "rect": [
+    24,
+    0,
+    12,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    14,
+    5
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    24,
+    5
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    7,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "boss",
+   "at": [
+    30,
+    5
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    31,
+    6
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2"
+ ]
+}

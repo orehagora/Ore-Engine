@@ -1,0 +1,198 @@
+{
+ "key": "ski_or_die",
+ "title": "Event 1 downhill: one long strip with open snow, narrow path, jumps, crevasses; 4 more events",
+ "archetype": "downhill",
+ "grid": 2,
+ "speed": 15.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "START GATE",
+   "rect": [
+    0,
+    0,
+    16,
+    8
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OPEN SNOW",
+   "rect": [
+    16,
+    0,
+    24,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "NARROW PATH",
+   "rect": [
+    40,
+    0,
+    16,
+    4
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "JUMPS",
+   "rect": [
+    56,
+    0,
+    24,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CREVASSE FIELD",
+   "rect": [
+    80,
+    0,
+    24,
+    8
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FINISH LINE",
+   "rect": [
+    104,
+    0,
+    16,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    56,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    80,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    104,
+    1
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    4
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    27,
+    4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    47,
+    2
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    67,
+    4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    91,
+    4
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    113,
+    4
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "optional": [],
+ "notes": []
+}

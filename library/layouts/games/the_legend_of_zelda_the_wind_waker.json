@@ -1,0 +1,272 @@
+{
+ "key": "the_legend_of_zelda_the_wind_waker",
+ "title": "Minimum playable area: a quiet start isle, a sea of squares with one isle each, and a first dungeon of 3-4 floors (49 squares, 7 dungeons)",
+ "archetype": "sea_grid",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "START ISLE",
+   "rect": [
+    0,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "water",
+   "label": "SEA SQUARE 1",
+   "rect": [
+    10,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "water",
+   "label": "SEA SQUARE 2",
+   "rect": [
+    20,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ISLE 2",
+   "rect": [
+    30,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "DUNGEON FLOOR 1",
+   "rect": [
+    40,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "DUNGEON FLOOR 2",
+   "rect": [
+    40,
+    10,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "DUNGEON BOSS",
+   "rect": [
+    28,
+    10,
+    12,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    10,
+    5
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    20,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    30,
+    5
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    40,
+    5
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    41,
+    10
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    40,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    5,
+    5
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    4,
+    4
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    15,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    25,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "npc",
+   "at": [
+    35,
+    5
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "key",
+   "at": [
+    34,
+    4
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    34,
+    15
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    35,
+    16
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ]
+}

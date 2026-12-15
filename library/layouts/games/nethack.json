@@ -1,0 +1,192 @@
+{
+ "key": "nethack",
+ "title": "one dungeon level (about 25-30 levels plus branches)",
+ "archetype": "random_rooms",
+ "grid": 2,
+ "speed": 3,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM 1 UP STAIRS",
+   "rect": [
+    0,
+    0,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "CORRIDOR A",
+   "rect": [
+    12,
+    0,
+    12,
+    4
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM 2",
+   "rect": [
+    24,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM 3",
+   "rect": [
+    22,
+    8,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "CORRIDOR B",
+   "rect": [
+    10,
+    8,
+    12,
+    4
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOM 4 DOWN STAIRS",
+   "rect": [
+    -2,
+    8,
+    12,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    12,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    33,
+    8
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    22,
+    9
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    10,
+    9
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    25,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -1,
+    9
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "notes": [
+  "random rooms and corridors per level",
+  "branches: mines 8 deep, 4-level puzzle branch, quest, one portal level"
+ ],
+ "mechanics": []
+}

@@ -1,0 +1,1098 @@
+{
+ "key": "mario_golf",
+ "world": "fixed levels",
+ "camera": [
+  "third person follow",
+  "top-down"
+ ],
+ "unit": "course",
+ "atoms": [
+  {
+   "id": "cam-behind-ball",
+   "group": "camera",
+   "what": "Before a shot the camera sits behind the golfer looking down the aim line.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cam-follow-ball-flight",
+   "group": "camera",
+   "what": "After a shot the camera follows the ball until it stops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hole-overhead-map",
+   "group": "ui-hud",
+   "what": "A top view of the hole shows the aim marker and landing point.",
+   "input": "map button",
+   "numbers": {},
+   "feedback": "hole map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shot-replay",
+   "group": "ui-menus",
+   "what": "The last shot can be watched again.",
+   "input": "replay button",
+   "numbers": {},
+   "feedback": "replay",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "golfer-placed-at-ball",
+   "group": "movement",
+   "what": "The golfer does not walk; the game places them at the ball for each shot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "walk"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aim-rotate",
+   "group": "interaction",
+   "what": "Left and right turn the aim; a marker shows where a full shot would land.",
+   "input": "left/right",
+   "numbers": {},
+   "feedback": "landing marker",
+   "needs": [
+    "golfer-placed-at-ball"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "club-select",
+   "group": "weapons",
+   "what": "Up and down change clubs; each club has its own top distance and loft.",
+   "input": "up/down",
+   "numbers": {
+    "clubs": "about 14"
+   },
+   "feedback": "club name and distance",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "club-auto-pick",
+   "group": "weapons",
+   "what": "The game picks a suitable club for the distance at the start of each shot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "club-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "swing-meter-three-press",
+   "group": "combat-ranged",
+   "what": "The first press starts a bar, the second sets power, the third sets accuracy as the bar returns.",
+   "input": "press three times",
+   "numbers": {},
+   "feedback": "moving bar, marks",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swing-hook-slice",
+   "group": "combat-ranged",
+   "what": "Stopping accuracy early or late curves the ball left or right.",
+   "input": "timing",
+   "numbers": {},
+   "feedback": "curved flight",
+   "needs": [
+    "swing-meter-three-press"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swing-mode-power",
+   "group": "combat-ranged",
+   "what": "A mode switch gives a power shot for longer range with a harder meter.",
+   "input": "mode button",
+   "numbers": {},
+   "feedback": "longer meter",
+   "needs": [
+    "swing-meter-three-press"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swing-mode-approach",
+   "group": "combat-ranged",
+   "what": "A mode for short shots near the green with a smaller power range.",
+   "input": "mode button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "swing-meter-three-press"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "impact-point-spin",
+   "group": "combat-ranged",
+   "what": "Moving the strike point on the ball adds top, back or side spin.",
+   "input": "move marker on ball",
+   "numbers": {},
+   "feedback": "ball icon with dot",
+   "needs": [
+    "swing-meter-three-press"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spin-by-stick-hold",
+   "group": "combat-ranged",
+   "what": "Holding the stick a way while the meter runs adds spin.",
+   "input": "hold stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "swing-meter-three-press"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "nice-shot-bonus",
+   "group": "combat-ranged",
+   "what": "A near-perfect timing makes a special shot with an effect and a little extra distance and accuracy.",
+   "input": "perfect timing",
+   "numbers": {
+    "bonus": "unknown"
+   },
+   "feedback": "character effect, voice",
+   "needs": [
+    "swing-meter-three-press"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "manual-vs-auto-shot",
+   "group": "ui-menus",
+   "what": "Players choose easy automatic shot parts or riskier manual ones.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "golfer-traits-distance-shape",
+   "group": "progression",
+   "what": "Each golfer has a drive distance and a natural shot shape (straight, fade, draw, low or high).",
+   "input": "",
+   "numbers": {
+    "drive": "200-285 yd"
+   },
+   "feedback": "stat card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "star-golfer-upgrade",
+   "group": "progression",
+   "what": "Beating a golfer in a set challenge earns a stronger star version of them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "star badge",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ball-flight-physics",
+   "group": "world",
+   "what": "The ball flies on a curve set by power, loft, spin and wind, then bounces and rolls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ball trail",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wind-push",
+   "group": "world",
+   "what": "Wind pushes the ball in flight by its direction and strength.",
+   "input": "",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "wind marker and number",
+   "needs": [
+    "ball-flight-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wind-indicator",
+   "group": "ui-hud",
+   "what": "A marker shows wind direction and a number its speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "arrow and number",
+   "needs": [
+    "wind-push"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rain-weather",
+   "group": "world",
+   "what": "Some holes have rain that changes how the ball flies and rolls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rain effect",
+   "needs": [
+    "ball-flight-physics"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "slope-roll",
+   "group": "world",
+   "what": "The ball rolls along the slope of the ground.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ball-flight-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lie-terrain-effect",
+   "group": "world",
+   "what": "The ground under the ball (fairway, rough, sand) changes how far and straight the next shot can go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lie shown in percent",
+   "needs": [
+    "ball-flight-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bunker-limit",
+   "group": "hazards",
+   "what": "A shot from sand loses range and accuracy.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sand puff",
+   "needs": [
+    "lie-terrain-effect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "water-hazard-penalty",
+   "group": "hazards",
+   "what": "A ball landing in water costs one stroke and is dropped near where it went in.",
+   "input": "",
+   "numbers": {
+    "penalty": "1 stroke"
+   },
+   "feedback": "splash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "out-of-bounds-penalty",
+   "group": "hazards",
+   "what": "A ball out of bounds costs one stroke and is replayed.",
+   "input": "",
+   "numbers": {
+    "penalty": "1 stroke"
+   },
+   "feedback": "message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tree-obstacle",
+   "group": "hazards",
+   "what": "Trees and other objects block and deflect the ball.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ball bounces off",
+   "needs": [
+    "ball-flight-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "putt-meter-ranges",
+   "group": "combat-ranged",
+   "what": "On the green a short power meter with a choice of short, middle and long range is used.",
+   "input": "putt range, press",
+   "numbers": {
+    "ranges": "3"
+   },
+   "feedback": "short meter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "green-slope-grid",
+   "group": "ui-hud",
+   "what": "On the green a grid or arrows show the slope.",
+   "input": "",
+   "numbers": {},
+   "feedback": "slope grid",
+   "needs": [
+    "slope-roll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ball-roll-after-land",
+   "group": "world",
+   "what": "After landing the ball keeps rolling depending on spin and ground.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ball-flight-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cup-sink",
+   "group": "level-pieces",
+   "what": "A ball slow enough over the hole drops in and ends the hole.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cup sound, cheer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "stroke-count-par",
+   "group": "scoring",
+   "what": "Strokes per hole are counted against the hole's par and named (birdie, bogey and so on).",
+   "input": "",
+   "numbers": {
+    "par": "3-5"
+   },
+   "feedback": "score name pop-up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scorecard-hud",
+   "group": "ui-hud",
+   "what": "A scorecard shows strokes per hole and the total against par.",
+   "input": "",
+   "numbers": {},
+   "feedback": "card",
+   "needs": [
+    "stroke-count-par"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hole-info-hud",
+   "group": "ui-hud",
+   "what": "The hole number, par and distance to the pin are shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "mode-stroke-play",
+   "group": "match-rules",
+   "what": "The lowest total strokes over 18 holes wins.",
+   "input": "",
+   "numbers": {
+    "holes": "18",
+    "players": "1-4"
+   },
+   "feedback": "",
+   "needs": [
+    "stroke-count-par"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-tournament-field",
+   "group": "match-rules",
+   "what": "The player plays 18 holes against a hidden field of rivals shown only on a leaderboard; the top three get a trophy.",
+   "input": "",
+   "numbers": {
+    "rivals": "29"
+   },
+   "feedback": "leaderboard",
+   "needs": [
+    "stroke-count-par"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "leaderboard-sim-scores",
+   "group": "allies",
+   "what": "Hidden rivals get scores made by the game per golfer, shown on the leaderboard.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "mode-tournament-field"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mode-match-play",
+   "group": "match-rules",
+   "what": "Two golfers play hole by hole; fewer strokes wins a hole; it ends when the lead cannot be caught; a tie goes to sudden death.",
+   "input": "",
+   "numbers": {},
+   "feedback": "holes up",
+   "needs": [
+    "stroke-count-par"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "match-unlock-golfer",
+   "group": "progression",
+   "what": "Winning a match against a golfer unlocks that golfer.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "mode-match-play"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-ring-shot",
+   "group": "match-rules",
+   "what": "The ball must pass through every ring and the hole be finished at par or better, or it is replayed; one power shot per hole.",
+   "input": "",
+   "numbers": {
+    "holes": "36"
+   },
+   "feedback": "rings",
+   "needs": [
+    "stroke-count-par"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-speed-golf",
+   "group": "match-rules",
+   "what": "Finish 18 holes as fast as possible against a clock.",
+   "input": "",
+   "numbers": {},
+   "feedback": "timer",
+   "needs": [
+    "timer-hud"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "timer-hud",
+   "group": "ui-hud",
+   "what": "A clock on screen shows elapsed or remaining time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clock",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-skins",
+   "group": "match-rules",
+   "what": "Each hole won earns a point; ties carry over; most points wins.",
+   "input": "",
+   "numbers": {
+    "players": "2-4"
+   },
+   "feedback": "",
+   "needs": [
+    "stroke-count-par"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-club-slots",
+   "group": "match-rules",
+   "what": "Clubs are given at random each shot from a slot roll; the putter is always usable.",
+   "input": "",
+   "numbers": {},
+   "feedback": "slot reels",
+   "needs": [
+    "club-select"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-mini-golf",
+   "group": "match-rules",
+   "what": "Short par-3 putting holes played only with a putter at one of three ball speeds.",
+   "input": "",
+   "numbers": {
+    "holes": "36",
+    "speeds": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "putt-meter-ranges"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-training-range",
+   "group": "match-rules",
+   "what": "Any hole can be practised with chosen weather, and a driving range shows distances.",
+   "input": "",
+   "numbers": {
+    "greens": "5"
+   },
+   "feedback": "yard markers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "course-points-unlock",
+   "group": "progression",
+   "what": "Tournament placings give points that open new courses at set totals.",
+   "input": "",
+   "numbers": {
+    "thresholds": "50, 300, 1000, 1500, 2500"
+   },
+   "feedback": "unlock message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "badge-for-birdie",
+   "group": "progression",
+   "what": "Each first birdie or better on a hole earns a badge; enough badges unlock golfers.",
+   "input": "",
+   "numbers": {
+    "total": "108",
+    "unlock": "50"
+   },
+   "feedback": "badge pop-up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "golfer-roster-select",
+   "group": "ui-menus",
+   "what": "A screen picks the golfer from those unlocked, showing their stats.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "portraits, stats",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "golfer-xp-growth",
+   "group": "progression",
+   "what": "An imported golfer gains experience each round and grows stronger.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "ai-golfer-meter-error",
+   "group": "allies",
+   "what": "AI golfers use the same meter and hit with a random timing error set by their skill.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "swing-meter-three-press"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-golfer-club-choice",
+   "group": "allies",
+   "what": "AI golfers pick a club by distance and lie and aim to allow for wind and curve.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "club-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-golfer-risk-line",
+   "group": "allies",
+   "what": "AI golfers choose a safe or risky line depending on character and match state.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "golfer-voice-reactions",
+   "group": "audio-feedback",
+   "what": "Golfers comment and cheer on their own and others' shots with short voice clips.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "celebration-good-score",
+   "group": "audio-feedback",
+   "what": "A birdie or better plays a celebration with music.",
+   "input": "",
+   "numbers": {},
+   "feedback": "animation, jingle",
+   "needs": [
+    "stroke-count-par"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "mode-select-screen",
+   "group": "ui-menus",
+   "what": "A menu picks the mode: single game, season, playoffs, sudden death.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "mode list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "low"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-behind-ball",
+  "cam-follow-ball-flight",
+  "hole-overhead-map",
+  "shot-replay",
+  "golfer-placed-at-ball",
+  "aim-rotate",
+  "club-select",
+  "club-auto-pick",
+  "swing-meter-three-press",
+  "swing-hook-slice",
+  "swing-mode-power",
+  "swing-mode-approach",
+  "nice-shot-bonus",
+  "manual-vs-auto-shot",
+  "golfer-traits-distance-shape",
+  "ball-flight-physics",
+  "wind-push",
+  "wind-indicator",
+  "slope-roll",
+  "lie-terrain-effect",
+  "bunker-limit",
+  "water-hazard-penalty",
+  "out-of-bounds-penalty",
+  "tree-obstacle",
+  "putt-meter-ranges",
+  "green-slope-grid",
+  "ball-roll-after-land",
+  "cup-sink",
+  "stroke-count-par",
+  "scorecard-hud",
+  "hole-info-hud",
+  "mode-stroke-play",
+  "mode-tournament-field",
+  "leaderboard-sim-scores",
+  "timer-hud",
+  "mode-training-range",
+  "course-points-unlock",
+  "badge-for-birdie",
+  "golfer-roster-select",
+  "ai-golfer-meter-error",
+  "ai-golfer-club-choice",
+  "ai-golfer-risk-line",
+  "golfer-voice-reactions",
+  "celebration-good-score",
+  "autosave",
+  "title-menu",
+  "mode-select-screen",
+  "pause-menu",
+  "music-per-area",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "Club list and distances, meter timing windows and how power and accuracy map to distance and curve are memory.",
+  "The nice-shot bonus size, the wind scale and the exact rain effect on shots are not known.",
+  "How the hidden tournament rivals' scores are made is memory.",
+  "Penalty drop rules for water and out of bounds are memory."
+ ]
+}

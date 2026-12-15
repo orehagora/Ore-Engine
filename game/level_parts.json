@@ -1,0 +1,48 @@
+{
+	"_about": "Level pieces (engine/game/pieces.h says every field). A fixed level's item with \"kind\" is one of these; its own fields win over the kind's. Our own names and numbers. \"place\": the fields the level editor's palette writes on a new piece.",
+	"colours": {"red": "#d8383a", "blue": "#3a64d8", "yellow": "#e8c43a", "green": "#3aae4a"},
+	"kinds": {
+		"door": {"name": "door", "glb": "res://assets/level/door_dungeon/door_dungeon.glb", "solid": [2.0, 2.4, 0.45], "part": "door", "open": [0, 2.3, 0], "time": 0.7, "reach": 1.7, "tint": "door", "place": {}},
+		"locked_door": {"name": "locked door", "base": "door", "place": {"key": "red"}},
+		"key": {"name": "key", "glb": "res://assets/pickups/key/key.glb", "reach": 1.1, "tint": "key", "key": "red", "place": {"key": "red"}},
+		"switch": {"name": "lever", "glb": "res://assets/level/lever/lever.glb", "solid": [0.6, 0.3, 0.45], "part": "handle", "turn": [0, 0, -70], "time": 0.4, "reach": 1.3, "toggle": false, "place": {"sets": "gate"}},
+		"plate": {"name": "pressure plate", "glb": "res://assets/level/pressure_plate/pressure_plate.glb", "size": [1.0, 0.3, 1.0], "part": "plate", "open": [0, -0.05, 0], "time": 0.15, "hold": true, "place": {"sets": "gate"}},
+		"platform": {"name": "moving platform", "glb": "res://assets/level/platform_floating/platform_floating.glb", "solid": [2.58, 1.5, 2.43], "to": [6, 0, 0], "speed": 1.5, "wait": 1.0, "mode": "loop", "place": {"to": [6, 0, 0]}},
+		"lift": {"name": "lift", "base": "platform", "to": [0, 3, 0], "speed": 1.2, "wait": 1.5, "mode": "ride", "place": {"to": [0, 3, 0]}},
+		"one_way": {"name": "one-way gate", "glb": "res://assets/level/wooden_gate/wooden_gate.glb", "solid": [2.1, 1.6, 0.25], "place": {}},
+		"hazard": {"name": "spikes", "glb": "res://assets/level/spike_trap/spike_trap.glb", "size": [1.0, 0.6, 1.0], "damage": 0, "every": 0.6, "place": {}},
+		"exit": {"name": "exit", "reach": 1.6, "place": {}},
+		"pushable": {"name": "crate", "glb": "res://assets/level/crate/crate.glb", "solid": [0.9, 0.9, 0.9], "push": 1.6, "place": {}},
+		"refill_crystal": {"name": "refill crystal", "glb": "res://assets/level/crystal/crystal.glb", "size": [1.06, 1.25, 0.8], "r": 0.5, "wait": 2.5, "place": {}},
+		"crush_block": {"name": "crush block", "base": "platform", "mode": "crush", "solid": [2, 2, 2], "size": [2, 2, 2], "to": [0, 0, -6], "speed": 1.5, "slam": 14, "wait": 0.6, "box": false, "colour": "#5b6476", "place": {"to": [0, 0, -6]}},
+		"dream_block": {"name": "dream block", "solid": [3, 3, 2], "size": [3, 3, 2], "box": false, "colour": "#1b1233", "place": {}},
+		"feather": {"name": "feather", "glb": "res://assets/level/crystal/crystal.glb", "size": [1.06, 1.25, 0.8], "r": 0.6, "time": 2.0, "speed": 7, "wait": 3, "place": {}},
+		"state_switch": {"name": "room switch", "base": "switch", "toggle": true, "sets": "room_hot", "place": {}},
+		"state_block": {"name": "room block", "glb": "res://assets/level/crate/crate.glb", "solid": [0.9, 0.9, 0.9], "flag": "room_hot", "when": true, "place": {}},
+		"bumper": {"name": "bumper", "glb": "res://assets/level/hz_bumper/hz_bumper.glb", "size": [0.9, 0.9, 0.9], "r": 0.6, "launch": 12, "place": {}},
+		"wind_zone": {"name": "wind zone", "size": [6, 4, 4], "push": [5, 0, 0], "streaks": 0.1, "box": false, "place": {}},
+		"spring": {"name": "spring pad", "glb": "res://assets/level/spring_pad/spring_pad.glb", "solid": [1.0, 0.6, 1.0], "bounce": 4.5, "place": {}},
+		"creature": {"name": "creature", "glb": "res://assets/enemies/zombie/zombie.glb", "creature": "zombie", "place": {"creature": "zombie"}},
+		"breakable": {"name": "crate", "glb": "res://assets/level/c_crate/c_crate.glb", "hp": 1, "drops": [["money", 2, 5]], "effect": "fx_puff", "place": {"drops": [["money", 2, 5]]}}
+	},
+	"kits": {
+		"starter": {
+			"start": [0, 0.1, 0],
+			"items": [
+				{"p": [0, -0.25, -10], "s": [16, 0.5, 30], "c": "#5b5560"},
+				{"p": [-4.5, 1.5, -10], "s": [0.5, 3, 30], "c": "#6e6670"},
+				{"p": [4.5, 1.5, -10], "s": [0.5, 3, 30], "c": "#6e6670"},
+				{"p": [-2.5, 1.5, -6], "s": [3.5, 3, 0.5], "c": "#6e6670"},
+				{"p": [2.5, 1.5, -6], "s": [3.5, 3, 0.5], "c": "#6e6670"},
+				{"p": [-2.5, 1.5, -14], "s": [3.5, 3, 0.5], "c": "#6e6670"},
+				{"p": [2.5, 1.5, -14], "s": [3.5, 3, 0.5], "c": "#6e6670"},
+				{"kind": "key", "p": [3, 0.2, -2], "key": "red", "id": "red_key"},
+				{"kind": "locked_door", "p": [0, 0, -6], "key": "red", "id": "red_door"},
+				{"kind": "switch", "p": [-3.2, 0, -10], "yaw": 90, "sets": "gate", "id": "gate_lever"},
+				{"kind": "door", "p": [0, 0, -14], "flag": "gate", "id": "gate_door"},
+				{"kind": "hazard", "p": [2.5, 0, -10], "id": "spikes"},
+				{"kind": "exit", "p": [0, 0, -22], "id": "exit"}
+			]
+		}
+	}
+}

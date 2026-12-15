@@ -1,0 +1,1945 @@
+{
+ "key": "risk_of_rain",
+ "world": "side view",
+ "camera": [
+  "side"
+ ],
+ "unit": "stage",
+ "atoms": [
+  {
+   "id": "side-scroller",
+   "group": "camera",
+   "what": "A side-on camera follows the survivor across a wide map of platform tiers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "side-scroller",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-based",
+   "group": "world",
+   "what": "A run is five stages then a final stage; each stage picks one of one to three maps, each with two or three layouts.",
+   "input": "",
+   "numbers": {
+    "stages": "5+1",
+    "maps": "11"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The survivor runs left and right at its own speed.",
+   "input": "left / right",
+   "numbers": {},
+   "feedback": "run animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jumping",
+   "group": "movement",
+   "what": "One jump; items add more.",
+   "input": "jump",
+   "numbers": {},
+   "feedback": "jump and land animation, sound",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "air-turn-control",
+   "group": "movement",
+   "what": "The survivor can turn and steer in mid-air.",
+   "input": "stick in air",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump-air-count",
+   "group": "movement",
+   "what": "Items can add extra mid-air jumps.",
+   "input": "jump in air",
+   "numbers": {},
+   "feedback": "puff",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "double-jump",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "climbing",
+   "group": "movement",
+   "what": "Ropes and ladders are climbed to reach higher tiers.",
+   "input": "up at rope",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "platform-one-way",
+   "group": "level-pieces",
+   "what": "Thin platforms are jumped up through and dropped down through.",
+   "input": "down + jump",
+   "numbers": {},
+   "feedback": "fighter falls through",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "level-pieces",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fall-respawn",
+   "group": "world",
+   "what": "Falling off the edge of the final level puts the survivor back inside.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fade, reappear",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fall-respawn",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-fall-damage",
+   "group": "movement",
+   "what": "Falls do not hurt.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "fall-damage"
+   ],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skills-four-slots",
+   "group": "abilities",
+   "what": "Each survivor has four skills: primary, secondary, utility and special; the last three have cooldowns.",
+   "input": "four buttons",
+   "numbers": {
+    "skills": "4"
+   },
+   "feedback": "skill icons with cooldown sweeps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-cooldown",
+   "group": "abilities",
+   "what": "A used skill cannot be used again until its cooldown ends.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icon sweep",
+   "needs": [
+    "skills-four-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "utility-movement-skill",
+   "group": "abilities",
+   "what": "Most survivors' third skill moves them: a dash, roll, blink or leap.",
+   "input": "utility button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "skills-four-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shoot-facing-only",
+   "group": "combat-ranged",
+   "what": "Most attacks fire the way the survivor faces.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aim-at-cursor",
+   "group": "combat-ranged",
+   "what": "Some versions aim with the mouse in a circle.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "gun turns, cursor reticle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "twin-stick-aim",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "Some survivors hit close up.",
+   "input": "attack button",
+   "numbers": {},
+   "feedback": "swing, hit sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "knockback",
+   "group": "damage",
+   "what": "Light attacks push small enemies back; heavy ones cannot be pushed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "target slides",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "knockback",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-stun",
+   "group": "status",
+   "what": "Skills and items stun enemies briefly.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stars",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-effects",
+   "group": "status",
+   "what": "Hits can burn, soak, freeze, shock, poison, darken or put to sleep, each with its own effect over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "status icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-slow",
+   "group": "status",
+   "what": "Some hits slow enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blue tint",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-freeze",
+   "group": "status",
+   "what": "Some items freeze enemies in place.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ice tint",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "critical-hits",
+   "group": "damage",
+   "what": "Hits can crit for double damage; items raise the chance.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crit number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "critical-hits",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "on-hit-proc-items",
+   "group": "abilities",
+   "what": "Items add a chance on each hit to set off an effect (bleed, missile, chain, explosion); extra copies raise power more than chance unless stated.",
+   "input": "",
+   "numbers": {},
+   "feedback": "effect bursts",
+   "needs": [
+    "items-passive-stacking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "damage-numbers",
+   "group": "ui-hud",
+   "what": "Damage dealt floats up from enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "numbers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "damage-numbers",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "Red health bar; health can reach very high numbers.",
+   "input": "",
+   "numbers": {
+    "max": "9999"
+   },
+   "feedback": "health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-regen-slow",
+   "group": "health",
+   "what": "Health regenerates slowly all the time, faster with level and items.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar",
+   "group": "ui-hud",
+   "what": "A bar or number shows the player's current health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "permadeath-run",
+   "group": "meta",
+   "what": "Dying ends the whole run; no checkpoints and no mid-run save.",
+   "input": "",
+   "numbers": {},
+   "feedback": "run summary",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "permadeath",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "extra-life-item",
+   "group": "pickups",
+   "what": "One rare item revives the survivor once and is used up.",
+   "input": "",
+   "numbers": {},
+   "feedback": "revive flash",
+   "needs": [
+    "items-passive-stacking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "end-of-run-summary",
+   "group": "ui-menus",
+   "what": "A death or win shows items, kills, time and score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gold-pickup-auto",
+   "group": "pickups",
+   "what": "Killed monsters drop coins that fly to the survivor.",
+   "input": "",
+   "numbers": {
+    "coin_values": "1,5,25,125,625,3125"
+   },
+   "feedback": "coin sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency",
+   "group": "economy",
+   "what": "The player earns and spends one money value.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gold-to-xp-on-teleport",
+   "group": "economy",
+   "what": "When the teleporter starts, all gold kept converts to experience.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "teleporter-charge"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "xp-levels",
+   "group": "progression",
+   "what": "Kills and gold give experience; each level raises health, damage and regeneration.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level-up flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-xp-bar-level",
+   "group": "ui-hud",
+   "what": "An experience bar and level number show progress to the next level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "items-passive-stacking",
+   "group": "inventory",
+   "what": "Passive items have no stack cap; each copy adds more of the effect.",
+   "input": "",
+   "numbers": {
+    "items": "83",
+    "tiers": "4"
+   },
+   "feedback": "item row with counts",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-rarity-tiers",
+   "group": "inventory",
+   "what": "Items come in common, uncommon, rare and boss tiers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured outline",
+   "needs": [
+    "items-passive-stacking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-rarity",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "use-item-cooldown",
+   "group": "inventory",
+   "what": "One use-item is held at a time with its own cooldown; picking another swaps it and drops the old one.",
+   "input": "use button",
+   "numbers": {
+    "kinds": "27"
+   },
+   "feedback": "icon with sweep",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chest-buy-random-item",
+   "group": "economy",
+   "what": "A chest is opened with gold for a random item; prices rise with difficulty; large chests cost more with better odds.",
+   "input": "use with gold",
+   "numbers": {},
+   "feedback": "price tag, item pops out",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shrine-gamble",
+   "group": "economy",
+   "what": "A money shrine takes gold for a chance at an item; its price rises per use and it breaks after two wins.",
+   "input": "use",
+   "numbers": {
+    "breaks_after": "2"
+   },
+   "feedback": "price, item or nothing",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shrine-health-for-item",
+   "group": "economy",
+   "what": "A shrine takes part of health or max health for items; costs grow per use.",
+   "input": "use",
+   "numbers": {
+    "percent_cost": "50,65,85,99 %"
+   },
+   "feedback": "",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shrine-imp-timed-kill",
+   "group": "quests",
+   "what": "A shrine spawns five tiny enemies to kill in a time limit for an item.",
+   "input": "use",
+   "numbers": {
+    "imps": "5"
+   },
+   "feedback": "timer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drone-buy-ally",
+   "group": "allies",
+   "what": "A broken drone is bought with gold; it follows and shoots nearby enemies, and can be repaired.",
+   "input": "use with gold",
+   "numbers": {},
+   "feedback": "drone follows",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "artifact-rule-toggles",
+   "group": "meta",
+   "what": "Up to ten rule changers are picked before a run (one monster kind per stage, no shrines and so on).",
+   "input": "pre-run menu",
+   "numbers": {
+    "count": "10"
+   },
+   "feedback": "artifact icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-clock-ramp",
+   "group": "progression",
+   "what": "A clock raises difficulty every few minutes through named steps; enemy health, damage and spawn counts rise; it never stops.",
+   "input": "",
+   "numbers": {
+    "steps": "10",
+    "step": "about 5 min"
+   },
+   "feedback": "difficulty bar with step name",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run-timer",
+   "group": "match-rules",
+   "what": "A run clock shows total time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clock",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "match-clock",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "Three start difficulties set start gold, how fast the clock scales and teleporter time.",
+   "input": "menu",
+   "numbers": {
+    "easy": "35 gold, 9 min, 90 s",
+    "normal": "15 gold, 4.5 min, 90 s",
+    "hard": "15 gold, 3 min, 120 s"
+   },
+   "feedback": "difficulty names",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "teleporter-hidden-random",
+   "group": "level-pieces",
+   "what": "One teleporter per stage sits at a random spot to be found.",
+   "input": "explore",
+   "numbers": {},
+   "feedback": "arrow points to it after a time",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "teleporter-charge",
+   "group": "match-rules",
+   "what": "Starting the teleporter brings a boss and a flood of enemies; a charge fills only while the survivor stays near; when full, spawning stops and the exit opens.",
+   "input": "use teleporter",
+   "numbers": {
+    "charge": "90 or 120 s"
+   },
+   "feedback": "charge %, ring",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "teleporter-boss-spawn",
+   "group": "bosses",
+   "what": "Starting the charge spawns at least one boss.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss bar",
+   "needs": [
+    "teleporter-charge"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stage-carry-over",
+   "group": "progression",
+   "what": "Items and levels carry over to the next stage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loop-back-teleporter",
+   "group": "progression",
+   "what": "After the fifth stage a special teleporter loops back to earlier maps with the clock still rising.",
+   "input": "use special teleporter",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "final-stage-timed-doors",
+   "group": "level-pieces",
+   "what": "The last stage has doors that open after timers and a console that starts the final boss.",
+   "input": "use",
+   "numbers": {
+    "doors": "6",
+    "timer": "30 or 45 s"
+   },
+   "feedback": "door timers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spawn-director-table",
+   "group": "enemies",
+   "what": "A director earns points per second and buys monsters from a card list; it tries elites first, chains a few spawns, then rests.",
+   "input": "",
+   "numbers": {
+    "earn": "about 1 per s on easy",
+    "chain": "4 cards 0.25 s apart",
+    "rest": "15-60 s"
+   },
+   "feedback": "crowd grows",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "elite-variants",
+   "group": "enemies",
+   "what": "Any monster or boss may come as an elite with more health, a colour and one special trait; elite bosses drop two items.",
+   "input": "",
+   "numbers": {
+    "kinds": "5 (+1 on hardest)"
+   },
+   "feedback": "tint",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "elite-variants",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "elite-fire-trail",
+   "group": "enemies",
+   "what": "A burning elite leaves a damaging fire trail.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flames",
+   "needs": [
+    "elite-variants"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "elite-fast-blink",
+   "group": "enemies",
+   "what": "A frenzied elite moves and attacks faster and may blink to the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "elite-variants"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "elite-random-missiles",
+   "group": "enemies",
+   "what": "A volatile elite fires random explosive shots.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "elite-variants"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "elite-shock-aura",
+   "group": "enemies",
+   "what": "A charged elite hurts on touch with an electric aura.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blue ring",
+   "needs": [
+    "elite-variants"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "elite-heal-allies",
+   "group": "enemies",
+   "what": "A leeching elite heals nearby enemies and itself on hit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "green links",
+   "needs": [
+    "elite-variants"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-melee-rusher",
+   "group": "enemies",
+   "what": "A small runner chases, jumps and bites in a short string.",
+   "input": "",
+   "numbers": {
+    "hp": "100"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ranged-attack",
+   "group": "enemies",
+   "what": "A ground shooter fires a long beam or shot from range and cannot jump.",
+   "input": "",
+   "numbers": {
+    "hp": "170"
+   },
+   "feedback": "bullet sprites",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "projectiles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-heavy-slam",
+   "group": "enemies",
+   "what": "A slow heavy walker claps or slams for a big burst and cannot jump.",
+   "input": "",
+   "numbers": {
+    "hp": "300"
+   },
+   "feedback": "long windup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flying-melee",
+   "group": "enemies",
+   "what": "Fast weak fliers come in numbers and hurt by touch.",
+   "input": "",
+   "numbers": {
+    "hp": "85"
+   },
+   "feedback": "flies over",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-brute-windup",
+   "group": "enemies",
+   "what": "A slow crab-like enemy stops, then crushes for heavy damage.",
+   "input": "",
+   "numbers": {
+    "hp": "300"
+   },
+   "feedback": "windup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-arc-spitter",
+   "group": "enemies",
+   "what": "A spitter lobs acid that bursts on landing.",
+   "input": "",
+   "numbers": {
+    "hp": "240"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-area-burst",
+   "group": "enemies",
+   "what": "A squat enemy bursts spores round itself.",
+   "input": "",
+   "numbers": {
+    "hp": "160"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-slow-beam",
+   "group": "enemies",
+   "what": "A beast fires a short slowing beam with a clear tell.",
+   "input": "",
+   "numbers": {
+    "hp": "230"
+   },
+   "feedback": "",
+   "needs": [
+    "status-slow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-roll-close",
+   "group": "enemies",
+   "what": "A melee enemy rolls to close the gap and lands behind the player.",
+   "input": "",
+   "numbers": {
+    "hp": "140"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-charge-straight",
+   "group": "enemies",
+   "what": "A beast roars, then charges in a line until stopped by ground edges or a wall; it is open after.",
+   "input": "",
+   "numbers": {
+    "hp": "430"
+   },
+   "feedback": "roar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "charge-tackle",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-blink-teleport",
+   "group": "enemies",
+   "what": "Some enemies blink short distances.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-split-on-death",
+   "group": "enemies",
+   "what": "A blob splits into two smaller ones on death, and those split again.",
+   "input": "",
+   "numbers": {
+    "splits": "2 levels"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ground-shockwave",
+   "group": "enemies",
+   "what": "A giant charges and slams, sending shockwaves along the ground.",
+   "input": "",
+   "numbers": {
+    "hp": "315"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-shielded",
+   "group": "enemies",
+   "what": "A guard raises a shield that blocks almost all damage for a while, and fires two missiles at where the player was.",
+   "input": "",
+   "numbers": {
+    "hp": "420"
+   },
+   "feedback": "shield bubble",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flying-shooter",
+   "group": "enemies",
+   "what": "A fast flier spits shots from range.",
+   "input": "",
+   "numbers": {
+    "hp": "105"
+   },
+   "feedback": "hover sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-no-attack-timed",
+   "group": "enemies",
+   "what": "Tiny enemies with no attack exist only to be killed in time.",
+   "input": "",
+   "numbers": {
+    "hp": "22"
+   },
+   "feedback": "",
+   "needs": [
+    "shrine-imp-timed-kill"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-fight",
+   "group": "bosses",
+   "what": "A big enemy with lots of health holds an arena; beating it opens the way on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-health-bar",
+   "group": "ui-hud",
+   "what": "A long bar shows the boss's remaining health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at screen edge",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-clap-summon",
+   "group": "bosses",
+   "what": "A giant walker stomps ahead and claps to summon small walkers.",
+   "input": "",
+   "numbers": {
+    "hp": "1400"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-delayed-aimed-shots",
+   "group": "bosses",
+   "what": "A floating boss fires shots aimed at where the player stood.",
+   "input": "",
+   "numbers": {
+    "hp": "1400"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-burrow-worm",
+   "group": "bosses",
+   "what": "A long worm bursts from the ground, arcs and dives back, leaving fire; a ground mark warns where; only the head hurts.",
+   "input": "",
+   "numbers": {
+    "hp": "1400"
+   },
+   "feedback": "warning arrow",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-telegraphed-beams",
+   "group": "bosses",
+   "what": "A boss calls lightning columns, each marked first by a flame on the ground, and splits into helpers on death.",
+   "input": "",
+   "numbers": {
+    "hp": "1470"
+   },
+   "feedback": "ground marks",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-teleport-caster",
+   "group": "bosses",
+   "what": "A boss teleports, lunges and drops flames from above.",
+   "input": "",
+   "numbers": {
+    "hp": "1210"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-spawns-adds",
+   "group": "bosses",
+   "what": "A boss squeals to summon helpers on a timer.",
+   "input": "",
+   "numbers": {
+    "every": "18 s",
+    "adds": "4"
+   },
+   "feedback": "new enemies appear",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-lava-swim-bombs",
+   "group": "bosses",
+   "what": "A boss swims in a lava strip and lobs bomb spreads with landing circles.",
+   "input": "",
+   "numbers": {
+    "hp": "1150"
+   },
+   "feedback": "white circles",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-regen-enrage",
+   "group": "bosses",
+   "what": "A boss regenerates slowly and attacks faster at low health.",
+   "input": "",
+   "numbers": {
+    "hp": "1305"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-trap-pillars",
+   "group": "bosses",
+   "what": "A boss traps the player between pillars and burns.",
+   "input": "",
+   "numbers": {
+    "hp": "1500"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-multi-phase",
+   "group": "bosses",
+   "what": "The final boss has three phases: combos and shockwaves, two worms that must both die, then a return with guards and a shadow copy.",
+   "input": "",
+   "numbers": {
+    "hp": "9000"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "boss-phases",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-invulnerable",
+   "group": "bosses",
+   "what": "At two thresholds the final boss's shield makes each hit do one damage; damage over time still works.",
+   "input": "",
+   "numbers": {
+    "thresholds": "66 %, 33 %"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-hidden-unlock",
+   "group": "bosses",
+   "what": "Hidden bosses in secret tunnels or cages give a survivor unlock.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "secret-area",
+   "group": "world",
+   "what": "Hidden tunnels and a hidden door hold unlocks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-co-op-survivor",
+   "group": "allies",
+   "what": "AI partners each play a survivor: follow the player, fight the nearest foe, shop with their own gold, stay at the teleporter, then head for the exit.",
+   "input": "",
+   "numbers": {
+    "follow": "about 8 m"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "co-op-bot",
+   "group": "allies",
+   "what": "Up to several AI partners can join a run.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "co-op-bot",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-select",
+   "group": "ui-menus",
+   "what": "A screen picks the survivor; only one is open at the start.",
+   "input": "menu",
+   "numbers": {
+    "survivors": "12"
+   },
+   "feedback": "roster screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "character-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "unlock-hidden-character",
+   "group": "progression",
+   "what": "Survivors unlock by boss kills, stage goals, collection counts or items.",
+   "input": "",
+   "numbers": {
+    "conditions": "11"
+   },
+   "feedback": "unlock popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Doing set feats records an achievement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "monster-item-logs",
+   "group": "ui-menus",
+   "what": "Item and monster logs record what has been met; counts unlock things.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "log pages",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "monster-log-drop",
+   "group": "pickups",
+   "what": "Monsters sometimes drop their log entry to pick up.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "monster-item-logs"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "meta-save-progress",
+   "group": "save",
+   "what": "Unlocks, logs and achievements save; the run never does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "none",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-pick-up",
+   "group": "interaction",
+   "what": "Items lie where chests opened and are picked up by walking over.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "item name popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pickups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-tooltip-compare",
+   "group": "ui-hud",
+   "what": "A picked item shows its name and a short line of what it does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "hud-currency-counter",
+   "group": "ui-hud",
+   "what": "A counter shows currency held.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-hotbar",
+   "group": "ui-hud",
+   "what": "Skill icons sit at the bottom with cooldowns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "slot icons with cooldown sweep",
+   "needs": [
+    "skills-four-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hotbar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-bar-hud",
+   "group": "ui-hud",
+   "what": "A bar in a corner fills toward the next named difficulty step.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar and name",
+   "needs": [
+    "difficulty-clock-ramp"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "teleporter-arrow",
+   "group": "ui-hud",
+   "what": "An arrow points to the teleporter late in a stage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "arrow",
+   "needs": [
+    "teleporter-hidden-random"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-level",
+   "group": "audio-feedback",
+   "what": "Each level or mode plays its own music track.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "side-scroller",
+  "level-based",
+  "walking",
+  "jumping",
+  "air-turn-control",
+  "jump-air-count",
+  "climbing",
+  "platform-one-way",
+  "fall-respawn",
+  "no-fall-damage",
+  "skills-four-slots",
+  "skill-cooldown",
+  "utility-movement-skill",
+  "shoot-facing-only",
+  "aim-at-cursor",
+  "melee-attack",
+  "knockback",
+  "status-stun",
+  "status-effects",
+  "status-slow",
+  "status-freeze",
+  "critical-hits",
+  "on-hit-proc-items",
+  "damage-numbers",
+  "hit-points",
+  "health-regen-slow",
+  "health-bar",
+  "permadeath-run",
+  "extra-life-item",
+  "end-of-run-summary",
+  "gold-pickup-auto",
+  "currency",
+  "gold-to-xp-on-teleport",
+  "xp-levels",
+  "hud-xp-bar-level",
+  "items-passive-stacking",
+  "item-rarity-tiers",
+  "use-item-cooldown",
+  "chest-buy-random-item",
+  "shrine-gamble",
+  "shrine-health-for-item",
+  "shrine-imp-timed-kill",
+  "drone-buy-ally",
+  "difficulty-clock-ramp",
+  "run-timer",
+  "difficulty-select",
+  "teleporter-hidden-random",
+  "teleporter-charge",
+  "teleporter-boss-spawn",
+  "stage-carry-over",
+  "spawn-director-table",
+  "elite-variants",
+  "elite-fire-trail",
+  "elite-fast-blink",
+  "elite-random-missiles",
+  "elite-shock-aura",
+  "elite-heal-allies",
+  "enemy-melee-rusher",
+  "enemy-ranged-attack",
+  "enemy-heavy-slam",
+  "enemy-flying-melee",
+  "enemy-brute-windup",
+  "enemy-arc-spitter",
+  "enemy-area-burst",
+  "enemy-slow-beam",
+  "enemy-roll-close",
+  "enemy-charge-straight",
+  "enemy-blink-teleport",
+  "enemy-split-on-death",
+  "enemy-ground-shockwave",
+  "enemy-shielded",
+  "enemy-flying-shooter",
+  "enemy-no-attack-timed",
+  "boss-fight",
+  "boss-health-bar",
+  "boss-clap-summon",
+  "boss-delayed-aimed-shots",
+  "boss-burrow-worm",
+  "boss-telegraphed-beams",
+  "boss-teleport-caster",
+  "boss-spawns-adds",
+  "boss-lava-swim-bombs",
+  "boss-regen-enrage",
+  "boss-trap-pillars",
+  "bot-co-op-survivor",
+  "co-op-bot",
+  "character-select",
+  "achievements",
+  "meta-save-progress",
+  "item-pick-up",
+  "item-tooltip-compare",
+  "hud-currency-counter",
+  "skill-hotbar",
+  "difficulty-bar-hud",
+  "teleporter-arrow",
+  "pause-menu",
+  "title-menu",
+  "settings-menu",
+  "music-per-level"
+ ],
+ "not_sure": [
+  "Chest prices, teleporter charge radius, map sizes and chest counts per map were not found.",
+  "Skill cooldowns per survivor and the experience curve are from memory.",
+  "The one-use extra-life item is from memory.",
+  "Health of the greater wisp kind, black imp kind, child, mini-bosses and hidden bosses was not checked.",
+  "Speed numbers use the source's own game unit and are only relative.",
+  "Co-op partners are AI bots in our version; the original's co-op is human."
+ ]
+}

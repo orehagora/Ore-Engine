@@ -1,0 +1,112 @@
+{
+ "file": "engine/game/cams.cpp",
+ "lines": 248,
+ "summary": "Fixed cameras that cut by zone (zones are trigger rules), camera-relative or tank walking under them, an auto grid of corner cameras, and a seated security-camera bank flipped on a monitor; auto-player tours unseen zones and watches the bank.",
+ "atoms": [
+  {
+   "id": "fixed-camera",
+   "what": "Named views (eye 'at', 'look' point) are shown instead of the game camera; when the body enters a zone box the picture cuts to that zone's view.",
+   "record_keys": ["cams", "cams.views", "cams.views.<name>.at", "cams.views.<name>.look", "cams.zones", "cams.zones[].view", "cams.zones[].at", "cams.zones[].size", "cams.start", "start"],
+   "data_files": [],
+   "functions": ["Cams::setup", "Cams::rules", "Cams::cut", "Cams::start", "Cams::showing", "Cams::camera"],
+   "hooks": {"build": "game.cpp:549 Cams::setup (before Trig::setup); game.cpp:659 cams->start (reset)", "step": "triggers.cpp:56 Cams::rules adds one rule per zone; triggers.cpp:205 action {\"view\"} -> Cams::cut", "draw": "main.cpp:568 camera() returns cams->camera when a view shows", "save": "game.cpp:1626 / 1698 view, on, seen, heading, bank_done", "events": "happened(\"view\", name)"},
+   "modes": {"fixed_level": "yes", "endless_world": "yes", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "no", "top_down": "no", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g.fp (set false)", "g.orbit (set null)", "g.trig rules", "g.rec start/items", "g.player.position"],
+   "bot": "tour: walks into the nearest zone whose camera it has not seen (gives up on one after 30 s) before the goal, via Cams::aim in Game::goal",
+   "checked_by": ["cams_checks.cpp: cams zones: the porch's camera first, each zone a trigger rule; W walks north into the hall and the picture cuts", "cams_checks.cpp: cams: a live rebuild keeps the hall's camera", "cams_checks.cpp: cams auto-player: walks to the seat ... walks through camera zones to the goal"],
+   "hard_coded": ["zone default size [8,4,8]", "zone floor tolerance 0.1 m", "tour give-up 30 s", "straight-down camera uses -z as up"]
+  },
+  {
+   "id": "fixed-camera-tracking",
+   "what": "A view with \"track\": true turns to keep the body (position + 1 m) centred instead of looking at a fixed point.",
+   "record_keys": ["cams.views.<name>.track"],
+   "data_files": [],
+   "functions": ["Cams::camera"],
+   "hooks": {"draw": "main.cpp:568"},
+   "modes": {"fixed_level": "yes", "endless_world": "yes", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "no", "top_down": "no", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g.player.position"],
+   "bot": "none",
+   "checked_by": ["cams_checks.cpp: cams: a timer rule's {\"view\": \"top\"} cuts to a camera looking straight down; the vault's camera turns to keep the body in the middle"],
+   "hard_coded": ["1 m look height over the body"]
+  },
+  {
+   "id": "fixed-camera-auto-grid",
+   "what": "With no views, one tracking corner camera per grid cell (default 16 m, grown x1.25 until at most 64) is made over the level's items (or 96 m round the start), each with a zone of any height unless \"cut\": false.",
+   "record_keys": ["cams.grid", "cams.cut", "items", "start"],
+   "data_files": [],
+   "functions": ["Cams::setup"],
+   "hooks": {"build": "game.cpp:549 Cams::setup"},
+   "modes": {"fixed_level": "untested", "endless_world": "yes", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "no", "top_down": "no", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g.gen.height", "g.has_gen"],
+   "bot": "tours the generated zones like any other",
+   "checked_by": ["cams_checks.cpp: cams grid: corner cameras made over the endless world; 30 s of the auto-player cut, a fixed camera on every frame"],
+   "hard_coded": ["96 m square round the start", "max 64 cameras", "cell min 2 m, growth 1.25", "eye 2 m + 0.3 x cell over the ground, at 0.45 cell from the middle", "zone height 400 m"]
+  },
+  {
+   "id": "move-camera-relative-hold",
+   "what": "Under a fixed camera WASD/arrows walk relative to the camera showing; with \"hold\" (default) the old camera's way is kept until every direction key is let go, so a cut never turns the walk round.",
+   "record_keys": ["cams.move", "cams.hold"],
+   "data_files": [],
+   "functions": ["Cams::steer"],
+   "hooks": {"step": "game.cpp:1025 cams->steer (skipped while arena life is dead or cannot act)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "no", "top_down": "no", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g.keys (raw SDL W/A/S/D/arrows)", "g.typing"],
+   "bot": "the auto-player's want is passed through unchanged (it walks in world directions)",
+   "checked_by": ["cams_checks.cpp: cams zones: ... W still held keeps walking north; let go and pressed again, W walks away from the hall's camera", "cams_checks.cpp: cams hold: ... with \"hold\": false it turns south at once"],
+   "hard_coded": ["WASD and arrow scancodes read directly, not through the key table"]
+  },
+  {
+   "id": "move-tank-controls",
+   "what": "With \"move\": \"tank\", A/D turn the body at 'turn' deg/s on the spot, W walks where it faces, S backs at 'back' (0.6) of the speed keeping the facing; body_yaw is held to the heading after the move.",
+   "record_keys": ["cams.move", "cams.turn", "cams.back"],
+   "data_files": [],
+   "functions": ["Cams::steer", "Cams::after"],
+   "hooks": {"step": "game.cpp:1025 cams->steer", "after_move": "game.cpp:1075 cams->after (sets g.body_yaw)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "no", "top_down": "no", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g.body_yaw", "g.keys raw scancodes"],
+   "bot": "turns toward its want and walks only once within 30 degrees of it",
+   "checked_by": ["cams_checks.cpp: cams tank: A for 0.5 s turns 90 degrees on the spot; W walks the way it faces; S backs (0.6 x) still facing it", "cams_checks.cpp: cams tank: the auto-player turns and walks to the goal through the zones"],
+   "hard_coded": ["bot facing tolerance 30 degrees", "raw WASD/arrow scancodes"]
+  },
+  {
+   "id": "security-cameras",
+   "what": "A bank of up to 9 views is watched on a monitor: the monitor key at the seat (within reach, or anywhere without a seat) puts it up on camera 1, cam_prev/cam_next flip with wrap-around, the body stands still while it is up, the key puts it down; a feed look (grey wash, scan lines, CAM n/N name, REC dot, key hints) is drawn over the picture.",
+   "record_keys": ["cams.bank", "cams.bank.cams", "cams.bank.seat", "cams.bank.reach", "cams.bank.look", "keys"],
+   "data_files": [],
+   "functions": ["Cams::steer", "Cams::flip", "Cams::hud", "Cams::showing"],
+   "hooks": {"step": "game.cpp:1025 cams->steer", "draw": "hud.cpp:320 cams->hud; main.cpp:568 camera", "keys": "game.cpp:296-298 monitor (C), cam_prev (Q), cam_next (E), only while the bank has cameras", "plan": "game.cpp:1778 cams->plan", "events": "happened(\"bank\", up|down), happened(\"bank_cam\", name); sfx ui"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "no", "top_down": "no", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["g._linger (kept above 0 while seated, reset when done)", "g.key / g.keys"],
+   "bot": "walks to the seat first (Cams::aim), puts the monitor up, watches each camera 'look' (1 s), puts it down and sets bank_done",
+   "checked_by": ["cams_checks.cpp: cams bank: Home 2 m from the seat does nothing; at the seat the monitor shows the vault, ... W does not walk meanwhile; puts it down; the controls page lists it", "cams_checks.cpp: cams auto-player: walks to the seat, watches the 3 cameras"],
+   "hard_coded": ["max 9 bank cameras by default", "reach 1.5 m default", "feed colours and REC layout", "seat-less monitor works anywhere"]
+  },
+  {
+   "id": "achievement-set-cams",
+   "what": "Records with cams get 'Every Angle' (/ev/view distinct, up to 3) when there are 2+ zones or an auto grid, and 'Night Watch' (/ev/bank_cam distinct) with a bank.",
+   "record_keys": ["cams.zones", "cams.views", "cams.cut", "cams.bank.cams", "genre"],
+   "data_files": [],
+   "functions": ["cams_achievements"],
+   "hooks": {"build": "achievements.cpp:43 Ach::list calls cams_achievements"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "no", "top_down": "no", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": [],
+   "bot": "earns them through the tour and the bank",
+   "checked_by": ["cams_checks.cpp: cams auto-player: ... earns \"Every Angle\" and \"Night Watch\""],
+   "hard_coded": ["achievement names, texts and n=3 written in code", "only when genre is Walking sim"]
+  }
+ ],
+ "overlaps": [
+  {"with": "cursor.cpp", "what": "Cams turns itself off when the record has \"cursor\"; both replace the game camera and both set g.fp = false. Key table: cam_prev/cam_next Q/E share keys with the cursor's turn_left/turn_right (mutually exclusive by setup) and other Q/E users (settle_keys moves them)."},
+  {"with": "orbit.cpp", "what": "Cams nulls g.orbit when a fixed camera is up: two camera owners, decided by setup order."},
+  {"with": "game.cpp key table", "what": "Header says monitor M, cam_prev [, cam_next ]; the key table gives C, Q, E."},
+  {"with": "game movement (_human) / platformer / stance", "what": "Cams::steer replaces the step's want with its own camera-relative or tank walk, reading raw WASD itself instead of the shared input."}
+ ],
+ "coupling": [
+  "Setup refuses when g.box, g.side, g.top or the record has \"cursor\".",
+  "Zones are injected into the triggers table (triggers.cpp) and need triggers to run.",
+  "Steer is skipped by game.cpp when arena life is dead or cannot act.",
+  "Sets g._linger to stop the stuck detector while seated.",
+  "Cams::aim is threaded into Game::goal between Run::aim and Trig::aim."
+ ],
+ "notes": "Saved in Game::save as a 5-element array (view, on, seen, heading, bank_done); flipped, skip, target and basis are not saved. Camera() only reads; all rules run on the fixed step. Feed HUD is placeholder art."
+}

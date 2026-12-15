@@ -1,0 +1,286 @@
+{
+ "key": "runescape",
+ "title": "One continent of 6 regions: start region safe south, farm, forest, mines, desert, wilderness; 3 towns, 3 dungeons",
+ "archetype": "open_continent",
+ "grid": 2,
+ "speed": 6.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "START VILLAGE",
+   "rect": [
+    0,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FARM",
+   "rect": [
+    20,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FOREST",
+   "rect": [
+    40,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MINES",
+   "rect": [
+    40,
+    16,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "DESERT",
+   "rect": [
+    20,
+    16,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "WILDERNESS",
+   "rect": [
+    0,
+    16,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "room",
+   "label": "DUNGEON 1",
+   "rect": [
+    40,
+    32,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    59,
+    16
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    40,
+    17
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    20,
+    17
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    41,
+    32
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    9,
+    8
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    9,
+    8
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    10,
+    8
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    11,
+    8
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    29,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    49,
+    24
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "boss",
+   "at": [
+    9,
+    24
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    11,
+    24
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "room": "b0",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "optional": [
+  [
+   "r3",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

@@ -1,0 +1,3228 @@
+{
+ "title": "hollow knight",
+ "mechanics": [
+  {
+   "id": "side-scroller",
+   "weight": 3,
+   "why": "The whole game is played on one side-on plane with a camera that follows the knigt and holds each room's bounds."
+  },
+  {
+   "id": "room-graph",
+   "weight": 3,
+   "why": "The fixed world is a graph of hand-built rooms joined by exits; this is the fixed map itself."
+  },
+  {
+   "id": "interconnected-map",
+   "weight": 3,
+   "why": "Areas loop back on each other through shortcuts, lifts and one-way drops; going back with a new ability opens old rooms."
+  },
+  {
+   "id": "walking",
+   "weight": 3,
+   "why": "Move left and right with A and D; aim up and down with W and S for strikes."
+  },
+  {
+   "id": "jumping",
+   "weight": 3,
+   "why": "Jump with Z; a big part of the game is precise platforming."
+  },
+  {
+   "id": "variable-jump",
+   "weight": 3,
+   "why": "Holding Z longer gives a higher jump; letting go early cuts it short, which is how the knigt is steered over spikes."
+  },
+  {
+   "id": "dash",
+   "weight": 3,
+   "why": "Left Shift: the cloak dash, a short burst on ground or in air, with a cool-down; unlocked after the first dash gate."
+  },
+  {
+   "id": "double-jump",
+   "weight": 3,
+   "why": "A second jump in mid-air with Z, unlocked later; opens vertical shafts."
+  },
+  {
+   "id": "wall-jump",
+   "weight": 3,
+   "why": "Cling to a wall and jump off it with Z, unlocked later; gates tall shafts."
+  },
+  {
+   "id": "wall-slide",
+   "weight": 2,
+   "why": "Sliding slowly down a wall before kicking off; the cling that goes with the wall jump."
+  },
+  {
+   "id": "new:super-dash",
+   "weight": 2,
+   "why": "Hold V to charge a crystal burst then fly in a straight line through gaps and over wide chasms; opens late gates."
+  },
+  {
+   "id": "no-fall-damage",
+   "weight": 2,
+   "why": "Long falls never hurt the knigt; only spikes, acid and enemies do."
+  },
+  {
+   "id": "hit-points",
+   "weight": 3,
+   "why": "The knigt has a row of masks as health; each hit removes one mask and zero ends the life."
+  },
+  {
+   "id": "contact-damage",
+   "weight": 3,
+   "why": "Touching an enemy or its attack costs a mask; nearly every enemy and hazard works this way."
+  },
+  {
+   "id": "knockback",
+   "weight": 2,
+   "why": "Being hit throws the knigt back a short step; striking some enemies pushes the player back too."
+  },
+  {
+   "id": "new:invincibility-frames",
+   "weight": 2,
+   "why": "After a hit the knigt flickers and cannot be hurt for about a second so he can step out of danger."
+  },
+  {
+   "id": "hazards",
+   "weight": 3,
+   "why": "Spikes, acid and thorns cost masks; spikes also put the knigt back on safe ground."
+  },
+  {
+   "id": "fall-respawn",
+   "weight": 2,
+   "why": "A spike hit puts the knigt back on the last safe floor; cost one mask."
+  },
+  {
+   "id": "new:soul-resource",
+   "weight": 3,
+   "why": "Soul gathers in a flask when the nall hits enemies and is spent to heal or cast; the HUD shows the flask level."
+  },
+  {
+   "id": "new:pogo-bounce",
+   "weight": 3,
+   "why": "Striking down on an enemy or spike bounces the knigt up; the basis of air platforming over hazards."
+  },
+  {
+   "id": "new:shaed-recovery",
+   "weight": 3,
+   "why": "On death the knigt leaves a shaed holding the money and half the soul flask; touching it again gives them back, dying first loses them forever."
+  },
+  {
+   "id": "checkpoints",
+   "weight": 3,
+   "why": "Benshes are rest points: sitting restores health and soul, saves the game and sets the respawn."
+  },
+  {
+   "id": "save-load",
+   "weight": 2,
+   "why": "The game saves at benshes and the player continues from the save slot on the menu."
+  },
+  {
+   "id": "save-slots",
+   "weight": 2,
+   "why": "A few save slots choose which run to continue."
+  },
+  {
+   "id": "interact-use",
+   "weight": 3,
+   "why": "Press W at a bensh, door, lever, signpost or shopkeeper to use it."
+  },
+  {
+   "id": "switches",
+   "weight": 2,
+   "why": "Levers and plates open gates; shared by many rooms across areas."
+  },
+  {
+   "id": "bosses",
+   "weight": 3,
+   "why": "Each area has set-piece boss fights that block progress or give rewards."
+  },
+  {
+   "id": "boss-arena-lock",
+   "weight": 2,
+   "why": "Boss rooms shut their doors until the boss is dead."
+  },
+  {
+   "id": "boss-phases",
+   "weight": 2,
+   "why": "Bosses change patterns as their health drops."
+  },
+  {
+   "id": "enemy-ai",
+   "weight": 3,
+   "why": "Enemies patrol, notice the knigt and attack; they drive combat across the map."
+  },
+  {
+   "id": "loot-drops",
+   "weight": 2,
+   "why": "Beaten enemies drop money."
+  },
+  {
+   "id": "pickups",
+   "weight": 2,
+   "why": "Money, soul orbs and mask shords are collected by walking into them."
+  },
+  {
+   "id": "currency",
+   "weight": 3,
+   "why": "Money (geu) is the single currency spent in shops and the parent of buying."
+  },
+  {
+   "id": "hud-currency-counter",
+   "weight": 2,
+   "why": "The money total sits under the soul flask in the HUD."
+  },
+  {
+   "id": "health-bar",
+   "weight": 2,
+   "why": "The HUD health row of masks."
+  },
+  {
+   "id": "equipment",
+   "weight": 3,
+   "why": "Charns are slotted into the knigt to change how he fights; the charn screen lists and equips them."
+  },
+  {
+   "id": "new:charn-notches",
+   "weight": 3,
+   "why": "Each charn costs notches and the knigt has a limited number, so players choose a build."
+  },
+  {
+   "id": "inventory",
+   "weight": 2,
+   "why": "A pack screen lists key items, charns and found collectibles."
+  },
+  {
+   "id": "collectibles",
+   "weight": 2,
+   "why": "Hidden grups, mask shords, flask pieces and charns reward exploration."
+  },
+  {
+   "id": "map-screen",
+   "weight": 3,
+   "why": "A hand-drawn map fills in as rooms are visited and shows the player's position."
+  },
+  {
+   "id": "new:dreem-nall",
+   "weight": 2,
+   "why": "A late tool: hold to swing at enemies for essence and read their thoughts, and open dream rooms."
+  },
+  {
+   "id": "cutscenes",
+   "weight": 1,
+   "why": "The opening and endings play short story scenes."
+  },
+  {
+   "id": "camera-shake",
+   "weight": 1,
+   "why": "Short camera shakes on heavy hits and boss slams."
+  },
+  {
+   "id": "hit-feedback",
+   "weight": 2,
+   "why": "Hit stop, flash and spark on every nall hit give snappy feedback."
+  },
+  {
+   "id": "music-ambience",
+   "weight": 2,
+   "why": "Every area has its own looped music and ambience."
+  },
+  {
+   "id": "positional-audio",
+   "weight": 2,
+   "why": "Enemy sounds are heard by direction and distance."
+  },
+  {
+   "id": "title-menu",
+   "weight": 2,
+   "why": "Title screen with the title and a PLAY button."
+  },
+  {
+   "id": "pause-menu",
+   "weight": 1,
+   "why": "The game can be paused at any time."
+  },
+  {
+   "id": "footsteps",
+   "weight": 1,
+   "why": "The Knigt walking in a side view makes a step sound."
+  },
+  {
+   "id": "melee-attack",
+   "weight": 3,
+   "why": "The nall strike: X swings the nall forward, up (W+X) or down (S+X)."
+  },
+  {
+   "id": "ability-heal",
+   "weight": 3,
+   "why": "Hold C while standing still to turn soul into a mask of health."
+  },
+  {
+   "id": "projectiles",
+   "weight": 3,
+   "why": "Tap C with enough soul to cast a spirit fireball forward."
+  },
+  {
+   "id": "shops",
+   "weight": 3,
+   "why": "Shopkeepers sell charns, maps and items for money; press W to trade."
+  },
+  {
+   "id": "dialogue",
+   "weight": 2,
+   "why": "Press W near an NPC to talk in short text boxes."
+  },
+  {
+   "id": "upgrades",
+   "weight": 2,
+   "why": "The blacksmith raises nall damage; shords raise masks and soul. Abilities found along the way (dash, wall jump, double jump, super dash) are upgrades too."
+  },
+  {
+   "id": "fast-travel",
+   "weight": 2,
+   "why": "Stac stations carry the player between far areas."
+  },
+  {
+   "id": "enemy-walker-patrol",
+   "weight": 2,
+   "why": "Bugs walk back and forth on floors and turn at ledges."
+  },
+  {
+   "id": "enemy-flier-swoop",
+   "weight": 2,
+   "why": "Flying bugs hover then dive at the player."
+  },
+  {
+   "id": "enemy-ranged-shooter",
+   "weight": 2,
+   "why": "Some enemies spit or throw projectiles from range."
+  },
+  {
+   "id": "breakable-blocks",
+   "weight": 2,
+   "why": "Fake walls and cracked blocks break when struck; found in many areas."
+  },
+  {
+   "id": "moving-platforms",
+   "weight": 2,
+   "why": "Lifts and moving platforms carry the Knigt in several areas."
+  },
+  {
+   "id": "bounce-pads",
+   "weight": 2,
+   "why": "Bounce caps and jellies throw the Knigt up in more than one area."
+  },
+  {
+   "id": "darkness-hazard",
+   "weight": 2,
+   "why": "Dark rooms show only a small circle around the Knigt; used in several areas."
+  },
+  {
+   "id": "keys-and-doors",
+   "weight": 2,
+   "why": "Locked gates open only with a found key or a new ability."
+  },
+  {
+   "id": "area-names",
+   "weight": 2,
+   "why": "A name card shows when a new area is entered."
+  },
+  {
+   "id": "explosives",
+   "weight": 1,
+   "why": "Exploding bugs burst after a short delay near the Knigt."
+  },
+  {
+   "id": "enemy-waves",
+   "weight": 1,
+   "why": "The arena sends waves of enemies in order."
+  },
+  {
+   "id": "area-strike",
+   "weight": 2,
+   "why": "Used by character moves."
+  },
+  {
+   "id": "charge-tackle",
+   "weight": 2,
+   "why": "Used by character moves."
+  },
+  {
+   "id": "summons",
+   "weight": 2,
+   "why": "Used by character moves."
+  },
+  {
+   "id": "boomerang",
+   "weight": 2,
+   "why": "Used by character moves."
+  },
+  {
+   "id": "teleport",
+   "weight": 2,
+   "why": "Used by character moves."
+  },
+  {
+   "id": "throwing",
+   "weight": 2,
+   "why": "Used by character moves."
+  },
+  {
+   "id": "bullet-patterns",
+   "weight": 2,
+   "why": "Used by character moves."
+  }
+ ],
+ "level": {
+  "level_structure": "metroidvania_map",
+  "difficulty_curve": "player_chosen",
+  "layout": "interconnected_rooms",
+  "theme": "ruined underground insect kingdom, dark blue and bone white, rain, fungus, crystal and white light",
+  "layout_notes": "One connected world: a town hub above, a well shaft down to a crossroads cavern, then branching areas; abilities (dash, wall jump, double jump, crystal dash) open old rooms; benshes save; stags and a tram link far areas."
+ },
+ "screens": {
+  "menu": {
+   "elements": [
+    "title",
+    "play_button",
+    "background_art"
+   ],
+   "code_art": "+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|                 +----------------------------------------------------------+                 |\n|                 |                                                          |                 |\n|                 |                      HOLLOW KNIGHT                       |                 |\n|                 |                                                          |                 |\n|                 +----------------------------------------------------------+                 |\n|                                                                                              |\n|                                                                                              |\n|                                     +------------------+                                     |\n|                                     |       PLAY       |                                     |\n|                                     +------------------+                                     |\n|                                                                                              |\n|                                                                                              |\n|   +--------------------------------------------------------------------------------------+   |\n|   |                                                                                      |   |\n|   |                                                                                      |   |\n|   |                                                                                      |   |\n|   |                                                                                      |   |\n|   |                                    BACKGROUND ART                                    |   |\n|   |                                                                                      |   |\n|   |                                                                                      |   |\n|   |                                                                                      |   |\n|   |                                                                                      |   |\n|   +--------------------------------------------------------------------------------------+   |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+",
+   "codex_prompt": "Draw the title menu screen as a 16:9 image. Copy the ASCII layout exactly: every box keeps its position, size and shape; labels are positions for the image model, not text to paint (except the big title on the menu). Keep number, text and icon areas blank. Empty boxes the engine fills: none of the boxes hold live pictures; the 3D view fills the whole screen outside the boxes. Style for every screen: PS1-era low-poly 3D, flat shaded, ink-black and pale bone-white palette, soft hand-painted grain, hard pixel-edge outlines; thin pale-bone frames with a double ink-black border, pale lettering, a deep blue-black cave backdrop."
+  },
+  "hud": {
+   "elements": [
+    "health_bar",
+    "soul_meter",
+    "currency"
+   ],
+   "empty_boxes": [],
+   "code_art": "+----------------------------------------------------------------------------------------------+\n|  +--------+  +--------------------------------+                                              |\n|  |        |  |           HEALTH BAR           |                                              |\n|  |        |  +--------------------------------+                                              |\n|  |  SOUL  |  +--------------+                                                                |\n|  |        |  |   CURRENCY   |                                                                |\n|  +--------+  +--------------+                                                                |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+",
+   "codex_prompt": "Draw the in-play HUD screen as a 16:9 image. Copy the ASCII layout exactly: every box keeps its position, size and shape; labels are positions for the image model, not text to paint (except the big title on the menu). Keep number, text and icon areas blank. Empty boxes the engine fills: none of the boxes hold live pictures; the 3D view fills the whole screen outside the boxes. Style for every screen: PS1-era low-poly 3D, flat shaded, ink-black and pale bone-white palette, soft hand-painted grain, hard pixel-edge outlines; thin pale-bone frames with a double ink-black border, pale lettering, a deep blue-black cave backdrop."
+  },
+  "charms": {
+   "elements": [
+    "charm_grid",
+    "notch_row",
+    "equipped_row",
+    "charm_description"
+   ],
+   "code_art": "+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|  +------------------------------------------------------+   +-----------------------------+  |\n|  |                                                      |   |          NOTCH ROW          |  |\n|  |                                                      |   +-----------------------------+  |\n|  |                                                      |                                    |\n|  |                                                      |   +-----------------------------+  |\n|  |                                                      |   |                             |  |\n|  |                                                      |   |        EQUIPPED ROW         |  |\n|  |                                                      |   |                             |  |\n|  |                                                      |   +-----------------------------+  |\n|  |                                                      |                                    |\n|  |                                                      |   +-----------------------------+  |\n|  |                      Charn GRID                      |   |                             |  |\n|  |                                                      |   |                             |  |\n|  |                                                      |   |                             |  |\n|  |                                                      |   |                             |  |\n|  |                                                      |   |                             |  |\n|  |                                                      |   |      Charn DESCRIPTION      |  |\n|  |                                                      |   |                             |  |\n|  |                                                      |   |                             |  |\n|  |                                                      |   |                             |  |\n|  |                                                      |   |                             |  |\n|  +------------------------------------------------------+   +-----------------------------+  |\n|                                                                                              |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+",
+   "codex_prompt": "Draw the charn equip screen as a 16:9 image. Copy the ASCII layout exactly: every box keeps its position, size and shape; labels are positions for the image model, not text to paint (except the big title on the menu). Keep number, text and icon areas blank. Empty boxes the engine fills: none of the boxes hold live pictures; the 3D view fills the whole screen outside the boxes. Style for every screen: PS1-era low-poly 3D, flat shaded, ink-black and pale bone-white palette, soft hand-painted grain, hard pixel-edge outlines; thin pale-bone frames with a double ink-black border, pale lettering, a deep blue-black cave backdrop."
+  },
+  "buy_menu": {
+   "elements": [
+    "weapon_grid",
+    "currency"
+   ],
+   "code_art": "+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|  +----------------------------------------------------------+   +------------------------+   |\n|  |                                                          |   |        CURRENCY        |   |\n|  |                                                          |   +------------------------+   |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                        ITEM GRID                         |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  |                                                          |                                |\n|  +----------------------------------------------------------+                                |\n|                                                                                              |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+",
+   "codex_prompt": "Draw the shop screen as a 16:9 image. Copy the ASCII layout exactly: every box keeps its position, size and shape; labels are positions for the image model, not text to paint (except the big title on the menu). Keep number, text and icon areas blank. Empty boxes the engine fills: none of the boxes hold live pictures; the 3D view fills the whole screen outside the boxes. Style for every screen: PS1-era low-poly 3D, flat shaded, ink-black and pale bone-white palette, soft hand-painted grain, hard pixel-edge outlines; thin pale-bone frames with a double ink-black border, pale lettering, a deep blue-black cave backdrop."
+  }
+ },
+ "assets": {
+  "models": [
+   {
+    "kind": "weapon",
+    "name": "Nall",
+    "prompt": "Low-poly PS1 slim leaf-shaped iron blade with a brass guard and a leather-wrapped grip, silvery blade with a teal tint, shown in side profile at about 600 triangles."
+   },
+   {
+    "kind": "prop",
+    "name": "Geu coin",
+    "prompt": "Small low-poly round coin of glazed ochre clay with a stamped spiral and a raised rim, flat shaded, the money drop and counter icon."
+   },
+   {
+    "kind": "prop",
+    "name": "Charn token",
+    "prompt": "Low-poly flat round pendant with a brass rim and a loop on top, a blank centre disc that takes a different emblem texture for each pendant."
+   },
+   {
+    "kind": "prop",
+    "name": "Bensh",
+    "prompt": "Low-poly wayside rest seat: a curved wooden seat with iron brackets and a hanging lantern on a short post, one model reused in every area."
+   },
+   {
+    "kind": "prop",
+    "name": "Grup jar",
+    "prompt": "Low-poly squat clay jar with a wax-sealed lid and a small pale larva inside shown through a round window, the hidden collectible."
+   },
+   {
+    "kind": "prop",
+    "name": "Mask shord",
+    "prompt": "Low-poly curved fragment of glazed ceramic with a sharp broken edge and teal glaze, the piece that builds one more health plate."
+   }
+  ],
+  "sheet_rule": "Each shared model has one base sheet; charns re-use the charn token model with a different emblem texture and tint, and every area's sheets re-skin the same wall, floor and prop meshes, never one sheet per combination.",
+  "texture_sheets": [
+   {
+    "id": "nall_sheet",
+    "for": "weapon:Nall",
+    "description": "64x64 px tileable blade sheet in steel grey with a teal tint, a faint fuller line, small nicks along the edge and a dark leather grip strip, bevelled light from the top left."
+   },
+   {
+    "id": "geu_sheet",
+    "for": "prop:Geu coin",
+    "description": "64x64 px sheet for a clay coin: ochre glaze with a darker stamped spiral and small chips on the rim, soft top-left bevel light, flat shaded and seamless on the edge strip."
+   },
+   {
+    "id": "charn_sheet",
+    "for": "prop:Charn token",
+    "description": "64x64 px sheet for a pendant face: brushed brass rim with fine scratches and a recolourable blank centre slot, tiling rim, bevelled edges lit from the top left."
+   },
+   {
+    "id": "bensh_sheet",
+    "for": "prop:Bensh",
+    "description": "64x64 px sheet in aged oak planks with dark iron brackets, a faded cushion strip, edges bevelled lit from the top left, seamless on the wood part."
+   },
+   {
+    "id": "grup_jar_sheet",
+    "for": "prop:Grup jar",
+    "description": "64x64 px sheet: terracotta clay with a glossy glaze band, a wax-seal red lid strip and a cream larva skin with soft stripes, seamless on the clay band."
+   }
+  ]
+ },
+ "levels": [
+  {
+   "name": "Dirtmoath",
+   "layout": "side_scroll_rooms",
+   "theme": "quiet lamplit hilltop village",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A single long lane of small crooked cottages sits on a hilltop above a deep dry well shaft; a rest seat and shop doors line the lane, a ride post on the far left, and the well at the right end drops to the underground. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "well shaft drop at the right end",
+    "narrow gap between two houses"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Dirtmoath street floor",
+     "prompt": "trodden earth lane, brown with pale pebbles; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Dirtmoath house walls",
+     "prompt": "cottage walls of cream plaster over dark beams; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Dirtmoath roof tiles",
+     "prompt": "slate-blue roof shingles with lighter moss edges; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Dirtmoath lamp post",
+     "prompt": "Low-poly PS1 side-view prop: iron lamp post with a small glowing lantern, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Dirtmoath house",
+     "prompt": "Low-poly PS1 side-view prop: narrow crooked cottage with a round door, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Dirtmoath signpost",
+     "prompt": "Low-poly PS1 side-view prop: wooden fingerpost with two crooked arrows, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Dirtmoath well",
+     "prompt": "Large low-poly landmark that frames the area: round stone well with a hanging rope and a dark shaft below, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Dirtmoath backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a dark blue dusk sky with cold stars over a hillside skyline, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Dirtmoath ambience",
+     "prompt": "Looping ambience for the area: soft wind, a distant bell, faint dripping from the well, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Forgoten Crossroads",
+   "layout": "interconnected_rooms",
+   "theme": "sunken junction cavern",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A large winding cavern under the well: wide halls with iron platforms, a central vertical shaft and many side tunnels hold rest seats, the first boss arena and gated routes, and rooms of tall empty husks. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "central shaft with platforms",
+    "false wall behind a dead end",
+    "bensh next to the first boss gate"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Forgoten Crossroads floor",
+     "prompt": "damp dark flagstones with cracks and tiny mushrooms, blue-grey; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Forgoten Crossroads walls",
+     "prompt": "rough cave rock with faint carved pillars, desaturated blue-grey; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Forgoten Crossroads platform metal",
+     "prompt": "rusted iron plates with rivets and orange stains; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Forgoten Crossroads husk statue",
+     "prompt": "Low-poly PS1 side-view prop: slumped pale cloth statue on a block, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Forgoten Crossroads lift",
+     "prompt": "Low-poly PS1 side-view prop: iron platform on two chains with a lever, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Forgoten Crossroads lumafli",
+     "prompt": "Low-poly PS1 side-view prop: hanging glass lantern with an orange glow, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Forgoten Crossroads giant gate",
+     "prompt": "Large low-poly landmark that frames the area: huge stone arch over a black opening, with a plain carved boss face on the keystone, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Forgoten Crossroads backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a dark cavern ceiling with faint grey stalactites and soft white fog, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Forgoten Crossroads ambience",
+     "prompt": "Looping ambience for the area: slow dripping, a distant echo, soft wind through tunnels, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Greenpeth",
+   "layout": "interconnected_rooms",
+   "theme": "moss and vine caverns",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A winding green cavern of thick moss and hanging vines: long halls with thorn pits, pools of acid under narrow ledges, hidden rooms behind soft walls, a mid-boss arena and the home of a friendly trader. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "acid pool crossing on narrow ledges",
+    "vine-covered hidden doorway",
+    "thorn corridor"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Greenpeth moss floor",
+     "prompt": "thick bright green moss over dark soil with small stones; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Greenpeth vine wall",
+     "prompt": "dark green rock hung with climbing vines and leaf clusters; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Greenpeth thorn",
+     "prompt": "dark green thorn mat with sharp white tips; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Greenpeth acid pool",
+     "prompt": "Low-poly PS1 side-view prop: bubbling green pool in a stone basin, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Greenpeth leaf bush",
+     "prompt": "Low-poly PS1 side-view prop: round dark leaf bush with small pale flowers, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Greenpeth vine arch",
+     "prompt": "Low-poly PS1 side-view prop: stone arch wrapped with hanging vines, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Greenpeth acid fall",
+     "prompt": "Large low-poly landmark that frames the area: tall cascade of green acid pouring into a stone basin, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Greenpeth backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a bright green cave ceiling lit by hanging glow spores and soft mist, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Greenpeth ambience",
+     "prompt": "Looping ambience for the area: dripping water, rustling leaves, low insect hums, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Fungal Wastas",
+   "layout": "interconnected_rooms",
+   "theme": "giant mushroom caverns",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A wide cave of giant mushrooms: bouncy caps form stepping stones over spore-filled pits, rooms with walls of pink and brown fungus, a warrior camp with a fight room on the upper right and a hidden cell. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "bounce cap chain across a pit",
+    "spore cloud room",
+    "mantis village gate at the upper right"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Fungal Wastas fungus floor",
+     "prompt": "spongy beige-brown mushroom skin with small spots and pale gills; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Fungal Wastas cap top",
+     "prompt": "round bright orange mushroom top with pale freckles; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Fungal Wastas spore wall",
+     "prompt": "pale pink fungus walls with green spore patches; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Fungal Wastas bounce cap",
+     "prompt": "Low-poly PS1 side-view prop: round bouncy orange mushroom cap on a thick stem, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Fungal Wastas spore pod",
+     "prompt": "Low-poly PS1 side-view prop: round green pod with glowing pores, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Fungal Wastas mantis totem",
+     "prompt": "Low-poly PS1 side-view prop: carved pale wooden totem with a bird head, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Fungal Wastas mantis village",
+     "prompt": "Large low-poly landmark that frames the area: wooden gate and watchtowers carved from huge pale roots, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Fungal Wastas backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a dim green-purple cave ceiling with floating spores and thick fog, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Fungal Wastas ambience",
+     "prompt": "Looping ambience for the area: slow spore puffs, squelching, low wet breathing, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "City of Tear",
+   "layout": "interconnected_rooms",
+   "theme": "rainy stone city",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A tall city under constant rain: wide bridges, a central tower, a big gate, a rooftop arena, a spiral lift and a lamp-lit street level, with rest seats near big fights and a wide balcony above a drop. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "tall central tower stair",
+    "narrow bridge over an open drop",
+    "lift down to the waterways"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "City of Tear street floor",
+     "prompt": "wet dark blue stone tiles with lighter seams and puddle glints; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "City of Tear tower wall",
+     "prompt": "carved pale blue stone blocks with fine ornaments; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "City of Tear roof tile",
+     "prompt": "dark slate roof tiles with brass trim; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "City of Tear street lamp",
+     "prompt": "Low-poly PS1 side-view prop: ornate brass lamp with a glowing blue gem, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "City of Tear balcony",
+     "prompt": "Low-poly PS1 side-view prop: stone balcony with a carved railing and a hanging banner, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "City of Tear fountain",
+     "prompt": "Low-poly PS1 side-view prop: stone fountain with a wide dish and dripping water, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "City of Tear crown tower",
+     "prompt": "Large low-poly landmark that frames the area: huge spired stone tower with arched windows and a lit clock face, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "City of Tear backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a dark blue rain-lit sky of heavy clouds and falling streaks, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "City of Tear ambience",
+     "prompt": "Looping ambience for the area: constant rain, far thunder, wind through chimneys, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Crystal Peek",
+   "layout": "interconnected_rooms",
+   "theme": "pink gem mine shafts",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A tall mine cut into pink gem rock: vertical shafts with conveyor belts, beam turrets, a lift to the surface, a boss arena in a gem hall and a long dangerous climb at the top. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "long vertical shaft with lasers",
+    "conveyor belt crossing",
+    "crystal hall boss gate"
+   ],
+   "features": [
+    "conveyors"
+   ],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Crystal Peek crystal floor",
+     "prompt": "dark purple rock with embedded faceted pink gems; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Crystal Peek mine wall",
+     "prompt": "dark brown rock with iron beams and pink gem veins; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Crystal Peek belt",
+     "prompt": "dark grey rubber belt with ribs and orange edge strips; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Crystal Peek crystal cluster",
+     "prompt": "Low-poly PS1 side-view prop: tall pink faceted gems growing from the floor, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Crystal Peek mine cart",
+     "prompt": "Low-poly PS1 side-view prop: small rusty iron cart on tracks full of gems, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Crystal Peek laser turret",
+     "prompt": "Low-poly PS1 side-view prop: wall-mounted turret with a glowing lens, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Crystal Peek crystal hall",
+     "prompt": "Large low-poly landmark that frames the area: wide cavern with huge gem columns reaching up into the roof, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Crystal Peek backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a dark violet cave ceiling with sparkling points and pink haze, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Crystal Peek ambience",
+     "prompt": "Looping ambience for the area: faint chimes, mining hum, dripping, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Resting Ground",
+   "layout": "interconnected_rooms",
+   "theme": "silent hillside graveyard",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A wide quiet graveyard above a drop: rows of pale gravestones, a central tram station, tall pale statues, a ride post on the left and a path down to a hidden dream room. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "tram station platform",
+    "dream grove entrance"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Resting Ground grave floor",
+     "prompt": "grey-white stone path with moss and fallen petals; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Resting Ground tomb wall",
+     "prompt": "pale grey carved stone with narrow vertical grooves; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Resting Ground hall tile",
+     "prompt": "dark checkered stone with pale seams; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Resting Ground gravestone",
+     "prompt": "Low-poly PS1 side-view prop: pale rounded gravestone with a small carved eye, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Resting Ground statue",
+     "prompt": "Low-poly PS1 side-view prop: tall pale praying statue on a stone base, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Resting Ground candle",
+     "prompt": "Low-poly PS1 side-view prop: tall candle in a stone holder with a small flame, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Resting Ground tram hall",
+     "prompt": "Large low-poly landmark that frames the area: tall hall with a stone tram station and a hanging bell, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Resting Ground backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a pale grey fog sky with faint soft stars, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Resting Ground ambience",
+     "prompt": "Looping ambience for the area: soft wind, distant bells, faint whispers, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Deepnect",
+   "layout": "interconnected_rooms",
+   "theme": "dark web-filled maze",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A giant dark web-filled maze: narrow tunnels thick with webs, small caves with spider enemies, dark rooms where only a lantern shows the way, and an arena for the nest guardian near the bottom. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "very narrow web tunnel",
+    "pitch black room needing a lantern",
+    "nest guardian gate"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Deepnect web floor",
+     "prompt": "black rock covered in grey web strands; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Deepnect nest wall",
+     "prompt": "dark brown woven wall with fine white silk threads; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Deepnect bone floor",
+     "prompt": "dark floor with scattered pale bones and webs; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Deepnect web mass",
+     "prompt": "Low-poly PS1 side-view prop: thick white web blob hanging between two rocks, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Deepnect egg sac",
+     "prompt": "Low-poly PS1 side-view prop: round pale silk sac with a faint glow inside, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Deepnect spike root",
+     "prompt": "Low-poly PS1 side-view prop: black thorny root with sharp tips, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Deepnect nest hall",
+     "prompt": "Large low-poly landmark that frames the area: huge cave of crossing webs with a giant silk cocoon in the middle, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Deepnect backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a pitch-dark ceiling with faint grey strands and tiny glints, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Deepnect ambience",
+     "prompt": "Looping ambience for the area: clicking legs, silk creaks, slow dripping, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Kingdom's Edga",
+   "layout": "interconnected_rooms",
+   "theme": "dry red cliff wastes",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A long dry waste at the edge of the map: large open rooms of rust-red rock, a huge dead beast arena, walls to break, a long drop to the basin and a hidden arena for the old warrior. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "wide dry drop",
+    "long hall with dead beast",
+    "false wall to the arena"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Kingdom's Edga rock floor",
+     "prompt": "rust-red dry rock with deep cracks and loose grit; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Kingdom's Edga cliff wall",
+     "prompt": "tall layered orange-brown stone with dark stripes; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Kingdom's Edga bone plate",
+     "prompt": "pale giant ribs and plates with cracks; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Kingdom's Edga dead beast",
+     "prompt": "Low-poly PS1 side-view prop: giant dry ribcage half buried in red rock, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Kingdom's Edga cracked pillar",
+     "prompt": "Low-poly PS1 side-view prop: broken tall stone pillar, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Kingdom's Edga hanging root",
+     "prompt": "Low-poly PS1 side-view prop: dry gnarled hanging root, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Kingdom's Edga great arena",
+     "prompt": "Large low-poly landmark that frames the area: wide open stone pit with ledges around and a rusted gate, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Kingdom's Edga backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a dusty orange sky with faint red clouds and floating grit, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Kingdom's Edga ambience",
+     "prompt": "Looping ambience for the area: dry wind, falling gravel, low distant rumble, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Ancient Basen",
+   "layout": "interconnected_rooms",
+   "theme": "black silent pillar hall",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A wide silent black hall: huge stone pillars, deep still pools and an ancient lift down to the lowest depths; open arenas for the ancient warrior and a few mid-air platforms. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "long open hall with pillars",
+    "lift down to the abyas"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Ancient Basen hall floor",
+     "prompt": "polished dark stone with pale grey veins and faint wet glints; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Ancient Basen pillar wall",
+     "prompt": "very dark carved stone with long vertical flutes; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Ancient Basen trim",
+     "prompt": "pale carved border strips with small round eyes; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Ancient Basen great pillar",
+     "prompt": "Low-poly PS1 side-view prop: enormous round stone pillar with pale rings, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Ancient Basen still pool",
+     "prompt": "Low-poly PS1 side-view prop: flat black pool with a white rim, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Ancient Basen bone chandelier",
+     "prompt": "Low-poly PS1 side-view prop: hanging ring of pale bones with candles, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Ancient Basen abyas lift",
+     "prompt": "Large low-poly landmark that frames the area: huge square stone lift with chains over a black drop, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Ancient Basen backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a dark black ceiling hall with faint white dust motes, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Ancient Basen ambience",
+     "prompt": "Looping ambience for the area: silent hall tone, drips echoing, faint breath, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Royal Waterway",
+   "layout": "interconnected_rooms",
+   "theme": "foul sewer tunnels",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A foul sewer under the city: wide waterfall rooms, floodgates, long pipes with spikes, narrow walkways above acid and sewage and a wide hall with a big dung boss near the end. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "floodgate crossing",
+    "narrow walkway over acid",
+    "dung boss hall"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Royal Waterway walkway",
+     "prompt": "dark wet stone planks with green slime and small drains; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Royal Waterway sewer wall",
+     "prompt": "dark green brick with slimy streaks and rust; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Royal Waterway pipe metal",
+     "prompt": "rusted dark pipes with lime stains and bolts; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Royal Waterway waterfall",
+     "prompt": "Low-poly PS1 side-view prop: wide curtain of brown water over a stone lip, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Royal Waterway floodgate",
+     "prompt": "Low-poly PS1 side-view prop: iron gate with a wheel and chains, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Royal Waterway slime pile",
+     "prompt": "Low-poly PS1 side-view prop: mound of green sewage with a few bones, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Royal Waterway sewer hall",
+     "prompt": "Large low-poly landmark that frames the area: wide vaulted sewer chamber with a dung mound in the centre, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Royal Waterway backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a dark green ceiling of pipes with a dim yellow haze, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Royal Waterway ambience",
+     "prompt": "Looping ambience for the area: rushing water, gurgling, dripping, distant echo, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Fog Canyen",
+   "layout": "interconnected_rooms",
+   "theme": "misty jelly canyon",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A tall blue-purple canyon filled with fog and drifting jellies: wide open rooms, electric jellies as bounce platforms and hazards, a lone giant jelly arena and a trader cave at the top. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "jelly chain crossing",
+    "boss arena gate",
+    "narrow ledge in thick fog"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Fog Canyen canyon floor",
+     "prompt": "blue-grey pebbly stone with pale moss tufts; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Fog Canyen cliff wall",
+     "prompt": "purple-blue layered rock with pale flecks; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Fog Canyen coral edge",
+     "prompt": "pale pink coral trim with small bubbles; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Fog Canyen jelly",
+     "prompt": "Low-poly PS1 side-view prop: round pale blue jellyfish with trailing tendrils, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Fog Canyen fog stone",
+     "prompt": "Low-poly PS1 side-view prop: flat grey stepping stone with algae, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Fog Canyen bubble plant",
+     "prompt": "Low-poly PS1 side-view prop: tall plant with glowing bubbles, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Fog Canyen big jelly",
+     "prompt": "Large low-poly landmark that frames the area: huge pale jellyfish floating with long tendrils in the centre, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Fog Canyen backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a deep blue-purple fog with soft drifting light blobs, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Fog Canyen ambience",
+     "prompt": "Looping ambience for the area: soft electric hum, gentle bubbles, muffled booms, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Queen's Gardans",
+   "layout": "interconnected_rooms",
+   "theme": "overgrown terrace gardens",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A wide terrace garden covered in vines: tiered platforms, thorn vines in long lines, a central hall with an exiled lord, a ruined greenhouse and a quiet room with a friendly trader. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "thorn vine line crossing",
+    "hall of the thorn-armed lord",
+    "greenhouse corridor"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Queen's Gardans garden floor",
+     "prompt": "dark soil path with small green moss and small pink flowers; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Queen's Gardans vine wall",
+     "prompt": "dark purple stone hung with thick green vines; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Queen's Gardans thorn",
+     "prompt": "dark green and purple thorn mat with sharp spikes; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Queen's Gardans garden lamp",
+     "prompt": "Low-poly PS1 side-view prop: round iron lamp with pink glow, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Queen's Gardans trellis",
+     "prompt": "Low-poly PS1 side-view prop: wooden trellis wrapped in vines and flowers, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Queen's Gardans fountain",
+     "prompt": "Low-poly PS1 side-view prop: tiered stone fountain with flowers, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Queen's Gardans greenhouse",
+     "prompt": "Large low-poly landmark that frames the area: ruined glass greenhouse with broken panes and vines, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Queen's Gardans backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a dark green evening sky with pink petals floating in the haze, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Queen's Gardans ambience",
+     "prompt": "Looping ambience for the area: soft rustle, soft wind, falling water, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "White Palece",
+   "layout": "interconnected_rooms",
+   "theme": "white marble sky hall",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A shining white hall of tall sawblade rooms: long vertical shafts of platforms and saws, thorn corridors, moving platforms over a deep gap, a final climb with a lifting throne room and a boss gate. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "saw blade shaft",
+    "long thorn corridor",
+    "boss gate hall"
+   ],
+   "features": [
+    "falling-platforms"
+   ],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "White Palece palace floor",
+     "prompt": "pure white polished stone with faint grey veins and pale gold inlay; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "White Palece palace wall",
+     "prompt": "white carved stone with tall narrow windows and thin gold trim; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "White Palece saw metal",
+     "prompt": "pale polished steel with sharp teeth and gold hub; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "White Palece saw blade",
+     "prompt": "Low-poly PS1 side-view prop: large round white saw with sharp teeth, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "White Palece thorn vine",
+     "prompt": "Low-poly PS1 side-view prop: pale spiked thorn vine climbing a wall, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "White Palece pillar",
+     "prompt": "Low-poly PS1 side-view prop: tall white fluted pillar with gold capital, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "White Palece throne hall",
+     "prompt": "Large low-poly landmark that frames the area: tall white hall with a high throne on a stepped dais, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "White Palece backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a pure white sky with soft gold light rays and drifting dust, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "White Palece ambience",
+     "prompt": "Looping ambience for the area: airy choir tone, soft wind, distant saws, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Howling Cliff",
+   "layout": "interconnected_rooms",
+   "theme": "windy high cliffs",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A tall windy cliff side with narrow ledges: wind gusts push the player, gates of stone, a platform bridge over a very deep gap, a lone hut and a rest seat at the top. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "narrow ledge in gusting wind",
+    "bridge over deep gap"
+   ],
+   "features": [
+    "new:wind-push"
+   ],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Howling Cliff cliff floor",
+     "prompt": "pale grey rock ledges with frost and sparse grass; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Howling Cliff cliff wall",
+     "prompt": "tall light grey stone with deep vertical cracks; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Howling Cliff hut wall",
+     "prompt": "weathered pale wood boards with iron nails; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Howling Cliff wind banner",
+     "prompt": "Low-poly PS1 side-view prop: tattered pale cloth banner on a pole, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Howling Cliff dead tree",
+     "prompt": "Low-poly PS1 side-view prop: bare twisted tree on a ledge, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Howling Cliff stone arch",
+     "prompt": "Low-poly PS1 side-view prop: broken stone arch over a path, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Howling Cliff cliff hut",
+     "prompt": "Large low-poly landmark that frames the area: small wooden hut with a lantern on top of the cliff, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Howling Cliff backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a wide pale blue-grey sky with fast clouds and wind streaks, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Howling Cliff ambience",
+     "prompt": "Looping ambience for the area: strong wind howl, creaking wood, a distant bird, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Hivi",
+   "layout": "interconnected_rooms",
+   "theme": "golden honeycomb chambers",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A tall honeycomb of golden six-sided rooms: honey drips, narrow tunnels with lots of flying enemies, a wide hall with a boss and a rest room with a seat. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "honey drip tunnel",
+    "hivi guard hall",
+    "narrow bee tunnel"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Hivi hivi floor",
+     "prompt": "golden-brown hexagonal wax tiles with honey drips; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Hivi honey wall",
+     "prompt": "amber translucent wax wall with soft glow; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Hivi comb trim",
+     "prompt": "dark brown wax rim with small hexagon holes; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Hivi honey drip",
+     "prompt": "Low-poly PS1 side-view prop: slow dripping golden honey over a wax lip, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Hivi wax pillar",
+     "prompt": "Low-poly PS1 side-view prop: hexagonal tall wax pillar, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Hivi bee statue",
+     "prompt": "Low-poly PS1 side-view prop: golden statue on a wax block, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Hivi hivi hall",
+     "prompt": "Large low-poly landmark that frames the area: huge hexagonal chamber with a central honey pool and gold glow, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Hivi backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a warm amber ceiling with floating pollen, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Hivi ambience",
+     "prompt": "Looping ambience for the area: low drone, wet drip, hum, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Abyas",
+   "layout": "interconnected_rooms",
+   "theme": "black void islands",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A pitch black void: tiny islands and a very deep drop; the only light is the hero, with a hidden pool, dark tendrils and a final exit to a hidden room. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "wide drop over the black void",
+    "narrow stone island",
+    "hidden exit"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Abyas island floor",
+     "prompt": "black rock with faint grey edges and white speckles; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Abyas void wall",
+     "prompt": "deep black smooth stone with silver veins; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Abyas shell trim",
+     "prompt": "pale cracked white shell plates; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Abyas shell pile",
+     "prompt": "Low-poly PS1 side-view prop: pile of discarded pale shells, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Abyas tendril",
+     "prompt": "Low-poly PS1 side-view prop: black thin tendril growing from the floor, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Abyas white lamp",
+     "prompt": "Low-poly PS1 side-view prop: small white lamp floating on a thin chain, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Abyas void gate",
+     "prompt": "Large low-poly landmark that frames the area: huge round black gate with a pale ring, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Abyas backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a total black sky with faint white specks drifting upward, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Abyas ambience",
+     "prompt": "Looping ambience for the area: deep low hum, soft breathing, faint echo, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  },
+  {
+   "name": "Colosseum of Fool",
+   "layout": "one_fixed_screen_arena",
+   "theme": "round sand fight ring",
+   "prompt": "Side-view platforming area for a 3D game on a single plane: A round fight ring with tiered seats and gates; wave fights, a trophy room and three tiered trials of rising difficulty in one arena. Rooms join by exits left, right, above and below; main path and shortcuts loop back, benches sit near the biggest fights, sight lines are short and the camera follows the hero.",
+   "spawns": [
+    "player_spawn",
+    "enemy_spawn"
+   ],
+   "chokepoints": [
+    "arena gate",
+    "tiered seat balcony"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Colosseum of Fool arena sand",
+     "prompt": "pale sand with scuffs and a few small stones; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Colosseum of Fool arena wall",
+     "prompt": "orange-brown stone blocks with iron bars; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Colosseum of Fool seat tier",
+     "prompt": "stepped pale stone seats with dark seams; 64x64 px, seamless tiling, PS1 low-poly flat shading, soft hand-painted grain, bevelled edges lit from the top left."
+    },
+    {
+     "kind": "prop",
+     "name": "Colosseum of Fool cage gate",
+     "prompt": "Low-poly PS1 side-view prop: iron cage gate with spikes, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Colosseum of Fool banner",
+     "prompt": "Low-poly PS1 side-view prop: tall dark red banner with a pale emblem, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "prop",
+     "name": "Colosseum of Fool trophy",
+     "prompt": "Low-poly PS1 side-view prop: golden trophy cup on a stone base, flat shaded with a clean silhouette that reads at a distance."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Colosseum of Fool arena ring",
+     "prompt": "Large low-poly landmark that frames the area: round stone arena with a sand floor and tiered seats, one big mesh seen from the side, flat shaded."
+    },
+    {
+     "kind": "skybox",
+     "name": "Colosseum of Fool backdrop",
+     "prompt": "Layered flat side-view backdrop for the area: a warm orange evening sky with dust and distant lights, painted PS1 style with three depth layers and soft fog, tileable in width."
+    },
+    {
+     "kind": "ambience",
+     "name": "Colosseum of Fool ambience",
+     "prompt": "Looping ambience for the area: crowd murmur, drums, metal clatter, no melody, quiet steady level, about 30 seconds and seamless."
+    }
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "The Knigt",
+   "role": "role_player_avatar",
+   "theme": "small teal clay-pot wanderer",
+   "prompt": "The Knigt: small round clay-pot body glazed teal with cream speckles, a lantern-lid head with one glowing slit eye, a short ochre scarf and stubby legs, carrying a slim leaf-shaped iron blade; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Nall strike",
+     "slot": "basic",
+     "mechanic": "melee-attack",
+     "does": "A quick nall slash forward, up or down that also gains soul on hit."
+    },
+    {
+     "name": "Focas",
+     "slot": "special",
+     "mechanic": "ability-heal",
+     "does": "Hold the button while standing still to turn soul into one mask of health."
+    },
+    {
+     "name": "Vengeful spirik",
+     "slot": "special",
+     "mechanic": "projectiles",
+     "does": "Spends soul to fire a ghostly fireball forward that damages enemies in a line."
+    }
+   ],
+   "mechanics": [
+    "melee-attack",
+    "ability-heal",
+    "projectiles"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "The Knigt body",
+     "prompt": "The Knigt body model: small round clay-pot body glazed teal with cream speckles, a lantern-lid head with one glowing slit eye, a short ochre scarf and stubby legs, carrying a slim leaf-shaped iron blade; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "The Knigt sheet",
+     "prompt": "64x64 px base sheet for The Knigt: small round clay-pot body glazed teal with cream speckles, a lantern-lid head with one glowing slit eye, a short ochre scarf and stubby legs, carrying a slim leaf-shaped iron blade; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    },
+    {
+     "kind": "animation_set",
+     "name": "The Knigt animations",
+     "prompt": "Animation set for the clay-pot wanderer: idle, walk, run, jump, fall, dash, wall cling, blade slashes in three directions, healing hold, cast and death, each short and clear in side view."
+    },
+    {
+     "kind": "ability_effect",
+     "name": "The Knigt effects",
+     "prompt": "Soft cyan lantern glow for healing, a pale teal fireball with a trailing wisp for the cast, and a cream arc slash trail for the blade."
+    }
+   ]
+  },
+  {
+   "name": "Falce Knigt",
+   "role": "role_boss",
+   "theme": "hulking rust-plated armour giant",
+   "prompt": "Falce Knigt: tall hunched giant in stacked riveted copper-green plates with a bell-shaped helmet and a huge iron hammer, tiny pale limbs showing at the joints; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Mace Slam",
+     "slot": "basic",
+     "mechanic": "area-strike",
+     "does": "Slams the mace down and sends a ground wave across the room."
+    },
+    {
+     "name": "Leap Smash",
+     "slot": "special",
+     "mechanic": "charge-tackle",
+     "does": "Jumps high across the arena and lands with a heavy shake on the player."
+    }
+   ],
+   "mechanics": [
+    "area-strike",
+    "charge-tackle"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Falce Knigt body",
+     "prompt": "Falce Knigt body model: tall hunched giant in stacked riveted copper-green plates with a bell-shaped helmet and a huge iron hammer, tiny pale limbs showing at the joints; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Falce Knigt sheet",
+     "prompt": "64x64 px base sheet for Falce Knigt: tall hunched giant in stacked riveted copper-green plates with a bell-shaped helmet and a huge iron hammer, tiny pale limbs showing at the joints; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Gruz Mothar",
+   "role": "role_boss",
+   "theme": "round pale moth-balloon",
+   "prompt": "Gruz Mothar: big round cream-orange puffball body with fuzzy short wings, a tiny sleepy face and dangling feathered legs; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Bounce Charge",
+     "slot": "basic",
+     "mechanic": "charge-tackle",
+     "does": "Rams across the room and bounces off the walls toward the player."
+    }
+   ],
+   "mechanics": [
+    "charge-tackle"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Gruz Mothar body",
+     "prompt": "Gruz Mothar body model: big round cream-orange puffball body with fuzzy short wings, a tiny sleepy face and dangling feathered legs; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Gruz Mothar sheet",
+     "prompt": "64x64 px base sheet for Gruz Mothar: big round cream-orange puffball body with fuzzy short wings, a tiny sleepy face and dangling feathered legs; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Vengefli Kine",
+   "role": "role_boss",
+   "theme": "crowned wasp-bat lord",
+   "prompt": "Vengefli Kine: slim indigo flying creature with leathery bat wings, a jagged brass crown, long dangling legs and glowing amber eyes; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Wing Dive",
+     "slot": "basic",
+     "mechanic": "enemy-flier-swoop",
+     "does": "Hovers then dives at the player in a straight line."
+    },
+    {
+     "name": "Call Swarm",
+     "slot": "special",
+     "mechanic": "summons",
+     "does": "Calls small flying bugs that circle the player."
+    }
+   ],
+   "mechanics": [
+    "enemy-flier-swoop",
+    "summons"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Vengefli Kine body",
+     "prompt": "Vengefli Kine body model: slim indigo flying creature with leathery bat wings, a jagged brass crown, long dangling legs and glowing amber eyes; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Vengefli Kine sheet",
+     "prompt": "64x64 px base sheet for Vengefli Kine: slim indigo flying creature with leathery bat wings, a jagged brass crown, long dangling legs and glowing amber eyes; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Brooding Mawlak",
+   "role": "role_boss",
+   "theme": "heavy shell-backed digger",
+   "prompt": "Brooding Mawlak: wide grey-green armoured digger with a domed ridged shell, short claws and a glowing orange mouth slit on a flat face; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Spit Volley",
+     "slot": "basic",
+     "mechanic": "projectiles",
+     "does": "Spits a spread of orange balls over the floor."
+    },
+    {
+     "name": "Pounce",
+     "slot": "special",
+     "mechanic": "charge-tackle",
+     "does": "Leaps across the room after a crouch."
+    }
+   ],
+   "mechanics": [
+    "projectiles",
+    "charge-tackle"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Brooding Mawlak body",
+     "prompt": "Brooding Mawlak body model: wide grey-green armoured digger with a domed ridged shell, short claws and a glowing orange mouth slit on a flat face; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Brooding Mawlak sheet",
+     "prompt": "64x64 px base sheet for Brooding Mawlak: wide grey-green armoured digger with a domed ridged shell, short claws and a glowing orange mouth slit on a flat face; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Hornit",
+   "role": "role_boss",
+   "theme": "swift crimson thread dancer",
+   "prompt": "Hornit: slim crimson-hooded dancer with a white fox-like mask, a long coat tail and a bobbin-spear on a thread, two-tone red and cream; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Needle Throw",
+     "slot": "basic",
+     "mechanic": "projectiles",
+     "does": "Throws her needle in a line and pulls it back."
+    },
+    {
+     "name": "Thread Dash",
+     "slot": "special",
+     "mechanic": "charge-tackle",
+     "does": "Dashes through the player with the needle out."
+    }
+   ],
+   "mechanics": [
+    "projectiles",
+    "charge-tackle"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Hornit body",
+     "prompt": "Hornit body model: slim crimson-hooded dancer with a white fox-like mask, a long coat tail and a bobbin-spear on a thread, two-tone red and cream; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Hornit sheet",
+     "prompt": "64x64 px base sheet for Hornit: slim crimson-hooded dancer with a white fox-like mask, a long coat tail and a bobbin-spear on a thread, two-tone red and cream; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Hornit voice",
+     "prompt": "Short muffled voice set for Hornit (swift crimson thread dancer) with a voice fitting this body: greeting, hurt, attack and death lines, each about one second, no real words."
+    }
+   ]
+  },
+  {
+   "name": "Mantis Lordz",
+   "role": "role_boss",
+   "theme": "trio of tall blade-winged heron lords",
+   "prompt": "Mantis Lordz: three tall slate-blue heron-like warriors with long beaks, folded blade-feather wings and green sash banners; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Wall Dive",
+     "slot": "basic",
+     "mechanic": "charge-tackle",
+     "does": "Dives across the room along the wall, then the floor."
+    },
+    {
+     "name": "Scythe Throw",
+     "slot": "special",
+     "mechanic": "boomerang",
+     "does": "Throws two spinning feather blades that return to the thrower."
+    }
+   ],
+   "mechanics": [
+    "charge-tackle",
+    "boomerang"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Mantis Lordz body",
+     "prompt": "Mantis Lordz body model: three tall slate-blue heron-like warriors with long beaks, folded blade-feather wings and green sash banners; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Mantis Lordz sheet",
+     "prompt": "64x64 px base sheet for Mantis Lordz: three tall slate-blue heron-like warriors with long beaks, folded blade-feather wings and green sash banners; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Soul Mastar",
+   "role": "role_boss",
+   "theme": "floating robed scholar",
+   "prompt": "Soul Mastar: tall violet-robed scholar with a pointed hood, a mirror-like round face and a floating pale lantern orb circling one hand; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Orb Volley",
+     "slot": "basic",
+     "mechanic": "projectiles",
+     "does": "Fires homing soul orbs at the player."
+    },
+    {
+     "name": "Blink",
+     "slot": "special",
+     "mechanic": "teleport",
+     "does": "Teleports around the room between attacks."
+    }
+   ],
+   "mechanics": [
+    "projectiles",
+    "teleport"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Soul Mastar body",
+     "prompt": "Soul Mastar body model: tall violet-robed scholar with a pointed hood, a mirror-like round face and a floating pale lantern orb circling one hand; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Soul Mastar sheet",
+     "prompt": "64x64 px base sheet for Soul Mastar: tall violet-robed scholar with a pointed hood, a mirror-like round face and a floating pale lantern orb circling one hand; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Soul Mastar voice",
+     "prompt": "Short muffled voice set for Soul Mastar (floating robed scholar) with a voice fitting this body: greeting, hurt, attack and death lines, each about one second, no real words."
+    }
+   ]
+  },
+  {
+   "name": "Dung Defendar",
+   "role": "role_boss",
+   "theme": "round jovial mud beetle guard",
+   "prompt": "Dung Defendar: stout cream-plated beetle in a brown barrel-like belly guard, a flat round shield of packed mud and a wide friendly face; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Dung Throw",
+     "slot": "basic",
+     "mechanic": "throwing",
+     "does": "Throws a dung ball that bounces and leaves a cloud."
+    },
+    {
+     "name": "Burrow Rush",
+     "slot": "special",
+     "mechanic": "area-strike",
+     "does": "Dives underground and bursts up under the player."
+    }
+   ],
+   "mechanics": [
+    "throwing",
+    "area-strike"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Dung Defendar body",
+     "prompt": "Dung Defendar body model: stout cream-plated beetle in a brown barrel-like belly guard, a flat round shield of packed mud and a wide friendly face; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Dung Defendar sheet",
+     "prompt": "64x64 px base sheet for Dung Defendar: stout cream-plated beetle in a brown barrel-like belly guard, a flat round shield of packed mud and a wide friendly face; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Dung Defendar voice",
+     "prompt": "Short muffled voice set for Dung Defendar (round jovial mud beetle guard) with a voice fitting this body: greeting, hurt, attack and death lines, each about one second, no real words."
+    }
+   ]
+  },
+  {
+   "name": "Broken Vessal",
+   "role": "role_boss",
+   "theme": "cracked porcelain giant with a glowing sack",
+   "prompt": "Broken Vessal: tall cracked white porcelain figure with a gaping jaw and a swollen amber glowing sack strapped to its back; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Orange Slam",
+     "slot": "basic",
+     "mechanic": "area-strike",
+     "does": "Smashes the floor and rains infected drops."
+    },
+    {
+     "name": "Infection Balls",
+     "slot": "special",
+     "mechanic": "projectiles",
+     "does": "Pops infection balls in a spread."
+    }
+   ],
+   "mechanics": [
+    "area-strike",
+    "projectiles"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Broken Vessal body",
+     "prompt": "Broken Vessal body model: tall cracked white porcelain figure with a gaping jaw and a swollen amber glowing sack strapped to its back; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Broken Vessal sheet",
+     "prompt": "64x64 px base sheet for Broken Vessal: tall cracked white porcelain figure with a gaping jaw and a swollen amber glowing sack strapped to its back; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Crystal Guardien",
+   "role": "role_boss",
+   "theme": "miner with a gem helmet",
+   "prompt": "Crystal Guardien: broad brown-furred digger in a leather vest wearing a faceted rose-pink gem helmet, carrying a long gem-tipped beam drill; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Laser Beam",
+     "slot": "basic",
+     "mechanic": "projectiles",
+     "does": "Fires a long pink laser from the helmet."
+    },
+    {
+     "name": "Crystal Burst",
+     "slot": "special",
+     "mechanic": "area-strike",
+     "does": "Smashes the crystal on its back and sends sparks."
+    }
+   ],
+   "mechanics": [
+    "projectiles",
+    "area-strike"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Crystal Guardien body",
+     "prompt": "Crystal Guardien body model: broad brown-furred digger in a leather vest wearing a faceted rose-pink gem helmet, carrying a long gem-tipped beam drill; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Crystal Guardien sheet",
+     "prompt": "64x64 px base sheet for Crystal Guardien: broad brown-furred digger in a leather vest wearing a faceted rose-pink gem helmet, carrying a long gem-tipped beam drill; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Watcher Knighs",
+   "role": "role_boss",
+   "theme": "shell-rolling armoured sentries",
+   "prompt": "Watcher Knighs: round dark-bronze armoured sentries with domed shields that curl into balls, narrow visor slits and short curved swords; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Roll Charge",
+     "slot": "basic",
+     "mechanic": "charge-tackle",
+     "does": "Rolls fast across the floor in a ball."
+    },
+    {
+     "name": "Overhead Slash",
+     "slot": "special",
+     "mechanic": "melee-attack",
+     "does": "Leaps and slashes down with a sword."
+    }
+   ],
+   "mechanics": [
+    "charge-tackle",
+    "melee-attack"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Watcher Knighs body",
+     "prompt": "Watcher Knighs body model: round dark-bronze armoured sentries with domed shields that curl into balls, narrow visor slits and short curved swords; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Watcher Knighs sheet",
+     "prompt": "64x64 px base sheet for Watcher Knighs: round dark-bronze armoured sentries with domed shields that curl into balls, narrow visor slits and short curved swords; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Uumuo",
+   "role": "role_boss",
+   "theme": "giant drifting sky-jelly",
+   "prompt": "Uumuo: huge translucent pale blue bell with a lit electric core, long ribbon tendrils and a few small trailing orbs; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Electric Orbs",
+     "slot": "basic",
+     "mechanic": "projectiles",
+     "does": "Releases electric orbs that drift toward the player."
+    },
+    {
+     "name": "Zap Pulse",
+     "slot": "special",
+     "mechanic": "area-strike",
+     "does": "Pulses a big electric burst around its body."
+    }
+   ],
+   "mechanics": [
+    "projectiles",
+    "area-strike"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Uumuo body",
+     "prompt": "Uumuo body model: huge translucent pale blue bell with a lit electric core, long ribbon tendrils and a few small trailing orbs; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Uumuo sheet",
+     "prompt": "64x64 px base sheet for Uumuo: huge translucent pale blue bell with a lit electric core, long ribbon tendrils and a few small trailing orbs; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Traitor Lorn",
+   "role": "role_boss",
+   "theme": "thorn-armed exiled lord",
+   "prompt": "Traitor Lorn: tall plum-purple lord with long thorny forearm blades, a cracked gold circlet and a ragged cape; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Scythe Sweep",
+     "slot": "basic",
+     "mechanic": "melee-attack",
+     "does": "Swings long thorny arm blades across the whole width of the floor."
+    },
+    {
+     "name": "Wave Cut",
+     "slot": "special",
+     "mechanic": "area-strike",
+     "does": "Sends a long ground wave of thorns."
+    }
+   ],
+   "mechanics": [
+    "melee-attack",
+    "area-strike"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Traitor Lorn body",
+     "prompt": "Traitor Lorn body model: tall plum-purple lord with long thorny forearm blades, a cracked gold circlet and a ragged cape; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Traitor Lorn sheet",
+     "prompt": "64x64 px base sheet for Traitor Lorn: tall plum-purple lord with long thorny forearm blades, a cracked gold circlet and a ragged cape; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Hivi Knigt",
+   "role": "role_boss",
+   "theme": "golden armoured honey guard",
+   "prompt": "Hivi Knigt: bulky amber-plated guard with six-sided shoulder plates, a long barbed spear tail and small bee-like attendants hovering around; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Stinger Dive",
+     "slot": "basic",
+     "mechanic": "charge-tackle",
+     "does": "Dives across the arena with the stinger forward."
+    },
+    {
+     "name": "Call Bees",
+     "slot": "special",
+     "mechanic": "summons",
+     "does": "Calls small bees around the room."
+    }
+   ],
+   "mechanics": [
+    "charge-tackle",
+    "summons"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Hivi Knigt body",
+     "prompt": "Hivi Knigt body model: bulky amber-plated guard with six-sided shoulder plates, a long barbed spear tail and small bee-like attendants hovering around; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Hivi Knigt sheet",
+     "prompt": "64x64 px base sheet for Hivi Knigt: bulky amber-plated guard with six-sided shoulder plates, a long barbed spear tail and small bee-like attendants hovering around; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Grimn",
+   "role": "role_boss",
+   "theme": "scarlet showman in a mask",
+   "prompt": "Grimn: tall slim figure in a long scarlet coat with a grinning white theatre mask, tall top-hat horns and gold buttons; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Flame Spikes",
+     "slot": "basic",
+     "mechanic": "area-strike",
+     "does": "Calls red flame spikes in a line across the floor."
+    },
+    {
+     "name": "Dark Slide",
+     "slot": "special",
+     "mechanic": "teleport",
+     "does": "Vanishes then slides across the arena."
+    }
+   ],
+   "mechanics": [
+    "area-strike",
+    "teleport"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Grimn body",
+     "prompt": "Grimn body model: tall slim figure in a long scarlet coat with a grinning white theatre mask, tall top-hat horns and gold buttons; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Grimn sheet",
+     "prompt": "64x64 px base sheet for Grimn: tall slim figure in a long scarlet coat with a grinning white theatre mask, tall top-hat horns and gold buttons; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Grimn voice",
+     "prompt": "Short muffled voice set for Grimn (scarlet showman in a mask) with a voice fitting this body: greeting, hurt, attack and death lines, each about one second, no real words."
+    }
+   ]
+  },
+  {
+   "name": "Hollow Knigt",
+   "role": "role_boss",
+   "theme": "chained tall black shell",
+   "prompt": "Hollow Knigt: tall black empty shell with a hanging iron chain collar, a pale blank mask and ragged tatters, with a long dark blade; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Chain Slash",
+     "slot": "basic",
+     "mechanic": "melee-attack",
+     "does": "Slashes forward with a long dark blade on a chain."
+    },
+    {
+     "name": "Void Scream",
+     "slot": "special",
+     "mechanic": "projectiles",
+     "does": "Roars and sends void orbs outward."
+    }
+   ],
+   "mechanics": [
+    "melee-attack",
+    "projectiles"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Hollow Knigt body",
+     "prompt": "Hollow Knigt body model: tall black empty shell with a hanging iron chain collar, a pale blank mask and ragged tatters, with a long dark blade; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Hollow Knigt sheet",
+     "prompt": "64x64 px base sheet for Hollow Knigt: tall black empty shell with a hanging iron chain collar, a pale blank mask and ragged tatters, with a long dark blade; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Radience",
+   "role": "role_boss",
+   "theme": "blazing white sun-bird deity",
+   "prompt": "Radience: huge pale gold winged figure with a halo of straight light rays, long slender arms and a glowing sunburst face; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Light Beams",
+     "slot": "basic",
+     "mechanic": "area-strike",
+     "does": "Fires long beams of light across the arena."
+    },
+    {
+     "name": "Sword Rain",
+     "slot": "special",
+     "mechanic": "bullet-patterns",
+     "does": "Rains swords of light from above in a pattern."
+    }
+   ],
+   "mechanics": [
+    "area-strike",
+    "bullet-patterns"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Radience body",
+     "prompt": "Radience body model: huge pale gold winged figure with a halo of straight light rays, long slender arms and a glowing sunburst face; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Radience sheet",
+     "prompt": "64x64 px base sheet for Radience: huge pale gold winged figure with a halo of straight light rays, long slender arms and a glowing sunburst face; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Radience voice",
+     "prompt": "Short muffled voice set for Radience (blazing white sun-bird deity) with a voice fitting this body: greeting, hurt, attack and death lines, each about one second, no real words."
+    }
+   ]
+  },
+  {
+   "name": "Sli",
+   "role": "role_npc",
+   "theme": "round pouch-laden trader",
+   "prompt": "Sli: short round green-brown trader in a patchwork coat covered in hanging pouches, lantern on a pole, tired eyes; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Sell Goods",
+     "slot": "basic",
+     "mechanic": "shops",
+     "does": "Sells charns and items for money."
+    }
+   ],
+   "mechanics": [
+    "shops"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Sli body",
+     "prompt": "Sli body model: short round green-brown trader in a patchwork coat covered in hanging pouches, lantern on a pole, tired eyes; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Sli sheet",
+     "prompt": "64x64 px base sheet for Sli: short round green-brown trader in a patchwork coat covered in hanging pouches, lantern on a pole, tired eyes; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Sli voice",
+     "prompt": "Short muffled voice set for Sli (round pouch-laden trader) with a voice fitting this body: greeting, hurt, attack and death lines, each about one second, no real words."
+    }
+   ]
+  },
+  {
+   "name": "Iselde",
+   "role": "role_npc",
+   "theme": "quiet careful cartographer",
+   "prompt": "Iselde: slim sage-green figure in a hooded scarf with ink-stained fingers, a rolled map tube on the back and a brass compass; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Sell Maps",
+     "slot": "basic",
+     "mechanic": "shops",
+     "does": "Sells area maps and map tools."
+    }
+   ],
+   "mechanics": [
+    "shops"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Iselde body",
+     "prompt": "Iselde body model: slim sage-green figure in a hooded scarf with ink-stained fingers, a rolled map tube on the back and a brass compass; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Iselde sheet",
+     "prompt": "64x64 px base sheet for Iselde: slim sage-green figure in a hooded scarf with ink-stained fingers, a rolled map tube on the back and a brass compass; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Iselde voice",
+     "prompt": "Short muffled voice set for Iselde (quiet cartographer) with a voice fitting this body: greeting, hurt, attack and death lines, each about one second, no real words."
+    }
+   ]
+  },
+  {
+   "name": "Cornifor",
+   "role": "role_npc",
+   "theme": "humming roaming surveyor",
+   "prompt": "Cornifor: small round-hatted surveyor with an oversized felt hat, a tin lantern, a brass pen and a satchel of paper rolls; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Sell Map Sheets",
+     "slot": "basic",
+     "mechanic": "shops",
+     "does": "Sells maps and marks the map as the player enters."
+    }
+   ],
+   "mechanics": [
+    "shops"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Cornifor body",
+     "prompt": "Cornifor body model: small round-hatted surveyor with an oversized felt hat, a tin lantern, a brass pen and a satchel of paper rolls; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Cornifor sheet",
+     "prompt": "64x64 px base sheet for Cornifor: small round-hatted surveyor with an oversized felt hat, a tin lantern, a brass pen and a satchel of paper rolls; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Cornifor voice",
+     "prompt": "Short muffled voice set for Cornifor (humming roaming surveyor) with a voice fitting this body: greeting, hurt, attack and death lines, each about one second, no real words."
+    }
+   ]
+  },
+  {
+   "name": "Nailsmlth",
+   "role": "role_npc",
+   "theme": "stocky soot-streaked anvil-keeper",
+   "prompt": "Nailsmlth: broad grey stocky smith in a leather apron with soot-streaked hands, a hammer on the belt and a tiny forge on the back; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Sharpen Nall",
+     "slot": "basic",
+     "mechanic": "upgrades",
+     "does": "Raises the nall damage for money and ore."
+    }
+   ],
+   "mechanics": [
+    "upgrades"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Nailsmlth body",
+     "prompt": "Nailsmlth body model: broad grey stocky smith in a leather apron with soot-streaked hands, a hammer on the belt and a tiny forge on the back; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Nailsmlth sheet",
+     "prompt": "64x64 px base sheet for Nailsmlth: broad grey stocky smith in a leather apron with soot-streaked hands, a hammer on the belt and a tiny forge on the back; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Nailsmlth voice",
+     "prompt": "Short muffled voice set for Nailsmlth (stocky anvil-keeper) with a voice fitting this body: greeting, hurt, attack and death lines, each about one second, no real words."
+    }
+   ]
+  },
+  {
+   "name": "Salubrs",
+   "role": "role_npc",
+   "theme": "glowing lamp-headed trinket vendor",
+   "prompt": "Salubrs: tall thin vendor with a round glass lamp for a head, a wide dark robe sewn with tiny hanging trinkets; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Sell Charns",
+     "slot": "basic",
+     "mechanic": "shops",
+     "does": "Sells charns and extra notches for money."
+    }
+   ],
+   "mechanics": [
+    "shops"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Salubrs body",
+     "prompt": "Salubrs body model: tall thin vendor with a round glass lamp for a head, a wide dark robe sewn with tiny hanging trinkets; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Salubrs sheet",
+     "prompt": "64x64 px base sheet for Salubrs: tall thin vendor with a round glass lamp for a head, a wide dark robe sewn with tiny hanging trinkets; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Salubrs voice",
+     "prompt": "Short muffled voice set for Salubrs (glowing lamp-headed trinket vendor) with a voice fitting this body: greeting, hurt, attack and death lines, each about one second, no real words."
+    }
+   ]
+  },
+  {
+   "name": "Stac",
+   "role": "role_npc",
+   "theme": "antlered riding beast",
+   "prompt": "Stac: huge cream-coated deer-like beast with branching copper antlers, a woven saddle and calm round eyes; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Carry Rider",
+     "slot": "basic",
+     "mechanic": "fast-travel",
+     "does": "Carries the player to another station for money."
+    }
+   ],
+   "mechanics": [
+    "fast-travel"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Stac body",
+     "prompt": "Stac body model: huge cream-coated deer-like beast with branching copper antlers, a woven saddle and calm round eyes; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Stac sheet",
+     "prompt": "64x64 px base sheet for Stac: huge cream-coated deer-like beast with branching copper antlers, a woven saddle and calm round eyes; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Stac voice",
+     "prompt": "Short muffled voice set for Stac (antlered riding beast) with a voice fitting this body: greeting, hurt, attack and death lines, each about one second, no real words."
+    }
+   ]
+  },
+  {
+   "name": "Crawlod",
+   "role": "role_enemy",
+   "theme": "slow brown ground beetle",
+   "prompt": "Crawlod: small round brown beetle with a smooth domed shell, six short legs and two beady eyes; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Patrol Crawl",
+     "slot": "basic",
+     "mechanic": "enemy-walker-patrol",
+     "does": "Walks back and forth and turns at ledges."
+    }
+   ],
+   "mechanics": [
+    "enemy-walker-patrol"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Crawlod body",
+     "prompt": "Crawlod body model: small round brown beetle with a smooth domed shell, six short legs and two beady eyes; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Crawlod sheet",
+     "prompt": "64x64 px base sheet for Crawlod: small round brown beetle with a smooth domed shell, six short legs and two beady eyes; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Tiktic",
+   "role": "role_enemy",
+   "theme": "tiny spotted shell walker",
+   "prompt": "Tiktic: tiny grey-blue shelled walker with a single bright orange spot on its back and pincer feet; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Shell Walk",
+     "slot": "basic",
+     "mechanic": "enemy-walker-patrol",
+     "does": "Walks around platforms and up walls slowly."
+    }
+   ],
+   "mechanics": [
+    "enemy-walker-patrol"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Tiktic body",
+     "prompt": "Tiktic body model: tiny grey-blue shelled walker with a single bright orange spot on its back and pincer feet; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Tiktic sheet",
+     "prompt": "64x64 px base sheet for Tiktic: tiny grey-blue shelled walker with a single bright orange spot on its back and pincer feet; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Vengefli",
+   "role": "role_enemy",
+   "theme": "small blue dive-bat",
+   "prompt": "Vengefli: small dark-blue bat-winged flier with a pale round face and thin wings; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Dive At Knigt",
+     "slot": "basic",
+     "mechanic": "enemy-flier-swoop",
+     "does": "Hovers then dives at the knigt."
+    }
+   ],
+   "mechanics": [
+    "enemy-flier-swoop"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Vengefli body",
+     "prompt": "Vengefli body model: small dark-blue bat-winged flier with a pale round face and thin wings; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Vengefli sheet",
+     "prompt": "64x64 px base sheet for Vengefli: small dark-blue bat-winged flier with a pale round face and thin wings; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Aspid Huntor",
+   "role": "role_enemy",
+   "theme": "spitting orange wasp",
+   "prompt": "Aspid Huntor: orange flying wasp with a long hollow beak, two thin amber wings and a striped tail; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Spit Volley",
+     "slot": "basic",
+     "mechanic": "enemy-ranged-shooter",
+     "does": "Hovers and spits three balls at the knigt."
+    }
+   ],
+   "mechanics": [
+    "enemy-ranged-shooter"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Aspid Huntor body",
+     "prompt": "Aspid Huntor body model: orange flying wasp with a long hollow beak, two thin amber wings and a striped tail; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Aspid Huntor sheet",
+     "prompt": "64x64 px base sheet for Aspid Huntor: orange flying wasp with a long hollow beak, two thin amber wings and a striped tail; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Husk Warrier",
+   "role": "role_enemy",
+   "theme": "hollow cloth fighter",
+   "prompt": "Husk Warrier: pale hollow figure of wrapped cloth with a blank round mask, a short bone dagger and worn bandage wrappings; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Nall Rush",
+     "slot": "basic",
+     "mechanic": "melee-attack",
+     "does": "Rushes in and slashes with a nall."
+    }
+   ],
+   "mechanics": [
+    "melee-attack"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Husk Warrier body",
+     "prompt": "Husk Warrier body model: pale hollow figure of wrapped cloth with a blank round mask, a short bone dagger and worn bandage wrappings; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Husk Warrier sheet",
+     "prompt": "64x64 px base sheet for Husk Warrier: pale hollow figure of wrapped cloth with a blank round mask, a short bone dagger and worn bandage wrappings; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  },
+  {
+   "name": "Belfli",
+   "role": "role_enemy",
+   "theme": "swollen gas flier",
+   "prompt": "Belfli: round pale yellow floating gas-bladder with a stitched seam, little wings and a faint worried face; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation.",
+   "abilities": [
+    {
+     "name": "Explode Near",
+     "slot": "basic",
+     "mechanic": "explosives",
+     "does": "Floats then bursts after a delay when near the knigt."
+    }
+   ],
+   "mechanics": [
+    "explosives"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Belfli body",
+     "prompt": "Belfli body model: round pale yellow floating gas-bladder with a stitched seam, little wings and a faint worried face; low-poly PS1 style, flat shaded, clean side-view silhouette, about 800 triangles, neutral pose with limbs visible for animation."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Belfli sheet",
+     "prompt": "64x64 px base sheet for Belfli: round pale yellow floating gas-bladder with a stitched seam, little wings and a faint worried face; seamless on the body seams, soft hand-painted grain, bevel light from the top left."
+    }
+   ]
+  }
+ ],
+ "sound": {
+  "style": "orchestral",
+  "cues": [
+   {
+    "id": "bgm_menu",
+    "kind": "music",
+    "weight": 3,
+    "loop": true,
+    "positional": false,
+    "seconds": 60,
+    "plays_when": "Title menu",
+    "prompt": "Slow solo piano with a faint cello pad in a minor key, around 60 beats per minute, a lonely mood; loops cleanly while the title screen is up."
+   },
+   {
+    "id": "bgm_area",
+    "kind": "music",
+    "weight": 3,
+    "loop": true,
+    "positional": false,
+    "seconds": 90,
+    "plays_when": "Walking in an area",
+    "prompt": "Sparse orchestral loop with soft strings, a low piano motif and harp plucks at about 70 beats per minute; sad and still, each area swaps the key and lead instrument; loops."
+   },
+   {
+    "id": "bgm_boss",
+    "kind": "music",
+    "weight": 3,
+    "loop": true,
+    "positional": false,
+    "seconds": 80,
+    "plays_when": "During a boss fight",
+    "prompt": "Driving orchestral loop with fast low strings, brass hits and timpani around 140 beats per minute, tense and grand, no vocals; loops."
+   },
+   {
+    "id": "ambience_area",
+    "kind": "ambience",
+    "weight": 3,
+    "loop": true,
+    "positional": false,
+    "seconds": 30,
+    "plays_when": "In every area",
+    "prompt": "Quiet looping cave bed: distant dripping, low wind and faint insect clicks, slightly different filtering per area, steady level with no melody."
+   },
+   {
+    "id": "jingle_victory",
+    "kind": "jingle",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 4.0,
+    "plays_when": "Boss defeated",
+    "prompt": "Calm rising string and harp phrase resolving to a warm chord, four seconds, relief rather than triumph."
+   },
+   {
+    "id": "menu_move",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.1,
+    "plays_when": "Moving selection in a menu",
+    "prompt": "Soft stone tick with a short high ring, 0.1 seconds, slight pitch change each step."
+   },
+   {
+    "id": "menu_select",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "Confirming a menu choice",
+    "prompt": "Deeper stone knock with a bright bell tail, 0.3 seconds, rising a small step."
+   },
+   {
+    "id": "menu_back",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "Closing a menu",
+    "prompt": "Soft downward stone tick with a muted ring, 0.2 seconds."
+   },
+   {
+    "id": "pause",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "Pausing",
+    "prompt": "Low muffled swell that cuts off all other sound, 0.3 seconds."
+   },
+   {
+    "id": "resume",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "Resuming",
+    "prompt": "Short upward soft swell as the world fades back in, 0.3 seconds."
+   },
+   {
+    "id": "ui_buy",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.5,
+    "plays_when": "Buying an item",
+    "prompt": "Heavy coin drop pouring into a pile followed by a small bell, 0.5 seconds."
+   },
+   {
+    "id": "ui_error",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "Cannot afford or equip",
+    "prompt": "Dull low double knock with no ring, 0.2 seconds."
+   },
+   {
+    "id": "new:charn_equip",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "Equipping a charn",
+    "prompt": "Metallic click with a bright shimmer tail as the charn locks in, 0.4 seconds."
+   },
+   {
+    "id": "new:map_open",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "Opening the map",
+    "prompt": "Paper unfolding rustle with a soft breath, 0.4 seconds."
+   },
+   {
+    "id": "footstep",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.12,
+    "plays_when": "Knigt walks",
+    "prompt": "Soft stone patter with a tiny dry scuff, 0.12 seconds, two alternating pitches."
+   },
+   {
+    "id": "jump",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "Knigt jumps",
+    "prompt": "Short cloth whoosh with a light push-off thud, 0.2 seconds."
+   },
+   {
+    "id": "land",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "Knigt lands",
+    "prompt": "Soft heavy thud with a dust scrape, 0.2 seconds, deeper after a long fall."
+   },
+   {
+    "id": "dash",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "Dash",
+    "prompt": "Fast airy slash of cloth and wind sweeping from right to left, 0.3 seconds, rising pitch."
+   },
+   {
+    "id": "new:double_jump",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.25,
+    "plays_when": "Double jump",
+    "prompt": "Quick fluttering wing burst with a short airy rise, 0.25 seconds."
+   },
+   {
+    "id": "new:wall_cling",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "Wall cling",
+    "prompt": "Short dry claw scrape on stone, 0.2 seconds."
+   },
+   {
+    "id": "hurt",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.35,
+    "plays_when": "Knigt takes damage",
+    "prompt": "Sharp crack of shell with a short low thud, 0.35 seconds, followed by a muffled ring."
+   },
+   {
+    "id": "death",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 1.2,
+    "plays_when": "Knigt dies",
+    "prompt": "Shell shattering followed by a long dark exhale that falls in pitch, 1.2 seconds."
+   },
+   {
+    "id": "heal",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 1.5,
+    "plays_when": "Focas heal",
+    "prompt": "Rising warm whispering tone that builds for the hold and ends in a soft pulse, 1.5 seconds."
+   },
+   {
+    "id": "pickup",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.25,
+    "plays_when": "Collecting money",
+    "prompt": "Small bright pebble clink with a short ring, 0.25 seconds, slightly higher for bigger drops."
+   },
+   {
+    "id": "ability_cast",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.5,
+    "plays_when": "Casting a spell",
+    "prompt": "Hollow whoosh with a bright, rising spirit tone and a short tail, 0.5 seconds."
+   },
+   {
+    "id": "new:soul_gain",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "Soul gained on a hit",
+    "prompt": "Small glassy chime with a soft sparkle, 0.2 seconds."
+   },
+   {
+    "id": "melee_swing",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "Nall swing",
+    "prompt": "Crisp airy slash with a thin metal edge, 0.2 seconds, three slightly different pitches."
+   },
+   {
+    "id": "melee_hit",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.25,
+    "plays_when": "Nall hits an enemy",
+    "prompt": "Dull shell crack with a sharp metal tick and a short thump, 0.25 seconds."
+   },
+   {
+    "id": "shield_hit",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.25,
+    "plays_when": "Nall hits armour",
+    "prompt": "Bright metallic clang with a quick ring-off, 0.25 seconds."
+   },
+   {
+    "id": "hit_confirm",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.15,
+    "plays_when": "Hit stop on nall contact",
+    "prompt": "Tiny sharp tick that sits right on top of the hit, 0.15 seconds."
+   },
+   {
+    "id": "kill_confirm",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.5,
+    "plays_when": "Enemy dies",
+    "prompt": "Wet shell burst with a falling rattle and a faint soul whisper, 0.5 seconds."
+   },
+   {
+    "id": "new:pogo_bounce",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "Downward strike bounce",
+    "prompt": "Short springy ping with a metal tick that jumps up in pitch, 0.2 seconds."
+   },
+   {
+    "id": "explosion",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.7,
+    "plays_when": "Explosive bug bursts",
+    "prompt": "Wet low boom with short high debris, 0.7 seconds."
+   },
+   {
+    "id": "door_open",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.8,
+    "plays_when": "Gate or door opens",
+    "prompt": "Heavy stone slide with a chain rattle, 0.8 seconds."
+   },
+   {
+    "id": "switch_press",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "Lever pulled",
+    "prompt": "Metal clunk with a short chain rattle, 0.3 seconds."
+   },
+   {
+    "id": "checkpoint",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 1.2,
+    "plays_when": "Sitting on a bensh",
+    "prompt": "Soft breath out with a warm chime swell and low pad, 1.2 seconds."
+   },
+   {
+    "id": "new:wall_break",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.6,
+    "plays_when": "Fake wall breaks",
+    "prompt": "Rock crumble with a low thump and falling gravel, 0.6 seconds."
+   },
+   {
+    "id": "new:stac_ride",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 3.0,
+    "plays_when": "Riding the stac",
+    "prompt": "Rumbling hoofbeats with creaking wood and rushing wind, 3 seconds."
+   },
+   {
+    "id": "new:acid_splash",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "Falling into acid",
+    "prompt": "Wet fizzing splash with a short sizzle, 0.4 seconds."
+   },
+   {
+    "id": "voice_line",
+    "kind": "voice",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 1.0,
+    "plays_when": "NPC speaks",
+    "prompt": "Muffled short hummed syllables in a small bug voice, one second, pitch varies per NPC."
+   },
+   {
+    "id": "new:enemy_growl",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.6,
+    "plays_when": "Enemy notices the knigt",
+    "prompt": "Short rasping clicks and a low buzz, 0.6 seconds, heard by direction and distance."
+   },
+   {
+    "id": "new:flier_buzz",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": true,
+    "positional": true,
+    "seconds": 0.8,
+    "plays_when": "Flying enemy nearby",
+    "prompt": "Looped fast wing buzz with a slight wobble, 0.8 seconds, louder as it nears."
+   },
+   {
+    "id": "new:boss_roar",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 1.5,
+    "plays_when": "Boss starts or changes phase",
+    "prompt": "Huge low roar over rumbling stone, 1.5 seconds, deeper for larger bosses."
+   },
+   {
+    "id": "new:boss_slam",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.8,
+    "plays_when": "Boss slam",
+    "prompt": "Deep stone-cracking impact with a low boom tail, 0.8 seconds."
+   },
+   {
+    "id": "new:dreem_nall_swing",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.8,
+    "plays_when": "Dreem nall swing",
+    "prompt": "Whispering ghostly swish with a glassy tail, 0.8 seconds."
+   },
+   {
+    "id": "new:super_dash_charge",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 1.0,
+    "plays_when": "Charging the crystal dash",
+    "prompt": "Rising crystal hum that tightens, 1.0 seconds."
+   },
+   {
+    "id": "new:super_dash_go",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.8,
+    "plays_when": "Super dash",
+    "prompt": "Loud glassy rush that sweeps across, 0.8 seconds."
+   }
+  ]
+ },
+ "fun": [
+  {
+   "tag": "exploration_discovery",
+   "weight": 3,
+   "rule": "D09.1",
+   "how": "A hand-drawn map fills as rooms are found; hidden walls, grups and charns reward looking."
+  },
+  {
+   "tag": "combat_mastery",
+   "weight": 3,
+   "rule": "B22.1",
+   "how": "Learn each enemy and boss pattern; nall, pogo and spells give the player several answers."
+  },
+  {
+   "tag": "mastery_skill_ceiling",
+   "weight": 3,
+   "rule": "B22.1",
+   "how": "Platforming and pogo routes over spikes and the hardest boss rooms stay hard to master."
+  },
+  {
+   "tag": "character_growth",
+   "weight": 3,
+   "rule": "B03.1",
+   "how": "New abilities, nall damage and charn builds grow the knigt."
+  },
+  {
+   "tag": "risk_reward_choice",
+   "weight": 3,
+   "rule": "B01.1",
+   "how": "Healing with focas takes a vulnerable second; going back for the shaed risks losing the money."
+  },
+  {
+   "tag": "movement_expression",
+   "weight": 2,
+   "rule": "D03.1",
+   "how": "Dash, double jump, wall jump and pogo chain into smooth routes."
+  },
+  {
+   "tag": "collection_completion",
+   "weight": 2,
+   "rule": "C17.1",
+   "how": "Grups, charns, shords and the journal ask for full completion."
+  },
+  {
+   "tag": "big_moment_payoff",
+   "weight": 2,
+   "rule": "D01.1",
+   "how": "Each boss fight ends with a stop, a rest and an ability or area unlocked."
+  },
+  {
+   "tag": "build_creativity",
+   "weight": 2,
+   "rule": "C21.1",
+   "how": "Charns with a limited notch budget let players build their own fighting style."
+  }
+ ],
+ "missing": [
+  "soul resource gained by hits and spent on healing and spells (new:soul-resource)",
+  "downward strike bounce (new:pogo-bounce)",
+  "shaed corpse that keeps money until retrieved (new:shaed-recovery)",
+  "charn notch budget (new:charn-notches), partly covered by equipment",
+  "crystal super dash (new:super-dash); hold-to-charge exists but not a straight-line fly",
+  "dreem nall (new:dreem-nall)",
+  "invincibility frames after being hit (new:invincibility-frames)",
+  "wind push zone for the cliffs (new:wind-push)",
+  "fall-respawn is for falls; spike respawn needs it extended",
+  "no map pins or marker placement in library",
+  "dreem nall (new:dream-nall variant) is not in the library",
+  "original roster is well over 30 characters and enemy kinds: only 30 are listed (player, 17 bosses, 7 vendors, 6 enemies); original has about 18 areas, all listed"
+ ]
+}

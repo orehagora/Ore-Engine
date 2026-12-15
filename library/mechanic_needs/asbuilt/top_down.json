@@ -1,0 +1,140 @@
+{
+  "file": "engine/game/top_down.cpp",
+  "lines": 219,
+  "summary": "Top-down / angled direct-control mode: a fixed-angle following camera held in bounds or rooms with slide or flip transitions, ground-plane walking (free, eight ways or grid steps), aim apart from the walk (mouse or arrow keys that also strike), click-to-move, and room-clear flags.",
+  "atoms": [
+    {
+      "id": "top-down",
+      "what": "Replaces the camera with one looking down at pitch/yaw from dist with its own fov at a point 'look' m over the avatar (or a scrolled stage's view point), turns off first person and the orbit camera, and makes W walk up the picture.",
+      "record_keys": ["top_down", "top_down.pitch", "top_down.yaw", "top_down.dist", "top_down.fov", "top_down.look", "cursor"],
+      "data_files": [],
+      "functions": ["TopDown::setup", "TopDown::TopDown", "TopDown::camera", "focus", "TopDown::steer"],
+      "hooks": {"build": "game.cpp:547 load_record TopDown::setup (off when box, side or cursor)", "draw": "main.cpp:573 camera() -> top->camera; main.cpp:641, sim_box.cpp:68, ui_kit.cpp:470, seats.cpp:215 use top->fov", "step": "game.cpp:1023 top->steer"},
+      "modes": {"fixed_level": "yes", "endless_world": "yes", "block_world": "no", "first_person": "no", "third_person": "untested", "side_view": "no", "top_down": "yes", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Game::fp (forces false)", "Game::orbit (nulls)", "Scroll::view (camera focus)", "cams.cpp:26 cams refused when g.top"],
+      "bot": "none",
+      "checked_by": ["top_down_checks.cpp: a record without 'top_down' has none", "top_down_checks.cpp: the camera sits 14 m back at 60 degrees over the avatar; W walks up the picture", "top_down_checks.cpp: in the endless world 30 s of the auto-player, the camera over it every frame"],
+      "hard_coded": ["pitch clamp 5-90", "W/A/S/D and arrows read as raw scancodes (not the key table)", "SPACE as raw jump"]
+    },
+    {
+      "id": "isometric",
+      "what": "The same camera with a turned yaw and low fov/long dist gives an angled isometric-looking view (only values, no separate code).",
+      "record_keys": ["top_down.pitch", "top_down.yaw", "top_down.fov", "top_down.dist"],
+      "data_files": [],
+      "functions": ["TopDown::camera"],
+      "hooks": {"draw": "main.cpp:573 camera()"},
+      "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": [],
+      "bot": "none",
+      "checked_by": [],
+      "hard_coded": ["held() works out the view's ground size as if yaw were 0/180 (a turned view can show past a room edge)"]
+    },
+    {
+      "id": "camera-bounds-clamp",
+      "what": "The camera's focus is clamped so the view's ground footprint stays inside the current room, else the level 'bounds' (centred when the area is smaller than the view).",
+      "record_keys": ["top_down.bounds"],
+      "data_files": [],
+      "functions": ["held"],
+      "hooks": {"draw": "main.cpp:573 camera() -> held"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "untested", "side_view": "no", "top_down": "yes", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": [],
+      "bot": "none",
+      "checked_by": ["top_down_checks.cpp: top-down bounds: the camera is held in the level"],
+      "hard_coded": ["min sin(pitch) 0.2"]
+    },
+    {
+      "id": "room-camera-transition",
+      "what": "Rooms (named rectangles, or a grid of screen-sized rooms from grid_origin): entering one raises 'room', the camera slides over 'slide' seconds (0 flips) and with 'freeze' the avatar waits during the slide.",
+      "record_keys": ["top_down.rooms", "top_down.rooms[].name", "top_down.rooms[].at", "top_down.rooms[].size", "top_down.screen", "top_down.grid_origin", "top_down.slide", "top_down.freeze"],
+      "data_files": [],
+      "functions": ["TopDown::room_of", "TopDown::steer", "focus"],
+      "hooks": {"step": "game.cpp:1023 top->steer", "events": "room", "plan": "TopDown::note via game.cpp plan line"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "untested", "side_view": "no", "top_down": "yes", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Game::player.velocity (zeroes x,z while frozen)"],
+      "bot": "none",
+      "checked_by": ["top_down_checks.cpp: top-down rooms: ... the camera slides", "top_down_checks.cpp: top-down screens: the screen 0,0 is centred; one step north the camera is on screen 0,-1 at once"],
+      "hard_coded": ["room size default [10, 10]", "smoothstep slide"]
+    },
+    {
+      "id": "room-clear-flag",
+      "what": "When no living creature remains inside the current room it sets the flag 'clear:<room>' (opening a level piece door with that flag) and raises 'room_clear'; without combat every room is clear.",
+      "record_keys": ["top_down.rooms"],
+      "data_files": [],
+      "functions": ["TopDown::steer"],
+      "hooks": {"step": "game.cpp:1023 top->steer", "events": "room_clear"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "untested", "side_view": "no", "top_down": "yes", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Arena::mobs.live", "Pieces::set_flag"],
+      "bot": "none (the auto-player fights by its usual combat bot)",
+      "checked_by": ["top_down_checks.cpp: top-down rooms: hall (no creatures: clear, its door opens)", "top_down_checks.cpp: top-down auto-player: fights the hall's zombie, the hall clears and its door opens"],
+      "hard_coded": ["flag name pattern 'clear:<room>'"]
+    },
+    {
+      "id": "eight-way-movement",
+      "what": "With move 'eight' the walk snaps to the nearest of eight directions at the asked speed.",
+      "record_keys": ["top_down.move"],
+      "data_files": [],
+      "functions": ["TopDown::steer"],
+      "hooks": {"step": "game.cpp:1023 top->steer (returns want to the mover)"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "untested", "side_view": "no", "top_down": "yes", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": [],
+      "bot": "none",
+      "checked_by": ["top_down_checks.cpp: top-down eight ways"],
+      "hard_coded": []
+    },
+    {
+      "id": "grid-step",
+      "what": "With move 'grid' the avatar steps cell centre to cell centre of 'grid' metres (turns and stops wait for a centre, turning back does not, walls at body height block a cell, stuck 0.5 s returns), optionally keeping the last way (maze style).",
+      "record_keys": ["top_down.move", "top_down.grid", "top_down.grid_origin", "top_down.keep", "mover.speed"],
+      "data_files": [],
+      "functions": ["TopDown::steer", "solid_at", "open", "axis"],
+      "hooks": {"step": "game.cpp:1023 top->steer (writes position and velocity)"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "untested", "side_view": "no", "top_down": "yes", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Game::player.position, Game::player.velocity (writes directly)", "Game::level.solids, Game::gen.chunks (reads solids)"],
+      "bot": "The auto-player's walk is snapped onto the grid the same way.",
+      "checked_by": ["top_down_checks.cpp: top-down grid: a tap stops on the centre; the wall cell is not entered; W ends on a centre", "top_down_checks.cpp: top-down grid: the auto-player steps the grid to the goal"],
+      "hard_coded": ["mover.speed default 4", "0.2 axis dead zone", "body height 0.1-1.7 m and 0.1 m pad in solid_at", "0.5 s stuck"]
+    },
+    {
+      "id": "twin-stick-aim",
+      "what": "Facing and aiming apart from walking: with aim 'mouse' the body faces the pointer's ground point at waist height; with aim 'keys' the arrows aim and strike while held (WASD walks); the body yaw follows the aim after the move.",
+      "record_keys": ["top_down.aim"],
+      "data_files": [],
+      "functions": ["TopDown::steer", "TopDown::ground", "TopDown::after"],
+      "hooks": {"step": "game.cpp:1023 top->steer", "after_move": "game.cpp:1073 top->after (body_yaw)", "keys": "raw arrow scancodes; main.cpp:603 pointer and buttons copied in"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "untested", "side_view": "no", "top_down": "yes", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Arena::strike", "Game::body_yaw", "main.cpp input"],
+      "bot": "Aims at the nearest living creature within 12 m (when aim is not 'move').",
+      "checked_by": ["top_down_checks.cpp: top-down mouse aim: walking north the body faces east", "top_down_checks.cpp: top-down arrow aim: LEFT faces west and hits the boar without walking"],
+      "hard_coded": ["waist plane +1.1 m", "bot aim 12 m"]
+    },
+    {
+      "id": "click-to-move",
+      "what": "With click 'left' or 'right' that mouse button sets a ground spot the avatar walks to (round walls with Nav when the record has nav), stopping there, on a key press or 0.5 s stuck against a wall.",
+      "record_keys": ["top_down.click", "nav"],
+      "data_files": [],
+      "functions": ["TopDown::steer", "TopDown::ground"],
+      "hooks": {"step": "game.cpp:1023 top->steer", "keys": "mouse buttons from main.cpp:603", "plan": "TopDown::note 'clicked a spot n m away'"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "untested", "side_view": "no", "top_down": "yes", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Mobs::nav (Nav::follow)", "Game::player.on_wall, velocity"],
+      "bot": "Clicks a spot 3 m along its way twice a second.",
+      "checked_by": ["top_down_checks.cpp: top-down click-to-move: a right click walks to (2, -2); a key cancels the walk", "top_down_checks.cpp: top-down auto-player ... clicks its way to the vault's goal", "join_checks.cpp:424 sets walk_to"],
+      "hard_coded": ["0.3 m arrive", "0.5 s stuck", "bot 3 m / 0.5 s", "NavBody 0.3 x 1.7"]
+    }
+  ],
+  "overlaps": [
+    {"with": "engine/game/cursor.cpp", "what": "Click-to-move twice: top_down's click walk vs cursor.cpp's click-to-move; resolved only by refusing top_down when the record has 'cursor'."},
+    {"with": "engine/game/cams.cpp, orbit.cpp, side.cpp", "what": "Four cameras fight over the view: top_down nulls orbit and sets fp false; cams refuses when g.top; top_down refuses when g.side; main.cpp camera() and four fov expressions special-case g.top."},
+    {"with": "engine/game/tactics.cpp", "what": "Grid movement twice (top_down grid-step on the 3D level vs the battle grid's cell moves)."},
+    {"with": "engine/game/scroll.cpp", "what": "Both steer the body in the same step chain (top->steer then scroll->steer) and top_down's camera reads Scroll::view."},
+    {"with": "engine/game/seats.cpp", "what": "Seats copies and swaps g.top per seat and calls top->steer/after itself for other seats (a second call site of the same steer)."}
+  ],
+  "coupling": [
+    "Refuses itself when box, side view or 'cursor' are present; cams.cpp refuses itself when top is on.",
+    "Reads rec 'mover'.speed for grid steps.",
+    "Room clear uses Pieces::set_flag and arena mobs; strike uses Arena::strike.",
+    "Its camera reads Scroll::view (assumes the scroll base's view point).",
+    "main.cpp writes pointer, buttons, w, h into TopDown each frame.",
+    "seats.cpp clones and swaps the TopDown per seat."
+  ],
+  "notes": "steer runs on the fixed step after most other steers (game.cpp 1023) and is skipped while dead or unable to act; after() runs after the move. Grid stepping writes player.position directly (snaps to centres), so anything that moves the body earlier in the step is overridden. State (room, seen, cleared, walk_to, stepping) is not saved; a rebuild re-raises 'room' and re-checks clears (Pieces flags persist through Pieces' own save)."
+}

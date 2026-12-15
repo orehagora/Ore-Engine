@@ -1,0 +1,241 @@
+{
+ "key": "the_legend_of_zelda_breath_of_the_wild",
+ "title": "Minimum playable area: first plateau with tutorial shrines, four rune gains, glider edge (one seamless map)",
+ "archetype": "open_world_strip",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "START CAVE",
+   "rect": [
+    0,
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "PLATEAU",
+   "rect": [
+    8,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SHRINE 1",
+   "rect": [
+    24,
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SHRINE 2",
+   "rect": [
+    32,
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SHRINE 3",
+   "rect": [
+    40,
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SHRINE 4",
+   "rect": [
+    40,
+    12,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TOWER AND GLIDER EDGE",
+   "rect": [
+    28,
+    12,
+    12,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    8,
+    6
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    24,
+    6
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    32,
+    6
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    40,
+    6
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    41,
+    12
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    40,
+    18
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    4,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    16,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 3
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    15,
+    5
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    28,
+    6
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    36,
+    6
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    44,
+    6
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    44,
+    18
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    34,
+    18
+   ],
+   "label": "LANDMARK"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    35,
+    19
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ]
+}

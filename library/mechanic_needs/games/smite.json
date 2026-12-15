@@ -1,0 +1,2097 @@
+{
+ "key": "smite",
+ "world": "tactical arena",
+ "camera": [
+  "third person follow"
+ ],
+ "unit": "match",
+ "atoms": [
+  {
+   "id": "over-the-shoulder",
+   "group": "camera",
+   "what": "Third person behind the character; the mouse turns the view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "avatar off to one side",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "over-the-shoulder",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "Moving the mouse or right stick turns the view.",
+   "input": "mouse or right stick",
+   "numbers": {},
+   "feedback": "view turns",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A fixed centre reticle is the aim point for attacks and abilities.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crosshair",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "crosshair",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "WASD movement relative to the camera; no click-to-move.",
+   "input": "move stick or keys",
+   "numbers": {},
+   "feedback": "walk and run animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "jumping",
+   "group": "movement",
+   "what": "The avatar leaps upward from the ground and falls back under gravity.",
+   "input": "press jump",
+   "numbers": {},
+   "feedback": "jump animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "basic-attack-aimed",
+   "group": "combat-ranged",
+   "what": "Melee kinds swing a three-hit chain; ranged kinds fire a bolt; both aim at the reticle.",
+   "input": "press attack",
+   "numbers": {},
+   "feedback": "swing or bolt toward the crosshair",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "combos",
+   "group": "combat-melee",
+   "what": "Melee basic attacks repeat a three-hit chain.",
+   "input": "press attack in rhythm",
+   "numbers": {
+    "hits": "3"
+   },
+   "feedback": "chain of moves",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "combos",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "special-abilities",
+   "group": "abilities",
+   "what": "Three basic abilities and an ultimate on four keys.",
+   "input": "press an ability key",
+   "numbers": {
+    "count": "4"
+   },
+   "feedback": "ability icon flashes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "special-abilities",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-cooldown",
+   "group": "abilities",
+   "what": "After use an ability cannot be used again until its cooldown ends.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icon greys and counts down",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mana-resource",
+   "group": "abilities",
+   "what": "Abilities cost mana from a bar that refills slowly.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mana bar",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-ultimate",
+   "group": "abilities",
+   "what": "One strongest ability with a long cooldown, unlocked at a set level.",
+   "input": "",
+   "numbers": {
+    "unlock_level": "5 (memory)"
+   },
+   "feedback": "big icon",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-rank-up-on-level",
+   "group": "progression",
+   "what": "Each level gives a point to raise one ability's rank, making it stronger.",
+   "input": "spend a point on level-up",
+   "numbers": {
+    "max_rank": "5 (memory)"
+   },
+   "feedback": "rank pips",
+   "needs": [
+    "xp-levels",
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "passive-trait",
+   "group": "abilities",
+   "what": "Each character has one passive.",
+   "input": "",
+   "numbers": {},
+   "feedback": "passive icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-ground-target",
+   "group": "abilities",
+   "what": "Ground spells show a placement ring up to a maximum range.",
+   "input": "aim then release",
+   "numbers": {},
+   "feedback": "ring on the ground",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-bolt-first-hit",
+   "group": "abilities",
+   "what": "An ability fires a bolt that stops on the first enemy hit.",
+   "input": "aim and cast",
+   "numbers": {},
+   "feedback": "bolt flies",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-cone",
+   "group": "abilities",
+   "what": "An ability hits everything in a cone in front.",
+   "input": "aim and cast",
+   "numbers": {},
+   "feedback": "cone effect",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-dash-along-view",
+   "group": "abilities",
+   "what": "An ability dashes the user a distance along its facing, often hitting on the way.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "dash trail",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-leap-to-point",
+   "group": "abilities",
+   "what": "An ability leaps the user to a ground point and hits on landing.",
+   "input": "aim and cast",
+   "numbers": {},
+   "feedback": "leap arc, landing ring",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-lock-target",
+   "group": "abilities",
+   "what": "An ability that goes onto the unit under the crosshair and cannot miss.",
+   "input": "aim at a unit and cast",
+   "numbers": {},
+   "feedback": "marker on the unit",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-self-burst",
+   "group": "abilities",
+   "what": "An ability that hits all around the user.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "ring around the user",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-delayed-zone",
+   "group": "abilities",
+   "what": "A ground zone that goes off after a short delay and may burn for a few seconds.",
+   "input": "cast",
+   "numbers": {
+    "delay": "0.5 to 1 s"
+   },
+   "feedback": "zone appears then bursts",
+   "needs": [
+    "ability-ground-target"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-ally-shield",
+   "group": "abilities",
+   "what": "An ability gives an ally a shield that absorbs damage for a time.",
+   "input": "cast on an ally",
+   "numbers": {},
+   "feedback": "shield bubble",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-heal-ally",
+   "group": "abilities",
+   "what": "An ability heals allies directly or in a zone.",
+   "input": "cast on an ally or zone",
+   "numbers": {},
+   "feedback": "green numbers",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-pull-push",
+   "group": "abilities",
+   "what": "An ability drags an enemy toward the user or throws it back.",
+   "input": "cast",
+   "numbers": {
+    "push": "5 m"
+   },
+   "feedback": "target slides",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-global-range",
+   "group": "abilities",
+   "what": "An ultimate that reaches across the whole map or a very long line, with a long cooldown.",
+   "input": "cast",
+   "numbers": {
+    "cooldown": "100 s or more"
+   },
+   "feedback": "map-wide effect",
+   "needs": [
+    "ability-ultimate"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-aura",
+   "group": "abilities",
+   "what": "A passive zone around the user slows enemies or boosts allies inside it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ring under the user",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-transform-temporary",
+   "group": "abilities",
+   "what": "For a few seconds the user takes a stronger form with harder basic hits.",
+   "input": "cast",
+   "numbers": {
+    "duration": "8 s"
+   },
+   "feedback": "user grows",
+   "needs": [
+    "ability-ultimate"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "stance-switch",
+   "group": "abilities",
+   "what": "The character switches between two forms, each with its own ability set.",
+   "input": "press switch",
+   "numbers": {},
+   "feedback": "form changes",
+   "needs": [
+    "special-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "summons",
+   "group": "abilities",
+   "what": "The user calls small allies or turrets that fight for a time.",
+   "input": "cast",
+   "numbers": {
+    "count": "up to 3",
+    "life": "6 to 10 s"
+   },
+   "feedback": "allies appear",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "summons",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "invisibility-cloak",
+   "group": "stealth",
+   "what": "An assassin kind goes invisible; its first hit from behind adds damage.",
+   "input": "use the power while unseen",
+   "numbers": {
+    "duration": "3 to 5 s"
+   },
+   "feedback": "avatar fades",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "blink-teleport",
+   "group": "abilities",
+   "what": "A short instant teleport along the facing.",
+   "input": "cast",
+   "numbers": {
+    "range": "6 to 10 m",
+    "cooldown": "12 to 20 s"
+   },
+   "feedback": "flash at both ends",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "self-revive-once",
+   "group": "health",
+   "what": "One death is undone and the user stands back up, then a long wait before it can happen again.",
+   "input": "",
+   "numbers": {
+    "cooldown": "300 s"
+   },
+   "feedback": "rise again",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "execute-low-health-bonus",
+   "group": "damage",
+   "what": "Some attacks do extra damage to targets low on health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "lifesteal",
+   "group": "health",
+   "what": "A share of damage dealt heals the attacker.",
+   "input": "",
+   "numbers": {},
+   "feedback": "green flecks",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "status-stun",
+   "group": "status",
+   "what": "A stunned target cannot act for a short time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stars or dazed pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "status-slow",
+   "group": "status",
+   "what": "A slowed target moves and acts slower for a time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blue tint",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "status-root",
+   "group": "status",
+   "what": "A rooted target cannot move but can still attack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "roots at the feet",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "status-knock-up",
+   "group": "status",
+   "what": "A target is thrown into the air and cannot act until it lands.",
+   "input": "",
+   "numbers": {},
+   "feedback": "target flies up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "status-silence",
+   "group": "status",
+   "what": "A silenced target cannot use abilities.",
+   "input": "",
+   "numbers": {},
+   "feedback": "silence icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "status-fear",
+   "group": "status",
+   "what": "A feared target runs away out of control.",
+   "input": "",
+   "numbers": {},
+   "feedback": "target runs away",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "knockback",
+   "group": "combat-melee",
+   "what": "Hits push the target away from the attacker.",
+   "input": "",
+   "numbers": {},
+   "feedback": "target flies back",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "knockback",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "status-effects",
+   "group": "status",
+   "what": "Disarm and taunt-like pulls also exist.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icons over the target",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "The avatar has health that drops when hurt; at zero it dies.",
+   "input": "",
+   "numbers": {
+    "level1": "400 to 700",
+    "level20": "about 3000 (memory)"
+   },
+   "feedback": "health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stats",
+   "group": "progression",
+   "what": "Health, mana, physical and magical power, protections, attack speed, move speed, crit, cooldown cut, penetration, lifesteal.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stat sheet",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stats",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "protection-damage-reduction",
+   "group": "damage",
+   "what": "Protection reduces incoming damage by value divided by value plus 100.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "armour-penetration",
+   "group": "damage",
+   "what": "Penetration ignores part of the target's protection.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "protection-damage-reduction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "attack-speed-stat",
+   "group": "combat-melee",
+   "what": "A stat sets how fast basic attacks repeat.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cooldown-reduction-stat",
+   "group": "abilities",
+   "what": "A stat shortens every ability cooldown by a share.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shorter timers",
+   "needs": [
+    "ability-cooldown",
+    "stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "critical-hits",
+   "group": "damage",
+   "what": "Some hits do extra damage by chance or by position.",
+   "input": "",
+   "numbers": {},
+   "feedback": "big number, special sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "critical-hits",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "damage-types",
+   "group": "damage",
+   "what": "Physical and magical damage, each with its own protection.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured numbers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "damage-types",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "damage-numbers",
+   "group": "ui-hud",
+   "what": "The amount of each hit floats up from the target.",
+   "input": "",
+   "numbers": {},
+   "feedback": "numbers pop off targets",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "damage-numbers",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "xp-levels",
+   "group": "progression",
+   "what": "Experience earned raises the level, which raises stats.",
+   "input": "defeat enemies or finish tasks",
+   "numbers": {
+    "cap": "20"
+   },
+   "feedback": "xp bar, level-up sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-cap-in-match",
+   "group": "progression",
+   "what": "Levels rise during one match to a cap and reset next match.",
+   "input": "",
+   "numbers": {
+    "cap": "20"
+   },
+   "feedback": "level number",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "xp-shared-nearby",
+   "group": "progression",
+   "what": "Experience from a kill is split among nearby teammates.",
+   "input": "be near when a unit dies",
+   "numbers": {},
+   "feedback": "xp bar",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency",
+   "group": "economy",
+   "what": "Gold earned in the match.",
+   "input": "",
+   "numbers": {
+    "start_gold": "500 (memory)"
+   },
+   "feedback": "money counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gold-passive-trickle",
+   "group": "economy",
+   "what": "Gold rises slowly by itself over the match.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gold rises",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "last-hit-gold",
+   "group": "economy",
+   "what": "The unit that lands the killing blow on a lane minion gets its gold.",
+   "input": "land the killing blow",
+   "numbers": {},
+   "feedback": "gold popup",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kill-gold-bounty-assist",
+   "group": "economy",
+   "what": "Kill gold, assist share, a first-kill bonus and streak bonuses.",
+   "input": "defeat or help defeat a player",
+   "numbers": {},
+   "feedback": "gold popup",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shops",
+   "group": "economy",
+   "what": "Goods are bought with currency at shops.",
+   "input": "talk to a seller or open a shop",
+   "numbers": {},
+   "feedback": "shop screen",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-at-base-only",
+   "group": "economy",
+   "what": "The shop can be used only in the team's base.",
+   "input": "stand in the base",
+   "numbers": {},
+   "feedback": "shop opens",
+   "needs": [
+    "shops"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "equipment",
+   "group": "inventory",
+   "what": "Six item slots.",
+   "input": "equip from menu",
+   "numbers": {
+    "slots": "6"
+   },
+   "feedback": "look and stats change",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "equipment",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "item-build-components",
+   "group": "economy",
+   "what": "Items are built from cheaper parts bought one by one.",
+   "input": "buy parts then the full item",
+   "numbers": {},
+   "feedback": "item tree",
+   "needs": [
+    "shops",
+    "equipment"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "active-item-relic",
+   "group": "inventory",
+   "what": "A carried item with an active effect on its own key and cooldown.",
+   "input": "press its key",
+   "numbers": {
+    "relics": "2"
+   },
+   "feedback": "relic icon",
+   "needs": [
+    "equipment"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "consumable-potion-buy",
+   "group": "inventory",
+   "what": "Cheap single-use potions bought at the shop restore health or mana.",
+   "input": "buy and use",
+   "numbers": {},
+   "feedback": "count on the bar",
+   "needs": [
+    "shops"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "upgrades",
+   "group": "progression",
+   "what": "Items build up into stronger versions.",
+   "input": "spend at a menu or station",
+   "numbers": {},
+   "feedback": "stat rises",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "upgrades",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "base-fountain-heal-kill",
+   "group": "world",
+   "what": "The base zone heals and refills fast and kills enemies that enter.",
+   "input": "stand in the base",
+   "numbers": {},
+   "feedback": "fast refill",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "respawn-timer",
+   "group": "match-rules",
+   "what": "The respawn wait grows with level and match time.",
+   "input": "die",
+   "numbers": {},
+   "feedback": "countdown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pre-match-countdown",
+   "group": "match-rules",
+   "what": "The match opens with a countdown before the first waves move.",
+   "input": "",
+   "numbers": {
+    "time": "90 s"
+   },
+   "feedback": "countdown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lanes",
+   "group": "world",
+   "what": "A short, a long and a middle lane joined by a jungle; mirror map.",
+   "input": "",
+   "numbers": {
+    "lanes": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "lanes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lane-minion-waves",
+   "group": "enemies",
+   "what": "Melee and ranged minions spawn every 30 s per lane at the lane guardian.",
+   "input": "",
+   "numbers": {
+    "interval": "30 s"
+   },
+   "feedback": "waves march",
+   "needs": [
+    "lanes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "minion-heavy-cadence",
+   "group": "enemies",
+   "what": "One every third wave early, one per wave after 10 min, two after 20 min.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "lane-minion-waves"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "minion-buff-after-structure-loss",
+   "group": "enemies",
+   "what": "When a team loses a lane guardian, the other team's waves in that lane grow stronger.",
+   "input": "destroy a lane guardian",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "lane-minion-waves"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lane-tower",
+   "group": "enemies",
+   "what": "Defence towers along each lane shoot enemies in range.",
+   "input": "",
+   "numbers": {
+    "per_lane_per_team": "2",
+    "total": "12"
+   },
+   "feedback": "tower beam",
+   "needs": [
+    "lanes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tower-target-priority",
+   "group": "enemies",
+   "what": "A tower hits minions first, but switches to a player who attacks an enemy player in its range.",
+   "input": "attack an enemy player under a tower",
+   "numbers": {},
+   "feedback": "tower switches target",
+   "needs": [
+    "lane-tower"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tower-order-gating",
+   "group": "match-rules",
+   "what": "Structures in a lane must fall in order; the next cannot be hurt until the one before is down.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "lane-tower"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "structure-basic-attack-only",
+   "group": "match-rules",
+   "what": "Only plain attacks hurt structures; abilities do not.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "lane-tower"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lane-guardian-regen",
+   "group": "enemies",
+   "what": "A guardian at the base entrance of each lane attacks and regains health; it may come back later.",
+   "input": "",
+   "numbers": {
+    "per_team": "3",
+    "return": "4 min (one source)"
+   },
+   "feedback": "",
+   "needs": [
+    "lanes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "base-core-destroy-to-win",
+   "group": "match-rules",
+   "what": "The core can be hit only once a lane's towers and guardian are down; destroying it wins.",
+   "input": "destroy the enemy core",
+   "numbers": {},
+   "feedback": "victory screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "core-weakens-per-guardian-lost",
+   "group": "match-rules",
+   "what": "Each lost lane guardian weakens the team's core.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "base-core-destroy-to-win"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fog-of-war",
+   "group": "world",
+   "what": "Areas without a friendly unit or ward in sight are hidden.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dark map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "fog-of-war",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ward-place-vision",
+   "group": "world",
+   "what": "A placed ward gives sight of the area around it for a time.",
+   "input": "place a ward",
+   "numbers": {},
+   "feedback": "ward icon on the map",
+   "needs": [
+    "fog-of-war"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bush-hide",
+   "group": "stealth",
+   "what": "Units inside a bush are hidden from enemies outside it.",
+   "input": "step into a bush",
+   "numbers": {
+    "patches": "about 20"
+   },
+   "feedback": "half-faded look",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "recall-to-base",
+   "group": "world",
+   "what": "A long channel returns the user to base; a hit cancels it.",
+   "input": "channel recall",
+   "numbers": {},
+   "feedback": "channel bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "jungle-camp-buff",
+   "group": "world",
+   "what": "Damage, speed and mana-regeneration buff camps.",
+   "input": "defeat a camp's boss",
+   "numbers": {
+    "buff_duration": "2 min",
+    "big_camp": "4 min"
+   },
+   "feedback": "buff icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camp-leash-reset",
+   "group": "enemies",
+   "what": "A neutral camp chases a short way, then returns and heals.",
+   "input": "pull a camp too far",
+   "numbers": {},
+   "feedback": "camp walks home and heals",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "camp-respawn-timer",
+   "group": "enemies",
+   "what": "A cleared neutral camp comes back after a set time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "gold-camp",
+   "group": "enemies",
+   "what": "Small flyer camps give extra gold; two near mid spawn most often.",
+   "input": "defeat the camp",
+   "numbers": {},
+   "feedback": "gold popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "neutral-objective-team-reward",
+   "group": "match-rules",
+   "what": "An early monster gives gold and XP to the team; a late one gives a damage and regeneration buff, an enhanced one later.",
+   "input": "defeat a big neutral monster",
+   "numbers": {
+    "respawn": "5 min"
+   },
+   "feedback": "team reward",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "team-match",
+   "group": "match-rules",
+   "what": "Players are split into teams that score against each other.",
+   "input": "",
+   "numbers": {
+    "teams": "2",
+    "size": "5"
+   },
+   "feedback": "team colours",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "team-match",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-opponents",
+   "group": "match-rules",
+   "what": "Our rule: the nine other players are bots.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-select",
+   "group": "ui-menus",
+   "what": "The player picks a character or class before play.",
+   "input": "pick a character",
+   "numbers": {},
+   "feedback": "roster screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "character-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-class-roles",
+   "group": "match-rules",
+   "what": "Five classes: assassin, guardian, hunter, mage, warrior; roles solo, mid, jungle, support, carry.",
+   "input": "",
+   "numbers": {
+    "classes": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "character-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pick-ban-draft",
+   "group": "ui-menus",
+   "what": "Before the match teams ban some characters and pick in turns.",
+   "input": "pick and ban in turns",
+   "numbers": {},
+   "feedback": "draft screen",
+   "needs": [
+    "character-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-role-lane-assign",
+   "group": "allies",
+   "what": "Each bot takes a role and its lane or area at match start.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-retreat-low-health",
+   "group": "allies",
+   "what": "A bot goes back to heal when its health drops below a share.",
+   "input": "",
+   "numbers": {
+    "threshold": "30%"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-team-group-push",
+   "group": "allies",
+   "what": "Bots group up at set times to push a lane or take an objective, and pull back when outnumbered.",
+   "input": "",
+   "numbers": {
+    "group_at": "about 10 min"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-item-build-order",
+   "group": "allies",
+   "what": "Each bot buys a fixed list of items in order when it has gold.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents",
+    "shops"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-skill-tiers",
+   "group": "allies",
+   "what": "Bot skill tiers set reaction delay, aim error and dodge chance.",
+   "input": "pick bot level",
+   "numbers": {
+    "reaction": "0.2 to 0.8 s",
+    "aim_miss": "10 to 45%",
+    "dodge": "10 to 60%",
+    "tiers": "4"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-jungle-route",
+   "group": "allies",
+   "what": "A jungle bot clears neutral camps on a fixed route and helps pushed lanes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-support-escort",
+   "group": "allies",
+   "what": "A support bot stays near its carry, shields and heals it, and starts fights with control.",
+   "input": "",
+   "numbers": {
+    "stay_within": "8 m",
+    "heal_below": "50%"
+   },
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar",
+   "group": "ui-hud",
+   "what": "Health is shown as a bar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mana-bar",
+   "group": "ui-hud",
+   "what": "Mana is shown as a bar under health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blue bar",
+   "needs": [
+    "mana-resource"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-cooldown-icons",
+   "group": "ui-hud",
+   "what": "The ability bar shows each ability and its remaining cooldown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icons with timers",
+   "needs": [
+    "ability-cooldown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-hud",
+   "group": "ui-hud",
+   "what": "The money total is shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money number",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "minimap",
+   "group": "ui-hud",
+   "what": "A small map in a corner shows the area around.",
+   "input": "",
+   "numbers": {},
+   "feedback": "small map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "minimap",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ping-markers",
+   "group": "ui-hud",
+   "what": "Quick calls and map pings tell teammates where to go or what is seen.",
+   "input": "press ping",
+   "numbers": {},
+   "feedback": "marker and call",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ping-markers",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "timer-hud",
+   "group": "ui-hud",
+   "what": "A clock or countdown is shown on screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clock on screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scoreboard",
+   "group": "ui-hud",
+   "what": "A table of players and their scores.",
+   "input": "hold scoreboard",
+   "numbers": {},
+   "feedback": "table",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "match-stats-kda",
+   "group": "ui-hud",
+   "what": "Each player's kills, deaths and assists are counted and shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "kills, deaths, assists",
+   "needs": [
+    "scoreboard"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "kill-feed",
+   "group": "ui-hud",
+   "what": "A corner list shows who defeated whom.",
+   "input": "",
+   "numbers": {},
+   "feedback": "list of kills",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "killstreaks",
+   "group": "scoring",
+   "what": "Several kills without dying raise a streak with a call and extra bounty.",
+   "input": "defeat several without dying",
+   "numbers": {},
+   "feedback": "streak call",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "killstreaks",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "announcer-voice",
+   "group": "audio-feedback",
+   "what": "Calls for first blood, streaks and objective kills.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spoken line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "surrender-vote",
+   "group": "match-rules",
+   "what": "After a set time a team may vote to give up.",
+   "input": "start a vote",
+   "numbers": {},
+   "feedback": "vote panel",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mode-select",
+   "group": "ui-menus",
+   "what": "Other modes: two-lane, 3v3 one-lane, 5v5 one-lane random picks, a no-tower point arena.",
+   "input": "pick a mode",
+   "numbers": {},
+   "feedback": "mode list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "results-screen",
+   "group": "ui-menus",
+   "what": "A screen after a level or match shows the result and stats.",
+   "input": "finish a level or match",
+   "numbers": {},
+   "feedback": "result tally",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen with start and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sound, controls, display.",
+   "input": "open options",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound set the mood per area.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "over-the-shoulder",
+  "mouse-look",
+  "crosshair",
+  "walking",
+  "jumping",
+  "basic-attack-aimed",
+  "combos",
+  "special-abilities",
+  "ability-cooldown",
+  "mana-resource",
+  "ability-ultimate",
+  "ability-rank-up-on-level",
+  "passive-trait",
+  "ability-ground-target",
+  "ability-bolt-first-hit",
+  "ability-cone",
+  "ability-dash-along-view",
+  "ability-leap-to-point",
+  "ability-lock-target",
+  "ability-self-burst",
+  "ability-delayed-zone",
+  "ability-ally-shield",
+  "ability-heal-ally",
+  "ability-pull-push",
+  "ability-global-range",
+  "ability-aura",
+  "ability-transform-temporary",
+  "stance-switch",
+  "summons",
+  "invisibility-cloak",
+  "blink-teleport",
+  "self-revive-once",
+  "execute-low-health-bonus",
+  "lifesteal",
+  "status-stun",
+  "status-slow",
+  "status-root",
+  "status-knock-up",
+  "status-silence",
+  "status-fear",
+  "knockback",
+  "status-effects",
+  "hit-points",
+  "stats",
+  "protection-damage-reduction",
+  "armour-penetration",
+  "attack-speed-stat",
+  "cooldown-reduction-stat",
+  "critical-hits",
+  "damage-types",
+  "damage-numbers",
+  "xp-levels",
+  "level-cap-in-match",
+  "xp-shared-nearby",
+  "currency",
+  "gold-passive-trickle",
+  "last-hit-gold",
+  "kill-gold-bounty-assist",
+  "shops",
+  "shop-at-base-only",
+  "equipment",
+  "item-build-components",
+  "active-item-relic",
+  "consumable-potion-buy",
+  "upgrades",
+  "base-fountain-heal-kill",
+  "respawn-timer",
+  "pre-match-countdown",
+  "lanes",
+  "lane-minion-waves",
+  "minion-heavy-cadence",
+  "minion-buff-after-structure-loss",
+  "lane-tower",
+  "tower-target-priority",
+  "tower-order-gating",
+  "structure-basic-attack-only",
+  "lane-guardian-regen",
+  "base-core-destroy-to-win",
+  "core-weakens-per-guardian-lost",
+  "fog-of-war",
+  "ward-place-vision",
+  "bush-hide",
+  "recall-to-base",
+  "jungle-camp-buff",
+  "camp-leash-reset",
+  "camp-respawn-timer",
+  "gold-camp",
+  "neutral-objective-team-reward",
+  "team-match",
+  "bot-opponents",
+  "character-select",
+  "character-class-roles",
+  "pick-ban-draft",
+  "bot-role-lane-assign",
+  "bot-retreat-low-health",
+  "bot-team-group-push",
+  "bot-item-build-order",
+  "bot-skill-tiers",
+  "bot-jungle-route",
+  "bot-support-escort",
+  "health-bar",
+  "mana-bar",
+  "ability-cooldown-icons",
+  "currency-hud",
+  "minimap",
+  "ping-markers",
+  "timer-hud",
+  "scoreboard",
+  "match-stats-kda",
+  "kill-feed",
+  "killstreaks",
+  "announcer-voice",
+  "surrender-vote",
+  "mode-select",
+  "results-screen",
+  "title-menu",
+  "settings-menu",
+  "music-ambience"
+ ],
+ "not_sure": [
+  "Brute minion cadence and big-objective spawn times conflict between sources",
+  "Health, protection, tower and core numbers are all from memory",
+  "Item slot count, starting gold, recall time and death timer values",
+  "Does a lost lane guardian really return after 4 minutes?"
+ ]
+}

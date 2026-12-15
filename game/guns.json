@@ -1,0 +1,22 @@
+{
+	"_about": "Weapon kinds for the base guns_hitscan_projectile (engine/game/guns.h has every field and its default). Nothing here starts on its own: a record's \"guns\" turns the weapons on; its \"kinds\" add or replace some. Our own plain names and numbers.",
+	"zones": [["head", 0.82, 4], ["body", 0.45, 1], ["limb", 0, 0.75]],
+	"carry": ["sidearm", "repeater", "frag"],
+	"ammo": {"light": 60, "heavy": 90, "frags": 3},
+	"kinds": {
+		"sidearm": {"name": "SIDEARM", "mode": "semi", "ammo": "light", "dmg": 4, "rpm": 300, "mag": 12, "reload": 1.2, "spread": 0.6, "bloom": 0.6, "bloom_max": 3, "recover": 8, "move_add": 1.5, "air_add": 6, "first_mul": 0.5, "near": 15, "range": 60, "far_mul": 0.5, "kick": 1.2, "colour": "#3a3e44"},
+		"repeater": {"name": "REPEATER", "mode": "auto", "ammo": "heavy", "dmg": 3, "rpm": 600, "mag": 30, "reload": 2.0, "spread": 1.0, "bloom": 0.5, "bloom_max": 5, "recover": 7, "move_add": 3, "air_add": 10, "first_mul": 0.25, "near": 20, "range": 80, "far_mul": 0.6, "kick": 0.7, "kick_yaw": 0.3, "pierce": 2, "colour": "#2a3a2e"},
+		"scatter": {"name": "SCATTER", "mode": "semi", "ammo": "shells", "dmg": 1.5, "pellets": 8, "rpm": 70, "mag": 6, "reload": 2.4, "spread": 6, "move_add": 1, "air_add": 3, "near": 6, "range": 30, "far_mul": 0.2, "kick": 3, "colour": "#5a3a28"},
+		"burst_rifle": {"name": "BURST RIFLE", "mode": "burst", "burst": 3, "ammo": "heavy", "dmg": 3.5, "rpm": 900, "mag": 24, "reload": 1.8, "spread": 0.5, "bloom": 0.4, "bloom_max": 3, "recover": 9, "move_add": 2, "air_add": 8, "first_mul": 0.5, "near": 25, "range": 90, "far_mul": 0.6, "kick": 0.6, "colour": "#30303a"},
+		"crossbow": {"name": "CROSSBOW", "mode": "semi", "ammo": "bolts", "dmg": 9, "rpm": 60, "mag": 1, "reload": 2.1, "speed": 38, "gravity": 7, "range": 65, "spread": 0.15, "size": 0.08, "colour": "#665137"},
+		"rocket_tube": {"name": "ROCKET TUBE", "mode": "semi", "ammo": "rockets", "dmg": 6, "rpm": 60, "mag": 1, "reload": 1.6, "spread": 0.3, "speed": 22, "gravity": 0, "blast": 3.5, "blast_dmg": 18, "range": 80, "kick": 4, "size": 0.18, "colour": "#4a5a30"},
+		"lobber": {"name": "LOBBER", "mode": "semi", "ammo": "frags", "dmg": 2, "rpm": 90, "mag": 4, "reload": 2.2, "spread": 0.5, "speed": 16, "gravity": 10, "bounce": 0.3, "fuse": 2.0, "blast": 3, "blast_dmg": 14, "range": 60, "kick": 2, "colour": "#3a4a3a"},
+		"frag": {"name": "FRAG", "thrown": true, "ammo": "frags", "dmg": 1, "rpm": 50, "spread": 0, "speed": 13, "gravity": 10, "bounce": 0.25, "fuse": 2.2, "blast": 3.5, "blast_dmg": 16, "range": 40, "draw": 0.2, "size": 0.14, "colour": "#3e5a2e"}
+	},
+	"ammo_called": {"light": "LIGHT ROUNDS", "heavy": "HEAVY ROUNDS", "shells": "SHELLS", "bolts": "BOLTS", "rockets": "ROCKETS", "frags": "FRAGS"},
+	"shapes": {
+		"gun": ["........", "........", "aaaaaaah", "aaaaaaa.", "aa.h....", "aa......", "a.......", "........"],
+		"rounds": ["........", ".h..h...", ".a..a..h", ".a..a..a", ".a..a..a", ".aa.aa.a", "........", "........"],
+		"charge": ["...hh...", "..h.....", ".aaaa...", "aaaaaa..", "aaaaaa..", "aaaaaa..", ".aaaa...", "........"]
+	}
+}

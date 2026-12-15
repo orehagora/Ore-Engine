@@ -1,0 +1,532 @@
+"""The written form and art direction precede each authored Ore layout."""
+
+from dataclasses import dataclass, field
+
+
+@dataclass
+class Draft:
+    reference: str
+    name: str
+    shape: str
+    style: str
+    substrate: str
+    palette: tuple
+    floor: str
+    wall_height: float
+    rooms: dict
+    routes: list
+    gates: list
+    cover: list
+    marks: list
+    door: tuple = ()
+    decks: list = field(default_factory=list)
+    footprints: dict = field(default_factory=dict)
+
+
+# Room specs give centre X/Z, half-width, half-depth and corner cuts in NW/NE/SE/SW order.
+# Route nodes are room keys or X/Z bend points. Gate specs give route, segment, fraction and side.
+# Obstacles give name, X/Z, width, depth, height, yaw and an existing Ore asset ID.
+DRAFTS = [
+    Draft("Bind", "Cinder Exchange",
+          "A wide, east-facing tuning fork. Its upper prong is a hooked cul-de-sac around the A hearth, its lower prong runs much farther toward B, and a diagonal crosscut joins the prongs well before the sites.",
+          "A soot-fired exchange. Dark red boiler brick frames amber clay floors, a copper furnace at A and rusted pressure vessels at B.",
+          "brick", ("#cc8562", "#744232", "#e7a573"), "cobblestone", 5.8, {
+        "T": ((17, 55), 9, 10, 3), "W": ((46, 26), 7, 5, 2),
+        "E": ((60, 77), 8, 6, 3), "A": ((82, 23), 12, 12, (3, 8, 4, 3)),
+        "B": ((119, 76), 13, 9, (6, 2, 4, 2)), "D": ((120, 39), 10, 7, 3),
+    }, [
+        ("Hearth approach", 7, ["T", (34, 53), "W", "A"]),
+        ("Ash gallery", 6, ["W", (50, 13), (68, 11), "A"]),
+        ("Boiler road", 8, ["T", (30, 84), "E", "B"]),
+        ("Pressure bypass", 6, ["E", (73, 93), (107, 91), "B"]),
+        ("Slag crossover", 6, ["W", (54, 47), "E"]),
+        ("Dispatch rear", 7, ["A", (104, 22), "D", (135, 57), "B"]),
+    ], [(0, 1, .48, "ATT"), (2, 1, .52, "ATT"), (0, 2, .52, "DEF"),
+        (1, 1, .64, "DEF"), (2, 2, .65, "DEF"), (3, 1, .64, "DEF")],
+    [("Copper hearth", (75, 23), 3.4, 8, 2.7, 9, "furnace_stone"),
+     ("Pressure vessels", (112, 76), 3.3, 7, 2.5, -14, "barrel_rack")], [
+        ((54, 47), "Bind’s teleporter pivot becomes a two-way slag crossover with no plant-room exit."),
+        ((57, 12), "A’s upper hook gives it a second, earlier turn without approaching through B."),
+        ((101, 91), "The long lower prong ends at B and can be pressured from either Boiler Road or the outer bypass."),
+    ]),
+    Draft("Split", "Elevator Works",
+          "A tall, narrow diagonal ladder. Two sites sit on staggered rungs, with a compact lift core between them. Slender parallel railed routes form the uprights and the rope gantry rises off the core at grade.",
+          "A service tower built out of blue steel, graphite flooring and yellow machinery. Repeating metal bays frame a tall gantry, a vertical tool cage and a hoist drum.",
+          "metal_plate", ("#6c99a9", "#365566", "#e8b965"), "asphalt", 7.2, {
+        "T": ((32, 119), 11, 8, 3), "D": ((45, 14), 10, 7, 3),
+        "A": ((25, 52), 10, 10, (2, 5, 4, 2)), "B": ((65, 72), 10, 13, (5, 3, 2, 4)),
+        "M": ((46, 88), 8, 8, 2),
+    }, [
+        ("West shaft", 6, ["T", (15, 104), (12, 73), "A"]),
+        ("East shaft", 7, ["T", (71, 112), (78, 91), "B"]),
+        ("Lift hall approach", 8, ["T", "M"]),
+        ("A rung", 6, ["M", (40, 72), "A"]),
+        ("B rung", 6, ["M", (52, 66), "B"]),
+        ("Service header", 6, ["A", (15, 28), "D", (70, 24), (73, 49), "B"]),
+    ], [(0, 0, .67, "ATT"), (1, 0, .53, "ATT"), (2, 0, .51, "ATT"),
+        (0, 2, .36, "DEF"), (1, 1, .73, "DEF"), (3, 1, .43, "DEF"), (4, 0, .62, "DEF")],
+    [("Hoist drum", (25, 58), 6.2, 2.7, 2.8, 23, "oil_drum"),
+     ("Tool cage", (68, 79), 6.5, 3.5, 2.4, -21, "weapon_rack")], [
+        ((46, 87), "Split’s elevated angles converge on a single rope gantry above a ground-level core."),
+        ((37, 73), "A rung turns toward a compact west landing. The climb remains optional on both splits."),
+        ((68, 79), "B’s shaft approaches a longer workshop and its protection is offset from A’s."),
+    ], decks=[("Lift gantry", (44, 86), (4, 4), (44, 83), 3.3)]),
+    Draft("Ascent", "Bellows Court",
+          "A broad triangular commons with two skewed wings. A is tucked in the northwest point and B projects across a southern elbow. The open wedge of mid defines the outline and sends one link through a gated dogleg.",
+          "A low lime-plaster kiln court with pale flagstones, oxblood jambs and warm clay. Large sunlit planes and pottery stacks give the buildings a civic scale.",
+          "plaster", ("#e5bd83", "#ab785e", "#eccdb0"), "flagstone", 4.6, {
+        "T": ((25, 91), 10, 7, 3), "D": ((109, 24), 11, 7, 3),
+        "A": ((53, 22), 12, 10, (2, 6, 3, 8)), "B": ((120, 71), 12, 12, (5, 2, 7, 3)),
+        "M": ((67, 69), 15, 12, (4, 8, 3, 11)),
+    }, [
+        ("Copper portico", 6, ["T", (21, 60), (25, 38), "A"]),
+        ("South arcade", 7, ["T", (65, 98), (107, 99), "B"]),
+        ("Commons mouth", 9, ["T", (48, 76), "M"]),
+        ("Upper gallery", 6, ["M", (63, 47), "A"]),
+        ("Fire gallery", 6, ["M", (82, 75), (109, 75), "B"]),
+        ("Rear cloister", 7, ["A", (81, 15), "D", (128, 42), "B"]),
+    ], [(0, 0, .53, "ATT"), (1, 0, .49, "ATT"), (2, 0, .59, "ATT"),
+        (0, 2, .42, "DEF"), (1, 2, .38, "DEF"), (3, 1, .43, "DEF"), (4, 1, .83, "DEF")],
+    [("Terracotta kiln", (53, 28), 8, 2.7, 2.7, 11, "blacksmith_forge"),
+     ("Crated bellows", (119, 78), 7, 3.5, 2.8, 19, "crate_stack"),
+     ("Court pier", (67, 65), 3.8, 2.6, 1.9, -33, "broken_pillar")], [
+        ((64, 69), "Ascent rewards staged control of mid. The wide wedge gives a broad first view and a tighter turn into the upper gallery."),
+        ((96, 75), "An Ore damage-open shutter divides one side gallery for the round. B’s longer arcade stays available."),
+        ((23, 48), "The north portico is separated from the court by a large tapered gap and approaches A from a different side."),
+    ], door=((96, 75), (1.35, 4, 6.5), (93, 75), 50),
+       footprints={"M": [(49, 76), (64, 53), (81, 63), (88, 76), (67, 84)]}),
+    Draft("Icebox", "Glacier Relay",
+          "A stepped zigzag of rectangular equipment bays. The two sites sit diagonally across a broken central relay, with a long lower cable yard and a compact upper rack. The rack rises above the A floor.",
+          "A cold relay facility made from white snow, dark rubber, and insulated metal. A cryogenic rack and a narrow console bank punctuate the bays.",
+          "metal_plate", ("#d4e8ec", "#668596", "#a0d5e6"), "gravel", 5.4, {
+        "T": ((21, 100), 10, 8, 2), "D": ((109, 15), 9, 7, 2),
+        "A": ((39, 38), 13, 10, (2, 2, 5, 2)), "B": ((103, 72), 11, 11, (2, 4, 2, 3)),
+        "M": ((65, 67), 8, 6, 2),
+    }, [
+        ("Compressor run", 8, ["T", (18, 73), (20, 48), "A"]),
+        ("Cable yard", 7, ["T", (42, 100), (42, 111), (111, 111), (111, 94), "B"]),
+        ("Relay walk", 7, ["T", (49, 88), "M"]),
+        ("Rack split", 6, ["M", (58, 51), "A"]),
+        ("Sled split", 6, ["M", (80, 67), (80, 51), (98, 51), "B"]),
+        ("Weather shelter", 7, ["A", (49, 20), (83, 20), (83, 10), "D", (119, 35), (119, 57), "B"]),
+    ], [(0, 0, .61, "ATT"), (1, 2, .20, "ATT"), (2, 0, .67, "ATT"),
+        (0, 2, .36, "DEF"), (1, 4, .34, "DEF"), (3, 0, .77, "DEF"), (4, 2, .57, "DEF")],
+    [("Compressor case", (39, 44), 7.4, 2.7, 2.7, -13, "cryo_pod"),
+     ("Relay console", (101, 78), 7, 3, 2.2, 22, "computer_console")], [
+        ((35, 33), "Icebox’s vertical pressure becomes a rope inspection rack along the upper side of A."),
+        ((89, 111), "The cable yard steps through convoy stretches of different widths before the sled fight."),
+        ((80, 52), "The relay steps twice before entering B from the north, at the opposite end from the cable yard."),
+    ], decks=[("Inspection rack", (35, 32), (7, 3.6), (35, 34.8), 2.9)]),
+    Draft("Breeze", "Saltpan Array",
+          "A very wide, low banner. Long parallel baselines are interrupted by a huge open evaporation pan. The broad eastern compound sits close to its outer edge and the tight western site folds inside the opposite corner.",
+          "Sand-coloured flats, moss-green stone and a reflective survey array. Diffuse pale light and widely spaced stone-and-metal equipment define the field.",
+          "sand", ("#f0d39d", "#9b956d", "#e1f1be"), "sand", 4.3, {
+        "T": ((74, 78), 12, 8, 4), "D": ((100, 14), 11, 6, 3),
+        "A": ((23, 42), 10, 10, (5, 2, 6, 3)), "B": ((170, 40), 19, 13, (9, 3, 6, 2)),
+        "M": ((111, 47), 13, 10, (5, 4, 2, 6)),
+    }, [
+        ("West salt road", 9, ["T", (30, 79), (15, 62), "A"]),
+        ("Survey baseline", 12, ["T", (177, 78), "B"]),
+        ("Mirror apron", 10, ["T", (78, 60), (91, 60), "M"]),
+        ("Pan edge", 7, ["M", (67, 42), "A"]),
+        ("Array flank", 10, ["M", (141, 48), "B"]),
+        ("Dike walk", 9, ["A", (33, 16), "D", (165, 13), "B"]),
+    ], [(0, 0, .58, "ATT"), (1, 0, .47, "ATT"), (2, 0, .64, "ATT"),
+        (0, 2, .38, "DEF"), (1, 1, .45, "DEF"), (3, 1, .61, "DEF"), (4, 0, .67, "DEF")],
+    [("Stone evaporator", (23, 48), 7, 3, 2.35, 18, "rock_large"),
+     ("Mirror pedestal", (166, 48), 12, 4, 2.8, -22, "antenna_dish"),
+     ("Survey stop", (174, 64), 4, 2.7, 1.4, 14, "broken_pillar")], [
+        ((136, 78), "Breeze’s range becomes exposed survey stretches with short turns across the largest void in the roster."),
+        ((166, 48), "Inside B, the tilted mirror divides the long approach from the short plant crossing."),
+        ((60, 42), "A’s tight pan-edge approach turns the fight in toward a smaller corner site."),
+    ]),
+    Draft("Fracture", "Spindle Basin",
+          "An offset spiral wraps around an interior bar. That bar holds both site rooms and central defender staging. The attack path winds outside it and returns to a second fork above both sites.",
+          "Excavated ironstone and ochre casting beds. An industrial haul track circles dark red rock and thick boxy pieces of foundry machinery.",
+          "rock_face", ("#ca8965", "#633a35", "#dfae83"), "dirt", 6.4, {
+        "T": ((26, 105), 10, 8, 3), "N": ((86, 17), 11, 7, 3),
+        "A": ((27, 49), 11, 12, (4, 2, 5, 7)), "B": ((90, 70), 12, 10, (6, 2, 3, 5)),
+        "D": ((56, 60), 10, 8, 2),
+    }, [
+        ("South clamp", 7, ["T", (13, 83), "A"]),
+        ("Lower cast", 7, ["T", (70, 106), "B"]),
+        ("North switchback", 7, ["N", (32, 18), "A"]),
+        ("North die lane", 6, ["N", (100, 29), "B"]),
+        ("Spindle bar", 7, ["A", "D", "B"]),
+        ("Outer haul circuit", 8, ["T", (43, 119), (117, 118), (132, 93), (134, 31), (122, 13), "N"]),
+    ], [(0, 0, .59, "ATT"), (1, 0, .54, "ATT"), (2, 0, .51, "ATT"), (3, 0, .74, "ATT"),
+        (0, 1, .51, "DEF"), (1, 1, .52, "DEF"), (2, 1, .51, "DEF"), (3, 1, .55, "DEF")],
+    [("Casting bed", (26, 55), 7, 3, 2.55, 24, "anvil"),
+     ("Core spindle", (91, 76), 7.5, 2.6, 2.7, -17, "oil_drum")], [
+        ((134, 60), "Fracture’s cross-map zipline becomes a long exterior haul circuit available during setup."),
+        ((56, 60), "The compact interior bar lets defenders reinforce each site from the middle."),
+        ((84, 19), "The north fork gives a separate staging angle to both sites. Its buy timing is worth measuring."),
+    ]),
+    Draft("Pearl", "Glass Orchard",
+          "An L-shaped greenhouse with both sites on the same north–south wing. An offset pocket garden connects to the two sites around a triangular lightwell. The long wing and the small square court face in different directions.",
+          "A glasshouse courtyard marked by cool blue cobbles, pale stone and green planting benches. Small planters give way to a long propagation enclosure.",
+          "cobblestone", ("#accbc2", "#3c7475", "#b9e1c2"), "cobblestone", 4.7, {
+        "T": ((19, 83), 10, 8, 3), "D": ((103, 24), 10, 7, 3),
+        "A": ((71, 23), 9, 10, (3, 2, 5, 2)), "B": ((103, 79), 11, 13, (5, 2, 6, 3)),
+        "M": ((60, 60), 6, 5, 2),
+    }, [
+        ("North orchard", 6, ["T", (19, 43), (38, 25), "A"]),
+        ("Long glasshouse", 8, ["T", (45, 99), (87, 100), "B"]),
+        ("Potting approach", 6, ["T", (40, 65), "M"]),
+        ("Pruning cut", 5, ["M", (67, 46), "A"]),
+        ("Grafting walk", 6, ["M", (75, 53), (88, 60), "B"]),
+        ("Staff cloister", 7, ["A", "D", (118, 50), "B"]),
+    ], [(0, 0, .51, "ATT"), (1, 0, .61, "ATT"), (2, 0, .58, "ATT"),
+        (0, 2, .55, "DEF"), (1, 2, .44, "DEF"), (3, 1, .36, "DEF"), (4, 1, .72, "DEF")],
+    [("Orchard crate", (66, 27), 5.3, 2.6, 2.2, -27, "farm_stand"),
+     ("Propagation bench", (101, 86), 8.2, 3, 2.45, 12, "park_bench_bin")], [
+        ((61, 60), "Pearl’s compact mid becomes a pocket garden rather than a large square."),
+        ((65, 100), "The glasshouse extends south around the corner of the L, with a bend between the longer engagements."),
+        ((100, 86), "The B bench hides the plant from the lower approach while the grafting walk points in from the north-west."),
+    ]),
+    Draft("Lotus", "Reservoir Steps",
+          "A three-arm fan below a shallow dam crescent. A sits high on the west edge, B projects into the base of the fan and C occupies the largest arm. The reservoir wedges between the arms shape the rotations.",
+          "A green-grey waterworks in flagstone and algae-dark masonry. Low copper sluice machinery and a yellow bulkhead stand out against broad stone decks.",
+          "flagstone", ("#a9ac75", "#555b39", "#e1cb75"), "flagstone", 5.2, {
+        "T": ((73, 107), 11, 8, 3), "M": ((71, 83), 9, 7, 3),
+        "D": ((71, 20), 12, 7, 3),
+        "A": ((25, 43), 10, 11, (2, 5, 3, 6)), "B": ((72, 62), 8, 9, (2, 3, 4, 2)),
+        "C": ((125, 56), 15, 11, (7, 4, 5, 2)),
+    }, [
+        ("West sluice lane", 7, ["T", (34, 102), (14, 77), "A"]),
+        ("East head race", 9, ["T", (118, 97), (139, 82), "C"]),
+        ("Fan entrance", 7, ["T", "M"]),
+        ("Valve throat", 6, ["M", "B"]),
+        ("Dry spillway", 6, ["M", (58, 75), (40, 75), (30, 61), "A"]),
+        ("Inspection cut", 6, ["M", (97, 80), "C"]),
+        ("Dam crescent", 8, ["A", (39, 23), "D", (106, 20), (123, 37), "C"]),
+        ("Dam to B", 6, ["D", (74, 39), "B"]),
+        ("Upper bypass", 6, ["C", (98, 45), (87, 49), "B"]),
+    ], [(0, 0, .58, "ATT"), (1, 0, .57, "ATT"), (2, 0, .49, "ATT"),
+        (0, 2, .44, "DEF"), (1, 2, .41, "DEF"), (3, 0, .52, "DEF"),
+        (4, 2, .46, "DEF"), (5, 1, .36, "DEF")],
+    [("Sluice strainer", (25, 49), 6.7, 2.6, 2.6, 17, "barrel_rack"),
+     ("Valve trunk", (72, 67), 5.4, 2.3, 2.2, -19, "oil_drum"),
+     ("Pump pedestal", (124, 62), 8.8, 3.6, 2.7, -30, "well")], [
+        ((49, 75), "Lotus links access changes to rotations. Breaking the spillway bulkhead opens this A split while the west lane remains available."),
+        ((72, 62), "The B bowl points into the fan. The dam and upper bypass give it separate defender retakes."),
+        ((121, 55), "C spreads into an angled pumping deck where the inspection cut and the head race expose different edges."),
+    ], door=((49, 75), (1.3, 4, 6.5), (52, 75), 45)),
+    Draft("Sunset", "Pottery Mile",
+          "A long diagonal ribbon interrupted by two inset yard pockets. The east fork doubles back around a kiln block while the short A alley and its secondary entry wrap a much smaller brick island.",
+          "A dusty pottery quarter in clay brick and faded brick-red cobbles, with pale plaster at doors and stacked tubs and fired vessels in the yards.",
+          "brick", ("#dc9274", "#985850", "#f1c1a0"), "cobblestone", 4.9, {
+        "T": ((19, 92), 10, 8, 3), "J": ((48, 78), 7, 5, 3), "M": ((70, 68), 8, 6, 2),
+        "A": ((42, 42), 10, 9, (4, 3, 2, 5)), "B": ((111, 37), 13, 11, (2, 6, 4, 5)),
+        "D": ((131, 15), 10, 7, 3),
+    }, [
+        ("Cart alley", 6, ["T", (16, 62), (24, 49), "A"]),
+        ("Kiln Mile", 8, ["T", (47, 104), (94, 99), (128, 76), (131, 50), "B"]),
+        ("Market corner", 7, ["T", "J", "M"]),
+        ("Glazing link", 6, ["M", (57, 49), "A"]),
+        ("B yard link", 7, ["M", (91, 68), (97, 52), "B"]),
+        ("Rear service lane", 7, ["A", (53, 23), (83, 14), "D", "B"]),
+    ], [(0, 0, .55, "ATT"), (1, 0, .66, "ATT"), (2, 0, .54, "ATT"),
+        (0, 2, .34, "DEF"), (1, 3, .59, "DEF"), (3, 0, .71, "DEF"), (4, 1, .61, "DEF")],
+    [("Glaze vats", (38, 47), 6.2, 2.8, 2.5, 14, "c_jar"),
+     ("Firing rack", (115, 43), 9.6, 3, 2.7, -26, "crate_stack"),
+     ("Recessed stall", (48, 75), 5, 2.6, 1.5, 9, "shop_front")], [
+        ((48, 78), "A recessed market corner stages a second peek before Sunset’s useful mid split branches out."),
+        ((116, 43), "B’s angled firing rack shifts post-plant cover deeper into the yard."),
+        ((129, 64), "The long lane folds back around the kiln block. Its entry faces the opposite side from B’s yard link."),
+    ]),
+    Draft("Abyss", "Trestle Vault",
+          "Two unequal rock shelves sit on opposite sides of a deep-looking rectangular trench. A narrow straight catwalk crosses the middle. A wide dogleg around the far end gives parallel access, while the rear bridge stays linear and exposed overhead.",
+          "A blue-violet basalt vault with plain dark rock walls, pale metal trestles and ivory gauge equipment. The slim balcony and rails read against the dark trench.",
+          "rock_face", ("#a8a7ce", "#4d4f71", "#e0d6ff"), "metal_plate", 5.5, {
+        "T": ((22, 89), 10, 8, 3), "M": ((43, 72), 8, 7, 3),
+        "A": ((24, 41), 13, 10, (2, 6, 4, 6)), "B": ((115, 52), 12, 12, (5, 2, 4, 7)),
+        "D": ((57, 17), 11, 6, 3),
+    }, [
+        ("West rampart", 8, ["T", (12, 67), "A"]),
+        ("Vault causeway", 8, ["T", (46, 107), (108, 102), (128, 78), "B"]),
+        ("Trestle landing", 7, ["T", "M"]),
+        ("West service bridge", 6, ["M", (43, 50), "A"]),
+        ("Exposed catwalk", 4.2, ["M", (76, 72), (102, 67), "B"]),
+        ("Rear gallery", 7, ["A", (32, 18), "D", (111, 20), "B"]),
+    ], [(0, 0, .61, "ATT"), (1, 0, .62, "ATT"), (2, 0, .53, "ATT"),
+        (0, 1, .39, "DEF"), (1, 3, .37, "DEF"), (3, 0, .73, "DEF"), (4, 1, .62, "DEF")],
+    [("Counterweight", (24, 47), 8, 3, 2.7, 12, "pillar"),
+     ("Gauge cradle", (115, 59), 8, 3.5, 2.7, -14, "computer_console")], [
+        ((77, 72), "Abyss makes shortcuts costly. This straight exposed catwalk shifts risk to crossing under fire inside its rails."),
+        ((112, 97), "The wider outer causeway bends around the end of the trench and reaches B from another angle."),
+        ((20, 36), "A rope gives access to the gauge balcony above A, with ordinary rotation kept on the level below."),
+    ], decks=[("Gauge balcony", (19, 36), (6, 3.6), (19, 33.1), 2.8)]),
+    Draft("Corrode", "Foundry Row",
+          "A crosswise hammerhead. Both sites sit near the head, with the front approach bending in from a west loading yard. An inner transverse forge route and an outer rear crane loop ring a long central core.",
+          "A modern heavy foundry built in graphite concrete with orange hazard surfaces, cast iron and pale load screens. The tall press on the shorter site contrasts with the open engine yard.",
+          "concrete", ("#c48054", "#575350", "#d9bc8b"), "asphalt", 6.2, {
+        "T": ((18, 86), 10, 8, 3), "M": ((65, 81), 10, 7, 3),
+        "A": ((76, 38), 11, 10, (3, 4, 2, 6)), "B": ((128, 40), 15, 11, (6, 4, 3, 2)),
+        "D": ((103, 17), 10, 7, 3),
+    }, [
+        ("Press lane", 7, ["T", (20, 54), (45, 41), "A"]),
+        ("Loading lane", 9, ["T", (34, 104), (116, 103), (139, 68), "B"]),
+        ("Waiting bay", 8, ["T", "M"]),
+        ("Gallery", 6, ["M", (68, 60), "A"]),
+        ("Crane passage", 7, ["M", (89, 74), (111, 62), "B"]),
+        ("Outer crane loop", 7, ["A", (78, 18), "D", (138, 16), "B"]),
+        ("Inner back hall", 7, ["A", (98, 45), "B"]),
+    ], [(0, 0, .51, "ATT"), (1, 0, .66, "ATT"), (2, 0, .54, "ATT"),
+        (0, 2, .65, "DEF"), (1, 3, .45, "DEF"), (3, 1, .31, "DEF"), (4, 1, .62, "DEF")],
+    [("Press assembly", (76, 44), 8, 2.7, 2.9, 21, "anvil"),
+     ("Engine skid", (127, 47), 11, 3.5, 2.75, -21, "fuel_tank"),
+     ("Slag cart", (64, 77), 4.3, 2.5, 1.6, 13, "cart")], [
+        ((65, 81), "Corrode’s layered mid becomes a west-facing waiting bay behind an offset slag cart."),
+        ((101, 45), "The hammerhead includes a direct protected inner rotation as well as a longer crane loop."),
+        ((127, 47), "An engine skid interrupts the diagonal plant view from the open loading yard."),
+    ]),
+    Draft("Haven", "Freight Junction",
+          "A tall bent comb. A, B and C occupy three short teeth along one crooked defender spine. The central tooth opens at the transfer fork well ahead of the others, while attack staging sits off the lower left end.",
+          "An outdoor rail yard in charcoal ballast, weathered steel and rail-red cargo. The three loading volumes use a freight stack, a narrow signal island and a long trolley as landmarks.",
+          "metal_plate", ("#a28363", "#575e60", "#d19c6c"), "gravel", 5.5, {
+        "T": ((17, 103), 10, 8, 3), "M": ((45, 82), 8, 12, (5, 3, 3, 5)),
+        "D": ((102, 72), 10, 8, 3),
+        "A": ((58, 34), 12, 11, (6, 3, 5, 2)), "B": ((69, 65), 9, 9, (3, 5, 2, 4)),
+        "C": ((77, 107), 15, 10, (8, 5, 4, 3)),
+    }, [
+        ("North freight lane", 7, ["T", (16, 65), (26, 39), "A"]),
+        ("Outer track", 9, ["T", (35, 119), (60, 120), "C"]),
+        ("Transfer apron", 8, ["T", (32, 93), "M"]),
+        ("B direct", 7, ["M", (51, 66), "B"]),
+        ("A inside rail", 6, ["M", (45, 55), "A"]),
+        ("C inside rail", 7, ["M", (62, 92), "C"]),
+        ("Comb spine", 8, ["A", (86, 37), (101, 46), "D", (105, 98), "C"]),
+        ("B north retake", 6, ["B", (87, 58), (101, 46)]),
+        ("B south retake", 6, ["B", (86, 77), "D"]),
+    ], [(0, 0, .54, "ATT"), (1, 0, .77, "ATT"), (2, 0, .77, "ATT"),
+        (0, 2, .55, "DEF"), (1, 1, .79, "DEF"), (3, 1, .48, "DEF"),
+        (4, 0, .83, "DEF"), (5, 1, .32, "DEF")],
+    [("Freight stack", (52, 38), 7.7, 3, 2.75, 28, "cargo_container"),
+     ("Signal island", (64, 68), 5.5, 2.5, 2.3, 13, "crate_stack"),
+     ("Shunting trolley", (71, 111), 8.5, 3.3, 2.7, -28, "cart")], [
+        ((46, 82), "Haven’s central pressure becomes a forward transfer fork. A and C also have direct outside entries."),
+        ((84, 66), "Two separate links from the crooked spine retake B from different sides."),
+        ((60, 119), "The outer track bends before C and the trolley screens the deep plant."),
+    ]),
+    Draft("Summit", "Floodline Station",
+          "A compact horseshoe with one side broken into two steps. The straight mid-adjacent flood trench can open late to A. B is set deep at the other end of the bend, around a large rectangular pumping void.",
+          "Green-painted concrete sluice walls, cool wet stone and yellow hydraulic equipment. The low angular drum and the raised-looking intake screen give each end its own profile.",
+          "concrete", ("#91b69e", "#45645b", "#d4d795"), "flagstone", 5.9, {
+        "T": ((42, 87), 10, 8, 3), "M": ((55, 61), 8, 7, 3),
+        "A": ((21, 38), 11, 11, (3, 7, 4, 2)), "B": ((88, 27), 12, 10, (6, 3, 2, 4)),
+        "D": ((48, 18), 10, 7, 3),
+    }, [
+        ("West spillway", 7, ["T", (13, 77), (13, 58), "A"]),
+        ("Outer intake", 7, ["T", (79, 88), (102, 70), (105, 47), "B"]),
+        ("Meter approach", 7, ["T", "M"]),
+        ("A flood trench", 6, ["M", (49, 59), (26, 59), "A"]),
+        ("B conduit", 6, ["M", (79, 54), "B"]),
+        ("Rear maintenance", 7, ["A", (27, 19), "D", "B"]),
+    ], [(0, 0, .64, "ATT"), (1, 0, .54, "ATT"), (2, 0, .59, "ATT"),
+        (0, 2, .24, "DEF"), (1, 3, .51, "DEF"), (3, 2, .45, "DEF"), (4, 1, .44, "DEF")],
+    [("Flood drum", (21, 45), 7.7, 2.8, 2.7, 18, "fuel_tank"),
+     ("Intake screen", (88, 33), 7.1, 3, 2.5, -13, "barrel_rack"),
+     ("Meter cabinet", (58, 63), 3.4, 2.4, 1.7, 19, "filing_cabinet")], [
+        ((39, 59), "Summit’s round-long change becomes a breakable flood panel that opens a second A angle."),
+        ((13, 61), "The stepped west brim gives A a permanent route even while the panel is intact."),
+        ((77, 54), "The tight interior conduit and long outer intake converge on B from different directions."),
+    ], door=((39, 59), (1.3, 4, 6.5), (42, 59), 60),
+       footprints={"B": [(78, 29), (79, 19), (86, 14), (96, 17), (103, 24),
+                          (100, 32), (95, 39), (87, 42), (78, 38)]}),
+]
+
+# Physical jogs along longer lanes, keyed by (route index, original run index).
+HALLWAY_JOGS = {
+    "Bind": {
+        (0, 2): [(63, 30)], (2, 2): [(78, 83), (99, 70)], (3, 1): [(90, 97)],
+    },
+    "Split": {
+        (1, 0): [(52, 119)], (2, 0): [(41, 105)],
+    },
+    "Ascent": {
+        (1, 0): [(47, 98)], (1, 1): [(86, 103)],
+    },
+    "Icebox": {
+        (1, 2): [(64, 114), (86, 108)],
+    },
+    "Breeze": {
+        (0, 0): [(50, 84)],
+        (1, 0): [(99, 83), (124, 76), (149, 84)], (1, 1): [(177, 58)],
+        (3, 0): [(88, 47)], (3, 1): [(45, 48)],
+        (5, 1): [(54, 21), (77, 15)], (5, 2): [(122, 19), (144, 13)],
+    },
+    "Fracture": {
+        (0, 1): [(23, 68)], (1, 0): [(47, 101)], (1, 1): [(82, 91)],
+        (2, 0): [(67, 13), (48, 22)], (3, 1): [(100, 51)], (4, 1): [(73, 62)],
+        (5, 1): [(67, 123), (92, 117)], (5, 3): [(139, 72), (132, 51)], (5, 5): [(103, 12)],
+    },
+    "Pearl": {
+        (0, 0): [(22, 63)], (1, 1): [(65, 104)],
+    },
+    "Lotus": {
+        (0, 0): [(53, 106)], (0, 2): [(17, 61)], (1, 0): [(97, 108)],
+        (5, 1): [(109, 72)], (6, 2): [(91, 15)],
+    },
+    "Sunset": {
+        (1, 1): [(69, 108)], (1, 2): [(113, 96)], (5, 2): [(108, 19)],
+    },
+    "Abyss": {
+        (1, 1): [(68, 111), (88, 103)], (5, 2): [(75, 13), (94, 20)],
+    },
+    "Corrode": {
+        (1, 1): [(61, 108), (90, 102)], (1, 2): [(130, 85)],
+        (2, 0): [(41, 79)], (5, 2): [(121, 21)],
+    },
+    "Haven": {
+        (0, 0): [(13, 84)], (6, 3): [(111, 85)],
+    },
+    "Summit": {
+        (1, 0): [(62, 84)], (5, 2): [(67, 21)],
+    },
+}
+
+# Ground-mounted pieces from the Ore asset library. Each row gives the piece
+# name, asset, placement, yaw, scale and role. A two-value placement is grid
+# X/Z. A four-value placement gives route, hallway run, fraction and wall side.
+GROUND_OBSTACLES = {
+    "Bind": [
+        ("Ash skip", "dumpster", (87, 16), 18, 1.25, "Low retake cover"),
+        ("Boiler stack", "furnace_stone", (87, 29), -22, 1.4, "Standing entry cover"),
+        ("Pressure tank", "fuel_tank", (125, 73), 0, .72, "Standing site cover"),
+        ("Stacked casks", "barrel_rack", (119, 81), 21, 1.35, "Low post-plant cover"),
+        ("Slag drums", "oil_drum", (2, 2, .55, 1), 5, 1.55, "Low approach cover"),
+        ("Ash handcart", "cart", (1, 0, .56, -1), 0, 1.22, "Low gallery cover"),
+        ("Dispatch cabinet", "c_locker", (5, 1, .56, 1), 0, 1.16, "Rear rotation landmark"),
+        ("Hearth casks", "barrel_rack", (0, 2, .52, -1), 0, 1.4, "Standing approach cover"),
+    ],
+    "Split": [
+        ("Shaft tool bank", "computer_console", (20, 48), 18, 1.3, "Standing site cover"),
+        ("Counterweight crate", "crate_stack", (30, 54), -18, 1.36, "Low site cover"),
+        ("Workshop lockers", "c_locker", (70, 68), 3, 1.45, "Standing retake cover"),
+        ("Workshop steel skip", "dumpster", (61, 77), -20, 1.22, "Low entry cover"),
+        ("Lift relay console", "computer_console", (50, 89), 30, 1.12, "Mid landmark"),
+        ("West shaft drum", "oil_drum", (0, 1, .45, 1), 0, 1.5, "Low shaft cover"),
+        ("East shaft tool case", "crate_stack", (1, 1, .56, -1), 0, 1.45, "Low shaft cover"),
+        ("Header lockers", "c_locker", (5, 1, .49, -1), 0, 1.28, "Rear rotation landmark"),
+    ],
+    "Ascent": [
+        ("Kiln fuel stack", "barrel_rack", (58, 17), -18, 1.35, "Standing retake cover"),
+        ("Portico plinth", "broken_pillar", (48, 25), 24, 1.35, "Low site cover"),
+        ("Clay jar bank", "c_jar", (124, 68), 0, 2, "Low near-entry cover"),
+        ("Arcade storage", "crate_stack", (116, 65), -32, 1.6, "Standing site cover"),
+        ("Courtyard column", "pillar", (61, 70), 15, .95, "Standing mid cover"),
+        ("Commons trough", "water_trough", (74, 75), -30, 1.65, "Low mid cover"),
+        ("South arcade cart", "cart", (1, 1, .47, 1), 0, 1.35, "Low approach cover"),
+        ("Cloister casks", "c_barrel", (5, 1, .54, -1), 0, 1.42, "Low rotation cover"),
+    ],
+    "Icebox": [
+        ("Rack spare pod", "cryo_pod", (45, 34), 25, 1.25, "Standing retake cover"),
+        ("Compressor spares", "crate_stack", (33, 42), 15, 1.4, "Low entry cover"),
+        ("Relay fuel cell", "fuel_tank", (108, 69), 0, .7, "Standing site cover"),
+        ("Sled parts skip", "dumpster", (99, 68), 22, 1.28, "Low site cover"),
+        ("Signal rack", "computer_console", (68, 64), -5, 1.13, "Standing mid landmark"),
+        ("Cable drums", "oil_drum", (1, 3, .57, -1), 0, 1.55, "Low approach cover"),
+        ("Container siding", "cargo_container", (1, 5, .50, 1), 90, .64, "Standing bend cover"),
+        ("Storm-shelter lockers", "c_locker", (5, 1, .68, 1), 0, 1.3, "Rear rotation landmark"),
+    ],
+    "Breeze": [
+        ("Pan marker rocks", "rock_large", (19, 37), -28, 1.38, "Low site cover"),
+        ("Salt weather column", "pillar", (28, 44), -4, .87, "Standing site cover"),
+        ("Mirror service skid", "dumpster", (180, 43), 20, 1.42, "Standing side cover"),
+        ("Low spill rocks", "rock_large", (173, 34), -14, 1.48, "Low post-plant cover"),
+        ("Survey transit", "computer_console", (113, 43), 21, 1.2, "Standing mid landmark"),
+        ("Evaporation catch trough", "water_trough", (106, 50), -10, 1.65, "Low mid cover"),
+        ("Baseline split boulder", "rock_large", (1, 2, .50, 1), 8, 1.55, "Low long-lane cover"),
+        ("Baseline offset weathering", "broken_pillar", (1, 3, .56, -1), -8, 1.6, "Low long-lane cover"),
+        ("West road spill stones", "rock_large", (0, 2, .46, 1), 0, 1.3, "Low approach cover"),
+        ("Dike survey cairn", "boulder_round", (5, 4, .50, -1), 12, 1.1, "Rear landmark"),
+    ],
+    "Fracture": [
+        ("Casting stack", "crate_stack", (21, 45), 22, 1.56, "Standing A entry cover"),
+        ("Clapper drum", "oil_drum", (32, 52), 0, 1.45, "Low A flank cover"),
+        ("Spindle pressure cell", "fuel_tank", (95, 65), 14, .75, "Standing B north cover"),
+        ("Die spares", "dumpster", (84, 71), -22, 1.22, "Low B retake cover"),
+        ("Haul road container", "cargo_container", (5, 1, .54, -1), 90, .84, "Standing outer route cover"),
+        ("Haul road valve", "oil_drum", (5, 5, .45, 1), 0, 1.55, "Low outer route cover"),
+        ("North casting rack", "barrel_rack", (2, 2, .46, -1), 8, 1.24, "Low approach cover"),
+        ("South clamp skid", "anvil", (0, 1, .52, 1), 6, 1.8, "Low approach cover"),
+        ("Spindle service locker", "c_locker", (4, 2, .57, -1), 0, 1.15, "Rear rotation landmark"),
+    ],
+    "Pearl": [
+        ("Grafting workbench", "farm_stand", (75, 19), 20, 1.15, "Standing site cover"),
+        ("Greenhouse trough", "water_trough", (75, 27), -24, 1.65, "Low site cover"),
+        ("Propagation crates", "crate_stack", (107, 75), 13, 1.6, "Standing B side cover"),
+        ("Glasshouse bench", "park_bench_bin", (98, 77), -32, 1.35, "Low B entry cover"),
+        ("Potting sacks", "c_sack", (57, 62), 6, 1.6, "Low mid cover"),
+        ("Orchard barrow", "cart", (0, 2, .53, -1), 0, 1.35, "Low approach cover"),
+        ("Glasshouse casks", "barrel_rack", (1, 1, .48, 1), 10, 1.35, "Standing long-lane cover"),
+        ("Cloister pots", "c_jar", (5, 1, .52, 1), 0, 1.55, "Low rotation cover"),
+    ],
+    "Lotus": [
+        ("Sluice nose", "broken_pillar", (20, 40), -28, 1.55, "Low A side cover"),
+        ("Pump control rack", "barrel_rack", (30, 39), 12, 1.56, "Standing A retake cover"),
+        ("Valve stone", "boulder_round", (68, 60), 10, 1.13, "Standing B side cover"),
+        ("Maintenance cask", "c_barrel", (76, 65), 0, 1.29, "Low B retake cover"),
+        ("Head-race vessel bank", "barrel_rack", (132, 54), -25, 1.6, "Standing C site cover"),
+        ("Water-trap trough", "water_trough", (120, 52), 10, 1.85, "Low C retake cover"),
+        ("Fan pump skid", "anvil", (75, 86), -25, 1.65, "Low mid cover"),
+        ("Sluice lane jars", "c_jar", (0, 2, .52, -1), 0, 1.75, "Low approach cover"),
+        ("Head-race spill rock", "rock_large", (1, 2, .47, 1), -8, 1.35, "Low approach cover"),
+        ("Dam service trough", "water_trough", (6, 3, .50, -1), 4, 1.64, "Low rotation cover"),
+    ],
+    "Sunset": [
+        ("Glaze rack", "barrel_rack", (46, 38), 16, 1.46, "Standing A retake cover"),
+        ("Clay-sack stack", "c_sack", (38, 39), 5, 1.88, "Low A entry cover"),
+        ("Kiln yard pallet", "crate_stack", (105, 34), 10, 1.7, "Standing B retake cover"),
+        ("Packing bench", "park_bench_bin", (117, 34), -18, 1.3, "Low B side cover"),
+        ("Market roasting drum", "oil_drum", (66, 71), 3, 1.55, "Low mid cover"),
+        ("Kiln cart", "cart", (1, 2, .53, 1), 8, 1.4, "Low approach cover"),
+        ("Glaze vessel bank", "c_jar", (1, 4, .56, -1), 0, 1.9, "Low approach cover"),
+        ("Service-lane skip", "dumpster", (5, 1, .51, -1), 0, 1.2, "Low rotation cover"),
+    ],
+    "Abyss": [
+        ("Gauge pedestal", "pillar", (30, 36), -15, .95, "Standing A cover"),
+        ("Basalt fragment", "rock_large", (18, 43), 30, 1.35, "Low A entry cover"),
+        ("Cradle relay pod", "cryo_pod", (120, 49), 14, 1.02, "Standing B side cover"),
+        ("Slab undercut", "rock_large", (109, 55), -15, 1.36, "Low B flank cover"),
+        ("Landing monitor", "computer_console", (46, 75), 22, 1.1, "Standing mid cover"),
+        ("Causeway ballast", "rock_large", (1, 1, .57, 1), 0, 1.35, "Low approach cover"),
+        ("Causeway oil store", "oil_drum", (1, 4, .53, -1), 0, 1.56, "Low approach cover"),
+        ("Gallery marker stump", "broken_pillar", (5, 1, .48, -1), -10, 1.4, "Low rotation cover"),
+    ],
+    "Corrode": [
+        ("Press isolator", "computer_console", (79, 34), 20, 1.28, "Standing retake cover"),
+        ("Quench skip", "dumpster", (71, 39), -18, 1.23, "Low entry cover"),
+        ("Engine service container", "cargo_container", (134, 37), 75, .84, "Standing site cover"),
+        ("Coolant drums", "barrel_rack", (123, 36), 40, 1.22, "Low B retake cover"),
+        ("Waiting bay relay", "c_locker", (69, 84), 12, 1.35, "Standing mid cover"),
+        ("Press wash tank", "fuel_tank", (0, 1, .49, -1), 0, .65, "Standing approach cover"),
+        ("Loading skid", "crate_stack", (1, 2, .55, 1), 0, 1.7, "Standing approach cover"),
+        ("Casting trough", "water_trough", (1, 5, .51, -1), 8, 1.6, "Low bend cover"),
+        ("Crane counterweight", "oil_drum", (5, 1, .53, 1), 0, 1.48, "Low rotation cover"),
+    ],
+    "Haven": [
+        ("Loading spare rack", "barrel_rack", (61, 28), 10, 1.52, "Standing A retake cover"),
+        ("A yard crate stack", "crate_stack", (62, 39), -22, 1.39, "Low A entry cover"),
+        ("Signal relay cabinet", "c_locker", (71, 60), 13, 1.35, "Standing B cover"),
+        ("Signal ballast cart", "cart", (73, 68), 24, 1.32, "Low B flank cover"),
+        ("Goods van", "cargo_container", (84, 104), 80, .82, "Standing C cover"),
+        ("Shunter skids", "crate_stack", (77, 113), -18, 1.35, "Low C entry cover"),
+        ("Transfer oil drum", "oil_drum", (48, 83), -10, 1.42, "Low mid cover"),
+        ("Left freight sidings", "cargo_container", (0, 2, .52, -1), 90, .72, "Standing approach cover"),
+        ("Outer rail spares", "barrel_rack", (1, 2, .31, 1), 0, 1.25, "Low approach cover"),
+        ("Spine cart pocket", "cart", (6, 3, .47, -1), 0, 1.2, "Low rotation cover"),
+    ],
+    "Summit": [
+        ("Spillway valve bank", "barrel_rack", (25, 34), -23, 1.54, "Standing A retake cover"),
+        ("Slurry trough", "water_trough", (16, 38), 20, 1.72, "Low A entry cover"),
+        ("Pressure reservoir", "fuel_tank", (93, 23), 7, .7, "Standing B cover"),
+        ("Intake-coupling crates", "crate_stack", (83, 27), -20, 1.4, "Low B flank cover"),
+        ("Meter plinth", "oil_drum", (51, 60), 10, 1.43, "Low mid cover"),
+        ("Spillway racking", "barrel_rack", (0, 1, .52, 1), 0, 1.43, "Standing approach cover"),
+        ("Intake relay console", "computer_console", (1, 2, .53, -1), 0, 1.22, "Standing approach cover"),
+        ("Intake oil drum", "oil_drum", (1, 3, .51, 1), 0, 1.48, "Low approach cover"),
+        ("Rear pump skid", "anvil", (5, 2, .49, -1), 0, 1.6, "Low rotation cover"),
+    ],
+}

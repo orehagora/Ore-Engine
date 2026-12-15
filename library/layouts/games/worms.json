@@ -1,0 +1,155 @@
+{
+ "key": "worms",
+ "title": "First map: a lump of ground over water with caves, overhangs, small islets and hills; edges and water kill (random seed each match)",
+ "archetype": "open_arena",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LEFT ISLET",
+   "rect": [
+    0,
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MAIN LAND",
+   "rect": [
+    8,
+    0,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CAVE",
+   "rect": [
+    32,
+    0,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RIGHT ISLET",
+   "rect": [
+    42,
+    0,
+    8,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    8,
+    6
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    32,
+    6
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    42,
+    6
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    4,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    4,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    20,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 3
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    46,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "goal",
+   "at": [
+    47,
+    7
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3"
+ ]
+}

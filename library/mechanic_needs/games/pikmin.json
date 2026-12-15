@@ -1,0 +1,1871 @@
+{
+ "key": "pikmin",
+ "world": "large map",
+ "camera": [
+  "third person follow"
+ ],
+ "unit": "area",
+ "atoms": [
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The leader walks and runs on the stick at one speed scale; no jump and no sprint button.",
+   "input": "stick",
+   "feedback": "walk animation",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk-analog-speed",
+   "group": "movement",
+   "what": "How far the stick is pushed sets the walking speed, from a slow creep to a full run.",
+   "input": "stick tilt",
+   "feedback": "walk blends into run",
+   "numbers": {},
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "camera-follow-behind",
+   "group": "camera",
+   "what": "A camera sits behind the leader and swings to stay behind as he turns.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "third-person",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "camera-snap-behind",
+   "group": "camera",
+   "what": "A button swings the camera straight behind the body's facing.",
+   "input": "camera button",
+   "feedback": "",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "camera-zoom",
+   "group": "camera",
+   "what": "The camera moves in and out in steps or smoothly.",
+   "input": "zoom buttons / wheel",
+   "feedback": "",
+   "numbers": {
+    "levels": "3"
+   },
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "camera-zoom",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "camera-angle-toggle",
+   "group": "camera",
+   "what": "A button flips between a low and a high overhead camera angle.",
+   "input": "camera button",
+   "feedback": "",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "throw-cursor",
+   "group": "ui-hud",
+   "what": "A ground cursor ahead of the leader marks where a throw lands.",
+   "input": "aim stick",
+   "feedback": "cursor ring on the ground",
+   "numbers": {},
+   "needs": [
+    "follower-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "wading-shallow-water",
+   "group": "movement",
+   "what": "The leader wades through water without harm; deep water only hurts followers that cannot swim.",
+   "input": "walk in",
+   "feedback": "splashes",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-fall-damage",
+   "group": "movement",
+   "what": "Falls never hurt; edges act as walls.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [],
+   "excludes": [
+    "fall-damage"
+   ],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "follower-pluck",
+   "group": "allies",
+   "what": "Walking to a buried sprout and pressing the button pulls it up and it joins the leader's group.",
+   "input": "button at a sprout",
+   "feedback": "pluck pop, follower joins",
+   "numbers": {},
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-group",
+   "group": "allies",
+   "what": "A swarm of small followers walks after the leader in a loose crowd.",
+   "input": "",
+   "feedback": "crowd at the heel",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-cap-field",
+   "group": "allies",
+   "what": "At most a set number of followers may be out in the field; extra ones wait in the base.",
+   "input": "",
+   "feedback": "count shown",
+   "numbers": {
+    "cap": "100"
+   },
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-throw",
+   "group": "allies",
+   "what": "The leader throws one follower in an arc toward the cursor; it lands, latches onto an enemy or hits a wall.",
+   "input": "throw button",
+   "feedback": "arc, landing",
+   "numbers": {},
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-throw-height-by-kind",
+   "group": "allies",
+   "what": "Some follower kinds are thrown higher than others and reach high ledges.",
+   "input": "throw",
+   "feedback": "higher arc",
+   "numbers": {},
+   "needs": [
+    "follower-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-whistle-recall",
+   "group": "allies",
+   "what": "A whistle calls every follower inside a growing circle back into the group.",
+   "input": "hold whistle",
+   "feedback": "widening ring, whistle sound",
+   "numbers": {
+    "radius": "unknown"
+   },
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-whistle-extinguish",
+   "group": "allies",
+   "what": "Whistling a burning or drowning follower saves it.",
+   "input": "whistle",
+   "feedback": "flame goes out",
+   "numbers": {},
+   "needs": [
+    "follower-whistle-recall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-dismiss-sort",
+   "group": "allies",
+   "what": "Dismiss leaves the group standing, sorted into clumps by kind.",
+   "input": "dismiss button",
+   "feedback": "clumps form",
+   "numbers": {},
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "follower-idle-task",
+   "group": "allies",
+   "what": "A follower left alone keeps doing its task: carrying, attacking or standing still.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-group-steer",
+   "group": "allies",
+   "what": "A second stick moves the whole group as a blob to steer it into enemies or objects.",
+   "input": "c-stick",
+   "feedback": "swarm moves",
+   "numbers": {},
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "follower-latch-attack",
+   "group": "allies",
+   "what": "A follower that lands on an enemy holds on and hits it again and again until shaken off or the enemy dies.",
+   "input": "",
+   "feedback": "stalk-slap animation",
+   "numbers": {
+    "dps": "unknown"
+   },
+   "needs": [
+    "follower-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-swarm-attack",
+   "group": "allies",
+   "what": "Followers walked into an enemy attack it on foot.",
+   "input": "steer group into enemy",
+   "feedback": "",
+   "numbers": {},
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "follower-maturity-stages",
+   "group": "allies",
+   "what": "A follower has growth stages (leaf, bud, flower); higher stages walk and carry faster.",
+   "input": "",
+   "feedback": "flower on head",
+   "numbers": {
+    "stages": "3"
+   },
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-maturity-ground-growth",
+   "group": "allies",
+   "what": "A sprout left in the ground grows to the next stage over time.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [
+    "follower-maturity-stages"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-maturity-nectar",
+   "group": "pickups",
+   "what": "Nectar drunk by a follower raises it to the top stage at once.",
+   "input": "follower walks over it",
+   "feedback": "sparkle, flower",
+   "numbers": {},
+   "needs": [
+    "follower-maturity-stages"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-maturity-loss-on-hit",
+   "group": "allies",
+   "what": "Some enemy hits knock a follower down a stage.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [
+    "follower-maturity-stages"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-kinds",
+   "group": "allies",
+   "what": "Followers come in kinds, each with its own strengths and immunities.",
+   "input": "",
+   "feedback": "colour per kind",
+   "numbers": {
+    "kinds": "3"
+   },
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-kind-fire-immune",
+   "group": "allies",
+   "what": "One kind does not burn in fire and hits harder.",
+   "input": "",
+   "feedback": "",
+   "numbers": {
+    "attack": "1.5x"
+   },
+   "needs": [
+    "follower-kinds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-kind-water-immune",
+   "group": "allies",
+   "what": "One kind survives deep water and can pull drowning ones out.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [
+    "follower-kinds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-kind-bomb-carrier",
+   "group": "allies",
+   "what": "One kind can pick up and throw bomb-rocks.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [
+    "follower-kinds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-death",
+   "group": "allies",
+   "what": "Followers die to being eaten, crushed, burned, drowned or gassed; each death leaves a small spirit.",
+   "input": "",
+   "feedback": "ghost rises, count drops",
+   "numbers": {},
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "carry-by-many",
+   "group": "allies",
+   "what": "An object needs a set number of followers to lift it; more carriers walk it faster, up to a top number.",
+   "input": "",
+   "feedback": "carrier count over the object",
+   "numbers": {
+    "carriers": "weight x2"
+   },
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "carry-to-base",
+   "group": "allies",
+   "what": "Carriers walk the object along a path to the matching base or the ship on their own.",
+   "input": "",
+   "feedback": "marching line",
+   "numbers": {},
+   "needs": [
+    "carry-by-many"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pellet-pickup",
+   "group": "pickups",
+   "what": "Coloured discs of a set weight lie about or come from plants and enemies, to be carried home.",
+   "input": "",
+   "feedback": "number on disc",
+   "numbers": {
+    "weights": "1,5,10,20"
+   },
+   "needs": [
+    "carry-by-many"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pellet-to-seeds",
+   "group": "economy",
+   "what": "A base turns a carried pellet into new sprouts; matching colour gives more.",
+   "input": "",
+   "feedback": "seeds fly out and land as sprouts",
+   "numbers": {},
+   "needs": [
+    "follower-base-onion"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "carcass-to-seeds",
+   "group": "economy",
+   "what": "A dead creature carried to a base gives a set number of new sprouts per kind.",
+   "input": "",
+   "feedback": "seeds fly out",
+   "numbers": {},
+   "needs": [
+    "follower-base-onion"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pellet-plant",
+   "group": "level-pieces",
+   "what": "A plant grows a pellet whose colour cycles through the unlocked kinds; hitting it at a colour gives that colour.",
+   "input": "throw follower",
+   "feedback": "colour cycling",
+   "numbers": {},
+   "needs": [
+    "pellet-pickup"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-base-onion",
+   "group": "level-pieces",
+   "what": "A base per follower kind stores spare followers, takes them in at night and lets the player call out or put back any number.",
+   "input": "use at the base",
+   "feedback": "count dialog",
+   "numbers": {},
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "follower-base-withdraw-deposit",
+   "group": "ui-menus",
+   "what": "At a base a small dialog moves followers between the field and storage.",
+   "input": "stick up / down",
+   "feedback": "numbers on both sides",
+   "numbers": {},
+   "needs": [
+    "follower-base-onion"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ship-parts-collect",
+   "group": "progression",
+   "what": "Parts lie in the world and must be carried back to the ship; each one repairs it a step.",
+   "input": "",
+   "feedback": "part lands in the ship, jingle",
+   "numbers": {
+    "parts": "30",
+    "required": "25"
+   },
+   "needs": [
+    "carry-by-many"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ship-parts-unlock-areas",
+   "group": "progression",
+   "what": "Reaching part counts opens the next area.",
+   "input": "",
+   "feedback": "new area message",
+   "numbers": {
+    "thresholds": "1,5,12,29"
+   },
+   "needs": [
+    "ship-parts-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "area-select-at-dawn",
+   "group": "ui-menus",
+   "what": "Each morning a map picks which open area to land in.",
+   "input": "menu",
+   "feedback": "area map",
+   "numbers": {},
+   "needs": [
+    "ship-parts-unlock-areas"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bomb-rock",
+   "group": "weapons",
+   "what": "A rock that explodes a moment after being thrown or when an enemy bites it, breaking walls and stunning bosses.",
+   "input": "carrier throws",
+   "feedback": "blast",
+   "numbers": {},
+   "needs": [
+    "follower-kind-bomb-carrier",
+    "splash-damage"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wall-gate-breakable",
+   "group": "level-pieces",
+   "what": "A wall or gate blocks the way until worn down by many follower hits or a bomb-rock.",
+   "input": "throw followers at it",
+   "feedback": "health of the wall drops, crack",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bridge-build-by-followers",
+   "group": "level-pieces",
+   "what": "Followers carry pieces to finish a bridge across a gap.",
+   "input": "send followers",
+   "feedback": "bridge grows",
+   "numbers": {},
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "push-box-by-many",
+   "group": "level-pieces",
+   "what": "A heavy box moves only when enough followers push it together.",
+   "input": "send followers",
+   "feedback": "box slides",
+   "numbers": {},
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hazard-fire-vent",
+   "group": "hazards",
+   "what": "A vent bursts fire on a cycle and burns followers in it unless fire-immune.",
+   "input": "",
+   "feedback": "flame column",
+   "numbers": {},
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-water-drown",
+   "group": "hazards",
+   "what": "Deep water drowns followers that are not water-immune unless pulled out.",
+   "input": "",
+   "feedback": "air meter",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-poison-gas",
+   "group": "hazards",
+   "what": "A gas cloud chokes followers inside it.",
+   "input": "",
+   "feedback": "purple cloud",
+   "numbers": {},
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-electric",
+   "group": "hazards",
+   "what": "An electric gate or wire shocks followers that touch it.",
+   "input": "",
+   "feedback": "sparks",
+   "numbers": {},
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "The leader has a health bar and is knocked out at zero; he cannot hurt big enemies alone.",
+   "input": "",
+   "feedback": "health bar",
+   "numbers": {
+    "amount": "unknown"
+   },
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "leader-punch",
+   "group": "combat-melee",
+   "what": "The leader can punch weakly when he has no followers.",
+   "input": "attack button",
+   "feedback": "punch",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "health-regen-at-base",
+   "group": "health",
+   "what": "Leader health refills between days.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "healing-items",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-health-regen",
+   "group": "enemies",
+   "what": "Some enemies slowly regain health when not being hit.",
+   "input": "",
+   "feedback": "",
+   "numbers": {
+    "regen": "0.15 per s",
+    "regen_high": "0.3 per s"
+   },
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-shake-off",
+   "group": "enemies",
+   "what": "An enemy with followers on it shakes or jumps, throwing them off.",
+   "input": "",
+   "feedback": "followers fly off",
+   "numbers": {},
+   "needs": [
+    "follower-latch-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-sleep-wake",
+   "group": "enemies",
+   "what": "An enemy sleeps in place until hit, alarmed by an ally, or something carried passes close.",
+   "input": "",
+   "feedback": "Z marks, wake jolt",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-swallow-followers",
+   "group": "enemies",
+   "what": "An enemy lunges and swallows followers in its bite; killing it while chewing frees them.",
+   "input": "",
+   "feedback": "bite, followers vanish",
+   "numbers": {
+    "per_bite": "1-3"
+   },
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-territory-leash",
+   "group": "enemies",
+   "what": "An enemy chases only inside its home area and walks back when led out.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [
+    "enemy-chase"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-alarm-call",
+   "group": "enemies",
+   "what": "A small guard enemy screams and wakes sleeping big enemies near it.",
+   "input": "",
+   "feedback": "scream sound",
+   "numbers": {},
+   "needs": [
+    "enemy-sleep-wake"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-weak-back",
+   "group": "enemies",
+   "what": "An enemy takes more damage from behind than in front.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-leap-crush",
+   "group": "enemies",
+   "what": "An enemy jumps up and lands, crushing everything under a wide circle.",
+   "input": "",
+   "feedback": "shadow, thud, flat followers",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-breath-fan",
+   "group": "enemies",
+   "what": "An enemy faces the leader, inhales, then breathes fire or wind in a fixed fan.",
+   "input": "",
+   "feedback": "inhale tell, flame fan",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-trip-on-miss",
+   "group": "enemies",
+   "what": "A charging enemy that misses trips and lies open for a moment.",
+   "input": "",
+   "feedback": "stumble",
+   "numbers": {},
+   "needs": [
+    "enemy-chase"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-burrow-ambush",
+   "group": "enemies",
+   "what": "An enemy hides underground and bursts out when followers enter its area, then burrows again when hurt.",
+   "input": "",
+   "feedback": "ground bulges",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-boulder-roll",
+   "group": "enemies",
+   "what": "An enemy inhales then fires a rolling boulder in a straight line that crushes what it hits until a wall.",
+   "input": "",
+   "feedback": "rolling boulder",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-hole-stun",
+   "group": "enemies",
+   "what": "Throwing a follower into an opening on an enemy stuns it open.",
+   "input": "throw into the opening",
+   "feedback": "stagger",
+   "numbers": {},
+   "needs": [
+    "follower-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-convert-followers",
+   "group": "enemies",
+   "what": "An enemy's spores turn nearby followers against the leader until whistled or freed.",
+   "input": "",
+   "feedback": "followers change colour, attack leader",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flying",
+   "group": "enemies",
+   "what": "Small flying creatures nibble or dive at the group.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-nectar-holder",
+   "group": "enemies",
+   "what": "A harmless floater drops nectar when a follower is thrown at it.",
+   "input": "throw at it",
+   "feedback": "drop falls",
+   "numbers": {},
+   "needs": [
+    "follower-maturity-nectar"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-burrowing-grub",
+   "group": "enemies",
+   "what": "Small grubs come out of the ground; one sex attacks, the other is harmless.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-water-bound",
+   "group": "enemies",
+   "what": "A creature lives only in water and attacks what wades in.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-harmless-forager",
+   "group": "enemies",
+   "what": "A shy creature steals and carries pellets to its den.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-death-drop",
+   "group": "pickups",
+   "what": "A killed creature leaves its body as a carcass to be carried home.",
+   "input": "",
+   "feedback": "item appears",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-fight",
+   "group": "bosses",
+   "what": "Big creatures guard arenas and ship parts; they have thousands of health.",
+   "input": "",
+   "feedback": "boss health bar",
+   "numbers": {
+    "health": "2000-30000"
+   },
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-drop-from-above",
+   "group": "bosses",
+   "what": "A boss is hidden until entered, then drops from the sky into the arena.",
+   "input": "",
+   "feedback": "shadow then landing",
+   "numbers": {},
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-stomp-cycle",
+   "group": "bosses",
+   "what": "A boss stomps a set number of times, checks its weak core for clingers, shakes them or rests.",
+   "input": "",
+   "feedback": "stomps, rest",
+   "numbers": {
+    "stomps": "4"
+   },
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-tongue-grab",
+   "group": "bosses",
+   "what": "A buried boss rears up and snatches followers with a long tongue; drool warns first.",
+   "input": "",
+   "feedback": "drool tell",
+   "numbers": {},
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-mouth-bomb-stun",
+   "group": "bosses",
+   "what": "A bomb thrown into the open mouth stuns the boss for a free hit window.",
+   "input": "throw bomb-rock",
+   "feedback": "stun stars",
+   "numbers": {},
+   "needs": [
+    "bomb-rock",
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-phases",
+   "group": "bosses",
+   "what": "Below half health the final boss adds a high crushing jump.",
+   "input": "",
+   "feedback": "roar, change of look",
+   "numbers": {
+    "threshold": "50%"
+   },
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "boss-phases",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-roar-knockback",
+   "group": "bosses",
+   "what": "The boss roars and knocks every follower near it back.",
+   "input": "",
+   "feedback": "roar, shockwave",
+   "numbers": {},
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-health-reset-next-day",
+   "group": "bosses",
+   "what": "Damage done to a boss is not kept over to the next day.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "boss-fight",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "day-timer",
+   "group": "time",
+   "what": "Each day lasts a fixed real time; a sun meter crosses the screen.",
+   "input": "",
+   "feedback": "sun meter",
+   "numbers": {
+    "length": "13.5 min"
+   },
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "day-sunset-warning",
+   "group": "time",
+   "what": "Near the end of the day a warning plays, then a countdown, then the day ends.",
+   "input": "",
+   "feedback": "alarm, countdown 10 to 0",
+   "numbers": {
+    "warning": "about 1 min"
+   },
+   "needs": [
+    "day-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "day-end-recall",
+   "group": "time",
+   "what": "At sunset followers near the leader or the bases are taken in; those left out alone are lost.",
+   "input": "",
+   "feedback": "tally of lost",
+   "numbers": {},
+   "needs": [
+    "day-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "night-predators-eat-strays",
+   "group": "hazards",
+   "what": "Any follower not in the group, not near a base and not buried is eaten in the night.",
+   "input": "",
+   "feedback": "loss screen",
+   "numbers": {},
+   "needs": [
+    "day-end-recall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "campaign-day-limit",
+   "group": "progression",
+   "what": "The whole game has a fixed number of days; when they run out the game ends.",
+   "input": "",
+   "feedback": "day counter",
+   "numbers": {
+    "days": "30"
+   },
+   "needs": [
+    "day-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "endings-by-collection",
+   "group": "progression",
+   "what": "Which ending plays depends on how many required items were brought back in time.",
+   "input": "",
+   "feedback": "ending scene",
+   "numbers": {
+    "best": "30",
+    "normal": "25"
+   },
+   "needs": [
+    "ship-parts-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "day-end-results",
+   "group": "ui-menus",
+   "what": "After each day a screen tallies parts, followers grown and lost.",
+   "input": "",
+   "feedback": "tally screen",
+   "numbers": {},
+   "needs": [
+    "day-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "challenge-mode",
+   "group": "match-rules",
+   "what": "A separate mode: grow as many followers as possible in one day in a chosen area.",
+   "input": "",
+   "feedback": "follower count",
+   "numbers": {},
+   "needs": [
+    "day-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-table",
+   "group": "scoring",
+   "what": "The top five results per area are kept for the challenge mode.",
+   "input": "enter name",
+   "feedback": "table screen",
+   "numbers": {
+    "top": "5"
+   },
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ship-log-journal",
+   "group": "ui-menus",
+   "what": "A log lists days, parts found and notes.",
+   "input": "menu",
+   "feedback": "log screen",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "creature-reel",
+   "group": "ui-menus",
+   "what": "A list of creatures met can be viewed.",
+   "input": "menu",
+   "feedback": "",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-sun-meter",
+   "group": "ui-hud",
+   "what": "A sun moves along a bar from dawn to dusk.",
+   "input": "",
+   "feedback": "sun bar",
+   "numbers": {},
+   "needs": [
+    "day-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "timer-display",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-follower-counts",
+   "group": "ui-hud",
+   "what": "The HUD shows followers in the group, in the field, and in total.",
+   "input": "",
+   "feedback": "three counts",
+   "numbers": {},
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-parts-counter",
+   "group": "ui-hud",
+   "what": "The HUD shows parts found so far.",
+   "input": "",
+   "feedback": "counter",
+   "numbers": {},
+   "needs": [
+    "ship-parts-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-day-number",
+   "group": "ui-hud",
+   "what": "The current day number is shown.",
+   "input": "",
+   "feedback": "number",
+   "numbers": {},
+   "needs": [
+    "campaign-day-limit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "health-bar",
+   "group": "ui-hud",
+   "what": "A ring meter shows the leader's health.",
+   "input": "",
+   "feedback": "bar",
+   "numbers": {},
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "The game saves at the end of each day.",
+   "input": "",
+   "feedback": "save icon",
+   "numbers": {},
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "save-slots",
+   "group": "save",
+   "what": "Several separate save files can be kept and picked.",
+   "input": "menu",
+   "feedback": "slot list",
+   "numbers": {},
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-slots",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "feedback": "title screen",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "feedback": "pause screen",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sound volume, controls and display.",
+   "input": "menu",
+   "feedback": "options screen",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Music and ambient sound play under play and change by place or moment.",
+   "input": "",
+   "feedback": "music",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "follower-sounds",
+   "group": "audio-feedback",
+   "what": "Each follower action has its own small sound (pluck, throw, carry chant, death).",
+   "input": "",
+   "feedback": "sounds",
+   "numbers": {},
+   "needs": [
+    "follower-group"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cutscenes",
+   "group": "meta",
+   "what": "A short scene plays when a part is returned or an ending is reached.",
+   "input": "",
+   "feedback": "",
+   "numbers": {},
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "walking",
+  "walk-analog-speed",
+  "camera-follow-behind",
+  "camera-snap-behind",
+  "camera-zoom",
+  "camera-angle-toggle",
+  "throw-cursor",
+  "wading-shallow-water",
+  "no-fall-damage",
+  "follower-pluck",
+  "follower-group",
+  "follower-cap-field",
+  "follower-throw",
+  "follower-throw-height-by-kind",
+  "follower-whistle-recall",
+  "follower-whistle-extinguish",
+  "follower-dismiss-sort",
+  "follower-idle-task",
+  "follower-group-steer",
+  "follower-latch-attack",
+  "follower-swarm-attack",
+  "follower-maturity-stages",
+  "follower-maturity-ground-growth",
+  "follower-maturity-nectar",
+  "follower-maturity-loss-on-hit",
+  "follower-kinds",
+  "follower-kind-fire-immune",
+  "follower-kind-water-immune",
+  "follower-kind-bomb-carrier",
+  "follower-death",
+  "carry-by-many",
+  "carry-to-base",
+  "pellet-pickup",
+  "pellet-to-seeds",
+  "carcass-to-seeds",
+  "pellet-plant",
+  "follower-base-onion",
+  "follower-base-withdraw-deposit",
+  "ship-parts-collect",
+  "ship-parts-unlock-areas",
+  "area-select-at-dawn",
+  "bomb-rock",
+  "wall-gate-breakable",
+  "bridge-build-by-followers",
+  "push-box-by-many",
+  "hazard-fire-vent",
+  "hazard-water-drown",
+  "hazard-poison-gas",
+  "hazard-electric",
+  "hit-points",
+  "leader-punch",
+  "health-regen-at-base",
+  "enemy-health-regen",
+  "enemy-shake-off",
+  "enemy-sleep-wake",
+  "enemy-swallow-followers",
+  "enemy-territory-leash",
+  "enemy-alarm-call",
+  "enemy-weak-back",
+  "enemy-leap-crush",
+  "enemy-breath-fan",
+  "enemy-trip-on-miss",
+  "enemy-burrow-ambush",
+  "enemy-boulder-roll",
+  "enemy-hole-stun",
+  "enemy-convert-followers",
+  "enemy-flying",
+  "enemy-nectar-holder",
+  "enemy-burrowing-grub",
+  "enemy-water-bound",
+  "enemy-harmless-forager",
+  "enemy-death-drop",
+  "boss-fight",
+  "boss-drop-from-above",
+  "boss-stomp-cycle",
+  "boss-tongue-grab",
+  "boss-mouth-bomb-stun",
+  "boss-phases",
+  "boss-roar-knockback",
+  "boss-health-reset-next-day",
+  "day-timer",
+  "day-sunset-warning",
+  "day-end-recall",
+  "night-predators-eat-strays",
+  "campaign-day-limit",
+  "endings-by-collection",
+  "day-end-results",
+  "challenge-mode",
+  "high-score-table",
+  "ship-log-journal",
+  "creature-reel",
+  "hud-sun-meter",
+  "hud-follower-counts",
+  "hud-parts-counter",
+  "hud-day-number",
+  "health-bar",
+  "autosave",
+  "save-slots",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "music-ambience",
+  "follower-sounds",
+  "cutscenes"
+ ],
+ "not_sure": [
+  "Leader walk speed and health amount were not found.",
+  "Throw damage, pummel damage per second and attack bonus by maturity stage are from memory only.",
+  "Which gates break by bomb-rock and which by many followers is not settled.",
+  "Behaviour of the gas floater, the fliers and the water-bound creatures is from memory.",
+  "Save timing (end of each day) is from memory.",
+  "Bad ending is described two ways (leader dies vs ship fails); either is just a lose screen for us."
+ ]
+}

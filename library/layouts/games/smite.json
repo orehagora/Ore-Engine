@@ -1,0 +1,228 @@
+{
+ "key": "smite",
+ "title": "One map: 3 lanes, jungle, mirrored bases in opposite corners, 12 towers; one map only",
+ "archetype": "lanes",
+ "grid": 2,
+ "speed": 5.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "BASE A",
+   "rect": [
+    0,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LANE SHORT",
+   "rect": [
+    12,
+    0,
+    24,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "JUNGLE MID",
+   "rect": [
+    36,
+    0,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LANE LONG",
+   "rect": [
+    60,
+    0,
+    24,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "BASE B",
+   "rect": [
+    84,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "OBJECTIVE PIT",
+   "rect": [
+    36,
+    -8,
+    12,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    12,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    36,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    60,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    84,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    37,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    5,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    6,
+    6
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    89,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    41,
+    -4
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    91,
+    6
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [
+  [
+   "r2",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

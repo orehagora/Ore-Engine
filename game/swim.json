@@ -1,0 +1,19 @@
+{
+	"_about": "The swimming_deep_water base (engine/game/swim.h). A record's \"swim\" object switches it on; each key below is its default and the record's own keys win. Depths are metres of water over the feet; breath and times in seconds; speeds in m/s; speed shares multiply the walk speed. Our own numbers.",
+	"defaults": {
+		"swim_depth": 1.2, "wade_depth": 0.9, "float": 1.35,
+		"wade": 0.8, "surface": 0.65, "under": 0.6,
+		"rise": 2.4, "sink": 2.0, "buoy": 1.8, "lift": 60, "jump_out": 5.5, "gravity": 20, "plunge": 4,
+		"breath": 15, "refill": 2, "drown_every": 1, "drown_damage": 1, "head_out": 0.2,
+		"dive_event": 2.0, "swam_every": 10,
+		"deep": 6, "deep_max": 8,
+		"colour": "#3a6ea8", "tint": "#1e4a78", "fog": [0, 14],
+		"wet": "wet",
+		"creatures": ["fish"], "creature_cap": 4, "creature_every": 3, "creature_ring": [8, 24],
+		"water": [], "currents": []
+	},
+	"creatures": {
+		"fish": {"called": "fish", "behaviour": "passive", "health": 3, "damage": 0, "speed": 1.6, "spawn": "water", "aquatic": true, "group": [1, 3], "drops": [], "xp": 1},
+		"jellyfish": {"called": "drifter", "behaviour": "hostile", "health": 4, "damage": 2, "speed": 0.6, "spawn": "water", "aquatic": true, "group": [1, 1], "drops": [], "xp": 2}
+	}
+}

@@ -1,0 +1,136 @@
+{
+ "file": "engine/game/cover.cpp",
+ "lines": 191,
+ "summary": "cover_shooting: data cover points; directional hiding from sight and shots; the player's snap/leave, blind fire and pop-out by aiming; bots that pick, hold, peek, abandon and flank cover; the auto-player's cover use; drawn as low (non-solid) walls.",
+ "atoms": [
+  {
+   "id": "cover",
+   "what": "Cover points are read from cover.points (at, face direction toward danger, w, h); relative moves them round the player's start once; each is drawn as a low wall on its danger side (not solid).",
+   "record_keys": ["cover", "cover.points", "cover.points[].at", "cover.points[].face", "cover.points[].w", "cover.points[].h", "cover.relative"],
+   "data_files": [],
+   "functions": ["Cover::make", "Cover::ready", "Cover::render"],
+   "hooks": {"build": "creatures.cpp:112 Mobs::setup -> Cover::make", "draw": "creatures.cpp:1061 Mobs::render -> cover->render"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::player (relative)"],
+   "bot": "none",
+   "checked_by": ["cover_checks.cpp: cover: no \"cover\", no cover (old records unchanged)"],
+   "hard_coded": ["w 1.6, h 1.0 defaults", "wall colour #7a6a50, 0.3 m thick, 0.45 m in front"]
+  },
+  {
+   "id": "cover-directional-hide",
+   "what": "A body in cover and not popped out is hidden from, and shielded from shots by, anyone in front of the point (dot of face and direction to them > arc); from the side it is open.",
+   "record_keys": ["cover.arc"],
+   "data_files": [],
+   "functions": ["Cover::hidden"],
+   "hooks": {"step": "bots.cpp:196 bot sight; guns.cpp:344/352 shot hits"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Mobs::cover", "Brain::hid/cover"],
+   "bot": "none",
+   "checked_by": ["cover_checks.cpp: cover: Caps Lock snaps the player onto the point; hidden from the front ..., open from the side", "cover_checks.cpp: cover: ... a shot from the front passes it while hidden"],
+   "hard_coded": ["arc 0.2", "bot must be within 0.9 m of its point"]
+  },
+  {
+   "id": "cover-snap-take-leave",
+   "what": "The player's cover key (Caps Lock) snaps to the nearest free point within snap m (pulled onto it at 12/s, walk input zeroed) and pressed again leaves; walking away from the wall (input against face < -0.5) also leaves; death leaves.",
+   "record_keys": ["cover.snap"],
+   "data_files": [],
+   "functions": ["Cover::steer", "Cover::take", "Cover::leave"],
+   "hooks": {"step": "game.cpp:1007 arena->mobs.cover->steer (before arena->tick)", "keys": "game.cpp:347 \"cover\" (where arena && mobs.cover)", "events": "\"cover\" take"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::player.position", "Game::held", "Survival::dead"],
+   "bot": "see bot-cover-player",
+   "checked_by": ["cover_checks.cpp: cover: Caps Lock snaps the player onto the point ... back out ... takes 1"],
+   "hard_coded": ["snap 1.6 default", "pull rate 12", "leave threshold -0.5"]
+  },
+  {
+   "id": "cover-blind-fire",
+   "what": "A player shot fired from cover while not popped out gets +blind degrees of spread.",
+   "record_keys": ["cover.blind"],
+   "data_files": [],
+   "functions": ["Cover::blind_shot"],
+   "hooks": {"step": "guns.cpp:262 cone += cv->blind_shot", "events": "\"cover\" blind_fire"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Guns"],
+   "bot": "the auto-player blind fires while hidden",
+   "checked_by": ["cover_checks.cpp: cover: ... blind fire +9 deg"],
+   "hard_coded": ["blind 9 default"]
+  },
+  {
+   "id": "cover-pop-out-aim",
+   "what": "Aiming with the orbit camera's aim button while in cover pops the player out: visible and accurate; letting go hides again.",
+   "record_keys": ["orbit"],
+   "data_files": [],
+   "functions": ["Cover::steer"],
+   "hooks": {"step": "game.cpp:1007 cover->steer", "events": "\"cover\" pop_out"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::orbit (aiming, want_aim)"],
+   "bot": "the auto-player alternates pop out (sets orbit want_aim) and hide",
+   "checked_by": ["cover_checks.cpp: cover: ... popped, out shots ..."],
+   "hard_coded": []
+  },
+  {
+   "id": "bot-cover-pick-and-hold",
+   "what": "A bot with a foe in sight looks every 0.5 s for the nearest free point within pick m that faces the foe (at least 4 m from it), runs to it, snaps onto it and alternates hiding (hide s) and peeking to fire (peek s).",
+   "record_keys": ["cover.pick", "cover.hide", "cover.peek"],
+   "data_files": [],
+   "functions": ["Cover::bot", "Cover::free_near"],
+   "hooks": {"step": "bots.cpp:244 Bots::_think -> m.cover->bot"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Brain (cover, hid, phase_t, cover_t)", "Mob::p (snapped)"],
+   "bot": "none",
+   "checked_by": ["cover_checks.cpp: cover: a bot runs to the free point facing its foe, hides and pops out in turns"],
+   "hard_coded": ["pick 25 default", "hide [1.2, 2.0], peek [1.0, 1.6]", "0.5 s scan", "4 m min from foe", "faces foe dot 0.5", "0.9 m arrival"]
+  },
+  {
+   "id": "bot-cover-abandon-flanked",
+   "what": "A bot leaves its cover (or a hurt or ammo-hunting bot drops it) when its foe gets round the side of the point.",
+   "record_keys": ["cover.arc"],
+   "data_files": [],
+   "functions": ["Cover::bot"],
+   "hooks": {"step": "Bots::_think -> Cover::bot"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Brain"],
+   "bot": "none",
+   "checked_by": ["cover_checks.cpp: cover: ... it leaves when the foe gets round the side"],
+   "hard_coded": []
+  },
+  {
+   "id": "bot-flank-hidden-foe",
+   "what": "When a bot in cover has not seen its foe for flank_after s and no team-mate is already flanking, it leaves cover for a spot flank degrees round the foe (on the side the foe's own cover leaves open, at least 6 m out) until it sees the foe or arrives.",
+   "record_keys": ["cover.flank_after", "cover.flank"],
+   "data_files": [],
+   "functions": ["Cover::bot"],
+   "hooks": {"step": "Bots::_think -> Cover::bot", "events": "\"cover\" flank"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Brain (flank, flank_at, unseen_t)", "other bots' brains (one flanker a team)"],
+   "bot": "none",
+   "checked_by": ["cover_checks.cpp: cover: with the player hidden 2 s, one bot (never both) flanks round the cover and sees the player in it"],
+   "hard_coded": ["flank_after 4, flank 100 deg defaults", "min 6 m", "1 m arrival"]
+  },
+  {
+   "id": "bot-cover-player",
+   "what": "The auto-player takes the free point within use m that faces the nearest other-team bot within 30 m (running to it first), leaves when flanked or nobody is left, and alternates popping out and hiding on the peek/hide timers; its plan line says so.",
+   "record_keys": ["cover.use"],
+   "data_files": [],
+   "functions": ["Cover::steer (ai branch)"],
+   "hooks": {"bot": "game.cpp:1007 cover->steer(..., ai && !cursor)", "plan": "game.cpp:1775 Cover::of(*this)->doing"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Mobs::live (bots)", "Game::orbit want_aim", "Game::guns trigger (plan words)"],
+   "bot": "this is the auto-player's cover brain",
+   "checked_by": ["cover_checks.cpp: cover: the auto-player takes cover from two bots, blind fires, pops out, earns Take Cover"],
+   "hard_coded": ["use 12 default", "30 m foe search"]
+  }
+ ],
+ "overlaps": [
+  {"with": "game.cpp", "what": "The \"cover\" key (C in the key table, Caps Lock per cover.h) shares its default C with melee \"block\" (game.cpp:267); both can be live when a record has melee and cover."},
+  {"with": "bots.cpp", "what": "Cover state lives inside Brain (bots.h) and Cover::bot overrides Bots' movement; cover cannot be used without bots."},
+  {"with": "guns.cpp", "what": "Hidden-from-front shielding is checked in guns' hit loops and bots' sight separately; the player's pop-out depends on the orbit camera's aim state."}
+ ],
+ "coupling": [
+  "Cover::steer dereferences g.arena->mobs (walking sim only; it is called only from game.cpp:1007 after the sandbox return).",
+  "Pop-out needs Game::orbit (orbit.h); blind fire words read Game::guns->trigger.",
+  "Cover::of falls back to g.box->mobs.cover, so a sandbox record with cover would make points that bots there could use, but the player side never runs in the block world.",
+  "Owned by Mobs (made in Mobs::setup), not by Game."
+ ],
+ "notes": "Cover state (player at/out, points' by/mine, bots' cover fields in Brain, placed flag, counts, rng) is NOT saved: a live rebuild drops the player out of cover and, with relative points, re-offsets them from the player's current position (placed resets). Cover::steer runs in game.cpp before arena->tick, so creature/bot thinking that step sees the new cover state. Points are not solid (shortcut noted in cover.h)."
+}

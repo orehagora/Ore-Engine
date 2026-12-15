@@ -1,0 +1,341 @@
+{
+	"achievement_plan": [
+		{
+			"condition": "Complete the required objective of the planned playable scope and trigger its result.",
+			"id": "first-objective",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Required objective and result or transition trigger"
+				}
+			],
+			"mechanics": [
+				"reach-goal"
+			],
+			"scope": "objective",
+			"tier": "completion"
+		}
+	],
+	"achievements": [
+		{
+			"at": "/placed",
+			"kind": "placed"
+		},
+		{
+			"at": "/killed",
+			"kind": "killed"
+		},
+		{
+			"at": "/money",
+			"kind": "money"
+		},
+		{
+			"at": "/wins",
+			"kind": "wins"
+		}
+	],
+	"actor_roster": {
+		"achievement_bindings": [
+			{
+				"achievement_id": "first-objective",
+				"sections": [
+					"area1"
+				],
+				"slot_ids": [
+					"goal"
+				]
+			}
+		],
+		"actors": [
+			{
+				"achievement_ids": [],
+				"ai": "Player AI",
+				"animations": [
+					"idle or ready",
+					"primary input action",
+					"interaction or result feedback"
+				],
+				"autonomous": false,
+				"id": "player",
+				"label": "Player-controlled role",
+				"mechanics": [
+					"free-pan"
+				],
+				"role": "player",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Player-controlled role"
+			},
+			{
+				"achievement_ids": [
+					"first-objective"
+				],
+				"ai": "NA",
+				"animations": [
+					"available",
+					"objective result",
+					"transition"
+				],
+				"autonomous": false,
+				"id": "goal",
+				"label": "Required goal and result trigger",
+				"mechanics": [
+					"reach-goal"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Required goal and result trigger"
+			}
+		],
+		"non_player_ai": "NA"
+	},
+	"base_genre": "Walking sim",
+	"features": [
+		"selecting units",
+		"unit orders",
+		"base building",
+		"gathered resources",
+		"unit production",
+		"fog of war",
+		"boats",
+		"roads and junctions",
+		"missions",
+		"factions and reputation",
+		"using an item on a target",
+		"power-ups",
+		"grid build mode",
+		"tech tree",
+		"base defence",
+		"triggers and scripted events",
+		"difficulty levels",
+		"a craft that floats over the ground",
+		"building pieces (walls, ramps)",
+		"save and load"
+	],
+	"key": "rts",
+	"layout": "res://library/layouts/games/command_and_conquer.json",
+	"layout_style": "strategy_map",
+	"level_count": 0,
+	"levels": [
+		{
+			"id": "area1",
+			"level": "res://library/layouts/levels/command_and_conquer.json",
+			"level_from": "command_and_conquer",
+			"match": 0,
+			"name": "Area 1",
+			"needs": []
+		}
+	],
+	"mechanics": [
+		{
+			"from": "prompt",
+			"id": "free-pan",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "real-time",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "unit-selection",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "unit-commands",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "base-building",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "resources",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "unit-production",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "fog-of-war",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "camera-zoom",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "aim-down-sights",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "projectiles",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "boats",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "road-network",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "missions",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "factions",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "score",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "economy",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "use-item-on",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "power-ups",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "grid-build",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "tech-tree",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "base-defence",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "scripted-triggers",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "difficulty",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "radar",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "hover-craft-ride",
+			"score": 100
+		}
+	],
+	"missing": [
+		"armour",
+		"enemy-ai",
+		"creature-pathfinding",
+		"building",
+		"save-load"
+	],
+	"passed": false,
+	"prompt": "rts",
+	"reference_studies": [
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "Hero orders and associated cast attacks are handled separately. Patch 7.42a identifies explicit priority, stop behavior, turning before a cast and cast range.",
+					"mechanic": "unit-commands",
+					"source": "https://www.dota2.com/newsentry/689774670193362169"
+				}
+			],
+			"scope": "Standard match, with behavior checked against Valve patch 7.42a",
+			"steam_appid": "570",
+			"title": "Dota 2"
+		},
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "The player establishes a shelter and expands it into a defended structure while other players inhabit the same persistent server.",
+					"mechanic": "base-building",
+					"source": "https://store.steampowered.com/app/252490/Rust/"
+				}
+			],
+			"scope": "Facepunch Steam PC live release, default survival on procedural or custom servers",
+			"steam_appid": "252490",
+			"title": "Rust"
+		},
+		{
+			"checked_on": "2026-12-06",
+			"observations": [
+				{
+					"fact": "Six main resources: energy credits, minerals, food, consumer goods, alloys and trade.",
+					"mechanic": "resources",
+					"source": "https://en.wikipedia.org/wiki/Stellaris_(video_game)"
+				}
+			],
+			"scope": "Steam release (Paradox, PC 2016), base game single-player and multiplayer campaigns; DLC content noted only where achievements reference it",
+			"steam_appid": "281990",
+			"title": "Stellaris"
+		}
+	],
+	"removed": [],
+	"stage": 1,
+	"title": "command_and_conquer",
+	"title_from": "mechanics",
+	"title_ref": "command_and_conquer",
+	"ui": [
+		{
+			"kind": "counter",
+			"label": "SCORE",
+			"mechanic": "score"
+		},
+		{
+			"kind": "counter",
+			"label": "MONEY",
+			"mechanic": "economy"
+		},
+		{
+			"kind": "own",
+			"label": "RADAR",
+			"mechanic": "radar"
+		},
+		{
+			"kind": "bar",
+			"label": "SHIELD",
+			"mechanic": "armour"
+		}
+	]
+}

@@ -1,0 +1,34 @@
+{
+  "_about": "Base npc_life_sim (engine/game/life.h): the numbers a record's \"life\" starts from, a starter village (\"kit\", used when the record's life has no people) and the achievements a game with \"life\" gains. Our own names and numbers.",
+  "defaults": {
+    "needs": {"hunger": {"decay": 6, "start": 70}, "energy": {"decay": 4, "start": 80}, "fun": {"decay": 5, "start": 60}, "social": {"decay": 3, "start": 55}},
+    "moods": [[75, "HAPPY"], [50, "FINE"], [25, "LOW"], [0, "MISERABLE"]],
+    "urgent": 20, "content": 70, "speed": 1.6, "reach": 2.2, "chat_reach": 2.4, "hour_s": 25, "start_h": 8, "relative": true,
+    "friend": {"chat": 2, "gift": 3, "like": 6, "love": 12, "hate": -6, "per_heart": 10, "max": 100, "social": 30},
+    "leave": {"below": 15, "hours": 24}, "arrive_from": [18, 0], "bot_visits": true,
+    "nav": {"budget": 150, "radius": 40, "nodes": 3000}
+  },
+  "kit": {
+    "objects": {
+      "stall": {"at": [-6, -10], "glb": "res://assets/level/market_stall/market_stall.glb", "gives": {"hunger": 45}, "hours": 1, "verb": "EAT", "users": 2},
+      "well": {"at": [7, -9], "glb": "res://assets/level/well/well.glb", "gives": {"hunger": 20, "social": 10}, "hours": 0.5, "verb": "DRAW WATER", "users": 1},
+      "bench": {"at": [4, -3], "glb": "res://assets/level/bench/bench.glb", "gives": {"energy": 25}, "hours": 1, "verb": "REST", "users": 2},
+      "fire": {"at": [0, -16], "glb": "res://assets/level/campfire/campfire.glb", "gives": {"fun": 30, "social": 25}, "hours": 1.5, "verb": "SIT BY THE FIRE", "users": 3},
+      "fountain": {"at": [-5, -3], "glb": "res://assets/level/fountain/fountain.glb", "gives": {"fun": 25}, "hours": 1, "verb": "WATCH THE FOUNTAIN", "users": 2}
+    },
+    "people": {
+      "mia": {"name": "MIA", "glb": "res://assets/actors/h_farmer/h_farmer.glb", "home": [-12, -13], "likes": ["flower"], "loves": ["pie"], "hates": ["rock"],
+              "schedule": [{"from": 7, "to": 12, "at": [-11, -22], "verb": "TEND THE FIELD", "gives": {"fun": 2}}, {"from": 21, "to": 6, "at": "home", "verb": "SLEEP", "gives": {"energy": 14}}]},
+      "bo": {"name": "BO", "glb": "res://assets/actors/h_builder/h_builder.glb", "home": [12, -13], "likes": ["rock"], "loves": ["pie"], "hates": ["flower"],
+             "schedule": [{"from": 8, "to": 15, "at": [12, -22], "verb": "BUILD", "gives": {"fun": 1}}, {"from": 22, "to": 7, "at": "home", "verb": "SLEEP", "gives": {"energy": 14}}]},
+      "ana": {"name": "ANA", "glb": "res://assets/actors/h_healer/h_healer.glb", "home": [0, -26], "likes": ["flower"], "loves": ["herb"], "hates": [],
+              "arrives": {"day": 2}, "schedule": [{"from": 22, "to": 7, "at": "home", "verb": "SLEEP", "gives": {"energy": 14}}]}
+    },
+    "pack": {"items": {"flower": {"called": "FLOWER", "shape": "fruit", "colours": {"a": "#e070b0"}, "price": 2}, "pie": {"called": "PIE", "shape": "bread", "price": 6}, "rock": {"called": "ROCK", "shape": "heap", "price": 1}, "herb": {"called": "HERB", "shape": "fibre", "price": 3}}},
+    "starts_with": {"flower": 3, "pie": 1}
+  },
+  "achievements": [
+    {"id": "good_neighbour", "name": "Good Neighbour", "at": "/ev/friend_up", "n": 1, "plan": "chat with the neighbours and give them things they like until one likes you more"},
+    {"id": "thoughtful", "name": "Thoughtful", "at": "/ev/gift", "n": 1, "plan": "give a neighbour something from the bag"}
+  ]
+}

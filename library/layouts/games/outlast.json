@@ -1,0 +1,262 @@
+{
+ "key": "outlast",
+ "title": "first areas (8-12 areas)",
+ "archetype": "room_chain",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ENTRANCE",
+   "rect": [
+    0,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "ADMIN CORRIDOR",
+   "rect": [
+    14,
+    0,
+    20,
+    4
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "OFFICE",
+   "rect": [
+    34,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "LOCKED GATE",
+   "rect": [
+    44,
+    0,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "WARD CELLS",
+   "rect": [
+    32,
+    10,
+    20,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "VENT CRAWL",
+   "rect": [
+    18,
+    10,
+    14,
+    4
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "POWER ROOM",
+   "rect": [
+    8,
+    10,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "SEWER CHASE",
+   "rect": [
+    -16,
+    10,
+    24,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    14,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    34,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    44,
+    1
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    51,
+    10
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    32,
+    11
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    18,
+    11
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    8,
+    11
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    35,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "key",
+   "at": [
+    36,
+    2
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    19,
+    11
+   ]
+  },
+  {
+   "kind": "switch",
+   "at": [
+    9,
+    11
+   ],
+   "id": "A",
+   "label": "SWITCH A"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -15,
+    11
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r8",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "slow explore, chase, puzzle gate, hide",
+  "a scare or chase every 5-10 minutes"
+ ],
+ "mechanics": []
+}

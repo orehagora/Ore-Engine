@@ -1,0 +1,194 @@
+{
+ "key": "microsoft_flight_simulator",
+ "title": "one airfield and its surroundings (world-scale, no levels)",
+ "archetype": "airfield",
+ "grid": 2,
+ "speed": 25,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "STAND",
+   "rect": [
+    0,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "TAXI",
+   "rect": [
+    16,
+    0,
+    40,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "track",
+   "label": "RUNWAY",
+   "rect": [
+    56,
+    0,
+    60,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CLIMB ZONE",
+   "rect": [
+    76,
+    12,
+    40,
+    30
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CRUISE CORRIDOR",
+   "rect": [
+    16,
+    12,
+    60,
+    30
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "APPROACH ZONE",
+   "rect": [
+    -24,
+    12,
+    40,
+    30
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "track",
+   "label": "RUNWAY 2",
+   "rect": [
+    -24,
+    42,
+    60,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    56,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    115,
+    12
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    76,
+    13
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    16,
+    13
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    -23,
+    42
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    57,
+    1
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -23,
+    43
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "notes": [
+  "start-up, taxi, take-off, climb, cruise, descent, approach, landing",
+  "12-20 hand-made airfields"
+ ],
+ "mechanics": []
+}

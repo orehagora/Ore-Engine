@@ -1,0 +1,280 @@
+{
+ "key": "metal_gear_solid",
+ "title": "first areas (12-15 areas, backtracking with stronger card)",
+ "archetype": "facility_chain",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OUTDOOR DOCK",
+   "rect": [
+    0,
+    0,
+    24,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "VEHICLE HANGAR",
+   "rect": [
+    24,
+    0,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CARD LEVEL 1 ROOM",
+   "rect": [
+    44,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "CATWALK",
+   "rect": [
+    54,
+    0,
+    24,
+    14
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STORAGE BUILDING",
+   "rect": [
+    60,
+    14,
+    18,
+    14
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BASEMENT FLOOR",
+   "rect": [
+    44,
+    14,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LOCKED ROOM",
+   "rect": [
+    34,
+    14,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS AREA",
+   "rect": [
+    14,
+    14,
+    20,
+    14
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    44,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    54,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    77,
+    14
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    60,
+    15
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    44,
+    15
+   ],
+   "key": "B"
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    34,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "key",
+   "at": [
+    45,
+    1
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    55,
+    1
+   ]
+  },
+  {
+   "kind": "key",
+   "at": [
+    45,
+    15
+   ],
+   "key": "B",
+   "label": "KEY B"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    15,
+    15
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    16,
+    16
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "guard loops 2-6 steps, cameras in corners",
+  "8 boss encounters, areas visited twice"
+ ],
+ "mechanics": []
+}

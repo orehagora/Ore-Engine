@@ -1,0 +1,276 @@
+{
+ "key": "soma",
+ "title": "Site 1: linear corridors with side rooms, creature hall with cover, locked door needing power item; 5 more sites",
+ "archetype": "linear_rooms",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ENTRY CORRIDOR",
+   "rect": [
+    0,
+    0,
+    12,
+    4
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LAB 1",
+   "rect": [
+    12,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CREATURE HALL",
+   "rect": [
+    22,
+    0,
+    16,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "SIDE CORRIDOR",
+   "rect": [
+    38,
+    0,
+    12,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "PUZZLE ROOM",
+   "rect": [
+    38,
+    14,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LOCKED DOOR HALL",
+   "rect": [
+    28,
+    14,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "EXIT ROOM",
+   "rect": [
+    18,
+    14,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "room",
+   "label": "NOTE ROOM",
+   "rect": [
+    12,
+    -6,
+    6,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    12,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    22,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    38,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    47,
+    14
+   ],
+   "flag": "P"
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    38,
+    15
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    28,
+    15
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    13,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    2
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    16,
+    5
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    29,
+    7
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "key",
+   "at": [
+    43,
+    7
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    22,
+    19
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    14,
+    -3
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "switch",
+   "at": [
+    45,
+    6
+   ],
+   "id": "P",
+   "label": "SWITCH"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    24,
+    19
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "optional": [
+  [
+   "r1",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

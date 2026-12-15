@@ -1,0 +1,1778 @@
+{
+ "key": "super_smash_bros_melee",
+ "world": "side view",
+ "camera": [
+  "side"
+ ],
+ "unit": "match",
+ "atoms": [
+  {
+   "id": "side-scroller",
+   "group": "camera",
+   "what": "The camera looks at the play plane from the side and scrolls with the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "side-scroller",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-multi-target-zoom-ko",
+   "group": "camera",
+   "what": "The side camera zooms in tight and flashes on a knock-out before widening again.",
+   "input": "",
+   "numbers": {},
+   "feedback": "zoom and flash on KO",
+   "needs": [
+    "camera-multi-target-zoom"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-multi-target-zoom",
+   "group": "camera",
+   "what": "The camera pans and zooms to keep every fighter or player in frame.",
+   "input": "",
+   "numbers": {},
+   "feedback": "camera widens as players spread",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "offscreen-marker-bubble",
+   "group": "ui-hud",
+   "what": "A fighter outside the view shows as a magnified bubble at the screen edge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "edge bubble with the fighter inside",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fight-plane-2d",
+   "group": "world",
+   "what": "All fighters move on one flat plane even though the models are 3D.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "side-scroller",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The avatar walks on the ground in any direction at a set speed.",
+   "input": "stick or WASD",
+   "numbers": {},
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk-dash-run",
+   "group": "movement",
+   "what": "A light tilt walks, a quick full tilt starts a dash that turns into a run; each fighter has its own speeds.",
+   "input": "stick tilt",
+   "numbers": {},
+   "feedback": "walk, dash, run animations",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jumping",
+   "group": "movement",
+   "what": "The avatar leaps up and falls back under gravity.",
+   "input": "jump button",
+   "numbers": {},
+   "feedback": "jump animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump-short-hop",
+   "group": "movement",
+   "what": "Tapping jump gives a short hop, holding gives a full jump.",
+   "input": "tap or hold jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "variable-jump",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump-air-count",
+   "group": "movement",
+   "what": "A fighter has a set number of jumps in the air, usually one, up to five for floaty ones.",
+   "input": "jump in air",
+   "numbers": {
+    "count": "1 to 5"
+   },
+   "feedback": "",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "double-jump",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "air-control",
+   "group": "movement",
+   "what": "The avatar can steer left and right while airborne.",
+   "input": "direction in air",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fall-speed-per-fighter",
+   "group": "movement",
+   "what": "Each fighter falls at its own fixed top speed.",
+   "input": "",
+   "numbers": {
+    "fall speed": "1.3 to 3.1 units per frame"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fast-fall",
+   "group": "movement",
+   "what": "Pressing down at the top of a jump or while falling drops at a faster speed.",
+   "input": "down in air",
+   "numbers": {},
+   "feedback": "spark at fast-fall start",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weight-per-fighter",
+   "group": "damage",
+   "what": "Each fighter has a weight; heavier ones are launched less far.",
+   "input": "",
+   "numbers": {
+    "weight": "55 to 117"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "knockback",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "platform-one-way",
+   "group": "level-pieces",
+   "what": "Thin platforms let fighters jump up through them and drop down through by pressing down.",
+   "input": "down on platform",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "level-pieces",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ledge-grab",
+   "group": "movement",
+   "what": "Reaching a stage edge while falling hangs on it, one fighter per ledge, with brief invulnerability; hanging too long drops the fighter.",
+   "input": "jump near ledge",
+   "numbers": {
+    "intangible": "30 frames",
+    "hang limit under 100 percent": "11 s",
+    "hang limit at 100 percent or more": "8 s"
+   },
+   "feedback": "hang pose",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ledge-grab",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ledge-getup-options",
+   "group": "movement",
+   "what": "From a ledge the fighter climbs, attacks, rolls, jumps or drops; above a damage threshold get-ups are slower.",
+   "input": "direction or button on ledge",
+   "numbers": {
+    "slow get-up threshold": "100 percent"
+   },
+   "feedback": "get-up animations",
+   "needs": [
+    "ledge-grab"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ledge-grab",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "air-dodge",
+   "group": "movement",
+   "what": "Once per airtime the fighter dodges in the air, briefly untouchable, then falls helpless.",
+   "input": "shield in air",
+   "numbers": {
+    "length": "49 frames",
+    "untouchable": "about 26 frames"
+   },
+   "feedback": "flash",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "dodge-roll",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "helpless-fall",
+   "group": "movement",
+   "what": "After a recovery move or air dodge the fighter cannot act until it lands or grabs a ledge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "darkened fighter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "percent-damage",
+   "group": "damage",
+   "what": "Hits add damage percentage; no death by damage; higher percent means hits launch farther.",
+   "input": "",
+   "numbers": {},
+   "feedback": "big percent number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "percent-damage",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "knockback-scaling",
+   "group": "damage",
+   "what": "Launch distance grows with the victim's percent and the move's power and shrinks with weight.",
+   "input": "",
+   "numbers": {
+    "launch speed": "knockback x 0.03",
+    "decay": "0.051 per frame",
+    "crouch factor": "0.667",
+    "wall bounce loss": "20 percent"
+   },
+   "feedback": "fighter flies",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "knockback",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-stun-scaled",
+   "group": "damage",
+   "what": "A launched fighter cannot act for a time that grows with the knockback.",
+   "input": "",
+   "numbers": {
+    "frames": "0.4 per knockback unit"
+   },
+   "feedback": "tumbling pose",
+   "needs": [
+    "knockback-scaling"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "knockback",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-lag-freeze",
+   "group": "damage",
+   "what": "Attacker and victim freeze for a few frames on a hit, longer for stronger hits.",
+   "input": "",
+   "numbers": {
+    "frames": "damage div 3 + 3",
+    "cap": "20 frames",
+    "electric": "x1.5"
+   },
+   "feedback": "brief freeze",
+   "needs": [
+    "hit-feedback"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-feedback",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "directional-influence",
+   "group": "damage",
+   "what": "Holding a direction while being launched bends the flight path.",
+   "input": "hold direction when hit",
+   "numbers": {
+    "max bend": "about 18 degrees"
+   },
+   "feedback": "",
+   "needs": [
+    "knockback-scaling"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "directional-influence-knock",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "attack-tilts",
+   "group": "combat-melee",
+   "what": "Tilting the stick with attack gives a quick directional ground attack (forward, up, down).",
+   "input": "tilt plus attack",
+   "numbers": {},
+   "feedback": "attack animation",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "attack-jab",
+   "group": "combat-melee",
+   "what": "A quick neutral ground poke that can chain two or three times.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "jab",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "combos",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "attack-smash-charged",
+   "group": "combat-melee",
+   "what": "A hard flick with attack does a strong smash; holding charges it for more power.",
+   "input": "flick plus attack, hold to charge",
+   "numbers": {},
+   "feedback": "charging glow",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "attack-charged",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "attack-aerials",
+   "group": "combat-melee",
+   "what": "Five different air attacks by stick direction (neutral, forward, back, up, down).",
+   "input": "direction plus attack in air",
+   "numbers": {},
+   "feedback": "air attack animations",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "attack-spike-downward",
+   "group": "combat-melee",
+   "what": "Some air attacks launch the victim straight down, deadly off stage.",
+   "input": "down attack in air",
+   "numbers": {},
+   "feedback": "downward hit",
+   "needs": [
+    "attack-aerials"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "special-moves-four",
+   "group": "abilities",
+   "what": "Each fighter has four special moves by direction: neutral, side, up and down.",
+   "input": "special button plus direction",
+   "numbers": {},
+   "feedback": "move effect",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "special-moves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "recovery-up-special",
+   "group": "movement",
+   "what": "The up special moves the fighter up and toward the stage to recover.",
+   "input": "up special",
+   "numbers": {},
+   "feedback": "recovery move",
+   "needs": [
+    "special-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "special-moves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "projectile-special",
+   "group": "combat-ranged",
+   "what": "A special fires a projectile; some charge while held.",
+   "input": "special",
+   "numbers": {},
+   "feedback": "projectile",
+   "needs": [
+    "special-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "projectiles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "reflector-move",
+   "group": "combat-ranged",
+   "what": "A move reflects projectiles back at their owner.",
+   "input": "special",
+   "numbers": {},
+   "feedback": "reflect flash",
+   "needs": [
+    "special-moves-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grab-throw",
+   "group": "combat-melee",
+   "what": "A grab catches a fighter even through a shield; then a throw in four directions launches them.",
+   "input": "grab button then direction",
+   "numbers": {},
+   "feedback": "throw animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grab-pummel",
+   "group": "combat-melee",
+   "what": "While holding a grabbed foe the attacker adds small hits.",
+   "input": "attack while grabbing",
+   "numbers": {},
+   "feedback": "small hits",
+   "needs": [
+    "grab-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grab-mash-escape",
+   "group": "combat-melee",
+   "what": "A grabbed fighter escapes faster by mashing buttons.",
+   "input": "mash buttons",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "grab-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shield-bubble",
+   "group": "combat-melee",
+   "what": "Holding shield raises a bubble that blocks hits; it shrinks as its points drain and regrows when dropped.",
+   "input": "hold shield",
+   "numbers": {
+    "points": "60",
+    "drain": "16.8 per second",
+    "regrow": "4.2 per second",
+    "raise": "8 frames",
+    "drop lag": "15 frames"
+   },
+   "feedback": "bubble shrinks",
+   "needs": [
+    "blocking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "blocking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shield-light-press",
+   "group": "combat-melee",
+   "what": "A light shield press makes a larger, slower-draining but weaker shield.",
+   "input": "light trigger press",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shield-bubble"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "blocking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shield-stun",
+   "group": "combat-melee",
+   "what": "A blocked hit leaves the shielder stuck for a few frames.",
+   "input": "",
+   "numbers": {
+    "frames": "(damage x 0.45 + 2) x 200 div 201"
+   },
+   "feedback": "shield flash",
+   "needs": [
+    "shield-bubble"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "blocking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shield-break",
+   "group": "combat-melee",
+   "what": "A shield that runs out pops; the fighter flies up and is stunned helpless.",
+   "input": "",
+   "numbers": {
+    "points after break": "30"
+   },
+   "feedback": "pop, dizzy fighter",
+   "needs": [
+    "shield-bubble"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-stun",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "powershield-perfect",
+   "group": "combat-melee",
+   "what": "Raising the shield at the instant of a hit blocks with no stun; a projectile is reflected.",
+   "input": "timed shield",
+   "numbers": {
+    "window projectile": "2 frames",
+    "window physical": "4 frames"
+   },
+   "feedback": "flash",
+   "needs": [
+    "shield-bubble"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "parry",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "roll-ground-dodge",
+   "group": "movement",
+   "what": "On the ground the fighter rolls left or right, briefly untouchable.",
+   "input": "shield plus side",
+   "numbers": {
+    "length": "31 frames",
+    "untouchable": "frames 4 to 19"
+   },
+   "feedback": "roll",
+   "needs": [
+    "shield-bubble"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "dodge-roll",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spot-dodge",
+   "group": "movement",
+   "what": "The fighter dodges in place, briefly untouchable.",
+   "input": "shield plus down",
+   "numbers": {
+    "length": "22 frames",
+    "untouchable": "frames 2 to 15"
+   },
+   "feedback": "dodge flash",
+   "needs": [
+    "shield-bubble"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "dodge-roll",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "landing-lag-cancel",
+   "group": "combat-melee",
+   "what": "Pressing shield just before landing an air attack halves its landing lag.",
+   "input": "timed shield before landing",
+   "numbers": {
+    "window": "7 frames"
+   },
+   "feedback": "",
+   "needs": [
+    "attack-aerials"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tech-recovery",
+   "group": "movement",
+   "what": "Pressing shield just before hitting the ground or a wall after a launch skips the tumble and gets up at once.",
+   "input": "timed shield",
+   "numbers": {
+    "window": "20 frames"
+   },
+   "feedback": "tech flash",
+   "needs": [
+    "hit-stun-scaled"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "edge-guard",
+   "group": "combat-melee",
+   "what": "Attacking a fighter off stage to stop them climbing back.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blast-zone-ko",
+   "group": "match-rules",
+   "what": "Crossing an invisible line past the screen edges is a knock-out; the top only counts on a strong launch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "explosion streak at the edge",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ring-out",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "star-ko-effect",
+   "group": "audio-feedback",
+   "what": "A launch through the top shows a twinkle or a fighter hitting the screen, with a sound.",
+   "input": "",
+   "numbers": {},
+   "feedback": "twinkle and cry",
+   "needs": [
+    "blast-zone-ko"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stocks",
+   "group": "match-rules",
+   "what": "Each fighter has a set number of lives; out of lives means out of the match.",
+   "input": "",
+   "numbers": {
+    "standard": "4"
+   },
+   "feedback": "stock icons",
+   "needs": [
+    "lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "timed-score-mode",
+   "group": "match-rules",
+   "what": "In a timed match score is KOs minus falls; highest wins.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score at end",
+   "needs": [
+    "match-clock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sudden-death",
+   "group": "match-rules",
+   "what": "A tie goes to a sudden-death round with high damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sudden death screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "handicap",
+   "group": "match-rules",
+   "what": "A per-fighter setting changes damage dealt and taken.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bot-opponents"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "team-play",
+   "group": "match-rules",
+   "what": "Players are split into teams that share a goal.",
+   "input": "",
+   "numbers": {},
+   "feedback": "team colours",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "team-play",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "friendly-fire-toggle",
+   "group": "match-rules",
+   "what": "A setting decides whether teammates can hurt each other.",
+   "input": "settings",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "team-play",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "respawn-platform-invuln",
+   "group": "match-rules",
+   "what": "After a KO the fighter returns on a floating platform with a short invulnerability.",
+   "input": "",
+   "numbers": {},
+   "feedback": "platform and flicker",
+   "needs": [
+    "stocks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "fall-respawn",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "items-spawn-random",
+   "group": "pickups",
+   "what": "Items drop onto the stage at random at a set rate.",
+   "input": "",
+   "numbers": {
+    "rate": "setting"
+   },
+   "feedback": "item falls in",
+   "needs": [
+    "pickups"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pickups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-container-break",
+   "group": "pickups",
+   "what": "Crates, barrels and capsules hold items and spill them when broken or thrown.",
+   "input": "hit or throw",
+   "numbers": {},
+   "feedback": "break",
+   "needs": [
+    "items-spawn-random"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "loot-containers",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-throw-weapon",
+   "group": "weapons",
+   "what": "A held item can be thrown at a foe.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "item flies",
+   "needs": [
+    "items-spawn-random"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "throwing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-battering-weapon",
+   "group": "weapons",
+   "what": "Bats, swords and fans held in hand replace normal attacks with stronger swings.",
+   "input": "attack while holding",
+   "numbers": {},
+   "feedback": "swing",
+   "needs": [
+    "items-spawn-random"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-shooting-weapon",
+   "group": "weapons",
+   "what": "A gun item fires a limited number of shots.",
+   "input": "attack while holding",
+   "numbers": {},
+   "feedback": "shot",
+   "needs": [
+    "items-spawn-random"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-healing-food",
+   "group": "health",
+   "what": "Food and heart items lower damage percent.",
+   "input": "walk over",
+   "numbers": {
+    "big heal": "50 percent",
+    "full heal": "100 points"
+   },
+   "feedback": "percent drops",
+   "needs": [
+    "percent-damage"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-invincible-star",
+   "group": "status",
+   "what": "A star makes the fighter invincible for a while.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "flashing fighter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "power-ups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-size-change",
+   "group": "status",
+   "what": "Mushrooms make the fighter giant or tiny for a while.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "size change",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "grow-shrink",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-metal-heavy",
+   "group": "status",
+   "what": "A box turns the fighter to heavy metal: launched less far, sinks fast.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "metal skin",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "power-ups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-hammer-rampage",
+   "group": "weapons",
+   "what": "A hammer swings by itself for a while, heavy hits; the holder cannot jump far.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "swinging hammer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "power-ups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-summon-ball",
+   "group": "allies",
+   "what": "A thrown ball releases a random helper creature that fights by itself for a while.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "creature appears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "summons",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-explosive",
+   "group": "weapons",
+   "what": "Bombs and motion-sensor mines explode on contact.",
+   "input": "throw or place",
+   "numbers": {},
+   "feedback": "explosion",
+   "needs": [
+    "explosives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stage-hazards-scripted",
+   "group": "hazards",
+   "what": "Stage parts move, flood, blow wind or change shape on a timer.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hazards",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "stage-walk-off",
+   "group": "level-pieces",
+   "what": "Some stages have no edge; fighters can walk off into the blast zone.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-skill-dial",
+   "group": "allies",
+   "what": "Computer fighters have a skill level that scales reaction delay, shield and dodge use, and mash speed.",
+   "input": "menu",
+   "numbers": {
+    "levels": "1 to 9"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ai-difficulty-level",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-fighter-brain",
+   "group": "allies",
+   "what": "A bot chooses approach, attack, shield, grab, recover and edge-guard each moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-recover-to-stage",
+   "group": "allies",
+   "what": "An off-stage bot uses its air jump and up special to return.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-item-preference",
+   "group": "allies",
+   "what": "Bots pick up only some items (healing, hammer, summons) and flee from a hammer or star user.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-select",
+   "group": "ui-menus",
+   "what": "A screen to pick which character or fighter to play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "character grid",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "character-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stage-select",
+   "group": "ui-menus",
+   "what": "A screen to pick the arena for a match.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stage grid",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "match-rules-menu",
+   "group": "ui-menus",
+   "what": "A screen to set lives, time, items, team and handicap before a match.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rules screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-percent-per-player",
+   "group": "ui-hud",
+   "what": "A big damage percent per fighter with stock icons sits along the bottom of the screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "percent numbers shaking when hit",
+   "needs": [
+    "percent-damage"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "results-screen",
+   "group": "ui-menus",
+   "what": "After a level or match a screen shows stats, score or grade.",
+   "input": "",
+   "numbers": {},
+   "feedback": "results",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-bonus-tally",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen with start, continue and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "The game stops and a menu opens with resume, options and quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-select",
+   "group": "ui-menus",
+   "what": "A screen to pick between game modes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mode list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ladder-mode",
+   "group": "meta",
+   "what": "A fixed run of mixed matches against bots ending at a boss.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "adventure-chain-stages",
+   "group": "meta",
+   "what": "A chain of stages mixing platforming, races, team battles and bosses, each with a timer.",
+   "input": "",
+   "numbers": {
+    "stages": "12"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "all-roster-gauntlet",
+   "group": "meta",
+   "what": "Fight every fighter in turn with limited healing between bouts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "event-matches",
+   "group": "meta",
+   "what": "Preset matches with special rules and goals.",
+   "input": "",
+   "numbers": {
+    "count": "51"
+   },
+   "feedback": "event list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "target-test",
+   "group": "meta",
+   "what": "Break a set number of targets on a stage as fast as possible.",
+   "input": "",
+   "numbers": {
+    "targets": "10"
+   },
+   "feedback": "target count, timer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "homerun-contest",
+   "group": "meta",
+   "what": "Launch a sandbag as far as possible within a short time.",
+   "input": "",
+   "numbers": {
+    "time": "10 s"
+   },
+   "feedback": "distance readout",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wave-gauntlet",
+   "group": "meta",
+   "what": "Endless or counted waves of weak enemies come one after another.",
+   "input": "",
+   "numbers": {
+    "modes": "10, 100, 3 min, 15 min, endless, cruel"
+   },
+   "feedback": "KO count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tournament-bracket",
+   "group": "meta",
+   "what": "Fighters are placed in a bracket and play knockout rounds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bracket",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "tournament-bracket",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "training-mode",
+   "group": "meta",
+   "what": "A practice stage with a still or moving dummy and speed controls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "practice-dummies",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bosses-giant-hand",
+   "group": "bosses",
+   "what": "A giant floating hand boss attacks with slaps, pokes and grabs; a second hand can join.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-giant-fighter",
+   "group": "bosses",
+   "what": "A giant version of a fighter, slow with heavy hits.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-clone-team",
+   "group": "enemies",
+   "what": "Many copies of one fighter fight as one team against the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-wire-puppet",
+   "group": "enemies",
+   "what": "Light puppet fighters with no recovery; one kind homes in, another stays passive.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "unlockables",
+   "group": "meta",
+   "what": "Things open up after goals are met: modes, characters, items.",
+   "input": "",
+   "numbers": {},
+   "feedback": "unlocked message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "unlockables",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trophy-collection",
+   "group": "meta",
+   "what": "Clearing modes and a coin lottery award collectible figures to view.",
+   "input": "",
+   "numbers": {
+    "count": "290"
+   },
+   "feedback": "figure gallery",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Achievements are awarded for set feats.",
+   "input": "",
+   "numbers": {},
+   "feedback": "achievement pop-up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "announcer-callouts",
+   "group": "audio-feedback",
+   "what": "A voice calls out the start, KOs, the winner and game set.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound set the mood.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-feedback",
+   "group": "damage",
+   "what": "Hits flash the target and play a hit sound.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hit-feedback",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-shake",
+   "group": "camera",
+   "what": "The screen shakes on big impacts and explosions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "screen shake",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "camera-shake",
+   "source": "memory",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "side-scroller",
+  "camera-multi-target-zoom-ko",
+  "camera-multi-target-zoom",
+  "offscreen-marker-bubble",
+  "fight-plane-2d",
+  "walking",
+  "walk-dash-run",
+  "jumping",
+  "jump-short-hop",
+  "jump-air-count",
+  "air-control",
+  "fall-speed-per-fighter",
+  "fast-fall",
+  "weight-per-fighter",
+  "platform-one-way",
+  "ledge-grab",
+  "ledge-getup-options",
+  "air-dodge",
+  "helpless-fall",
+  "percent-damage",
+  "knockback-scaling",
+  "hit-stun-scaled",
+  "hit-lag-freeze",
+  "directional-influence",
+  "attack-tilts",
+  "attack-jab",
+  "attack-smash-charged",
+  "attack-aerials",
+  "attack-spike-downward",
+  "special-moves-four",
+  "recovery-up-special",
+  "projectile-special",
+  "reflector-move",
+  "grab-throw",
+  "grab-pummel",
+  "grab-mash-escape",
+  "shield-bubble",
+  "shield-light-press",
+  "shield-stun",
+  "shield-break",
+  "powershield-perfect",
+  "roll-ground-dodge",
+  "spot-dodge",
+  "landing-lag-cancel",
+  "tech-recovery",
+  "edge-guard",
+  "blast-zone-ko",
+  "star-ko-effect",
+  "stocks",
+  "timed-score-mode",
+  "sudden-death",
+  "handicap",
+  "team-play",
+  "friendly-fire-toggle",
+  "respawn-platform-invuln",
+  "items-spawn-random",
+  "item-container-break",
+  "item-throw-weapon",
+  "item-battering-weapon",
+  "item-shooting-weapon",
+  "item-healing-food",
+  "item-invincible-star",
+  "item-size-change",
+  "item-metal-heavy",
+  "item-hammer-rampage",
+  "item-summon-ball",
+  "item-explosive",
+  "stage-hazards-scripted",
+  "stage-walk-off",
+  "bot-skill-dial",
+  "bot-fighter-brain",
+  "bot-recover-to-stage",
+  "bot-item-preference",
+  "character-select",
+  "stage-select",
+  "match-rules-menu",
+  "hud-percent-per-player",
+  "results-screen",
+  "title-menu",
+  "pause-menu",
+  "mode-select",
+  "ladder-mode",
+  "announcer-callouts",
+  "music-ambience",
+  "hit-feedback",
+  "camera-shake"
+ ],
+ "not_sure": [
+  "Exact hazard list of each stage type (moving parts, rising liquid, wind) is from memory.",
+  "Middle fighters' weights and ground speeds were not read; per-fighter numbers unknown.",
+  "Giant hand boss health per difficulty unknown."
+ ]
+}

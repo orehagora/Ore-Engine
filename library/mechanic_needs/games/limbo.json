@@ -1,0 +1,1130 @@
+{
+ "key": "limbo",
+ "world": "side view",
+ "camera": [
+  "side"
+ ],
+ "unit": "chapter",
+ "atoms": [
+  {
+   "id": "cam-side-scroll",
+   "group": "camera",
+   "what": "The camera looks at the play plane from the side and scrolls to keep the avatar in view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "side-scroller",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-look-ahead",
+   "group": "camera",
+   "what": "The side camera leads a little ahead in the walking direction.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-side-scroll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cam-scripted-framing",
+   "group": "camera",
+   "what": "In set pieces the camera pulls back or holds to frame a puzzle or chase.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-side-scroll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "parallax-depth-layers",
+   "group": "world",
+   "what": "Foreground, middle and background layers scroll at different speeds, back layers blurred.",
+   "input": "",
+   "numbers": {
+    "layers": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grey-grain-filter",
+   "group": "world",
+   "what": "The whole image is greyscale with film grain, vignette and fog.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "A button launches the avatar upward from the ground; gravity brings it back.",
+   "input": "jump button",
+   "numbers": {
+    "height": "unknown"
+   },
+   "feedback": "jump animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump-fixed-height",
+   "group": "movement",
+   "what": "The jump always has the same height; holding does not change it.",
+   "input": "jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [
+    "jump-variable-height"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "air-control",
+   "group": "movement",
+   "what": "The avatar can be steered left and right while airborne.",
+   "input": "stick in air",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "fall-gravity",
+   "group": "movement",
+   "what": "Without ground below, the avatar accelerates downward to a top fall speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fall pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "fall-death-height",
+   "group": "hazards",
+   "what": "Falling from too high kills on landing.",
+   "input": "",
+   "numbers": {
+    "height": "unknown"
+   },
+   "feedback": "death animation",
+   "needs": [
+    "fall-gravity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "auto-climb-low-ledge",
+   "group": "movement",
+   "what": "Low ledges are climbed by walking or jumping into them without a button.",
+   "input": "walk into",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ledge-grab",
+   "group": "movement",
+   "what": "Reaching for a ledge edge in a jump catches it; the avatar can then pull up.",
+   "input": "jump at ledge",
+   "numbers": {},
+   "feedback": "hang pose",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ledge-grab",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "climb-ladder",
+   "group": "movement",
+   "what": "At a ladder the avatar climbs up and down along it.",
+   "input": "up/down at ladder",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "climb-rope",
+   "group": "movement",
+   "what": "The boy climbs up and down hanging ropes and can swing on them.",
+   "input": "up/down, left/right",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rope-swing-momentum",
+   "group": "movement",
+   "what": "A hanging rope swings with the boy's weight; letting go flings him along the swing.",
+   "input": "left/right, jump off",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "climb-rope"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "grab-hold-button",
+   "group": "interaction",
+   "what": "Holding one button grabs the object or edge in front; letting go releases it.",
+   "input": "hold grab",
+   "numbers": {},
+   "feedback": "grab pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "push-object",
+   "group": "interaction",
+   "what": "Walking against a movable object pushes it along the ground.",
+   "input": "walk into object",
+   "numbers": {},
+   "feedback": "pushing pose, scrape sound",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pushing-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pull-object",
+   "group": "interaction",
+   "what": "While grabbing, walking backward drags the object after the boy.",
+   "input": "hold grab, walk back",
+   "numbers": {},
+   "feedback": "strain pose",
+   "needs": [
+    "grab-hold-button"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pushing-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swim-surface",
+   "group": "movement",
+   "what": "In deep water the avatar swims at the surface instead of walking.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "swim animation, splash",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "swimming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drown-timer",
+   "group": "hazards",
+   "what": "Below the surface the boy can hold breath only briefly before drowning.",
+   "input": "",
+   "numbers": {
+    "breath": "about 2 s"
+   },
+   "feedback": "struggle, death",
+   "needs": [
+    "swim-surface"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "physics-rigid-bodies",
+   "group": "world",
+   "what": "Boxes, planks, carcasses and chains move by weight and momentum and are the puzzle tools.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "physics-puzzles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "buoyant-objects",
+   "group": "world",
+   "what": "Some objects float and can be ridden or used as steps on water.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "physics-rigid-bodies",
+    "swim-surface"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "water-level-change",
+   "group": "level-pieces",
+   "what": "Levers or drains raise and lower water in a room.",
+   "input": "lever",
+   "numbers": {},
+   "feedback": "water moves",
+   "needs": [
+    "switch-lever"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "switch-lever",
+   "group": "level-pieces",
+   "what": "A lever or switch changes the state of something elsewhere (door, bridge, platform).",
+   "input": "use or hit",
+   "numbers": {},
+   "feedback": "lever moves, linked thing reacts",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "switches",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pressure-plate",
+   "group": "level-pieces",
+   "what": "Standing on or putting weight on a plate triggers a linked thing.",
+   "input": "stand on",
+   "numbers": {},
+   "feedback": "plate sinks, click",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pressure-plates",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "trap-hidden-floor",
+   "group": "hazards",
+   "what": "Traps on the ground are hard to see and kill at once when touched.",
+   "input": "",
+   "numbers": {},
+   "feedback": "snap, gore",
+   "needs": [
+    "health-one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trap-as-tool",
+   "group": "puzzles",
+   "what": "A trap can catch an object or creature to open the way, not just kill.",
+   "input": "push object into trap",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "trap-hidden-floor"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-one-hit-death",
+   "group": "health",
+   "what": "Any single hit kills the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death effect",
+   "needs": [],
+   "excludes": [
+    "health-points"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "one-hit-death",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-gore-dismember",
+   "group": "audio-feedback",
+   "what": "Each death plays its own harsh animation and sound for the cause.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gory animation",
+   "needs": [
+    "health-one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gore-filter-option",
+   "group": "ui-menus",
+   "what": "An option hides death visuals while keeping the sound.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "black-out",
+   "needs": [
+    "death-gore-dismember"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "checkpoint-invisible-auto",
+   "group": "save",
+   "what": "Checkpoints are invisible and set often; reaching one records it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "none",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-respawn-checkpoint",
+   "group": "save",
+   "what": "When the avatar dies it reappears at the last checkpoint reached.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fade or death screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "instant-retry",
+   "group": "save",
+   "what": "After failure the player restarts the room or level at once with no menu wait.",
+   "input": "retry button or automatic",
+   "numbers": {
+    "delay": "unknown"
+   },
+   "feedback": "quick fade",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "instant-retry",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-hud",
+   "group": "ui-hud",
+   "what": "Nothing is shown on screen during play: no health, score or prompts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-text-no-tutorial",
+   "group": "ui-hud",
+   "what": "No words or hints teach the controls; the player learns by trying.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "tutorial-prompt"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-saw-blade",
+   "group": "hazards",
+   "what": "Spinning blades kill on touch; some move on tracks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "whirr",
+   "needs": [
+    "health-one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-piston-crush",
+   "group": "hazards",
+   "what": "Pistons and crushers cycle on fixed timing and kill under them.",
+   "input": "",
+   "numbers": {
+    "cycle": "unknown"
+   },
+   "feedback": "thud",
+   "needs": [
+    "health-one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-electric-floor",
+   "group": "hazards",
+   "what": "An electrified floor strip kills while powered; it switches on a cycle or by switch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sparks",
+   "needs": [
+    "health-one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hazard-falling-object",
+   "group": "hazards",
+   "what": "Things drop from above when triggered and crush.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "health-one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "gravity-flip-switch",
+   "group": "puzzles",
+   "what": "A switch reverses gravity for the boy and loose objects so they fall upward.",
+   "input": "touch sign or lever",
+   "numbers": {
+    "duration": "unknown"
+   },
+   "feedback": "world turns",
+   "needs": [
+    "physics-rigid-bodies"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "magnet-switch",
+   "group": "puzzles",
+   "what": "Electromagnets pull metal objects or let the boy ride a moving magnet part.",
+   "input": "switch",
+   "numbers": {},
+   "feedback": "hum",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "magnet-ride-surface",
+   "group": "movement",
+   "what": "Some panels hold the boy to walls or ceilings while a magnet is on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "magnet-switch"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "moving-platform",
+   "group": "level-pieces",
+   "what": "A platform moves on a set path and carries what stands on it.",
+   "input": "",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "moving-platforms",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "crane-or-lift",
+   "group": "level-pieces",
+   "what": "Lifts and cranes move the boy or objects when started.",
+   "input": "switch",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "switch-lever"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mind-control-parasite",
+   "group": "status",
+   "what": "A creature that lands on the boy's head forces him to keep walking one way; it ends when the creature is removed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glowing parasite on head",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "parasite-reverse-on-light",
+   "group": "status",
+   "what": "While controlled, light or a trigger turns the forced direction around.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "mind-control-parasite"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-giant-leg-stab",
+   "group": "enemies",
+   "what": "A huge chaser stabs at the boy with leg points; a stab kills.",
+   "input": "",
+   "numbers": {},
+   "feedback": "leg strikes",
+   "needs": [
+    "health-one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-chaser-set-piece",
+   "group": "enemies",
+   "what": "A big enemy pursues the boy through a scripted chase; stopping means death.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-limb-trap-weaken",
+   "group": "bosses",
+   "what": "A big enemy loses limbs when lured into traps, which changes how it can attack.",
+   "input": "lure into trap",
+   "numbers": {},
+   "feedback": "limb torn off",
+   "needs": [
+    "trap-as-tool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-spear-throw-pack",
+   "group": "enemies",
+   "what": "A group of hostile figures throws spears and darts and triggers traps.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flee-and-ambush",
+   "group": "enemies",
+   "what": "Hostile figures run away, then wait in ambush beside traps.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-spear-throw-pack"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-crush-by-object",
+   "group": "enemies",
+   "what": "Enemies die if a heavy object falls or is dropped on them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "physics-rigid-bodies"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "npc-scripted-shadow",
+   "group": "world",
+   "what": "A silent figure appears on a script and flees out of reach.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ambient-animal-loops",
+   "group": "world",
+   "what": "Birds and fish move on fixed loops with no reaction.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "collectible-hidden-egg",
+   "group": "pickups",
+   "what": "Small glowing objects are hidden off the path; touching one records it.",
+   "input": "walk over",
+   "numbers": {
+    "total": "unknown"
+   },
+   "feedback": "soft glow, no counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "secret-room",
+   "group": "level-pieces",
+   "what": "A hidden area reached by an unusual route holds an extra challenge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "continuous-world-no-loading",
+   "group": "world",
+   "what": "The game is one long route with no breaks or loading screens between parts.",
+   "input": "",
+   "numbers": {
+    "chapters": "24"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chapter-select-menu",
+   "group": "ui-menus",
+   "what": "Chapters already reached can be started from a menu.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "chapter list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-counter-hidden",
+   "group": "scoring",
+   "what": "Deaths are counted in the background for a no-many-deaths feat.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ambient-sound-only",
+   "group": "audio-feedback",
+   "what": "There is no music score, only ambient sound and sparse tones.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "music-per-area"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-side-scroll",
+  "cam-look-ahead",
+  "cam-scripted-framing",
+  "parallax-depth-layers",
+  "grey-grain-filter",
+  "walk",
+  "jump",
+  "jump-fixed-height",
+  "air-control",
+  "fall-gravity",
+  "fall-death-height",
+  "auto-climb-low-ledge",
+  "ledge-grab",
+  "climb-ladder",
+  "climb-rope",
+  "rope-swing-momentum",
+  "grab-hold-button",
+  "push-object",
+  "pull-object",
+  "swim-surface",
+  "drown-timer",
+  "physics-rigid-bodies",
+  "switch-lever",
+  "pressure-plate",
+  "trap-hidden-floor",
+  "trap-as-tool",
+  "health-one-hit-death",
+  "death-gore-dismember",
+  "gore-filter-option",
+  "checkpoint-invisible-auto",
+  "death-respawn-checkpoint",
+  "instant-retry",
+  "no-hud",
+  "no-text-no-tutorial",
+  "hazard-falling-object",
+  "moving-platform",
+  "enemy-giant-leg-stab",
+  "enemy-chaser-set-piece",
+  "enemy-limb-trap-weaken",
+  "ambient-animal-loops",
+  "collectible-hidden-egg",
+  "continuous-world-no-loading",
+  "chapter-select-menu",
+  "title-menu",
+  "pause-menu",
+  "autosave",
+  "death-counter-hidden",
+  "ambient-sound-only",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "The chapter count (24) comes from one database summary; Wikipedia gives none.",
+  "Hidden egg count per chapter is not known.",
+  "Run speed versus walk speed is memory; the boy may have only one ground speed."
+ ]
+}

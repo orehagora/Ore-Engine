@@ -1,0 +1,935 @@
+{
+ "key": "the_witness",
+ "world": "large map",
+ "camera": [
+  "first person"
+ ],
+ "unit": "region",
+ "atoms": [
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "The player sees from eye height with free mouse look.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "The mouse turns the view freely.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-fov-option",
+   "group": "camera",
+   "what": "Field of view and head bob can be changed in options to ease motion sickness.",
+   "input": "options",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-focus-mode",
+   "group": "camera",
+   "what": "Stepping up to a panel and pressing use snaps the view to face it, locks walking and shows a cursor on it.",
+   "input": "press use at panel",
+   "numbers": {},
+   "feedback": "white border",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "environmental-viewpoint",
+   "group": "puzzles",
+   "what": "Some puzzles only read as one line from a single eye position that the player must find.",
+   "input": "move and look",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The player walks slowly; there is no jump, climb, swim or combat.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sprint",
+   "group": "movement",
+   "what": "A key toggles a faster walk.",
+   "input": "hold or toggle",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "sprint",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "jump-disabled",
+   "group": "movement",
+   "what": "There is no jump; vertical travel is only stairs, ramps and lifts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "collision-solid-walls",
+   "group": "world",
+   "what": "Terrain, steps and walls are solid and the island edge cannot be crossed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "moving-platforms",
+   "group": "level-pieces",
+   "what": "Lifts and rides move between two stops at constant speed when a panel is solved.",
+   "input": "",
+   "numbers": {},
+   "feedback": "moving slab",
+   "needs": [
+    "panel-door-effect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "moving-platforms",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "line-maze-panel",
+   "group": "puzzles",
+   "what": "Draw one unbroken line from a round start node to a rounded exit along grid edges without touching itself.",
+   "input": "drag line",
+   "numbers": {
+    "grid": "1x1 to about 6x6"
+   },
+   "feedback": "glowing line",
+   "needs": [
+    "panel-focus-mode"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-multi-start-exit",
+   "group": "puzzles",
+   "what": "A panel can have more than one start or exit; any valid pairing counts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "several nodes",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-dots-required",
+   "group": "puzzles",
+   "what": "Dots on edges or nodes must all be passed through by the line.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hexagon dots",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-colour-regions",
+   "group": "puzzles",
+   "what": "The line splits the grid into regions; each region may hold only one colour of square.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured squares",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-star-pairs",
+   "group": "puzzles",
+   "what": "A star must share its region with exactly one other mark of its colour.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stars",
+   "needs": [
+    "panel-colour-regions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-block-shapes",
+   "group": "puzzles",
+   "what": "A region round shape marks must be exactly the sum of those shapes; tilted ones may rotate and hollow ones subtract.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shape icons",
+   "needs": [
+    "panel-colour-regions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-edge-triangles",
+   "group": "puzzles",
+   "what": "A cell with one to three triangles must have exactly that many sides touched by the line.",
+   "input": "",
+   "numbers": {
+    "count": "1-3"
+   },
+   "feedback": "triangles",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-eraser-mark",
+   "group": "puzzles",
+   "what": "An eraser mark cancels exactly one other rule mark in its region.",
+   "input": "",
+   "numbers": {},
+   "feedback": "Y mark",
+   "needs": [
+    "panel-colour-regions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-mirror-symmetry",
+   "group": "puzzles",
+   "what": "Two lines are drawn at once, mirrored or rotated about the centre; both must reach an exit and coloured dots bind only the matching line.",
+   "input": "",
+   "numbers": {},
+   "feedback": "two lines",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-broken-edges",
+   "group": "puzzles",
+   "what": "Some edges are cut and cannot be crossed; some grids are irregular or partly hidden.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gaps",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-sound-tones",
+   "group": "puzzles",
+   "what": "The answer comes from listening to tones and matching their pitch order.",
+   "input": "",
+   "numbers": {},
+   "feedback": "birdsong or tones",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "panel-flow-timed",
+   "group": "puzzles",
+   "what": "Some panels change while drawing or must be traced against a clock.",
+   "input": "",
+   "numbers": {},
+   "feedback": "moving parts",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "panel-shadow-reflection",
+   "group": "puzzles",
+   "what": "The answer is cast as a shadow or reflection from a nearby object or the sun.",
+   "input": "move or look",
+   "numbers": {},
+   "feedback": "shadow lines",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "panel-combined-rules",
+   "group": "puzzles",
+   "what": "Later panels stack two to four rule kinds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "panel-dots-required",
+    "panel-colour-regions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-teaching-sequence",
+   "group": "puzzles",
+   "what": "A region starts with trivial panels showing one new rule, then makes it harder; no text is used.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-wrong-reset",
+   "group": "puzzles",
+   "what": "A wrong answer gives a distinct sound and the line fades; the panel can be tried again at once.",
+   "input": "",
+   "numbers": {},
+   "feedback": "buzz, red blink",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-solved-feedback",
+   "group": "audio-feedback",
+   "what": "A solved panel keeps a bright line and plays a tone.",
+   "input": "",
+   "numbers": {},
+   "feedback": "chime",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-chain-next",
+   "group": "puzzles",
+   "what": "Solving a panel powers the next panel in a row through a cable.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cable lights up",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-power-link",
+   "group": "level-pieces",
+   "what": "Some panels run only after another panel elsewhere powers them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "power line",
+   "needs": [
+    "panel-chain-next"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panel-door-effect",
+   "group": "level-pieces",
+   "what": "A panel opens a door, lowers a bridge or powers a lift, sometimes far away.",
+   "input": "",
+   "numbers": {},
+   "feedback": "door opens",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "environmental-line-puzzle",
+   "group": "puzzles",
+   "what": "A hidden line made of scattered scenery joins only from the right angle and is traced in the world.",
+   "input": "aim at start, trace",
+   "numbers": {},
+   "feedback": "line glows in world",
+   "needs": [
+    "environmental-viewpoint"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "beam-tower-region",
+   "group": "progression",
+   "what": "Solving a region's final panel lights a beam tower.",
+   "input": "",
+   "numbers": {
+    "regions": "11"
+   },
+   "feedback": "beam",
+   "needs": [
+    "panel-combined-rules"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "beam-reflected-mirror",
+   "group": "puzzles",
+   "what": "One beam must be re-aimed at a mirror to reach the mountain.",
+   "input": "turn mirror",
+   "numbers": {},
+   "feedback": "beam bends",
+   "needs": [
+    "beam-tower-region"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gate-beam-count",
+   "group": "progression",
+   "what": "Seven or more beams open the central mountain; all eleven open an extra reward.",
+   "input": "",
+   "numbers": {
+    "beams": "7 of 11"
+   },
+   "feedback": "beams on mountain",
+   "needs": [
+    "beam-tower-region"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tutorial-gate",
+   "group": "progression",
+   "what": "The start area is shut until its first panels are solved.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gate opens",
+   "needs": [
+    "panel-door-effect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mountain-final-lock",
+   "group": "puzzles",
+   "what": "A mountain hall holds a lock of many panels in set groups, a lift down and a final room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lock panels",
+   "needs": [
+    "gate-beam-count"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "timed-challenge-generated",
+   "group": "puzzles",
+   "what": "An optional room has about a dozen generated panels to solve against a short clock with music; they differ each try.",
+   "input": "",
+   "numbers": {
+    "panels": "about 12",
+    "time": "7 min"
+   },
+   "feedback": "music and clock",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hidden-ending-trigger",
+   "group": "quests",
+   "what": "Solving one specific optional puzzle early changes the ending.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ending plays",
+   "needs": [
+    "environmental-line-puzzle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "open-world",
+   "group": "world",
+   "what": "One connected island with no loading; regions are reached in any order.",
+   "input": "panels=over 650",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "open-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shortcut-door-other-side",
+   "group": "level-pieces",
+   "what": "Many doors are opened by a panel from the far side, forming shortcuts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "panel-door-effect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-fail-state",
+   "group": "match-rules",
+   "what": "No health, hunger, enemies or timer outside the challenge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-none",
+   "group": "ui-hud",
+   "what": "There is no map, objective list or icon.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-flags",
+   "group": "save",
+   "what": "Solved panels stay solved.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-flags",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "The game saves automatically.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "audio-log-collect",
+   "group": "pickups",
+   "what": "Recordings play a voiced quote when picked up and can be replayed from the menu.",
+   "input": "use recorder",
+   "numbers": {},
+   "feedback": "voice",
+   "needs": [
+    "pause-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "collectible-count-set",
+   "group": "ui-menus",
+   "what": "The pause menu counts audio logs found.",
+   "input": "",
+   "numbers": {},
+   "feedback": "count",
+   "needs": [
+    "audio-log-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "film-theatre-clips",
+   "group": "interaction",
+   "what": "A hidden room plays short film clips chosen on a panel.",
+   "input": "solve panel",
+   "numbers": {},
+   "feedback": "film",
+   "needs": [
+    "line-maze-panel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cutscenes",
+   "group": "dialogue",
+   "what": "The ending is a non-interactive scene.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A pause menu holds options, recordings and quit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for field of view, head bob, mouse and audio.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A plain title screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "footstep-sounds",
+   "group": "audio-feedback",
+   "what": "Footsteps change with the ground, and the world has ambient sound but no music.",
+   "input": "",
+   "numbers": {},
+   "feedback": "steps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "first-person",
+  "mouse-look",
+  "camera-fov-option",
+  "panel-focus-mode",
+  "environmental-viewpoint",
+  "walking",
+  "sprint",
+  "jump-disabled",
+  "collision-solid-walls",
+  "moving-platforms",
+  "line-maze-panel",
+  "panel-multi-start-exit",
+  "panel-dots-required",
+  "panel-colour-regions",
+  "panel-star-pairs",
+  "panel-block-shapes",
+  "panel-edge-triangles",
+  "panel-eraser-mark",
+  "panel-mirror-symmetry",
+  "panel-broken-edges",
+  "panel-sound-tones",
+  "panel-flow-timed",
+  "panel-shadow-reflection",
+  "panel-combined-rules",
+  "panel-teaching-sequence",
+  "panel-wrong-reset",
+  "panel-solved-feedback",
+  "panel-chain-next",
+  "panel-power-link",
+  "panel-door-effect",
+  "environmental-line-puzzle",
+  "beam-tower-region",
+  "beam-reflected-mirror",
+  "gate-beam-count",
+  "tutorial-gate",
+  "mountain-final-lock",
+  "timed-challenge-generated",
+  "hidden-ending-trigger",
+  "open-world",
+  "shortcut-door-other-side",
+  "no-fail-state",
+  "hud-none",
+  "level-flags",
+  "autosave",
+  "audio-log-collect",
+  "collectible-count-set",
+  "film-theatre-clips",
+  "cutscenes",
+  "pause-menu",
+  "settings-menu",
+  "title-menu",
+  "footstep-sounds"
+ ],
+ "not_sure": [
+  "Sprint speed and grid size range are from memory.",
+  "The exact form of sound-driven and timed panels is from memory.",
+  "Save points are from memory."
+ ]
+}

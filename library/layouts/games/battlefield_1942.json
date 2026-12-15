@@ -1,0 +1,325 @@
+{
+ "key": "battlefield_1942",
+ "title": "one ground map (16 listed)",
+ "archetype": "team_objective_map",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "SPAWN A",
+   "rect": [
+    0,
+    66,
+    16,
+    66
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    16,
+    0,
+    90,
+    66
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OBJECTIVE 1",
+   "rect": [
+    106,
+    0,
+    90,
+    66
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    196,
+    0,
+    90,
+    66
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    16,
+    66,
+    90,
+    66
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MIDDLE",
+   "rect": [
+    106,
+    66,
+    90,
+    66
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    196,
+    66,
+    90,
+    66
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    16,
+    132,
+    90,
+    66
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OBJECTIVE 2",
+   "rect": [
+    106,
+    132,
+    90,
+    66
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "area",
+   "label": "",
+   "rect": [
+    196,
+    132,
+    90,
+    66
+   ]
+  },
+  {
+   "id": "r11",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "SPAWN B",
+   "rect": [
+    286,
+    66,
+    16,
+    66
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    196,
+    33
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    61,
+    66
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    106,
+    101
+   ]
+  },
+  {
+   "from": "r9",
+   "to": "r10",
+   "kind": "opening",
+   "at": [
+    196,
+    165
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    153,
+    66
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r9",
+   "kind": "opening",
+   "at": [
+    153,
+    132
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r9",
+   "kind": "opening",
+   "at": [
+    106,
+    165
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    196,
+    101
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    106,
+    33
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r8",
+   "kind": "opening",
+   "at": [
+    61,
+    132
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    241,
+    66
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    16,
+    101
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r11",
+   "kind": "opening",
+   "at": [
+    286,
+    101
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    13,
+    113
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    111,
+    59
+   ],
+   "floor": "f0",
+   "label": "OBJECTIVE"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    173,
+    173
+   ],
+   "floor": "f0",
+   "label": "OBJECTIVE 2"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "bot team",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r5",
+  "r2",
+  "r3"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "factions",
+  "score"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

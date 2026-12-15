@@ -1,0 +1,175 @@
+{
+ "key": "journey",
+ "title": "section 1 of 7 (one path forward)",
+ "archetype": "linear_open_spaces",
+ "grid": 2,
+ "speed": 5,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "START DUNE",
+   "rect": [
+    0,
+    0,
+    40,
+    30
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "CLOTH GATE",
+   "rect": [
+    40,
+    0,
+    16,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OPEN PLAY SPACE",
+   "rect": [
+    56,
+    0,
+    60,
+    40
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HIDDEN DETOUR",
+   "rect": [
+    102,
+    40,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "SECTION EXIT",
+   "rect": [
+    86,
+    40,
+    16,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    40,
+    1
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    56,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    115,
+    40
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    102,
+    41
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "key",
+   "at": [
+    2,
+    2
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    57,
+    1
+   ],
+   "count": 3
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    103,
+    41
+   ],
+   "count": 2
+  },
+  {
+   "kind": "npc",
+   "at": [
+    104,
+    42
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    87,
+    41
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "notes": [
+  "one puzzle-like gate, one scenic beat, one companion"
+ ],
+ "mechanics": []
+}

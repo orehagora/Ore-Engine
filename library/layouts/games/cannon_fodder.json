@@ -1,0 +1,349 @@
+{
+ "key": "cannon_fodder",
+ "title": "mission 1, phase 1 (24 missions, 72 phases)",
+ "archetype": "linear_level",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "START",
+   "rect": [
+    0,
+    0,
+    30,
+    20
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "JUNGLE 2",
+   "rect": [
+    34,
+    -6,
+    28,
+    30
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    30,
+    8,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ARENA",
+   "rect": [
+    66,
+    -8,
+    48,
+    36
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    62,
+    8,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "JUNGLE 4",
+   "rect": [
+    74,
+    36,
+    40,
+    26
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    92,
+    28,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ARENA",
+   "rect": [
+    22,
+    30,
+    48,
+    36
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    70,
+    46,
+    4,
+    4
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "room",
+   "label": "JUNGLE 6",
+   "rect": [
+    22,
+    74,
+    36,
+    26
+   ]
+  },
+  {
+   "id": "r11",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    38,
+    66,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "r12",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "SIDE ROOM",
+   "rect": [
+    36,
+    -14,
+    24,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    30,
+    11
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    34,
+    11
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    62,
+    11
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    66,
+    11
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    95,
+    28
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    95,
+    36
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r9",
+   "kind": "door",
+   "at": [
+    74,
+    49
+   ]
+  },
+  {
+   "from": "r9",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    70,
+    49
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r11",
+   "kind": "door",
+   "at": [
+    41,
+    66
+   ]
+  },
+  {
+   "from": "r11",
+   "to": "r10",
+   "kind": "door",
+   "at": [
+    41,
+    74
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r12",
+   "kind": "door",
+   "at": [
+    49,
+    -6
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    15,
+    17
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    77,
+    -7
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    43,
+    49
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    55,
+    -7
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    27,
+    85
+   ],
+   "floor": "f0"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "soldier",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r8",
+   "enemies": [
+    {
+     "kind": "soldier",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r4",
+  "r6",
+  "r8",
+  "r10"
+ ],
+ "optional": [
+  [
+   "r2",
+   "r12"
+  ]
+ ],
+ "notes": [],
+ "mechanics": [
+  "checkpoints",
+  "enemy-waves"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

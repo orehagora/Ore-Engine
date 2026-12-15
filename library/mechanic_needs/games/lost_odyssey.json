@@ -1,0 +1,1549 @@
+{
+ "key": "lost_odyssey",
+ "world": "large map",
+ "camera": [
+  "third person follow",
+  "fixed"
+ ],
+ "unit": "chapter",
+ "atoms": [
+  {
+   "id": "cam-third-person-follow",
+   "group": "camera",
+   "what": "A camera stays behind and above the avatar and follows it.",
+   "input": "",
+   "numbers": {
+    "distance": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cam-orbit-stick",
+   "group": "camera",
+   "what": "The second stick or mouse turns the follow camera around the avatar.",
+   "input": "right stick or mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-orbit",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "cam-battle-cinematic",
+   "group": "camera",
+   "what": "In battle the camera swings between set angles to frame each action.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "run",
+   "group": "movement",
+   "what": "The avatar's normal ground speed is a run; no separate button is needed.",
+   "input": "stick or keys",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "run animation",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "interact-prompt",
+   "group": "interaction",
+   "what": "Near a usable thing a prompt appears; pressing the button uses it.",
+   "input": "use button",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "prompt icon or text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "interact-use",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "world-map-travel",
+   "group": "world",
+   "what": "Between towns the party crosses a large map that grows as the story goes on.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "map view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "world-map",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ship-travel-unlock",
+   "group": "vehicles",
+   "what": "Later, a ship lets the party sail the sea and reach new places on the world map.",
+   "input": "board ship",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "world-map-travel"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "town-explore",
+   "group": "world",
+   "what": "Towns are walked on foot and hold shops, inns, people to talk to and save points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "random-encounter-steps",
+   "group": "combat-melee",
+   "what": "Walking in marked areas starts a fight after a random number of steps.",
+   "input": "",
+   "numbers": {
+    "rate": "high"
+   },
+   "feedback": "screen breaks into battle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "random-encounters",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dungeon-push-block",
+   "group": "puzzles",
+   "what": "Dungeon puzzles use pushing blocks onto marks and pulling switches.",
+   "input": "push",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "push-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "push-object",
+   "group": "interaction",
+   "what": "Walking against a movable object pushes it along the ground.",
+   "input": "walk into object",
+   "numbers": {},
+   "feedback": "pushing pose, scrape sound",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pushing-blocks",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "switch-lever",
+   "group": "level-pieces",
+   "what": "A lever or switch changes the state of something elsewhere (door, bridge, platform).",
+   "input": "use or hit",
+   "numbers": {},
+   "feedback": "lever moves, linked thing reacts",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "switches",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "chest-open-item",
+   "group": "pickups",
+   "what": "Opening a chest gives the item inside once.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "lid opens, item name",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "treasure-chests",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hidden-chest-spot",
+   "group": "pickups",
+   "what": "Some items lie in hidden spots off the path that shine faintly.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "sparkle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "save-point",
+   "group": "save",
+   "what": "The game saves only at fixed save spots in the world.",
+   "input": "use the save spot",
+   "numbers": {},
+   "feedback": "save menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "recovery-orb",
+   "group": "level-pieces",
+   "what": "A glowing orb in towns and dungeons fully restores health and magic.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "heal effect",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inn-rest",
+   "group": "economy",
+   "what": "Resting at an inn for gold restores the party.",
+   "input": "pay",
+   "numbers": {
+    "price": "unknown"
+   },
+   "feedback": "fade, jingle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "battle-turn-order-speed",
+   "group": "combat-melee",
+   "what": "Fighters act one at a time in an order set by their speed stat, shown on a bar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "turn order bar",
+   "needs": [
+    "battle-command-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-command-menu",
+   "group": "combat-melee",
+   "what": "On its turn a party member picks attack, skill, magic, item, defend or escape from a menu, then a target.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "command list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-target-select",
+   "group": "combat-melee",
+   "what": "After picking an action the player chooses an enemy or ally to receive it.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "pointer over target",
+   "needs": [
+    "battle-command-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "battle-delayed-action",
+   "group": "combat-melee",
+   "what": "Slow skills and spells take effect a set number of turns after being chosen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "charge marker",
+   "needs": [
+    "battle-turn-order-speed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-cancel-action",
+   "group": "combat-melee",
+   "what": "A hit can cancel an enemy's charging action, or a slow action can be cancelled by its user later.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cancelled text",
+   "needs": [
+    "battle-delayed-action"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "battle-party-five",
+   "group": "combat-melee",
+   "what": "Up to five party members fight at once in a front row and a back row.",
+   "input": "formation menu",
+   "numbers": {
+    "max": "5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-formation-rows",
+   "group": "combat-melee",
+   "what": "The player chooses who stands in the front and back rows.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "battle-party-five"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guard-wall-front-row",
+   "group": "combat-melee",
+   "what": "The front row's combined health makes a shield value that cuts damage to the back row; hits wear it down, it is not healed by normal healing; when empty the back row takes full damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wall gauge",
+   "needs": [
+    "battle-formation-rows"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guard-wall-enemy",
+   "group": "enemies",
+   "what": "Enemy groups also have a front-row wall; killing front enemies thins it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "guard-wall-front-row"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "battle-defend",
+   "group": "combat-melee",
+   "what": "A stack may defend, raising its defence and ending its turn.",
+   "input": "defend button",
+   "numbers": {
+    "bonus": "20 % defence"
+   },
+   "feedback": "shield icon",
+   "needs": [
+    "battle-turn-order-speed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "blocking",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "battle-flee-chance",
+   "group": "combat-melee",
+   "what": "Choosing escape may end a fight with a chance of success; some fights forbid it.",
+   "input": "escape command",
+   "numbers": {
+    "chance": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "battle-command-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "timing-ring-attack",
+   "group": "combat-melee",
+   "what": "During a melee attack two rings close in; releasing the trigger when they meet rates the hit Perfect, Good or Bad.",
+   "input": "hold and release trigger",
+   "numbers": {
+    "grades": "3"
+   },
+   "feedback": "ring graphics, grade text",
+   "needs": [
+    "battle-command-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ring-bonus-on-good",
+   "group": "combat-melee",
+   "what": "A Good or Perfect timing adds the equipped ring's bonus to the hit; a Bad hit lands without it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "timing-ring-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ring-craft-parts",
+   "group": "crafting",
+   "what": "Rings are made from parts found and dropped, and can be merged into stronger rings at a vendor.",
+   "input": "crafting menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "crafting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ring-bonus-types",
+   "group": "weapons",
+   "what": "A ring adds an element, a status effect or extra damage against one kind of target to melee hits.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ring-bonus-on-good"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "anti-air-requirement",
+   "group": "combat-melee",
+   "what": "Flying enemies dodge normal melee unless the attack has an anti-air bonus.",
+   "input": "",
+   "numbers": {},
+   "feedback": "miss text",
+   "needs": [
+    "ring-bonus-types"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "skill-slots-equip",
+   "group": "abilities",
+   "what": "Learned skills are placed in a limited number of slots per character to be active.",
+   "input": "menu",
+   "numbers": {
+    "start": "3",
+    "cap": "about 30"
+   },
+   "feedback": "slot list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "slot-seed-item",
+   "group": "progression",
+   "what": "A rare seed item permanently adds a skill slot or raises a stat.",
+   "input": "use",
+   "numbers": {
+    "seeds": "99"
+   },
+   "feedback": "",
+   "needs": [
+    "skill-slots-equip"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-learn-by-level",
+   "group": "progression",
+   "what": "Ordinary characters learn new skills as they level up.",
+   "input": "",
+   "numbers": {},
+   "feedback": "skill learned notice",
+   "needs": [
+    "xp-level-up"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-learn-accessory",
+   "group": "progression",
+   "what": "Wearing an accessory gives its skill at once and teaches it for good after enough skill points.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "progress bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-link-learn",
+   "group": "progression",
+   "what": "An ageless character linked to an ordinary one in battle earns points to learn that one's skills for good.",
+   "input": "link menu",
+   "numbers": {},
+   "feedback": "link line, learned notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "magic-schools",
+   "group": "abilities",
+   "what": "Spells come in attack, healing, spirit and combined schools.",
+   "input": "",
+   "numbers": {
+    "schools": "4"
+   },
+   "feedback": "",
+   "needs": [
+    "mp-cost-spells"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mp-cost-spells",
+   "group": "abilities",
+   "what": "Each spell uses magic points; with too few it cannot be cast.",
+   "input": "",
+   "numbers": {
+    "costs": "unknown"
+   },
+   "feedback": "magic bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "composite-magic",
+   "group": "abilities",
+   "what": "Two spells can be joined into one cast that does both.",
+   "input": "combine menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "magic-schools"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "special-move-long-windup",
+   "group": "abilities",
+   "what": "Big special moves wait several turns before they hit very hard.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "battle-delayed-action"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "heal-item-battle",
+   "group": "inventory",
+   "what": "Items heal health, restore magic, cure states or revive the fallen in battle.",
+   "input": "item command",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "battle-command-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "immortal-auto-revive",
+   "group": "health",
+   "what": "Ageless characters stand up again by themselves a few turns after falling.",
+   "input": "",
+   "numbers": {
+    "turns": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "party-wipe-game-over",
+   "group": "health",
+   "what": "If every fighter is down at once the game ends.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-effects-basic",
+   "group": "status",
+   "what": "Poison, sleep, silence, stop and similar states stop actions or drain health for some turns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icons over the head",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "element-weakness",
+   "group": "combat-melee",
+   "what": "Attacks carry an element; enemies take more from elements they are weak to.",
+   "input": "",
+   "numbers": {
+    "elements": "8"
+   },
+   "feedback": "weak text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "xp-level-up",
+   "group": "progression",
+   "what": "Defeating enemies or finishing tasks gives experience; enough raises the level and stats.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level-up text and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-rewards-gold-xp",
+   "group": "progression",
+   "what": "A won fight gives experience, gold, skill points and sometimes items.",
+   "input": "",
+   "numbers": {},
+   "feedback": "results screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-result-screen",
+   "group": "ui-menus",
+   "what": "After a fight a screen shows experience, gold, skill points and items won.",
+   "input": "",
+   "numbers": {},
+   "feedback": "results window",
+   "needs": [
+    "battle-command-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "health-points",
+   "group": "health",
+   "what": "The avatar has a pool of health; damage lowers it and at zero the avatar dies.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "health bar or icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar-hud",
+   "group": "ui-hud",
+   "what": "Each party member's health and magic are shown as bars and numbers in battle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bars",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "health-bar",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "equip-weapon-armour",
+   "group": "inventory",
+   "what": "Each character wears one weapon, armour pieces and accessories that change stats.",
+   "input": "menu",
+   "numbers": {
+    "slots": "unknown"
+   },
+   "feedback": "stats preview",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "equipment",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "At a shop the player spends currency on items or upgrades from a list.",
+   "input": "choose item",
+   "numbers": {},
+   "feedback": "shop list, price, sound",
+   "needs": [
+    "currency-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-counter",
+   "group": "ui-hud",
+   "what": "A number on screen shows how much currency the player has.",
+   "input": "",
+   "numbers": {},
+   "feedback": "counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "shop-sell-items",
+   "group": "economy",
+   "what": "Items can be sold back to shops for gold.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shop-buy-with-currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "inventory-list",
+   "group": "inventory",
+   "what": "Carried items are kept in a list or grid the player can open.",
+   "input": "inventory button",
+   "numbers": {
+    "slots": "unknown"
+   },
+   "feedback": "inventory screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-attack-random-target",
+   "group": "enemies",
+   "what": "A plain enemy picks a random party member and strikes once per turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-status-bite",
+   "group": "enemies",
+   "what": "An enemy's attack has a chance to add a status such as poison.",
+   "input": "",
+   "numbers": {
+    "chance": "25 %"
+   },
+   "feedback": "",
+   "needs": [
+    "status-effects-basic"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-guard-and-bomb",
+   "group": "enemies",
+   "what": "A soldier enemy attacks or guards and throws a bomb on a cycle.",
+   "input": "",
+   "numbers": {
+    "every": "3 turns"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-party-spell",
+   "group": "enemies",
+   "what": "A caster enemy hits the whole party with a spell every other turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-self-repair",
+   "group": "enemies",
+   "what": "Machine enemies restore their own health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-flying-evade",
+   "group": "enemies",
+   "what": "Flying enemies dodge melee without the right bonus.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "anti-air-requirement"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-drain-mp",
+   "group": "enemies",
+   "what": "Some enemies drain magic or curse.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-revive-once",
+   "group": "enemies",
+   "what": "Undead enemies rise again once after falling.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-self-heal",
+   "group": "enemies",
+   "what": "An enemy heals itself in its turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-heavy-slow-hit",
+   "group": "enemies",
+   "what": "A huge slow enemy lands one big hit every second turn.",
+   "input": "",
+   "numbers": {
+    "every": "2 turns"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-counter-attack",
+   "group": "enemies",
+   "what": "An elite enemy strikes back when hit, hurting the front row most.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-party-breath",
+   "group": "enemies",
+   "what": "A large beast hits the whole party with a breath attack on a cycle.",
+   "input": "",
+   "numbers": {
+    "every": "3 turns"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-summon-helpers",
+   "group": "enemies",
+   "what": "A strong enemy calls more enemies into the fight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-phases",
+   "group": "bosses",
+   "what": "When the boss's health falls past set points it changes to new attacks or speeds up.",
+   "input": "",
+   "numbers": {
+    "phases": "unknown"
+   },
+   "feedback": "change effect",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "boss-phases",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-hit-order-puzzle",
+   "group": "bosses",
+   "what": "A boss must be hit in a set order or with a set element to be hurt.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "element-weakness"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-multi-form",
+   "group": "bosses",
+   "what": "The final enemy changes into new forms, each a new fight.",
+   "input": "",
+   "numbers": {
+    "forms": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-phases"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "npc-shopkeeper-menu",
+   "group": "world",
+   "what": "Vendors stand at their counter and open a shop list when talked to.",
+   "input": "talk",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shop-buy-with-currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-town-walker",
+   "group": "world",
+   "what": "Townspeople walk loops or stand and give a line when talked to.",
+   "input": "talk",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "dialogue-box"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-box",
+   "group": "dialogue",
+   "what": "A character's lines appear in a text box, advanced by a button.",
+   "input": "advance button",
+   "numbers": {},
+   "feedback": "text box, voice or beeps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "dialogue",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-voiced",
+   "group": "dialogue",
+   "what": "Story scenes are voiced with subtitles.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "world",
+   "what": "A non-interactive scene plays between play parts; it can usually be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "full scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "memory-story-interlude",
+   "group": "world",
+   "what": "Unlocked text stories with still pictures and music play as separate reading pieces.",
+   "input": "read",
+   "numbers": {
+    "stories": "33"
+   },
+   "feedback": "scrolling text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "memory-story-trigger",
+   "group": "progression",
+   "what": "A story piece unlocks when a place or person triggers a memory.",
+   "input": "",
+   "numbers": {},
+   "feedback": "memory notice",
+   "needs": [
+    "memory-story-interlude"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "side-quest-list",
+   "group": "quests",
+   "what": "Optional errands give items when done.",
+   "input": "talk",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "optional-hard-dungeon",
+   "group": "quests",
+   "what": "An extra hard optional dungeon holds strong enemies and rewards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "party-change-menu",
+   "group": "ui-menus",
+   "what": "Party members are swapped in and out between fights from a menu.",
+   "input": "menu",
+   "numbers": {
+    "roster": "7-8"
+   },
+   "feedback": "",
+   "needs": [
+    "battle-party-five"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "battle-music-switch",
+   "group": "audio-feedback",
+   "what": "Battles play their own music and the area tune returns afterward.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-third-person-follow",
+  "cam-orbit-stick",
+  "cam-battle-cinematic",
+  "walk",
+  "run",
+  "interact-prompt",
+  "town-explore",
+  "random-encounter-steps",
+  "dungeon-push-block",
+  "push-object",
+  "switch-lever",
+  "chest-open-item",
+  "hidden-chest-spot",
+  "save-point",
+  "recovery-orb",
+  "inn-rest",
+  "battle-turn-order-speed",
+  "battle-command-menu",
+  "battle-target-select",
+  "battle-delayed-action",
+  "battle-cancel-action",
+  "battle-party-five",
+  "battle-formation-rows",
+  "guard-wall-front-row",
+  "guard-wall-enemy",
+  "battle-defend",
+  "battle-flee-chance",
+  "timing-ring-attack",
+  "ring-bonus-on-good",
+  "ring-bonus-types",
+  "skill-slots-equip",
+  "skill-learn-by-level",
+  "skill-learn-accessory",
+  "skill-link-learn",
+  "magic-schools",
+  "mp-cost-spells",
+  "heal-item-battle",
+  "immortal-auto-revive",
+  "party-wipe-game-over",
+  "status-effects-basic",
+  "element-weakness",
+  "xp-level-up",
+  "battle-rewards-gold-xp",
+  "battle-result-screen",
+  "health-points",
+  "health-bar-hud",
+  "equip-weapon-armour",
+  "shop-buy-with-currency",
+  "currency-counter",
+  "shop-sell-items",
+  "inventory-list",
+  "enemy-attack-random-target",
+  "enemy-status-bite",
+  "enemy-guard-and-bomb",
+  "enemy-party-spell",
+  "boss-phases",
+  "npc-shopkeeper-menu",
+  "npc-town-walker",
+  "dialogue-box",
+  "dialogue-voiced",
+  "cutscene-play",
+  "memory-story-interlude",
+  "memory-story-trigger",
+  "pause-menu",
+  "title-menu",
+  "battle-music-switch",
+  "music-per-area",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "Every enemy number (health, chances, turns between specials) is memory; the breakdown gives none from sources.",
+  "The skill-slot cap (near 30), level cap (99) and magic costs are memory.",
+  "The full list of status effects and elements is memory.",
+  "How the encounter step count is set per area is not known."
+ ]
+}

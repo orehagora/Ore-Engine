@@ -1,0 +1,337 @@
+{
+ "key": "dodonpachi",
+ "title": "stage 1 of 6 (vertical shooter)",
+ "archetype": "side_scroll_stage",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "START",
+   "rect": [
+    0,
+    0,
+    26,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STRIP 2",
+   "rect": [
+    26,
+    0,
+    22,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STRIP 3",
+   "rect": [
+    48,
+    0,
+    22,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STRIP 4",
+   "rect": [
+    70,
+    2,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ARENA",
+   "rect": [
+    94,
+    -2,
+    38,
+    18
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STRIP 6",
+   "rect": [
+    108,
+    24,
+    24,
+    10
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    118,
+    16,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STRIP 7",
+   "rect": [
+    84,
+    22,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS ROOM",
+   "rect": [
+    48,
+    20,
+    36,
+    18
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    26,
+    7
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    48,
+    7
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    70,
+    9
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    94,
+    9
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    121,
+    16
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    121,
+    24
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    108,
+    29
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r9",
+   "kind": "door",
+   "at": [
+    84,
+    29
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    17,
+    9
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    127,
+    1
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    67,
+    27
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    67,
+    31
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    39,
+    1
+   ],
+   "floor": "f0",
+   "label": "PIT"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    93,
+    3
+   ],
+   "floor": "f0",
+   "label": "PIT"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    129,
+    33
+   ],
+   "floor": "f0",
+   "label": "PIT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    43,
+    11
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    95,
+    1
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    57,
+    33
+   ],
+   "floor": "f0"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "gunship",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "gunship",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r8",
+   "enemies": [
+    {
+     "kind": "gunship",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r8",
+  "r9"
+ ],
+ "optional": [],
+ "notes": [
+  "side view: x runs along the stage, each box is one screen; the strip wraps to the next row"
+ ],
+ "mechanics": [
+  "jumping",
+  "checkpoints"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

@@ -1,0 +1,1020 @@
+{
+ "key": "princess_maker_2",
+ "world": "screen or cards",
+ "camera": [
+  "screen"
+ ],
+ "unit": "year",
+ "atoms": [
+  {
+   "id": "menu-driven-play",
+   "group": "ui-menus",
+   "what": "All play is through menus and portrait pictures; the player never moves a body directly in town.",
+   "input": "mouse / menu",
+   "numbers": {},
+   "feedback": "portrait screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "calendar-months-age",
+   "group": "time",
+   "what": "The game runs month by month from age 10 to 18; each month is one turn.",
+   "input": "",
+   "numbers": {
+    "months": "96"
+   },
+   "feedback": "date and age shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "schedule-three-slots",
+   "group": "ui-menus",
+   "what": "Each month the player fills up to three periods with activities before running the month.",
+   "input": "pick activities",
+   "numbers": {
+    "slots": "3"
+   },
+   "feedback": "schedule screen",
+   "needs": [
+    "calendar-months-age"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "activity-kinds",
+   "group": "progression",
+   "what": "Activities are classes, jobs, adventuring in the wild and time off.",
+   "input": "menu",
+   "numbers": {
+    "kinds": "4"
+   },
+   "feedback": "",
+   "needs": [
+    "schedule-three-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "month-result-day-play",
+   "group": "ui-menus",
+   "what": "Each activity plays out day by day with a small animation, then the month's stat, money and event changes are listed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "day animation, result table",
+   "needs": [
+    "schedule-three-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "end-at-age-ending",
+   "group": "progression",
+   "what": "On the ward's last birthday the game ends and picks an ending from stats, reputation, sin and events.",
+   "input": "",
+   "numbers": {
+    "endings": "74"
+   },
+   "feedback": "ending pictures",
+   "needs": [
+    "calendar-months-age"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ending-conditions-stats",
+   "group": "progression",
+   "what": "Each ending has stat and reputation conditions; the best-matching one is shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "end-at-age-ending"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "yearly-contest-month",
+   "group": "match-rules",
+   "what": "One month a year goes to one of four contests (fighting, art, dance, cooking) or is rested; placing comes from the matching stat against rivals; first pays most, last nothing.",
+   "input": "pick contest",
+   "numbers": {
+    "contests": "4"
+   },
+   "feedback": "ranking screen",
+   "needs": [
+    "calendar-months-age"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "contest-rivals-stat-luck",
+   "group": "enemies",
+   "what": "Contest rivals are ranked by the same stat plus luck.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "yearly-contest-month"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "random-month-events",
+   "group": "quests",
+   "what": "Unscripted events appear between activities and change stats or money.",
+   "input": "",
+   "numbers": {},
+   "feedback": "event picture and text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "court-visit-standing",
+   "group": "dialogue",
+   "what": "Once a month the ward can visit the royal court; each talk raises standing there if her stats are high enough.",
+   "input": "menu",
+   "numbers": {
+    "decorum needed": "95"
+   },
+   "feedback": "portrait talk",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "main-stats-ten",
+   "group": "progression",
+   "what": "The ward has ten main stats: stamina, strength, intelligence, elegance, charm, morality, faith, sin, sensitivity and stress.",
+   "input": "",
+   "numbers": {
+    "stats": "10"
+   },
+   "feedback": "stat sheet bars",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "combat-stats",
+   "group": "progression",
+   "what": "Fighting numbers (skill, attack, defence, magic skill, magic attack, magic defence) feed battles; some come from main stats.",
+   "input": "",
+   "numbers": {
+    "attack per 8 strength": "1"
+   },
+   "feedback": "",
+   "needs": [
+    "main-stats-ten"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skills-practical",
+   "group": "progression",
+   "what": "Skills (decorum, art, speech, cooking, cleaning) are raised by classes and jobs and checked by events and contests.",
+   "input": "",
+   "numbers": {
+    "skills": "5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "temperament-stat",
+   "group": "status",
+   "what": "A calmness stat rises with housework and falls with shady jobs; low calm risks running away.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "main-stats-ten"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stress-meter",
+   "group": "status",
+   "what": "Stress rises with work and classes and falls with rest, outings and pocket money; high stress cuts the results of activities.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stress bar",
+   "needs": [
+    "main-stats-ten"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stress-illness",
+   "group": "health",
+   "what": "If stress goes above stamina she falls ill; long illness can kill her; a doctor cures for money.",
+   "input": "doctor menu",
+   "numbers": {},
+   "feedback": "sick portrait",
+   "needs": [
+    "stress-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stress-delinquent",
+   "group": "status",
+   "what": "If stress goes above the higher of morality and faith she turns delinquent.",
+   "input": "",
+   "numbers": {},
+   "feedback": "changed portrait",
+   "needs": [
+    "stress-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sin-counter",
+   "group": "status",
+   "what": "Killing monsters and shady work raise sin; above 100 many endings are closed; a church gift lowers it.",
+   "input": "donate",
+   "numbers": {
+    "lock": "100",
+    "gift": "100 gold per 10"
+   },
+   "feedback": "",
+   "needs": [
+    "main-stats-ten"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run-away-sensitivity",
+   "group": "status",
+   "what": "If sensitivity is her highest stat she may run away and waste the month.",
+   "input": "",
+   "numbers": {},
+   "feedback": "event picture",
+   "needs": [
+    "main-stats-ten"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "growth-trait-monthly",
+   "group": "progression",
+   "what": "A trait chosen at the start drifts some stats each month.",
+   "input": "pick at start",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "main-stats-ten"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "birth-sign-guardian",
+   "group": "progression",
+   "what": "A birth date sets a guardian spirit and personality growth.",
+   "input": "pick at start",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "diet-weight",
+   "group": "health",
+   "what": "A monthly diet setting costs money and changes weight and stamina; weight limits some clothes.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "weight shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bond-hidden",
+   "group": "progression",
+   "what": "A hidden bond with the guardian rises with outings, gifts and talks and shows only at the end.",
+   "input": "talk, gift",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "talk-to-ward",
+   "group": "dialogue",
+   "what": "Talking with the ward, kindly or strictly, shifts stress and the bond.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "portrait line",
+   "needs": [
+    "bond-hidden"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pocket-money",
+   "group": "economy",
+   "what": "Giving pocket money lowers stress and changes the bond.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stress-meter",
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "classes-paid",
+   "group": "progression",
+   "what": "Classes cost money per day and raise set stats, with about +1 stress a day.",
+   "input": "schedule",
+   "numbers": {
+    "classes": "10",
+    "fee": "30 to 190 gold per day"
+   },
+   "feedback": "lesson animation",
+   "needs": [
+    "schedule-three-slots",
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "class-ranks",
+   "group": "progression",
+   "what": "Repeated lessons raise the class rank; higher ranks cost more and gain more; running out of money stops attendance.",
+   "input": "",
+   "numbers": {
+    "ranks": "4"
+   },
+   "feedback": "rank up text",
+   "needs": [
+    "classes-paid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "class-events",
+   "group": "quests",
+   "what": "Some classes have events, like a masterpiece painting scaled by art or a raid that shuts a class for months.",
+   "input": "",
+   "numbers": {},
+   "feedback": "event picture",
+   "needs": [
+    "classes-paid"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jobs-age-gated",
+   "group": "economy",
+   "what": "Jobs pay money per day, change set stats and add stress; each opens at a set age.",
+   "input": "schedule",
+   "numbers": {
+    "jobs": "15",
+    "ages": "10 to 16",
+    "pay": "4 to 95 gold per day",
+    "stress": "1 to 12 per day"
+   },
+   "feedback": "work animation",
+   "needs": [
+    "schedule-three-slots",
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "job-success-promotion",
+   "group": "economy",
+   "what": "Each work day can succeed or fail; repeated success raises the pay tier.",
+   "input": "",
+   "numbers": {},
+   "feedback": "success or fail mark",
+   "needs": [
+    "jobs-age-gated"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "errantry-areas",
+   "group": "world",
+   "what": "Four outdoor areas of rising danger can be explored over days, with warp holes and hidden water paths.",
+   "input": "schedule",
+   "numbers": {
+    "areas": "4"
+   },
+   "feedback": "small map",
+   "needs": [
+    "schedule-three-slots"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "errantry-walk-map",
+   "group": "movement",
+   "what": "In an area the ward walks a small map step by step toward its far end.",
+   "input": "move",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "errantry-areas"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "encounter-choice",
+   "group": "combat-melee",
+   "what": "Meeting a creature offers fight, talk, flee or hide; talk needs sensitivity and flee or hide can fail into a fight.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "errantry-areas"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-turn-menu",
+   "group": "combat-melee",
+   "what": "Battles are turns: attack with a weapon, cast a spell with magic points, or use an item; hit chance from skill, damage from attack.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "encounter-choice"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "morale-flee",
+   "group": "enemies",
+   "what": "Both sides have health and morale; at zero morale a foe may run.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "battle-turn-menu"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "defeat-sent-home",
+   "group": "save",
+   "what": "If her health or morale reaches zero she is carried home and the days are lost.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "battle-turn-menu"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camp-recover",
+   "group": "health",
+   "what": "Camping in the wild recovers some health, magic and morale and lets items be used.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "errantry-areas"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loot-drops",
+   "group": "pickups",
+   "what": "Beaten creatures may drop items and add sin; beaten bandits pay money and reputation.",
+   "input": "",
+   "numbers": {},
+   "feedback": "item appears",
+   "needs": [
+    "battle-turn-menu"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "loot-drops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bandit-bribe",
+   "group": "enemies",
+   "what": "Bandits can be fought or bribed with money, which adds sin.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "encounter-choice"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "area-creature-scaling",
+   "group": "enemies",
+   "what": "Creatures get stronger by area and depth; the last area holds the toughest foe.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "errantry-areas"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "time-off-rest",
+   "group": "health",
+   "what": "Free time lowers stress; paid holidays cost money, raise the bond and cut weight.",
+   "input": "schedule",
+   "numbers": {},
+   "feedback": "outing picture",
+   "needs": [
+    "stress-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency",
+   "group": "economy",
+   "what": "Money pays for classes, shops and care.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gold counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "yearly-allowance",
+   "group": "economy",
+   "what": "A fixed sum arrives each year.",
+   "input": "",
+   "numbers": {
+    "allowance": "500 gold"
+   },
+   "feedback": "",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "Shops sell clothes, weapons, armour, gifts and food; items shift stats when used.",
+   "input": "pick item, confirm",
+   "numbers": {},
+   "feedback": "shop screen",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory",
+   "group": "inventory",
+   "what": "Collected items are kept in a list or grid the player can open.",
+   "input": "inventory key",
+   "numbers": {},
+   "feedback": "inventory screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "equipment",
+   "group": "inventory",
+   "what": "Bought weapons, armour and dresses are worn and change numbers or her look.",
+   "input": "equip from inventory",
+   "numbers": {},
+   "feedback": "gear on body",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "equipment",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "reputation-tracks",
+   "group": "progression",
+   "what": "Separate fighter, magic and household reputations grow from contests, battles and jobs and open careers.",
+   "input": "",
+   "numbers": {
+    "tracks": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-stat-sheet",
+   "group": "ui-hud",
+   "what": "A sheet shows every stat as a number and bar with the date and money.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "stat sheet",
+   "needs": [
+    "main-stats-ten"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-at-month-screen",
+   "group": "save",
+   "what": "The game is saved from the month screen.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "slot list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "save-slots",
+   "group": "save",
+   "what": "Several separate save files can be kept and picked.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "slot list",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-slots",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "The game state is written to a save and can be loaded back.",
+   "input": "menu / automatic",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Music and ambient sound play under play and change by place or moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Doing set feats records an achievement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "auto-player-scheduler",
+   "group": "allies",
+   "what": "An auto-player fills each month's schedule to raise target stats while keeping stress under stamina.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "schedule-three-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "menu-driven-play",
+  "calendar-months-age",
+  "schedule-three-slots",
+  "activity-kinds",
+  "month-result-day-play",
+  "end-at-age-ending",
+  "ending-conditions-stats",
+  "yearly-contest-month",
+  "contest-rivals-stat-luck",
+  "random-month-events",
+  "main-stats-ten",
+  "combat-stats",
+  "skills-practical",
+  "temperament-stat",
+  "stress-meter",
+  "stress-illness",
+  "stress-delinquent",
+  "sin-counter",
+  "run-away-sensitivity",
+  "growth-trait-monthly",
+  "birth-sign-guardian",
+  "diet-weight",
+  "bond-hidden",
+  "talk-to-ward",
+  "pocket-money",
+  "classes-paid",
+  "class-ranks",
+  "jobs-age-gated",
+  "job-success-promotion",
+  "time-off-rest",
+  "currency",
+  "yearly-allowance",
+  "shop-buy-with-currency",
+  "inventory",
+  "equipment",
+  "reputation-tracks",
+  "hud-stat-sheet",
+  "save-at-month-screen",
+  "save-slots",
+  "save-load",
+  "title-menu",
+  "music-ambience",
+  "achievements",
+  "auto-player-scheduler"
+ ],
+ "not_sure": [
+  "Numbers (class fees, job pay, stress per day) are from a later remake and may differ in the 1993 original.",
+  "The month result screen, random event counts and contest rival rules are from memory.",
+  "How errantry areas are unlocked and monster stats are from memory.",
+  "The full ending list and conditions were not found; save timing is from memory."
+ ]
+}

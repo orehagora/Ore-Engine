@@ -1,0 +1,479 @@
+{
+ "key": "alien_isolation",
+ "title": "first station section (19 missions listed)",
+ "archetype": "interconnected_gated",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    0,
+    0,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    30,
+    0,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "HUB (rest point)",
+   "rect": [
+    60,
+    0,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "AREA 2",
+   "rect": [
+    90,
+    0,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    0,
+    24,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    30,
+    24,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    60,
+    24,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "AREA 3",
+   "rect": [
+    90,
+    24,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    0,
+    48,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    30,
+    48,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r11",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    60,
+    48,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r12",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS AREA",
+   "rect": [
+    90,
+    48,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r13",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "FIRST AREA (closed)",
+   "rect": [
+    64,
+    -20,
+    22,
+    20
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    60,
+    13
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r12",
+   "kind": "opening",
+   "at": [
+    105,
+    48
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r8",
+   "kind": "opening",
+   "at": [
+    105,
+    24
+   ],
+   "needs": "move"
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    30,
+    13
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    60,
+    37
+   ]
+  },
+  {
+   "from": "r10",
+   "to": "r11",
+   "kind": "opening",
+   "at": [
+    60,
+    61
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    17,
+    24
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r11",
+   "kind": "opening",
+   "at": [
+    77,
+    48
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    90,
+    13
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "opening",
+   "at": [
+    90,
+    37
+   ]
+  },
+  {
+   "from": "r9",
+   "to": "r10",
+   "kind": "opening",
+   "at": [
+    30,
+    61
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    77,
+    24
+   ],
+   "oneway": true
+  },
+  {
+   "from": "r13",
+   "to": "r3",
+   "kind": "one_way",
+   "at": [
+    77,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "checkpoint",
+   "at": [
+    87,
+    1
+   ],
+   "floor": "f0",
+   "label": "REST POINT"
+  },
+  {
+   "kind": "start",
+   "at": [
+    83,
+    -3
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    65,
+    -17
+   ],
+   "floor": "f0",
+   "label": "FIRST BOSS"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    101,
+    55
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    113,
+    51
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    101,
+    23
+   ],
+   "floor": "f0",
+   "label": "NEW MOVE",
+   "gives": "move"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    107,
+    47
+   ],
+   "floor": "f0",
+   "label": "REST POINT"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r13",
+   "enemies": [
+    {
+     "kind": "hunter",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "hunter",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r8",
+   "enemies": [
+    {
+     "kind": "hunter",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r7",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r9",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r10",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r11",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r13",
+  "r3",
+  "r4",
+  "r8",
+  "r12"
+ ],
+ "optional": [],
+ "notes": [
+  "one-way doors are shortcuts opened from the far side, back towards the hub"
+ ],
+ "mechanics": [
+  "interconnected-map",
+  "checkpoints"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

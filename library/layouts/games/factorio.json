@@ -1,0 +1,178 @@
+{
+ "key": "factorio",
+ "title": "the start area of an endless map",
+ "archetype": "build_plot",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "track",
+   "label": "CRASH SITE",
+   "rect": [
+    0,
+    100,
+    120,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "START AREA (ore patches)",
+   "rect": [
+    0,
+    0,
+    120,
+    100
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    61,
+    100
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    37,
+    107
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    77,
+    21
+   ],
+   "floor": "f0",
+   "label": "ORE PATCH"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    49,
+    13
+   ],
+   "floor": "f0",
+   "label": "ORE PATCH"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    59,
+    17
+   ],
+   "floor": "f0",
+   "label": "ORE PATCH"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    31,
+    11
+   ],
+   "floor": "f0",
+   "label": "ORE PATCH"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    27,
+    15
+   ],
+   "floor": "f0",
+   "label": "ORE PATCH"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    41,
+    45
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    9,
+    97
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    115,
+    35
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    87,
+    65
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    79,
+    41
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    119,
+    27
+   ],
+   "floor": "f0",
+   "label": "FIRST RESEARCH"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "building",
+  "economy"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

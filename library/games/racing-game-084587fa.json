@@ -1,0 +1,285 @@
+{
+	"achievement_plan": [
+		{
+			"condition": "Complete one valid lap through every required checkpoint.",
+			"id": "first-lap",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Opening circuit and lap line"
+				}
+			],
+			"mechanics": [
+				"racing-laps"
+			],
+			"scope": "objective",
+			"tier": "intro"
+		},
+		{
+			"condition": "Finish a full race ahead of a rival.",
+			"id": "course-clear",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Race course and classified results"
+				}
+			],
+			"mechanics": [
+				"racing-laps",
+				"race-ai"
+			],
+			"scope": "objective",
+			"tier": "mastery"
+		},
+		{
+			"condition": "Complete all configured laps and post a classified finish.",
+			"id": "race-result",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Race course and final classification"
+				}
+			],
+			"mechanics": [
+				"racing-laps"
+			],
+			"scope": "objective",
+			"tier": "completion"
+		}
+	],
+	"achievements": [
+		{
+			"at": "/wins",
+			"kind": "wins"
+		},
+		{
+			"at": "/ev/lap",
+			"kind": "laps"
+		},
+		{
+			"at": "/killed",
+			"kind": "killed"
+		}
+	],
+	"actor_roster": {
+		"achievement_bindings": [],
+		"actors": [
+			{
+				"achievement_ids": [],
+				"ai": "Player AI",
+				"animations": [
+					"idle or ready",
+					"primary input action",
+					"interaction or result feedback"
+				],
+				"autonomous": false,
+				"id": "player",
+				"label": "Player-controlled role",
+				"mechanics": [
+					"vehicle-only"
+				],
+				"role": "player",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Player-controlled role"
+			}
+		],
+		"non_player_ai": "NA"
+	},
+	"base_genre": "Walking sim",
+	"features": [
+		"driving",
+		"race track",
+		"bot racers",
+		"kart item boxes",
+		"character stats",
+		"switches and levers",
+		"using an item on a target",
+		"chases",
+		"music and ambience",
+		"a craft that floats over the ground"
+	],
+	"key": "racing game",
+	"layout": "res://library/layouts/games/wipeout.json",
+	"layout_style": "race_loop",
+	"level_count": 0,
+	"levels": [
+		{
+			"id": "area1",
+			"level": "res://library/layouts/levels/wipeout.json",
+			"level_from": "wipeout",
+			"match": 0,
+			"name": "Area 1",
+			"needs": []
+		}
+	],
+	"mechanics": [
+		{
+			"from": "prompt",
+			"id": "vehicle-only",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "chase-camera",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "driving",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "race-track",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "racing-laps",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "race-ai",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "local-multiplayer",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "aiming",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "projectiles",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "explosives",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "energy-shield",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "boost",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "kart-items",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "time-trial",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "score",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "stats",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "switches",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "use-item-on",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "chase-sequences",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "music-ambience",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "hover-craft-ride",
+			"score": 100
+		}
+	],
+	"missing": [
+		"health-bar",
+		"model: Needle ship: slim arrow hull, teal",
+		"model: Wedge ship: blunt wing, orange",
+		"model: Ring ship: round cockpit, violet",
+		"model: Dart ship: dart hull, white"
+	],
+	"passed": false,
+	"prompt": "racing game",
+	"reference_studies": [
+		{
+			"checked_on": "2026-12-06",
+			"observations": [
+				{
+					"fact": "Over 65 vehicles with their own physics, plus boats; aircraft cannot be flown. Players can stealth-drive by parking and turning the engine off to avoid patrol cars.",
+					"mechanic": "driving",
+					"source": "https://watchdogs.fandom.com/wiki/Watch_Dogs"
+				}
+			],
+			"scope": "Steam release (26 May 2014), Complete Edition store listing: base campaign, Bad Blood DLC (T-Bone campaign), single-player open world and online modes",
+			"steam_appid": "243470",
+			"title": "Watch_Dogs"
+		}
+	],
+	"removed": [],
+	"stage": 1,
+	"title": "wipeout",
+	"title_from": "mechanics",
+	"title_ref": "wipeout",
+	"ui": [
+		{
+			"kind": "counter",
+			"label": "LAP",
+			"mechanic": "racing-laps"
+		},
+		{
+			"kind": "bar",
+			"label": "SHIELD",
+			"mechanic": "energy-shield"
+		},
+		{
+			"kind": "bar",
+			"label": "BOOST",
+			"mechanic": "boost"
+		},
+		{
+			"kind": "timer",
+			"label": "TIME",
+			"mechanic": "time-trial"
+		},
+		{
+			"kind": "counter",
+			"label": "SCORE",
+			"mechanic": "score"
+		},
+		{
+			"kind": "bar",
+			"label": "HEALTH",
+			"mechanic": "health-bar"
+		}
+	]
+}

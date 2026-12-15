@@ -1,0 +1,1657 @@
+{
+ "key": "kingdom_rush",
+ "world": "tactical arena",
+ "camera": [
+  "fixed"
+ ],
+ "unit": "level group",
+ "atoms": [
+  {
+   "id": "cam-fixed-screen",
+   "group": "camera",
+   "what": "The whole play area fits one fixed screen; the camera does not move.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "single-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cursor-tap-pick",
+   "group": "interaction",
+   "what": "All play is by pointing: tap a pad, a tower, a unit or a ring-menu button.",
+   "input": "click or tap",
+   "numbers": {},
+   "feedback": "cursor highlight",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cursor-picking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creep-road-path",
+   "group": "enemies",
+   "what": "Every enemy walks a fixed road from an off-screen spawn toward the goal, with a small side offset each.",
+   "input": "",
+   "numbers": {
+    "roads": "1-3 per level"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "creep-paths",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "road-fork-multi-spawn",
+   "group": "level-pieces",
+   "what": "Some levels have two or three spawn points and roads that fork and rejoin.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spawn markers",
+   "needs": [
+    "creep-road-path"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tower-pad-fixed",
+   "group": "building",
+   "what": "Towers can only be built on fixed pads beside the road.",
+   "input": "tap pad",
+   "numbers": {
+    "pads": "8-14"
+   },
+   "feedback": "empty pad marker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "tower-placement",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tower-build-ring-menu",
+   "group": "ui-menus",
+   "what": "Tapping a pad or tower opens a ring of buttons to build, upgrade or sell, each showing its cost.",
+   "input": "tap ring button",
+   "numbers": {},
+   "feedback": "ring menu with prices",
+   "needs": [
+    "tower-pad-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tower-range-ring",
+   "group": "ui-hud",
+   "what": "Selecting a tower or build option shows its range as a circle.",
+   "input": "select",
+   "numbers": {},
+   "feedback": "range circle",
+   "needs": [
+    "tower-pad-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "tower-archer",
+   "group": "building",
+   "what": "An archer tower fires fast single arrows at long range and hits flyers.",
+   "input": "build",
+   "numbers": {
+    "cost": "70 gold"
+   },
+   "feedback": "arrows",
+   "needs": [
+    "tower-pad-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "tower-placement",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tower-mage",
+   "group": "building",
+   "what": "A mage tower fires slow magic bolts that ignore armour.",
+   "input": "build",
+   "numbers": {
+    "cost": "100 gold"
+   },
+   "feedback": "bolt",
+   "needs": [
+    "tower-pad-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "tower-placement",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tower-artillery",
+   "group": "building",
+   "what": "An artillery tower lobs slow shells that splash a group and cannot hit flyers.",
+   "input": "build",
+   "numbers": {
+    "cost": "125 gold"
+   },
+   "feedback": "shell arc, blast",
+   "needs": [
+    "tower-pad-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "tower-placement",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tower-barracks",
+   "group": "building",
+   "what": "A barracks makes up to three soldiers who stand on the road and block enemies.",
+   "input": "build",
+   "numbers": {
+    "cost": "70 gold",
+    "soldiers": "3"
+   },
+   "feedback": "soldiers walk out",
+   "needs": [
+    "tower-pad-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "tower-placement",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tower-target-rule",
+   "group": "building",
+   "what": "Each tower shoots the enemy in range chosen by its rule (first along the road, strongest).",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tower-pad-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tower-upgrade-steps",
+   "group": "progression",
+   "what": "Each tower upgrades three steps, each costing more and making it stronger.",
+   "input": "tap upgrade",
+   "numbers": {
+    "steps": "3"
+   },
+   "feedback": "tower model grows",
+   "needs": [
+    "tower-build-ring-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "upgrades",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tower-final-fork",
+   "group": "progression",
+   "what": "After the third step a tower picks one of two final forms, each with special skills.",
+   "input": "choose form",
+   "numbers": {
+    "forms": "2 per tower"
+   },
+   "feedback": "new model",
+   "needs": [
+    "tower-upgrade-steps"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tower-skill-buy",
+   "group": "progression",
+   "what": "A final-form tower buys ranks of its own special skills with gold.",
+   "input": "buy skill",
+   "numbers": {
+    "ranks": "unknown"
+   },
+   "feedback": "skill icons",
+   "needs": [
+    "tower-final-fork"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tower-sell-refund",
+   "group": "economy",
+   "what": "Selling a tower returns a share of the gold spent on it.",
+   "input": "tap sell",
+   "numbers": {
+    "refund": "60%"
+   },
+   "feedback": "coins fly up",
+   "needs": [
+    "tower-build-ring-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-poison-arrow",
+   "group": "abilities",
+   "what": "A final archer form fires arrows that poison over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "green tint",
+   "needs": [
+    "tower-final-fork"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-tangle-roots",
+   "group": "abilities",
+   "what": "A final archer form roots enemies in place for a moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "vines",
+   "needs": [
+    "tower-final-fork"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "skill-sniper-heavy-shot",
+   "group": "abilities",
+   "what": "A final archer form makes a slow heavy shot that may kill outright.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tower-final-fork"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-scatter-shot",
+   "group": "abilities",
+   "what": "A final archer form fires a spread of shots at several enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tower-final-fork"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-teleport-back",
+   "group": "abilities",
+   "what": "A final mage form sends enemies back down the road.",
+   "input": "",
+   "numbers": {},
+   "feedback": "portal flash",
+   "needs": [
+    "tower-final-fork"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-summon-golem-blocker",
+   "group": "abilities",
+   "what": "A final mage form calls a stone elemental that blocks the road.",
+   "input": "",
+   "numbers": {},
+   "feedback": "golem rises",
+   "needs": [
+    "tower-final-fork"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-armour-strip",
+   "group": "abilities",
+   "what": "Some hits strip armour from the target.",
+   "input": "",
+   "numbers": {
+    "per_hit": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "tower-final-fork"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-armour-pierce",
+   "group": "abilities",
+   "what": "Some shots ignore part of the target's armour.",
+   "input": "",
+   "numbers": {
+    "ignore": "10"
+   },
+   "feedback": "",
+   "needs": [
+    "tower-final-fork"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-big-shell-blast",
+   "group": "abilities",
+   "what": "A final artillery form fires huge shells and an extra blast ability.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tower-final-fork"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-chain-lightning",
+   "group": "abilities",
+   "what": "A final artillery form fires lightning that jumps between enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "arcing bolts",
+   "needs": [
+    "tower-final-fork"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-soldier-order-heavy",
+   "group": "abilities",
+   "what": "A final barracks form makes heavier armoured soldiers with healing or holy skills.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tower-final-fork"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "skill-soldier-fast-berserk",
+   "group": "abilities",
+   "what": "A final barracks form makes fast axe soldiers with throws.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tower-final-fork"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ally-soldier-block-melee",
+   "group": "allies",
+   "what": "A soldier stands at his rally point, engages one enemy each, slowing and fighting it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "swords clash",
+   "needs": [
+    "tower-barracks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ally-soldier-respawn",
+   "group": "allies",
+   "what": "A dead soldier comes back out of the barracks after a delay.",
+   "input": "",
+   "numbers": {
+    "delay": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "tower-barracks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rally-point-set",
+   "group": "interaction",
+   "what": "The player moves the spot where barracks soldiers stand, within a radius of the tower.",
+   "input": "tap rally button then road",
+   "numbers": {
+    "radius": "unknown"
+   },
+   "feedback": "flag on the road",
+   "needs": [
+    "tower-barracks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "squad-command",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-blocked-fight",
+   "group": "enemies",
+   "what": "A walker stopped by a soldier stands and fights it until one dies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creep-road-path"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-reinforcements",
+   "group": "abilities",
+   "what": "Two soldiers are dropped anywhere on the road for a short time to block.",
+   "input": "tap spell then road",
+   "numbers": {
+    "count": "2",
+    "recharge": "10 s"
+   },
+   "feedback": "soldiers appear",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "summons",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-meteor-rain",
+   "group": "abilities",
+   "what": "Meteors fall where the player points, hitting all in the blast.",
+   "input": "tap spell then spot",
+   "numbers": {
+    "meteors": "3",
+    "damage": "about 45",
+    "recharge": "80 s"
+   },
+   "feedback": "meteors, scorch",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "magic-spells",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-cooldown-ring",
+   "group": "ui-hud",
+   "what": "Each spell button shows its recharge as a filling ring.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ring fills",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hero-unit-click-move",
+   "group": "allies",
+   "what": "One hero walks to a clicked point on the field and fights nearby enemies by itself.",
+   "input": "tap hero then spot",
+   "numbers": {},
+   "feedback": "path marker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "unit-commands",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hero-abilities-timed",
+   "group": "abilities",
+   "what": "The hero has two or more abilities that fire on their own timers.",
+   "input": "",
+   "numbers": {
+    "abilities": "2 or more"
+   },
+   "feedback": "",
+   "needs": [
+    "hero-unit-click-move"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hero-level-up",
+   "group": "progression",
+   "what": "The hero gains levels from kills during a level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level badge",
+   "needs": [
+    "hero-unit-click-move"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "xp-levels",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hero-rest-heal",
+   "group": "health",
+   "what": "The hero regains health while not fighting.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hero-unit-click-move"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "health-regen",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hero-respawn-delay",
+   "group": "health",
+   "what": "A fallen hero comes back after a delay.",
+   "input": "",
+   "numbers": {
+    "delay": "unknown"
+   },
+   "feedback": "portrait timer",
+   "needs": [
+    "hero-unit-click-move"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hero-unlock-by-level",
+   "group": "progression",
+   "what": "Clearing levels unlocks new heroes to pick.",
+   "input": "",
+   "numbers": {
+    "heroes": "about 7-10"
+   },
+   "feedback": "",
+   "needs": [
+    "hero-unit-click-move"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "unlockables",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hero-select-screen",
+   "group": "ui-menus",
+   "what": "Before a level the player picks which hero to bring.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "hero list",
+   "needs": [
+    "hero-unlock-by-level"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "character-select",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "gold-per-kill",
+   "group": "economy",
+   "what": "Each killed enemy pays gold.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coin pop",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gold-start-per-level",
+   "group": "economy",
+   "what": "Each level begins with a fixed amount of gold.",
+   "input": "",
+   "numbers": {
+    "last_level": "1300 gold"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-counter",
+   "group": "ui-hud",
+   "what": "A number on screen shows how much currency the player has.",
+   "input": "",
+   "numbers": {},
+   "feedback": "counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives-leak-cost",
+   "group": "match-rules",
+   "what": "Each enemy reaching the goal costs lives; strong enemies cost more; at zero the level is lost.",
+   "input": "",
+   "numbers": {
+    "start": "20"
+   },
+   "feedback": "lives count drops, alarm",
+   "needs": [
+    "creep-road-path"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "wave-counter-hud",
+   "group": "ui-hud",
+   "what": "A counter shows the current wave out of the total.",
+   "input": "",
+   "numbers": {
+    "waves": "8-20"
+   },
+   "feedback": "wave x of y",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "wave-timer-spawn",
+   "group": "enemies",
+   "what": "Waves arrive on a timer, with set mixes and flyers or bosses on set waves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creep-road-path"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "wave-early-call-bonus",
+   "group": "economy",
+   "what": "Tapping the next-wave icon early spawns it at once and pays bonus gold.",
+   "input": "tap wave icon",
+   "numbers": {
+    "bonus": "unknown"
+   },
+   "feedback": "skull icon fills, coins",
+   "needs": [
+    "wave-timer-spawn"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "wave-preview-info",
+   "group": "ui-hud",
+   "what": "The next-wave icon shows which enemy kinds and which road it will use.",
+   "input": "hover icon",
+   "numbers": {},
+   "feedback": "enemy icons",
+   "needs": [
+    "wave-timer-spawn"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "level-win-last-wave",
+   "group": "match-rules",
+   "what": "A level is won when the last wave is beaten with at least one life left.",
+   "input": "",
+   "numbers": {},
+   "feedback": "victory screen",
+   "needs": [
+    "wave-timer-spawn"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-clear",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour-physical",
+   "group": "enemies",
+   "what": "Physical armour lowers arrow and soldier damage; magic ignores it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "armour icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "damage-types-resist",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "magic-resist",
+   "group": "enemies",
+   "what": "Some enemies resist magic but not physical damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "damage-types-resist",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-fodder-pack",
+   "group": "enemies",
+   "what": "Small fast weak walkers come in packs of 5 to 15.",
+   "input": "",
+   "numbers": {
+    "pack": "5-15",
+    "health": "about 20"
+   },
+   "feedback": "",
+   "needs": [
+    "creep-road-path"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-grunt-walker",
+   "group": "enemies",
+   "what": "Medium walkers with light armour form the main body of each wave.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creep-road-path"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-fast-runner",
+   "group": "enemies",
+   "what": "Fast light runners arrive in a rush.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creep-road-path"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-healer-pulse",
+   "group": "enemies",
+   "what": "A healer walks with the pack and heals nearby enemies on a timer.",
+   "input": "",
+   "numbers": {
+    "interval": "unknown"
+   },
+   "feedback": "heal pulse",
+   "needs": [
+    "creep-road-path"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-caster-bolt-soldier",
+   "group": "enemies",
+   "what": "A caster shoots magic bolts at soldiers blocking it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-bruiser-slow-tank",
+   "group": "enemies",
+   "what": "A slow bruiser has very high health and a strong hit, and costs extra lives if it leaks.",
+   "input": "",
+   "numbers": {
+    "lives": "more than 1"
+   },
+   "feedback": "",
+   "needs": [
+    "creep-road-path"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-dodge-past-blocker",
+   "group": "enemies",
+   "what": "A rogue enemy dashes past one blocking soldier and walks on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "side-step",
+   "needs": [
+    "enemy-blocked-fight"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-flyer-ignore-block",
+   "group": "enemies",
+   "what": "A flyer goes over the road, ignoring soldiers; only arrows, magic and spells reach it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shadow on the ground",
+   "needs": [
+    "creep-road-path"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "creature-flyer",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-armoured-knight",
+   "group": "enemies",
+   "what": "A heavy armoured walker beats soldiers and needs magic or piercing shots.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "armour-physical"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-regen-when-unhit",
+   "group": "enemies",
+   "what": "A heavy walker regains health when not being hit.",
+   "input": "",
+   "numbers": {
+    "rate": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-split-on-death",
+   "group": "enemies",
+   "what": "Some enemies burst into smaller ones when killed.",
+   "input": "",
+   "numbers": {
+    "count": "2"
+   },
+   "feedback": "burst",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-raise-dead",
+   "group": "enemies",
+   "what": "A summoner raises new minions from fallen soldiers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bones rise",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-summoned-minion",
+   "group": "enemies",
+   "what": "Summoned minions are weak and fast.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-raise-dead"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hard-mode-health-boost",
+   "group": "match-rules",
+   "what": "Higher difficulty raises enemy health.",
+   "input": "",
+   "numbers": {
+    "example": "250 to 300"
+   },
+   "feedback": "",
+   "needs": [
+    "difficulty-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-walk-road-armoured",
+   "group": "bosses",
+   "what": "A boss walks the road with armour and huge health and cannot be slowed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creep-road-path"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-escort-spawn",
+   "group": "bosses",
+   "what": "A siege boss hits the ground around it and calls escorts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ground shake",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "boss-final-caster",
+   "group": "bosses",
+   "what": "The final boss casts spells and summons, and is hit by every tower when at the base.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-health-bar",
+   "group": "ui-hud",
+   "what": "A large health bar for the boss is shown while the boss fight lasts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at the top or bottom of the screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "bosses",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "stage-helper-hire",
+   "group": "allies",
+   "what": "Some levels offer a special helper (a hired beast, a band of knights or gunners) for gold or by script, with set stats.",
+   "input": "tap to hire",
+   "numbers": {
+    "hire": "500 gold",
+    "health": "2500"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stage-tower-special",
+   "group": "building",
+   "what": "Some levels have a unique tower pad with its own special tower.",
+   "input": "build",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tower-pad-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "star-rating-by-lives",
+   "group": "scoring",
+   "what": "A won level gives one to three stars by the lives kept.",
+   "input": "",
+   "numbers": {
+    "stars": "3"
+   },
+   "feedback": "stars on result screen",
+   "needs": [
+    "lives-leak-cost"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-bonus-tally",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "star-upgrade-tree",
+   "group": "progression",
+   "what": "Stars buy permanent ranks in six upgrade trees (four towers and two spells).",
+   "input": "spend stars",
+   "numbers": {
+    "trees": "6",
+    "ranks": "5",
+    "stars": "65"
+   },
+   "feedback": "tree screen",
+   "needs": [
+    "star-rating-by-lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "meta-progression",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "star-refund-reset",
+   "group": "progression",
+   "what": "Spent stars can be reset and spent again.",
+   "input": "reset button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "star-upgrade-tree"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "challenge-mode-variant",
+   "group": "match-rules",
+   "what": "A cleared level can be replayed with harder rules and fewer resources for extra stars.",
+   "input": "pick mode",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "level-select-screen"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "campaign-map-select",
+   "group": "ui-menus",
+   "what": "A world map shows levels as flags that unlock one after another.",
+   "input": "tap flag",
+   "numbers": {
+    "levels": "12"
+   },
+   "feedback": "map with flags",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-select-screen",
+   "group": "ui-menus",
+   "what": "A screen lists reached levels or chapters to play again.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "level list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-select",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "The player picks a difficulty that changes enemy toughness or timing windows.",
+   "input": "menu choice",
+   "numbers": {
+    "levels": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "encyclopedia-units",
+   "group": "ui-menus",
+   "what": "A list of towers and enemies fills in as they are met.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "entries with stats",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "new-enemy-tip-card",
+   "group": "ui-hud",
+   "what": "The first time an enemy kind appears, a card shows its name and traits.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tip card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "tutorial-prompts",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fast-forward",
+   "group": "interaction",
+   "what": "A button speeds up time to skip waiting.",
+   "input": "button",
+   "numbers": {},
+   "feedback": "faster animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "save-on-level-clear",
+   "group": "save",
+   "what": "Progress and stars are saved after each level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "tower-shot-sounds",
+   "group": "audio-feedback",
+   "what": "Each tower kind has its own firing sound and a voice line when built.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sounds, voice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-death-effect",
+   "group": "enemies",
+   "what": "A killed enemy plays a death effect and disappears.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst or fall animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "health-points",
+   "group": "health",
+   "what": "The avatar has a pool of health; damage lowers it and at zero the avatar dies.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "health bar or icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "damage-on-contact",
+   "group": "damage",
+   "what": "Touching an enemy or hazard costs health.",
+   "input": "",
+   "numbers": {
+    "amount": "unknown"
+   },
+   "feedback": "flash and knockback",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-fixed-screen",
+  "cursor-tap-pick",
+  "creep-road-path",
+  "tower-pad-fixed",
+  "tower-build-ring-menu",
+  "tower-range-ring",
+  "tower-archer",
+  "tower-mage",
+  "tower-artillery",
+  "tower-barracks",
+  "tower-target-rule",
+  "tower-upgrade-steps",
+  "tower-sell-refund",
+  "ally-soldier-block-melee",
+  "ally-soldier-respawn",
+  "rally-point-set",
+  "enemy-blocked-fight",
+  "spell-reinforcements",
+  "spell-meteor-rain",
+  "spell-cooldown-ring",
+  "gold-per-kill",
+  "gold-start-per-level",
+  "currency-counter",
+  "lives-leak-cost",
+  "wave-counter-hud",
+  "wave-timer-spawn",
+  "wave-early-call-bonus",
+  "wave-preview-info",
+  "level-win-last-wave",
+  "enemy-fodder-pack",
+  "enemy-grunt-walker",
+  "hard-mode-health-boost",
+  "star-rating-by-lives",
+  "star-upgrade-tree",
+  "star-refund-reset",
+  "campaign-map-select",
+  "level-select-screen",
+  "difficulty-select",
+  "encyclopedia-units",
+  "new-enemy-tip-card",
+  "pause-menu",
+  "fast-forward",
+  "save-on-level-clear",
+  "achievements-list",
+  "title-menu",
+  "settings-menu",
+  "music-per-area",
+  "tower-shot-sounds",
+  "enemy-death-effect",
+  "health-points",
+  "damage-on-contact"
+ ],
+ "not_sure": [
+  "Tower pad count per level (8-14), waves per level (8-20) and starting lives (20) are from memory.",
+  "Base tower costs (70, 100, 125, 70 gold) and per-step upgrade costs are from memory.",
+  "Hero count in the first game and how heroes level and heal are from memory.",
+  "How the early-wave bonus is sized is not known.",
+  "Tower target rules (first, last, strongest) and whether they can be changed are from memory."
+ ]
+}

@@ -1,0 +1,234 @@
+{
+ "key": "inscryption",
+ "title": "act 1 cabin and first region map (2 more acts)",
+ "archetype": "branching_map",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CABIN",
+   "rect": [
+    0,
+    0,
+    14,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MAP NODE START",
+   "rect": [
+    14,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "FIGHT NODE",
+   "rect": [
+    24,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "shop",
+   "label": "MERCHANT NODE",
+   "rect": [
+    26,
+    10,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "FIGHT NODE 2",
+   "rect": [
+    14,
+    10,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "CAMP NODE",
+   "rect": [
+    4,
+    10,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "MID BOSS",
+   "rect": [
+    4,
+    20,
+    14,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    14,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    35,
+    10
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    26,
+    11
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    14,
+    11
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    5,
+    20
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    27,
+    11
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    5,
+    11
+   ]
+  },
+  {
+   "kind": "boss",
+   "at": [
+    5,
+    21
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    6,
+    22
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "notes": [
+  "8-12 nodes per region, 3 mid bosses then 1 final",
+  "scary pause in the cabin"
+ ],
+ "mechanics": []
+}

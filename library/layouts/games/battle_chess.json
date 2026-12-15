@@ -1,0 +1,65 @@
+{
+ "key": "battle_chess",
+ "title": "the one board",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "8x8 BOARD",
+   "rect": [
+    0,
+    0,
+    16,
+    16
+   ]
+  }
+ ],
+ "links": [],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    5
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    1,
+    11
+   ],
+   "floor": "f0",
+   "label": "CHECKMATE"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "single-screen",
+  "score"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

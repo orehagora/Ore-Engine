@@ -1,0 +1,2214 @@
+{
+ "key": "plants_vs_zombies",
+ "world": "screen or cards",
+ "camera": [
+  "top-down",
+  "fixed"
+ ],
+ "unit": "stage",
+ "atoms": [
+  {
+   "id": "lawn-grid-lanes",
+   "group": "world",
+   "what": "The play field is a grid of rows (lanes) by 9 squares with the house at the left edge; enemies enter from the right.",
+   "input": "",
+   "numbers": {
+    "lanes": "5",
+    "squares per lane": "9"
+   },
+   "feedback": "lane lines on the lawn",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lawn-six-lanes-pool",
+   "group": "world",
+   "what": "Pool lawns have 6 lanes, the middle two of water.",
+   "input": "",
+   "numbers": {
+    "lanes": "6"
+   },
+   "feedback": "",
+   "needs": [
+    "lawn-grid-lanes"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-fixed-whole-board",
+   "group": "camera",
+   "what": "One fixed overhead view shows the whole lawn; it never scrolls in play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "static view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fixed-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-intro-pan",
+   "group": "camera",
+   "what": "At level start the view pans right to show the walkers that will come, then back.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pan",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cursor-picking",
+   "group": "interaction",
+   "what": "Everything is done with the mouse: pick a card, click a square, click falling currency.",
+   "input": "mouse click",
+   "numbers": {},
+   "feedback": "highlight under cursor",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cursor-picking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "intro-lanes-ramp",
+   "group": "progression",
+   "what": "Early levels open only 1, then 3, then all lanes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "unused lanes are bare earth",
+   "needs": [
+    "lawn-grid-lanes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "place-on-grid-square",
+   "group": "building",
+   "what": "A chosen card's unit is put on an empty square in a valid lane and stays there for good.",
+   "input": "click square",
+   "numbers": {},
+   "feedback": "unit pops in, plant sound",
+   "needs": [
+    "lawn-grid-lanes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shovel-dig-up",
+   "group": "building",
+   "what": "A shovel removes a placed unit from its square for free and with no refund.",
+   "input": "click shovel then square",
+   "numbers": {},
+   "feedback": "unit vanishes",
+   "needs": [
+    "place-on-grid-square"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "card-cost",
+   "group": "economy",
+   "what": "Each card costs currency to place; a card that cannot be paid is greyed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cost on card, grey card",
+   "needs": [
+    "currency-fall-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-recharge",
+   "group": "economy",
+   "what": "After a card is used it cannot be used again until its recharge sweep finishes.",
+   "input": "",
+   "numbers": {
+    "fast": "7.5 s",
+    "slow": "30 s",
+    "very slow": "50 s"
+   },
+   "feedback": "darkened card with sweep",
+   "needs": [
+    "card-cost"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-hand-pick",
+   "group": "cards",
+   "what": "Before a level the player picks a limited hand of unit cards from those unlocked.",
+   "input": "menu",
+   "numbers": {
+    "hand": "6 to 10"
+   },
+   "feedback": "card picker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-slot-buy",
+   "group": "economy",
+   "what": "Extra hand slots are bought in the shop.",
+   "input": "shop",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shop-buy-with-currency",
+    "card-hand-pick"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-fall-collect",
+   "group": "economy",
+   "what": "Currency orbs fall from the sky every few seconds on day levels and are clicked to collect.",
+   "input": "click orb",
+   "numbers": {
+    "value": "25",
+    "interval": "10 s",
+    "start": "50"
+   },
+   "feedback": "orb flies to the counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-orb-expire",
+   "group": "economy",
+   "what": "An orb not clicked fades away after a while.",
+   "input": "",
+   "numbers": {
+    "life": "8 to 10 s"
+   },
+   "feedback": "orb fades",
+   "needs": [
+    "currency-fall-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "producer-unit-makes-currency",
+   "group": "economy",
+   "what": "A producer unit makes one currency orb on a timer beside itself.",
+   "input": "",
+   "numbers": {
+    "value": "25",
+    "every": "24 s",
+    "cost": "50"
+   },
+   "feedback": "orb pops out",
+   "needs": [
+    "currency-fall-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "producer-small-grows-large",
+   "group": "economy",
+   "what": "A night producer first makes small orbs and after a time grows to make larger ones.",
+   "input": "",
+   "numbers": {
+    "small": "15",
+    "large": "50"
+   },
+   "feedback": "",
+   "needs": [
+    "producer-unit-makes-currency"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-currency-counter",
+   "group": "ui-hud",
+   "what": "A counter shows the currency held.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number by the cards",
+   "needs": [
+    "currency-fall-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-card-bar",
+   "group": "ui-hud",
+   "what": "A bar of cards along the top shows each picked unit with cost and recharge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "card bar",
+   "needs": [
+    "card-hand-pick"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-wave-progress-flags",
+   "group": "ui-hud",
+   "what": "A bar at the bottom fills as the level goes on, with flag marks for the big waves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "progress bar with flags",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "unit-hit-points",
+   "group": "health",
+   "what": "Each placed unit has health; enemies chewing it lower it and it is gone at zero.",
+   "input": "",
+   "numbers": {
+    "shooter": "300",
+    "wall": "4000"
+   },
+   "feedback": "unit shakes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lane-shooter-straight",
+   "group": "combat-ranged",
+   "what": "A shooter fires a shot along its own lane at the first enemy in front of it, only when one is in that lane.",
+   "input": "",
+   "numbers": {
+    "damage": "20",
+    "every": "1.425 s",
+    "cost": "100"
+   },
+   "feedback": "shot flies right",
+   "needs": [
+    "lawn-grid-lanes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooter-multi-shot",
+   "group": "combat-ranged",
+   "what": "Some shooters fire two or four shots per pulse.",
+   "input": "",
+   "numbers": {
+    "shots": "2 or 4"
+   },
+   "feedback": "",
+   "needs": [
+    "lane-shooter-straight"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooter-three-lanes",
+   "group": "combat-ranged",
+   "what": "A shooter fires along its own lane and the two beside it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "lane-shooter-straight"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooter-front-and-back",
+   "group": "combat-ranged",
+   "what": "A shooter fires both forward and backward.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "lane-shooter-straight"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooter-five-ways",
+   "group": "combat-ranged",
+   "what": "A shooter fires five ways in a star, not along lanes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooter-slow-shot",
+   "group": "combat-ranged",
+   "what": "A shooter's shots also slow the enemy they hit for a time.",
+   "input": "",
+   "numbers": {
+    "cost": "175"
+   },
+   "feedback": "enemy turns blue",
+   "needs": [
+    "lane-shooter-straight",
+    "status-slow"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-slow",
+   "group": "status",
+   "what": "A slowed enemy walks and bites at reduced speed for a time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blue tint",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooter-short-range",
+   "group": "combat-ranged",
+   "what": "A cheap shooter only reaches a few squares ahead.",
+   "input": "",
+   "numbers": {
+    "cost": "0"
+   },
+   "feedback": "",
+   "needs": [
+    "lane-shooter-straight"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooter-hides-when-near",
+   "group": "combat-ranged",
+   "what": "A long-range shooter ducks and stops firing when an enemy comes close.",
+   "input": "",
+   "numbers": {
+    "cost": "25"
+   },
+   "feedback": "unit hides",
+   "needs": [
+    "lane-shooter-straight"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fumes-pierce",
+   "group": "combat-ranged",
+   "what": "A unit puffs fumes a few squares ahead that hit every enemy there and pass through shields.",
+   "input": "",
+   "numbers": {
+    "cost": "75"
+   },
+   "feedback": "cloud puff",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fumes-around",
+   "group": "combat-ranged",
+   "what": "An upgraded fumer hits all squares around itself.",
+   "input": "",
+   "numbers": {
+    "cost": "150"
+   },
+   "feedback": "",
+   "needs": [
+    "fumes-pierce"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lobbed-shot",
+   "group": "combat-ranged",
+   "what": "A lobber throws shots in an arc over shields and slopes onto the first enemy in its lane.",
+   "input": "",
+   "numbers": {
+    "cost": "100 to 300"
+   },
+   "feedback": "arcing shot",
+   "needs": [
+    "lawn-grid-lanes"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lobbed-stun",
+   "group": "status",
+   "what": "Some lobbed shots stick and stop the enemy for a moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "enemy stuck",
+   "needs": [
+    "lobbed-shot"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lobbed-splash",
+   "group": "damage",
+   "what": "Heavy lobbed shots splash nearby enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "lobbed-shot",
+    "splash-damage"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "splash-damage",
+   "group": "damage",
+   "what": "An explosion hurts everything inside its radius, less with distance.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blast, smoke",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shot-fire-booster",
+   "group": "combat-ranged",
+   "what": "A unit that shots pass through turns them into fire shots that do more damage and hit around.",
+   "input": "",
+   "numbers": {
+    "cost": "175"
+   },
+   "feedback": "shot turns to flame",
+   "needs": [
+    "lane-shooter-straight"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "anti-air-shot",
+   "group": "combat-ranged",
+   "what": "Only some shooters hit flying enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooter-any-lane-homing",
+   "group": "combat-ranged",
+   "what": "An upgraded shooter aims at any enemy on the lawn, flying too, with homing shots.",
+   "input": "",
+   "numbers": {
+    "cost": "225"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blast-area-instant",
+   "group": "combat-ranged",
+   "what": "A one-use unit explodes after a short fuse, killing enemies in a 3 by 3 square area.",
+   "input": "place it",
+   "numbers": {
+    "damage": "1800",
+    "fuse": "1.2 s",
+    "cost": "150"
+   },
+   "feedback": "blast, scorch",
+   "needs": [
+    "splash-damage"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blast-whole-lane",
+   "group": "combat-ranged",
+   "what": "A one-use unit burns its whole lane after a fuse.",
+   "input": "place it",
+   "numbers": {
+    "cost": "125"
+   },
+   "feedback": "flame line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blast-huge-crater",
+   "group": "combat-ranged",
+   "what": "A one-use giant blast clears a wide area and leaves a crater no unit can stand on for a while.",
+   "input": "place it",
+   "numbers": {},
+   "feedback": "crater",
+   "needs": [
+    "splash-damage"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wall-blocker",
+   "group": "building",
+   "what": "A cheap unit with very high health that does nothing but hold enemies back.",
+   "input": "",
+   "numbers": {
+    "health": "4000",
+    "cost": "50"
+   },
+   "feedback": "cracks as it is chewed",
+   "needs": [
+    "unit-hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wall-tall-no-jump",
+   "group": "building",
+   "what": "A tall wall cannot be jumped or hopped over.",
+   "input": "",
+   "numbers": {
+    "cost": "125"
+   },
+   "feedback": "",
+   "needs": [
+    "wall-blocker"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mine-arm-delay",
+   "group": "building",
+   "what": "A mine arms after a delay and kills the first enemy that steps on it.",
+   "input": "",
+   "numbers": {
+    "cost": "25"
+   },
+   "feedback": "pops up when armed, blast",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "eater-swallow-chew",
+   "group": "combat-melee",
+   "what": "A unit swallows the first enemy that comes next to it whole, then chews for a long time and is open to bites.",
+   "input": "",
+   "numbers": {
+    "cost": "150"
+   },
+   "feedback": "gulp, chewing",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "smasher-jump-crush",
+   "group": "combat-melee",
+   "what": "A one-use unit jumps on the first enemy that comes close and crushes it.",
+   "input": "",
+   "numbers": {
+    "cost": "50"
+   },
+   "feedback": "thud",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "water-grab-drown",
+   "group": "combat-melee",
+   "what": "A one-use water unit drags the first enemy close by under.",
+   "input": "",
+   "numbers": {
+    "cost": "25"
+   },
+   "feedback": "splash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "floor-spikes",
+   "group": "hazards",
+   "what": "A flat unit hurts every enemy walking over it, cannot be chewed and pops wheels.",
+   "input": "",
+   "numbers": {
+    "cost": "100"
+   },
+   "feedback": "spikes poke",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "freeze-all-enemies",
+   "group": "status",
+   "what": "A one-use unit freezes every enemy on screen for a time.",
+   "input": "place it",
+   "numbers": {
+    "cost": "75"
+   },
+   "feedback": "frost flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "charm-biter-turns",
+   "group": "allies",
+   "what": "The enemy that bites this unit is charmed, turns round and fights other enemies.",
+   "input": "",
+   "numbers": {
+    "cost": "75"
+   },
+   "feedback": "enemy changes colour and walks right",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "divert-to-other-lane",
+   "group": "status",
+   "what": "An enemy that bites this unit turns aside into a neighbouring lane.",
+   "input": "",
+   "numbers": {
+    "cost": "50"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shell-layer-on-unit",
+   "group": "building",
+   "what": "A shell unit wraps around another unit on its square as a second layer of health.",
+   "input": "place over a unit",
+   "numbers": {
+    "cost": "125"
+   },
+   "feedback": "dome over unit",
+   "needs": [
+    "unit-hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "planting-support-water",
+   "group": "building",
+   "what": "Most units can only go on water squares when a floating pad is placed first.",
+   "input": "",
+   "numbers": {
+    "cost": "25"
+   },
+   "feedback": "pad",
+   "needs": [
+    "lawn-six-lanes-pool"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "planting-support-pot",
+   "group": "building",
+   "what": "On the roof every unit needs a pot placed first.",
+   "input": "",
+   "numbers": {
+    "cost": "25"
+   },
+   "feedback": "pot",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sleeping-units-day",
+   "group": "status",
+   "what": "Night units sleep on day levels and do nothing until woken.",
+   "input": "",
+   "numbers": {},
+   "feedback": "z marks",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "waker-one-use",
+   "group": "status",
+   "what": "A one-use item wakes a sleeping unit at once.",
+   "input": "place on unit",
+   "numbers": {
+    "cost": "75"
+   },
+   "feedback": "",
+   "needs": [
+    "sleeping-units-day"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "light-clears-fog",
+   "group": "world",
+   "what": "A light unit clears the fog in squares around it.",
+   "input": "",
+   "numbers": {
+    "cost": "25"
+   },
+   "feedback": "glow circle",
+   "needs": [
+    "fog-hides-right-side"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blower-clears-air",
+   "group": "world",
+   "what": "A one-use blower blows all flying enemies off the lawn and clears the fog for a while.",
+   "input": "place it",
+   "numbers": {
+    "cost": "100"
+   },
+   "feedback": "wind gust",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "magnet-strip-metal",
+   "group": "status",
+   "what": "A unit pulls metal armour or gear off one enemy at a time, then waits to recharge.",
+   "input": "",
+   "numbers": {
+    "cost": "100"
+   },
+   "feedback": "metal flies to it",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "umbrella-shield-area",
+   "group": "building",
+   "what": "A unit shields the squares around it from thieves dropping in and from lobbed shots.",
+   "input": "",
+   "numbers": {
+    "cost": "100"
+   },
+   "feedback": "umbrella opens",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "coin-maker-unit",
+   "group": "economy",
+   "what": "A unit makes coins over time.",
+   "input": "",
+   "numbers": {
+    "cost": "50"
+   },
+   "feedback": "coin pops",
+   "needs": [
+    "shop-money-coins"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "coin-magnet-unit",
+   "group": "economy",
+   "what": "A unit pulls nearby coins to the player by itself.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shop-money-coins"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grave-remover",
+   "group": "building",
+   "what": "A one-use unit eats a gravestone over a few seconds.",
+   "input": "place on grave",
+   "numbers": {
+    "cost": "75"
+   },
+   "feedback": "munch",
+   "needs": [
+    "grave-spawners"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "big-cannon-aimed",
+   "group": "combat-ranged",
+   "what": "A two-square cannon is clicked then fires at any square the player picks, with a long reload.",
+   "input": "click cannon, click square",
+   "numbers": {
+    "cost": "500"
+   },
+   "feedback": "shell arcs, blast",
+   "needs": [
+    "splash-damage"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "copy-card",
+   "group": "cards",
+   "what": "A copy card takes the same unit kind into the hand twice.",
+   "input": "card pick",
+   "numbers": {},
+   "feedback": "grey copy",
+   "needs": [
+    "card-hand-pick"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "upgrade-over-base",
+   "group": "building",
+   "what": "Some cards are placed on top of a set base unit to turn it into a stronger one.",
+   "input": "place on base unit",
+   "numbers": {},
+   "feedback": "transform",
+   "needs": [
+    "place-on-grid-square"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-lane-walk",
+   "group": "enemies",
+   "what": "Each enemy walks right to left along its own lane only.",
+   "input": "",
+   "numbers": {
+    "speed": "4.7 s per square"
+   },
+   "feedback": "",
+   "needs": [
+    "lawn-grid-lanes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-stop-and-chew",
+   "group": "enemies",
+   "what": "An enemy stops at the first unit in its lane and chews it until it is gone.",
+   "input": "",
+   "numbers": {
+    "bite": "100 per s"
+   },
+   "feedback": "chomp sound",
+   "needs": [
+    "enemy-lane-walk",
+    "unit-hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-hit-points",
+   "group": "enemies",
+   "what": "Each enemy has health; shots lower it; it falls apart at zero, losing its arm and then its head.",
+   "input": "",
+   "numbers": {
+    "plain": "270"
+   },
+   "feedback": "parts drop off",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-armour-layer",
+   "group": "enemies",
+   "what": "Worn armour has its own health; when it breaks the enemy goes on as a plain one.",
+   "input": "",
+   "numbers": {
+    "cone": "370",
+    "pail": "1100"
+   },
+   "feedback": "armour falls off",
+   "needs": [
+    "enemy-hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-front-shield-block",
+   "group": "enemies",
+   "what": "A held shield stops straight shots from the front; lobbed, fume and blast attacks pass it.",
+   "input": "",
+   "numbers": {
+    "shield": "1100"
+   },
+   "feedback": "ping on shield",
+   "needs": [
+    "enemy-hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flag-leader",
+   "group": "enemies",
+   "what": "A slightly faster flag carrier leads each big wave.",
+   "input": "",
+   "numbers": {
+    "speed": "3.7 s per square"
+   },
+   "feedback": "flag",
+   "needs": [
+    "enemy-waves-flagged"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-vault-over-first",
+   "group": "enemies",
+   "what": "A fast enemy jumps over the first unit it meets once, then walks slowly.",
+   "input": "",
+   "numbers": {
+    "health": "500",
+    "speed": "2.5 then 4.7 s per square"
+   },
+   "feedback": "leap",
+   "needs": [
+    "enemy-lane-walk"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-enrage-on-break",
+   "group": "enemies",
+   "what": "When a carried object is destroyed the enemy speeds up a lot.",
+   "input": "",
+   "numbers": {
+    "health": "420",
+    "after": "1.8 s per square"
+   },
+   "feedback": "angry shout",
+   "needs": [
+    "enemy-hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-fast-armoured",
+   "group": "enemies",
+   "what": "A heavily armoured enemy runs fast.",
+   "input": "",
+   "numbers": {
+    "health": "1670",
+    "speed": "2.5 s per square"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-armour-layer"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-summon-backups",
+   "group": "enemies",
+   "what": "A leader enemy calls four helpers around it and calls more if they die while it lives.",
+   "input": "",
+   "numbers": {
+    "helpers": "4"
+   },
+   "feedback": "music beat, helpers rise",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-swim-under",
+   "group": "enemies",
+   "what": "A water enemy swims below the surface and can only be hit by lobbed, grab or blast attacks.",
+   "input": "",
+   "numbers": {
+    "health": "270"
+   },
+   "feedback": "snorkel only",
+   "needs": [
+    "lawn-six-lanes-pool"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-crush-and-slick",
+   "group": "enemies",
+   "what": "A machine crushes any unit it rolls over and leaves a slick trail behind.",
+   "input": "",
+   "numbers": {
+    "health": "1350"
+   },
+   "feedback": "ice trail",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ride-slick-team",
+   "group": "enemies",
+   "what": "A team rides fast along a slick trail, then walks.",
+   "input": "",
+   "numbers": {
+    "speed": "1.2 s per square on trail"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-crush-and-slick"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-jump-first-water",
+   "group": "enemies",
+   "what": "A fast water rider jumps over the first unit once.",
+   "input": "",
+   "numbers": {
+    "speed": "0.8 s per square"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-vault-over-first"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-random-fuse-blast",
+   "group": "enemies",
+   "what": "An enemy explodes after a random delay, destroying units nearby.",
+   "input": "",
+   "numbers": {
+    "health": "500"
+   },
+   "feedback": "jingle, blast",
+   "needs": [
+    "splash-damage"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flying-over",
+   "group": "enemies",
+   "what": "A flying enemy floats over ground units; only anti-air shots or a blower stop it.",
+   "input": "",
+   "numbers": {
+    "health": "290"
+   },
+   "feedback": "",
+   "needs": [
+    "anti-air-shot"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-tunnel-from-left",
+   "group": "enemies",
+   "what": "A digger tunnels under the lawn to the left edge, surfaces and walks right.",
+   "input": "",
+   "numbers": {
+    "speed": "1.2 then 7 s per square"
+   },
+   "feedback": "dirt mound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-hop-over-all",
+   "group": "enemies",
+   "what": "A hopper bounces over every unit in its lane until stopped by a tall wall.",
+   "input": "",
+   "numbers": {
+    "health": "500"
+   },
+   "feedback": "boing",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-rare-runaway",
+   "group": "enemies",
+   "what": "A rare enemy walks on and runs off the lawn if not killed fast.",
+   "input": "",
+   "numbers": {
+    "health": "1350"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-drop-steal-unit",
+   "group": "enemies",
+   "what": "An enemy drops from the sky onto a unit and carries it off after a few seconds.",
+   "input": "",
+   "numbers": {
+    "health": "450",
+    "steal": "4 s"
+   },
+   "feedback": "target mark, rope",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ladder-over-wall",
+   "group": "enemies",
+   "what": "An enemy lays a ladder on a wall unit so others walk over it.",
+   "input": "",
+   "numbers": {
+    "health": "1000"
+   },
+   "feedback": "ladder on wall",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-lob-at-units",
+   "group": "enemies",
+   "what": "A ranged enemy stops and lobs balls at units from a distance, then charges when out of balls.",
+   "input": "",
+   "numbers": {
+    "health": "850"
+   },
+   "feedback": "ball arcs",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-giant-smash",
+   "group": "enemies",
+   "what": "A giant smashes a unit in one blow and throws a small helper into the lawn at half health.",
+   "input": "",
+   "numbers": {
+    "health": "3000"
+   },
+   "feedback": "ground shake",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-thrown-imp",
+   "group": "enemies",
+   "what": "A small enemy lands deep among the units after being thrown.",
+   "input": "",
+   "numbers": {
+    "health": "270"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grave-spawners",
+   "group": "enemies",
+   "what": "Night levels start with gravestones that raise enemies from the ground in later waves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hand rises",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-waves-flagged",
+   "group": "enemies",
+   "what": "Enemies come in waves; big flagged waves are announced with a warning text and sound.",
+   "input": "",
+   "numbers": {
+    "first": "20 s",
+    "wave": "25 to 30 s"
+   },
+   "feedback": "'huge wave' text, siren",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lane-mower-one-use",
+   "group": "level-pieces",
+   "what": "Each lane has a one-use clearer at the house; an enemy reaching it sets it running down the lane, killing everything it touches.",
+   "input": "",
+   "numbers": {},
+   "feedback": "runner along lane",
+   "needs": [
+    "lawn-grid-lanes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "house-breach-lose",
+   "group": "match-rules",
+   "what": "An enemy reaching the house in a lane whose clearer is spent loses the level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over scream",
+   "needs": [
+    "lane-mower-one-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mower-unused-bonus",
+   "group": "economy",
+   "what": "Each unused clearer pays coins at the end of the level.",
+   "input": "",
+   "numbers": {
+    "coins": "50"
+   },
+   "feedback": "coins counted",
+   "needs": [
+    "lane-mower-one-use"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-clear",
+   "group": "progression",
+   "what": "The level is won when every enemy of the last wave is beaten; the last one drops a prize.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clear jingle, tally",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-clear",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-prize-unlock-unit",
+   "group": "progression",
+   "what": "Most levels give a new unit card as the prize.",
+   "input": "click prize",
+   "numbers": {},
+   "feedback": "new card shown",
+   "needs": [
+    "level-clear"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "day-night-lawn",
+   "group": "world",
+   "what": "Night levels drop no currency from the sky; night units are awake.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dark lawn",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fog-hides-right-side",
+   "group": "world",
+   "what": "Fog hides the right part of the lawn so enemies there cannot be seen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mist",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "roof-slope-blocks-straight",
+   "group": "world",
+   "what": "On the sloped roof straight shots hit the slope; only lobbed shots reach far.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "conveyor-card-level",
+   "group": "cards",
+   "what": "Some levels have no picked hand; free cards arrive on a moving belt.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cards slide in",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bowling-level",
+   "group": "level-pieces",
+   "what": "A level where rolling wall units are bowled down lanes and bounce between them.",
+   "input": "place card",
+   "numbers": {},
+   "feedback": "rolling",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-fight",
+   "group": "bosses",
+   "what": "A huge machine boss at the end of the roof stage drops enemies and fires fire and ice balls that roll down lanes.",
+   "input": "",
+   "numbers": {
+    "health": "40000"
+   },
+   "feedback": "boss health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-health-bar",
+   "group": "ui-hud",
+   "what": "A long bar shows the boss's remaining health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at screen edge",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-money-coins",
+   "group": "economy",
+   "what": "Coins and gems dropped by some enemies are collected by click and kept between levels.",
+   "input": "click coin",
+   "numbers": {},
+   "feedback": "coin counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "A shop sells upgrades, extra card slots and new units for coins.",
+   "input": "pick item, confirm",
+   "numbers": {},
+   "feedback": "shop screen",
+   "needs": [
+    "shop-money-coins"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "garden-grow-for-coins",
+   "group": "economy",
+   "what": "A side garden grows units that make coins when watered and cared for.",
+   "input": "click care",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shop-money-coins"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "almanac-book",
+   "group": "ui-menus",
+   "what": "A book lists every unit and enemy seen with its numbers.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "book pages",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mode-minigames",
+   "group": "meta",
+   "what": "Extra short modes each bend one rule of the lawn game.",
+   "input": "menu",
+   "numbers": {
+    "modes": "20"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-puzzle-vase-break",
+   "group": "puzzles",
+   "what": "Puzzle levels where vases are broken to reveal units or enemies.",
+   "input": "click vase",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-puzzle-play-enemies",
+   "group": "puzzles",
+   "what": "Puzzle levels where the player places enemies to break through prepared defences.",
+   "input": "place enemy",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-survival-flags",
+   "group": "match-rules",
+   "what": "Survival runs last a set number of flags between which the hand can be re-picked; one is endless.",
+   "input": "",
+   "numbers": {
+    "flags": "5 or 10"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "The game state is written to a save and can be loaded back.",
+   "input": "menu / automatic",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-effects",
+   "group": "status",
+   "what": "Hits can burn, soak, freeze, shock, poison, darken or put to sleep, each with its own effect over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "status icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-select",
+   "group": "ui-menus",
+   "what": "A screen lets the player pick any level they have reached.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "level list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-slots",
+   "group": "save",
+   "what": "A named profile keeps the level reached, units unlocked, coins and shop buys.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "slot list",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-slots",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "The game saves by itself at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Music and ambient sound play under play and change by place or moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sfx-enemy-groan-alert",
+   "group": "audio-feedback",
+   "what": "A siren sounds at the start and a groan when an enemy appears.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Doing set feats records an achievement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "auto-player-planter",
+   "group": "allies",
+   "what": "An auto-player collects orbs, picks the hand and places units on the best squares.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "lawn-grid-lanes",
+  "camera-fixed-whole-board",
+  "camera-intro-pan",
+  "cursor-picking",
+  "intro-lanes-ramp",
+  "place-on-grid-square",
+  "shovel-dig-up",
+  "card-cost",
+  "card-recharge",
+  "card-hand-pick",
+  "currency-fall-collect",
+  "currency-orb-expire",
+  "producer-unit-makes-currency",
+  "hud-currency-counter",
+  "hud-card-bar",
+  "hud-wave-progress-flags",
+  "unit-hit-points",
+  "lane-shooter-straight",
+  "status-slow",
+  "splash-damage",
+  "blast-area-instant",
+  "wall-blocker",
+  "mine-arm-delay",
+  "enemy-lane-walk",
+  "enemy-stop-and-chew",
+  "enemy-hit-points",
+  "enemy-armour-layer",
+  "enemy-flag-leader",
+  "enemy-waves-flagged",
+  "lane-mower-one-use",
+  "house-breach-lose",
+  "level-clear",
+  "level-prize-unlock-unit",
+  "almanac-book",
+  "save-load",
+  "status-effects",
+  "level-select",
+  "save-slots",
+  "autosave",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "music-ambience",
+  "sfx-enemy-groan-alert",
+  "achievements",
+  "auto-player-planter"
+ ],
+ "not_sure": [
+  "Bite damage per second (about 100) and wave length are from memory.",
+  "How long uncollected currency stays, the very slow recharge value and hand-size growth steps are from memory.",
+  "The sleeping-mushroom rule and the rule that straight shots cannot cross a sloped roof are from memory.",
+  "Boss attacks (dropping walkers, fire and ice balls) are from memory.",
+  "Stage count conflicts (5 stages of 10 vs 6 areas); 50 levels either way."
+ ]
+}

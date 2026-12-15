@@ -1,0 +1,135 @@
+{
+  "file": "engine/game/shot.cpp",
+  "lines": 152,
+  "summary": "aim_power_shot: strike a physics ball with a held power gauge, a cycled loft angle and an arc preview; the auto-player solves the ballistic arc to the first physics goal.",
+  "atoms": [
+    {
+      "id": "shot-power-gauge-oscillating",
+      "what": "While the shot key is held with a ball in reach the power gauge runs 0..1..0 at power.rate per second; letting go strikes at the gauge's reading mapped linearly to power.min..power.max m/s.",
+      "record_keys": ["shot", "shot.power.min", "shot.power.max", "shot.power.rate"],
+      "data_files": [],
+      "functions": ["Shot::tick", "Shot::speed"],
+      "hooks": {"build": "game.cpp:591 load_record -> Shot::make (only when phys)", "step": "game.cpp:1035 Game::physics -> shot->tick (walking sim); game.cpp:961 shot->tick when box", "keys": "game.cpp:272 {\"shot\", \"F\", 3}"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Game::keys", "Game::held", "Game::state", "Game::ai", "Game::typing", "Game::phys"],
+      "bot": "none (the bot strikes directly at the solved speed)",
+      "checked_by": ["shot_checks.cpp: held 0.5 s the gauge reads ..., tops out and runs back down", "shot_checks.cpp: let go: the ball leaves at the gauge's speed"],
+      "hard_coded": ["power.min fallback 4 m/s", "power.max fallback 24 m/s", "power.rate fallback 0.9 /s"]
+    },
+    {
+      "id": "shot-loft-angle-cycle",
+      "what": "A press of the loft key steps to the next elevation angle in the record's loft list (default 25, 40, 55 degrees), wrapping round.",
+      "record_keys": ["shot.loft"],
+      "data_files": [],
+      "functions": ["Shot::tick", "Shot::lofts", "Shot::loft"],
+      "hooks": {"step": "game.cpp:1035 shot->tick", "keys": "game.cpp:273 {\"loft\", \"R\", 3}"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Game::held"],
+      "bot": "picks the loft from the same list that needs the least speed (see shot-bot-arc-solve)",
+      "checked_by": ["shot_checks.cpp: the loft key cycles the angle to the next one"],
+      "hard_coded": ["default lofts {25, 40, 55}"]
+    },
+    {
+      "id": "shot-ball-in-reach",
+      "what": "The ball to play is the nearest unbroken sphere physics body within shot.reach metres horizontally, optionally only the body whose id is shot.body.",
+      "record_keys": ["shot.reach", "shot.body"],
+      "data_files": [],
+      "functions": ["Shot::ball"],
+      "hooks": {"step": "game.cpp:1035 shot->tick"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Game::phys->bodies", "Game::player.position"],
+      "bot": "walks until within 0.65 x reach",
+      "checked_by": ["shot_checks.cpp: a record with \"shot\" and \"physics\" gets the shot base"],
+      "hard_coded": ["reach fallback 2.2 m"]
+    },
+    {
+      "id": "shot-strike-physics-body",
+      "what": "A strike zeroes the ball's velocity and hits it with Physics::strike from a heavy 0.2 m club sphere just behind it along heading+loft, scaled so the ball leaves at the asked speed, adds topspin, sets a 0.6 s cooldown and emits 'shot'.",
+      "record_keys": ["shot.mass"],
+      "data_files": [],
+      "functions": ["Shot::fire"],
+      "hooks": {"step": "game.cpp:1035 shot->tick -> fire", "bot": "game.cpp:1034 shot->bot -> fire", "events": "happened(\"shot\", body id)"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Physics::wake", "Physics::strike", "PBody::v", "PBody::w", "Game::happened"],
+      "bot": "fires at the solved angle and speed",
+      "checked_by": ["shot_checks.cpp: the strike sends it at 14 m/s; half a second on it is on the previewed arc"],
+      "hard_coded": ["club mass fallback 8 kg", "club radius 0.2 m, offset 0.1 m", "cooldown 0.6 s"]
+    },
+    {
+      "id": "shot-facing-heading",
+      "what": "The human's strike goes along the camera yaw in first person or the body yaw in third person.",
+      "record_keys": ["fp"],
+      "data_files": [],
+      "functions": ["facing"],
+      "hooks": {"step": "game.cpp:1035 shot->tick"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Game::fp", "Game::yaw", "Game::body_yaw"],
+      "bot": "sets Game::body_yaw toward the goal in third person",
+      "checked_by": ["shot_checks.cpp: let go ... straight ahead"],
+      "hard_coded": []
+    },
+    {
+      "id": "shot-arc-preview",
+      "what": "Draws up to shot.preview small boxes along the straight no-bounce arc from the ball at the current loft and power (0.5 when not charging), white to red, stopping below the ball.",
+      "record_keys": ["shot.preview"],
+      "data_files": [],
+      "functions": ["Shot::render", "Shot::at"],
+      "hooks": {"draw": "game.cpp:1554 Game::draw -> shot->render"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Game::phys->gravity", "Game::phys->bodies"],
+      "bot": "none (hidden while ai)",
+      "checked_by": ["shot_checks.cpp: half a second on it is %.2f m from the previewed arc (maths only, not the drawing)"],
+      "hard_coded": ["preview fallback 22 dots", "0.12 s per dot", "dot size 0.1"]
+    },
+    {
+      "id": "shot-power-hud",
+      "what": "A POWER bar coloured green to red with the loft in degrees and the key hint, shown while charging or with a ball in reach.",
+      "record_keys": [],
+      "data_files": [],
+      "functions": ["Shot::hud"],
+      "hooks": {"draw": "hud.cpp:316 -> g.shot->hud"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Ui::bar", "Ui::text", "Game::key_name"],
+      "bot": "none",
+      "checked_by": ["shot_checks.cpp: the power gauge draws %ld pixels at 0.7"],
+      "hard_coded": ["bar 120 x 8 px at bottom centre"]
+    },
+    {
+      "id": "shot-bot-arc-solve",
+      "what": "Auto-player: walks to the goal's ball (or nearest ball), waits for it to settle and the cooldown, picks the loft needing the least speed that lands the straight arc on the first physics goal (max speed at 45 degrees when out of range) and strikes; with no goals it falls back to Physics::bot.",
+      "record_keys": ["physics.goals"],
+      "data_files": [],
+      "functions": ["Shot::bot", "Shot::solve"],
+      "hooks": {"bot": "game.cpp:1034 if (ai) want = shot ? shot->bot : ...", "plan": "game.cpp:1768 goal_line/doing"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Physics::goals", "PGoal::at_now", "Physics::scored", "Physics::bot", "Game::body_yaw"],
+      "bot": "this is the bot",
+      "checked_by": ["shot_checks.cpp: solve gives ... m/s; the arc ends on target", "shot_checks.cpp: the auto-player scores ... earns Dead Eye and Tee Off; its plan", "shot_checks.cpp: a goal 24 m out, past a 14 m/s club's 13 m, is still scored"],
+      "hard_coded": ["walk until 0.65 x reach", "settled when speed < 0.8 m/s", "fallback 45 degrees"]
+    },
+    {
+      "id": "shot-achievements",
+      "what": "Adds achievements 'first_shot' (/ev/shot) and, when physics has goals, 'shot_home' (/ev/scored).",
+      "record_keys": ["shot", "physics", "physics.goals"],
+      "data_files": [],
+      "functions": ["Shot::achievements"],
+      "hooks": {"build": "achievements.cpp:43 chain -> Shot::achievements", "events": "listens /ev/shot, /ev/scored"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Ach"],
+      "bot": "earned by the bot's shots",
+      "checked_by": ["shot_checks.cpp: the auto-player scores ... earns Dead Eye and Tee Off"],
+      "hard_coded": ["names 'Tee Off', 'Dead Eye'"]
+    }
+  ],
+  "overlaps": [
+    {"with": "engine/game/extras_e.cpp", "what": "'slingshot' (extras_e.cpp:339-352) is a second charged pull-and-release launch of a physics body (P.kick on the nearest body along the facing, pull 0..1), the same behaviour as the shot gauge + strike done another way."},
+    {"with": "engine/game/sport.cpp", "what": "Shot and Sport both ride on phys and both tick at game.cpp:1035-1036 and 961-962; their bots are exclusive (shot wins) at game.cpp:1034 and both write the plan line (game.cpp:1768/1770, sport overwrites shot)."},
+    {"with": "engine/game/physics.cpp", "what": "Physics::bot kicks bodies itself; Shot::bot replaces it when goals exist and calls it otherwise."}
+  ],
+  "coupling": [
+    "Needs the physics base: Shot::make returns null without rec 'physics' and load_record only calls it when phys exists (game.cpp:591).",
+    "Shot::bot dereferences g.phys without a check.",
+    "Ticked in two places: game.cpp:961 (block world, before the early return) and 1035 (walking sim)."
+  ],
+  "notes": "Cooldown 'cool' counts down in tick only; the bot's fire() relies on tick running in the same step (game.cpp:1034 then 1035). State (power, loft_i, shots) is not saved; a worker rebuild resets it. The header says the block sandbox auto-player ignores bodies, so only a human shoots there; no check runs it in the block world."
+}

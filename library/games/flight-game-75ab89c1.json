@@ -1,0 +1,578 @@
+{
+	"achievement_plan": [
+		{
+			"condition": "Use the route's interactable to open the next section.",
+			"id": "use-the-route",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "First usable switch, gate or interaction point"
+				}
+			],
+			"mechanics": [
+				"interact-use"
+			],
+			"scope": "objective",
+			"tier": "intro"
+		},
+		{
+			"condition": "Collect the key and open its matching gate.",
+			"id": "open-the-gate",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "First key pickup and matching locked gate"
+				}
+			],
+			"mechanics": [
+				"keys-and-doors"
+			],
+			"scope": "objective",
+			"tier": "intro"
+		},
+		{
+			"condition": "Complete the required objective of the planned playable scope and trigger its result.",
+			"id": "first-objective",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Required objective and result or transition trigger"
+				}
+			],
+			"mechanics": [
+				"reach-goal"
+			],
+			"scope": "objective",
+			"tier": "completion"
+		}
+	],
+	"achievements": [
+		{
+			"at": "/ev/biome",
+			"kind": "biome"
+		},
+		{
+			"at": "/ev/see",
+			"kind": "seen"
+		},
+		{
+			"at": "/ev/use",
+			"kind": "collected"
+		},
+		{
+			"at": "/ev/bought",
+			"kind": "bought"
+		},
+		{
+			"at": "/ev/boss_down",
+			"kind": "boss_down"
+		},
+		{
+			"at": "/killed",
+			"kind": "killed"
+		},
+		{
+			"at": "/shot",
+			"kind": "shot"
+		}
+	],
+	"actor_roster": {
+		"achievement_bindings": [
+			{
+				"achievement_id": "use-the-route",
+				"sections": [
+					"area1"
+				],
+				"slot_ids": [
+					"switch"
+				]
+			},
+			{
+				"achievement_id": "open-the-gate",
+				"sections": [
+					"area1"
+				],
+				"slot_ids": [
+					"key-gate"
+				]
+			},
+			{
+				"achievement_id": "first-objective",
+				"sections": [
+					"area1"
+				],
+				"slot_ids": [
+					"goal"
+				]
+			}
+		],
+		"actors": [
+			{
+				"achievement_ids": [],
+				"ai": "Player AI",
+				"animations": [
+					"idle or ready",
+					"primary input action",
+					"interaction or result feedback"
+				],
+				"autonomous": false,
+				"id": "player",
+				"label": "Player-controlled role",
+				"mechanics": [
+					"first-person"
+				],
+				"role": "player",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Player-controlled role"
+			},
+			{
+				"achievement_ids": [
+					"first-objective"
+				],
+				"ai": "NA",
+				"animations": [
+					"available",
+					"objective result",
+					"transition"
+				],
+				"autonomous": false,
+				"id": "goal",
+				"label": "Required goal and result trigger",
+				"mechanics": [
+					"reach-goal"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Required goal and result trigger"
+			},
+			{
+				"achievement_ids": [
+					"use-the-route"
+				],
+				"ai": "NA",
+				"animations": [
+					"ready",
+					"activate",
+					"reset or latch"
+				],
+				"autonomous": false,
+				"id": "switch",
+				"label": "Reachable interactable",
+				"mechanics": [
+					"interact-use"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Reachable interactable"
+			},
+			{
+				"achievement_ids": [
+					"open-the-gate"
+				],
+				"ai": "NA",
+				"animations": [
+					"pickup available",
+					"collected",
+					"locked",
+					"unlock",
+					"open"
+				],
+				"autonomous": false,
+				"id": "key-gate",
+				"label": "Key pickup and matching gate",
+				"mechanics": [
+					"keys-and-doors"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Key pickup and matching gate"
+			},
+			{
+				"achievement_ids": [],
+				"ai": "NA",
+				"animations": [
+					"available",
+					"collected",
+					"removed"
+				],
+				"autonomous": false,
+				"id": "pickup",
+				"label": "Optional collectible",
+				"mechanics": [
+					"collectibles"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Optional collectible"
+			}
+		],
+		"non_player_ai": "NA"
+	},
+	"base_genre": "Walking sim",
+	"features": [
+		"endless generated world",
+		"biomes that blend",
+		"things worth a look",
+		"use things (doors, lids, levers)",
+		"pickups",
+		"switches and levers",
+		"harmless wildlife",
+		"calm rule (no enemies in a walking sim)",
+		"title menu",
+		"loading screen",
+		"game-only mode",
+		"music and ambience",
+		"footstep sounds",
+		"title font by genre",
+		"streamer and chat react to the game",
+		"hand over between auto-player and human",
+		"frame-rate watchdog",
+		"level pieces: doors, keys, levers, lifts",
+		"driving",
+		"get in and out of vehicles",
+		"drifting",
+		"arcade handling",
+		"keys and locked doors",
+		"moving platforms",
+		"weather (rain, snow, fog)",
+		"seasons",
+		"calendar of dated events",
+		"time speed controls",
+		"time-away catch-up",
+		"cutscenes",
+		"triggers and scripted events",
+		"quick-time events"
+	],
+	"key": "flight game",
+	"layout": "",
+	"layout_style": "",
+	"level_count": 0,
+	"levels": [],
+	"mechanics": [
+		{
+			"from": "base",
+			"id": "first-person",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "camera-orbit",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "lock-on",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "mouse-look",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "walking",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "jumping",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "fall-respawn",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "endless-world",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "biomes",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "things-worth-a-look",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "interact-use",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "pickups",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "collectibles",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "switches",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "ambient-wildlife",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "calm-mode",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "real-time",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "title-menu",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "loading-screen",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "game-only-mode",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "music-ambience",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "footsteps",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "genre-fonts",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "streamer-reactions",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "takeover",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "frame-rate-watchdog",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "bot-pathfinding",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "bot-explorer",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "bot-stuck-recovery",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "bot-menus",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "level-pieces",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "driving",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "enter-vehicle",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "drifting",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "arcade-handling",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "shops",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "keys-and-doors",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "moving-platforms",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "boss-phases",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "shooting",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "ammo",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "weapon-switching",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "throwing",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "explosives",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "weather",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "seasons",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "calendar-events",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "time-speed",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "time-away",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "cutscenes",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "scripted-triggers",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "quick-time-events",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "sprint",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "crouch",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "slide",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "ledge-grab",
+			"score": 100
+		},
+		{
+			"from": "base",
+			"id": "stamina",
+			"score": 100
+		}
+	],
+	"missing": [],
+	"passed": false,
+	"prompt": "flight game",
+	"removed": [],
+	"stage": 1,
+	"title": "",
+	"title_from": "",
+	"title_ref": "",
+	"ui": [
+		{
+			"kind": "counter",
+			"label": "FOUND",
+			"mechanic": "collectibles"
+		},
+		{
+			"kind": "counter",
+			"label": "MONEY",
+			"mechanic": "shops"
+		},
+		{
+			"kind": "counter",
+			"label": "AMMO",
+			"mechanic": "ammo"
+		},
+		{
+			"kind": "bar",
+			"label": "STAMINA",
+			"mechanic": "stamina"
+		}
+	]
+}

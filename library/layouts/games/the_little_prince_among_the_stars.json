@@ -1,0 +1,138 @@
+{
+ "key": "the_little_prince_among_the_stars",
+ "title": "Minimum playable area: three small planets in a chain, one per chapter (section 4 is thin: count not stated)",
+ "archetype": "planet_chain",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "PLANET 1",
+   "rect": [
+    0,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "PLANET 2",
+   "rect": [
+    10,
+    0,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "PLANET 3",
+   "rect": [
+    18,
+    0,
+    10,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    10,
+    5
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    18,
+    5
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    5,
+    5
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    4,
+    4
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "npc",
+   "at": [
+    14,
+    5
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    23,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 3
+  },
+  {
+   "kind": "npc",
+   "at": [
+    22,
+    4
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    24,
+    6
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2"
+ ]
+}

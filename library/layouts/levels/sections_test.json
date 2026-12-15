@@ -1,0 +1,56 @@
+{
+ "from": "sections_test",
+ "skin": "boxes",
+ "item_count": 22,
+ "counts": {"floor_tiles": 1, "doors": 2, "links": 0, "creatures": 0},
+ "level": {
+  "start": [0, 0.1, 0],
+  "goal": [0, 0.0, -80],
+  "items": [
+   {"p": [0, -0.25, -40], "s": [130, 0.5, 130], "c": "#5b6a58"},
+   {"p": [44, 1.5, -15], "s": [0.5, 3, 30], "c": "#6e6670"},
+   {"p": [56, 1.5, -15], "s": [0.5, 3, 30], "c": "#6e6670"},
+   {"p": [46.5, 1.5, -10], "s": [5, 3, 0.5], "c": "#6e6670"},
+   {"p": [53.5, 1.5, -10], "s": [5, 3, 0.5], "c": "#6e6670"},
+   {"p": [50, 2.0, -10], "s": [2, 2, 0.5], "c": "#8a7a5a"},
+   {"p": [46.5, 1.5, -20], "s": [5, 3, 0.5], "c": "#6e6670"},
+   {"p": [53.5, 1.5, -20], "s": [5, 3, 0.5], "c": "#6e6670"},
+   {"p": [46.5, 1.5, -30], "s": [5, 3, 0.5], "c": "#6e6670"},
+   {"p": [53.5, 1.5, -30], "s": [5, 3, 0.5], "c": "#6e6670"},
+   {"kind": "door", "id": "helper_door", "flag": "helper_gate", "p": [50, 0.0, -20]},
+   {"kind": "switch", "id": "helper_lever", "sets": "c_gate", "p": [50, 0.0, -27.6]},
+   {"kind": "door", "id": "c_door", "flag": "c_gate", "p": [50, 0.0, -30]}
+  ],
+  "vehicles": [
+   {"kind": "board", "at": [3, -6], "bot_reach": 0},
+   {"kind": "copter", "at": [24, -8], "bot_reach": 0}
+  ],
+  "sections": [
+   {"id": "board_race", "kind": "race", "called": "BOARD RACE", "at": [0, 0.1, -6], "r": 2.5, "exit": [-8, 0.1, -4],
+    "race": {"kind": "board", "track": [[-15, -10], [-45, -10], [-45, -45], [-15, -45]], "laps": 1, "rivals": 2, "countdown": 2, "results": 30},
+    "reward": {"money": [30, 15, 5]}},
+   {"id": "sky_run", "kind": "ship", "called": "SKY RUN", "at": [20, 0.1, -6], "r": 2.5, "exit": [30, 0.1, -10], "ride": "copter",
+    "rings": [{"at": [25, -25], "up": 8, "r": 7}, {"at": [35, -45], "up": 8, "r": 7}, {"at": [25, -65], "up": 8, "r": 7}],
+    "targets": [{"id": "mine1", "at": [25, 11, -26]}, {"id": "mine2", "at": [35, 11, -46]}, {"id": "mine3", "at": [25, 11, -66], "hp": 2}],
+    "gun": {"cone": 14, "range": 45, "every": 0.3, "damage": 1},
+    "reward": {"money": 10}},
+   {"id": "helper_run", "kind": "helper", "called": "HELPER RUN", "at": [50, 0.1, -4], "r": 2.0, "exit": [50, 0.1, -33],
+    "body": "res://assets/enemies/robot_guard/robot_guard.glb", "scale": 0.4, "height": 0.8,
+    "helpers": [{"kind": "slime", "name": "BOLT", "at": [47, 0.1, -15]}, {"kind": "slime", "name": "NUT", "at": [47.5, 0.1, -17]}],
+    "plates": [{"at": [53, 0.0, -15], "r": 1.5, "sets": "helper_gate"}],
+    "route": [{"at": [50, 0.1, -8], "say": "the low gap"}, {"at": [50, 0.1, -12], "say": "under the low gap"},
+              {"at": [53, 0.1, -15], "hold": true}, {"at": [50, 0.1, -18.5], "wait": "helper_gate", "say": "the door the helpers open"},
+              {"at": [50, 0.1, -22], "say": "the next room"}, {"at": [50, 0.1, -26.6], "say": "the lever"},
+              {"at": [50, 0.1, -28.6], "wait": "c_gate", "say": "the door the lever opens"}],
+    "reward": {"money": 10}}
+  ],
+  "squad": {"allies": []}
+ },
+ "notes": [
+  "hand-made 30 Nov 2026 (sections job C): one small example of each level section kind on a flat box floor: a board race (west), a ship stretch with three targets (middle), a helper body through a 1 m high gap with two squad helpers holding a plate (east, x 44..56)",
+  "the helper side: wall z -10 with a 2 m gap under a lintel from 1.0 to 3.0 m (the hero, 1.7 m to the mover, is stopped; the 0.8 m helper body passes); room B: the helpers' plate opens helper_door; room C: the lever opens c_door to the exit",
+  "no layout picture drawn yet (made by hand, not by tools/level_layout.py)"
+ ],
+ "games": [],
+ "picture": ""
+}

@@ -1,0 +1,202 @@
+{
+ "key": "midnight_club_street_racing",
+ "title": "first city (second city opens after a set number of wins)",
+ "archetype": "open_city",
+ "grid": 2,
+ "speed": 25,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "START PLAZA",
+   "rect": [
+    0,
+    0,
+    20,
+    20
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "AVENUE",
+   "rect": [
+    20,
+    0,
+    40,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "track",
+   "label": "ALLEY",
+   "rect": [
+    60,
+    0,
+    20,
+    20
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "PARK",
+   "rect": [
+    56,
+    20,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "track",
+   "label": "BRIDGE",
+   "rect": [
+    26,
+    20,
+    30,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "WAYPOINT SQUARE",
+   "rect": [
+    6,
+    20,
+    20,
+    20
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FINISH POINT",
+   "rect": [
+    6,
+    40,
+    16,
+    16
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    60,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    79,
+    20
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    56,
+    21
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    26,
+    21
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    7,
+    40
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    57,
+    21
+   ],
+   "count": 1
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    7,
+    21
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    7,
+    41
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "notes": [
+  "a race is a route through the city, not a track",
+  "racers found by cruising"
+ ],
+ "mechanics": []
+}

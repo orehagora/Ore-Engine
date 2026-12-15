@@ -1,0 +1,307 @@
+{
+ "key": "sekiro_shadows_die_twice",
+ "title": "Prologue then hub then first outskirts: key item gate, second visit for boss; 8 more areas",
+ "archetype": "vertical_blocks",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "PROLOGUE YARD",
+   "rect": [
+    0,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "HUB TEMPLE",
+   "rect": [
+    16,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OUTSKIRTS LOW",
+   "rect": [
+    28,
+    0,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROPE BRIDGE",
+   "rect": [
+    48,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OUTSKIRTS ROOFS",
+   "rect": [
+    48,
+    12,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "KEY GATE",
+   "rect": [
+    40,
+    12,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "OUTSKIRTS BOSS",
+   "rect": [
+    20,
+    12,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROOF SHORTCUT",
+   "rect": [
+    28,
+    -8,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    28,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    48,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    63,
+    12
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    48,
+    13
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    40,
+    13
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    29,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    7,
+    6
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    21,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    22,
+    6
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "key",
+   "at": [
+    37,
+    6
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    55,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    57,
+    18
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    29,
+    19
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    31,
+    -4
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "goal",
+   "at": [
+    31,
+    19
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r0",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "optional": [
+  [
+   "r2",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

@@ -1,0 +1,266 @@
+{
+ "key": "monster_hunter_world",
+ "title": "one field of 12-16 zones (6 regions in base game)",
+ "archetype": "zone_field",
+ "grid": 2,
+ "speed": 5,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "BASE CAMP ZONE 1",
+   "rect": [
+    0,
+    0,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ZONE 2",
+   "rect": [
+    14,
+    0,
+    22,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ZONE 3",
+   "rect": [
+    36,
+    0,
+    22,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "CLIFF CLIMB",
+   "rect": [
+    58,
+    0,
+    8,
+    16
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ZONE 5",
+   "rect": [
+    44,
+    16,
+    22,
+    16
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CAVE ZONE",
+   "rect": [
+    26,
+    16,
+    18,
+    14
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ZONE 7",
+   "rect": [
+    4,
+    16,
+    22,
+    16
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "TARGET ZONE",
+   "rect": [
+    -22,
+    16,
+    26,
+    18
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    14,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    36,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    58,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    65,
+    16
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    44,
+    17
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    26,
+    17
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    4,
+    17
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    15,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    45,
+    17
+   ],
+   "count": 2
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    27,
+    17
+   ],
+   "count": 2
+  },
+  {
+   "kind": "boss",
+   "at": [
+    -21,
+    17
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -20,
+    18
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "boss",
+     "count": 1
+    }
+   ]
+  },
+  {
+   "room": "r7",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "each zone has a camp-type safe place and gathering spots",
+  "10-30 min a quest"
+ ],
+ "mechanics": []
+}

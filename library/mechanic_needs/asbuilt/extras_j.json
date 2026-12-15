@@ -1,0 +1,113 @@
+{
+ "file": "engine/game/extras_j.cpp",
+ "lines": 225,
+ "summary": "Seven small mechanics (MECHANICS_LEFT 43-56): a world-time multiplier for real-time pause and bullet time (top of Game::physics), and in Xj::steer treasure-map digging, wall run (on platformer), hit-from-below blocks, city plot zoning with income, and a papers-checking desk.",
+ "atoms": [
+  {
+   "id": "real-time-pause",
+   "what": "The 'tpause' key toggles a pause that sets the step time to 0 for the whole world while keys still answer.",
+   "record_keys": ["real_time_pause", "real_time_pause.every", "real_time_pause.bot_s", "real_time_pause.bot_hp"],
+   "data_files": [],
+   "functions": ["Xj::timescale"],
+   "hooks": {"step": "game.cpp:902 delta = xj->timescale(*this, delta) (only in state 'play')", "keys": "game.cpp:329 'tpause' (X)", "events": "emits rt_pause on/off"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::physics delta", "Game::arena->life (bot test)"],
+   "bot": "pauses for bot_s when under bot_hp of max health, at most every 'every' s",
+   "checked_by": ["extras_j_checks: real-time pause"],
+   "hard_coded": ["the bot does nothing during its pause (it only waits)"]
+  },
+  {
+   "id": "bullet-time",
+   "what": "Holding 'slowmo' while the energy is above 0.2 scales the world step to 'scale'; energy drains over 'secs' and refills at 'refill'/s.",
+   "record_keys": ["bullet_time", "bullet_time.scale", "bullet_time.secs", "bullet_time.refill", "bullet_time.bot_range"],
+   "data_files": [],
+   "functions": ["Xj::timescale"],
+   "hooks": {"step": "game.cpp:902 xj->timescale", "keys": "game.cpp:330 'slowmo' (V, held)", "events": "emits bullet_time on/off"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::physics delta", "Game::arena->mobs (bot test)"],
+   "bot": "slows whenever a hostile is within bot_range",
+   "checked_by": ["extras_j_checks: bullet time"],
+   "hard_coded": ["start threshold 0.2", "the player slows too (whole step scaled, not only the world)", "energy uses the unscaled dt", "no energy bar"]
+  },
+  {
+   "id": "treasure-map-dig",
+   "what": "For each map (needing its item in the pack when 'item' is set), a HUD line gives distance and north/south to the mark; 'dig' within radius gives its loot and sets flag dug_<id>.",
+   "record_keys": ["treasure_maps", "treasure_maps.maps", "treasure_maps.maps[].id", "treasure_maps.maps[].at", "treasure_maps.maps[].item", "treasure_maps.maps[].loot", "treasure_maps.maps[].radius"],
+   "data_files": [],
+   "functions": ["Xj::steer"],
+   "hooks": {"step": "game.cpp:1014 xj->steer", "plan": "game.cpp:1771 xj->doing", "keys": "game.cpp:331 'dig' (G)", "events": "emits dig <id>; flag dug_<id>"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::pack (count, add)", "Game::hud", "Game flags"],
+   "bot": "walks to the nearest open mark and digs, unless a hostile is within 8 m",
+   "checked_by": ["extras_j_checks: treasure maps (two checks)"],
+   "hard_coded": ["default radius 1.8 m", "north means -z", "mark not drawn"]
+  },
+  {
+   "id": "wall-run",
+   "what": "In the air, touching a wall (platformer wall_t), moving at min_speed or more and holding jump, vertical speed is held at least 'lift' for up to 'secs'.",
+   "record_keys": ["wall_run", "wall_run.min_speed", "wall_run.secs", "wall_run.lift", "platformer"],
+   "data_files": [],
+   "functions": ["Xj::steer"],
+   "hooks": {"step": "game.cpp:1014 (writes player.velocity.y)", "plan": "game.cpp:1771", "keys": "'jump' (held)", "events": "emits wall_run"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::plat->wall_t (platformer.cpp state)", "Game::player"],
+   "bot": "wall-runs whenever the conditions hold (it does not seek walls)",
+   "checked_by": ["extras_j_checks: wall run"],
+   "hard_coded": ["no direction change along the wall; it only cancels gravity"]
+  },
+  {
+   "id": "breakable-blocks-hit-from-below",
+   "what": "Cubes at points: a rising player whose head (y + head) meets a cube's underside within 0.85 m is bounced down by 'bump'; after 'hits' hits the cube is gone and gives its items.",
+   "record_keys": ["breakable_blocks", "breakable_blocks.blocks", "breakable_blocks.blocks[].at", "breakable_blocks.blocks[].gives", "breakable_blocks.blocks[].hits", "breakable_blocks.bump", "breakable_blocks.head", "breakable_blocks.bot_jump"],
+   "data_files": [],
+   "functions": ["Xj::setup", "Xj::steer", "Xj::draw"],
+   "hooks": {"build": "game.cpp:585 Xj::make/setup", "step": "game.cpp:1014", "draw": "game.cpp:1539 xj->draw (only with combat)", "plan": "game.cpp:1771", "events": "emits block_broken <n>"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::player.velocity", "Game::pack (add)", "Game::arena->white"],
+   "bot": "walks under the nearest block and sets its own jump velocity bot_jump",
+   "checked_by": ["extras_j_checks: breakable blocks (two checks)"],
+   "hard_coded": ["block size 1 m, colour #a0602a", "no collision: you can walk through it", "hit cooldown 0.3 s", "default head 1.7, bot_jump 9"]
+  },
+  {
+   "id": "city-zoning",
+   "what": "At an empty plot within reach, 'zone' pays a kind's cost from the pack's money and zones it; zoned plots grow to 'levels' over 'grow' s and pay income x level per second into money.",
+   "record_keys": ["city_zoning", "city_zoning.plots", "city_zoning.plots[].at", "city_zoning.kinds", "city_zoning.kinds.<id>.cost", "city_zoning.kinds.<id>.income", "city_zoning.grow", "city_zoning.levels", "city_zoning.reach"],
+   "data_files": [],
+   "functions": ["Xj::setup", "Xj::steer", "Xj::draw"],
+   "hooks": {"build": "game.cpp:585", "step": "game.cpp:1014", "draw": "game.cpp:1539", "plan": "game.cpp:1771", "keys": "game.cpp:332 'zone' (Z)", "events": "emits zone <kind>, zone_grown <kind>"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::pack (count/take/add 'money' as an item)"],
+   "bot": "zones the nearest free plot with the dearest kind it can afford",
+   "checked_by": ["extras_j_checks: city zoning"],
+   "hard_coded": ["default kinds res/com/ind 20/40/60 with incomes .5/1.2/2", "plot colours by kind name res/com/other", "human picks kinds in turn (no choice)"]
+  },
+  {
+   "id": "document-checking",
+   "what": "Visitors are shown one at a time with their papers on the HUD; 'approve'/'deny' is right when it matches whether every required paper exists, carries the visitor's name and is not expired before 'today'; right pays, wrong is a citation; flags docs_done or docs_lost at max_cites.",
+   "record_keys": ["document_checking", "document_checking.rules", "document_checking.rules.required", "document_checking.rules.today", "document_checking.visitors", "document_checking.visitors[].name", "document_checking.visitors[].papers", "document_checking.pay", "document_checking.max_cites", "document_checking.bot_s"],
+   "data_files": [],
+   "functions": ["Xj::steer"],
+   "hooks": {"step": "game.cpp:1014", "plan": "game.cpp:1771", "keys": "game.cpp:333-334 'approve' (1), 'deny' (2)", "events": "emits doc_ok, doc_cite; flags docs_done, docs_lost"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::hud (overwritten every step)", "Game::pack (add money)", "Game flags"],
+   "bot": "after bot_s answers correctly",
+   "checked_by": ["extras_j_checks: document checking"],
+   "hard_coded": ["HUD text names Keypad keys 'KP+ ALLOW KP- DENY' though defaults are 1/2", "no visitor bodies, works anywhere"]
+  }
+ ],
+ "overlaps": [
+  {"with": "extras_g.cpp (hit_feedback Xg::scale)", "what": "Two world-time scalers in Game::physics: xg->scale at game.cpp:882 and xj->timescale at :902 multiply the same delta."},
+  {"with": "game.cpp pause (pause_on / set_pause)", "what": "real_time_pause is a second pause beside the game's own pause menu; the game pause returns before timescale, xj's sets delta 0 and lets the rest run with zero time."},
+  {"with": "platformer.cpp (wall_slide / wall_jump)", "what": "wall_run lives outside the platformer that owns wall contact; it reads Plat::wall_t and fights its wall_slide over velocity.y."},
+  {"with": "physics.cpp (breakable bodies with hp) / pieces.cpp", "what": "A third breakable: physics bodies with hp break from swings and shots; extras_j blocks break from a head bump only and have no collision."},
+  {"with": "extras_i.cpp (territory income) / economy.cpp", "what": "city_zoning income and territory pay are two passive-income rules; zoning uses the pack item 'money' while extras_i uses pack->money."},
+  {"with": "game.cpp key table", "what": "tpause X (hyperjump, flip_gravity, zoom_out, ult, scores), slowmo V (photo_mode), dig G and zone Z share defaults with several other mechanics; approve/deny on 1/2 overlap gun slots and card picks."}
+ ],
+ "coupling": [
+  "wall_run needs Game::plat (record 'platformer') and reads its wall_t.",
+  "timescale returns 1 outside state 'play' and is called before the sandbox return, so it also scales the block sandbox's delta.",
+  "draw needs Game::arena (white texture): blocks and plots are invisible without 'combat'.",
+  "city_zoning treats 'money' as a pack item (count/take/add) rather than pack->money used by extras_i."
+ ],
+ "notes": "timescale is evaluated before anything else in the play state except xg->scale, Ach::tick and the game pause; its edge('tpause') consumes the key once per step. A 0 delta still calls the rest of Game::physics (steer chain gets dt 0). The doing string is the plan line (game.cpp:1771) and is cleared each steer. Nothing is saved: dug maps, broken blocks, zoned plots, visitor index and citations are lost on a worker rebuild."
+}

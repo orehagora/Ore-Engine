@@ -1,0 +1,187 @@
+{
+ "key": "temple_run",
+ "title": "Minimum playable area: a short run strip of straight, turn, fork, bridge and gauntlet segments (endless)",
+ "archetype": "endless_track",
+ "grid": 2,
+ "speed": 10,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "track",
+   "label": "STRAIGHT",
+   "rect": [
+    0,
+    0,
+    4,
+    16
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "track",
+   "label": "LEFT TURN",
+   "rect": [
+    4,
+    0,
+    8,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "T FORK",
+   "rect": [
+    12,
+    0,
+    4,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "water",
+   "label": "BRIDGE",
+   "rect": [
+    16,
+    0,
+    4,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "track",
+   "label": "GAUNTLET",
+   "rect": [
+    20,
+    0,
+    8,
+    16
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "track",
+   "label": "STRAIGHT",
+   "rect": [
+    28,
+    0,
+    4,
+    16
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    4,
+    8
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    12,
+    8
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    16,
+    8
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    20,
+    8
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    28,
+    8
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    2,
+    8
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    18,
+    8
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    24,
+    8
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    23,
+    7
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "goal",
+   "at": [
+    31,
+    9
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ]
+}

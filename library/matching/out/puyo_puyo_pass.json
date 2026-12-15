@@ -1,0 +1,867 @@
+{
+ "title": "puyo puyo",
+ "mechanics": [
+  {
+   "id": "falling-blocks",
+   "weight": 3,
+   "why": "The core loop: coloured pairs fall into the well and stack."
+  },
+  {
+   "id": "well-grid",
+   "weight": 3,
+   "why": "The play field is 6 columns by 12 rows plus one hidden row; the third column is the death spot."
+  },
+  {
+   "id": "single-screen",
+   "weight": 3,
+   "why": "One fixed screen shows both wells; the camera never moves."
+  },
+  {
+   "id": "no-avatar",
+   "weight": 2,
+   "why": "No body; the player only steers the falling pair."
+  },
+  {
+   "id": "piece-shapes",
+   "weight": 3,
+   "why": "Every piece is a pair of two blobs from the colour set (four colours early, five on later opponents)."
+  },
+  {
+   "id": "piece-spawn-top",
+   "weight": 3,
+   "why": "New pairs enter at the top of the third column, the next pair appearing after the old one settles and pops finish."
+  },
+  {
+   "id": "piece-slide-repeat",
+   "weight": 3,
+   "why": "A moves left, D moves right, held keys repeat after a short delay."
+  },
+  {
+   "id": "piece-rotate",
+   "weight": 3,
+   "why": "Q turns the pair counter-clockwise and E clockwise around its pivot blob."
+  },
+  {
+   "id": "soft-drop",
+   "weight": 3,
+   "why": "S makes the pair fall fast and scores a point per row; there is no hard drop."
+  },
+  {
+   "id": "gravity-by-level",
+   "weight": 3,
+   "why": "Fall speed rises with each opponent on the ladder."
+  },
+  {
+   "id": "next-piece-preview",
+   "weight": 2,
+   "why": "The next two pairs are shown beside the well."
+  },
+  {
+   "id": "lock-delay",
+   "weight": 1,
+   "why": "A landed pair waits a short moment so it can still be slid or turned."
+  },
+  {
+   "id": "rotate-wall-kick",
+   "weight": 2,
+   "why": "A turn against a wall or the stack shifts the pair one column over instead of failing."
+  },
+  {
+   "id": "new:quick-turn",
+   "weight": 2,
+   "why": "Pressing the turn key twice fast when the pair is boxed in flips it over; a named technique players practise."
+  },
+  {
+   "id": "new:split-pair-drop",
+   "weight": 2,
+   "why": "When one blob of a pair lands on a ledge the other keeps falling by itself, so a pair can split."
+  },
+  {
+   "id": "new:connected-group-pop",
+   "weight": 3,
+   "why": "Four or more same-colour blobs touching up, down, left or right pop together; this is the clear rule of the game (match-3 swaps and row clears do not do it)."
+  },
+  {
+   "id": "new:chain-cascade",
+   "weight": 3,
+   "why": "After a pop the blobs above fall by gravity and any new group that forms pops too, counted as a chain step."
+  },
+  {
+   "id": "new:chain-power-score",
+   "weight": 3,
+   "why": "Score is 10 times blobs popped times a bonus from chain step, group size and number of colours, so long chains pay far more."
+  },
+  {
+   "id": "score",
+   "weight": 3,
+   "why": "Parent of the score counter and the best score."
+  },
+  {
+   "id": "score-counter",
+   "weight": 2,
+   "why": "The score readout under the player's well."
+  },
+  {
+   "id": "high-score-stats",
+   "weight": 2,
+   "why": "The best score is kept and shown on the HUD and the result screen."
+  },
+  {
+   "id": "new:garbage-sending",
+   "weight": 3,
+   "why": "Each chain sends grey garbage blobs to the opponent's well in sizes that grow with the chain's score; the opponent sends them back the same way."
+  },
+  {
+   "id": "new:garbage-offset",
+   "weight": 3,
+   "why": "Incoming garbage is first cancelled by the player's own chain and only the surplus is sent back; the key counter-play of the versus game."
+  },
+  {
+   "id": "new:incoming-garbage-tray",
+   "weight": 2,
+   "why": "A row of icons above each well shows the garbage waiting to fall, small, large and big sizes."
+  },
+  {
+   "id": "new:versus-opponent-well",
+   "weight": 3,
+   "why": "A second full well beside the player's is played by the AI opponent at the same time."
+  },
+  {
+   "id": "new:puzzle-opponent-ai",
+   "weight": 3,
+   "why": "The AI opponent builds and fires chains, counters and drops pairs with a skill set per character."
+  },
+  {
+   "id": "new:opponent-ladder",
+   "weight": 3,
+   "why": "The run is a fixed ladder of AI opponents of rising skill ending in a boss; beating one opens the next and losing ends the run."
+  },
+  {
+   "id": "top-out-game-over",
+   "weight": 3,
+   "why": "A well loses when the blob can no longer enter at the third column; the first well blocked loses the bout."
+  },
+  {
+   "id": "danger-warning",
+   "weight": 1,
+   "why": "The stack close to the third column flags danger with a blinking marker and a warning sound."
+  },
+  {
+   "id": "perfect-clear-bonus",
+   "weight": 1,
+   "why": "Leaving the whole well empty after a pop gives a bonus garbage pile for the next chain (its needs name line-clear, the rule is the same)."
+  },
+  {
+   "id": "new:chain-callout",
+   "weight": 2,
+   "why": "Each chain step shows a number and a spoken spell call from the character, a named announcement players learn by sound."
+  },
+  {
+   "id": "title-menu",
+   "weight": 2,
+   "why": "The title screen with the prompt as its title and PLAY."
+  },
+  {
+   "id": "game-over",
+   "weight": 2,
+   "why": "The result screen: match result, final score, best score, PLAY AGAIN and MENU."
+  },
+  {
+   "id": "pause-menu",
+   "weight": 1,
+   "why": "Pausing with the 1 key; the game is always against AI so it can pause."
+  },
+  {
+   "id": "music-ambience",
+   "weight": 2,
+   "why": "Music for the menu and a tune for each opponent, silent while paused."
+  }
+ ],
+ "level": {
+  "level_structure": "linear_levels",
+  "difficulty_curve": "opponent_skill",
+  "layout": "one_fixed_screen_well",
+  "theme": "glossy fantasy arcade stage",
+  "layout_notes": "One fixed screen with the player's 6 by 12 well on the left and the AI opponent's well on the right, a next-pair box and a garbage tray by each, the opponent's portrait and a per-opponent backdrop behind them."
+ },
+ "screens": {
+  "menu": {
+   "elements": [
+    "title",
+    "play_button"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                    +------------------------------------------------------+                    \n                    |                                                      |                    \n                    |                                                      |                    \n                    |                      PUYO PUYO                       |                    \n                    |                                                      |                    \n                    |                                                      |                    \n                    +------------------------------------------------------+                    \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                    +----------------------+                                    \n                                    |                      |                                    \n                                    |         PLAY         |                                    \n                                    |                      |                                    \n                                    +----------------------+                                    \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Copy the attached ASCII layout exactly: every box keeps its position, size and proportions, and each label marks a box, it is not text to paint unless stated. The wide top box holds the game title in large capitals, the lower box is a single PLAY button painted with its word. Nothing else is on the screen. Style for every screen: deep navy starfield backdrop, glossy violet frames with a thin light bevel and a soft inner glow, chunky white rounded lettering with a dark outline, low-poly PS1-era arcade look."
+  },
+  "hud": {
+   "elements": [
+    "well_box",
+    "next_box",
+    "score",
+    "high_score"
+   ],
+   "empty_boxes": [
+    "well_box",
+    "next_box"
+   ],
+   "code_art": "                                                                                                \n  +--------------------+                                                                        \n  |     HIGH SCORE     |                                                                        \n  +--------------------+                                                                        \n                                                                                                \n            +------------+   +------+                      +------+   +------------+            \n            |            |   | NEXT |                      | NEXT |   |            |            \n            |            |   |      |                      |      |   |            |            \n            |            |   |      |                      |      |   |            |            \n            |            |   |      |                      |      |   |            |            \n            |            |   +------+                      +------+   |            |            \n            |            |                                            |            |            \n            |    WELL    |                                            |    WELL    |            \n            |            |                                            |            |            \n            |            |                                            |            |            \n            |            |                                            |            |            \n            |            |                                            |            |            \n            |            |                                            |            |            \n            +------------+                                            +------------+            \n                                                                                                \n            +------------------------+                                                          \n            |         SCORE          |                                                          \n            +------------------------+                                                          \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Copy the attached ASCII layout exactly: every box keeps its position, size and proportions, and each label marks a box, it is not text to paint unless stated. Both WELL boxes (the player's on the left, the opponent's on the right) and both NEXT boxes stay completely empty because the engine draws the live board and the coming pairs into them; the boxes are twice as tall as a cell grid of 6 columns by 12 rows needs, drawn as 12 character columns by 12 rows inside the frame. HIGH SCORE and SCORE are blank number plates with no digits painted and their labels are only positions. The space between the wells stays open backdrop. Style for every screen: deep navy starfield backdrop, glossy violet frames with a thin light bevel and a soft inner glow, chunky white rounded lettering with a dark outline, low-poly PS1-era arcade look."
+  },
+  "game_over": {
+   "elements": [
+    "match_result_banner",
+    "final_score",
+    "high_score",
+    "play_again_button",
+    "menu_button"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n                        +----------------------------------------------+                        \n                        |                                              |                        \n                        |                 MATCH RESULT                 |                        \n                        |                                              |                        \n                        +----------------------------------------------+                        \n                                                                                                \n                                                                                                \n                        +----------------------------------------------+                        \n                        |                 FINAL SCORE                  |                        \n                        +----------------------------------------------+                        \n                                                                                                \n                        +----------------------------------------------+                        \n                        |                  HIGH SCORE                  |                        \n                        +----------------------------------------------+                        \n                                                                                                \n                                                                                                \n                                                                                                \n                +--------------------------+        +--------------------------+                \n                |                          |        |                          |                \n                |        PLAY AGAIN        |        |           MENU           |                \n                |                          |        |                          |                \n                +--------------------------+        +--------------------------+                \n                                                                                                \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Copy the attached ASCII layout exactly: every box keeps its position, size and proportions, and each label marks a box, it is not text to paint unless stated. The top banner is an empty plate for the engine's result text, FINAL SCORE and HIGH SCORE are blank number plates with no digits painted, and PLAY AGAIN and MENU are painted buttons with their words. Style for every screen: deep navy starfield backdrop, glossy violet frames with a thin light bevel and a soft inner glow, chunky white rounded lettering with a dark outline, low-poly PS1-era arcade look."
+  }
+ },
+ "assets": {
+  "models": [
+   {
+    "kind": "creature",
+    "name": "blob",
+    "prompt": "A soft squarish jelly gem with rounded corners and a small raised star mark in its centre, about 200 triangles, whose sides bulge into short bridges that join same-colour neighbours; one shared model for all five colours and the garbage piece, coloured only by its texture sheet."
+   }
+  ],
+  "sheet_rule": "One blob model wears the base sheet of its colour (red, green, blue, yellow, purple) and the grey garbage sheet; connections to same-colour neighbours and the pop flash are drawn by tint and shape at run time, never as extra sheets.",
+  "texture_sheets": [
+   {
+    "id": "blob_red",
+    "for": "piece:red",
+    "description": "64x64 px tiling sheet for the red jelly gem piece: saturated red translucent base, a raised pale star mark in the centre, a glossy white highlight strip along the top left edge, darker rim shading at the bottom, soft rounded bevel, flat low-poly shading that tiles on its edges."
+   },
+   {
+    "id": "blob_green",
+    "for": "piece:green",
+    "description": "64x64 px tiling sheet for the lime-green jelly gem piece: saturated lime-green translucent base, a raised pale star mark in the centre, a glossy white highlight strip along the top left edge, darker rim shading at the bottom, soft rounded bevel, flat low-poly shading that tiles on its edges."
+   },
+   {
+    "id": "blob_blue",
+    "for": "piece:blue",
+    "description": "64x64 px tiling sheet for the sky-blue jelly gem piece: saturated sky-blue translucent base, a raised pale star mark in the centre, a glossy white highlight strip along the top left edge, darker rim shading at the bottom, soft rounded bevel, flat low-poly shading that tiles on its edges."
+   },
+   {
+    "id": "blob_yellow",
+    "for": "piece:yellow",
+    "description": "64x64 px tiling sheet for the warm yellow jelly gem piece: saturated warm yellow translucent base, a raised pale star mark in the centre, a glossy white highlight strip along the top left edge, darker rim shading at the bottom, soft rounded bevel, flat low-poly shading that tiles on its edges."
+   },
+   {
+    "id": "blob_purple",
+    "for": "piece:purple",
+    "description": "64x64 px tiling sheet for the violet jelly gem piece: saturated violet translucent base, a raised pale star mark in the centre, a glossy white highlight strip along the top left edge, darker rim shading at the bottom, soft rounded bevel, flat low-poly shading that tiles on its edges."
+   },
+   {
+    "id": "blob_garbage",
+    "for": "piece:garbage",
+    "description": "64x64 px tiling sheet for the grey garbage jelly piece: pale translucent grey base with fine speckles, a faint cross-shaped dent in the centre, a glossy white highlight strip along the top left edge, darker slate rim shading at the bottom, soft rounded bevel, flat low-poly shading that tiles."
+   }
+  ]
+ },
+ "characters": [
+  {
+   "name": "Arlo",
+   "role": "role_player_avatar",
+   "theme": "lanky courier in mustard poncho",
+   "prompt": "A lanky courier with a mustard hooded poncho, round brass goggles pushed up on a messy black fringe, a leather tool belt with pouches and short teal boots, relaxed side-facing cheering pose, low-poly PS1 style, tall triangular poncho silhouette.",
+   "abilities": [
+    {
+     "name": "Fyre",
+     "slot": "basic",
+     "mechanic": "new:connected-group-pop",
+     "does": "Pops a group of four or more touching same-colour blobs and calls a short spell name for the first link of a chain."
+    },
+    {
+     "name": "Bayoan",
+     "slot": "special",
+     "mechanic": "new:chain-cascade",
+     "does": "Calls the long chain finisher when several pops follow one another and sends a large pile of garbage to the opponent."
+    }
+   ],
+   "mechanics": [
+    "new:connected-group-pop",
+    "new:chain-cascade"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Arlo body",
+     "prompt": "Low-poly PS1 style full body model of a lanky courier with a mustard hooded poncho, brass goggles and a leather tool belt standing in a relaxed side-facing cheering pose beside the well, clean readable silhouette, about 400 triangles, rigged for a few idle and cheer animations."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Arlo sheet",
+     "prompt": "128x128 px texture sheet for a lanky courier with a mustard hooded poncho, brass goggles and a leather tool belt: flat painted colour blocks, dark outline strokes, small cloth fold shading, no photo detail, matches the glossy arcade palette."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Arlo portrait",
+     "prompt": "Square 128x128 px portrait icon of a lanky courier with a mustard hooded poncho, brass goggles and a leather tool belt from the chest up with a confident grin, bold dark outline, flat colours on a plain violet disc, readable at small size."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Arlo voice",
+     "prompt": "Short voice clips for a lanky courier with a mustard hooded poncho, brass goggles and a leather tool belt: one spoken call per chain size from one to seven chains, a win cheer, a loss groan and a taunt, playful arcade tone."
+    }
+   ]
+  },
+  {
+   "name": "Rulua",
+   "role": "role_enemy",
+   "theme": "stern clockmaker with brass gears",
+   "prompt": "A tall stern clockmaker with a copper-trimmed charcoal apron, a brass gear-shaped shoulder plate, tightly tied auburn hair and magnifier glasses on a chain, upright arms-folded stance, low-poly PS1 style, tall straight silhouette.",
+   "abilities": [
+    {
+     "name": "Blizzar",
+     "slot": "basic",
+     "mechanic": "new:garbage-sending",
+     "does": "Her chains send cold grey garbage down onto the player's well after each pop sequence."
+    }
+   ],
+   "mechanics": [
+    "new:garbage-sending"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Rulua body",
+     "prompt": "Low-poly PS1 style full body model of a tall stern clockmaker with a charcoal apron, a brass gear shoulder plate and magnifier glasses standing in a relaxed side-facing cheering pose beside the well, clean readable silhouette, about 400 triangles, rigged for a few idle and cheer animations."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Rulua sheet",
+     "prompt": "128x128 px texture sheet for a tall stern clockmaker with a charcoal apron, a brass gear shoulder plate and magnifier glasses: flat painted colour blocks, dark outline strokes, small cloth fold shading, no photo detail, matches the glossy arcade palette."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Rulua portrait",
+     "prompt": "Square 128x128 px portrait icon of a tall stern clockmaker with a charcoal apron, a brass gear shoulder plate and magnifier glasses from the chest up with a confident grin, bold dark outline, flat colours on a plain violet disc, readable at small size."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Rulua voice",
+     "prompt": "Short voice clips for a tall stern clockmaker with a charcoal apron, a brass gear shoulder plate and magnifier glasses: one spoken call per chain size from one to seven chains, a win cheer, a loss groan and a taunt, playful arcade tone."
+    }
+   ]
+  },
+  {
+   "name": "Drako",
+   "role": "role_enemy",
+   "theme": "broad bearded dockside sailor",
+   "prompt": "A broad bearded dockside sailor in an orange oilskin coat, a thick anchor-chain belt, heavy rubber boots and a knitted navy cap, wide planted stance with fists on hips, low-poly PS1 style, bulky rounded silhouette.",
+   "abilities": [
+    {
+     "name": "Drako Roar",
+     "slot": "basic",
+     "mechanic": "new:garbage-sending",
+     "does": "His chains send heavy grey garbage down onto the player's well after each pop sequence."
+    }
+   ],
+   "mechanics": [
+    "new:garbage-sending"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Drako body",
+     "prompt": "Low-poly PS1 style full body model of a broad bearded sailor in an orange oilskin coat, a chain belt and a navy knit cap standing in a relaxed side-facing cheering pose beside the well, clean readable silhouette, about 400 triangles, rigged for a few idle and cheer animations."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Drako sheet",
+     "prompt": "128x128 px texture sheet for a broad bearded sailor in an orange oilskin coat, a chain belt and a navy knit cap: flat painted colour blocks, dark outline strokes, small cloth fold shading, no photo detail, matches the glossy arcade palette."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Drako portrait",
+     "prompt": "Square 128x128 px portrait icon of a broad bearded sailor in an orange oilskin coat, a chain belt and a navy knit cap from the chest up with a confident grin, bold dark outline, flat colours on a plain violet disc, readable at small size."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Drako voice",
+     "prompt": "Short voice clips for a broad bearded sailor in an orange oilskin coat, a chain belt and a navy knit cap: one spoken call per chain size from one to seven chains, a win cheer, a loss groan and a taunt, playful arcade tone."
+    }
+   ]
+  },
+  {
+   "name": "Schezu",
+   "role": "role_enemy",
+   "theme": "slick street magician in patched tailcoat",
+   "prompt": "A slim street magician in a patched grey tailcoat, a half-face cloth mask with stitched stars, a tall crumpled top hat and thin striped trousers, smug leaning stance with a deck of cards fanned, low-poly PS1 style, narrow angular silhouette.",
+   "abilities": [
+    {
+     "name": "Dark Shade",
+     "slot": "basic",
+     "mechanic": "new:garbage-sending",
+     "does": "His chains send grey garbage down onto the player's well and he plays fast, tight stacks."
+    }
+   ],
+   "mechanics": [
+    "new:garbage-sending"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Schezu body",
+     "prompt": "Low-poly PS1 style full body model of a slim street magician in a patched grey tailcoat, a stitched star half-mask and a crumpled top hat standing in a relaxed side-facing cheering pose beside the well, clean readable silhouette, about 400 triangles, rigged for a few idle and cheer animations."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Schezu sheet",
+     "prompt": "128x128 px texture sheet for a slim street magician in a patched grey tailcoat, a stitched star half-mask and a crumpled top hat: flat painted colour blocks, dark outline strokes, small cloth fold shading, no photo detail, matches the glossy arcade palette."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Schezu portrait",
+     "prompt": "Square 128x128 px portrait icon of a slim street magician in a patched grey tailcoat, a stitched star half-mask and a crumpled top hat from the chest up with a confident grin, bold dark outline, flat colours on a plain violet disc, readable at small size."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Schezu voice",
+     "prompt": "Short voice clips for a slim street magician in a patched grey tailcoat, a stitched star half-mask and a crumpled top hat: one spoken call per chain size from one to seven chains, a win cheer, a loss groan and a taunt, playful arcade tone."
+    }
+   ]
+  },
+  {
+   "name": "Harpie",
+   "role": "role_enemy",
+   "theme": "cheerful beekeeper in striped sweater",
+   "prompt": "A cheerful beekeeper in a white veiled wide-brim hat, a yellow-and-black striped sweater, rolled green overalls and chunky gloves carrying a small smoker can, bouncy stance, low-poly PS1 style, round hat-topped silhouette.",
+   "abilities": [
+    {
+     "name": "Gale Song",
+     "slot": "basic",
+     "mechanic": "new:garbage-sending",
+     "does": "Her fast small chains send frequent small piles of grey garbage down onto the player's well."
+    }
+   ],
+   "mechanics": [
+    "new:garbage-sending"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Harpie body",
+     "prompt": "Low-poly PS1 style full body model of a cheerful beekeeper in a veiled white hat, a yellow-and-black striped sweater and green overalls standing in a relaxed side-facing cheering pose beside the well, clean readable silhouette, about 400 triangles, rigged for a few idle and cheer animations."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Harpie sheet",
+     "prompt": "128x128 px texture sheet for a cheerful beekeeper in a veiled white hat, a yellow-and-black striped sweater and green overalls: flat painted colour blocks, dark outline strokes, small cloth fold shading, no photo detail, matches the glossy arcade palette."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Harpie portrait",
+     "prompt": "Square 128x128 px portrait icon of a cheerful beekeeper in a veiled white hat, a yellow-and-black striped sweater and green overalls from the chest up with a confident grin, bold dark outline, flat colours on a plain violet disc, readable at small size."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Harpie voice",
+     "prompt": "Short voice clips for a cheerful beekeeper in a veiled white hat, a yellow-and-black striped sweater and green overalls: one spoken call per chain size from one to seven chains, a win cheer, a loss groan and a taunt, playful arcade tone."
+    }
+   ]
+  },
+  {
+   "name": "Witsh",
+   "role": "role_enemy",
+   "theme": "tiny wind-up kettle robot",
+   "prompt": "A tiny wind-up robot with a dented copper kettle for a body, stubby pipe arms, a spinning key on its back, a single round lamp eye and wheeled feet, jittery stance, low-poly PS1 style, squat round silhouette with a steam puff.",
+   "abilities": [
+    {
+     "name": "Hexa Trap",
+     "slot": "basic",
+     "mechanic": "new:garbage-sending",
+     "does": "Her mid-sized chains send grey garbage down onto the player's well and she sets traps by leaving tall columns."
+    }
+   ],
+   "mechanics": [
+    "new:garbage-sending"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Witsh body",
+     "prompt": "Low-poly PS1 style full body model of a tiny wind-up robot with a copper kettle body, pipe arms, a back key and one lamp eye standing in a relaxed side-facing cheering pose beside the well, clean readable silhouette, about 400 triangles, rigged for a few idle and cheer animations."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Witsh sheet",
+     "prompt": "128x128 px texture sheet for a tiny wind-up robot with a copper kettle body, pipe arms, a back key and one lamp eye: flat painted colour blocks, dark outline strokes, small cloth fold shading, no photo detail, matches the glossy arcade palette."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Witsh portrait",
+     "prompt": "Square 128x128 px portrait icon of a tiny wind-up robot with a copper kettle body, pipe arms, a back key and one lamp eye from the chest up with a confident grin, bold dark outline, flat colours on a plain violet disc, readable at small size."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Witsh voice",
+     "prompt": "Short voice clips for a tiny wind-up robot with a copper kettle body, pipe arms, a back key and one lamp eye: one spoken call per chain size from one to seven chains, a win cheer, a loss groan and a taunt, playful arcade tone."
+    }
+   ]
+  },
+  {
+   "name": "Suketoudaro",
+   "role": "role_enemy",
+   "theme": "stout baker with flour apron",
+   "prompt": "A stout jolly baker in a flour-dusted white apron, a tall floppy chef hat, rolled sleeves, a wooden rolling pin held like a baton and pink round cheeks, wide happy stance, low-poly PS1 style, soft pear-shaped silhouette.",
+   "abilities": [
+    {
+     "name": "Fan Dance",
+     "slot": "basic",
+     "mechanic": "new:garbage-sending",
+     "does": "His slow wobbling chains send large piles of grey garbage down onto the player's well."
+    }
+   ],
+   "mechanics": [
+    "new:garbage-sending"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Suketoudaro body",
+     "prompt": "Low-poly PS1 style full body model of a stout jolly baker in a flour-dusted apron and a tall floppy chef hat standing in a relaxed side-facing cheering pose beside the well, clean readable silhouette, about 400 triangles, rigged for a few idle and cheer animations."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Suketoudaro sheet",
+     "prompt": "128x128 px texture sheet for a stout jolly baker in a flour-dusted apron and a tall floppy chef hat: flat painted colour blocks, dark outline strokes, small cloth fold shading, no photo detail, matches the glossy arcade palette."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Suketoudaro portrait",
+     "prompt": "Square 128x128 px portrait icon of a stout jolly baker in a flour-dusted apron and a tall floppy chef hat from the chest up with a confident grin, bold dark outline, flat colours on a plain violet disc, readable at small size."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Suketoudaro voice",
+     "prompt": "Short voice clips for a stout jolly baker in a flour-dusted apron and a tall floppy chef hat: one spoken call per chain size from one to seven chains, a win cheer, a loss groan and a taunt, playful arcade tone."
+    }
+   ]
+  },
+  {
+   "name": "Satam",
+   "role": "role_boss",
+   "theme": "hulking lantern-chested stone guardian",
+   "prompt": "A hulking guardian built from mossy grey stone slabs, a glowing amber lantern set in its chest, thick block fists, a flat carved face with narrow slit eyes and iron shoulder bands, looming wide stance, low-poly PS1 style, huge boxy silhouette.",
+   "abilities": [
+    {
+     "name": "Dark Verdict",
+     "slot": "special",
+     "mechanic": "new:chain-cascade",
+     "does": "His long precise chains send enormous piles of grey garbage down onto the player's well; the player must offset them."
+    }
+   ],
+   "mechanics": [
+    "new:chain-cascade"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Satam body",
+     "prompt": "Low-poly PS1 style full body model of a hulking guardian of mossy grey stone slabs with a glowing amber chest lantern and iron shoulder bands standing in a relaxed side-facing cheering pose beside the well, clean readable silhouette, about 400 triangles, rigged for a few idle and cheer animations."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Satam sheet",
+     "prompt": "128x128 px texture sheet for a hulking guardian of mossy grey stone slabs with a glowing amber chest lantern and iron shoulder bands: flat painted colour blocks, dark outline strokes, small cloth fold shading, no photo detail, matches the glossy arcade palette."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Satam portrait",
+     "prompt": "Square 128x128 px portrait icon of a hulking guardian of mossy grey stone slabs with a glowing amber chest lantern and iron shoulder bands from the chest up with a confident grin, bold dark outline, flat colours on a plain violet disc, readable at small size."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Satam voice",
+     "prompt": "Short voice clips for a hulking guardian of mossy grey stone slabs with a glowing amber chest lantern and iron shoulder bands: one spoken call per chain size from one to seven chains, a win cheer, a loss groan and a taunt, playful arcade tone."
+    }
+   ]
+  }
+ ],
+ "sound": {
+  "style": "chiptune_16bit",
+  "cues": [
+   {
+    "id": "bgm_menu",
+    "kind": "music",
+    "weight": 2,
+    "loop": true,
+    "positional": false,
+    "seconds": 32,
+    "plays_when": "on the title menu",
+    "prompt": "16-bit console style, bright bouncy FM lead over a square bass, about 120 bpm, playful mood, loops, plays on the title menu."
+   },
+   {
+    "id": "bgm_area",
+    "kind": "music",
+    "weight": 3,
+    "loop": true,
+    "positional": false,
+    "seconds": 60,
+    "plays_when": "during a bout, a different tune per opponent",
+    "prompt": "16-bit console style, upbeat bouncy lead, plucked bass and light drum noise, 140 to 160 bpm, tense but cheerful, loops; each opponent has its own tune and the pace rises with the ladder."
+   },
+   {
+    "id": "jingle_victory",
+    "kind": "jingle",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 3,
+    "plays_when": "when the player wins a bout",
+    "prompt": "16-bit console style, short rising major fanfare of square-wave notes ending on a held chord, about 3 seconds, no loop."
+   },
+   {
+    "id": "jingle_game_over",
+    "kind": "jingle",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 3,
+    "plays_when": "when the player loses and the result screen opens",
+    "prompt": "16-bit console style, slow falling minor melody on a soft triangle wave with a low thud at the end, about 3 seconds, no loop."
+   },
+   {
+    "id": "new_high_score",
+    "kind": "jingle",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 2,
+    "plays_when": "when the final score beats the best score",
+    "prompt": "16-bit console style, quick sparkling arpeggio rising over two octaves on pulse waves, about 2 seconds, cheerful."
+   },
+   {
+    "id": "menu_move",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.1,
+    "plays_when": "when the menu cursor moves",
+    "prompt": "16-bit console style, tiny soft blip on a square wave rising a little in pitch, 0.1 seconds."
+   },
+   {
+    "id": "menu_select",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "when a menu button is confirmed",
+    "prompt": "16-bit console style, bright two-note upward chime on a pulse wave with a short sparkle tail, 0.3 seconds."
+   },
+   {
+    "id": "pause",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "when the game is paused",
+    "prompt": "16-bit console style, short falling two-note blip on a square wave with a soft decay, 0.3 seconds."
+   },
+   {
+    "id": "ready_go",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 1.2,
+    "plays_when": "at the start of each bout",
+    "prompt": "16-bit console style, a low ready blip, a pause, then a higher go blip on pulse waves with a short sparkle, 1.2 seconds."
+   },
+   {
+    "id": "piece_move",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.06,
+    "plays_when": "each time the pair slides one column",
+    "prompt": "16-bit console style, very short soft tick on a noise burst with a quiet low square, 0.06 seconds."
+   },
+   {
+    "id": "piece_rotate",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.12,
+    "plays_when": "each time the pair turns a quarter",
+    "prompt": "16-bit console style, quick upward whoop on a square wave rising a fifth, 0.12 seconds; the turn the other way falls instead."
+   },
+   {
+    "id": "soft_drop",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.05,
+    "plays_when": "each row while the quick drop key is held",
+    "prompt": "16-bit console style, tiny dry tick on a noise channel, 0.05 seconds, repeats each row."
+   },
+   {
+    "id": "piece_lock",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.15,
+    "plays_when": "when a blob lands and settles on the stack",
+    "prompt": "16-bit console style, soft rubbery thud from a low sine drop with a short noise pop, 0.15 seconds."
+   },
+   {
+    "id": "line_clear",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "when a group of four or more blobs pops",
+    "prompt": "16-bit console style, juicy bubble pop made from a noise burst and a quick rising square sweep, 0.4 seconds; bigger groups add a second pop layer."
+   },
+   {
+    "id": "combo_tick",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.35,
+    "plays_when": "on each step of a chain",
+    "prompt": "16-bit console style, bright pop with a clear pitched chime that rises one semitone-pair per chain step, 0.35 seconds, so a long chain climbs a scale."
+   },
+   {
+    "id": "perfect_clear",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 1.2,
+    "plays_when": "when the whole well is left empty",
+    "prompt": "16-bit console style, sparkling glissando up through three octaves with a shimmering noise tail, 1.2 seconds."
+   },
+   {
+    "id": "new:garbage_land",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.5,
+    "plays_when": "when garbage blobs fall into the well",
+    "prompt": "16-bit console style, heavy dull plop sequence, descending low sine thuds with soft noise, 0.5 seconds, bigger piles repeat more thuds."
+   },
+   {
+    "id": "new:garbage_send",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "when the player's chain sends garbage to the opponent",
+    "prompt": "16-bit console style, whooshing upward sweep on a noise channel ending with a small ping, 0.4 seconds."
+   },
+   {
+    "id": "new:garbage_offset",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "when a chain cancels incoming garbage",
+    "prompt": "16-bit console style, short bright shield-like clink on two pulse notes with a quick downward slide, 0.3 seconds."
+   },
+   {
+    "id": "voice_line",
+    "kind": "voice",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 1.0,
+    "plays_when": "when a chain is announced with a spoken spell name",
+    "prompt": "16-bit console style, short sampled-sounding cheerful shout of a spell name, pitch tied to the character, 1.0 second, longer chains use a bigger call."
+   },
+   {
+    "id": "danger_warning",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.8,
+    "plays_when": "when the stack reaches the danger height",
+    "prompt": "16-bit console style, quick repeating two-tone alarm beep on a square wave, 0.8 seconds, loops lightly while danger lasts."
+   },
+   {
+    "id": "top_out",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 1.0,
+    "plays_when": "when the third column is blocked and the bout is lost",
+    "prompt": "16-bit console style, sagging downward slide on a square wave over a noise crash, 1.0 second."
+   }
+  ]
+ },
+ "fun": [
+  {
+   "tag": "risk_reward_choice",
+   "weight": 3,
+   "rule": "B11.1",
+   "how": "Waiting to build a longer chain gives a much bigger score and garbage payoff, but the stack grows toward the blocked third column while the opponent keeps attacking."
+  },
+  {
+   "tag": "big_moment_payoff",
+   "weight": 3,
+   "rule": "B01.5",
+   "how": "A long chain pops step by step with rising chimes, a called spell and a heavy pile of garbage landing on the opponent."
+  },
+  {
+   "tag": "mastery_skill_ceiling",
+   "weight": 3,
+   "rule": "B18.4",
+   "how": "Simple groups are easy, but planning and triggering large chains, quick turns and counters rewards deep practice."
+  },
+  {
+   "tag": "planning_ahead_info",
+   "weight": 2,
+   "rule": "B02.3",
+   "how": "The next two pairs and the incoming garbage tray let the player plan where to build and when to trigger."
+  },
+  {
+   "tag": "near_failure_comeback",
+   "weight": 2,
+   "rule": "B02.2",
+   "how": "A chain fired at the last moment cancels incoming garbage and can turn a nearly lost bout around."
+  },
+  {
+   "tag": "rising_speed_tension",
+   "weight": 2,
+   "rule": "B13.1",
+   "how": "Each opponent on the ladder falls faster and chains better, with an easier breather opponent now and then before the boss."
+  },
+  {
+   "tag": "instant_feedback_juice",
+   "weight": 2,
+   "rule": "D01.1",
+   "how": "Pops, rising chain chimes, flashing blobs and spoken spell calls respond at once to every group and chain."
+  },
+  {
+   "tag": "puzzle_insight",
+   "weight": 2,
+   "rule": "B11.2",
+   "how": "Seeing how a pop reshapes the stack so the next group triggers is the core aha of the game."
+  }
+ ],
+ "missing": [
+  "No catalog entry for connected-group popping, chain cascades, chain power scoring, garbage sending or offsetting, the quick turn, split pairs, a puzzle opponent AI or an opponent ladder: all are new: ids; bot-opponents is shooter-only.",
+  "perfect-clear-bonus needs line-clear, but the all-clear rule is the same; gravity-by-level and next-piece-preview note rows and six pieces, here columns of blobs and two pairs.",
+  "Opponent spell names and the exact ladder order are from memory and may differ; the roster is cut to the first opponents plus the boss.",
+  "Original roster is larger than this list; only the start ladder is listed.",
+  "No level texture sheets: the blob sheets are the only re-skinned play model."
+ ]
+}

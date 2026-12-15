@@ -1,0 +1,920 @@
+{
+ "key": "powerwash_simulator",
+ "world": "fixed levels",
+ "camera": [
+  "first person"
+ ],
+ "unit": "job",
+ "atoms": [
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "The view is from the eyes of the body; the body is mostly hidden.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "The mouse or right stick turns the view; vertical look is clamped.",
+   "input": "mouse / right stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "held-wand-visible",
+   "group": "camera",
+   "what": "A washer wand held in two hands shows in the view and points where the player looks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wand model",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spray-cone-visible",
+   "group": "camera",
+   "what": "The spray is drawn as a visible fan or jet of water from the wand tip.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "water fan, hiss",
+   "needs": [
+    "held-wand-visible"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "Slow steady walking round the job; no sprint.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crouch",
+   "group": "movement",
+   "what": "Holding a key lowers the body: smaller, slower, fits under low things.",
+   "input": "hold crouch",
+   "numbers": {},
+   "feedback": "lower view or body",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "crouch",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "jump-minor",
+   "group": "movement",
+   "what": "A small jump exists but is rarely needed.",
+   "input": "jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "climbable-ladder-placed",
+   "group": "building",
+   "what": "Ladders and scaffolds are placed by the player and moved to any spot to reach high parts; the player climbs them.",
+   "input": "place, move, climb",
+   "numbers": {},
+   "feedback": "platform rises",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scaffold-lift-platform",
+   "group": "movement",
+   "what": "A scaffold platform is raised and lowered with keys while standing on it.",
+   "input": "up / down keys",
+   "numbers": {},
+   "feedback": "platform moves",
+   "needs": [
+    "climbable-ladder-placed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walk-onto-objects",
+   "group": "movement",
+   "what": "Some jobs let the player climb onto roofs or step into vehicle cabs.",
+   "input": "walk",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spray-hold-fire",
+   "group": "abilities",
+   "what": "Holding the trigger sprays water continuously where the wand points; there is no ammo or overheating in career.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "water stream",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dirt-layer-per-surface",
+   "group": "world",
+   "what": "Every surface carries its own visible dirt layer that water wipes away exactly where the stream lands, leaving clean stripes.",
+   "input": "spray",
+   "numbers": {},
+   "feedback": "clean stripe appears",
+   "needs": [
+    "spray-hold-fire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dirt-kinds",
+   "group": "world",
+   "what": "Dirt comes in kinds (grime, moss, rust, graffiti, mud, stains, thick layers); tougher kinds need narrow strong jets.",
+   "input": "",
+   "numbers": {},
+   "feedback": "different colours",
+   "needs": [
+    "dirt-layer-per-surface"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "removal-rate-force-distance",
+   "group": "abilities",
+   "what": "How fast dirt goes depends on nozzle force and distance: narrow jets clean a small spot fast, wide fans clean a wide swath slowly.",
+   "input": "move closer / switch nozzle",
+   "numbers": {
+    "rate": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "spray-hold-fire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crevice-detail-dirt",
+   "group": "world",
+   "what": "Grooves in brick, stone and carvings hold dirt that only a narrow jet reaches.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "dirt-layer-per-surface"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "nozzle-angle-switch",
+   "group": "weapons",
+   "what": "Nozzles of 40, 25, 15 and 0 degrees trade width for force; the player switches between them at any time.",
+   "input": "nozzle keys / wheel",
+   "numbers": {
+    "angles": "40,25,15,0 deg"
+   },
+   "feedback": "nozzle colour, fan width changes",
+   "needs": [
+    "spray-hold-fire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "nozzle-rotate-orient",
+   "group": "weapons",
+   "what": "The fan can be turned between horizontal and vertical.",
+   "input": "rotate key",
+   "numbers": {},
+   "feedback": "fan turns",
+   "needs": [
+    "nozzle-angle-switch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "nozzle-turbo",
+   "group": "weapons",
+   "what": "A bought turbo nozzle spins a straight jet for faster cleaning.",
+   "input": "equip",
+   "numbers": {
+    "price": "15 to 180"
+   },
+   "feedback": "spinning jet",
+   "needs": [
+    "nozzle-angle-switch"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "nozzle-triple",
+   "group": "weapons",
+   "what": "A bought triple tip sprays three straight jets at once.",
+   "input": "equip",
+   "numbers": {
+    "price": "2400",
+    "stars needed": "165"
+   },
+   "feedback": "",
+   "needs": [
+    "nozzle-angle-switch"
+   ],
+   "excludes": [],
+   "first_unit": 9,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "soap-nozzle-liquid",
+   "group": "weapons",
+   "what": "A soap nozzle sprays a cleaning liquid; with the liquid matching the surface any nozzle then washes the dirt off easily.",
+   "input": "equip, spray",
+   "numbers": {},
+   "feedback": "foam",
+   "needs": [
+    "nozzle-angle-switch"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "soap-liquid-kinds",
+   "group": "inventory",
+   "what": "Liquids are for glass, metal, plastic, stone, wood or all; each is limited and bought.",
+   "input": "buy",
+   "numbers": {
+    "kinds": "6"
+   },
+   "feedback": "liquid level",
+   "needs": [
+    "soap-nozzle-liquid"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wand-extension",
+   "group": "weapons",
+   "what": "Longer wand extensions add reach; each longer one costs about double.",
+   "input": "equip",
+   "numbers": {
+    "price": "500 to 600"
+   },
+   "feedback": "longer wand",
+   "needs": [
+    "spray-hold-fire"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "washer-tiers",
+   "group": "weapons",
+   "what": "Four washers of rising power open by stars and money; each brings its own nozzles.",
+   "input": "buy",
+   "numbers": {
+    "washers": "4",
+    "prices": "0,900,2000,5000",
+    "stars": "0,15,40,90"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "highlight-missed-dirt",
+   "group": "ui-hud",
+   "what": "One key shows all leftover dirt as bright marks through walls for a few seconds.",
+   "input": "highlight key",
+   "numbers": {},
+   "feedback": "glowing marks",
+   "needs": [
+    "dirt-layer-per-surface"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-progress-percent",
+   "group": "ui-hud",
+   "what": "Each part of the job (a wheel, a window, a wall) shows its own clean percent; a part done flashes and chimes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "percent list, ding",
+   "needs": [
+    "dirt-layer-per-surface"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "job-progress-bar",
+   "group": "ui-hud",
+   "what": "A bar shows the whole job's clean percent.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar",
+   "needs": [
+    "part-progress-percent"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-done-snap-clean",
+   "group": "world",
+   "what": "When a part passes a set percent the last specks vanish by themselves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "part sparkles",
+   "needs": [
+    "part-progress-percent"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "job-complete-stars",
+   "group": "progression",
+   "what": "A job is done when every part is clean, earning stars.",
+   "input": "",
+   "numbers": {
+    "stars": "5"
+   },
+   "feedback": "stars, chime",
+   "needs": [
+    "part-progress-percent"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pay-per-part",
+   "group": "economy",
+   "what": "Money is paid for each part cleaned and when the job is finished.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money pop",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency",
+   "group": "economy",
+   "what": "The player earns and spends one money value.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "A shop menu sells washers, nozzles, extensions, liquids and looks for money.",
+   "input": "pick item, confirm",
+   "numbers": {},
+   "feedback": "shop screen",
+   "needs": [
+    "currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cosmetics-tools-worker",
+   "group": "inventory",
+   "what": "Bought looks change the tools and the worker.",
+   "input": "shop",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shop-buy-with-currency"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "star-unlock-jobs",
+   "group": "progression",
+   "what": "Total stars, or stars on an earlier job, open new jobs and washers.",
+   "input": "",
+   "numbers": {
+    "per job": "1, 3 or 5 stars"
+   },
+   "feedback": "unlock message",
+   "needs": [
+    "job-complete-stars"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "job-select-list",
+   "group": "ui-menus",
+   "what": "A screen lists unlocked jobs to pick from.",
+   "input": "menu",
+   "numbers": {
+    "career": "38",
+    "bonus": "17"
+   },
+   "feedback": "job list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "free-play-replay",
+   "group": "match-rules",
+   "what": "Any finished job can be replayed with all tools for a quarter of its pay.",
+   "input": "menu",
+   "numbers": {
+    "pay": "25 percent"
+   },
+   "feedback": "",
+   "needs": [
+    "job-select-list"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "challenge-mode-limits",
+   "group": "match-rules",
+   "what": "A challenge mode ranks cleaning under a water or time limit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "water or time meter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-fail-state",
+   "group": "match-rules",
+   "what": "There is no lose, enemy or clock in career; a job just waits until it is clean.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "death-reload-save",
+    "lives-counter",
+    "game-over-screen"
+   ],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "story-text-messages",
+   "group": "dialogue",
+   "what": "Short text messages from town people frame jobs between them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "message screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "save-dirt-state",
+   "group": "save",
+   "what": "Leaving a job saves its dirt exactly; resuming continues where it stopped.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "The game saves by itself at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "The game state is written to a save and can be loaded back.",
+   "input": "menu / automatic",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ambient-wildlife-wander",
+   "group": "world",
+   "what": "Birds and fish move about some jobs as scenery and never affect play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sfx-spray-by-nozzle",
+   "group": "audio-feedback",
+   "what": "The water hiss changes with the nozzle; a soft chime when a part is clean.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Music and ambient sound play under play and change by place or moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sensitivity, invert, volume and controller or keyboard.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-invert-option",
+   "group": "ui-menus",
+   "what": "A setting flips the vertical look direction.",
+   "input": "settings",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "settings-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Doing set feats records an achievement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "helper-bot-cleaner",
+   "group": "allies",
+   "what": "A helper bot picks the nearest unclean surface, uses a fitting nozzle and keeps 2 m from the player, sharing the same dirt and progress.",
+   "input": "",
+   "numbers": {
+    "distance": "2 m"
+   },
+   "feedback": "",
+   "needs": [
+    "spray-hold-fire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "auto-player-dirt-seek",
+   "group": "allies",
+   "what": "An auto-player walks to the dirtiest part, sprays it with a fitting nozzle and uses the highlight to finish.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "first-person",
+  "mouse-look",
+  "held-wand-visible",
+  "spray-cone-visible",
+  "walking",
+  "crouch",
+  "jump-minor",
+  "climbable-ladder-placed",
+  "scaffold-lift-platform",
+  "walk-onto-objects",
+  "spray-hold-fire",
+  "dirt-layer-per-surface",
+  "dirt-kinds",
+  "removal-rate-force-distance",
+  "crevice-detail-dirt",
+  "nozzle-angle-switch",
+  "nozzle-rotate-orient",
+  "washer-tiers",
+  "highlight-missed-dirt",
+  "part-progress-percent",
+  "job-progress-bar",
+  "part-done-snap-clean",
+  "job-complete-stars",
+  "pay-per-part",
+  "currency",
+  "shop-buy-with-currency",
+  "star-unlock-jobs",
+  "job-select-list",
+  "no-fail-state",
+  "story-text-messages",
+  "save-dirt-state",
+  "autosave",
+  "save-load",
+  "ambient-wildlife-wander",
+  "sfx-spray-by-nozzle",
+  "music-ambience",
+  "settings-menu",
+  "camera-invert-option",
+  "title-menu",
+  "pause-menu",
+  "achievements",
+  "helper-bot-cleaner",
+  "auto-player-dirt-seek"
+ ],
+ "not_sure": [
+  "Walking pace, crouch and the ladder climbing rule are from memory.",
+  "Dirt removal rate per nozzle and distance is not known, only the rule.",
+  "Whether career has a water limit, the cosmetic list and whether partial jobs save the exact dirt are from memory.",
+  "Liquid prices and extension lengths were not found."
+ ]
+}

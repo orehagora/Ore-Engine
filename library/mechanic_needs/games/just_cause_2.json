@@ -1,0 +1,2275 @@
+{
+ "key": "just_cause_2",
+ "world": "large map",
+ "camera": [
+  "third person follow"
+ ],
+ "unit": "agency mission",
+ "atoms": [
+  {
+   "id": "cam-third-person-follow",
+   "group": "camera",
+   "what": "A camera stays behind and above the avatar and follows it.",
+   "input": "",
+   "numbers": {
+    "distance": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-orbit-stick",
+   "group": "camera",
+   "what": "The second stick or mouse turns the follow camera around the avatar.",
+   "input": "right stick or mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-orbit",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cam-over-shoulder-aim-zoom",
+   "group": "camera",
+   "what": "Aiming moves the camera over the shoulder and zooms in a little.",
+   "input": "hold aim",
+   "numbers": {},
+   "feedback": "closer view",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "over-the-shoulder",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-vehicle-chase",
+   "group": "camera",
+   "what": "In a vehicle the camera sits behind it and follows its heading.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "chase-camera",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cam-wall-avoid",
+   "group": "camera",
+   "what": "The camera moves in closer when a wall would come between it and the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "run",
+   "group": "movement",
+   "what": "The avatar's normal ground speed is a run; no separate button is needed.",
+   "input": "stick or keys",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "run animation",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "sprint",
+   "group": "movement",
+   "what": "Holding a button raises ground speed while held.",
+   "input": "hold sprint",
+   "numbers": {
+    "speed_factor": "unknown"
+   },
+   "feedback": "faster animation, wider camera",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "A button launches the avatar upward from the ground; gravity brings it back.",
+   "input": "jump button",
+   "numbers": {
+    "height": "unknown"
+   },
+   "feedback": "jump animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swim-surface",
+   "group": "movement",
+   "what": "In deep water the avatar swims at the surface instead of walking.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "swim animation, splash",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "swimming",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "grapple-pull-to-point",
+   "group": "movement",
+   "what": "A button fires a line from the arm to any solid surface; the hero is pulled fast to that point and lets go just before it.",
+   "input": "aim and fire hook",
+   "numbers": {
+    "range": "about 100 m"
+   },
+   "feedback": "line, zip sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "grappling-hook",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grapple-hang-on-surface",
+   "group": "movement",
+   "what": "Pulled to a wall or ceiling, the hero hangs there on the line until he drops or hooks again.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hang pose",
+   "needs": [
+    "grapple-pull-to-point"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "grapple-pull-person",
+   "group": "combat-melee",
+   "what": "Hooking a person yanks them toward the hero, often knocking them down.",
+   "input": "hook a person",
+   "numbers": {},
+   "feedback": "person flies, thud",
+   "needs": [
+    "grapple-pull-to-point"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "grapple-ride-vehicle",
+   "group": "movement",
+   "what": "Hooking a moving vehicle pulls the hero onto it, where he can stand on the roof.",
+   "input": "hook a vehicle",
+   "numbers": {},
+   "feedback": "stands on roof",
+   "needs": [
+    "grapple-pull-to-point"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "grapple-tether-two",
+   "group": "combat-melee",
+   "what": "A second shot ties the first hooked thing to another, pulling them together (two foes, a vehicle and the ground).",
+   "input": "hook first, hook second",
+   "numbers": {},
+   "feedback": "line between two things",
+   "needs": [
+    "grapple-pull-to-point"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grapple-anchor-vehicle",
+   "group": "vehicles",
+   "what": "Tethering a vehicle to the ground stops it sharply.",
+   "input": "tether car to ground",
+   "numbers": {},
+   "feedback": "car jerks and flips",
+   "needs": [
+    "grapple-tether-two"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "parachute-open-any-height",
+   "group": "movement",
+   "what": "A parachute opens at once at any height and can be packed and reopened any number of times.",
+   "input": "chute button while falling",
+   "numbers": {},
+   "feedback": "canopy opens, flap sound",
+   "needs": [
+    "fall-gravity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "gliding",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "parachute-steer-tilt",
+   "group": "movement",
+   "what": "Tilting while under the parachute steers and changes descent.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "canopy leans",
+   "needs": [
+    "parachute-open-any-height"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grapple-chute-slingshot",
+   "group": "movement",
+   "what": "Hooking the ground ahead while under the parachute pulls the hero forward and up, letting him travel far without landing.",
+   "input": "hook while gliding",
+   "numbers": {},
+   "feedback": "swoop upward",
+   "needs": [
+    "grapple-pull-to-point",
+    "parachute-open-any-height"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "freefall-dive-control",
+   "group": "movement",
+   "what": "Falling without the chute, the hero can lean into a dive to fall faster and steer.",
+   "input": "stick while falling",
+   "numbers": {},
+   "feedback": "skydive pose",
+   "needs": [
+    "fall-gravity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "fall-gravity",
+   "group": "movement",
+   "what": "Without ground below, the avatar accelerates downward to a top fall speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fall pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "fall-damage-landing",
+   "group": "damage",
+   "what": "Landing from a high fall without the chute hurts or kills.",
+   "input": "",
+   "numbers": {
+    "height": "unknown"
+   },
+   "feedback": "thud, health drop",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "health-points",
+   "group": "health",
+   "what": "The avatar has a pool of health; damage lowers it and at zero the avatar dies.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "health bar or icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "health-regen-out-of-combat",
+   "group": "health",
+   "what": "Health refills by itself after a short time without taking damage; there are no health packs.",
+   "input": "",
+   "numbers": {
+    "delay": "unknown"
+   },
+   "feedback": "bar refills",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [
+    "heal-pickup"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "health-regen",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "health-bar-hud",
+   "group": "ui-hud",
+   "what": "A bar or row of icons on screen shows current health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "health-bar",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "shoot-aim",
+   "group": "combat-ranged",
+   "what": "The player points a weapon at a spot and fires a shot that travels or hits instantly toward it.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "muzzle flash, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aim-assist-soft-lock",
+   "group": "combat-ranged",
+   "what": "Aiming near an enemy pulls the aim onto the nearest one.",
+   "input": "aim",
+   "numbers": {},
+   "feedback": "crosshair snaps",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "auto-aim",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A mark in the centre of the view or at the cursor shows where shots go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crosshair",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "crosshair",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-switch",
+   "group": "weapons",
+   "what": "The player cycles or picks among carried weapons.",
+   "input": "number keys or cycle button",
+   "numbers": {},
+   "feedback": "weapon change animation, HUD icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "weapon-switching",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dual-wield-one-hand",
+   "group": "weapons",
+   "what": "Two one-hand weapons can be carried and fired together, one per hand.",
+   "input": "each fire button",
+   "numbers": {},
+   "feedback": "two guns drawn",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "dual-wield",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo-reserve",
+   "group": "weapons",
+   "what": "A weapon uses ammunition from a limited supply; at zero it cannot fire.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "ammo counter",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo-clip-reload",
+   "group": "weapons",
+   "what": "A weapon holds a clip; when it runs out or on a button, a reload refills it from the reserve over a short time.",
+   "input": "reload button",
+   "numbers": {
+    "clip": "unknown",
+    "reload_time": "unknown"
+   },
+   "feedback": "reload animation",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo-counter-hud",
+   "group": "ui-hud",
+   "what": "A number shows ammunition in the weapon and in reserve.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo numbers",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "ammo-counter",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-pistol",
+   "group": "weapons",
+   "what": "A one-hand semi-automatic gun, one shot per press.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-smg",
+   "group": "weapons",
+   "what": "A one-hand automatic gun with fast weak shots.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-assault-rifle",
+   "group": "weapons",
+   "what": "A two-hand automatic rifle.",
+   "input": "hold fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-shotgun",
+   "group": "weapons",
+   "what": "A close-range gun firing a spread of pellets.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-sniper-scope",
+   "group": "weapons",
+   "what": "A long-range rifle with a zoomed scope view.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "scope view",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "aim-down-sights",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-rocket-launcher",
+   "group": "weapons",
+   "what": "A launcher fires an explosive rocket good against vehicles.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "rocket trail, blast",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grenade-throw",
+   "group": "weapons",
+   "what": "A thrown grenade explodes after a short delay.",
+   "input": "throw button",
+   "numbers": {
+    "fuse": "unknown"
+   },
+   "feedback": "arc, blast",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "remote-explosive-place",
+   "group": "weapons",
+   "what": "A charge stuck to a surface or vehicle is set off by a button.",
+   "input": "place, then detonate",
+   "numbers": {
+    "carried": "unknown"
+   },
+   "feedback": "blink light, blast",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-pickup-from-dead",
+   "group": "pickups",
+   "what": "Fallen enemies drop their weapon and ammo to be picked up.",
+   "input": "walk over or use",
+   "numbers": {},
+   "feedback": "weapon icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "loot-drops",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "melee-kick-close",
+   "group": "combat-melee",
+   "what": "A close-range kick or hit knocks down a near foe.",
+   "input": "melee button",
+   "numbers": {},
+   "feedback": "hit animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "explosive-barrel-tank",
+   "group": "level-pieces",
+   "what": "Gas cans and propane tanks can be carried and shot to explode or burn.",
+   "input": "carry, shoot",
+   "numbers": {},
+   "feedback": "blast or fire",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "explosion-chain",
+   "group": "level-pieces",
+   "what": "An explosion sets off nearby explosive objects, chaining blasts across a base.",
+   "input": "",
+   "numbers": {
+    "radius": "unknown"
+   },
+   "feedback": "chain of blasts",
+   "needs": [
+    "explosive-barrel-tank"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "destructible-target-marked",
+   "group": "level-pieces",
+   "what": "Marked government objects (tanks, pumps, masts, statues, towers) can be destroyed for chaos and cash.",
+   "input": "shoot, blow up or pull down",
+   "numbers": {},
+   "feedback": "outline, collapse, chaos pop-up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "destructible-props",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pull-down-with-tether",
+   "group": "level-pieces",
+   "what": "Some structures (statues, towers) are brought down by tethering them to a vehicle and pulling.",
+   "input": "tether and drive",
+   "numbers": {},
+   "feedback": "structure topples",
+   "needs": [
+    "grapple-tether-two"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "chaos-points",
+   "group": "progression",
+   "what": "Destroying marked objects and finishing missions adds chaos points to a running total.",
+   "input": "",
+   "numbers": {
+    "gas_pump": "100",
+    "mast": "1000",
+    "rig_tower": "1500"
+   },
+   "feedback": "chaos number pops up",
+   "needs": [
+    "destructible-target-marked"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cash-for-destruction",
+   "group": "economy",
+   "what": "Some destroyed objects also pay cash.",
+   "input": "",
+   "numbers": {
+    "gas_pump": "500 cash"
+   },
+   "feedback": "cash pop-up",
+   "needs": [
+    "destructible-target-marked"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chaos-threshold-unlock",
+   "group": "progression",
+   "what": "Reaching chaos totals unlocks the next main mission, more missions and new goods.",
+   "input": "",
+   "numbers": {
+    "first": "110000",
+    "full": "390000"
+   },
+   "feedback": "unlock message",
+   "needs": [
+    "chaos-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "goal-gates",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "heat-level-rise",
+   "group": "stealth",
+   "what": "Causing chaos, shooting soldiers or entering restricted areas raises a heat level that sends more hunters.",
+   "input": "",
+   "numbers": {
+    "cap_start": "3",
+    "max": "6"
+   },
+   "feedback": "heat meter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "wanted-level",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "heat-level-cap-unlock",
+   "group": "progression",
+   "what": "The highest heat level the hero can reach rises as the game goes on.",
+   "input": "",
+   "numbers": {
+    "start": "3",
+    "max": "6"
+   },
+   "feedback": "",
+   "needs": [
+    "heat-level-rise"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "heat-escalation-forces",
+   "group": "enemies",
+   "what": "Each heat level adds stronger hunters: more soldiers and vehicles, helicopters from level four, jets at the top.",
+   "input": "",
+   "numbers": {
+    "helis_from": "4"
+   },
+   "feedback": "new units arrive",
+   "needs": [
+    "heat-level-rise"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "heat-evade-line-of-sight",
+   "group": "stealth",
+   "what": "Breaking line of sight and getting far away lowers the heat level over time.",
+   "input": "hide or flee",
+   "numbers": {
+    "decay": "unknown"
+   },
+   "feedback": "meter drains",
+   "needs": [
+    "heat-level-rise"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "heat-meter-hud",
+   "group": "ui-hud",
+   "what": "A meter on screen shows the heat level and evading progress.",
+   "input": "",
+   "numbers": {},
+   "feedback": "heat bar",
+   "needs": [
+    "heat-level-rise"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "restricted-area-zone",
+   "group": "world",
+   "what": "Military areas raise heat as soon as the hero enters.",
+   "input": "enter zone",
+   "numbers": {},
+   "feedback": "warning on screen",
+   "needs": [
+    "heat-level-rise"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-enter-exit",
+   "group": "vehicles",
+   "what": "The player gets into a parked vehicle by clicking it and out with a key, leaving it where it stops.",
+   "input": "click vehicle, exit key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hijack-moving-vehicle",
+   "group": "vehicles",
+   "what": "Jumping onto a moving vehicle starts a short prompt sequence; the driver is thrown out and the hero takes the seat.",
+   "input": "use while on vehicle",
+   "numbers": {},
+   "feedback": "prompt, driver thrown",
+   "needs": [
+    "vehicle-enter-exit"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "car-stealing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hijack-qte",
+   "group": "interaction",
+   "what": "The hijack of a moving or guarded vehicle asks for a quick button prompt; failing throws the hero off.",
+   "input": "press shown button",
+   "numbers": {
+    "window": "unknown"
+   },
+   "feedback": "button icon",
+   "needs": [
+    "hijack-moving-vehicle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "quick-time-events",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-drive-car",
+   "group": "vehicles",
+   "what": "Road vehicles steer left and right and accelerate and brake on the ground.",
+   "input": "arrows or mouse",
+   "numbers": {},
+   "feedback": "engine sound pitch",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "driving",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-motorbike",
+   "group": "vehicles",
+   "what": "Two-wheeled bikes drive fast and lean through turns.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vehicle-drive-car"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "motorbikes",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "vehicle-boat-drive",
+   "group": "vehicles",
+   "what": "Boats and ships move over the sea, steering and throttling.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "wake, engine",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "boats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-plane-fly",
+   "group": "vehicles",
+   "what": "Planes need speed to take off, fly forward, bank and land on strips.",
+   "input": "stick and throttle",
+   "numbers": {},
+   "feedback": "engine roar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "planes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-helicopter-fly",
+   "group": "vehicles",
+   "what": "A flying vehicle moves forward, turns and climbs or drops freely over the island.",
+   "input": "arrows, up and down keys",
+   "numbers": {
+    "max_height": "unknown"
+   },
+   "feedback": "rotor sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "flying",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-mounted-gun",
+   "group": "vehicles",
+   "what": "Some vehicles carry guns or rockets the driver or a gunner fires.",
+   "input": "fire in vehicle",
+   "numbers": {},
+   "feedback": "tracers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "vehicle-combat",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "vehicle-damage-explode",
+   "group": "vehicles",
+   "what": "Vehicles take damage, smoke and burn, then explode.",
+   "input": "",
+   "numbers": {},
+   "feedback": "smoke, fire, blast",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "vehicle-damage",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-roof-stand",
+   "group": "movement",
+   "what": "The hero can stand on the roof or wing of a moving vehicle and jump off.",
+   "input": "climb or hook onto it",
+   "numbers": {},
+   "feedback": "stands on vehicle",
+   "needs": [
+    "grapple-ride-vehicle"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "vehicle-arcade-handling",
+   "group": "vehicles",
+   "what": "Vehicles handle in a forgiving, loose way.",
+   "input": "",
+   "numbers": {
+    "kinds": "104"
+   },
+   "feedback": "",
+   "needs": [
+    "vehicle-drive-car"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "arcade-handling",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "black-market-call",
+   "group": "economy",
+   "what": "A beacon calls the dealer from anywhere; weapons and vehicles are bought with cash and dropped by helicopter.",
+   "input": "open the shop",
+   "numbers": {},
+   "feedback": "shop menu, helicopter drop",
+   "needs": [
+    "shop-buy-with-currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "black-market-extract",
+   "group": "economy",
+   "what": "The dealer can also fly the hero to a visited place.",
+   "input": "choose place",
+   "numbers": {
+    "cost": "unknown"
+   },
+   "feedback": "helicopter carries hero",
+   "needs": [
+    "black-market-call"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "fast-travel",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "At a shop the player spends currency on items or upgrades from a list.",
+   "input": "choose item",
+   "numbers": {},
+   "feedback": "shop list, price, sound",
+   "needs": [
+    "currency-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "upgrade-parts-tiers",
+   "group": "progression",
+   "what": "Collected parts raise a bought weapon or vehicle one level at a time; each level costs more parts.",
+   "input": "spend parts",
+   "numbers": {
+    "cost": "5, 10, 15, 20, 25 parts"
+   },
+   "feedback": "level number",
+   "needs": [
+    "black-market-call"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "upgrades",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour-parts-health",
+   "group": "progression",
+   "what": "Collected armour parts raise the hero's maximum health in steps.",
+   "input": "",
+   "numbers": {
+    "parts": "400 total"
+   },
+   "feedback": "max health rises",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cash-stash-pickup",
+   "group": "pickups",
+   "what": "Hidden cash stashes give money.",
+   "input": "walk over",
+   "numbers": {
+    "cash": "2500 each",
+    "total": "450"
+   },
+   "feedback": "cash number rises",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-crate-pickup",
+   "group": "pickups",
+   "what": "Crates of weapon and vehicle parts lie about settlements.",
+   "input": "walk over or open",
+   "numbers": {
+    "weapon": "950",
+    "vehicle": "900"
+   },
+   "feedback": "part counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-counter",
+   "group": "ui-hud",
+   "what": "A number on screen shows how much currency the player has.",
+   "input": "",
+   "numbers": {},
+   "feedback": "counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settlement-completion",
+   "group": "progression",
+   "what": "Each settlement tracks its destroyable objects and collectibles; finishing all marks it complete.",
+   "input": "",
+   "numbers": {
+    "settlements": "about 369"
+   },
+   "feedback": "percentage on the map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "completion-percent",
+   "group": "progression",
+   "what": "An overall completion percentage counts finished settlements, missions and collectibles.",
+   "input": "",
+   "numbers": {},
+   "feedback": "percent in menu",
+   "needs": [
+    "settlement-completion"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mission-main-line",
+   "group": "quests",
+   "what": "Main missions push the story and need chaos to open.",
+   "input": "start at marker",
+   "numbers": {
+    "missions": "7"
+   },
+   "feedback": "",
+   "needs": [
+    "chaos-threshold-unlock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-faction-jobs",
+   "group": "quests",
+   "what": "Each of three groups gives its own line of jobs; doing them raises that group's influence.",
+   "input": "start at marker",
+   "numbers": {
+    "jobs": "49"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "faction-influence",
+   "group": "progression",
+   "what": "Doing a group's jobs raises its influence, giving it more of the map and allies.",
+   "input": "",
+   "numbers": {
+    "groups": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "mission-faction-jobs"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "factions",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "stronghold-takeover",
+   "group": "quests",
+   "what": "A large base assault: destroy every marked object, then hold until the group takes over.",
+   "input": "",
+   "numbers": {
+    "strongholds": "9",
+    "reward": "7500 chaos and 17500 cash"
+   },
+   "feedback": "",
+   "needs": [
+    "mission-faction-jobs"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "base-defence",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-fail-restart-checkpoint",
+   "group": "save",
+   "what": "Dying or losing a mission target fails the mission and restarts from its last checkpoint.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fail text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "checkpoints",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mission-marker-map",
+   "group": "ui-hud",
+   "what": "Missions and places show as icons on the map and minimap; a waypoint can be set.",
+   "input": "set waypoint",
+   "numbers": {},
+   "feedback": "icons, route line",
+   "needs": [
+    "map-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "waypoint",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "challenge-race-timed",
+   "group": "quests",
+   "what": "Timed races and stunt courses on land, sea, air and with hook and chute pay cash.",
+   "input": "start at marker",
+   "numbers": {
+    "races": "75"
+   },
+   "feedback": "checkpoints, timer",
+   "needs": [
+    "timer-hud"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "time-trial",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "race-checkpoint-rings",
+   "group": "level-pieces",
+   "what": "A race is a chain of rings or flags to pass in order before time runs out.",
+   "input": "pass through",
+   "numbers": {},
+   "feedback": "ring lights, beep",
+   "needs": [
+    "challenge-race-timed"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "timer-hud",
+   "group": "ui-hud",
+   "what": "A clock on screen shows elapsed or remaining time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clock",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "map-screen",
+   "group": "ui-menus",
+   "what": "A full-screen map of explored areas can be opened.",
+   "input": "map button",
+   "numbers": {},
+   "feedback": "map screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "map-screen",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "minimap-hud",
+   "group": "ui-hud",
+   "what": "A small map in a corner shows the surroundings and marks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "minimap",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "minimap",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "fast-travel-paid",
+   "group": "world",
+   "what": "Visited places can be travelled to directly for a fee.",
+   "input": "choose on map",
+   "numbers": {
+    "cost": "unknown"
+   },
+   "feedback": "fade",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "fast-travel",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "day-night-cycle",
+   "group": "world",
+   "what": "Time of day passes and lighting changes.",
+   "input": "",
+   "numbers": {
+    "day_length": "unknown"
+   },
+   "feedback": "sky changes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "day-night",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weather-storms",
+   "group": "world",
+   "what": "Storms with rain and wind roll over the sea at times.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rain, lightning",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "weather",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "open-island-seamless",
+   "group": "world",
+   "what": "One large island with many regions is played with no loading walls and can be roamed from the start.",
+   "input": "",
+   "numbers": {
+    "size": "about 1000 km2",
+    "regions": "9"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "open-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-patrol-route",
+   "group": "enemies",
+   "what": "An enemy walks a set route or back and forth until it notices the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "patrol-ai",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-spot-in-view-range",
+   "group": "enemies",
+   "what": "A soldier that sees the hero within range in his view turns hostile and alerts others.",
+   "input": "",
+   "numbers": {
+    "range": "about 40 m"
+   },
+   "feedback": "alert sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "vision-cones",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-burst-fire",
+   "group": "enemies",
+   "what": "Soldiers fire in short bursts with spread.",
+   "input": "",
+   "numbers": {},
+   "feedback": "muzzle flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-take-cover",
+   "group": "enemies",
+   "what": "Soldiers move to cover and shoot from behind it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-call-backup",
+   "group": "enemies",
+   "what": "Alerted soldiers call reinforcements that arrive by vehicle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "radio line",
+   "needs": [
+    "heat-level-rise"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-officer-rally",
+   "group": "enemies",
+   "what": "An officer stands behind the line shouting; others advance while he is alive.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-sniper-tower",
+   "group": "enemies",
+   "what": "Snipers on towers fire slow long-range shots.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glint",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-rocket-anti-vehicle",
+   "group": "enemies",
+   "what": "Rocket troops fire at vehicles and fliers, with a long reload.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rocket trail",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-heavy-armoured",
+   "group": "enemies",
+   "what": "Heavy troops are slow with much health and a big gun.",
+   "input": "",
+   "numbers": {
+    "health": "10-20 hits"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-vehicle-chase-ram",
+   "group": "enemies",
+   "what": "Enemy cars chase on alert and ram; soldiers get out when stopped.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "heat-level-rise"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-gunboat",
+   "group": "enemies",
+   "what": "Armed boats chase on water and fire.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-helicopter-strafe",
+   "group": "enemies",
+   "what": "Helicopters arrive at high heat, strafe the hero and drop troops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rotor sound, gunfire",
+   "needs": [
+    "heat-escalation-forces"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-jet-bomb",
+   "group": "enemies",
+   "what": "Jets circle and bomb at the highest heat levels.",
+   "input": "",
+   "numbers": {},
+   "feedback": "jet roar",
+   "needs": [
+    "heat-escalation-forces"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-aa-turret-fixed",
+   "group": "enemies",
+   "what": "Fixed guns and missile sites fire at aircraft in range.",
+   "input": "",
+   "numbers": {},
+   "feedback": "missile trail, warning tone",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-alarm-tower",
+   "group": "enemies",
+   "what": "Alarm posts raise heat when the hero comes near or shoots.",
+   "input": "",
+   "numbers": {},
+   "feedback": "siren",
+   "needs": [
+    "heat-level-rise"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "faction-fighters-hostile-both",
+   "group": "enemies",
+   "what": "Group fighters fight the government and, before their jobs, the hero too; later they are allies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "faction-influence"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "faction-infighting",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "civilian-flee-gunfire",
+   "group": "world",
+   "what": "Townsfolk walk and drive about and run from gunfire.",
+   "input": "",
+   "numbers": {},
+   "feedback": "screams",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "npc-crowds",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "civilian-kill-penalty",
+   "group": "world",
+   "what": "Killing civilians brings a small penalty.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "civilian-flee-gunfire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "traffic-cars",
+   "group": "world",
+   "what": "Civilian cars drive the roads.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "traffic",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "wildlife-hazard",
+   "group": "hazards",
+   "what": "Some animals in water or wilds attack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "ambient-wildlife",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "boss-mission-enemy",
+   "group": "bosses",
+   "what": "Mission bosses have extra health and fight on foot or from a vehicle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-health-bar",
+   "group": "ui-hud",
+   "what": "A large health bar for the boss is shown while the boss fight lasts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at the top or bottom of the screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "bosses",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ally-mission-partner",
+   "group": "allies",
+   "what": "In some jobs a partner moves with the hero and shoots enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "companions",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "radio-handler-tips",
+   "group": "dialogue",
+   "what": "A voice on the radio gives tips and mission lines.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice, subtitle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "The player picks a difficulty that changes enemy toughness or timing windows.",
+   "input": "menu choice",
+   "numbers": {
+    "levels": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "difficulty",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "save-slots",
+   "group": "save",
+   "what": "Progress is saved into one of several slots, loaded from the title screen.",
+   "input": "menu",
+   "numbers": {
+    "slots": "unknown"
+   },
+   "feedback": "save list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-slots",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loading-screen",
+   "group": "ui-menus",
+   "what": "A loading screen shows while the next area loads.",
+   "input": "",
+   "numbers": {},
+   "feedback": "loading screen, hints",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "loading-screen",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "world",
+   "what": "A non-interactive scene plays between play parts; it can usually be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "full scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cam-shake-on-impact",
+   "group": "camera",
+   "what": "Hits, explosions and heavy landings shake the view for a moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "screen shake",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-shake",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-flash",
+   "group": "audio-feedback",
+   "what": "A struck character flashes or tints for a moment and a hit sound plays.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-feedback",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-third-person-follow",
+  "cam-orbit-stick",
+  "cam-over-shoulder-aim-zoom",
+  "cam-vehicle-chase",
+  "cam-wall-avoid",
+  "walk",
+  "run",
+  "sprint",
+  "jump",
+  "swim-surface",
+  "grapple-pull-to-point",
+  "grapple-hang-on-surface",
+  "grapple-pull-person",
+  "grapple-ride-vehicle",
+  "parachute-open-any-height",
+  "parachute-steer-tilt",
+  "grapple-chute-slingshot",
+  "freefall-dive-control",
+  "fall-gravity",
+  "fall-damage-landing",
+  "health-points",
+  "health-regen-out-of-combat",
+  "health-bar-hud",
+  "shoot-aim",
+  "aim-assist-soft-lock",
+  "crosshair",
+  "weapon-switch",
+  "dual-wield-one-hand",
+  "ammo-reserve",
+  "ammo-clip-reload",
+  "ammo-counter-hud",
+  "weapon-pistol",
+  "weapon-smg",
+  "weapon-assault-rifle",
+  "weapon-shotgun",
+  "grenade-throw",
+  "remote-explosive-place",
+  "weapon-pickup-from-dead",
+  "melee-kick-close",
+  "explosive-barrel-tank",
+  "explosion-chain",
+  "destructible-target-marked",
+  "chaos-points",
+  "cash-for-destruction",
+  "chaos-threshold-unlock",
+  "heat-level-rise",
+  "heat-escalation-forces",
+  "heat-evade-line-of-sight",
+  "heat-meter-hud",
+  "restricted-area-zone",
+  "vehicle-enter-exit",
+  "hijack-moving-vehicle",
+  "hijack-qte",
+  "vehicle-drive-car",
+  "vehicle-motorbike",
+  "vehicle-boat-drive",
+  "vehicle-damage-explode",
+  "vehicle-arcade-handling",
+  "black-market-call",
+  "shop-buy-with-currency",
+  "cash-stash-pickup",
+  "part-crate-pickup",
+  "currency-counter",
+  "settlement-completion",
+  "completion-percent",
+  "mission-main-line",
+  "mission-faction-jobs",
+  "mission-fail-restart-checkpoint",
+  "mission-marker-map",
+  "map-screen",
+  "minimap-hud",
+  "day-night-cycle",
+  "weather-storms",
+  "open-island-seamless",
+  "enemy-patrol-route",
+  "enemy-spot-in-view-range",
+  "enemy-burst-fire",
+  "enemy-take-cover",
+  "enemy-call-backup",
+  "enemy-vehicle-chase-ram",
+  "civilian-flee-gunfire",
+  "civilian-kill-penalty",
+  "traffic-cars",
+  "radio-handler-tips",
+  "difficulty-select",
+  "autosave",
+  "save-slots",
+  "pause-menu",
+  "settings-menu",
+  "title-menu",
+  "loading-screen",
+  "achievements-list",
+  "cutscene-play",
+  "music-per-area",
+  "cam-shake-on-impact",
+  "hit-flash"
+ ],
+ "not_sure": [
+  "Hook range (about 100 m) is from memory.",
+  "Soldier sight range (about 40 m) and how fast heat decays are from memory.",
+  "Fast travel cost and rules are from memory.",
+  "Whether health regenerates fully or only to a part of the bar is not settled.",
+  "Difficulty options and what they change are from memory."
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "key": "pac_man",
+ "title": "One mirrored maze (28x31 tiles, 4 energizers, centre pen, side tunnels); levels reuse it, 20 more table rows",
+ "archetype": "maze",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MAZE WEST UPPER",
+   "rect": [
+    0,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "TUNNEL",
+   "rect": [
+    14,
+    0,
+    6,
+    2
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MAZE EAST UPPER",
+   "rect": [
+    20,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MAZE EAST LOWER",
+   "rect": [
+    20,
+    14,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "TUNNEL",
+   "rect": [
+    14,
+    14,
+    6,
+    2
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MAZE WEST LOWER",
+   "rect": [
+    0,
+    14,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "PEN CENTRE",
+   "rect": [
+    0,
+    -8,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    14,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    33,
+    14
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    20,
+    15
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    14,
+    15
+   ]
+  },
+  {
+   "from": "r0",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    1,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    6,
+    7
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    6,
+    7
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    26,
+    7
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    27,
+    7
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    26,
+    21
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    27,
+    21
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    6,
+    21
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    7,
+    21
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    8,
+    21
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r0",
+   "enemies": [
+    {
+     "kind": "chaser",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "ambusher",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "b0",
+   "enemies": [
+    {
+     "kind": "chaser",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "optional": [
+  [
+   "r0",
+   "b0"
+  ]
+ ],
+ "notes": [
+  "one maze mirrored left-right, no dead ends, one-tile corridors, tunnels at one row"
+ ]
+}

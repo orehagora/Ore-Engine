@@ -1,0 +1,1931 @@
+{
+ "key": "kerbal_space_program",
+ "world": "large map",
+ "camera": [
+  "third person orbit",
+  "first person",
+  "top-down"
+ ],
+ "unit": "goal stage",
+ "atoms": [
+  {
+   "id": "cam-orbit-target-craft",
+   "group": "camera",
+   "what": "The flight camera orbits round the active craft by mouse drag and zooms by wheel.",
+   "input": "drag and wheel",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-orbit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-zoom",
+   "group": "camera",
+   "what": "The player zooms the view in and out.",
+   "input": "wheel or buttons",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-zoom",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cam-mode-cycle",
+   "group": "camera",
+   "what": "A key cycles flight camera modes: free, chase, locked to craft, orbital.",
+   "input": "camera key",
+   "numbers": {
+    "modes": "4"
+   },
+   "feedback": "",
+   "needs": [
+    "cam-orbit-target-craft"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cam-cockpit-interior",
+   "group": "camera",
+   "what": "The view can switch to inside the crew cabin looking through the windows.",
+   "input": "view key",
+   "numbers": {},
+   "feedback": "cabin view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cockpit-view",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-map-view",
+   "group": "camera",
+   "what": "A map view draws the planets and craft as orbit lines from far out, with focus on any body or craft.",
+   "input": "map key",
+   "numbers": {},
+   "feedback": "orbit lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "map-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-build-orbit",
+   "group": "camera",
+   "what": "In the hangar the camera orbits round the craft being built and moves up and down it.",
+   "input": "drag, wheel, keys",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-attach-node",
+   "group": "building",
+   "what": "Parts snap onto set attach points (top, bottom, sides) of other parts.",
+   "input": "drag part to node",
+   "numbers": {},
+   "feedback": "node markers, snap click",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "snap-pieces",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-surface-attach",
+   "group": "building",
+   "what": "Some parts can stick anywhere on another part's surface.",
+   "input": "drag onto surface",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "part-attach-node"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "snap-pieces",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-symmetry-mirror",
+   "group": "building",
+   "what": "A symmetry setting places several copies of a part evenly around the craft's axis at once.",
+   "input": "symmetry key",
+   "numbers": {
+    "copies": "2, 3, 4, 6, 8"
+   },
+   "feedback": "ghost copies",
+   "needs": [
+    "part-attach-node"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "part-rotate-offset",
+   "group": "building",
+   "what": "A placed part can be turned and nudged from its snap position.",
+   "input": "rotate and offset tools",
+   "numbers": {},
+   "feedback": "gizmo handles",
+   "needs": [
+    "part-attach-node"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "part-picker-catalogue",
+   "group": "ui-menus",
+   "what": "A side panel lists parts by family to drag into the build.",
+   "input": "click part",
+   "numbers": {},
+   "feedback": "part list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-info-tooltip",
+   "group": "ui-hud",
+   "what": "Hovering a part shows its mass, cost, thrust and other stats.",
+   "input": "hover",
+   "numbers": {},
+   "feedback": "info box",
+   "needs": [
+    "part-picker-catalogue"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "part-delete-detach",
+   "group": "building",
+   "what": "A part can be pulled off the craft and dropped back in the bin.",
+   "input": "drag to bin",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "part-attach-node"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "craft-save-load",
+   "group": "save",
+   "what": "A built craft can be named, saved and loaded again in the hangar.",
+   "input": "save and load buttons",
+   "numbers": {},
+   "feedback": "craft list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "stage-list-order",
+   "group": "building",
+   "what": "Parts that fire (engines, separators, chutes) sit in a numbered stage list the player orders.",
+   "input": "drag in stage list",
+   "numbers": {},
+   "feedback": "stage stack",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stage-fire-next",
+   "group": "vehicles",
+   "what": "One key fires the next stage: lights its engines, splits its separators, opens its chutes.",
+   "input": "stage key",
+   "numbers": {},
+   "feedback": "stage icons light, bang",
+   "needs": [
+    "stage-list-order"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "craft-limit-by-facility",
+   "group": "building",
+   "what": "The hangar's part count and mass limits rise with its upgrade level.",
+   "input": "",
+   "numbers": {
+    "levels": "3"
+   },
+   "feedback": "warning when over",
+   "needs": [
+    "facility-upgrade"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "part-command-pod",
+   "group": "vehicles",
+   "what": "A crew cabin or probe core is needed to control a craft.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-fuel-tank",
+   "group": "vehicles",
+   "what": "Tanks hold fuel that engines draw from; drained tanks get lighter.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fuel bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-engine-thrust",
+   "group": "vehicles",
+   "what": "An engine pushes with thrust while it has fuel, at a strength set by the throttle.",
+   "input": "throttle",
+   "numbers": {
+    "thrust": "unknown"
+   },
+   "feedback": "flame, roar",
+   "needs": [
+    "part-fuel-tank"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "engine-isp-by-pressure",
+   "group": "vehicles",
+   "what": "An engine's efficiency is higher in vacuum than in thick air.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "part-engine-thrust"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "part-solid-booster",
+   "group": "vehicles",
+   "what": "Solid boosters burn at full thrust once lit and cannot be shut off.",
+   "input": "stage",
+   "numbers": {},
+   "feedback": "smoke trail",
+   "needs": [
+    "part-engine-thrust"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "part-decoupler",
+   "group": "vehicles",
+   "what": "A separator splits the craft into two when its stage fires.",
+   "input": "stage",
+   "numbers": {},
+   "feedback": "bang, parts drift apart",
+   "needs": [
+    "stage-fire-next"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-control-surface",
+   "group": "vehicles",
+   "what": "Fins and moving wing parts turn the craft in air.",
+   "input": "pitch, yaw, roll keys",
+   "numbers": {},
+   "feedback": "flaps move",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-wing-lift",
+   "group": "vehicles",
+   "what": "Wings give lift in air by speed and angle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "aero-drag"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-landing-leg",
+   "group": "vehicles",
+   "what": "Legs fold out to land on uneven ground.",
+   "input": "gear key",
+   "numbers": {},
+   "feedback": "legs extend",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-wheel-gear",
+   "group": "vehicles",
+   "what": "Wheels let planes and rovers roll on the ground.",
+   "input": "gear key, steer",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-parachute",
+   "group": "vehicles",
+   "what": "A chute opened in air slows the fall; it rips at too high speed.",
+   "input": "stage or click",
+   "numbers": {
+    "safe_speed": "unknown"
+   },
+   "feedback": "canopy opens",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-solar-panel",
+   "group": "vehicles",
+   "what": "Solar panels make electric charge in sunlight.",
+   "input": "extend",
+   "numbers": {},
+   "feedback": "panels unfold",
+   "needs": [
+    "electric-charge"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-battery",
+   "group": "vehicles",
+   "what": "Batteries store electric charge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "charge bar",
+   "needs": [
+    "electric-charge"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-antenna",
+   "group": "vehicles",
+   "what": "Antennas send science and keep a signal link.",
+   "input": "extend",
+   "numbers": {},
+   "feedback": "dish unfolds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-heat-shield",
+   "group": "vehicles",
+   "what": "A heat shield takes the heat of entry, wearing away.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glowing shield",
+   "needs": [
+    "reentry-heating"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-fairing",
+   "group": "vehicles",
+   "what": "A shell built round cargo cuts drag and splits away.",
+   "input": "stage",
+   "numbers": {},
+   "feedback": "shell petals fall",
+   "needs": [
+    "aero-drag"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-docking-port",
+   "group": "vehicles",
+   "what": "Docking ports let two craft join in space.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "docking-latch"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-strut",
+   "group": "building",
+   "what": "Struts tie two parts together to stiffen a wobbly craft.",
+   "input": "place between parts",
+   "numbers": {},
+   "feedback": "strut line",
+   "needs": [
+    "joint-strength-break"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-ladder",
+   "group": "vehicles",
+   "what": "Ladders let crew climb on the craft outside.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "eva-walk"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-drill-converter",
+   "group": "vehicles",
+   "what": "Drills mine ore from the ground and converters turn it into fuel.",
+   "input": "toggle",
+   "numbers": {},
+   "feedback": "drill spins",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "no",
+   "existing_id": "mining",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-robotic-hinge",
+   "group": "building",
+   "what": "Hinges, pistons and rotors move parts by player command.",
+   "input": "action key",
+   "numbers": {},
+   "feedback": "parts move",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mass-and-centre",
+   "group": "vehicles",
+   "what": "Every part has mass; the craft's centre of mass shifts as fuel drains.",
+   "input": "",
+   "numbers": {},
+   "feedback": "centre marker in hangar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rocket-equation-fuel",
+   "group": "vehicles",
+   "what": "Speed change available depends on engine efficiency and full versus empty mass.",
+   "input": "",
+   "numbers": {},
+   "feedback": "delta-v readout",
+   "needs": [
+    "part-engine-thrust",
+    "mass-and-centre"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gravity-body-pull",
+   "group": "world",
+   "what": "Each planet or moon pulls craft toward it with its own gravity.",
+   "input": "",
+   "numbers": {
+    "home_gravity": "9.807 m/s2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aero-drag",
+   "group": "world",
+   "what": "Air slows craft by speed and shape, thinning with height.",
+   "input": "",
+   "numbers": {
+    "air_top": "70 km"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "reentry-heating",
+   "group": "hazards",
+   "what": "Fast flight in air heats parts; too hot parts explode.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glow and flames, heat gauge",
+   "needs": [
+    "aero-drag"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "joint-strength-break",
+   "group": "vehicles",
+   "what": "Joints between parts have limited strength; too much force snaps the craft apart or makes it wobble.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bending, snapping",
+   "needs": [
+    "part-attach-node"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crash-speed-destroy",
+   "group": "hazards",
+   "what": "Parts hitting ground or each other above their crash speed explode.",
+   "input": "",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "explosion",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "splashdown-float",
+   "group": "world",
+   "what": "A craft landing in water floats if buoyant.",
+   "input": "",
+   "numbers": {},
+   "feedback": "splash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "control-pitch-yaw-roll",
+   "group": "vehicles",
+   "what": "Keys turn the craft in pitch, yaw and roll using fins, reaction wheels and thrusters.",
+   "input": "WASDQE",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "part-command-pod"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "throttle-continuous",
+   "group": "vehicles",
+   "what": "Throttle runs from zero to full with keys for cut-off and full.",
+   "input": "shift, ctrl, X, Z",
+   "numbers": {
+    "range": "0-100%"
+   },
+   "feedback": "throttle gauge",
+   "needs": [
+    "part-engine-thrust"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sas-hold-heading",
+   "group": "vehicles",
+   "what": "An automatic hold keeps the craft pointed where it is, or at prograde, retrograde, radial or target.",
+   "input": "toggle and mode buttons",
+   "numbers": {
+    "modes": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "control-pitch-yaw-roll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "rcs-translate",
+   "group": "vehicles",
+   "what": "Small thrusters push the craft in six directions without turning.",
+   "input": "toggle and IJKLHN keys",
+   "numbers": {},
+   "feedback": "thruster puffs",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "navball-instrument",
+   "group": "ui-hud",
+   "what": "A 3D attitude ball shows the craft's facing with markers for travel direction and targets.",
+   "input": "",
+   "numbers": {},
+   "feedback": "navball",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "flight-readouts",
+   "group": "ui-hud",
+   "what": "Height, speed and vertical speed are shown during flight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "numbers at top",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "resource-bars-hud",
+   "group": "ui-hud",
+   "what": "Bars show remaining fuel, electric charge and other stores.",
+   "input": "",
+   "numbers": {},
+   "feedback": "resource panel",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stage-stack-hud",
+   "group": "ui-hud",
+   "what": "The stage list shows in flight with each stage's parts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stage icons",
+   "needs": [
+    "stage-list-order"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "part-action-menu",
+   "group": "interaction",
+   "what": "Right-clicking a part opens its own actions (extend, toggle, run, transfer).",
+   "input": "right click",
+   "numbers": {},
+   "feedback": "small menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "interact-use",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "action-group-keys",
+   "group": "vehicles",
+   "what": "Parts can be assigned to number keys that toggle them together.",
+   "input": "number keys",
+   "numbers": {
+    "groups": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "part-action-menu"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "orbit-patched-conic",
+   "group": "world",
+   "what": "A craft feels only one body's pull at a time, switching when it crosses that body's sphere of influence.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sphere change notice",
+   "needs": [
+    "gravity-body-pull"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "orbit-path-predict",
+   "group": "ui-hud",
+   "what": "The map shows the craft's predicted path with highest and lowest points and encounters.",
+   "input": "",
+   "numbers": {},
+   "feedback": "apoapsis and periapsis markers",
+   "needs": [
+    "cam-map-view"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "maneuver-node-plan",
+   "group": "ui-hud",
+   "what": "A burn is placed on the path and dragged by handles; the resulting path and burn time are shown.",
+   "input": "click path, drag handles",
+   "numbers": {},
+   "feedback": "node with handles, new path",
+   "needs": [
+    "orbit-path-predict"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "maneuver-burn-marker",
+   "group": "ui-hud",
+   "what": "The navball shows where to point for a planned burn and a countdown to it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blue marker, countdown",
+   "needs": [
+    "maneuver-node-plan"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "time-warp-rails",
+   "group": "time",
+   "what": "Time can be sped up; orbits move by formula while no force is applied.",
+   "input": "warp keys",
+   "numbers": {
+    "max": "about 100000x"
+   },
+   "feedback": "warp arrows",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "time-speed",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "time-warp-physics",
+   "group": "time",
+   "what": "A few low warp steps keep full physics running.",
+   "input": "warp keys with modifier",
+   "numbers": {
+    "max": "about 4x"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "time-speed",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "warp-blocked-thrust-air",
+   "group": "time",
+   "what": "Rail warp is blocked in air or while thrusting.",
+   "input": "",
+   "numbers": {},
+   "feedback": "warning text",
+   "needs": [
+    "time-warp-rails"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "planet-on-rails",
+   "group": "world",
+   "what": "Planets and moons follow fixed orbits and spin, giving day and night.",
+   "input": "",
+   "numbers": {
+    "planets": "7",
+    "moons": "9",
+    "home_day": "6 h"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "target-select-rendezvous",
+   "group": "interaction",
+   "what": "A body or craft can be set as the target to show closest approach and relative speed.",
+   "input": "set target",
+   "numbers": {},
+   "feedback": "target markers",
+   "needs": [
+    "cam-map-view"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "docking-latch",
+   "group": "vehicles",
+   "what": "Two docking ports that meet aligned and slow enough latch and join the craft into one.",
+   "input": "",
+   "numbers": {
+    "max_speed": "unknown"
+   },
+   "feedback": "latch clunk",
+   "needs": [
+    "part-docking-port",
+    "rcs-translate"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "docking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vessel-switch",
+   "group": "interaction",
+   "what": "The player can switch control between nearby craft.",
+   "input": "switch keys",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "electric-charge",
+   "group": "vehicles",
+   "what": "Probe cores, lights and wheels drain charge; with none a probe cannot be controlled.",
+   "input": "",
+   "numbers": {},
+   "feedback": "charge bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "signal-link-control",
+   "group": "vehicles",
+   "what": "Unmanned probes need a signal link to be commanded.",
+   "input": "",
+   "numbers": {},
+   "feedback": "signal icon",
+   "needs": [
+    "part-antenna"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "crew-seat",
+   "group": "allies",
+   "what": "Crew sit in cabins; each cabin has a set number of seats.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crew portraits",
+   "needs": [
+    "part-command-pod"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crew-portrait-reactions",
+   "group": "ui-hud",
+   "what": "Crew faces in portraits panic when falling and cheer on success.",
+   "input": "",
+   "numbers": {},
+   "feedback": "animated faces",
+   "needs": [
+    "crew-seat"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "eva-exit-craft",
+   "group": "movement",
+   "what": "A crew member can leave the cabin to move about outside.",
+   "input": "EVA button",
+   "numbers": {},
+   "feedback": "hatch opens",
+   "needs": [
+    "crew-seat"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "eva-walk",
+   "group": "movement",
+   "what": "Outside on ground a crew member walks slowly and jumps.",
+   "input": "walk keys",
+   "numbers": {},
+   "feedback": "walk animation",
+   "needs": [
+    "eva-exit-craft"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "eva-jetpack",
+   "group": "movement",
+   "what": "A crew member in space flies with a small jetpack with limited fuel.",
+   "input": "thrust keys",
+   "numbers": {
+    "fuel": "unknown"
+   },
+   "feedback": "puffs",
+   "needs": [
+    "eva-exit-craft"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "jetpack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "eva-climb-ladder",
+   "group": "movement",
+   "what": "A crew member can grab and climb ladders on the craft.",
+   "input": "grab and up/down",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [
+    "part-ladder"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "eva-plant-flag",
+   "group": "interaction",
+   "what": "A crew member can plant a flag on a surface.",
+   "input": "flag action",
+   "numbers": {},
+   "feedback": "flag stands",
+   "needs": [
+    "eva-walk"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "eva-surface-sample",
+   "group": "interaction",
+   "what": "A crew member can take a surface sample for science.",
+   "input": "sample action",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "eva-walk"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "eva-repair-part",
+   "group": "interaction",
+   "what": "Engineers can repair broken parts on a spacewalk.",
+   "input": "repair action",
+   "numbers": {},
+   "feedback": "part fixed",
+   "needs": [
+    "eva-exit-craft"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crew-death-impact",
+   "group": "health",
+   "what": "Crew die from a hard impact or when their cabin is destroyed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crew portrait lost",
+   "needs": [
+    "crew-seat"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "permadeath",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crew-jobs-stars",
+   "group": "progression",
+   "what": "Crew have one of three jobs and gain stars from 0 to 5 from new milestones.",
+   "input": "",
+   "numbers": {
+    "jobs": "3",
+    "stars": "5"
+   },
+   "feedback": "star icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crew-hire-roster",
+   "group": "economy",
+   "what": "New crew are hired from a list with names and two personality ratings.",
+   "input": "hire button",
+   "numbers": {},
+   "feedback": "roster screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "crew-gforce-blackout",
+   "group": "hazards",
+   "what": "Very high acceleration makes the crew black out in the cabin view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "screen darkens",
+   "needs": [
+    "crew-seat"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "mode-sandbox",
+   "group": "match-rules",
+   "what": "A mode where all parts are free and unlocked.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "game-only-mode",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-science",
+   "group": "match-rules",
+   "what": "A mode where parts unlock with science points but cost nothing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "science-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-career",
+   "group": "match-rules",
+   "what": "A mode with money, reputation and contracts as well as science.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "science-points",
+    "funds-currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "science-experiment-run",
+   "group": "interaction",
+   "what": "Instruments and crew reports collect data whose worth depends on place and situation (landed, low flying, high space).",
+   "input": "run experiment",
+   "numbers": {},
+   "feedback": "result window",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "science-transmit-recover",
+   "group": "economy",
+   "what": "Data can be sent home by antenna for less, or brought home for full value.",
+   "input": "transmit or recover",
+   "numbers": {},
+   "feedback": "science gained",
+   "needs": [
+    "science-experiment-run"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "science-points",
+   "group": "economy",
+   "what": "Science points are earned from experiments and spent on the tech tree.",
+   "input": "",
+   "numbers": {
+    "early_node": "about 45 points"
+   },
+   "feedback": "science counter",
+   "needs": [
+    "science-experiment-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tech-tree-unlock",
+   "group": "progression",
+   "what": "Spending science unlocks tree nodes, each giving new parts.",
+   "input": "buy node",
+   "numbers": {},
+   "feedback": "tree screen",
+   "needs": [
+    "science-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "tech-tree",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "funds-currency",
+   "group": "economy",
+   "what": "Parts and launches cost money; contracts pay it.",
+   "input": "",
+   "numbers": {
+    "start": "unknown"
+   },
+   "feedback": "funds number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "reputation-score",
+   "group": "economy",
+   "what": "A reputation value rises with success and falls with dead crew and missed deadlines.",
+   "input": "",
+   "numbers": {},
+   "feedback": "reputation gauge",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "reputation-karma",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "contract-offer-list",
+   "group": "quests",
+   "what": "Mission control offers contracts to accept: reach a height, orbit, land, rescue, test a part.",
+   "input": "accept contract",
+   "numbers": {},
+   "feedback": "contract list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "contract-deadline",
+   "group": "quests",
+   "what": "Contracts have time limits; missing one costs money and reputation.",
+   "input": "",
+   "numbers": {},
+   "feedback": "deadline text",
+   "needs": [
+    "contract-offer-list"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "time-limit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "contract-part-test",
+   "group": "quests",
+   "what": "A contract asks to fire or use a set part in a set situation.",
+   "input": "use part",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "contract-offer-list"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rescue-stranded-crew",
+   "group": "quests",
+   "what": "A stranded crew waits in orbit or on a surface until fetched.",
+   "input": "dock or EVA transfer",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "contract-offer-list"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "escort-rescue",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "facility-upgrade",
+   "group": "progression",
+   "what": "Each building upgrades in levels for money, raising limits and unlocking features.",
+   "input": "upgrade button",
+   "numbers": {
+    "buildings": "about 8",
+    "levels": "3"
+   },
+   "feedback": "building changes",
+   "needs": [
+    "funds-currency"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "upgrades",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "space-centre-hub",
+   "group": "world",
+   "what": "A small site of buildings is the hub; each building opens a screen.",
+   "input": "click building",
+   "numbers": {
+    "buildings": "about 8"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "hub-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "launch-pad-runway",
+   "group": "world",
+   "what": "Craft launch from a pad or a runway.",
+   "input": "launch button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "space-centre-hub"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "recovery-refund",
+   "group": "economy",
+   "what": "A craft landed near home can be recovered for a share of its part cost.",
+   "input": "recover button",
+   "numbers": {
+    "share": "unknown"
+   },
+   "feedback": "recovery report",
+   "needs": [
+    "funds-currency"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "tracking-station-screen",
+   "group": "ui-menus",
+   "what": "A screen lists all craft in flight to switch to or end.",
+   "input": "building",
+   "numbers": {},
+   "feedback": "craft list",
+   "needs": [
+    "space-centre-hub"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "asteroid-wander",
+   "group": "world",
+   "what": "Rocks appear on orbits round the star and can be grabbed by a claw part.",
+   "input": "",
+   "numbers": {
+    "sizes": "small to huge"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "claw-grab",
+   "group": "vehicles",
+   "what": "A claw part grabs any object it touches and joins it to the craft.",
+   "input": "arm claw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "quicksave-load",
+   "group": "save",
+   "what": "The game can be saved and loaded at any moment.",
+   "input": "F5 and F9",
+   "numbers": {},
+   "feedback": "message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "revert-flight",
+   "group": "save",
+   "what": "A flight can be reverted to launch or to the hangar.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "instant-retry",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cheat-menu",
+   "group": "meta",
+   "what": "A debug menu offers cheats such as infinite fuel.",
+   "input": "key combo",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cheat-codes",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "tutorial-scenarios",
+   "group": "ui-menus",
+   "what": "Tutorials and set scenarios teach building and flying.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "tutorial-prompts",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loading-screen",
+   "group": "ui-menus",
+   "what": "A loading screen shows while the next area loads.",
+   "input": "",
+   "numbers": {},
+   "feedback": "loading screen, hints",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "loading-screen",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "memory",
+   "sure": "low"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-orbit-target-craft",
+  "cam-zoom",
+  "cam-mode-cycle",
+  "cam-cockpit-interior",
+  "cam-build-orbit",
+  "part-attach-node",
+  "part-surface-attach",
+  "part-picker-catalogue",
+  "part-info-tooltip",
+  "part-delete-detach",
+  "craft-save-load",
+  "stage-list-order",
+  "stage-fire-next",
+  "part-command-pod",
+  "part-fuel-tank",
+  "part-engine-thrust",
+  "part-solid-booster",
+  "part-control-surface",
+  "part-parachute",
+  "mass-and-centre",
+  "rocket-equation-fuel",
+  "gravity-body-pull",
+  "aero-drag",
+  "joint-strength-break",
+  "crash-speed-destroy",
+  "control-pitch-yaw-roll",
+  "throttle-continuous",
+  "sas-hold-heading",
+  "navball-instrument",
+  "flight-readouts",
+  "resource-bars-hud",
+  "stage-stack-hud",
+  "part-action-menu",
+  "crew-seat",
+  "crew-portrait-reactions",
+  "crew-death-impact",
+  "mode-sandbox",
+  "mode-science",
+  "mode-career",
+  "science-experiment-run",
+  "science-points",
+  "tech-tree-unlock",
+  "funds-currency",
+  "contract-offer-list",
+  "space-centre-hub",
+  "launch-pad-runway",
+  "quicksave-load",
+  "revert-flight",
+  "cheat-menu",
+  "tutorial-scenarios",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "loading-screen",
+  "music-per-area",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "Mirror symmetry counts (2, 3, 4, 6, 8) are from memory.",
+  "Time warp steps (up to 100000x on rails, 4x physics) are from memory.",
+  "Career starting funds (50000 or 25000) are not confirmed.",
+  "Facility upgrade level count (3 or 4) is not settled.",
+  "The exact rule for when crewed craft need a signal link is from memory.",
+  "Share of transmitted versus recovered science is not known."
+ ]
+}

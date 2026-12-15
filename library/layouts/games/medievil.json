@@ -1,0 +1,279 @@
+{
+ "key": "medievil",
+ "title": "level 1 of about 20 (graveyard opening)",
+ "archetype": "branching_level",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OPENING GRAVEYARD",
+   "rect": [
+    0,
+    0,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "SWORD TEACH PATH",
+   "rect": [
+    24,
+    0,
+    20,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE CRYPT",
+   "rect": [
+    44,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "BARRIER GATE",
+   "rect": [
+    54,
+    0,
+    8,
+    16
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "CROWD ARENA",
+   "rect": [
+    42,
+    16,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "BRANCH PATH",
+   "rect": [
+    22,
+    16,
+    20,
+    6
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "OBJECTIVE ROOM",
+   "rect": [
+    10,
+    16,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "area",
+   "label": "EXIT GATE",
+   "rect": [
+    -2,
+    16,
+    12,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    44,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    54,
+    1
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    61,
+    16
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    42,
+    17
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    22,
+    17
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    10,
+    17
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    45,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "key",
+   "at": [
+    46,
+    2
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    43,
+    17
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    23,
+    17
+   ],
+   "count": 1
+  },
+  {
+   "kind": "switch",
+   "at": [
+    11,
+    17
+   ],
+   "id": "A",
+   "label": "SWITCH A"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -1,
+    17
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 8
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "linear with branches, 3-10 min",
+  "ranged weapons arrive early-mid, boss every 4-5 levels"
+ ],
+ "mechanics": []
+}

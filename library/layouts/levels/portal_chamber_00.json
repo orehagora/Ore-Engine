@@ -1,0 +1,339 @@
+{
+  "section": "testchmb_a_00",
+  "source_map": "testchmb_a_00",
+  "title": "Test Chamber 00",
+  "level": {
+    "start": [
+      -2,
+      0,
+      7.2
+    ],
+    "goal": [
+      2,
+      0,
+      -11.7
+    ],
+    "goal_reach": 0.72,
+    "items": [
+      {
+        "glb": "res://assets/level/portal_chamber_00/chamber.glb",
+        "p": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "glb": "res://assets/props/hospital_bed/hospital_bed.glb",
+        "p": [
+          -3.63,
+          0,
+          7.45
+        ]
+      },
+      {
+        "glb": "res://assets/props/bedside_table/bedside_table.glb",
+        "p": [
+          -3.87,
+          0,
+          5.5
+        ],
+        "c": {
+          "wood": "#83989a",
+          "metal": "#c4ced1"
+        }
+      },
+      {
+        "glb": "res://assets/props/wall_clock/wall_clock.glb",
+        "p": [
+          -2,
+          2.83,
+          3.1
+        ],
+        "scale": 0.65,
+        "ghost": 1
+      },
+      {
+        "glb": "res://assets/props/portal2/test_lift/cabin.glb",
+        "p": [
+          2,
+          0,
+          -11.7
+        ],
+        "ghost": 1
+      },
+      {
+        "id": "dispenser-iris",
+        "glb": "res://assets/level/portal_chamber_00/dispenser_iris.glb",
+        "p": [
+          -2,
+          2.96,
+          -2
+        ]
+      },
+      {
+        "id": "vault-shutter",
+        "glb": "res://assets/level/portal_chamber_00/vault_shutter.glb",
+        "p": [
+          -2,
+          1.3,
+          3.27
+        ],
+        "ghost": 1
+      },
+      {
+        "glb": "res://assets/level/portal_chamber_00/receiver.glb",
+        "p": [
+          -2,
+          1.28,
+          3.04
+        ],
+        "ghost": 1,
+        "relay_surface": "orange",
+        "relay_normal": [
+          0,
+          0,
+          1
+        ],
+        "s": [
+          2.8,
+          2.7,
+          0.17
+        ]
+      },
+      {
+        "glb": "res://assets/level/portal_chamber_00/receiver.glb",
+        "p": [
+          3,
+          1.28,
+          9.85
+        ],
+        "ghost": 1,
+        "relay_surface": "blue",
+        "relay_normal": [
+          0,
+          0,
+          -1
+        ],
+        "s": [
+          2.8,
+          2.7,
+          0.17
+        ]
+      }
+    ],
+    "sky": "#545d63",
+    "ambient": "#d2d7da",
+    "sun": [
+      -35,
+      55
+    ],
+    "relay": {
+      "name": "Test Chamber 00",
+      "hint": "Carry the weighted cube onto the red button.",
+      "projector": false,
+      "projector_channels": 0,
+      "appearance": {
+        "palette": {
+          "channel_a": "#147bff",
+          "channel_b": "#ff5903",
+          "scrub_field": "#62baee"
+        }
+      },
+      "anchors": [
+        "blue",
+        "orange"
+      ],
+      "required_crossings": 1,
+      "intro_flag": "vault_ready",
+      "kill_y": -5,
+      "latch_door": false,
+      "cube": {
+        "p": [
+          -2,
+          3.52,
+          -2
+        ],
+        "model": "res://assets/props/portal2/blue_core_cube/blue_core_cube.glb",
+        "model_scale": 0.72
+      },
+      "plate": {
+        "p": [
+          2,
+          0.035,
+          -6
+        ],
+        "model": "res://assets/props/portal2/deck_switch_blue/deck_switch_blue.glb",
+        "model_scale": 1.0
+      },
+      "door": {
+        "p": [
+          2,
+          1.24,
+          -9
+        ],
+        "s": [
+          2.4,
+          2.48,
+          0.24
+        ],
+        "model": "res://assets/props/portal2/test_lift/gate.glb",
+        "model_scale": 1.033,
+        "leaf_travel": 1.18
+      },
+      "zones": [
+        {
+          "mode": "scrub",
+          "exit_field": true,
+          "p": [
+            2,
+            1.4,
+            -10.15
+          ],
+          "s": [
+            2.4,
+            2.8,
+            0.9
+          ]
+        }
+      ],
+      "require_exit_field": true,
+      "guide": [
+        {
+          "wait": 60.25
+        },
+        {
+          "walk": [
+            -2,
+            0,
+            4.25
+          ]
+        },
+        {
+          "walk_through": true,
+          "axis": [
+            0,
+            0,
+            -1
+          ]
+        },
+        {
+          "crossings": 1
+        },
+        {
+          "walk": [
+            2.8,
+            0,
+            1.6
+          ]
+        },
+        {
+          "walk": [
+            2.8,
+            0,
+            -1.1
+          ]
+        },
+        {
+          "walk": [
+            -1.03,
+            0,
+            -1.1
+          ]
+        },
+        {
+          "use": true,
+          "aim": [
+            -2,
+            0.56,
+            -2
+          ]
+        },
+        {
+          "walk": [
+            1.96,
+            0,
+            -4.55
+          ]
+        },
+        {
+          "use": true,
+          "aim": [
+            2,
+            0.35,
+            -6
+          ]
+        },
+        {
+          "wait": 0.7
+        },
+        {
+          "walk": [
+            3.5,
+            0,
+            -4.6
+          ]
+        },
+        {
+          "walk": [
+            3.45,
+            0,
+            -7.65
+          ]
+        },
+        {
+          "walk": [
+            2,
+            0,
+            -8.45
+          ]
+        },
+        {
+          "walk": [
+            2,
+            0,
+            -11.7
+          ]
+        }
+      ]
+    },
+    "triggers": [
+      {
+        "id": "vault-release",
+        "when": {
+          "timer": 60
+        },
+        "do": [
+          {
+            "hide": "vault-shutter"
+          },
+          {
+            "set": "vault_ready"
+          }
+        ],
+        "bot": false
+      },
+      {
+        "id": "dispense-cube",
+        "when": {
+          "enter": [
+            2.85,
+            0,
+            -0.6
+          ],
+          "size": [
+            3.65,
+            3.5,
+            2.9
+          ]
+        },
+        "do": [
+          {
+            "hide": "dispenser-iris"
+          }
+        ],
+        "bot": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,516 @@
+{
+ "file": "engine/core/world.cpp",
+ "lines": 381,
+ "summary": "A level (or the streamer's room, or an endless-world chunk) from a record's items: box items and glb items, sidecar part colours, colliders (solid, solid_boxes, slope), ghost, sky/ambient/sun/fog, effect models, the model caches, and Godot RNG/hash parity.",
+ "atoms": [
+  {
+   "id": "level-box-item",
+   "what": "An items[] entry without glb is a box: centre p, size s, colour c (hex, required) drawn with the shared grey noise texture in one merged mesh; glow makes its vertex alpha 0 (unlit glow); it is a solid unless ghost.",
+   "record_keys": [
+    "items[].p",
+    "items[].s",
+    "items[].c",
+    "items[].glow",
+    "items[].ghost"
+   ],
+   "data_files": [],
+   "functions": [
+    "world_build",
+    "box_add",
+    "vertex_colour"
+   ],
+   "hooks": {
+    "build": "game.cpp:171 Game::prepare -> world_build(l.rec); also worldgen.cpp:314 (each endless-world chunk's models), game/main.cpp:335 edit_level, room/main.cpp:47/133 (the streamer's room), room/judge.cpp:231/259, sim.cpp:660/690",
+    "draw": "game.cpp:1533 Game::draw -> world_draw"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "World::boxes",
+    "World::solids"
+   ],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": [
+    "c and s have no default (a box without them throws)"
+   ]
+  },
+  {
+   "id": "level-model-item",
+   "what": "An items[] entry with glb places that model at p turned by yaw degrees about y and scaled uniformly by scale, its parts coloured by c; kept as a Placed (model, matrix, glb, scale, c) in record order.",
+   "record_keys": [
+    "items[].glb",
+    "items[].p",
+    "items[].yaw",
+    "items[].scale",
+    "items[].c"
+   ],
+   "data_files": [
+    "<model>.glb",
+    "<model>.json sidecar"
+   ],
+   "functions": [
+    "world_build",
+    "load_glb"
+   ],
+   "hooks": {
+    "build": "game.cpp:171 Game::prepare -> world_build(l.rec); also worldgen.cpp:314 (each endless-world chunk's models), game/main.cpp:335 edit_level, room/main.cpp:47/133 (the streamer's room), room/judge.cpp:231/259, sim.cpp:660/690",
+    "draw": "world_draw -> model_draw"
+   },
+   "modes": {
+    "fixed_level": "yes",
+    "endless_world": "untested",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "untested",
+    "top_down": "untested",
+    "tactical_match": "untested",
+    "screen_mode": "untested"
+   },
+   "reaches_into": [
+    "World::items"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/game/kit_checks.cpp: 'kit: set A and B pieces load with their own pictures'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "model-part-tint",
+   "what": "Each mesh node gets its colour from the item's c[node name], else the sidecar parts[node name], else #bcbcbc, on its own texture or the grey noise one, gain 2; nodes named glow* are unlit.",
+   "record_keys": [
+    "items[].c.<node>"
+   ],
+   "data_files": [
+    "<model>.json (parts)"
+   ],
+   "functions": [
+    "load_glb"
+   ],
+   "hooks": {
+    "build": "world_build and every load_glb caller (actors, creatures, effects, combat drops)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": [
+    "'#bcbcbc' default",
+    "gain 2",
+    "'glow' name prefix"
+   ]
+  },
+  {
+   "id": "model-solid-box",
+   "what": "A model item whose sidecar has solid [x,y,z] gets one collision box of that size times scale, standing on p (centre raised half its height), turned by yaw; not when the item is ghost.",
+   "record_keys": [
+    "items[].ghost",
+    "items[].scale",
+    "items[].yaw"
+   ],
+   "data_files": [
+    "<model>.json (solid)"
+   ],
+   "functions": [
+    "world_build",
+    "sidecar"
+   ],
+   "hooks": {
+    "build": "game.cpp:171 Game::prepare -> world_build(l.rec); also worldgen.cpp:314 (each endless-world chunk's models), game/main.cpp:335 edit_level, room/main.cpp:47/133 (the streamer's room), room/judge.cpp:231/259, sim.cpp:660/690",
+    "after_move": "game.cpp:1143 move_and_slide reads World::solids"
+   },
+   "modes": {
+    "fixed_level": "yes",
+    "endless_world": "untested",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "untested",
+    "top_down": "untested",
+    "tactical_match": "untested",
+    "screen_mode": "untested"
+   },
+   "reaches_into": [
+    "World::solids"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/game/kit_checks.cpp: 'kit: oa_cliff_straight_8 stops a walk at its face'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "model-solid-boxes",
+   "what": "A model's sidecar solid_boxes[] (at = centre and size, both in model space) add one box each, scaled, rotated by yaw about p: a corridor's walls, floor and roof; not when ghost.",
+   "record_keys": [
+    "items[].ghost"
+   ],
+   "data_files": [
+    "<model>.json (solid_boxes[].at, solid_boxes[].size)"
+   ],
+   "functions": [
+    "world_build"
+   ],
+   "hooks": {
+    "build": "game.cpp:171 Game::prepare -> world_build(l.rec); also worldgen.cpp:314 (each endless-world chunk's models), game/main.cpp:335 edit_level, room/main.cpp:47/133 (the streamer's room), room/judge.cpp:231/259, sim.cpp:660/690",
+    "after_move": "move_and_slide"
+   },
+   "modes": {
+    "fixed_level": "yes",
+    "endless_world": "untested",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "untested",
+    "top_down": "untested",
+    "tactical_match": "untested",
+    "screen_mode": "untested"
+   },
+   "reaches_into": [
+    "World::solids"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/game/kit_checks.cpp: 'kit: a corridor's four solid_boxes: walked through it, its wall stops a walk sideways'",
+    "engine/game/kit_checks.cpp: 'kit: b_hangar_walkin's doorway walked into'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "model-slope-ramp",
+   "what": "A model's sidecar slope {width, run, top (or rise)} times scale makes a ramp at p turned by yaw rising from its +z end to its -z end; slope_floor gives its surface height over (x, z) for the mover and the path grids.",
+   "record_keys": [
+    "items[].ghost"
+   ],
+   "data_files": [
+    "<model>.json (slope.width, slope.run, slope.top, slope.rise)"
+   ],
+   "functions": [
+    "world_build",
+    "slope_floor"
+   ],
+   "hooks": {
+    "build": "game.cpp:171 Game::prepare -> world_build(l.rec); also worldgen.cpp:314 (each endless-world chunk's models), game/main.cpp:335 edit_level, room/main.cpp:47/133 (the streamer's room), room/judge.cpp:231/259, sim.cpp:660/690",
+    "after_move": "game.cpp:1176/1210 move_and_slide",
+    "bot": "traverse.cpp:173/210/285 (ramp counted as floor in the traverse grids)"
+   },
+   "modes": {
+    "fixed_level": "yes",
+    "endless_world": "untested",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "untested",
+    "top_down": "untested",
+    "tactical_match": "untested",
+    "screen_mode": "untested"
+   },
+   "reaches_into": [
+    "World::slopes"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/game/kit_checks.cpp: 'kit: a ramp's slope walked up to ... its high end stops a walk from behind'",
+    "engine/game/kit_checks.cpp: 'kit: oa_bridge_ramp walked up onto oa_bridge_deck'",
+    "engine/tests/ore_tests.cpp:1870 slope_floor values"
+   ],
+   "hard_coded": [
+    "width 2, run 2, top 1 defaults"
+   ]
+  },
+  {
+   "id": "item-ghost",
+   "what": "ghost (truthy) on an item drops every collider it would make (box, solid, solid_boxes, slope) but still draws it.",
+   "record_keys": [
+    "items[].ghost"
+   ],
+   "data_files": [],
+   "functions": [
+    "world_build"
+   ],
+   "hooks": {
+    "build": "game.cpp:171 Game::prepare -> world_build(l.rec); also worldgen.cpp:314 (each endless-world chunk's models), game/main.cpp:335 edit_level, room/main.cpp:47/133 (the streamer's room), room/judge.cpp:231/259, sim.cpp:660/690"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "World::solids",
+    "World::slopes"
+   ],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": []
+  },
+  {
+   "id": "level-sky-ambient-sun",
+   "what": "sky (hex), ambient (hex, linear x0.7) and sun [pitch, yaw] degrees (Godot YXZ, shining down -z) set the level's View.",
+   "record_keys": [
+    "sky",
+    "ambient",
+    "sun"
+   ],
+   "data_files": [],
+   "functions": [
+    "world_build"
+   ],
+   "hooks": {
+    "build": "game.cpp:171 Game::prepare -> world_build(l.rec); also worldgen.cpp:314 (each endless-world chunk's models), game/main.cpp:335 edit_level, room/main.cpp:47/133 (the streamer's room), room/judge.cpp:231/259, sim.cpp:660/690",
+    "draw": "World::env used by the caller's camera/draw"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "World::env"
+   ],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": [
+    "sky '#1b1526'",
+    "ambient '#8a86a8' x0.7",
+    "sun [-45, 30]"
+   ]
+  },
+  {
+   "id": "level-fog",
+   "what": "fog (density, default 1 when only fog_range is given) and fog_range [near, far] set the View's fog; without either the View's own default stays.",
+   "record_keys": [
+    "fog",
+    "fog_range"
+   ],
+   "data_files": [],
+   "functions": [
+    "world_build"
+   ],
+   "hooks": {
+    "build": "game.cpp:171 Game::prepare -> world_build(l.rec); also worldgen.cpp:314 (each endless-world chunk's models), game/main.cpp:335 edit_level, room/main.cpp:47/133 (the streamer's room), room/judge.cpp:231/259, sim.cpp:660/690"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "World::env.fog"
+   ],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": []
+  },
+  {
+   "id": "effect-model-play",
+   "what": "Every assets/effects/<name>/<name>.glb is preloaded with its sidecar fx {life, scale [from,to], rise}; fx_spawn adds one at a point (false when no model), fx_step ages and removes it, fx_draw grows it from->to and lifts it by rise over its life.",
+   "record_keys": [],
+   "data_files": [
+    "assets/effects/<name>/<name>.glb",
+    "assets/effects/<name>/<name>.json (fx.life, fx.scale, fx.rise)"
+   ],
+   "functions": [
+    "fx_preload",
+    "fx_spawn",
+    "fx_step",
+    "fx_draw"
+   ],
+   "hooks": {
+    "build": "game.cpp:172 Game::prepare -> fx_preload",
+    "step": "game.cpp:905 fx_step",
+    "draw": "world_draw",
+    "events": "physics.cpp:429 breakable effect (else arena mobs._puff)"
+   },
+   "modes": {
+    "fixed_level": "yes",
+    "endless_world": "untested",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "untested",
+    "top_down": "untested",
+    "tactical_match": "untested",
+    "screen_mode": "untested"
+   },
+   "reaches_into": [
+    "World::fx"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/game/kit_checks.cpp: 'kit: fx_puff spawned, still playing after 0.1 s, gone after 1.1 s; an unknown effect spawns nothing'"
+   ],
+   "hard_coded": [
+    "life 0.35",
+    "scale [1,1]",
+    "rise 0",
+    "'res://assets/effects'"
+   ]
+  },
+  {
+   "id": "model-cache-shared",
+   "what": "Models (model_cached by path, load_glb by path+tints) and sidecars are cached under one recursive mutex; files are read outside the lock and the first copy in wins, so a prompt building off the render thread never stalls drawing.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "model_cached",
+    "load_glb",
+    "sidecar",
+    "texture_file"
+   ],
+   "hooks": {
+    "build": "every model user"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": [
+    "texture_file cache has no lock"
+   ]
+  },
+  {
+   "id": "godot-rng-parity",
+   "what": "GodotRng (PCG32 with Godot's seeding, randf/randd/range) and godot_hash / godot_hash_cell reproduce Godot's RNG and Array hash so seeded content (worlds, noise texture) matches the GDScript original.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "GodotRng",
+    "godot_hash",
+    "godot_hash_cell"
+   ],
+   "hooks": {
+    "build": "worldgen, sandbox, world_material and other seeded builders"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": [
+    "world_material seed 3"
+   ]
+  },
+  {
+   "id": "world-noise-material",
+   "what": "The shared 16x16 grey noise texture (seed 3, 8-px grid lines) used by box items and untextured model parts.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "world_material"
+   ],
+   "hooks": {
+    "draw": "world_draw, load_glb"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": [
+    "16x16",
+    "0.735 grey +-0.06",
+    "seed 3"
+   ]
+  }
+ ],
+ "overlaps": [
+  {
+   "with": "engine/game/game.cpp, engine/game/map.cpp, engine/game/sim.cpp",
+   "what": "The sidecar 'solid' of a placed item is re-read outside world_build: game.cpp:861 and :1488, map.cpp:216 (repeats the 'solid and not ghost' test for the map grid), sim.cpp:1025; a change to how colliders come from a sidecar must be made in each."
+  },
+  {
+   "with": "engine/game/pieces.cpp",
+   "what": "Items with 'kind' are pieces: Pieces::setup finds their Placed by glb + position (relying on world_build's item order) and pushes its own solid from the piece def's 'solid', while world_build may already have pushed the model sidecar's solid for the same item: two colliders for one item when both exist."
+  },
+  {
+   "with": "engine/game/build.cpp, extras_k.cpp, factory.cpp, snap.cpp, standin.cpp, tactical.cpp, pieces.cpp",
+   "what": "World::solids is one shared vector that many mechanics push into (and snap.cpp parks at y -1000) after world_build; indices into it are held by mechanics, so order of setup matters."
+  },
+  {
+   "with": "engine/core/actor.cpp",
+   "what": "actor.cpp:52 has its own static sidecar() reader (no lock) beside world.cpp's locked sidecar()."
+  },
+  {
+   "with": "engine/core/log.cpp / engine/core/library.cpp",
+   "what": "res_path is declared twice: world.h:10 (stale comment '<Godot project>') and log.h:12 ('<data root>'); the one definition is log.cpp:34 (ORE_DATA or ORE_ROOT/..). Lib::path_of is a wrapper over it plus the Lib::_at library redirect; world.cpp reads models and sidecars with res_path + its own read_json, not Lib::read."
+  },
+  {
+   "with": "engine/game/worldgen.cpp",
+   "what": "Notables (world props with 'notable'/'use') are not part of world.cpp: worldgen.cpp:288-307 sorts and records them per chunk and then calls world_build for the chunk's models."
+  }
+ ],
+ "coupling": [
+  "load_glb paints untextured parts with world_material() (the level's noise texture), shared by actors and creatures.",
+  "Item fields read by other files, not by world_build: items[].kind / id (pieces.cpp), items[].glb lookups by position (pieces.cpp:137), world.biomes[].props[].notable/use (worldgen.cpp), items[].glb filtered by calm (main.cpp, library.cpp).",
+  "fx_spawn is the effect path for physics.cpp breakables, with arena mobs._puff as the fallback."
+ ],
+ "notes": "Record keys world_build reads: items[].p, .s, .c, .glow, .ghost, .glb, .yaw, .scale; sky, ambient, sun, fog, fog_range. Sidecar keys: parts, solid, solid_boxes[].at/size, slope.width/run/top/rise, fx.life/scale/rise. Item order is preserved into World::items and Pieces depends on it. Effect models are loaded at prepare time so play never reads a file. Fixed path: res://assets/effects. Box items need c and s (no defaults)."
+}

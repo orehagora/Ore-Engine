@@ -1,0 +1,59 @@
+{
+ "key": "touhou_bunkachou_shoot_the_bullet",
+ "title": "First scene: one fixed screen, a boss at the top, the player at the bottom, 30-90 s (ten stages plus one extra)",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "FIXED SCREEN",
+   "rect": [
+    0,
+    0,
+    16,
+    20
+   ]
+  }
+ ],
+ "links": [],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    8,
+    10
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    8,
+    10
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    9,
+    11
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0"
+ ]
+}

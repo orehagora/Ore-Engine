@@ -1,0 +1,105 @@
+{
+ "file": "engine/game/pace.cpp",
+ "lines": 105,
+ "summary": "Auto-player human pace (walk share, look-round pauses, side paths, crate breaking, shop and menu pauses, late reactions and misses) and the built_until edge that keeps the auto-player inside built content.",
+ "atoms": [
+  {
+   "id": "bot-human-pace-walk",
+   "what": "With bot.pace \"human\" the auto-player's walk is scaled by `walk` (except during a jump, glide or rail), and it pauses `look_s` turning its view on entering a new zone_m square (chance look_chance).",
+   "record_keys": ["bot.pace", "bot.walk", "bot.zone_m", "bot.look_s", "bot.look_chance", "bot.seed"],
+   "data_files": ["library/tune.json human_pace"],
+   "functions": ["Pace::make", "Pace::steer"],
+   "hooks": {"build": "game.cpp load_record (pace = Pace::make(rec))", "bot": "game.cpp physics: last in the steer chain, `if (pace && ai) want = pace->steer(...)`, before trav->guard"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Game::_linger (private, friend)", "Game::yaw / body_yaw", "Game::player", "Game::trav->hop/rail", "Game::state"],
+   "bot": "this is the auto-player's behaviour",
+   "checked_by": [],
+   "hard_coded": ["look turn rate 1.2 rad/s", "_linger floor 0.05 s", "busy when |vy| > 0.5"]
+  },
+  {
+   "id": "bot-human-pace-detour",
+   "what": "On a new zone (chance detour_chance) or after rethink_s without 1.5 m of headway, the human-pace auto-player walks a random direction for detour_s.",
+   "record_keys": ["bot.detour_chance", "bot.detour_s", "bot.rethink_s"],
+   "data_files": ["library/tune.json human_pace"],
+   "functions": ["Pace::steer"],
+   "hooks": {"bot": "game.cpp physics steer chain (pace->steer)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Game::_linger"],
+   "bot": "detours on purpose; holds the stuck net off via _linger",
+   "checked_by": [],
+   "hard_coded": ["headway radius 1.5 m"]
+  },
+  {
+   "id": "bot-human-pace-break-containers",
+   "what": "The human-pace auto-player goes to a physics breakable within break_m it has not tried, and strikes it through the arena when within 1.5 m, giving up after break_give_up_s.",
+   "record_keys": ["bot.break_m", "bot.break_give_up_s"],
+   "data_files": ["library/tune.json human_pace"],
+   "functions": ["Pace::steer"],
+   "hooks": {"bot": "game.cpp physics steer chain (pace->steer)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Physics::bodies / target", "Arena::strike"],
+   "bot": "breaks containers on the way",
+   "checked_by": [],
+   "hard_coded": ["strike range 1.5 m"]
+  },
+  {
+   "id": "bot-human-pace-shop-pause",
+   "what": "Passing within a pack shop's reach + 1 m for the first time, the human-pace auto-player stands shop_s.",
+   "record_keys": ["bot.shop_s", "pack.shops.<name>.at", "pack.shops.<name>.reach"],
+   "data_files": ["library/tune.json human_pace"],
+   "functions": ["Pace::steer"],
+   "hooks": {"bot": "game.cpp physics steer chain (pace->steer)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Pack::spec[\"shops\"]"],
+   "bot": "pauses at shops",
+   "checked_by": [],
+   "hard_coded": ["default shop reach 2.5 m + 1 m"]
+  },
+  {
+   "id": "bot-human-pace-menu-wait",
+   "what": "The human pace adds choice_s to the auto-player's main-menu wait.",
+   "record_keys": ["bot.choice_s"],
+   "data_files": ["library/tune.json human_pace"],
+   "functions": ["Pace::choice_s"],
+   "hooks": {"step": "game.cpp Game::_menu (tune menu_wait + pace->choice_s())"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "waits before choosing a menu item",
+   "checked_by": [],
+   "hard_coded": []
+  },
+  {
+   "id": "bot-human-pace-reaction-miss",
+   "what": "When an arena threat appears within combat.sense, the human-pace auto-player holds reaction_s before fighting, and once a second in a fight misses for miss_s with chance miss_chance; guns hold the trigger meanwhile.",
+   "record_keys": ["bot.reaction_s", "bot.miss_chance", "bot.miss_s", "combat.sense"],
+   "data_files": ["library/tune.json human_pace"],
+   "functions": ["Pace::late"],
+   "hooks": {"bot": "game.cpp physics arena block: `if (ai && !cursor && !(pace && pace->late(...)))` gates stealth/arena bot; guns.cpp trigger off while pace->holding"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Arena::mobs.threat", "Arena::spec", "Guns (reads pace->holding)"],
+   "bot": "reacts late and misses",
+   "checked_by": [],
+   "hard_coded": ["miss roll every 1.0 s", "default sense 12 m"]
+  },
+  {
+   "id": "bot-bounds-built-until",
+   "what": "A record's built_until [x0, z0, x1, z1] zeroes the auto-player's want along any axis that would leave that rectangle, in either pace.",
+   "record_keys": ["built_until"],
+   "data_files": [],
+   "functions": ["Pace::make", "Pace::steer"],
+   "hooks": {"build": "game.cpp load_record (Pace::make)", "bot": "game.cpp physics steer chain (pace->steer)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "no"},
+   "reaches_into": ["Game::rec"],
+   "bot": "never walks past built content",
+   "checked_by": [],
+   "hard_coded": []
+  }
+ ],
+ "overlaps": [
+  {"with": "game.cpp Game::_bot stuck net", "what": "Pace writes Game::_linger to switch the stuck net off while it pauses or detours, and must zero it again itself; two owners of one timer (also Cams, Pieces, Game::_use)."},
+  {"with": "physics.cpp Physics::bot / target", "what": "Two container-breaking auto-player routes: Pace's and Physics::aim/bot (breakable_containers)."},
+  {"with": "guns.cpp", "what": "The miss/reaction hold is applied twice: once in game.cpp gating the arena bot, again inside guns.cpp via pace->holding."}
+ ],
+ "coupling": ["Assumes physics + arena for container breaking", "Reads pack spec shops directly", "Reads traverse hop/rail state", "built_until lives in Pace although it applies to the fast pace too (Pace exists only to carry it)"],
+ "notes": "Not saved by Game::save: a worker rebuild resets zones, shops, tried and the RNG, so a seeded human run does not repeat across a rebuild. Its rng draw order (randf per new zone, per rethink, per second in a fight) is what makes runs repeat. Only the walking sim: the sandbox returns before the steer chain. No check covers it; only expect.cpp and sim.cpp `pace human` use it."
+}

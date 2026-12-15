@@ -1,0 +1,34 @@
+{
+  "_about": "Base roguelike_run (engine/game/run.cpp): the numbers a record's \"run\" starts from; the record's own keys win. floors per run, rooms on the first floor (+ grow a floor), room size [w, d] m, wall height, door gap; special rooms (besides start and stairs) on each floor; spawn: creature kinds by floor (the last list for deeper floors), count [min, max] a fight room, + per_floor; choose: offers in a treasure room; offers: {id, text, do (ui actions), weight, bot (how much the auto-player likes it), needs (an unlock id)}; unlocks: {id, text, after {runs | wins | best | kills: n}, start (ui actions at each run's start)}; not_carried: the checkpoint parts a floor does not hand on.",
+  "defaults": {
+    "floors": 3,
+    "rooms": 5,
+    "grow": 1,
+    "size": [12, 12],
+    "wall": 3,
+    "door": 2.4,
+    "seed": 1,
+    "special": ["treasure"],
+    "colours": {"floor": ["#5b5560", "#4f5a4c", "#5a4c44"], "wall": "#6e6670", "treasure": "#6a5a30", "exit": "#3e4a5e"},
+    "chest": "res://assets/level/treasure_chest/treasure_chest.glb",
+    "spawn": {"kinds": [["zombie"], ["zombie", "giant_beetle"], ["giant_beetle", "shadow_hound"]], "count": [1, 2], "per_floor": 1},
+    "choose": 3,
+    "offers": [
+      {"id": "mend", "text": "MEND 8 HEALTH", "do": "heal 8", "weight": 3, "bot": 2},
+      {"id": "vigour", "text": "+4 MOST HEALTH", "do": "max_health 4", "weight": 2, "bot": 3},
+      {"id": "swift", "text": "SWIFT FEET 60 S", "do": "effect haste 60", "weight": 2, "bot": 1},
+      {"id": "mending", "text": "SLOW MENDING", "do": "effect regen 20", "weight": 2, "bot": 1},
+      {"id": "stone_skin", "text": "STONE SKIN 60 S", "do": "effect guard 60", "weight": 2, "bot": 1},
+      {"id": "keen_edge", "text": "KEEN EDGE 60 S", "do": "effect strength 60", "weight": 1, "bot": 2, "needs": "keen_edge"}
+    ],
+    "unlocks": [
+      {"id": "second_wind", "text": "SECOND WIND: +2 MOST HEALTH EACH RUN", "after": {"runs": 1}, "start": "max_health 2"},
+      {"id": "keen_edge", "text": "KEEN EDGE CAN BE OFFERED", "after": {"best": 2}}
+    ],
+    "not_carried": ["player", "flags", "world", "triggers"]
+  },
+  "achievements": [
+    {"id": "run_deeper", "name": "Deeper", "text": "Take the stairs down to the second floor of a run.", "at": "/ev/floor/2", "plan": "clear the way to the stairs and go down"},
+    {"id": "run_pick", "name": "One of Three", "text": "Pick a reward in a treasure room.", "at": "/ev/run_pick", "plan": "find the treasure room and pick a reward"}
+  ]
+}

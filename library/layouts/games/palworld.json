@@ -1,0 +1,298 @@
+{
+ "key": "palworld",
+ "title": "Open map minimum area: start meadow, base zone and first tower; the full map has about 8 towers and 13 dungeon tiers",
+ "archetype": "open_world",
+ "grid": 2,
+ "speed": 5.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "START MEADOW",
+   "rect": [
+    0,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FOREST BIOME",
+   "rect": [
+    20,
+    0,
+    24,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BASE ZONE",
+   "rect": [
+    44,
+    0,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RIVER",
+   "rect": [
+    60,
+    0,
+    12,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FIRST TOWER",
+   "rect": [
+    60,
+    16,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "DUNGEON ENTRY",
+   "rect": [
+    48,
+    16,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HOT REGION",
+   "rect": [
+    28,
+    16,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "FAST TRAVEL",
+   "rect": [
+    44,
+    -6,
+    6,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    44,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    60,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    71,
+    16
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    60,
+    17
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    48,
+    17
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    45,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    9,
+    8
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    9,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    31,
+    8
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "shop",
+   "at": [
+    51,
+    8
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    66,
+    23
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    67,
+    23
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    37,
+    24
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    46,
+    -3
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    39,
+    24
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "optional": [
+  [
+   "r2",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

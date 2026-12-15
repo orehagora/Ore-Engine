@@ -1,0 +1,201 @@
+{
+ "key": "metal_slug",
+ "title": "mission 1 of 6",
+ "archetype": "side_scroll_corridor",
+ "grid": 2,
+ "speed": 8,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "FOREST STRETCH",
+   "rect": [
+    0,
+    0,
+    50,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "AMBUSH SET PIECE",
+   "rect": [
+    20,
+    10,
+    30,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "TANK SECTION",
+   "rect": [
+    20,
+    20,
+    40,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "HIDDEN PRISONER NOOK",
+   "rect": [
+    50,
+    30,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS FIGHT",
+   "rect": [
+    50,
+    40,
+    24,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    49,
+    10
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    21,
+    20
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    59,
+    30
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    51,
+    40
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    21,
+    11
+   ],
+   "count": 1
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    21,
+    21
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    51,
+    31
+   ],
+   "count": 3
+  },
+  {
+   "kind": "boss",
+   "at": [
+    51,
+    41
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    52,
+    42
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "notes": [
+  "3-4 hidden prisoners per mission",
+  "no gates, no stage select"
+ ],
+ "mechanics": []
+}

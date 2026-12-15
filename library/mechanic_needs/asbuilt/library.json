@@ -1,0 +1,823 @@
+{
+ "file": "engine/core/library.cpp",
+ "lines": 1260,
+ "summary": "Prompt -> record for all three boxes (streamer, room, game): file cache and scratch-root redirect, censor, exact / keyword (Mech::game for games) / closest / queued, Claude answers cleaned as untrusted data, calm, the genre base record, plan_level, and background work jobs and judged patches.",
+ "atoms": [
+  {
+   "id": "library-file-read-cache",
+   "what": "Every library/asset json is parsed once and kept while its write time and size stay the same; write() is atomic, refreshes the cache with floats, and does nothing while Lib::dry is set (the editor's simulator).",
+   "record_keys": [],
+   "data_files": [
+    "any res:// json passed in"
+   ],
+   "functions": [
+    "load",
+    "Lib::read",
+    "Lib::read_ref",
+    "Lib::write"
+   ],
+   "hooks": {
+    "build": "every Lib/Mech file access; editor explain.cpp sets Lib::dry"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "res_path (log.cpp)",
+    "FrameTime FP_FILES"
+   ],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": [
+    "static g_files map, no lock"
+   ]
+  },
+  {
+   "id": "library-root-redirect",
+   "what": "Lib::set_root points ROOT/PROMPTS/REQUESTS at a scratch library and exports STREAM_LIBRARY; _at moves any res://library/... path there when writing or when the moved file exists, else reads the real one.",
+   "record_keys": [],
+   "data_files": [
+    "library/* (scratch copy)"
+   ],
+   "functions": [
+    "Lib::set_root",
+    "Lib::_at",
+    "Lib::path_of"
+   ],
+   "hooks": {
+    "build": "worker.cpp:279 (STREAM_LIBRARY env) -> Lib::set_root"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "STREAM_LIBRARY env",
+    "res_path"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: scratch-library sections (work/plan checks)"
+   ],
+   "hard_coded": [
+    "HOME 'res://library'",
+    "INDEX 'res://assets/index.json'"
+   ]
+  },
+  {
+   "id": "prompt-censor",
+   "what": "Masks slurs with '*': letters folded by censor.json fold/joiners, single letters joined into runs, a run matching a 'words' stem (letters repeatable, s/z/h tail) or containing an 'anywhere' stem not in 'allow'.",
+   "record_keys": [],
+   "data_files": [
+    "library/censor.json (fold, joiners, words, anywhere, allow)"
+   ],
+   "functions": [
+    "Lib::censor"
+   ],
+   "hooks": {
+    "build": "Lib::resolve, Lib::norm, Lib::_text, Mech::queue, Mech::skeleton"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: censor checks (line ~415 'THE ****** QUEST')"
+   ],
+   "hard_coded": [
+    "regex built once (never reloaded)"
+   ]
+  },
+  {
+   "id": "prompt-normalise-key",
+   "what": "The prompt key: first 150 chars, censored, lower-cased, control chars to spaces, runs of spaces collapsed.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Lib::norm"
+   ],
+   "hooks": {
+    "build": "Lib::resolve and every saved-record lookup"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: resolve with '  ' + upper-case prompt (line ~131)"
+   ],
+   "hard_coded": [
+    "150"
+   ]
+  },
+  {
+   "id": "prompt-exact-record",
+   "what": "A prompt whose key is saved under prompts.json <area> returns that record unchanged (status 'exact'); for a game it still goes through _planned.",
+   "record_keys": [
+    "<whole saved record>"
+   ],
+   "data_files": [
+    "library/prompts.json"
+   ],
+   "functions": [
+    "Lib::resolve"
+   ],
+   "hooks": {
+    "build": "boxes.cpp:21 Boxes::apply; sim.cpp:97 record() and sim.cpp:957; room/judge.cpp:128; ore_tests"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: game_box_checks '\"minecraft\" still loads the saved block sandbox unchanged', 'an exact record wins over its genre words'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "prompt-keyword-game",
+   "what": "For area game with no exact record, Mech::game builds a record from genre words (status 'composed'), and its unknown words are queued once each in requests.json.",
+   "record_keys": [],
+   "data_files": [
+    "library/prompts.json",
+    "library/requests.json"
+   ],
+   "functions": [
+    "Lib::resolve",
+    "Lib::_queue_words"
+   ],
+   "hooks": {
+    "build": "boxes.cpp:21 Boxes::apply; sim.cpp:97 record() and sim.cpp:957; room/judge.cpp:128; ore_tests"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Mech::game"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: game_box_checks 'gta fps plays in third person', 'an unknown word is named and queued once'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "prompt-closest-or-queue",
+   "what": "Otherwise the prompt is appended to requests.json and the saved record sharing the most >3-letter words with key+tags (2 or more) is returned as 'closest', else 'queued' with an empty record.",
+   "record_keys": [
+    "tags",
+    "genre"
+   ],
+   "data_files": [
+    "library/prompts.json",
+    "library/requests.json"
+   ],
+   "functions": [
+    "Lib::resolve",
+    "Lib::_closest"
+   ],
+   "hooks": {
+    "build": "boxes.cpp:21 Boxes::apply; sim.cpp:97 record() and sim.cpp:957; room/judge.cpp:128; ore_tests"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: game_box_checks 'a prompt with no known word is queued as before'"
+   ],
+   "hard_coded": [
+    "word length > 3",
+    "hits > 1"
+   ]
+  },
+  {
+   "id": "record-plan-level",
+   "what": "A game record with plan_level true gets area 1 of its stage-1 plan (Mech::skeleton) as its level: every key of that level file's 'level' block (start, goal, saves, items) overwrites the record's.",
+   "record_keys": [
+    "plan_level",
+    "start",
+    "goal",
+    "saves",
+    "items"
+   ],
+   "data_files": [
+    "library/games/<plan>.json (levels[0].level)",
+    "<the level file it names>.level"
+   ],
+   "functions": [
+    "_planned"
+   ],
+   "hooks": {
+    "build": "library.cpp:209/223 Lib::resolve (game, exact or composed)",
+    "plan": "Mech::skeleton, Mech::plan_path"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Mech::skeleton",
+    "Mech::plan_path"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: 'stage one: plan_level' check (line ~1646-1651)"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "record-genre-base",
+   "what": "A genre's base record: the current game (prompts.json current.game) when 'now' and of that genre, else the first saved game of the genre not made by 'by' (hand-made first).",
+   "record_keys": [
+    "genre",
+    "by"
+   ],
+   "data_files": [
+    "library/prompts.json (game, current.game)"
+   ],
+   "functions": [
+    "Lib::_game_base"
+   ],
+   "hooks": {
+    "build": "mechanics.cpp:209 Mech::game (now=false), library.cpp:918 Lib::from_claude"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: game_box_checks 'the title stays the base's own'",
+    "engine/tests/ore_tests.cpp: 'a Claude or desk answer builds while a word-built game is current'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "record-calm-no-enemies",
+   "what": "A Walking sim record loses every world.biomes[].props[] and items[] entry whose glb is an index.json 'enemy' model.",
+   "record_keys": [
+    "genre",
+    "world.biomes[].props[].glb",
+    "items[].glb"
+   ],
+   "data_files": [
+    "assets/index.json (kind enemy, path)"
+   ],
+   "functions": [
+    "Lib::calm"
+   ],
+   "hooks": {
+    "build": "library.cpp:957 Lib::from_claude"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: from_claude 'test calm woods' check (line ~350)"
+   ],
+   "hard_coded": [
+    "'Walking sim' only"
+   ]
+  },
+  {
+   "id": "answer-clean-game",
+   "what": "Cleans Claude's game answer as untrusted data: title upper-cased 24 chars, sky a known colour or #hex, genre only 'Block sandbox' or 'Walking sim', palette only blocks in game/sandbox/blocks.json (not air/water/deepstone, max 8), biomes max 4 {name, ground}, add max 6 index models of level_piece/enemy/critter/pickup/prop with w 0.1-5, missing max 3.",
+   "record_keys": [],
+   "data_files": [
+    "assets/index.json",
+    "game/sandbox/blocks.json"
+   ],
+   "functions": [
+    "Lib::clean",
+    "Lib::_text",
+    "Lib::_colour",
+    "Lib::_num"
+   ],
+   "hooks": {
+    "build": "Lib::from_claude <- boxes.cpp:154 Boxes::_claude_answered"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: clean('game') block palette and genre checks (lines ~363-364)"
+   ],
+   "hard_coded": [
+    "24/8/4/6/3 limits",
+    "'res://game/sandbox/blocks.json'"
+   ]
+  },
+  {
+   "id": "answer-build-game",
+   "what": "Builds the game from a cleaned answer: genre base; a block sandbox keeps only the named sandbox.biomes, merges the palette and reseeds; a walking sim keeps the named world.biomes (its own, else borrowed from another saved game), sets their ground and adds the props; title and sky set; calm; saved to prompts.json under the key with by claude/desk; missing queued.",
+   "record_keys": [
+    "sandbox.biomes[].name",
+    "sandbox.palette",
+    "sandbox.seed",
+    "world.biomes[].name",
+    "world.biomes[].ground",
+    "world.biomes[].props",
+    "title",
+    "sky",
+    "prompt",
+    "by"
+   ],
+   "data_files": [
+    "library/prompts.json",
+    "library/requests.json"
+   ],
+   "functions": [
+    "Lib::from_claude"
+   ],
+   "hooks": {
+    "build": "boxes.cpp:154 Boxes::_claude_answered; sim.cpp:775; ore_tests"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: 'test cube mining world' block answer (line ~366)",
+    "engine/tests/ore_tests.cpp: 'a Claude or desk answer builds while a word-built game is current'"
+   ],
+   "hard_coded": [
+    "seed mod 100000"
+   ]
+  },
+  {
+   "id": "prompt-understood",
+   "what": "Says whether a prompt needs Claude: for game, true when any genre word matched; else every non-stop word must be a colour, a clothing group, an index prop/level_piece/enemy/critter/pickup name part, a saved record's tag, or a saved world/sandbox biome name.",
+   "record_keys": [
+    "tags",
+    "world.biomes[].name",
+    "sandbox.biomes[].name"
+   ],
+   "data_files": [
+    "assets/index.json",
+    "library/prompts.json"
+   ],
+   "functions": [
+    "Lib::understood"
+   ],
+   "hooks": {
+    "build": "ore_tests.cpp:35 (the box's ask rule); explain.cpp would_ask"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Mech::resolve"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: understood checks"
+   ],
+   "hard_coded": [
+    "STOP list"
+   ]
+  },
+  {
+   "id": "game-work-plan-jobs",
+   "what": "After a game prompt resolves (not exact) the stage-1 plan is written, then every 'missing' line of it becomes one job file in library/work/in (FNV-1a id of area|key|part, never written twice).",
+   "record_keys": [],
+   "data_files": [
+    "library/games/<plan>.json",
+    "library/work/{in,taken,made,out,done}/*.json"
+   ],
+   "functions": [
+    "Lib::plan",
+    "job",
+    "job_id"
+   ],
+   "hooks": {
+    "plan": "boxes.cpp:26 Boxes::apply -> Lib::plan"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Mech::skeleton",
+    "Mech::plan_path"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: 'stage one: every missing thing of a game's plan is one job in work/in', 'the same box again queues no job twice'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "game-work-answer-patch",
+   "what": "A judged game job answer patches the saved record (or the dry-resolved one, saved with by 'work'): set {json pointer: value}, remove [pointer], level_file, and work_scores.<part> {score, why}; taken only when the score replaces the part's last one.",
+   "record_keys": [
+    "level_file",
+    "work_scores.<part>.score",
+    "work_scores.<part>.why",
+    "<any json pointer in the answer>"
+   ],
+   "data_files": [
+    "library/prompts.json",
+    "library/work/out/*.json"
+   ],
+   "functions": [
+    "game_answer",
+    "Lib::work_answer"
+   ],
+   "hooks": {
+    "build": "boxes.cpp:141 Boxes::poll -> Lib::work_answer"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [
+    "Lib::save_record (explain.cpp)",
+    "Lib::dry"
+   ],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: 'work: a game answer's patch sets, removes and names a level_file', 'work: a game patch at 76 over 75 is not taken'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "work-score-replace-rule",
+   "what": "The owner's rule: a new score replaces the old when 3 or more higher, or the first to reach 80.",
+   "record_keys": [
+    "match.<part>",
+    "work_scores.<part>.score"
+   ],
+   "data_files": [],
+   "functions": [
+    "Lib::replaces"
+   ],
+   "hooks": {
+    "build": "game_answer, Lib::work_answer"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: 'work: the rule: 72 keeps 70, 73 replaces it, 80 replaces 79, 81 keeps 85'"
+   ],
+   "hard_coded": [
+    "3",
+    "80"
+   ]
+  },
+  {
+   "id": "part-work-jobs",
+   "what": "Streamer and room records: an unseen prompt queues one 'new' job; each part under 80 a high job (3 tries, then a gave_up marker), 81-90 a low job; judged answers set the part (actor/swap or an item by name, or the shell boxes) and its match score.",
+   "record_keys": [
+    "match",
+    "seen",
+    "match_est",
+    "actor",
+    "swap",
+    "items[].glb",
+    "items[].s"
+   ],
+   "data_files": [
+    "library/prompts.json",
+    "library/work/*"
+   ],
+   "functions": [
+    "Lib::plan",
+    "Lib::work_answer",
+    "part_names",
+    "set_part"
+   ],
+   "hooks": {
+    "plan": "boxes.cpp:26",
+    "build": "boxes.cpp:141"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: the 'work:' checks lines 1447-1552"
+   ],
+   "hard_coded": [
+    "80/90 thresholds",
+    "3 tries"
+   ]
+  },
+  {
+   "id": "current-record-pointer",
+   "what": "Remembers the area's current prompt key in prompts.json current.<area> (used by _game_base and the room).",
+   "record_keys": [],
+   "data_files": [
+    "library/prompts.json (current)"
+   ],
+   "functions": [
+    "Lib::set_current"
+   ],
+   "hooks": {
+    "build": "boxes.cpp:28/166"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: set_current timing/use checks"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "streamer-keyword-compose",
+   "what": "Streamer area only: picks the humanoid actor by tag hits, swaps parts from index streamer_part tags, tints parts by colour+noun phrases (COLOURS x GROUPS), persona and voice by tags, dictionary words from words.json + words_learned.json.",
+   "record_keys": [
+    "actor",
+    "swap",
+    "tints",
+    "persona",
+    "voice",
+    "missed"
+   ],
+   "data_files": [
+    "assets/index.json",
+    "library/words.json",
+    "library/words_learned.json (words, none)",
+    "library/personas.json"
+   ],
+   "functions": [
+    "Lib::compose",
+    "Lib::build",
+    "Lib::dictionary",
+    "Lib::parts_of"
+   ],
+   "hooks": {
+    "build": "Lib::resolve (streamer)"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: streamer compose checks (lines ~131-560)"
+   ],
+   "hard_coded": [
+    "COLOURS, GROUPS, SYNONYMS, STOP, FACE_WORDS, VOICES, PAINT_LIFT 2.3 in code"
+   ]
+  },
+  {
+   "id": "no-answer-memory",
+   "what": "Remembers prompts Claude gave no usable answer for in prompts.json no_answer.<area> so they are not asked again.",
+   "record_keys": [],
+   "data_files": [
+    "library/prompts.json (no_answer)"
+   ],
+   "functions": [
+    "Lib::no_answer",
+    "Lib::mark_no_answer"
+   ],
+   "hooks": {
+    "build": "boxes.cpp ask path"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [
+    "engine/tests/ore_tests.cpp: 'no usable answer: remembered'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "desk-session-alive",
+   "what": "A desk (Claude Code session, tools/desk.py) counts as alive while library/desk/alive was touched in the last 90 s; withdraw empties desk/in.",
+   "record_keys": [],
+   "data_files": [
+    "library/desk/alive",
+    "library/desk/in/*"
+   ],
+   "functions": [
+    "Lib::desk_alive",
+    "Lib::desk_withdraw"
+   ],
+   "hooks": {
+    "build": "boxes.cpp _can_ask / withdraw"
+   },
+   "modes": {
+    "fixed_level": "n/a",
+    "endless_world": "n/a",
+    "block_world": "n/a",
+    "first_person": "n/a",
+    "third_person": "n/a",
+    "side_view": "n/a",
+    "top_down": "n/a",
+    "tactical_match": "n/a",
+    "screen_mode": "n/a"
+   },
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": [
+    "90 s"
+   ]
+  }
+ ],
+ "overlaps": [
+  {
+   "with": "engine/game/main.cpp",
+   "what": "calm is written twice: Lib::calm (only for genre 'Walking sim', cached index via read_ref) and main.cpp:66 calm (no genre test, reads assets/index.json raw with read_json each call), run by show() and sim.cpp record() on every game record."
+  },
+  {
+   "with": "engine/game/game.cpp",
+   "what": "A level put into a record twice with opposite precedence: _planned overwrites record keys with the plan level's 'level' block; game.cpp:159 with_level_file fills only missing keys from level_file's 'level' block; game_answer also writes level_file."
+  },
+  {
+   "with": "engine/core/mechanics.cpp",
+   "what": "Closest-record scoring (_closest) used both as the keyword start record (with genre) and as the last fallback (any genre); requests.json is read-modify-written by five functions here and Mech::queue."
+  },
+  {
+   "with": "engine/core/log.cpp / engine/core/world.h",
+   "what": "Data root: Lib::path_of is just res_path (log.cpp data_root = ORE_DATA or ORE_ROOT/..); the library may additionally be redirected by Lib::ROOT/_at (STREAM_LIBRARY), but sim.cpp:1217, room/judge.cpp:394 and shell/main.cpp:980 read STREAM_LIBRARY themselves, and main.cpp:68 / world.cpp read res:// paths with read_json, outside the Lib cache and the redirect (fine for assets/, not for library/)."
+  },
+  {
+   "with": "engine/game/pieces.cpp, engine/core/actor.cpp",
+   "what": "Sidecar json read three ways: world.cpp sidecar() (locked cache), actor.cpp:52 its own static sidecar(), ore_tests sidecar via Lib::read."
+  }
+ ],
+ "coupling": [
+  "Lib::resolve calls Mech::game only for area 'game'; Lib::plan calls Mech::skeleton; Lib::understood calls Mech::resolve.",
+  "clean('game') and from_claude know the two genres by name ('Block sandbox', 'Walking sim') and the sandbox/world biome layout.",
+  "game_answer calls save_record in explain.cpp (editor code) to persist.",
+  "_planned and plan() depend on the plan file shape from tools/game_plan.py."
+ ],
+ "notes": "Only resolve/_closest/_game_base/calm/clean/from_claude/understood/_planned/plan/game_answer touch game records; the rest is the streamer and room engines. The file cache g_files and censor statics are unlocked. Lib::dry makes write() a no-op but job() and skeleton write with write_atomic directly (skeleton checks dry itself; job() is only reached when !dry). from_claude for a block sandbox reseeds with the same formula Mech::game uses."
+}

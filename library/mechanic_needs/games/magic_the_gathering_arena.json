@@ -1,0 +1,1920 @@
+{
+ "key": "magic_the_gathering_arena",
+ "world": "screen or cards",
+ "camera": [
+  "screen"
+ ],
+ "unit": "match",
+ "atoms": [
+  {
+   "id": "cam-fixed-screen",
+   "group": "camera",
+   "what": "The whole play area fits one fixed screen; the camera does not move.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "single-screen",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "card-table-zones",
+   "group": "cards",
+   "what": "Each side has fixed zones on one table: deck, hand, battlefield, discard pile, removed-from-game pile and a shared stack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "zone areas",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "life-total-start",
+   "group": "match-rules",
+   "what": "Each duelist starts at a set life total; reaching zero loses.",
+   "input": "",
+   "numbers": {
+    "life": "20"
+   },
+   "feedback": "life number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "opening-hand-draw",
+   "group": "cards",
+   "what": "Each duelist draws a starting hand from a shuffled deck.",
+   "input": "",
+   "numbers": {
+    "hand": "7"
+   },
+   "feedback": "cards fan in",
+   "needs": [
+    "deck-shuffle-random"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "deck-shuffle-random",
+   "group": "cards",
+   "what": "The deck is shuffled at random before play and whenever an effect says so.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shuffle animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "card-draw",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mulligan-redraw",
+   "group": "cards",
+   "what": "A duelist may shuffle the opening hand back and draw again, keeping one fewer card.",
+   "input": "mulligan button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "opening-hand-draw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hand-smoothing-single-game",
+   "group": "cards",
+   "what": "In single-game matches the opening hand is chosen from a few random draws to match the deck's land share.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "opening-hand-draw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "turn-phases-fixed",
+   "group": "match-rules",
+   "what": "A turn runs untap, upkeep, draw, first main, combat, second main, end and cleanup in order.",
+   "input": "",
+   "numbers": {
+    "phases": "8"
+   },
+   "feedback": "phase ribbon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "first-player-skips-draw",
+   "group": "match-rules",
+   "what": "The player who goes first skips the draw on their first turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "turn-phases-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "coin-toss-first",
+   "group": "match-rules",
+   "what": "Who goes first is decided at random; in later games the loser of the last chooses.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coin animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "untap-permanents",
+   "group": "cards",
+   "what": "At the start of a turn the active duelist's tapped cards straighten and can be used again.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cards rotate back",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "draw-per-turn",
+   "group": "cards",
+   "what": "The active duelist draws one card in the draw step.",
+   "input": "",
+   "numbers": {},
+   "feedback": "card slides to hand",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "card-draw",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "deck-out-loss",
+   "group": "match-rules",
+   "what": "A duelist who must draw from an empty deck loses.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "draw-per-turn"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "land-drop-once",
+   "group": "cards",
+   "what": "One land card may be played per turn in a main phase.",
+   "input": "drag land",
+   "numbers": {
+    "max": "1"
+   },
+   "feedback": "land enters",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tap-for-mana",
+   "group": "cards",
+   "what": "Tapping a land adds mana of its colour to a pool that empties between steps.",
+   "input": "click land",
+   "numbers": {},
+   "feedback": "land turns sideways, mana icon",
+   "needs": [
+    "land-drop-once"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "auto-tap-pay",
+   "group": "cards",
+   "what": "Casting a card taps the right lands automatically to pay its cost.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tap-for-mana"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "mana-colours-five",
+   "group": "cards",
+   "what": "Costs need five colours of mana plus generic mana that any colour pays.",
+   "input": "",
+   "numbers": {
+    "colours": "5"
+   },
+   "feedback": "coloured symbols",
+   "needs": [
+    "tap-for-mana"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-cost-cast",
+   "group": "cards",
+   "what": "Paying a card's cost moves it from hand onto the stack and then into play or the discard pile.",
+   "input": "drag or click card",
+   "numbers": {},
+   "feedback": "card flies to stack",
+   "needs": [
+    "tap-for-mana"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-types",
+   "group": "cards",
+   "what": "Cards are lands, creatures, one-time spells, lasting enchantments, artifacts and loyalty champions, each with its own timing and rules.",
+   "input": "",
+   "numbers": {
+    "types": "7"
+   },
+   "feedback": "type line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "timing-main-phase-only",
+   "group": "cards",
+   "what": "Creatures and slow spells can be cast only in your own main phase with an empty stack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "card not playable glow",
+   "needs": [
+    "card-cost-cast"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "timing-instant",
+   "group": "cards",
+   "what": "Fast spells and abilities can be cast at any time a duelist could respond.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-cost-cast"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "stack-last-in-first-out",
+   "group": "cards",
+   "what": "Spells and abilities wait on a stack and resolve from the top down after both pass.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stack list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "priority-pass",
+   "group": "match-rules",
+   "what": "Each duelist in turn may add to the stack or pass; if both pass in a row the top item resolves or the step ends.",
+   "input": "pass button",
+   "numbers": {},
+   "feedback": "pass button, timer",
+   "needs": [
+    "stack-last-in-first-out"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "auto-pass-stops",
+   "group": "ui-menus",
+   "what": "Settings choose which steps stop for the player; others pass automatically.",
+   "input": "toggle stops",
+   "numbers": {},
+   "feedback": "stop markers",
+   "needs": [
+    "priority-pass"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "counter-spell",
+   "group": "cards",
+   "what": "A spell can cancel another spell still on the stack.",
+   "input": "cast at target",
+   "numbers": {},
+   "feedback": "spell fizzles",
+   "needs": [
+    "stack-last-in-first-out"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-power-toughness",
+   "group": "cards",
+   "what": "A creature has an attack number and a toughness number; damage at or above toughness destroys it.",
+   "input": "",
+   "numbers": {
+    "range": "1-8"
+   },
+   "feedback": "two numbers on card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "damage-wears-off",
+   "group": "cards",
+   "what": "Damage on creatures goes away at the end of the turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creature-power-toughness"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "summoning-sickness",
+   "group": "cards",
+   "what": "A creature cannot attack or tap the turn it enters unless it has haste.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sleep marker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "combat-declare-attackers",
+   "group": "combat-melee",
+   "what": "The active duelist chooses which untapped creatures attack; attacking taps them.",
+   "input": "click creatures",
+   "numbers": {},
+   "feedback": "creatures step forward",
+   "needs": [
+    "creature-power-toughness"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "combat-declare-blockers",
+   "group": "combat-melee",
+   "what": "The defender assigns creatures to block attackers; one blocker per attacker per blocker, several can block one.",
+   "input": "drag blocker",
+   "numbers": {},
+   "feedback": "lines between pairs",
+   "needs": [
+    "combat-declare-attackers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "combat-damage-simultaneous",
+   "group": "combat-melee",
+   "what": "Attackers and blockers deal damage to each other at once; unblocked attackers hit the defending duelist.",
+   "input": "",
+   "numbers": {},
+   "feedback": "damage numbers",
+   "needs": [
+    "combat-declare-blockers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "combat-damage-order-split",
+   "group": "combat-melee",
+   "what": "An attacker blocked by several splits its damage in an order its controller sets.",
+   "input": "order blockers",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "combat-declare-blockers"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-flying",
+   "group": "cards",
+   "what": "A flying creature can be blocked only by flying or reaching creatures.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wing icon",
+   "needs": [
+    "combat-declare-blockers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-first-strike",
+   "group": "cards",
+   "what": "A first-strike creature deals combat damage before others.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "combat-damage-simultaneous"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-double-strike",
+   "group": "cards",
+   "what": "A creature deals both first-strike and normal damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "keyword-first-strike"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "keyword-deathtouch",
+   "group": "cards",
+   "what": "Any damage from this creature destroys a creature.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creature-power-toughness"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-haste",
+   "group": "cards",
+   "what": "This creature can attack the turn it arrives.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "summoning-sickness"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-trample",
+   "group": "cards",
+   "what": "Excess damage beyond a blocker's toughness goes to the defending duelist.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "combat-damage-simultaneous"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keyword-lifelink",
+   "group": "cards",
+   "what": "Damage this creature deals also gains its controller that much life.",
+   "input": "",
+   "numbers": {},
+   "feedback": "life rises",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "keyword-vigilance",
+   "group": "cards",
+   "what": "Attacking does not tap this creature.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "combat-declare-attackers"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "keyword-reach",
+   "group": "cards",
+   "what": "This creature can block flying creatures.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "keyword-flying"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "keyword-menace",
+   "group": "cards",
+   "what": "This creature can be blocked only by two or more creatures.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "combat-declare-blockers"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "keyword-defender",
+   "group": "cards",
+   "what": "This creature cannot attack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "keyword-hexproof",
+   "group": "cards",
+   "what": "This card cannot be targeted by the opponent's effects.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "targeting-arrow"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "keyword-flash",
+   "group": "cards",
+   "what": "This card can be cast at fast-spell timing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "timing-instant"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-triggered",
+   "group": "cards",
+   "what": "Card text that fires on an event (enters play, dies, attacks) puts an effect on the stack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "trigger highlight",
+   "needs": [
+    "stack-last-in-first-out"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ability-activated",
+   "group": "cards",
+   "what": "Card text with a cost the player pays to use it.",
+   "input": "click card",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stack-last-in-first-out"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ability-static",
+   "group": "cards",
+   "what": "Card text that is always on while the card is in play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "trigger-order-choice",
+   "group": "cards",
+   "what": "When several of a duelist's triggers fire at once they choose the order on the stack.",
+   "input": "order list",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ability-triggered"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "counters-on-cards",
+   "group": "cards",
+   "what": "Number markers on a card change its stats or track uses.",
+   "input": "",
+   "numbers": {},
+   "feedback": "counter badge",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "token-creation",
+   "group": "cards",
+   "what": "Effects create token creatures that act like cards but vanish if they leave play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "token appears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loyalty-champion",
+   "group": "cards",
+   "what": "A loyalty champion has loyalty markers and uses one ability per turn, raising or spending loyalty; attackers can hit it.",
+   "input": "click ability",
+   "numbers": {},
+   "feedback": "loyalty number",
+   "needs": [
+    "counters-on-cards"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "attach-aura-equipment",
+   "group": "cards",
+   "what": "Enchantments and gear attach to a creature, changing its stats or abilities; gear can be moved for a cost.",
+   "input": "attach",
+   "numbers": {},
+   "feedback": "card tucked under",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "targeting-arrow",
+   "group": "ui-hud",
+   "what": "Choosing a target draws an arrow from the source to the target.",
+   "input": "click target",
+   "numbers": {},
+   "feedback": "arrow",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "effect-destroy-target",
+   "group": "cards",
+   "what": "A spell destroys a chosen creature or other card.",
+   "input": "target",
+   "numbers": {},
+   "feedback": "destroy animation",
+   "needs": [
+    "targeting-arrow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "effect-direct-damage",
+   "group": "cards",
+   "what": "A spell deals damage to a creature or a duelist.",
+   "input": "target",
+   "numbers": {},
+   "feedback": "flames, number",
+   "needs": [
+    "targeting-arrow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "effect-pump-stats",
+   "group": "cards",
+   "what": "A spell or ability raises a creature's numbers until end of turn.",
+   "input": "target",
+   "numbers": {},
+   "feedback": "numbers glow",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "effect-bounce-to-hand",
+   "group": "cards",
+   "what": "A spell returns a card in play to its owner's hand.",
+   "input": "target",
+   "numbers": {},
+   "feedback": "card flies back",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "effect-draw-cards",
+   "group": "cards",
+   "what": "A spell or ability makes a duelist draw extra cards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "draw-per-turn"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "effect-discard",
+   "group": "cards",
+   "what": "An effect makes a duelist discard cards from hand.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "effect-gain-life",
+   "group": "cards",
+   "what": "An effect raises a duelist's life.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "life-total-start"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "effect-return-from-discard",
+   "group": "cards",
+   "what": "An effect brings a card back from the discard pile to hand or play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "effect-search-deck",
+   "group": "cards",
+   "what": "An effect finds a chosen card in the deck, then shuffles.",
+   "input": "choose card",
+   "numbers": {},
+   "feedback": "deck list window",
+   "needs": [
+    "deck-shuffle-random"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "effect-tap-freeze",
+   "group": "cards",
+   "what": "An effect taps a creature or keeps it from untapping.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "untap-permanents"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "effect-ramp-extra-land",
+   "group": "cards",
+   "what": "An effect puts extra lands into play to grow mana faster.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "land-drop-once"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hand-size-limit",
+   "group": "cards",
+   "what": "At cleanup a duelist with too many cards discards down to the limit.",
+   "input": "choose discards",
+   "numbers": {
+    "limit": "7"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "poison-counter-loss",
+   "group": "match-rules",
+   "what": "A duelist with enough poison counters loses.",
+   "input": "",
+   "numbers": {
+    "limit": "10"
+   },
+   "feedback": "poison badge",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "concede-button",
+   "group": "match-rules",
+   "what": "A duelist may give up at any time and lose the game.",
+   "input": "concede",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "turn-timer",
+   "group": "match-rules",
+   "what": "Each turn and response has a timer; running out passes or loses after repeats.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "timer ring",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "match-best-of-one-three",
+   "group": "match-rules",
+   "what": "A match is one game or the first to win two of three, with deck changes allowed between games.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sideboard-swap",
+   "group": "cards",
+   "what": "Between games of a three-game match cards can be swapped with a reserve set.",
+   "input": "deck screen",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "match-best-of-one-three"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "deck-size-rules",
+   "group": "cards",
+   "what": "A playable deck needs a minimum card count and at most four of any non-basic card.",
+   "input": "",
+   "numbers": {
+    "min": "60",
+    "max_copies": "4"
+   },
+   "feedback": "invalid warning",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "deck-builder-screen",
+   "group": "ui-menus",
+   "what": "A screen builds decks from the collection with filters by colour, type and cost and a cost curve chart.",
+   "input": "drag cards",
+   "numbers": {},
+   "feedback": "card grid, curve",
+   "needs": [
+    "deck-size-rules"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "collection-screen",
+   "group": "ui-menus",
+   "what": "All owned cards are listed with counts and filters.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "grid",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "starter-decks",
+   "group": "progression",
+   "what": "New players get ready-made decks, one per colour.",
+   "input": "",
+   "numbers": {
+    "decks": "5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tutorial-scripted-duels",
+   "group": "ui-menus",
+   "what": "A short series of guided duels against the AI teaches the rules with prompts.",
+   "input": "follow prompts",
+   "numbers": {},
+   "feedback": "prompt text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "tutorial-prompts",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "card-hover-zoom",
+   "group": "ui-hud",
+   "what": "Hovering over a card shows a large readable copy.",
+   "input": "hover",
+   "numbers": {},
+   "feedback": "big card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "phase-ribbon-hud",
+   "group": "ui-hud",
+   "what": "A bar shows the current phase and whose turn it is.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ribbon",
+   "needs": [
+    "turn-phases-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "life-total-hud",
+   "group": "ui-hud",
+   "what": "Both life totals are shown as large numbers by each portrait.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number",
+   "needs": [
+    "life-total-start"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "deck-discard-counts-hud",
+   "group": "ui-hud",
+   "what": "Each side's deck and discard piles show how many cards they hold and can be viewed.",
+   "input": "click pile",
+   "numbers": {},
+   "feedback": "pile numbers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "stack-list-hud",
+   "group": "ui-hud",
+   "what": "Spells waiting on the stack are shown as a list by the board.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stack cards",
+   "needs": [
+    "stack-last-in-first-out"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "card-play-animations",
+   "group": "audio-feedback",
+   "what": "Casting, attacking and damage play effects and sounds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "effects, sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "booster-pack-open",
+   "group": "economy",
+   "what": "A pack of 8 cards opens with one rare or mythic, two uncommons and five commons.",
+   "input": "open pack",
+   "numbers": {
+    "cards": "8"
+   },
+   "feedback": "card reveal",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rarity-tiers",
+   "group": "cards",
+   "what": "Cards have common, uncommon, rare and mythic rarity.",
+   "input": "",
+   "numbers": {
+    "tiers": "4"
+   },
+   "feedback": "rarity colour",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wildcard-craft",
+   "group": "economy",
+   "what": "A wildcard of a rarity turns into any card of that rarity.",
+   "input": "redeem",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "rarity-tiers"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "duplicate-protection-vault",
+   "group": "economy",
+   "what": "Extra copies beyond four fill a meter that pays out wildcards or change into premium currency.",
+   "input": "",
+   "numbers": {},
+   "feedback": "meter",
+   "needs": [
+    "booster-pack-open"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-gold-gems",
+   "group": "economy",
+   "what": "Soft currency earned by play and hard currency buy packs and event entries.",
+   "input": "",
+   "numbers": {},
+   "feedback": "two counters",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "daily-quests",
+   "group": "quests",
+   "what": "Up to three daily tasks give gold; one can be swapped each day.",
+   "input": "",
+   "numbers": {
+    "stored": "3",
+    "reward": "500-750 gold"
+   },
+   "feedback": "quest list",
+   "needs": [
+    "currency-gold-gems"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "daily-win-rewards",
+   "group": "economy",
+   "what": "The first wins each day give falling rewards of gold, XP and cards.",
+   "input": "",
+   "numbers": {
+    "wins": "15"
+   },
+   "feedback": "progress track",
+   "needs": [
+    "currency-gold-gems"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "season-pass-levels",
+   "group": "progression",
+   "what": "XP from play advances a pass track that gives rewards at each level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pass track",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ranked-ladder-season",
+   "group": "progression",
+   "what": "Ranked wins raise a ladder tier that resets each monthly season.",
+   "input": "",
+   "numbers": {
+    "season": "about 1 month"
+   },
+   "feedback": "rank badge",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mode-select-screen",
+   "group": "ui-menus",
+   "what": "A screen picks the game mode: AI duel, draft, sealed, constructed or themed packs.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "mode tiles",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-draft-pick",
+   "group": "match-rules",
+   "what": "Eight drafters pick one card at a time from passed packs, then build a deck and play until a win or loss cap.",
+   "input": "click card",
+   "numbers": {
+    "wins": "7",
+    "losses": "3"
+   },
+   "feedback": "pick screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-sealed-pool",
+   "group": "match-rules",
+   "what": "A deck is built only from a set number of freshly opened packs.",
+   "input": "build",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-themed-half-decks",
+   "group": "match-rules",
+   "what": "Two random themed half-decks are joined to make a deck at once.",
+   "input": "pick",
+   "numbers": {
+    "cards": "20 each"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "format-card-pool-rotation",
+   "group": "match-rules",
+   "what": "Some formats allow only recent sets, which rotate out on a schedule.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-duelist-curve-play",
+   "group": "allies",
+   "what": "The AI opponent plays a land each turn and casts the most costly spell it can afford.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "land-drop-once"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-duelist-attack-decision",
+   "group": "allies",
+   "what": "The AI attacks when the defender lacks good blockers or when ahead on life, keeping some back.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "combat-declare-attackers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-duelist-block-decision",
+   "group": "allies",
+   "what": "The AI blocks to win trades and chump-blocks only when facing lethal damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "combat-declare-blockers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-duelist-removal-target",
+   "group": "allies",
+   "what": "The AI aims removal at the biggest threat.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "effect-destroy-target"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-duelist-stack-response",
+   "group": "allies",
+   "what": "The AI answers on the stack by simple rules: counter big spells, save a creature.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stack-last-in-first-out"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "ai-duelist-mulligan",
+   "group": "allies",
+   "what": "The AI keeps a hand with a sensible land count and redraws otherwise.",
+   "input": "",
+   "numbers": {
+    "lands": "2-5"
+   },
+   "feedback": "",
+   "needs": [
+    "mulligan-redraw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-duelist-fixed-deck",
+   "group": "allies",
+   "what": "Each AI opponent uses a fixed themed deck.",
+   "input": "",
+   "numbers": {
+    "opponents": "8"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-difficulty-bonus",
+   "group": "allies",
+   "what": "Difficulty levels change how deep the AI looks and how often it errs.",
+   "input": "",
+   "numbers": {
+    "levels": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "ai-draft-picker",
+   "group": "allies",
+   "what": "Draft bots pick by card rating and settle into two colours after a few picks.",
+   "input": "",
+   "numbers": {
+    "picks_to_settle": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "mode-draft-pick"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "ai-deck-builder",
+   "group": "allies",
+   "what": "AI builds a limited deck of about 17 lands and 23 spells in two colours.",
+   "input": "",
+   "numbers": {
+    "lands": "17"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "rules-engine-automatic",
+   "group": "match-rules",
+   "what": "The game enforces every rule and card text itself and asks the players only for choices.",
+   "input": "",
+   "numbers": {},
+   "feedback": "choice prompts",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-fixed-screen",
+  "card-table-zones",
+  "life-total-start",
+  "opening-hand-draw",
+  "deck-shuffle-random",
+  "mulligan-redraw",
+  "hand-smoothing-single-game",
+  "turn-phases-fixed",
+  "first-player-skips-draw",
+  "coin-toss-first",
+  "untap-permanents",
+  "draw-per-turn",
+  "deck-out-loss",
+  "land-drop-once",
+  "tap-for-mana",
+  "auto-tap-pay",
+  "mana-colours-five",
+  "card-cost-cast",
+  "card-types",
+  "timing-main-phase-only",
+  "timing-instant",
+  "stack-last-in-first-out",
+  "priority-pass",
+  "auto-pass-stops",
+  "creature-power-toughness",
+  "damage-wears-off",
+  "summoning-sickness",
+  "combat-declare-attackers",
+  "combat-declare-blockers",
+  "combat-damage-simultaneous",
+  "keyword-flying",
+  "keyword-haste",
+  "ability-triggered",
+  "targeting-arrow",
+  "effect-destroy-target",
+  "effect-direct-damage",
+  "effect-pump-stats",
+  "effect-draw-cards",
+  "effect-gain-life",
+  "hand-size-limit",
+  "concede-button",
+  "turn-timer",
+  "match-best-of-one-three",
+  "deck-size-rules",
+  "deck-builder-screen",
+  "collection-screen",
+  "starter-decks",
+  "tutorial-scripted-duels",
+  "card-hover-zoom",
+  "phase-ribbon-hud",
+  "life-total-hud",
+  "deck-discard-counts-hud",
+  "stack-list-hud",
+  "card-play-animations",
+  "booster-pack-open",
+  "rarity-tiers",
+  "currency-gold-gems",
+  "daily-quests",
+  "daily-win-rewards",
+  "mode-select-screen",
+  "ai-duelist-curve-play",
+  "ai-duelist-attack-decision",
+  "ai-duelist-block-decision",
+  "ai-duelist-removal-target",
+  "ai-duelist-mulligan",
+  "ai-duelist-fixed-deck",
+  "ai-difficulty-bonus",
+  "rules-engine-automatic",
+  "achievements-list",
+  "settings-menu",
+  "title-menu",
+  "music-per-area"
+ ],
+ "not_sure": [
+  "The opening hand smoothing rule in single-game matches is not public.",
+  "Poison loss at 10 counters, hand limit 7, summoning sickness and the full evergreen keyword list are memory.",
+  "Ranked tier names and counts per season are memory; the local version may drop ranked anyway.",
+  "Draft bot pick rules and AI deck building (17 lands, 23 spells) are memory and our own design."
+ ]
+}

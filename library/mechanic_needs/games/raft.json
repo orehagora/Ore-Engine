@@ -1,0 +1,2035 @@
+{
+ "key": "raft",
+ "world": "endless world",
+ "camera": [
+  "first person",
+  "third person follow"
+ ],
+ "unit": "island",
+ "atoms": [
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "The view is from the eyes of the body; the body is mostly hidden.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "The mouse or right stick turns the view; vertical look is clamped.",
+   "input": "mouse / right stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "view-toggle-first-third",
+   "group": "camera",
+   "what": "A setting shows the player from behind instead.",
+   "input": "view key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The body walks on the ground in the direction pushed, at a set speed.",
+   "input": "stick or WASD",
+   "numbers": {},
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sprint",
+   "group": "movement",
+   "what": "Holding a key runs faster than walking, usually at a cost (stamina, noise or no shooting).",
+   "input": "hold run key",
+   "numbers": {},
+   "feedback": "faster steps, view kick",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jumping",
+   "group": "movement",
+   "what": "The body leaves the ground upward and falls back under gravity.",
+   "input": "jump button",
+   "numbers": {},
+   "feedback": "jump and land animation, sound",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crouch",
+   "group": "movement",
+   "what": "Holding a key lowers the body: smaller, slower, fits under low things.",
+   "input": "hold crouch",
+   "numbers": {},
+   "feedback": "lower view or body",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swimming",
+   "group": "movement",
+   "what": "The player swims at the sea surface around the raft and islands.",
+   "input": "move in water",
+   "numbers": {},
+   "feedback": "swim animation, splashes",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "swimming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "diving",
+   "group": "movement",
+   "what": "The player dives under water to reach items and caves.",
+   "input": "press dive or down in water",
+   "numbers": {},
+   "feedback": "dive animation",
+   "needs": [
+    "swimming"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "diving",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drown-breath",
+   "group": "hazards",
+   "what": "Under water a breath meter drains; when it is empty health drops until surfacing.",
+   "input": "stay underwater",
+   "numbers": {
+    "air": "unknown"
+   },
+   "feedback": "breath bar, warning",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "breath-gear-extend",
+   "group": "inventory",
+   "what": "Diving gear such as an air tank and flippers extends breath or swim speed.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "drown-breath"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ladder-climb-out",
+   "group": "movement",
+   "what": "Ladders on the raft edge let the player climb out of the sea.",
+   "input": "move into ladder",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "swimming"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fall-damage",
+   "group": "damage",
+   "what": "Falls from towers, ships and cliffs hurt.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hurt sound, health drop",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ocean-endless",
+   "group": "world",
+   "what": "An endless open sea with no edge surrounds the raft; islands come and go as it drifts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "raft-floating-platform",
+   "group": "building",
+   "what": "The raft is a floating platform that moves on the sea and carries everything on it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ocean-endless"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "raft-drift-current",
+   "group": "world",
+   "what": "A constant current carries the raft along.",
+   "input": "",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "sea moves past",
+   "needs": [
+    "raft-floating-platform"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "raft-anchor",
+   "group": "vehicles",
+   "what": "A dropped anchor stops the raft drifting; raising it lets it drift again.",
+   "input": "use anchor",
+   "numbers": {},
+   "feedback": "rope",
+   "needs": [
+    "raft-drift-current"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "raft-sail-steer",
+   "group": "vehicles",
+   "what": "A sail turned toward the wind moves and steers the raft.",
+   "input": "use and turn sail",
+   "numbers": {},
+   "feedback": "sail fills",
+   "needs": [
+    "raft-floating-platform"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "raft-engine-steering",
+   "group": "vehicles",
+   "what": "Fuelled engines and a steering wheel drive the raft in a chosen direction.",
+   "input": "use wheel",
+   "numbers": {},
+   "feedback": "engine sound",
+   "needs": [
+    "raft-floating-platform",
+    "power-fuel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "raft-paddle",
+   "group": "vehicles",
+   "what": "A paddle moves the raft slowly by hand.",
+   "input": "swing paddle",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "raft-floating-platform"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "raft-tile-build-grid",
+   "group": "building",
+   "what": "The raft grows by placing square floor tiles next to existing ones on a grid.",
+   "input": "hammer, pick piece",
+   "numbers": {},
+   "feedback": "ghost preview",
+   "needs": [
+    "raft-floating-platform"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-attach-pieces",
+   "group": "building",
+   "what": "Walls, roofs, stairs, pillars and floors attach to the grid to make rooms and storeys.",
+   "input": "hammer",
+   "numbers": {},
+   "feedback": "ghost preview",
+   "needs": [
+    "raft-tile-build-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-hammer-repair",
+   "group": "building",
+   "what": "The building tool never breaks and also repairs damaged tiles.",
+   "input": "hit damaged tile",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "raft-tile-build-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-remove-refund",
+   "group": "building",
+   "what": "Removing a placed piece returns some materials.",
+   "input": "remove tool",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "raft-tile-build-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "decorating",
+   "group": "building",
+   "what": "Furniture and decorations are placed on the raft.",
+   "input": "place",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "build-attach-pieces"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "decorating",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hook-throw-pull",
+   "group": "interaction",
+   "what": "A thrown hook on a line catches floating items and is reeled back to the raft with them.",
+   "input": "hold to throw, reel",
+   "numbers": {},
+   "feedback": "line, splash",
+   "needs": [
+    "floating-debris"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hook-durability-tiers",
+   "group": "inventory",
+   "what": "Hooks wear out after a number of catches; better hooks last longer.",
+   "input": "",
+   "numbers": {
+    "basic": "40",
+    "mid": "100",
+    "best": "200"
+   },
+   "feedback": "wear bar",
+   "needs": [
+    "hook-throw-pull",
+    "durability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "floating-debris",
+   "group": "pickups",
+   "what": "Planks, plastic, leaves, barrels and scrap float past on the current.",
+   "input": "",
+   "numbers": {},
+   "feedback": "items bobbing",
+   "needs": [
+    "raft-drift-current"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "collection-net",
+   "group": "building",
+   "what": "A net placed on the raft edge catches floating items that drift into it.",
+   "input": "place net",
+   "numbers": {},
+   "feedback": "items pile up",
+   "needs": [
+    "floating-debris"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loot-containers",
+   "group": "pickups",
+   "what": "Floating barrels and crates hold mixed items when opened.",
+   "input": "interact / hit",
+   "numbers": {},
+   "feedback": "open animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "loot-containers",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hunger",
+   "group": "status",
+   "what": "A hunger meter drops over time; at empty it drains health.",
+   "input": "eat",
+   "numbers": {
+    "rate": "unknown"
+   },
+   "feedback": "bar",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hunger",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "thirst",
+   "group": "status",
+   "what": "A thirst meter drops over time; at empty it drains health.",
+   "input": "drink",
+   "numbers": {
+    "rate": "unknown"
+   },
+   "feedback": "bar",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "thirst",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "water-purifier",
+   "group": "crafting",
+   "what": "A purifier on a fire turns sea water into drinking water; an electric one needs power.",
+   "input": "fill cup, wait",
+   "numbers": {},
+   "feedback": "steam, full cup",
+   "needs": [
+    "thirst"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cup-fill-carry",
+   "group": "inventory",
+   "what": "A cup or bottle is filled with sea water and carried to purify or drink.",
+   "input": "use at sea",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "thirst"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cooking",
+   "group": "crafting",
+   "what": "Raw food is cooked on a grill; raw food fills less or can sicken.",
+   "input": "place on grill",
+   "numbers": {},
+   "feedback": "sizzle",
+   "needs": [
+    "hunger"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cooking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cooking-pot-recipes",
+   "group": "crafting",
+   "what": "A pot combines set ingredients into dishes that fill more.",
+   "input": "fill pot",
+   "numbers": {
+    "dishes": "12"
+   },
+   "feedback": "",
+   "needs": [
+    "cooking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "juicer-drinks",
+   "group": "crafting",
+   "what": "A juicer makes drinks that mostly restore thirst.",
+   "input": "fill juicer",
+   "numbers": {
+    "drinks": "8"
+   },
+   "feedback": "",
+   "needs": [
+    "thirst"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "food-buffs",
+   "group": "status",
+   "what": "Some dishes give a timed effect: survive one fatal hit, run faster, bigger lungs, bonus health or faster swimming.",
+   "input": "eat",
+   "numbers": {
+    "fatal_save": "10 min",
+    "bonus": "+50 health"
+   },
+   "feedback": "buff icon",
+   "needs": [
+    "cooking-pot-recipes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fishing",
+   "group": "crafting",
+   "what": "A rod cast into the sea catches fish after a bite; rods wear out.",
+   "input": "cast, wait, reel",
+   "numbers": {
+    "catches": "10 or 30"
+   },
+   "feedback": "bobber",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "fishing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "farming",
+   "group": "crafting",
+   "what": "Seeds planted in plots grow into crops over time when watered.",
+   "input": "plant, water, harvest",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "growth stages",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "farming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crop-raid-birds",
+   "group": "enemies",
+   "what": "Birds dive at unguarded crops and eat them.",
+   "input": "",
+   "numbers": {
+    "health": "10"
+   },
+   "feedback": "bird dives",
+   "needs": [
+    "farming"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scarecrow-lure",
+   "group": "building",
+   "what": "A scarecrow draws birds away from crops.",
+   "input": "place",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "crop-raid-birds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "farm-animals",
+   "group": "crafting",
+   "what": "Caught animals kept on the raft give eggs, milk or wool while they have grass.",
+   "input": "catch, feed",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "farm-animals",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "animal-capture-net",
+   "group": "weapons",
+   "what": "A net launcher and a canister catch live animals to bring home.",
+   "input": "shoot net",
+   "numbers": {},
+   "feedback": "net wraps",
+   "needs": [
+    "farm-animals"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory",
+   "group": "inventory",
+   "what": "Items go in slots in an inventory screen; a backpack adds slots.",
+   "input": "inventory key",
+   "numbers": {},
+   "feedback": "inventory screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory-grid-limited",
+   "group": "inventory",
+   "what": "The inventory has a limited number of slots; a full inventory takes no more.",
+   "input": "",
+   "numbers": {},
+   "feedback": "full message",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-stack",
+   "group": "inventory",
+   "what": "Identical items stack in one slot up to a limit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stack count on slot",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hotbar",
+   "group": "inventory",
+   "what": "A short row of slots picks the item in hand with number keys.",
+   "input": "number keys / wheel",
+   "numbers": {},
+   "feedback": "highlighted slot",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hotbar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "backpack-extra-slots",
+   "group": "inventory",
+   "what": "Backpacks add more inventory slots.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "durability",
+   "group": "inventory",
+   "what": "Tools and weapons wear out with use and break at zero.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wear bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "durability",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "research-bench",
+   "group": "progression",
+   "what": "Found materials and items are researched at a bench to unlock their recipes.",
+   "input": "place item on bench",
+   "numbers": {},
+   "feedback": "new recipe message",
+   "needs": [
+    "crafting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blueprint-unlock",
+   "group": "progression",
+   "what": "Blueprints found on story islands unlock advanced recipes.",
+   "input": "pick up",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "crafting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crafting",
+   "group": "crafting",
+   "what": "Items are made from materials in a craft menu or at stations.",
+   "input": "craft menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "crafting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crafting-stations",
+   "group": "crafting",
+   "what": "Special stations craft advanced items.",
+   "input": "use station",
+   "numbers": {},
+   "feedback": "craft progress",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "crafting-stations",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "smelting",
+   "group": "crafting",
+   "what": "A smelter turns ore and sand into ingots and glass using fuel.",
+   "input": "load furnace",
+   "numbers": {},
+   "feedback": "flame, progress arrow",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "smelting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "recycler-machine",
+   "group": "crafting",
+   "what": "A machine breaks junk into basic parts.",
+   "input": "load",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "crafting-stations"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "power-batteries",
+   "group": "crafting",
+   "what": "Batteries power machines and lights and are charged by a wind turbine or charger.",
+   "input": "place",
+   "numbers": {},
+   "feedback": "charge level",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "power-fuel",
+   "group": "crafting",
+   "what": "A refiner turns biomass into fuel for engines and machines.",
+   "input": "load",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "zip-lines",
+   "group": "movement",
+   "what": "A zipline tool rides a rope between two points.",
+   "input": "jump to wire",
+   "numbers": {},
+   "feedback": "slide",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "zip-lines",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "land-vehicle-snow",
+   "group": "vehicles",
+   "what": "A small motor vehicle is driven over snow on cold islands.",
+   "input": "enter, drive",
+   "numbers": {},
+   "feedback": "engine",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "radio-code-receiver",
+   "group": "quests",
+   "what": "A radio receiver with an antenna picks up codes that mark a story island on a radar.",
+   "input": "use receiver",
+   "numbers": {},
+   "feedback": "code text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "radar-island-marker",
+   "group": "ui-hud",
+   "what": "A radar on the raft shows the bearing and distance to islands and the next story island.",
+   "input": "look at radar",
+   "numbers": {},
+   "feedback": "blips",
+   "needs": [
+    "radio-code-receiver"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "story-island-chain",
+   "group": "quests",
+   "what": "Fixed hand-built islands form a chain; each holds notes, a puzzle and the code to the next.",
+   "input": "",
+   "numbers": {
+    "islands": "8"
+   },
+   "feedback": "",
+   "needs": [
+    "radio-code-receiver"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "story-gate-by-tech",
+   "group": "progression",
+   "what": "Some story islands need gear first (engine and wheel, oxygen tanks, cold clothes).",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "story-island-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "notes-logs-readable",
+   "group": "dialogue",
+   "what": "Notes and voice logs found on islands tell the story.",
+   "input": "pick up / read",
+   "numbers": {},
+   "feedback": "note screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "puzzle-keys-doors",
+   "group": "puzzles",
+   "what": "Story islands use keys, codes and switches to open their rooms.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "story-island-chain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "islands-procedural",
+   "group": "world",
+   "what": "Random islands of different biomes appear as the raft drifts, with their own plants, animals and resources.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ocean-endless"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "biomes",
+   "group": "world",
+   "what": "The map is split into biome zones with their own creatures, resources and climate.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "biomes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gather-trees-rocks",
+   "group": "crafting",
+   "what": "Trees, bushes and rocks on islands are cut or picked for materials.",
+   "input": "axe / hand",
+   "numbers": {
+    "axe": "50-240 hits"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "metal-detector-dig",
+   "group": "interaction",
+   "what": "A metal detector finds buried items that a shovel digs up.",
+   "input": "sweep, dig",
+   "numbers": {
+    "uses": "450"
+   },
+   "feedback": "beep",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "binoculars",
+   "group": "interaction",
+   "what": "Binoculars zoom the view to look at far islands.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "zoomed view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "lighting-headlamp",
+   "group": "interaction",
+   "what": "A head lamp, lanterns and torches light dark interiors.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "light cone",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "day-night",
+   "group": "time",
+   "what": "Time of day passes and the light changes from day to night.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sky and light change",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "day-night",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weather",
+   "group": "world",
+   "what": "Storms come and go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rain, fog",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "weather",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "temperature-cold-biome",
+   "group": "status",
+   "what": "Cold islands drain warmth or health without warm clothing.",
+   "input": "wear warm clothes",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "temperature",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "Spears, a machete and a sword stab or slash; each wears with use.",
+   "input": "attack",
+   "numbers": {
+    "spear": "5-10",
+    "sword": "20"
+   },
+   "feedback": "swing, hit sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-spear-reach",
+   "group": "weapons",
+   "what": "A spear reaches further than other melee weapons, useful from the raft at swimmers' threats.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bow-arrows",
+   "group": "combat-ranged",
+   "what": "A bow fires arrows that drop with distance; arrows can be picked up again.",
+   "input": "draw and release",
+   "numbers": {
+    "damage": "10-20"
+   },
+   "feedback": "bow in view",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour",
+   "group": "health",
+   "what": "A helmet, body armour and gloves cut damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "armour number",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "armour",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "The player has a health number; damage lowers it and death comes at zero.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar",
+   "group": "ui-hud",
+   "what": "A bar or number shows the player's current health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "healing-items",
+   "group": "health",
+   "what": "Picking up or using a healing item restores health.",
+   "input": "walk over / use",
+   "numbers": {},
+   "feedback": "bar rises, sound",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-respawn-lose-items",
+   "group": "save",
+   "what": "After death the player respawns and loses part of the inventory.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shark-circle-raft",
+   "group": "enemies",
+   "what": "A big sea predator circles the raft and attacks swimmers.",
+   "input": "",
+   "numbers": {
+    "health": "150",
+    "bite": "30"
+   },
+   "feedback": "fin",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shark-bite-raft-tile",
+   "group": "enemies",
+   "what": "The predator gnaws one raft edge tile or net now and then while the player is near; the tile breaks if not saved.",
+   "input": "hit it",
+   "numbers": {
+    "interval": "about 5 min"
+   },
+   "feedback": "tile shakes",
+   "needs": [
+    "shark-circle-raft",
+    "raft-tile-build-grid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shark-retreat-on-hit",
+   "group": "enemies",
+   "what": "The predator swims off after taking a hit and returns later.",
+   "input": "hit it",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shark-circle-raft"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shark-bait-lure",
+   "group": "interaction",
+   "what": "Thrown bait draws the predator away for a while.",
+   "input": "throw bait",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shark-circle-raft"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-melee-contact",
+   "group": "enemies",
+   "what": "An enemy hurts the player by touching or striking at close range.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-chase",
+   "group": "enemies",
+   "what": "Land beasts patrol islands and attack on sight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-charge-rush",
+   "group": "enemies",
+   "what": "Hogs charge in a straight line.",
+   "input": "",
+   "numbers": {
+    "damage": "15-20"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-chase"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "charge-tackle",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-drop-rocks-from-air",
+   "group": "enemies",
+   "what": "Flying beasts carry and drop boulders on the player.",
+   "input": "",
+   "numbers": {
+    "damage": "15-35"
+   },
+   "feedback": "shadow below",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-indoor-pounce",
+   "group": "enemies",
+   "what": "Small dark-dwelling creatures pounce in interiors.",
+   "input": "",
+   "numbers": {
+    "damage": "10-14"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-chase"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-water-explode-poison",
+   "group": "enemies",
+   "what": "A puffed sea creature follows swimmers and explodes, then poisons.",
+   "input": "",
+   "numbers": {
+    "blast": "20",
+    "poison": "10 x 5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-water-only",
+   "group": "enemies",
+   "what": "Some sea creatures bite divers in caves and tunnels.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-swarm-unkillable",
+   "group": "enemies",
+   "what": "A bee swarm cannot be killed and stings; it can be caught with a net.",
+   "input": "",
+   "numbers": {
+    "sting": "5"
+   },
+   "feedback": "buzz",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-disable-not-die",
+   "group": "enemies",
+   "what": "Machine guards are switched off for a minute rather than killed.",
+   "input": "hit",
+   "numbers": {
+    "off": "60 s"
+   },
+   "feedback": "sparks",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-grab-hold",
+   "group": "enemies",
+   "what": "Pack animals bite and grab the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "grab animation",
+   "needs": [
+    "enemy-chase"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hazard-blocker-cleared-by-light",
+   "group": "hazards",
+   "what": "Floating stingers block a tunnel until a light clears them away.",
+   "input": "shine light",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-fight",
+   "group": "bosses",
+   "what": "A big enemy with lots of health holds an arena; beating it opens the way on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-lure-with-item",
+   "group": "bosses",
+   "what": "A big beast boss can be lured away from a spot with food.",
+   "input": "throw food",
+   "numbers": {
+    "health": "750"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-environment-kill",
+   "group": "bosses",
+   "what": "A weapon-proof boss must be lured into explosive pillars.",
+   "input": "dodge charge",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-multi-attack",
+   "group": "bosses",
+   "what": "A boss bites, throws rocks, jumps, charges, leaves acid and pins the player.",
+   "input": "",
+   "numbers": {
+    "health": "500"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "trophies-post-story",
+   "group": "meta",
+   "what": "After the story, special creatures can be hunted for trophies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-survival-bars",
+   "group": "ui-hud",
+   "what": "Health, hunger, thirst and breath show as bars with the hotbar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bars",
+   "needs": [
+    "hunger",
+    "thirst"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "message-feed",
+   "group": "ui-hud",
+   "what": "New research and pickups print short notices.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "difficulty",
+   "group": "ui-menus",
+   "what": "Modes change enemy damage and how fast hunger and thirst drop; a creative mode gives free resources.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creative-mode",
+   "group": "ui-menus",
+   "what": "A mode with unlimited resources and no threat for pure building.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "One world save per game.",
+   "input": "menu / automatic",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "The game saves by itself at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Doing set feats records an achievement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Sea, wind and gull sounds with calm music.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "first-person",
+  "mouse-look",
+  "view-toggle-first-third",
+  "walking",
+  "sprint",
+  "jumping",
+  "crouch",
+  "swimming",
+  "diving",
+  "drown-breath",
+  "breath-gear-extend",
+  "ladder-climb-out",
+  "fall-damage",
+  "ocean-endless",
+  "raft-floating-platform",
+  "raft-drift-current",
+  "raft-anchor",
+  "raft-sail-steer",
+  "raft-engine-steering",
+  "raft-paddle",
+  "raft-tile-build-grid",
+  "build-attach-pieces",
+  "build-hammer-repair",
+  "build-remove-refund",
+  "decorating",
+  "hook-throw-pull",
+  "hook-durability-tiers",
+  "floating-debris",
+  "collection-net",
+  "loot-containers",
+  "hunger",
+  "thirst",
+  "water-purifier",
+  "cup-fill-carry",
+  "cooking",
+  "cooking-pot-recipes",
+  "juicer-drinks",
+  "food-buffs",
+  "fishing",
+  "farming",
+  "crop-raid-birds",
+  "scarecrow-lure",
+  "farm-animals",
+  "animal-capture-net",
+  "inventory",
+  "inventory-grid-limited",
+  "item-stack",
+  "hotbar",
+  "backpack-extra-slots",
+  "durability",
+  "research-bench",
+  "blueprint-unlock",
+  "crafting",
+  "crafting-stations",
+  "smelting",
+  "recycler-machine",
+  "power-batteries",
+  "power-fuel",
+  "zip-lines",
+  "land-vehicle-snow",
+  "radio-code-receiver",
+  "radar-island-marker",
+  "story-island-chain",
+  "story-gate-by-tech",
+  "notes-logs-readable",
+  "puzzle-keys-doors",
+  "islands-procedural",
+  "biomes",
+  "gather-trees-rocks",
+  "metal-detector-dig",
+  "binoculars",
+  "lighting-headlamp",
+  "day-night",
+  "weather",
+  "temperature-cold-biome",
+  "melee-attack",
+  "weapon-spear-reach",
+  "bow-arrows",
+  "armour",
+  "hit-points",
+  "health-bar",
+  "healing-items",
+  "death-respawn-lose-items",
+  "shark-circle-raft",
+  "shark-bite-raft-tile",
+  "shark-retreat-on-hit",
+  "shark-bait-lure",
+  "enemy-melee-contact",
+  "enemy-chase",
+  "enemy-charge-rush",
+  "enemy-drop-rocks-from-air",
+  "enemy-indoor-pounce",
+  "enemy-water-explode-poison",
+  "enemy-water-only",
+  "enemy-swarm-unkillable",
+  "enemy-disable-not-die",
+  "enemy-grab-hold",
+  "hazard-blocker-cleared-by-light",
+  "boss-fight",
+  "boss-lure-with-item",
+  "boss-environment-kill",
+  "boss-multi-attack",
+  "trophies-post-story",
+  "hud-survival-bars",
+  "message-feed",
+  "difficulty",
+  "creative-mode",
+  "save-load",
+  "autosave",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "achievements",
+  "music-ambience"
+ ],
+ "not_sure": [
+  "Hunger and thirst rates, crop growth times, breath length and anchor/engine numbers are from memory.",
+  "Shark retreat rule disagrees between sources (any hit vs a set damage).",
+  "The full raft piece list, random-island kinds and difficulty numbers were not found.",
+  "How much inventory is lost on death in single player is not stated."
+ ]
+}

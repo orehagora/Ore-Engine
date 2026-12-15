@@ -1,0 +1,141 @@
+{
+ "key": "olliolli",
+ "title": "level 1 of 5 in world 1 (5 worlds x 5 levels x 2 versions)",
+ "archetype": "side_scroll_corridor",
+ "grid": 2,
+ "speed": 6,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "GROUND RUN",
+   "rect": [
+    0,
+    0,
+    40,
+    6
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "RAIL SECTION",
+   "rect": [
+    10,
+    6,
+    30,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "RAMP AND GAP",
+   "rect": [
+    10,
+    12,
+    30,
+    6
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "FINISH LINE",
+   "rect": [
+    20,
+    18,
+    20,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    39,
+    6
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    11,
+    12
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    39,
+    18
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    11,
+    7
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    11,
+    13
+   ]
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    12,
+    14
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    21,
+    19
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "notes": [
+  "30-90 s, pro version same scene with harder line choices"
+ ],
+ "mechanics": []
+}

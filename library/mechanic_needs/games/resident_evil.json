@@ -1,0 +1,2206 @@
+{
+ "key": "resident_evil",
+ "world": "fixed levels",
+ "camera": [
+  "fixed"
+ ],
+ "unit": "zone",
+ "atoms": [
+  {
+   "id": "level-based",
+   "group": "world",
+   "what": "One connected estate of rooms joined by doors: a main house, grounds, a side building, a cave and a lab, each reached in story order.",
+   "input": "",
+   "numbers": {
+    "zones": "5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interiors-enterable",
+   "group": "world",
+   "what": "Every room is a separate space reached through a door; no open outdoors.",
+   "input": "",
+   "numbers": {},
+   "feedback": "indoor sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "interiors",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fixed-camera",
+   "group": "camera",
+   "what": "Each room or room part is seen from a placed camera on a pre-drawn backdrop; walking into the next zone cuts to its camera.",
+   "input": "",
+   "numbers": {
+    "cameras_per_room": "1-3"
+   },
+   "feedback": "hard cut",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fixed-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-cut-hold-direction",
+   "group": "camera",
+   "what": "After a camera cut the steering stays relative to the body, so the held direction keeps working across the cut.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "fixed-camera",
+    "tank-controls"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "door-transition-scene",
+   "group": "world",
+   "what": "Opening a door plays a short first-person door-opening scene that covers the load of the next room.",
+   "input": "use on door",
+   "numbers": {
+    "length": "3-5 s"
+   },
+   "feedback": "slow door swing, creak",
+   "needs": [
+    "door-open"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "door-transition-skip",
+   "group": "ui-menus",
+   "what": "A later version lets the door scene be skipped.",
+   "input": "button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "door-transition-scene"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "door-open",
+   "group": "level-pieces",
+   "what": "Doors open when used or approached and let the body through.",
+   "input": "use / walk in",
+   "numbers": {},
+   "feedback": "door anim, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tank-controls",
+   "group": "movement",
+   "what": "Up walks forward the way the body faces, down walks backward, left and right turn on the spot.",
+   "input": "d-pad",
+   "numbers": {},
+   "feedback": "turn in place",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run-hold",
+   "group": "movement",
+   "what": "Holding a button turns walking into a run.",
+   "input": "hold run",
+   "numbers": {},
+   "feedback": "run animation",
+   "needs": [
+    "tank-controls"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk-backward-slow",
+   "group": "movement",
+   "what": "Pressing back walks slowly backward while still facing forward.",
+   "input": "down",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tank-controls"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quick-turn",
+   "group": "movement",
+   "what": "A later version adds a half-turn by pressing back with run; the original has none.",
+   "input": "back + run",
+   "numbers": {},
+   "feedback": "fast spin",
+   "needs": [
+    "tank-controls"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "stairs-pan",
+   "group": "camera",
+   "what": "Climbing stairs or a ladder plays a short climb with a camera pan between floors.",
+   "input": "use at stairs or ladder",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "push-object",
+   "group": "level-pieces",
+   "what": "Walking into a statue or crate pushes it slowly along the floor onto a marked spot.",
+   "input": "walk into it",
+   "numbers": {},
+   "feedback": "scraping sound",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pushing-blocks",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "aim-ready-stand-still",
+   "group": "combat-ranged",
+   "what": "Holding the ready button raises the weapon; the body cannot walk while aiming, only turn on the spot.",
+   "input": "hold ready",
+   "numbers": {},
+   "feedback": "weapon raised",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aim-high-low",
+   "group": "combat-ranged",
+   "what": "While aiming, up and down tilt the aim to high or low targets.",
+   "input": "up / down while aiming",
+   "numbers": {
+    "angles": "3"
+   },
+   "feedback": "arm angle",
+   "needs": [
+    "aim-ready-stand-still"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aim-auto-nearest",
+   "group": "combat-ranged",
+   "what": "The ready aim turns to the nearest enemy in front by itself (missing on one regional release, a setting on another).",
+   "input": "",
+   "numbers": {},
+   "feedback": "body turns to target",
+   "needs": [
+    "aim-ready-stand-still"
+   ],
+   "excludes": [
+    "aim-manual-toggle"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "auto-aim",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooting",
+   "group": "combat-ranged",
+   "what": "Pressing action while ready fires the weapon.",
+   "input": "action while ready",
+   "numbers": {},
+   "feedback": "flash, bang",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hitscan-shot",
+   "group": "combat-ranged",
+   "what": "The shot hits the first thing on its line at once, with no travel time.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "impact puff",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-knife-stab",
+   "group": "combat-melee",
+   "what": "A knife slashes at close range without ammo, weak against most enemies but strong against small fliers.",
+   "input": "ready + action",
+   "numbers": {
+    "damage": "8",
+    "vs_flier": "50"
+   },
+   "feedback": "slash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-handgun-basic",
+   "group": "weapons",
+   "what": "A sidearm with common ammo and modest damage, the main weapon.",
+   "input": "fire",
+   "numbers": {
+    "damage": "9",
+    "interval": "0.57 s"
+   },
+   "feedback": "",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-shotgun-spread",
+   "group": "weapons",
+   "what": "A shotgun hits hard close up and an upward aim can blow a shambler's head off at once.",
+   "input": "fire",
+   "numbers": {
+    "damage": "20",
+    "interval": "0.50 s"
+   },
+   "feedback": "pellet spread",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-magnum-rare",
+   "group": "weapons",
+   "what": "A heavy revolver with huge damage and very little ammo.",
+   "input": "fire",
+   "numbers": {
+    "damage": "60",
+    "interval": "0.93 s"
+   },
+   "feedback": "",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-grenade-launcher",
+   "group": "weapons",
+   "what": "A launcher fires explosive, acid or flame rounds, each round type best against different enemies; one character only.",
+   "input": "fire, switch round",
+   "numbers": {
+    "explosive_vs_hunter": "50",
+    "acid_vs_snake": "120"
+   },
+   "feedback": "blast",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grenade-round-types",
+   "group": "weapons",
+   "what": "One launcher takes several ammo kinds that are loaded by picking the ammo on the item screen.",
+   "input": "pick ammo",
+   "numbers": {
+    "kinds": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "weapon-grenade-launcher"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-flamethrower",
+   "group": "weapons",
+   "what": "A short-range flame stream with a fuel bar.",
+   "input": "hold fire",
+   "numbers": {
+    "damage": "20 per hit"
+   },
+   "feedback": "flame",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-rocket-one-shot",
+   "group": "weapons",
+   "what": "A rocket launcher kills anything in one hit; given for the final fight or unlocked with infinite ammo.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "blast",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-rapid-fire",
+   "group": "weapons",
+   "what": "A later version adds automatic guns firing about fifteen rounds a second.",
+   "input": "hold fire",
+   "numbers": {
+    "rate": "15 per s"
+   },
+   "feedback": "",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo",
+   "group": "weapons",
+   "what": "Each gun uses its own ammo kind.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo counter",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-stack-slot",
+   "group": "inventory",
+   "what": "Ammo of one kind stacks in one inventory slot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "count on slot",
+   "needs": [
+    "inventory-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-load-from-menu",
+   "group": "weapons",
+   "what": "A gun is reloaded by choosing its ammo on the item screen, or by itself when empty and ammo is carried.",
+   "input": "menu / automatic",
+   "numbers": {},
+   "feedback": "reload animation",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-reserve-no-regen",
+   "group": "weapons",
+   "what": "Ammo is only what is placed in rooms; enemies drop nothing and nothing respawns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "reserve count",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "equip-weapon-menu",
+   "group": "inventory",
+   "what": "The weapon in hand is chosen on the item screen.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "equipped icon",
+   "needs": [
+    "inventory-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "Health is hidden as a number; damage moves the player through five states down to dead.",
+   "input": "",
+   "numbers": {
+    "states": "5"
+   },
+   "feedback": "health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-state-trace",
+   "group": "ui-hud",
+   "what": "The item screen shows a heartbeat line coloured by state: fine, fine, caution, danger.",
+   "input": "open item screen",
+   "numbers": {
+    "states": "5"
+   },
+   "feedback": "heartbeat trace",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk-slow-injured",
+   "group": "movement",
+   "what": "At danger health the body limps and moves slower.",
+   "input": "",
+   "numbers": {},
+   "feedback": "limp, hand on side",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-health-differs",
+   "group": "health",
+   "what": "The two playable characters have different health and slot counts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "multiple-playable-characters"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "herb-heal",
+   "group": "health",
+   "what": "A herb item heals a share of health when used.",
+   "input": "use from menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "herb-mix-combine",
+   "group": "crafting",
+   "what": "Two herbs can be combined into one slot item with a bigger effect; one kind only boosts another and cannot be used alone.",
+   "input": "combine in menu",
+   "numbers": {},
+   "feedback": "new icon",
+   "needs": [
+    "combine-items"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "combine-items",
+   "group": "puzzles",
+   "what": "Two items are combined on the item screen to make one.",
+   "input": "pick, combine",
+   "numbers": {},
+   "feedback": "new item appears",
+   "needs": [
+    "inventory-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "combine-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "first-aid-full-heal",
+   "group": "health",
+   "what": "A spray item restores health fully.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-poison",
+   "group": "status",
+   "what": "A poison bite drains health over time until cured.",
+   "input": "",
+   "numbers": {},
+   "feedback": "purple trace, slower",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "antidote-cure",
+   "group": "health",
+   "what": "One herb kind cures poison.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-poison"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory-slots-fixed",
+   "group": "inventory",
+   "what": "The player carries a few slots; every item, key or ammo stack takes one whole slot.",
+   "input": "",
+   "numbers": {
+    "slots": "6 or 8"
+   },
+   "feedback": "slot grid",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-box-shared",
+   "group": "inventory",
+   "what": "Storage boxes in safe rooms all share one stored contents, so an item put in one can be taken out at any other.",
+   "input": "use at box",
+   "numbers": {},
+   "feedback": "box screen",
+   "needs": [
+    "inventory-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-pick-up",
+   "group": "interaction",
+   "what": "Items lie in rooms and are taken with the action button if a slot is free.",
+   "input": "action",
+   "numbers": {},
+   "feedback": "\"take it?\" prompt",
+   "needs": [
+    "inventory-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pickups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory-full-leave",
+   "group": "inventory",
+   "what": "With no free slot an item cannot be taken and stays where it lies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "\"no room\" message",
+   "needs": [
+    "inventory-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-drop-discard",
+   "group": "inventory",
+   "what": "Some used items (spent keys) can be thrown away to free a slot.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "inventory-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "examine-inventory-item",
+   "group": "inventory",
+   "what": "An item can be turned and looked at; some show hidden details.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "3D view",
+   "needs": [
+    "inventory-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inspect-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "door-locked-key",
+   "group": "level-pieces",
+   "what": "Many doors are locked and open only with their own matching key item.",
+   "input": "use the door with the key",
+   "numbers": {
+    "keys": "8-10 (memory)"
+   },
+   "feedback": "locked rattle, \"it's locked\"",
+   "needs": [
+    "inventory-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lock-pick-plain-doors",
+   "group": "level-pieces",
+   "what": "One character carries a pick that opens plain small locks without a key.",
+   "input": "use door",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "door-locked-key"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "key-auto-use",
+   "group": "interaction",
+   "what": "Walking into a locked door with its key carried uses the key automatically.",
+   "input": "use door",
+   "numbers": {},
+   "feedback": "\"used the key\"",
+   "needs": [
+    "door-locked-key"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crest-puzzle-lock",
+   "group": "puzzles",
+   "what": "A door or wall opens only when the right emblems or crests are set in their slots.",
+   "input": "use item at slot",
+   "numbers": {
+    "locks": "4"
+   },
+   "feedback": "mechanism sound",
+   "needs": [
+    "use-item-on-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "use-item-on-object",
+   "group": "puzzles",
+   "what": "An item from the bag is used on a spot in the room to make something happen.",
+   "input": "action at spot",
+   "numbers": {},
+   "feedback": "success animation and state change, or a 'that won't work' line",
+   "needs": [
+    "inventory-slots-fixed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "use-item-on",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "emblem-swap-trap",
+   "group": "puzzles",
+   "what": "Taking an item off a mount without putting a matching one in its place springs a trap or locks a door.",
+   "input": "swap item",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "use-item-on-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "puzzle-music-piece",
+   "group": "puzzles",
+   "what": "Playing a melody read from a sheet on an instrument opens a hidden way.",
+   "input": "use instrument with sheet",
+   "numbers": {},
+   "feedback": "tune",
+   "needs": [
+    "use-item-on-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "puzzle-picture-order",
+   "group": "puzzles",
+   "what": "Switches on paintings must be pressed in an order hinted by a note; a wrong order hurts or traps.",
+   "input": "press switches",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "switches"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "switches",
+   "group": "level-pieces",
+   "what": "A switch or lever changes something elsewhere (opens a door, moves a platform).",
+   "input": "use / hit",
+   "numbers": {},
+   "feedback": "click, the change",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "switches",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "puzzle-crush-room",
+   "group": "hazards",
+   "what": "A trap room's ceiling comes down unless the way out is opened in time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "grinding ceiling",
+   "needs": [
+    "hazards"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hazards",
+   "group": "hazards",
+   "what": "Touching a hazard (spikes, fire, acid) hurts or kills.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hurt sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hazards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "puzzle-water-valve",
+   "group": "puzzles",
+   "what": "A valve or battery turns on a machine elsewhere: drains a pool or powers a lift.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "switches"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "files-readable",
+   "group": "interaction",
+   "what": "Documents found around the place can be read and kept in a file list; some carry codes or hints.",
+   "input": "action to pick up, menu to read",
+   "numbers": {},
+   "feedback": "page view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "area-map-pickup",
+   "group": "ui-menus",
+   "what": "A map item for each area fills in the map screen; rooms already walked show too.",
+   "input": "pick up map",
+   "numbers": {},
+   "feedback": "map pages",
+   "needs": [
+    "map-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-screen",
+   "group": "ui-menus",
+   "what": "A map screen shows rooms and the player's spot.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "room map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "map-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-door-state",
+   "group": "ui-hud",
+   "what": "The map marks locked, open and used doors.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured doors",
+   "needs": [
+    "map-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "save-typewriter-item",
+   "group": "save",
+   "what": "Saving is only at desks in safe rooms and uses up one save item from the bag.",
+   "input": "use desk with item",
+   "numbers": {
+    "save_items": "18-27"
+   },
+   "feedback": "save screen",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "The game state is written to a save and can be loaded back.",
+   "input": "menu / automatic",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-slots",
+   "group": "save",
+   "what": "Several separate save files can be kept and picked.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "slot list",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-slots",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "safe-room",
+   "group": "world",
+   "what": "Some rooms hold a save desk and a shared box, have calm music and no enemies.",
+   "input": "",
+   "numbers": {
+    "count": "about 6"
+   },
+   "feedback": "calm music",
+   "needs": [
+    "item-box-shared"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-reload-save",
+   "group": "save",
+   "what": "Death ends play with a death screen; the player reloads the last save.",
+   "input": "",
+   "numbers": {},
+   "feedback": "\"you died\" screen",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-no-respawn",
+   "group": "enemies",
+   "what": "Enemies are placed by hand and killed ones stay dead; a cleared room stays clear.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-wake-on-enter",
+   "group": "enemies",
+   "what": "Enemies in a room only start moving when the player enters it, with no sight check.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-bodies-persist",
+   "group": "enemies",
+   "what": "Killed enemies stay lying on the floor where they fell.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-hp-random-range",
+   "group": "enemies",
+   "what": "A common enemy's health is picked at random within a range when it spawns.",
+   "input": "",
+   "numbers": {
+    "range": "18-99 (reported)"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-shambler-slow",
+   "group": "enemies",
+   "what": "A common enemy walks slowly and straight at the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "moan",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-grab-bite",
+   "group": "enemies",
+   "what": "Within arm's reach the enemy grabs and bites; the hold keeps biting until shaken off.",
+   "input": "shake stick to break free",
+   "numbers": {},
+   "feedback": "grab animation, blood",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-rise-again",
+   "group": "enemies",
+   "what": "An enemy knocked down but not finished gets up again after a while.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rising animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ambush-lying",
+   "group": "enemies",
+   "what": "Some enemies lie still like corpses and rise or grab at the ankles as the player passes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-stagger-on-hit",
+   "group": "enemies",
+   "what": "A shot enemy staggers back a step.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stagger",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-knockdown-heavy",
+   "group": "enemies",
+   "what": "A strong shot knocks an enemy flat.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fall animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-decapitate-chance",
+   "group": "enemies",
+   "what": "A shot can sometimes take the head off and kill at once.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-pack-fast",
+   "group": "enemies",
+   "what": "Infected dogs come in packs, run faster than the player and leap to bite.",
+   "input": "",
+   "numbers": {
+    "pack": "2-4"
+   },
+   "feedback": "barks",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-window-crash",
+   "group": "enemies",
+   "what": "At set points enemies crash in through windows as the player walks a corridor.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glass breaking",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flier-swoop",
+   "group": "enemies",
+   "what": "Birds circle in one hall, then dive at the player.",
+   "input": "",
+   "numbers": {
+    "flock": "3-5"
+   },
+   "feedback": "wing flaps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-plant-static-reach",
+   "group": "enemies",
+   "what": "A rooted plant does not move but lashes vines at reach, holding and poisoning; only the stump takes damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "vine lash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ceiling-dropper",
+   "group": "enemies",
+   "what": "Spiders and hanging mutants drop from the ceiling or a web onto the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "thud",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-swarm-poison",
+   "group": "enemies",
+   "what": "A swarm of small fliers flies at the player and stings with poison; fire kills them at once.",
+   "input": "",
+   "numbers": {},
+   "feedback": "buzz",
+   "needs": [
+    "status-poison"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-vent-spawn",
+   "group": "enemies",
+   "what": "Small enemies come out of vents or holes at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-water-bound",
+   "group": "enemies",
+   "what": "A big swimmer stays in a flooded room and bites anyone near the water's edge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-leap-attack",
+   "group": "enemies",
+   "what": "A fast enemy leaps at the player from a distance.",
+   "input": "",
+   "numbers": {
+    "health": "up to 111 (reported)"
+   },
+   "feedback": "leap",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-instant-kill-swipe",
+   "group": "enemies",
+   "what": "At close range a strong enemy can swipe and kill outright from any health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "head swipe",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-fire-weak",
+   "group": "enemies",
+   "what": "Some enemies die at once or take far more damage from fire.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-fight",
+   "group": "bosses",
+   "what": "Five bosses hold fixed arenas, each with its own pattern.",
+   "input": "",
+   "numbers": {
+    "bosses": "5"
+   },
+   "feedback": "boss health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-arena-room",
+   "group": "bosses",
+   "what": "Each region ends in a boss fought in its own room; it cannot be skipped.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-spider-charge",
+   "group": "bosses",
+   "what": "A big spider boss bites with poison and charges.",
+   "input": "",
+   "numbers": {
+    "health": "204 (reported)"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-fight",
+    "status-poison"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-snake-two-fights",
+   "group": "bosses",
+   "what": "A giant snake boss bites and coils, and is fought twice in different rooms.",
+   "input": "",
+   "numbers": {
+    "health": "about 300 (reported)"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-chemical-weaken",
+   "group": "bosses",
+   "what": "A rooted plant boss is weakened by a chemical item used in another room before the fight.",
+   "input": "use item elsewhere",
+   "numbers": {},
+   "feedback": "boss wilts",
+   "needs": [
+    "boss-fight",
+    "use-item-on-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-ambush-tree",
+   "group": "bosses",
+   "what": "A mini-boss drops from a tree at a fixed spot and grabs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-final-two-stage",
+   "group": "bosses",
+   "what": "The final boss fights in two stages; a dropped rocket launcher ends it in one hit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-fight",
+    "weapon-rocket-one-shot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-phases",
+   "group": "bosses",
+   "what": "At health thresholds the boss changes its attacks or behaviour.",
+   "input": "",
+   "numbers": {},
+   "feedback": "roar, change of look",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "boss-phases",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "escape-timer-to-exit",
+   "group": "match-rules",
+   "what": "After the self-destruct is set, the player must reach the exit before the clock runs out.",
+   "input": "",
+   "numbers": {
+    "time": "5 min (memory)"
+   },
+   "feedback": "countdown, alarm",
+   "needs": [
+    "timer-display"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "timer-display",
+   "group": "ui-hud",
+   "what": "A clock on screen shows time elapsed or left.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clock text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "multiple-playable-characters",
+   "group": "world",
+   "what": "Two characters: one has more health and fewer slots, the other more slots, a lock pick and a launcher.",
+   "input": "pick at start",
+   "numbers": {
+    "characters": "2"
+   },
+   "feedback": "chapter title shows who",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-select",
+   "group": "ui-menus",
+   "what": "A start screen picks which character to play.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "roster screen",
+   "needs": [
+    "multiple-playable-characters"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "character-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "partner-scripted-help",
+   "group": "allies",
+   "what": "A partner appears at set moments, gives items, heals or saves the player from a trap.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "partner-may-die",
+   "group": "allies",
+   "what": "A partner can die or live depending on the player's choices and speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "partner-scripted-help"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "partner-rescue-cell",
+   "group": "quests",
+   "what": "A teammate locked in a cell can be freed with a key for a better ending.",
+   "input": "use key on cell",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "door-locked-key"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-choice-two",
+   "group": "dialogue",
+   "what": "At some story points the player picks one of two answers that changes events.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "two options",
+   "needs": [
+    "story-flags"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "dialogue-choices",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "story-flags",
+   "group": "world",
+   "what": "Earlier choices and events set flags that later scenes read to change what happens.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "endings-by-final-state",
+   "group": "progression",
+   "what": "The ending depends on which partners were saved and whether the escape was in time.",
+   "input": "",
+   "numbers": {
+    "endings": "4 per character"
+   },
+   "feedback": "ending scene",
+   "needs": [
+    "story-flags"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cutscenes",
+   "group": "meta",
+   "what": "Non-playable scenes play between parts of play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cutscene-skip",
+   "group": "ui-menus",
+   "what": "A button skips a cutscene.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cutscenes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-weapon-fast-finish",
+   "group": "progression",
+   "what": "Finishing under a time limit unlocks an infinite-ammo rocket launcher for the next run.",
+   "input": "",
+   "numbers": {
+    "limit": "3 h"
+   },
+   "feedback": "unlock",
+   "needs": [
+    "weapon-rocket-one-shot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run-timer",
+   "group": "match-rules",
+   "what": "Total play time is kept and shown at the end with a rank.",
+   "input": "",
+   "numbers": {},
+   "feedback": "time on results",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "match-clock",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "difficulty",
+   "group": "ui-menus",
+   "what": "A choice sets ammo amount, enemy layout and enemy speed; the easy mode doubles ammo.",
+   "input": "menu",
+   "numbers": {
+    "modes": "2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Mostly quiet rooms with low ambience; calm music in safe rooms; short stings at shocks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-cue-trigger",
+   "group": "audio-feedback",
+   "what": "Entering a marked place starts a music piece that fades in and out.",
+   "input": "walk into zone",
+   "numbers": {},
+   "feedback": "music swells",
+   "needs": [
+    "music-ambience"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "footsteps",
+   "group": "audio-feedback",
+   "what": "Steps sound different on wood, stone and carpet.",
+   "input": "",
+   "numbers": {},
+   "feedback": "step sounds",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "footsteps",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The body walks on the ground in the direction pushed, at a set speed.",
+   "input": "stick or WASD",
+   "numbers": {},
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "The item screen pauses play and holds items, files, map and options.",
+   "input": "menu button",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "darkness-zones",
+   "group": "world",
+   "what": "Rooms are dim with few lights; dark corners hide enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-sparkle",
+   "group": "ui-hud",
+   "what": "Pickable items glint in the backdrop so they can be seen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sparkle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "level-based",
+  "interiors-enterable",
+  "fixed-camera",
+  "camera-cut-hold-direction",
+  "door-transition-scene",
+  "door-open",
+  "tank-controls",
+  "run-hold",
+  "walk-backward-slow",
+  "stairs-pan",
+  "push-object",
+  "aim-ready-stand-still",
+  "aim-high-low",
+  "aim-auto-nearest",
+  "shooting",
+  "hitscan-shot",
+  "melee-knife-stab",
+  "weapon-handgun-basic",
+  "weapon-shotgun-spread",
+  "weapon-magnum-rare",
+  "weapon-grenade-launcher",
+  "grenade-round-types",
+  "weapon-flamethrower",
+  "weapon-rocket-one-shot",
+  "ammo",
+  "ammo-stack-slot",
+  "ammo-load-from-menu",
+  "ammo-reserve-no-regen",
+  "equip-weapon-menu",
+  "hit-points",
+  "health-state-trace",
+  "walk-slow-injured",
+  "character-health-differs",
+  "herb-heal",
+  "herb-mix-combine",
+  "combine-items",
+  "first-aid-full-heal",
+  "status-poison",
+  "antidote-cure",
+  "inventory-slots-fixed",
+  "item-box-shared",
+  "item-pick-up",
+  "inventory-full-leave",
+  "item-drop-discard",
+  "examine-inventory-item",
+  "door-locked-key",
+  "lock-pick-plain-doors",
+  "key-auto-use",
+  "crest-puzzle-lock",
+  "use-item-on-object",
+  "emblem-swap-trap",
+  "puzzle-music-piece",
+  "puzzle-picture-order",
+  "switches",
+  "puzzle-crush-room",
+  "hazards",
+  "puzzle-water-valve",
+  "files-readable",
+  "area-map-pickup",
+  "map-screen",
+  "map-door-state",
+  "save-typewriter-item",
+  "save-load",
+  "save-slots",
+  "safe-room",
+  "death-reload-save",
+  "enemy-no-respawn",
+  "enemy-wake-on-enter",
+  "enemy-bodies-persist",
+  "enemy-hp-random-range",
+  "enemy-shambler-slow",
+  "enemy-grab-bite",
+  "enemy-rise-again",
+  "enemy-ambush-lying",
+  "enemy-stagger-on-hit",
+  "enemy-knockdown-heavy",
+  "enemy-decapitate-chance",
+  "enemy-pack-fast",
+  "enemy-window-crash",
+  "enemy-flier-swoop",
+  "enemy-plant-static-reach",
+  "enemy-ceiling-dropper",
+  "enemy-swarm-poison",
+  "enemy-vent-spawn",
+  "enemy-water-bound",
+  "enemy-leap-attack",
+  "enemy-instant-kill-swipe",
+  "enemy-fire-weak",
+  "boss-fight",
+  "boss-arena-room",
+  "boss-spider-charge",
+  "boss-snake-two-fights",
+  "boss-chemical-weaken",
+  "boss-ambush-tree",
+  "boss-final-two-stage",
+  "boss-phases",
+  "escape-timer-to-exit",
+  "timer-display",
+  "multiple-playable-characters",
+  "character-select",
+  "partner-scripted-help",
+  "partner-may-die",
+  "partner-rescue-cell",
+  "dialogue-choice-two",
+  "story-flags",
+  "endings-by-final-state",
+  "cutscenes",
+  "cutscene-skip",
+  "bonus-weapon-fast-finish",
+  "run-timer",
+  "difficulty",
+  "music-ambience",
+  "music-cue-trigger",
+  "footsteps",
+  "walking",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "darkness-zones",
+  "item-sparkle"
+ ],
+ "not_sure": [
+  "Enemy health numbers are fan reports that disagree; use them only as relative sizes.",
+  "Ammo per slot stack, heal amounts and character health values were not found.",
+  "Escape countdown length (about 5 minutes) is from memory.",
+  "The instant-kill head swipe of the leaping enemy and the final boss's one-hit head claw are from memory.",
+  "Partner behaviour (handing a heal, turning hostile) is partly memory.",
+  "Number of keys, crest locks and save rooms are memory estimates."
+ ]
+}

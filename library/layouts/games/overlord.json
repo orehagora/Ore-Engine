@@ -1,0 +1,284 @@
+{
+ "key": "overlord",
+ "title": "hub tower + first region (5 regions)",
+ "archetype": "hub_regions",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "TOWER HUB",
+   "rect": [
+    0,
+    0,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "VALLEY WALK",
+   "rect": [
+    20,
+    0,
+    30,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SWARM PUZZLE CORNER",
+   "rect": [
+    50,
+    0,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "NEST TO CLEAR",
+   "rect": [
+    64,
+    0,
+    18,
+    14
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "VILLAGE",
+   "rect": [
+    62,
+    14,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "LOCKED GATE",
+   "rect": [
+    54,
+    14,
+    8,
+    6
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "DUNGEON",
+   "rect": [
+    38,
+    14,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS LAIR",
+   "rect": [
+    18,
+    14,
+    20,
+    14
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    50,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    64,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    81,
+    14
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    62,
+    15
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    54,
+    15
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    38,
+    15
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "npc",
+   "at": [
+    3,
+    1
+   ]
+  },
+  {
+   "kind": "switch",
+   "at": [
+    51,
+    1
+   ],
+   "id": "A",
+   "label": "SWITCH A"
+  },
+  {
+   "kind": "key",
+   "at": [
+    65,
+    1
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    63,
+    15
+   ]
+  },
+  {
+   "kind": "boss",
+   "at": [
+    19,
+    15
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    20,
+    16
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 8
+    }
+   ]
+  },
+  {
+   "room": "r7",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "a hive per region opens a minion colour",
+  "long winding valleys"
+ ],
+ "mechanics": []
+}

@@ -1,0 +1,217 @@
+{
+ "key": "trackmania_nations_forever",
+ "title": "First track: start platform, straights, curve, ramp and jump, loop, turbo pad, checkpoints, finish arch (65 tracks in 5 groups)",
+ "archetype": "race_track",
+ "grid": 2,
+ "speed": 25,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "track",
+   "label": "START PLATFORM",
+   "rect": [
+    0,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "track",
+   "label": "STRAIGHT",
+   "rect": [
+    8,
+    0,
+    16,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "CURVE",
+   "rect": [
+    24,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "track",
+   "label": "RAMP AND JUMP",
+   "rect": [
+    32,
+    0,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "track",
+   "label": "LOOP",
+   "rect": [
+    44,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "track",
+   "label": "TURBO STRAIGHT",
+   "rect": [
+    36,
+    8,
+    16,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "track",
+   "label": "FINISH ARCH",
+   "rect": [
+    28,
+    8,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    8,
+    4
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    24,
+    4
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    32,
+    4
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    44,
+    4
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    45,
+    8
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    36,
+    12
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    4,
+    4
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    28,
+    4
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    38,
+    4
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    44,
+    12
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    43,
+    11
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "goal",
+   "at": [
+    33,
+    13
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ]
+}

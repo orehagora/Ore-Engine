@@ -1,0 +1,135 @@
+{
+ "key": "golf_with_your_friends",
+ "title": "one hole of an 18-hole course (6 courses of 9 holes planned)",
+ "archetype": "track_chain",
+ "grid": 2,
+ "speed": 3,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TEE AREA",
+   "rect": [
+    0,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "FAIRWAY",
+   "rect": [
+    -16,
+    8,
+    24,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "track",
+   "label": "RAMP LOOP",
+   "rect": [
+    -16,
+    14,
+    8,
+    14
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CUP",
+   "rect": [
+    -16,
+    28,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    7,
+    8
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    -15,
+    14
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    -9,
+    28
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    -15,
+    9
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    -15,
+    15
+   ],
+   "count": 1
+  },
+  {
+   "kind": "goal",
+   "at": [
+    -15,
+    29
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "notes": [
+  "par 3, one signature hazard"
+ ],
+ "mechanics": []
+}

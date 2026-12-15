@@ -1,0 +1,16 @@
+{
+	"_about": "Block sandbox village (game/village.gd): one cluster of huts planned from the seed near the start. distance: [near, far] metres from the start; huts: [fewest, most]; each hut is 5 x 5, walls of `wall`, roof of `roof`, an open door facing the middle, a glass window, a torch and a bed inside; one hut has a chest whose first opening fills it from `loot` ([item, fewest, most, chance]); a field of wheat in the middle. villagers: creature names (creatures.json, behaviour villager), one per hut. trades: what a villager swaps (the use button on one opens the list; same shape as a recipe, made anywhere).",
+	"distance": [40, 64],
+	"huts": [3, 5],
+	"wall": "stone_bricks",
+	"roof": "planks",
+	"loot": [["bread", 2, 5, 1.0], ["iron_ingot", 1, 3, 0.7], ["copper_ingot", 2, 4, 0.7], ["torch", 3, 6, 0.8], ["seeds", 3, 8, 0.8], ["glass", 2, 4, 0.5], ["hide_armour", 1, 1, 0.2]],
+	"villagers": ["h_farmer", "h_builder", "h_healer"],
+	"trades": [
+		{"make": "bread", "n": 2, "from": {"raw_meat": 3}, "at": ""},
+		{"make": "seeds", "n": 6, "from": {"fruit": 2}, "at": ""},
+		{"make": "iron_ingot", "n": 1, "from": {"wheat": 6}, "at": ""},
+		{"make": "glass", "n": 3, "from": {"copper_ingot": 1}, "at": ""},
+		{"make": "torch", "n": 4, "from": {"cobble": 10}, "at": ""}
+	]
+}

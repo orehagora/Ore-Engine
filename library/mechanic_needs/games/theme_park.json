@@ -1,0 +1,1155 @@
+{
+ "key": "theme_park",
+ "world": "other: one open plot on a tile grid per park; a world map of plots",
+ "camera": [
+  "fixed",
+  "top-down"
+ ],
+ "unit": "park plot",
+ "atoms": [
+  {
+   "id": "isometric",
+   "group": "camera",
+   "what": "The park is seen from a raised diagonal angle that cannot be turned.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "isometric",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "free-pan",
+   "group": "camera",
+   "what": "The view scrolls over the plot with the mouse at the edge or by dragging.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "free-pan",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-avatar",
+   "group": "movement",
+   "what": "The player has no body; everything is done with a pointer and menus.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "no-avatar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cursor-picking",
+   "group": "interaction",
+   "what": "Clicking a guest, staff member or building selects it and opens its panel.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "info panel",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cursor-picking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grid-build",
+   "group": "building",
+   "what": "Rides, shops and scenery are placed on a tile grid.",
+   "input": "pick item, click tile",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cursor-picking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "grid-build",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-footpath",
+   "group": "building",
+   "what": "The player lays footpath tiles; guests only walk on paths.",
+   "input": "drag path",
+   "numbers": {},
+   "feedback": "path tiles",
+   "needs": [
+    "grid-build"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "path-queue-line",
+   "group": "building",
+   "what": "A queue path leads guests into a ride's entrance and shows its length.",
+   "input": "lay queue tiles",
+   "numbers": {},
+   "feedback": "queue of guests",
+   "needs": [
+    "build-footpath"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "place-ride",
+   "group": "building",
+   "what": "A bought ride is placed and joined to paths by its entrance and exit.",
+   "input": "buy and place",
+   "numbers": {},
+   "feedback": "construction",
+   "needs": [
+    "grid-build"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "coaster-track-build",
+   "group": "building",
+   "what": "Coasters are built piece by piece and their length counts for awards.",
+   "input": "place track pieces",
+   "numbers": {},
+   "feedback": "track",
+   "needs": [
+    "place-ride"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "place-shop",
+   "group": "building",
+   "what": "Food, drink and souvenir shops and games stalls are placed by paths.",
+   "input": "buy and place",
+   "numbers": {},
+   "feedback": "stall",
+   "needs": [
+    "grid-build"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "place-scenery",
+   "group": "building",
+   "what": "Trees, fountains and toilets can be bought and placed.",
+   "input": "buy and place",
+   "numbers": {},
+   "feedback": "scenery",
+   "needs": [
+    "grid-build"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bulldoze-refund",
+   "group": "building",
+   "what": "Removing a building gives back part of its cost.",
+   "input": "demolish",
+   "numbers": {},
+   "feedback": "dust",
+   "needs": [
+    "grid-build"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "guest-bus-arrival",
+   "group": "world",
+   "what": "Guests arrive and leave by bus; research enlarges buses.",
+   "input": "",
+   "numbers": {
+    "capacity": "unknown"
+   },
+   "feedback": "bus at gate",
+   "needs": [
+    "population-needs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "entry-price-set",
+   "group": "economy",
+   "what": "The player sets the park entry price; it changes how many guests come.",
+   "input": "price slider",
+   "numbers": {},
+   "feedback": "price field",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-gold",
+   "group": "economy",
+   "what": "Cash pays for building, staff and research; income is tickets, goods and rides.",
+   "input": "",
+   "numbers": {
+    "start": "a few hundred thousand (memory)"
+   },
+   "feedback": "money counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "budget-ledger",
+   "group": "economy",
+   "what": "A finance screen lists income and costs by kind.",
+   "input": "open finance",
+   "numbers": {},
+   "feedback": "ledger table",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "budget-ledger",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loans",
+   "group": "economy",
+   "what": "The player can take a bank loan and repay it.",
+   "input": "loan screen",
+   "numbers": {},
+   "feedback": "loan amount",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loans",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bankruptcy-lose",
+   "group": "match-rules",
+   "what": "Running out of money with no loan possible ends the park.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over",
+   "needs": [
+    "loans"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shop-price-set",
+   "group": "economy",
+   "what": "The player sets prices of goods at each shop.",
+   "input": "price field",
+   "numbers": {},
+   "feedback": "price label",
+   "needs": [
+    "place-shop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-recipe-tweak",
+   "group": "economy",
+   "what": "Shop recipes such as sugar or salt amount change taste and how much guests buy.",
+   "input": "slider",
+   "numbers": {},
+   "feedback": "recipe panel",
+   "needs": [
+    "place-shop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stock-deliveries",
+   "group": "economy",
+   "what": "Shops need stock deliveries; failed deliveries leave them empty.",
+   "input": "",
+   "numbers": {},
+   "feedback": "empty stock warning",
+   "needs": [
+    "place-shop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ride-ticket-price",
+   "group": "economy",
+   "what": "Ride prices can be set or included in entry.",
+   "input": "price field",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "place-ride"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "population-needs",
+   "group": "enemies",
+   "what": "Guests have hunger, thirst, toilet and boredom needs that steer where they go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "thought icons",
+   "needs": [
+    "guest-path-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "population-needs",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "guest-path-ai",
+   "group": "enemies",
+   "what": "Guests wander the paths on their own, picking rides and shops by need and queue length.",
+   "input": "",
+   "numbers": {},
+   "feedback": "walking guests",
+   "needs": [
+    "build-footpath"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-happiness",
+   "group": "enemies",
+   "what": "Guests grow happy or unhappy from rides, queues, litter, prices and scenery, and leave when unhappy.",
+   "input": "",
+   "numbers": {},
+   "feedback": "face icon",
+   "needs": [
+    "population-needs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guest-thought-bubble",
+   "group": "ui-hud",
+   "what": "Guests show thoughts about prices, queues and needs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bubble",
+   "needs": [
+    "guest-happiness"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "litter-drop",
+   "group": "world",
+   "what": "Guests drop litter on paths that lowers happiness.",
+   "input": "",
+   "numbers": {},
+   "feedback": "litter sprites",
+   "needs": [
+    "guest-path-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vomit-after-ride",
+   "group": "world",
+   "what": "Guests who ride fast rides after eating may be sick on the path.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mess",
+   "needs": [
+    "litter-drop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "staff-hire",
+   "group": "economy",
+   "what": "The player hires staff of four kinds, each with a wage.",
+   "input": "hire button",
+   "numbers": {
+    "kinds": "4"
+   },
+   "feedback": "staff list",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-handyman-sweep",
+   "group": "allies",
+   "what": "A handyman walks paths and sweeps litter.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sweeping",
+   "needs": [
+    "staff-hire",
+    "litter-drop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-mechanic-repair",
+   "group": "allies",
+   "what": "A mechanic walks to worn or broken rides and repairs them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spanner icon",
+   "needs": [
+    "staff-hire",
+    "ride-wear-breakdown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-entertainer-mood",
+   "group": "allies",
+   "what": "An entertainer walks among guests and raises their mood.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dance",
+   "needs": [
+    "staff-hire",
+    "guest-happiness"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-security-chase",
+   "group": "allies",
+   "what": "A security guard patrols and removes thugs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "chase",
+   "needs": [
+    "staff-hire",
+    "thug-raid"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "staff-patrol-zone",
+   "group": "allies",
+   "what": "Staff can be given a patrol area.",
+   "input": "draw area",
+   "numbers": {},
+   "feedback": "zone outline",
+   "needs": [
+    "staff-hire"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "staff-wage-strike",
+   "group": "economy",
+   "what": "Wage talks with staff can fail and cause a strike.",
+   "input": "negotiate",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "staff-hire",
+    "negotiation-haggle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "negotiation-haggle",
+   "group": "economy",
+   "what": "Wages and goods prices are haggled in a small offer-counter-offer screen; failure causes strikes or lost deliveries.",
+   "input": "offer amount",
+   "numbers": {},
+   "feedback": "haggle screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-wear-breakdown",
+   "group": "world",
+   "what": "Rides wear with use and break down; a ride neglected too long explodes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "smoke, warning",
+   "needs": [
+    "place-ride"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-explosion",
+   "group": "hazards",
+   "what": "A worn-out ride explodes and is destroyed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "explosion",
+   "needs": [
+    "ride-wear-breakdown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ride-settings",
+   "group": "building",
+   "what": "Rides have settings such as speed and capacity.",
+   "input": "ride panel",
+   "numbers": {},
+   "feedback": "settings",
+   "needs": [
+    "place-ride"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "thug-raid",
+   "group": "enemies",
+   "what": "Unhappy guests can bring thugs who pop balloons, steal food and beat up entertainers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "trouble icon",
+   "needs": [
+    "guest-happiness"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tech-tree",
+   "group": "progression",
+   "what": "Research spends money to unlock new rides, shops and upgrades.",
+   "input": "research slider",
+   "numbers": {},
+   "feedback": "research panel",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "tech-tree",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "research-funding-slider",
+   "group": "progression",
+   "what": "The player sets how much money goes to research.",
+   "input": "slider",
+   "numbers": {},
+   "feedback": "percentage",
+   "needs": [
+    "tech-tree"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "research-ride-toughness",
+   "group": "progression",
+   "what": "Research can make rides more reliable.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tech-tree"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "research-staff-efficiency",
+   "group": "progression",
+   "what": "Research can make staff work faster.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tech-tree"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stock-market-shares",
+   "group": "economy",
+   "what": "Shares in this and rival parks can be bought and sold.",
+   "input": "buy or sell",
+   "numbers": {},
+   "feedback": "share price table",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sim-level-select",
+   "group": "ui-menus",
+   "what": "Three simulation levels switch research, negotiation and shares on or off.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "calendar",
+   "group": "time",
+   "what": "Time runs on a calendar of months and years.",
+   "input": "",
+   "numbers": {},
+   "feedback": "date display",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "time-speed",
+   "group": "time",
+   "what": "The game speed can be changed or paused.",
+   "input": "speed buttons",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-speed",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "year-end-rival-compare",
+   "group": "scoring",
+   "what": "At year end the park is compared with rival parks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "league table",
+   "needs": [
+    "calendar"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "awards-cash-trophies",
+   "group": "scoring",
+   "what": "Awards give cash and trophies for feats such as the longest coaster.",
+   "input": "",
+   "numbers": {},
+   "feedback": "award popup",
+   "needs": [
+    "year-end-rival-compare"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "park-value",
+   "group": "scoring",
+   "what": "The park has a value from its contents and profit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "value number",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "park-sell-auction",
+   "group": "progression",
+   "what": "A valuable park is auctioned and the money buys a new plot elsewhere.",
+   "input": "sell button",
+   "numbers": {},
+   "feedback": "auction screen",
+   "needs": [
+    "park-value"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "plot-select-map",
+   "group": "ui-menus",
+   "what": "A world map lists plots that differ in economy, weather, terrain and land value.",
+   "input": "pick plot",
+   "numbers": {},
+   "feedback": "map with prices",
+   "needs": [
+    "park-sell-auction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weather",
+   "group": "world",
+   "what": "Plot weather changes guest numbers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rain",
+   "needs": [
+    "plot-select-map"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "weather",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-currency-counter",
+   "group": "ui-hud",
+   "what": "Cash is always shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hud-guest-count",
+   "group": "ui-hud",
+   "what": "The number of guests in the park is shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number",
+   "needs": [
+    "guest-path-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "advisor-messages",
+   "group": "ui-hud",
+   "what": "An advisor pops up warnings about breakdowns, litter, empty shops and money.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup face",
+   "needs": [
+    "ride-wear-breakdown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "graphs-stats-screen",
+   "group": "ui-menus",
+   "what": "Graphs show guests, income and happiness over time.",
+   "input": "open graph",
+   "numbers": {},
+   "feedback": "graphs",
+   "needs": [
+    "budget-ledger"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ride-ride-view",
+   "group": "camera",
+   "what": "The player can watch a ride from a close view.",
+   "input": "click view",
+   "numbers": {},
+   "feedback": "ride view",
+   "needs": [
+    "place-ride"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "Parks can be saved and loaded.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "Title screen with new park, load and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Sound and speed options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tutorial-prompts",
+   "group": "ui-hud",
+   "what": "An advisor guides the first steps.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popups",
+   "needs": [
+    "advisor-messages"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "tutorial-prompts",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Fair music and crowd sound play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "isometric",
+  "free-pan",
+  "no-avatar",
+  "cursor-picking",
+  "grid-build",
+  "build-footpath",
+  "path-queue-line",
+  "place-ride",
+  "coaster-track-build",
+  "place-shop",
+  "place-scenery",
+  "bulldoze-refund",
+  "guest-bus-arrival",
+  "entry-price-set",
+  "currency-gold",
+  "budget-ledger",
+  "loans",
+  "bankruptcy-lose",
+  "shop-price-set",
+  "shop-recipe-tweak",
+  "stock-deliveries",
+  "ride-ticket-price",
+  "population-needs",
+  "guest-path-ai",
+  "guest-happiness",
+  "guest-thought-bubble",
+  "litter-drop",
+  "vomit-after-ride",
+  "staff-hire",
+  "staff-handyman-sweep",
+  "staff-mechanic-repair",
+  "staff-entertainer-mood",
+  "staff-security-chase",
+  "staff-patrol-zone",
+  "staff-wage-strike",
+  "negotiation-haggle",
+  "ride-wear-breakdown",
+  "ride-explosion",
+  "ride-settings",
+  "thug-raid",
+  "tech-tree",
+  "research-funding-slider",
+  "research-ride-toughness",
+  "research-staff-efficiency",
+  "stock-market-shares",
+  "sim-level-select",
+  "calendar",
+  "time-speed",
+  "year-end-rival-compare",
+  "awards-cash-trophies",
+  "park-value",
+  "park-sell-auction",
+  "plot-select-map",
+  "weather",
+  "hud-currency-counter",
+  "hud-guest-count",
+  "advisor-messages",
+  "graphs-stats-screen",
+  "ride-ride-view",
+  "save-load",
+  "title-menu",
+  "settings-menu",
+  "tutorial-prompts",
+  "music-ambience"
+ ],
+ "not_sure": [
+  "Starting cash and the plot count are from memory.",
+  "Exact guest need meters (hunger, thirst, toilet, boredom) were not confirmed.",
+  "The middle simulation level's content is from memory."
+ ]
+}

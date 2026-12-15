@@ -1,0 +1,126 @@
+{
+ "key": "fifa_street",
+ "title": "one walled street court (10 venues)",
+ "archetype": "sports_field",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "",
+   "rect": [
+    0,
+    0,
+    4,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "COURT",
+   "rect": [
+    4,
+    0,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "",
+   "rect": [
+    24,
+    0,
+    4,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    4,
+    7
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    24,
+    7
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    11,
+    7
+   ],
+   "label": "KICK-OFF"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    27,
+    7
+   ],
+   "label": "THEIR GOAL"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    3,
+    7
+   ],
+   "label": "OUR GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "opponent",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r2",
+  "r3"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "score",
+  "time-limit"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

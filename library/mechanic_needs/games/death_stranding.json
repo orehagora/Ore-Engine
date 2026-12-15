@@ -1,0 +1,2303 @@
+{
+ "key": "death_stranding",
+ "world": "large map",
+ "camera": [
+  "third person orbit"
+ ],
+ "unit": "region",
+ "atoms": [
+  {
+   "id": "third-person",
+   "group": "camera",
+   "what": "The camera follows behind the player body at a set distance and height.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "Moving the mouse or right stick turns the view freely left-right and up-down within a pitch limit.",
+   "input": "mouse or right stick",
+   "numbers": {},
+   "feedback": "view turns",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-orbit",
+   "group": "camera",
+   "what": "The player can swing the camera freely around the body with the mouse or right stick.",
+   "input": "mouse or right stick",
+   "numbers": {},
+   "feedback": "view circles the body",
+   "needs": [
+    "third-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "camera-orbit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "over-the-shoulder",
+   "group": "camera",
+   "what": "The camera sits offset over one shoulder, closer in when aiming.",
+   "input": "hold aim",
+   "numbers": {},
+   "feedback": "view tightens",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "over-the-shoulder",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The player walks on the ground in the pressed direction at a set speed, following slopes.",
+   "input": "move keys or left stick",
+   "numbers": {},
+   "feedback": "footstep sounds, head bob",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk-speed-analog",
+   "group": "movement",
+   "what": "Walking speed scales with how far the stick is pushed.",
+   "input": "stick tilt",
+   "numbers": {},
+   "feedback": "walk speeds up smoothly",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sprint",
+   "group": "movement",
+   "what": "Holding a key raises movement speed above walking speed.",
+   "input": "hold sprint",
+   "numbers": {},
+   "feedback": "faster footsteps, view sway",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "speed-by-carried-weight",
+   "group": "movement",
+   "what": "The more weight carried, the slower the player moves.",
+   "input": "",
+   "numbers": {
+    "speed_loss_heavy": "about one third (memory)"
+   },
+   "feedback": "slower walk animation",
+   "needs": [
+    "carry-weight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "carry-weight",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "jumping",
+   "group": "movement",
+   "what": "The player leaps upward and falls back under gravity.",
+   "input": "jump button",
+   "numbers": {},
+   "feedback": "jump animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crouch",
+   "group": "movement",
+   "what": "The player lowers stance to move slower and quieter.",
+   "input": "crouch key",
+   "numbers": {},
+   "feedback": "lower view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "climbing",
+   "group": "movement",
+   "what": "The player climbs ropes, ladders or marked surfaces.",
+   "input": "move into surface",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fall-damage",
+   "group": "damage",
+   "what": "Falling from a height hurts in proportion to the drop.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hurt sound, health loss",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "carry-weight",
+   "group": "inventory",
+   "what": "Every carried item has a weight; the total is tracked against a capacity.",
+   "input": "",
+   "numbers": {},
+   "feedback": "weight meter",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "carry-weight",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "carry-capacity-limit",
+   "group": "inventory",
+   "what": "Weight above the capacity cannot be picked up or causes heavy penalties.",
+   "input": "try to pick up",
+   "numbers": {
+    "capacity": "unknown, rises with level"
+   },
+   "feedback": "warning text",
+   "needs": [
+    "carry-weight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "carry-weight",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "balance-sway",
+   "group": "movement",
+   "what": "Carried weight and its placement shift the body's centre, making it lean and sway while moving.",
+   "input": "",
+   "numbers": {},
+   "feedback": "body leans, sway gauge",
+   "needs": [
+    "carry-weight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "balance-correct-hold",
+   "group": "movement",
+   "what": "Holding both shoulder buttons steadies the body, and tilting the stick leans against the sway.",
+   "input": "hold both triggers, tilt stick",
+   "numbers": {},
+   "feedback": "body straightens",
+   "needs": [
+    "balance-sway"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stumble-fall",
+   "group": "movement",
+   "what": "Too much sway, a steep slope, strong current or a hit knocks the player down.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fall animation, cargo scatters",
+   "needs": [
+    "balance-sway"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cargo-stack-placement",
+   "group": "inventory",
+   "what": "Packages are placed by hand on the back, sides and top; placement changes balance.",
+   "input": "cargo screen",
+   "numbers": {},
+   "feedback": "stack shown on body",
+   "needs": [
+    "carry-weight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cargo-auto-arrange",
+   "group": "inventory",
+   "what": "One button sorts carried packages into a balanced stack.",
+   "input": "button in cargo screen",
+   "numbers": {},
+   "feedback": "stack rearranges",
+   "needs": [
+    "cargo-stack-placement"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cargo-condition-damage",
+   "group": "inventory",
+   "what": "Each package has a condition value that falls on impacts, falls, hits and rain.",
+   "input": "",
+   "numbers": {},
+   "feedback": "condition bar per package",
+   "needs": [
+    "cargo-stack-placement"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "durability",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cargo-repair-spray",
+   "group": "inventory",
+   "what": "A consumable spray restores condition to packages.",
+   "input": "use item",
+   "numbers": {},
+   "feedback": "condition bar refills",
+   "needs": [
+    "cargo-condition-damage"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cargo-scatter-on-fall",
+   "group": "movement",
+   "what": "A fall knocks loose packages off the body onto the ground to be picked up again.",
+   "input": "",
+   "numbers": {},
+   "feedback": "packages lie on the ground",
+   "needs": [
+    "stumble-fall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cargo-float-away-deep-water",
+   "group": "world",
+   "what": "In deep water loose packages are swept away by the current.",
+   "input": "",
+   "numbers": {},
+   "feedback": "packages drift downstream",
+   "needs": [
+    "water-depth-current"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "throw-cargo-as-weapon",
+   "group": "combat-melee",
+   "what": "A carried package can be thrown or swung to hit people, damaging the package.",
+   "input": "swing or throw button",
+   "numbers": {},
+   "feedback": "hit and package dent",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "throwing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stamina",
+   "group": "health",
+   "what": "A stamina pool runs down with effort and refills with rest.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stamina gauge",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stamina",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stamina-drain-by-load",
+   "group": "health",
+   "what": "Walking and carrying drain stamina faster the heavier the load.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gauge drops",
+   "needs": [
+    "stamina",
+    "carry-weight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stamina",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "low-stamina-weak-balance",
+   "group": "health",
+   "what": "At low stamina the body sways more and trips more easily.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shaky walk",
+   "needs": [
+    "stamina",
+    "balance-sway"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drink-refill-stamina",
+   "group": "health",
+   "what": "Drinking from a carried bottle restores stamina.",
+   "input": "drink button",
+   "numbers": {},
+   "feedback": "gulp sound, gauge rises",
+   "needs": [
+    "stamina"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rest-sit-recover",
+   "group": "health",
+   "what": "Sitting down on the ground recovers stamina over time.",
+   "input": "rest button",
+   "numbers": {},
+   "feedback": "sitting pose",
+   "needs": [
+    "stamina"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "sleep",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rest-faster-at-marker",
+   "group": "health",
+   "what": "Resting near a placed marker or shelter recovers faster.",
+   "input": "rest near marker",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "rest-sit-recover"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "inventory",
+   "group": "inventory",
+   "what": "The player holds a list of items to use, equip or drop.",
+   "input": "inventory screen",
+   "numbers": {},
+   "feedback": "item list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "equipment",
+   "group": "inventory",
+   "what": "Worn items in slots change stats.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "gear on body",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "equipment",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "storage-locker",
+   "group": "inventory",
+   "what": "Items can be stored at bases and fetched later.",
+   "input": "terminal",
+   "numbers": {},
+   "feedback": "storage list",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "materials-gather",
+   "group": "economy",
+   "what": "Crafting materials are picked up in the world or taken from stores.",
+   "input": "pick up",
+   "numbers": {},
+   "feedback": "material counts",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "resources",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "delivery-orders",
+   "group": "quests",
+   "what": "A board lists delivery jobs, each naming items, destination, weight and rating rules.",
+   "input": "accept at terminal",
+   "numbers": {},
+   "feedback": "order list",
+   "needs": [
+    "cargo-delivery"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cargo-delivery",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cargo-delivery",
+   "group": "quests",
+   "what": "Taking an item from one place to another place completes a job.",
+   "input": "walk to destination",
+   "numbers": {},
+   "feedback": "delivery screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cargo-delivery",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "order-time-limit",
+   "group": "quests",
+   "what": "Some deliveries must be done within a time limit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "timer on HUD",
+   "needs": [
+    "delivery-orders"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-limit",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "order-kinds-optional-premium",
+   "group": "quests",
+   "what": "Jobs come as story, optional and premium kinds; premium adds extra conditions for a bigger reward.",
+   "input": "choose kind",
+   "numbers": {},
+   "feedback": "order tags",
+   "needs": [
+    "delivery-orders"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lost-cargo-recover",
+   "group": "quests",
+   "what": "Packages lying in the world can be picked up and delivered for a reward.",
+   "input": "pick up",
+   "numbers": {},
+   "feedback": "marker on lost cargo",
+   "needs": [
+    "delivery-orders"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "delivery-rating-grade",
+   "group": "scoring",
+   "what": "Each delivery is graded by speed, condition and quantity.",
+   "input": "",
+   "numbers": {},
+   "feedback": "grade screen",
+   "needs": [
+    "cargo-delivery"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "likes-currency",
+   "group": "economy",
+   "what": "Good deliveries and helpful acts earn likes, a score that levels the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "likes counter popping",
+   "needs": [
+    "delivery-rating-grade"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stats-level-by-likes",
+   "group": "progression",
+   "what": "Likes and walking raise body stats: stamina, balance, capacity and strength.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level-up banner",
+   "needs": [
+    "likes-currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "connection-level-per-place",
+   "group": "progression",
+   "what": "Each settlement has its own standing that rises with deliveries and unlocks items there.",
+   "input": "",
+   "numbers": {},
+   "feedback": "star level per place",
+   "needs": [
+    "likes-currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "reputation-karma",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "order-board-terminal",
+   "group": "ui-menus",
+   "what": "A terminal at each base shows jobs, storage and crafting.",
+   "input": "use terminal",
+   "numbers": {},
+   "feedback": "terminal menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scanner-pulse",
+   "group": "interaction",
+   "what": "A held button sends a sweep that marks ground steepness, structures, items and dangers around.",
+   "input": "hold scan",
+   "numbers": {},
+   "feedback": "wave and coloured ground marks",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "scanner-pulse",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "terrain-slope-colouring",
+   "group": "ui-hud",
+   "what": "Scanned ground is tinted by steepness and depth: safe, risky, impassable.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured markers on ground",
+   "needs": [
+    "scanner-pulse"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-screen",
+   "group": "ui-menus",
+   "what": "A full map of the world shows places, the player and markers.",
+   "input": "map button",
+   "numbers": {},
+   "feedback": "map view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "map-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-route-plan-markers",
+   "group": "ui-menus",
+   "what": "The player draws a planned path on the map and it shows in the world.",
+   "input": "place markers on map",
+   "numbers": {},
+   "feedback": "line of markers",
+   "needs": [
+    "map-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "waypoint",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "footpaths-wear-in",
+   "group": "world",
+   "what": "Ground walked often wears into a visible path that is easier to walk.",
+   "input": "",
+   "numbers": {},
+   "feedback": "path texture appears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ladder-place",
+   "group": "building",
+   "what": "A carried ladder can be placed to span a gap or climb a short wall, and stays.",
+   "input": "place item",
+   "numbers": {},
+   "feedback": "ladder appears",
+   "needs": [
+    "building"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rope-anchor-place",
+   "group": "building",
+   "what": "A carried anchor fixed at a cliff top lets a rope be used to climb up or down.",
+   "input": "place item",
+   "numbers": {},
+   "feedback": "rope hangs",
+   "needs": [
+    "climbing"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "building",
+   "group": "building",
+   "what": "Structures are made from a list using gathered materials and stay in the world.",
+   "input": "build menu",
+   "numbers": {},
+   "feedback": "structure appears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "building",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-from-blueprint-materials",
+   "group": "building",
+   "what": "A portable printer builds a chosen structure once the needed materials are put in.",
+   "input": "choose blueprint, add materials",
+   "numbers": {},
+   "feedback": "construction effect",
+   "needs": [
+    "building"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "building",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-bridge",
+   "group": "building",
+   "what": "A bridge structure spans a river or gap.",
+   "input": "build",
+   "numbers": {},
+   "feedback": "bridge appears",
+   "needs": [
+    "build-from-blueprint-materials"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-watchtower",
+   "group": "building",
+   "what": "A tower structure lets the player see and scan far from a height.",
+   "input": "build",
+   "numbers": {},
+   "feedback": "tower appears",
+   "needs": [
+    "build-from-blueprint-materials"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-generator-charge",
+   "group": "building",
+   "what": "A generator recharges batteries of vehicles and suits within a radius.",
+   "input": "stand near",
+   "numbers": {},
+   "feedback": "battery fills",
+   "needs": [
+    "build-from-blueprint-materials",
+    "battery-charge"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-postbox-shelter",
+   "group": "building",
+   "what": "A small structure stores cargo and gives cover from rain.",
+   "input": "build",
+   "numbers": {},
+   "feedback": "box appears",
+   "needs": [
+    "build-from-blueprint-materials"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "build-road-repair",
+   "group": "building",
+   "what": "Feeding materials to broken road machines restores road sections that are fast for vehicles.",
+   "input": "feed materials",
+   "numbers": {},
+   "feedback": "road segment rebuilt",
+   "needs": [
+    "build-from-blueprint-materials"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "road-network",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "build-zipline",
+   "group": "building",
+   "what": "Linked zipline posts let the player ride a cable across terrain with cargo.",
+   "input": "use post",
+   "numbers": {},
+   "feedback": "slides along cable",
+   "needs": [
+    "build-from-blueprint-materials"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "zip-lines",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "structure-decay-rain",
+   "group": "world",
+   "what": "Built structures slowly lose condition under rain and finally vanish.",
+   "input": "",
+   "numbers": {},
+   "feedback": "structure wear meter",
+   "needs": [
+    "building",
+    "weather-ages-things"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "structure-shared-ai-placed",
+   "group": "allies",
+   "what": "Structures left by others appear in the world at likely spots and can be used and liked.",
+   "input": "use or like",
+   "numbers": {
+    "rate": "1 per 150 m on likely route (our rule)"
+   },
+   "feedback": "like counter",
+   "needs": [
+    "building"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "water-depth-current",
+   "group": "world",
+   "what": "Water has a depth and current: shallow slows, deep pushes the player and can knock them over.",
+   "input": "walk in",
+   "numbers": {},
+   "feedback": "splashes, push",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "swimming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weather",
+   "group": "world",
+   "what": "Weather states such as rain or snow change visuals and some rules.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rain, fog",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "weather",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weather-ages-things",
+   "group": "hazards",
+   "what": "A rain state wears down cargo, gear and structures it falls on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rain visuals, condition bars fall",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "weather",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rain-zones-shifting",
+   "group": "world",
+   "what": "Rain areas form and move across the map over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clouds and rain",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "weather",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cover-from-rain",
+   "group": "world",
+   "what": "Standing under shelter or wearing a cover reduces rain wear.",
+   "input": "stand under roof",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "weather-ages-things"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "battery-charge",
+   "group": "vehicles",
+   "what": "Vehicles and suits run on a battery that drains with use and refills at generators.",
+   "input": "",
+   "numbers": {},
+   "feedback": "battery bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battery-drain-water-rain",
+   "group": "vehicles",
+   "what": "Batteries drain faster in water and rain.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar falls faster",
+   "needs": [
+    "battery-charge"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enter-vehicle",
+   "group": "vehicles",
+   "what": "The player gets in and out of a vehicle at its side.",
+   "input": "use button",
+   "numbers": {},
+   "feedback": "enter animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "enter-vehicle",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "driving",
+   "group": "vehicles",
+   "what": "The player drives a land vehicle with throttle, brake and steering.",
+   "input": "drive keys",
+   "numbers": {},
+   "feedback": "vehicle moves",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "driving",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-trike-small-load",
+   "group": "vehicles",
+   "what": "A light two-or-three-wheel bike carries a small extra load and is fast on rough ground.",
+   "input": "ride",
+   "numbers": {},
+   "feedback": "bike handling",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "motorbikes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-truck-large-load",
+   "group": "vehicles",
+   "what": "A truck carries a large load but handles poorly on rough ground.",
+   "input": "drive",
+   "numbers": {},
+   "feedback": "truck handling",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-depth-limit",
+   "group": "vehicles",
+   "what": "Vehicles stall or sink in water above a depth limit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "depth marker red",
+   "needs": [
+    "driving",
+    "water-depth-current"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vehicle-damage",
+   "group": "vehicles",
+   "what": "Vehicles take damage on rough ground and hits and can be wrecked.",
+   "input": "",
+   "numbers": {},
+   "feedback": "damage bar",
+   "needs": [
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "vehicle-damage",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "exoskeleton-boost",
+   "group": "abilities",
+   "what": "A worn frame raises carry capacity or walking speed while draining a battery.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "frame on legs",
+   "needs": [
+    "battery-charge"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "equipment",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "fast-travel",
+   "group": "world",
+   "what": "Unlocked locations can be jumped to instantly under conditions.",
+   "input": "choose destination",
+   "numbers": {
+    "rule": "only between linked bases, cargo stays behind (memory)"
+   },
+   "feedback": "loading fade",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "fast-travel",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ai",
+   "group": "enemies",
+   "what": "Enemies sense, choose an action and move with their own rules.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "noise-detection",
+   "group": "stealth",
+   "what": "Enemies notice the player by sound made by running, falling and fighting.",
+   "input": "",
+   "numbers": {},
+   "feedback": "alert icon",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "noise-detection",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-camp-sensor-poles",
+   "group": "enemies",
+   "what": "Enemy camps ring their area with poles that scan the player's cargo on entry and alert the camp.",
+   "input": "walk into ring",
+   "numbers": {},
+   "feedback": "ping sound, alert",
+   "needs": [
+    "noise-detection"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-alert-group-converge",
+   "group": "enemies",
+   "what": "When one enemy is alerted, nearby enemies run to the alarm point together.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shouts, group runs",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-steal-cargo",
+   "group": "enemies",
+   "what": "Melee enemies knock the player down to take cargo and carry it back to their camp.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cargo taken",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-stun-spear-vehicle",
+   "group": "enemies",
+   "what": "An enemy weapon disables vehicles and stuns the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "electric spark",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-camp-loot-respawn",
+   "group": "enemies",
+   "what": "A cleared camp's loot and guards return after a time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-armed-ambusher",
+   "group": "enemies",
+   "what": "Armed enemies wait on routes and shoot to kill.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gunfire",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-vehicle-patrol",
+   "group": "enemies",
+   "what": "Enemies drive vehicles along roads and chase the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "engine sound",
+   "needs": [
+    "enemy-ai",
+    "driving"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stealth",
+   "group": "stealth",
+   "what": "The player can avoid notice by staying quiet, low and out of sight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stealth",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hiding",
+   "group": "stealth",
+   "what": "Tall grass or cover hides the player from sight.",
+   "input": "move into cover",
+   "numbers": {},
+   "feedback": "hidden indicator",
+   "needs": [
+    "stealth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hiding",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stealth-takedown",
+   "group": "stealth",
+   "what": "Sneaking up behind an enemy allows a silent capture or knockout.",
+   "input": "button behind enemy",
+   "numbers": {},
+   "feedback": "takedown animation",
+   "needs": [
+    "stealth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stealth-takedown",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hold-breath-hide",
+   "group": "stealth",
+   "what": "Holding a button stops all noise so sound hunters pass by, limited by a breath gauge.",
+   "input": "hold button",
+   "numbers": {},
+   "feedback": "breath gauge, muffled sound",
+   "needs": [
+    "stealth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "invisible-sound-hunters",
+   "group": "enemies",
+   "what": "Unseen enemies roam rain areas and find the player only by sound.",
+   "input": "",
+   "numbers": {
+    "capture_circle": "about 15 m"
+   },
+   "feedback": "shown only by scanner and footprints",
+   "needs": [
+    "noise-detection"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "detector-shows-unseen",
+   "group": "interaction",
+   "what": "A carried detector reveals unseen enemies on the scanner with direction and distance.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pointing gauge, ping rate",
+   "needs": [
+    "scanner-pulse"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grab-drag-to-boss",
+   "group": "enemies",
+   "what": "An unseen hunter that grabs the player drags them toward a big monster arena.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hands rising, pull",
+   "needs": [
+    "invisible-sound-hunters"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cut-cord-stealth-kill",
+   "group": "stealth",
+   "what": "Sneaking to an unseen hunter and cutting its tether kills it silently.",
+   "input": "hold button close",
+   "numbers": {},
+   "feedback": "cutting animation",
+   "needs": [
+    "invisible-sound-hunters"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stealth-takedown",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-immune-type",
+   "group": "enemies",
+   "what": "Some enemy variants ignore one damage kind and need another.",
+   "input": "",
+   "numbers": {},
+   "feedback": "no-damage feedback",
+   "needs": [
+    "damage-types-resist"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "damage-types-resist",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "damage-types-resist",
+   "group": "damage",
+   "what": "Attacks have kinds and each target resists or is weak to kinds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "damage-types-resist",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-points",
+   "group": "health",
+   "what": "Damage lowers a health number; at zero the owner dies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-blood-pool",
+   "group": "health",
+   "what": "Health is one blood pool that falls with hits and weapon use; at zero the player dies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blood gauge",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blood-ammo-cost",
+   "group": "weapons",
+   "what": "Special weapons that hurt unseen enemies use up the player's own blood as ammo.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blood gauge drops",
+   "needs": [
+    "ammo"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blood-bags-refill",
+   "group": "health",
+   "what": "A carried blood bag tops up the blood gauge.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "blood gauge rises",
+   "needs": [
+    "blood-ammo-cost"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "A close strike hits what is in front.",
+   "input": "attack button",
+   "numbers": {},
+   "feedback": "swing",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "strand-parry-bind",
+   "group": "combat-melee",
+   "what": "A rope tool parries an attack and ties the attacker.",
+   "input": "button on attack",
+   "numbers": {},
+   "feedback": "bound enemy",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "parry",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooting",
+   "group": "combat-ranged",
+   "what": "The player fires a ranged weapon at where the aim points.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "muzzle flash, impact",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "aiming",
+   "group": "combat-ranged",
+   "what": "Holding a button enters aim mode with a tighter view and a reticle.",
+   "input": "hold aim",
+   "numbers": {},
+   "feedback": "reticle",
+   "needs": [
+    "crosshair"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "aiming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A mark at the screen centre shows where shots go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "reticle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "crosshair",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo",
+   "group": "weapons",
+   "what": "Weapons use up limited ammunition.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-nonlethal",
+   "group": "weapons",
+   "what": "Some weapons knock out instead of kill.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "knockout",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-bola-bind",
+   "group": "weapons",
+   "what": "A thrown or fired cord binds a target in place for a while.",
+   "input": "fire",
+   "numbers": {
+    "bind_time": "about 20 s"
+   },
+   "feedback": "target tied",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "throwing",
+   "group": "combat-ranged",
+   "what": "The player throws a held object along an arc.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "arc",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "throwing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grenade-throw-arc",
+   "group": "weapons",
+   "what": "A thrown grenade flies on an arc and bursts on landing.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "arc preview, blast",
+   "needs": [
+    "throwing"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "explosives",
+   "group": "weapons",
+   "what": "A charge or bomb deals area damage on detonation.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blast",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bosses",
+   "group": "bosses",
+   "what": "A large enemy with much health ends a section.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-capture-arena",
+   "group": "bosses",
+   "what": "Being caught pulls the player into a tar arena with a large monster; escape or defeat it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tar floods, monster rises",
+   "needs": [
+    "grab-drag-to-boss"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-weak-spot",
+   "group": "bosses",
+   "what": "A boss takes extra damage only at a marked weak point.",
+   "input": "",
+   "numbers": {},
+   "feedback": "weak spot glows",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-leap-from-ground",
+   "group": "bosses",
+   "what": "A boss dives under the floor and leaps out at the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ground ripple, leap",
+   "needs": [
+    "bosses"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crater-permanent",
+   "group": "world",
+   "what": "A large blast leaves a permanent impassable crater in the world.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crater remains",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "corpse-must-incinerate",
+   "group": "quests",
+   "what": "Dead bodies must be carried to a burn site before a timer ends or they cause a blast.",
+   "input": "carry body",
+   "numbers": {},
+   "feedback": "timer",
+   "needs": [
+    "cargo-delivery"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-return-checkpoint",
+   "group": "match-rules",
+   "what": "On death the player returns to the last save point and keeps progress.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fade, wake up",
+   "needs": [
+    "checkpoints"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "region-gates-by-story",
+   "group": "progression",
+   "what": "Each region opens after the story job chain of the previous one is done.",
+   "input": "",
+   "numbers": {
+    "regions": "3",
+    "chapters": "about 14 (memory)"
+   },
+   "feedback": "new area message",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "goal-gates",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "Game state is written to disk and read back to continue later.",
+   "input": "menu or automatic",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave-on-delivery",
+   "group": "save",
+   "what": "The game saves automatically after a delivery or key event.",
+   "input": "",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "checkpoints",
+   "group": "save",
+   "what": "Progress is saved automatically at set points and resuming starts from the last one.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shelter-private-room",
+   "group": "save",
+   "what": "At a base the player can rest, heal, change gear, see stats and save.",
+   "input": "enter room",
+   "numbers": {},
+   "feedback": "room menu",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cutscenes",
+   "group": "meta",
+   "what": "Non-interactive scripted scenes play between parts.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "cinematic",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scripted-triggers",
+   "group": "world",
+   "what": "An invisible volume runs a set action (sound, text, spawn, flag) when the player enters it.",
+   "input": "walk into volume",
+   "numbers": {},
+   "feedback": "whatever the action shows",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "scripted-triggers",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound play and change with places and events.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-cue-trigger",
+   "group": "audio-feedback",
+   "what": "Entering a marked place starts a music piece that fades in and out.",
+   "input": "walk into zone",
+   "numbers": {},
+   "feedback": "music swells",
+   "needs": [
+    "scripted-triggers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A start screen with new game, continue, settings and quit.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A screen to change controls, sound volumes, video and other options.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "settings screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key pauses play and opens a menu to resume, change settings or quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "game frozen, menu shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty",
+   "group": "meta",
+   "what": "A chosen difficulty changes enemy strength and other tuning.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "subtitles-language",
+   "group": "ui-menus",
+   "what": "Spoken lines show as on-screen text, with a language choice in settings.",
+   "input": "settings toggle",
+   "numbers": {},
+   "feedback": "text at bottom",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "subtitles-language",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Lasting awards are unlocked when the player meets set conditions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup with award name",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "photo-mode",
+   "group": "meta",
+   "what": "Pausing into a free camera to take pictures.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "free camera",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "photo-mode",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "third-person",
+  "mouse-look",
+  "camera-orbit",
+  "over-the-shoulder",
+  "walking",
+  "walk-speed-analog",
+  "sprint",
+  "speed-by-carried-weight",
+  "jumping",
+  "crouch",
+  "climbing",
+  "fall-damage",
+  "carry-weight",
+  "carry-capacity-limit",
+  "balance-sway",
+  "balance-correct-hold",
+  "stumble-fall",
+  "cargo-stack-placement",
+  "cargo-auto-arrange",
+  "cargo-condition-damage",
+  "cargo-scatter-on-fall",
+  "cargo-float-away-deep-water",
+  "throw-cargo-as-weapon",
+  "stamina",
+  "stamina-drain-by-load",
+  "low-stamina-weak-balance",
+  "drink-refill-stamina",
+  "rest-sit-recover",
+  "rest-faster-at-marker",
+  "inventory",
+  "equipment",
+  "storage-locker",
+  "delivery-orders",
+  "cargo-delivery",
+  "order-time-limit",
+  "lost-cargo-recover",
+  "delivery-rating-grade",
+  "likes-currency",
+  "stats-level-by-likes",
+  "connection-level-per-place",
+  "order-board-terminal",
+  "scanner-pulse",
+  "terrain-slope-colouring",
+  "map-screen",
+  "map-route-plan-markers",
+  "footpaths-wear-in",
+  "ladder-place",
+  "rope-anchor-place",
+  "structure-decay-rain",
+  "structure-shared-ai-placed",
+  "water-depth-current",
+  "weather",
+  "weather-ages-things",
+  "rain-zones-shifting",
+  "cover-from-rain",
+  "enemy-ai",
+  "noise-detection",
+  "enemy-camp-sensor-poles",
+  "enemy-alert-group-converge",
+  "enemy-steal-cargo",
+  "enemy-stun-spear-vehicle",
+  "enemy-camp-loot-respawn",
+  "stealth",
+  "hiding",
+  "stealth-takedown",
+  "hold-breath-hide",
+  "invisible-sound-hunters",
+  "detector-shows-unseen",
+  "grab-drag-to-boss",
+  "cut-cord-stealth-kill",
+  "damage-types-resist",
+  "hit-points",
+  "health-blood-pool",
+  "melee-attack",
+  "bosses",
+  "boss-capture-arena",
+  "boss-weak-spot",
+  "boss-leap-from-ground",
+  "crater-permanent",
+  "corpse-must-incinerate",
+  "death-return-checkpoint",
+  "region-gates-by-story",
+  "save-load",
+  "autosave-on-delivery",
+  "checkpoints",
+  "shelter-private-room",
+  "cutscenes",
+  "scripted-triggers",
+  "music-ambience",
+  "music-cue-trigger",
+  "title-menu",
+  "settings-menu",
+  "pause-menu",
+  "difficulty",
+  "subtitles-language",
+  "achievements",
+  "photo-mode"
+ ],
+ "not_sure": [
+  "Exact speed loss curve by carried weight",
+  "Exact stamina drain rates and refill amounts",
+  "Stat level-up points per like and the cap per stat",
+  "When roads, ziplines and exoskeletons unlock (chapter numbers from memory)",
+  "How long built structures last before rain erodes them",
+  "Bleed-out or capture escape timing when grabbed by the sound hunters"
+ ]
+}

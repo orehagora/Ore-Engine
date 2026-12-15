@@ -1,0 +1,337 @@
+{
+ "key": "archetype:side_scroll_stage",
+ "title": "archetype example",
+ "archetype": "side_scroll_stage",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "START",
+   "rect": [
+    0,
+    0,
+    22,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCREEN 2",
+   "rect": [
+    22,
+    -2,
+    26,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCREEN 3",
+   "rect": [
+    48,
+    -2,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCREEN 4",
+   "rect": [
+    72,
+    -2,
+    22,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCREEN 5",
+   "rect": [
+    94,
+    -2,
+    22,
+    12
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCREEN 6",
+   "rect": [
+    116,
+    -2,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SCREEN 7",
+   "rect": [
+    116,
+    18,
+    24,
+    12
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    126,
+    10,
+    4,
+    8
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS ROOM",
+   "rect": [
+    80,
+    16,
+    36,
+    18
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    22,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    48,
+    5
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    72,
+    5
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    94,
+    5
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    116,
+    5
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    129,
+    10
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    129,
+    18
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r9",
+   "kind": "door",
+   "at": [
+    116,
+    25
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    17,
+    9
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    97,
+    -1
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    93,
+    17
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    101,
+    27
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    37,
+    1
+   ],
+   "floor": "f0",
+   "label": "PIT"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    75,
+    5
+   ],
+   "floor": "f0",
+   "label": "PIT"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    125,
+    5
+   ],
+   "floor": "f0",
+   "label": "PIT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    35,
+    9
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    105,
+    9
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    105,
+    31
+   ],
+   "floor": "f0"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "walker",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "walker",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r7",
+   "enemies": [
+    {
+     "kind": "walker",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r9"
+ ],
+ "optional": [],
+ "notes": [
+  "side view: x runs along the stage, each box is one screen; the strip wraps to the next row"
+ ],
+ "mechanics": [
+  "jumping",
+  "checkpoints"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

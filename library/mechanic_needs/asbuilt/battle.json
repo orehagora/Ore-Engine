@@ -1,0 +1,96 @@
+{
+ "file": "engine/game/battle.cpp",
+ "lines": 346,
+ "summary": "Base turn_based_battle_loop on the effect interpreter's units: speed-ordered rounds, statuses tick per turn, command and target panels for the player's side, a simulated-best AI side, a battle screen text and win/lose results; also the switchboard that sets up and calls cards, tactics and party.",
+ "atoms": [
+  {
+   "id": "turn-based",
+   "what": "Each round every living unit with hp takes a turn, highest \"speed\" first (ties in unit order); at its turn start its statuses tick and turn_start hooks run, then it has \"actions\" actions (default 1; 0 if a status stops it acting).",
+   "record_keys": ["battle", "battle.start", "battle.actions", "battle.side", "abilities.units.<id>.vals.speed"],
+   "data_files": [],
+   "functions": ["Battle::setup", "Battle::start", "Battle::tick", "next", "Battle::unit"],
+   "hooks": {"build": "game.cpp:602 Battle::setup (after Abl::setup at 562; also Ui::on_restart re-runs Abl::setup + Battle::setup)", "step": "game.cpp:978 Battle::tick (state play, not paused, before the sandbox return)", "events": "Ui var rounds"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Game::battle", "Game::abil", "Game::state", "Game::pause_on", "Effects::can_act"],
+   "bot": "see battle-ai-simulated-pick",
+   "checked_by": ["battle_checks.cpp: battle: turns go fastest first ...", "battle_checks.cpp: battle: a record without \"battle\" has no battle"],
+   "hard_coded": ["start defaults to true unless \"party\" is present"]
+  },
+  {
+   "id": "battle-command-menu",
+   "what": "A unit of the player's side gets a panel of commands from a named pile of def ids (default \"skills\"; the hand for a card unit) with costs shown and unpayable ones greyed, plus END TURN when it has more than one action or plays cards.",
+   "record_keys": ["battle.commands", "abilities.units.<id>.piles.skills", "abilities.defs.<id>.name", "abilities.defs.<id>.cost"],
+   "data_files": [],
+   "functions": ["Battle::commands", "open_turn", "can_pay", "cost_text", "show", "close_mine", "Battle::close"],
+   "hooks": {"keys": "Ui panels (menu keys of ui_kit)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::ui (panels)", "Ui::open", "Ui::close"],
+   "bot": "the panel's auto-player callback returns Battle::plan's pick",
+   "checked_by": ["battle_checks.cpp: battle: turns go fastest first ... the player picks SPARK (3 MP) then the mite"],
+   "hard_coded": ["cost shown as the first two letters of the value name"]
+  },
+  {
+   "id": "battle-target-select",
+   "what": "A command whose def \"aim\" is foe (default) or ally opens a target panel of living units of the other or own side (filtered by tactics range and sight); aim none runs at once with no target.",
+   "record_keys": ["abilities.defs.<id>.aim"],
+   "data_files": [],
+   "functions": ["Battle::needs_target", "Battle::targets", "open_turn"],
+   "hooks": {},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Tactics::filter"],
+   "bot": "picks the target its plan chose, else BACK",
+   "checked_by": ["battle_checks.cpp: battle: ... then the mite", "battle_checks.cpp: battle: a command aimed at nobody (GUARD) runs at once"],
+   "hard_coded": []
+  },
+  {
+   "id": "battle-ai-simulated-pick",
+   "what": "The enemy side (after a \"pace\" wait) and the auto-player pick the command and target with the best simulated score, ending the turn when nothing scores above 0.",
+   "record_keys": ["battle.pace"],
+   "data_files": [],
+   "functions": ["Battle::plan", "Battle::act", "Abl::score"],
+   "hooks": {"plan": "via Ui::plan (game.cpp:1725): the panel's plan callback is Battle::plan"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Tactics::plan", "Party::catch_score"],
+   "bot": "plays the whole battle, its plan line names the command and its simulated score",
+   "checked_by": ["battle_checks.cpp: battle: the auto-player wins (rounds ...) and earns the battles_won goal"],
+   "hard_coded": ["pace default 0.5 s"]
+  },
+  {
+   "id": "battle-screen-status",
+   "what": "The panel text lists the round, every unit's hp/max, shield, tactics position and status stacks, then the last three things done.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["screen", "Battle::say", "Battle::name"],
+   "hooks": {"draw": "through the Ui panel text"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["FxBook::kinds", "Tactics::where"],
+   "bot": "none",
+   "checked_by": ["battle_checks.cpp: battle: turns go fastest first ... (panel text ROUND 1, MITE: NIP)"],
+   "hard_coded": ["3 lines of log", "unit names are the id before '#', upper-cased"]
+  },
+  {
+   "id": "battle-win-lose-results",
+   "what": "When one side has nobody standing the battle ends: battles_won/battles_lost Ui vars, a battle_won/battle_lost event, the record's win/lose Ui actions, then a VICTORY/DEFEAT results panel or the game-over screen (default in screen mode).",
+   "record_keys": ["battle.win", "battle.lose", "battle.end"],
+   "data_files": [],
+   "functions": ["decided", "finish"],
+   "hooks": {"events": "Game::happened(\"battle_won\"|\"battle_lost\"); Ui vars battles_won, battles_lost (achievement /vars/battles_won)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Ui::act", "Ui::game_over", "Party::ended", "Cards::won", "Game::happened"],
+   "bot": "presses OK on the results",
+   "checked_by": ["battle_checks.cpp: battle: OK on the results closes the battle screen", "battle_checks.cpp: battle: a lost battle shows DEFEAT with the lose actions; in screen mode PLAY AGAIN fights again"],
+   "hard_coded": ["titles VICTORY / DEFEAT"]
+  }
+ ],
+ "overlaps": [
+  {"with": "tactics.cpp", "what": "acts, commands, targets and plan all branch to Tactics when g.tactics is set: the grid planner replaces this file's planner rather than composing with it."},
+  {"with": "cards.cpp", "what": "the command list, the action count (99 for a card unit) and turn end branch on Cards::owns; a card play and a skill use are two paths."},
+  {"with": "party.cpp", "what": "Battle::setup is switched on by \"party\" as well as \"battle\", and finish calls Party::ended; the party also adds units to the same effect world."}
+ ],
+ "coupling": [
+  "Battle::setup calls Cards::setup, Tactics::setup and Party::setup itself: those three cannot run without battle.",
+  "Needs g.abil (abilities); without it logs and stays off.",
+  "Uses Ui panels (g.ui) for every turn; the panel stack is shared with other Ui users (closes only panels above its own count)."
+ ],
+ "notes": "BattleState (phase, round, order, whose turn) is NOT in Game::save/Game::load, nor is the effect world: a live worker rebuild restarts the battle from the record. Ui::on_restart (PLAY AGAIN) re-runs Abl::setup and Battle::setup. Turn order uses stable_sort on speed so unit order breaks ties."
+}

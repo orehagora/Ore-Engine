@@ -1,0 +1,232 @@
+{
+ "key": "just_cause_2",
+ "title": "minimum area: one region of 9 (settlements about 30 per region)",
+ "archetype": "open_island",
+ "grid": 2,
+ "speed": 12,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LANDING",
+   "rect": [
+    0,
+    0,
+    40,
+    30
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SETTLEMENT A",
+   "rect": [
+    40,
+    0,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "track",
+   "label": "ROAD",
+   "rect": [
+    64,
+    0,
+    40,
+    30
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SETTLEMENT B",
+   "rect": [
+    80,
+    30,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "STRONGHOLD",
+   "rect": [
+    40,
+    30,
+    40,
+    30
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "STORY GATE",
+   "rect": [
+    24,
+    30,
+    16,
+    30
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "NEXT REGION",
+   "rect": [
+    24,
+    60,
+    40,
+    30
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    64,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    103,
+    30
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    80,
+    31
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    40,
+    31
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    25,
+    60
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    41,
+    1
+   ],
+   "count": 3
+  },
+  {
+   "kind": "key",
+   "at": [
+    41,
+    31
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    25,
+    61
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 10
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "notes": [
+  "free roam, chaos totals gate later missions"
+ ],
+ "mechanics": []
+}

@@ -1,0 +1,18 @@
+{
+	"_about": "Skill table and defaults for the base shooter_bot_brain (engine/game/bots.h has every field). Nothing here starts on its own: a record's \"bots\" turns the bots on; its \"skills\" add or replace a row. react: seconds a foe must be in sight before the first shot; aim: degrees of aim error when it first sees a foe, settling to steady over settle seconds; turn: degrees a second it turns; sight: metres it sees; arc: degrees of its front view (always sees within 2 m); memory: seconds it remembers a foe it lost; burst: shots in a burst [least, most]; pause: seconds between bursts; cone: degrees off its aim it will still fire. Below the table: mags (spare magazines), retreat (share of health it backs off below), squad (m a sighting is told to team-mates), hear (m gunfire is heard), scan (foes looked at a step), near (m it backs off inside), keep (m it closes to). Our own plain numbers.",
+	"skills": {
+		"easy": {"react": 0.9, "aim": 10, "steady": 3, "settle": 4, "turn": 140, "sight": 28, "arc": 180, "memory": 3, "burst": [2, 3], "pause": 0.9, "cone": 12},
+		"normal": {"react": 0.5, "aim": 6, "steady": 1.5, "settle": 2.5, "turn": 210, "sight": 34, "arc": 200, "memory": 4, "burst": [3, 4], "pause": 0.6, "cone": 9},
+		"hard": {"react": 0.25, "aim": 3, "steady": 0.6, "settle": 1.2, "turn": 300, "sight": 40, "arc": 220, "memory": 6, "burst": [3, 5], "pause": 0.45, "cone": 6},
+		"top": {"react": 0.1, "aim": 1.5, "steady": 0.2, "settle": 0.6, "turn": 420, "sight": 50, "arc": 220, "memory": 8, "burst": [4, 6], "pause": 0.3, "cone": 4}
+	},
+	"skill": "normal",
+	"gun": "repeater",
+	"mags": 3,
+	"retreat": 0.35,
+	"squad": 20,
+	"hear": 25,
+	"scan": 2,
+	"near": 5,
+	"keep": 14
+}

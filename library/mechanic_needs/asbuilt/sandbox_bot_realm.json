@@ -1,0 +1,569 @@
+{
+ "file": "engine/game/sandbox_bot_realm.cpp",
+ "lines": 592,
+ "summary": "The block-world auto-player's realm jobs (not in Godot): gear up, gather by recursive recipe, tunnel to ore with a trail and seals, build and light realm gateways, travel and come home, the bell-stone dragon fight, a wheat farm and a full-bag dump.",
+ "atoms": [
+  {
+   "id": "bot-realm-chain",
+   "what": "_for_realm turns realm achievement aims (/ev/biome/the Kilnlands, /mined/ember_ore, /ev/biome/the Hollow Steppe, /ev/boss_down/the ashwing) into the next job: home when no realm aim, eat to heal, leave the kiln when hp <= 8 or starving, climb its tunnel before day 0.36, gather ember in the kiln, wait/fight in the steppe, else gear up then the gateway. Game side: none (no realms on the Game side).",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/realms.json"
+   ],
+   "functions": [
+    "Bot::_for_realm",
+    "shards_needed"
+   ],
+   "hooks": {
+    "bot": "sandbox_bot.cpp:341 Bot::_for_goal -> _for_realm"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Ach::aim",
+    "Sandbox::realm (here, realms(), middle)",
+    "Sandbox::life"
+   ],
+   "bot": "travels the realms for achievements",
+   "checked_by": [
+    "sandbox_checks.cpp: realms: the auto-player builds and lights both gateways, mines ember ore, brings the ashwing down and comes home"
+   ],
+   "hard_coded": [
+    "aim strings and realm names 'kiln', 'steppe', 'the Kilnlands', 'the Hollow Steppe', 'the ashwing'",
+    "hp 8 / hunger 8",
+    "day 0.36",
+    "9 ember blocks x4 shards + 3 for the sigil"
+   ]
+  },
+  {
+   "id": "bot-gear-up-first",
+   "what": "Before a realm it requires an iron pick, iron sword, iron armour (worn, armour >= 12) and 6 food, fetching all the iron in one trip, and heals to hp 16 first. Game side: none.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/items.json"
+   ],
+   "functions": [
+    "Bot::_kit_lacks",
+    "Bot::_for_realm"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::armour",
+    "Sandbox::use_press"
+   ],
+   "bot": "prepares before travel",
+   "checked_by": [
+    "sandbox_checks.cpp: realms: ... (gear given)"
+   ],
+   "hard_coded": [
+    "iron_pick / iron_sword / iron_armour",
+    "6 food",
+    "armour 12",
+    "hp 16",
+    "iron 3+2+5"
+   ]
+  },
+  {
+   "id": "bot-gain-item",
+   "what": "One recursive step toward carrying n of an item: mine it via _seek (getting the needed pick tier first), chop logs, dig cobble, hunt meat, or craft it from the recipe with the fewest missing parts, ingredients first (all ore first), placing a station or adding fuel when needed; depth capped at 10. Game side: none (no recipe planner for the walking-sim bot).",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/recipes.json",
+    "game/sandbox/items.json",
+    "game/sandbox/blocks.json"
+   ],
+   "functions": [
+    "Bot::_gain"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::recipes",
+    "Sandbox::lacks",
+    "Sandbox::bench.has_fuel",
+    "Bot::stations"
+   ],
+   "bot": "plans gathering for any item",
+   "checked_by": [
+    "sandbox_checks.cpp: realms: the auto-player builds and lights both gateways ..."
+   ],
+   "hard_coded": [
+    "depth 10",
+    "MINED map item->ore block",
+    "crystal at least 2",
+    "PICK ladder names"
+   ]
+  },
+  {
+   "id": "bot-tunnel-to-ore",
+   "what": "Scans 41x43x41 for the cheapest block of a kind (|dx|+|dz|+1.5|dy|), tunnels to it in stairs, never into water or harmful blocks, bridging gaps, remembering refused cells in no_go, else roams 16 m on its heading (6 down when high). Game side: none.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/blocks.json"
+   ],
+   "functions": [
+    "Bot::_seek"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Voxel",
+    "Bot::no_go",
+    "Bot::trail"
+   ],
+   "bot": "reaches ore underground",
+   "checked_by": [
+    "sandbox_checks.cpp: realms: ... mines ember ore"
+   ],
+   "hard_coded": [
+    "search box +-20 xz, -30..+12 y",
+    "1.5 y cost",
+    "64 steps",
+    "16 m roam"
+   ]
+  },
+  {
+   "id": "bot-seal-tunnel",
+   "what": "Fills tunnel cells behind it (up to 3 high, slag first) every step in a realm and every third at home so realm creatures cannot follow. Game side: none.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "seal",
+    "Bot::_seek",
+    "Bot::_back_up"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Bot::trail",
+    "Sandbox::_inside"
+   ],
+   "bot": "seals its tunnel",
+   "checked_by": [
+    "sandbox_checks.cpp: realms: ..."
+   ],
+   "hard_coded": [
+    "3 high",
+    "every 3rd step at home",
+    "'slag'"
+   ]
+  },
+  {
+   "id": "bot-trail-back",
+   "what": "Remembers the feet cells of its tunnel (per realm) and walks them back newest first; a failed walk (not cut short by a threat or dusk) forgets the trail. Game side: none (Run/Progress respawn, not a trail).",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_back_up"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Bot::trail",
+    "Bot::trail_in"
+   ],
+   "bot": "returns along its tunnel",
+   "checked_by": [
+    "sandbox_checks.cpp: realms: ..."
+   ],
+   "hard_coded": [
+    "10 s per cell"
+   ]
+  },
+  {
+   "id": "bot-recover-pile-in-realm",
+   "what": "When its death pile lies in a realm with a lit gateway at home, it gets a stone sword and heals to 18 first, goes through, and walks its old tunnel to the pile. Game side: none.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_for_realm"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::life.pile",
+    "Voxel::realm_at",
+    "Bot::gates"
+   ],
+   "bot": "fetches its things from a realm",
+   "checked_by": [],
+   "hard_coded": [
+    "hp 18",
+    "hunger 18"
+   ]
+  },
+  {
+   "id": "bot-realm-gateway-build",
+   "what": "Finds level clear ground 3-12 m away for an arch (posts, lintel and the ground before it) or a 3x3 plate, gets the frame blocks, and lays them from pillars, keeping them. Game side: none (portals are block-world only).",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/realms.json"
+   ],
+   "functions": [
+    "Bot::_gateway",
+    "frame_cells",
+    "Bot::_pillar"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Bot::gates",
+    "Bot::keep",
+    "Sandbox realms gate (frame, shape)"
+   ],
+   "bot": "builds a portal frame",
+   "checked_by": [
+    "sandbox_checks.cpp: realms: the auto-player builds and lights both gateways"
+   ],
+   "hard_coded": [
+    "arch 3 wide 4 high",
+    "plate 3x3",
+    "3-12 m search",
+    "pillar up to 3"
+   ]
+  },
+  {
+   "id": "bot-realm-gateway-light",
+   "what": "With the frame whole it gets the gate's key item and uses it on the frame to light the veil. Game side: none.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/realms.json"
+   ],
+   "functions": [
+    "Bot::_gateway"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::use_press",
+    "Sandbox realms gate (key, veil)"
+   ],
+   "bot": "lights a portal",
+   "checked_by": [
+    "sandbox_checks.cpp: realms: ... said 'light gateway'"
+   ],
+   "hard_coded": []
+  },
+  {
+   "id": "bot-realm-travel",
+   "what": "Walks through a lit veil in short 0.15 s steps until the realm changes (keeping the trail only when it leads to its pile), and home again through the realm's way home 3 cells beside its middle. Game side: none (Xf hyperspace / Sections are different teleports).",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/realms.json"
+   ],
+   "functions": [
+    "Bot::_gateway",
+    "Bot::_go_home"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::realm.here",
+    "Sandbox::realm.middle"
+   ],
+   "bot": "travels between realms",
+   "checked_by": [
+    "sandbox_checks.cpp: realms: ... said 'travel', comes home"
+   ],
+   "hard_coded": [
+    "40 short steps",
+    "middle + (0,0,-3)"
+   ]
+  },
+  {
+   "id": "bot-dragon-bell-fight",
+   "what": "Against the ashwing: rings the nearest quiet bell stone to call it down, hits it with its best weapon while it rests (land_t > 1.2), eats while it rests when hurt, keeps it resting with bells while low, never leaves the circle; 40 s per call. Game side: Boss::advise in Arena::bot is the walking-sim boss tactic; this bell routine is a separate, boss-specific one.",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/creatures.json",
+    "game/sandbox/realms.json"
+   ],
+   "functions": [
+    "Bot::_dragon_fight"
+   ],
+   "hooks": {
+    "bot": "sandbox_bot.cpp:709 Bot::_hunt -> _dragon_fight when an achievement is aimed"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::realm.bells",
+    "Mob::land_t",
+    "Sandbox::use_press",
+    "Sandbox::mining"
+   ],
+   "bot": "kills the realm boss",
+   "checked_by": [
+    "sandbox_checks.cpp: realms: ... brings the ashwing down and comes home"
+   ],
+   "hard_coded": [
+    "'bell_stone'",
+    "28x16x28 bell search",
+    "land_t 1.2 / 2.5",
+    "hp 10 low / 18 eat",
+    "2.4 m / 2.8 m distances",
+    "40 s"
+   ]
+  },
+  {
+   "id": "bot-bag-full-dump",
+   "what": "When no bag slot is empty: stores spare things (loose blocks, wool, hide, seeds, worse tools ...) into its chest, or places a carried chest, or puts its smallest stack of loose blocks down around it and then makes a chest. Game side: none (Pack has no bot tidy).",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/items.json"
+   ],
+   "functions": [
+    "Bot::_dump"
+   ],
+   "hooks": {
+    "bot": "sandbox_bot.cpp:236 Bot::_plan -> _dump"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Sandbox::inv",
+    "Sandbox::store",
+    "Sandbox::chest_at",
+    "Bot::stations"
+   ],
+   "bot": "keeps room in the bag",
+   "checked_by": [],
+   "hard_coded": [
+    "loose and kept item name sets",
+    "5x3x5 drop area",
+    "8 planks for a chest"
+   ]
+  },
+  {
+   "id": "bot-farm-wheat",
+   "what": "With 4 seeds it picks a level 3x3 grass/dirt field 3-10 m away, tills the ring of 8 cells with a hoe it makes, sows seeds, cuts ripe wheat_3, and bakes bread from 3 wheat; rested 60 s when nothing to do. Game side: none for the player bot (StandIn 'farm' is farm animals; Life residents work fields in life.cpp).",
+   "record_keys": [],
+   "data_files": [
+    "game/sandbox/blocks.json",
+    "game/sandbox/recipes.json"
+   ],
+   "functions": [
+    "Bot::_farm"
+   ],
+   "hooks": {
+    "bot": "sandbox_bot.cpp:173 Bot::_plan (hungry) and _for_realm -> _farm"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "untested",
+    "first_person": "untested",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Voxel (wheat_3, farmland, grass, dirt)",
+    "Sandbox::use_press",
+    "Sandbox::mining",
+    "Bot::farm",
+    "Bot::keep"
+   ],
+   "bot": "farms bread",
+   "checked_by": [],
+   "hard_coded": [
+    "4 seeds",
+    "3-10 m",
+    "60 m from field",
+    "60 s rest",
+    "3 wheat",
+    "'wood_hoe' / 'stone_hoe'"
+   ]
+  },
+  {
+   "id": "bot-realm-plan-note",
+   "what": "_say sets the task and a note (with a 'why' prefix) that Bot::plan shows while that task is current. Game side: Game::plan builds its own lines; no shared note mechanism.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": [
+    "Bot::_say"
+   ],
+   "hooks": {
+    "bot": "sandbox.cpp:141 Sandbox ticked -> Bot::resume (fiber) -> Bot::_loop -> Bot::_plan"
+   },
+   "modes": {
+    "fixed_level": "no",
+    "endless_world": "no",
+    "block_world": "yes",
+    "first_person": "yes",
+    "third_person": "untested",
+    "side_view": "no",
+    "top_down": "untested",
+    "tactical_match": "no",
+    "screen_mode": "no"
+   },
+   "reaches_into": [
+    "Bot::note/note_for/why"
+   ],
+   "bot": "explains realm steps",
+   "checked_by": [
+    "sandbox_checks.cpp: realms: ... the plan names each step"
+   ],
+   "hard_coded": []
+  }
+ ],
+ "overlaps": [
+  {
+   "with": "engine/game/sandbox_bot.cpp",
+   "what": "Same Bot struct split over two files; _gain re-implements parts of _wanted/_make/_place_station choices with its own recipe pick (fewest missing), so there are two crafting planners in one bot."
+  },
+  {
+   "with": "engine/game/combat.cpp Arena::bot / Boss::advise",
+   "what": "Boss fighting is done twice: generic Boss::advise for 'boss' behaviour and the bell routine for 'dragon' behaviour; both drive Sandbox::mining."
+  },
+  {
+   "with": "engine/game/sandbox.cpp realms",
+   "what": "The bot hard-codes the realm rules (veil cell = middle + (0,0,-3), arch/plate cell layout, bell_stone) that Sandbox realm code also implements; a change in one breaks the other."
+  }
+ ],
+ "coupling": [
+  "Assumes the two realms 'kiln' and 'steppe', their achievement paths and called names ('the Kilnlands', 'the Hollow Steppe', 'the ashwing')",
+  "Item and block names: ember_shard, ember_ore, ember_block, steppe_sigil, crystal, crystal_ore, copper_ore, iron_ore, slag, bell_stone, wheat, wheat_3, farmland, seeds, bread, wood_hoe, stone_hoe, chest, iron_pick, iron_sword, iron_armour, cooked_meat",
+  "Reads Sandbox::realm internals (bells, here, middle, realms()) and Mob::land_t (dragon AI state) directly",
+  "Ach::aim drives everything; with achievements off at home nothing here runs (Godot parity)"
+ ],
+ "notes": "Not in sandbox_bot.gd, so no Godot parity constraint on its decisions, but it shares the Bot RNG and fiber; adding RNG draws here would shift sandbox_bot.cpp's parity runs if a realm job runs. gates, trail, no_go, farm are bot memory; only gates is saved in Bot::save (trail, trail_in, no_go, farm, farm_after are lost on a live rebuild). Block world only."
+}

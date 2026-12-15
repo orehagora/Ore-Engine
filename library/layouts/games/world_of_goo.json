@@ -1,0 +1,135 @@
+{
+ "key": "world_of_goo",
+ "title": "First level: one start cluster of balls, a gap or hill to cross, one exit pipe and one new twist (48 levels, 4 chapters)",
+ "archetype": "side_scroller",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "START CLUSTER",
+   "rect": [
+    0,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "GAP",
+   "rect": [
+    10,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HILL",
+   "rect": [
+    20,
+    0,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "EXIT PIPE",
+   "rect": [
+    32,
+    0,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    10,
+    4
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    20,
+    4
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    32,
+    4
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    4
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    15,
+    4
+   ],
+   "label": "HAZARD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    26,
+    4
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "goal",
+   "at": [
+    37,
+    5
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3"
+ ]
+}

@@ -1,0 +1,330 @@
+{
+ "key": "paper_mario",
+ "title": "Chapter 1: travel stretch, hub village, dungeon with mid puzzle, key item, boss; 7 more chapters",
+ "archetype": "chapter_dungeon",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TRAVEL FIELD",
+   "rect": [
+    0,
+    0,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "HUB VILLAGE",
+   "rect": [
+    20,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "ROAD",
+   "rect": [
+    36,
+    0,
+    12,
+    4
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "DUNGEON HALL",
+   "rect": [
+    48,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "PUZZLE ROOM",
+   "rect": [
+    48,
+    12,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "KEY ROOM",
+   "rect": [
+    40,
+    12,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LOCKED HALL",
+   "rect": [
+    28,
+    12,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS",
+   "rect": [
+    12,
+    12,
+    16,
+    14
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "shop",
+   "label": "SHOP",
+   "rect": [
+    20,
+    -6,
+    6,
+    6
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    36,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    48,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    59,
+    12
+   ],
+   "flag": "P"
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    48,
+    13
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    40,
+    13
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    28,
+    13
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    21,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    9,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    27,
+    6
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    28,
+    6
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    29,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "key",
+   "at": [
+    43,
+    16
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    44,
+    16
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    33,
+    16
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    19,
+    19
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "switch",
+   "at": [
+    55,
+    5
+   ],
+   "id": "P",
+   "label": "SWITCH"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    21,
+    19
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r0",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "optional": [
+  [
+   "r1",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

@@ -1,0 +1,312 @@
+{
+ "key": "lego_island",
+ "title": "whole island, 9 areas on a road loop",
+ "archetype": "road_loop_island",
+ "grid": 2,
+ "speed": 8,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AREA 1 START",
+   "rect": [
+    0,
+    0,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "ROAD",
+   "rect": [
+    30,
+    0,
+    30,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AREA 2",
+   "rect": [
+    60,
+    0,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AREA 3",
+   "rect": [
+    60,
+    24,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "track",
+   "label": "ROAD LOOP",
+   "rect": [
+    30,
+    24,
+    30,
+    6
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AREA 4",
+   "rect": [
+    0,
+    24,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AREA 5",
+   "rect": [
+    0,
+    48,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AREA 6",
+   "rect": [
+    30,
+    48,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AREA 7",
+   "rect": [
+    60,
+    48,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AREA 8",
+   "rect": [
+    60,
+    72,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r11",
+   "floor": "f0",
+   "kind": "water",
+   "label": "AREA 9 HARBOUR",
+   "rect": [
+    30,
+    72,
+    30,
+    24
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    30,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    60,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    89,
+    24
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    60,
+    25
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    30,
+    25
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    1,
+    48
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    30,
+    49
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r9",
+   "kind": "door",
+   "at": [
+    60,
+    49
+   ]
+  },
+  {
+   "from": "r9",
+   "to": "r10",
+   "kind": "door",
+   "at": [
+    89,
+    72
+   ]
+  },
+  {
+   "from": "r10",
+   "to": "r11",
+   "kind": "door",
+   "at": [
+    60,
+    73
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    2,
+    2
+   ],
+   "count": 1
+  },
+  {
+   "kind": "npc",
+   "at": [
+    61,
+    1
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    61,
+    25
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    1,
+    25
+   ],
+   "count": 2
+  },
+  {
+   "kind": "npc",
+   "at": [
+    1,
+    49
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    31,
+    73
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8",
+  "r9",
+  "r10",
+  "r11"
+ ],
+ "notes": [
+  "no gates, one activity per area",
+  "about 300 x 300 m"
+ ],
+ "mechanics": []
+}

@@ -1,0 +1,106 @@
+{
+ "key": "virtua_fighter",
+ "title": "First ring: a square raised platform with open edges and a backdrop (about 8 rings, then a boss)",
+ "archetype": "fighting_arena",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "SQUARE RING",
+   "rect": [
+    0,
+    0,
+    16,
+    16
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "CORNER A",
+   "rect": [
+    16,
+    0,
+    4,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "CORNER B",
+   "rect": [
+    20,
+    0,
+    4,
+    16
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    16,
+    8
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    20,
+    8
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    8,
+    8
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    23,
+    9
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r0",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 1
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2"
+ ]
+}

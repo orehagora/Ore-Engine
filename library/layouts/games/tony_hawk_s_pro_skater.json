@@ -1,0 +1,145 @@
+{
+ "key": "tony_hawk_s_pro_skater",
+ "title": "First level: a free-roam open hall with ramps, rails, ledges, a pool, a gap and a secret corner, 2-minute run, 5 goals (9 levels listed)",
+ "archetype": "open_arena",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OPEN HALL",
+   "rect": [
+    0,
+    0,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RAIL LINE",
+   "rect": [
+    20,
+    0,
+    14,
+    14
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "POOL",
+   "rect": [
+    34,
+    0,
+    12,
+    14
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SECRET CORNER",
+   "rect": [
+    38,
+    14,
+    8,
+    14
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    20,
+    7
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    34,
+    7
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    39,
+    14
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    10,
+    7
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    10,
+    7
+   ],
+   "label": "PICKUPS",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    27,
+    7
+   ],
+   "label": "PICKUPS",
+   "count": 3
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    42,
+    21
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "goal",
+   "at": [
+    43,
+    22
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3"
+ ]
+}

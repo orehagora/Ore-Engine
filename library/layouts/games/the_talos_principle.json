@@ -1,0 +1,242 @@
+{
+ "key": "the_talos_principle",
+ "title": "First area: small hub with paths to closed chambers, each with a start, an exit and one collectible (over 120 puzzles, 3 worlds, tower)",
+ "archetype": "hub_spokes",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "HUB",
+   "rect": [
+    0,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CHAMBER 1",
+   "rect": [
+    12,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CHAMBER 2",
+   "rect": [
+    22,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CHAMBER 3",
+   "rect": [
+    32,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CHAMBER 4",
+   "rect": [
+    42,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "NEXT AREA GATE",
+   "rect": [
+    42,
+    10,
+    10,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    12,
+    5
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    22,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    32,
+    5
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    42,
+    5
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    43,
+    10
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    6,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    6,
+    5
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    17,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 1
+  },
+  {
+   "kind": "switch",
+   "at": [
+    16,
+    4
+   ],
+   "label": "SWITCH",
+   "id": "sw1"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    27,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 1
+  },
+  {
+   "kind": "switch",
+   "at": [
+    26,
+    4
+   ],
+   "label": "SWITCH",
+   "id": "sw2"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    37,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 1
+  },
+  {
+   "kind": "switch",
+   "at": [
+    36,
+    4
+   ],
+   "label": "SWITCH",
+   "id": "sw3"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    47,
+    5
+   ],
+   "label": "PICKUPS",
+   "count": 1
+  },
+  {
+   "kind": "switch",
+   "at": [
+    46,
+    4
+   ],
+   "label": "SWITCH",
+   "id": "sw4"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    48,
+    16
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ]
+}

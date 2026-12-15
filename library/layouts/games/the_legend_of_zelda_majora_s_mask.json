@@ -1,0 +1,271 @@
+{
+ "key": "the_legend_of_zelda_majora_s_mask",
+ "title": "Minimum playable area: hub town with four districts and a gate, plus the field outside (3 more regions, 4 temples listed)",
+ "archetype": "hub_spokes",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "TOWN SQUARE",
+   "rect": [
+    0,
+    0,
+    12,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "NORTH DISTRICT",
+   "rect": [
+    12,
+    0,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "EAST DISTRICT",
+   "rect": [
+    22,
+    0,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SOUTH DISTRICT",
+   "rect": [
+    32,
+    0,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FIELD",
+   "rect": [
+    26,
+    12,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FIRST REGION",
+   "rect": [
+    12,
+    12,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TEMPLE",
+   "rect": [
+    0,
+    12,
+    12,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    12,
+    6
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    22,
+    6
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    32,
+    6
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    33,
+    12
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    26,
+    18
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    12,
+    18
+   ],
+   "key": "A"
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    6,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    6,
+    6
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    5,
+    5
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    17,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "npc",
+   "at": [
+    27,
+    6
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    37,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    34,
+    18
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "key",
+   "at": [
+    19,
+    18
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    6,
+    18
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    7,
+    19
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ]
+}

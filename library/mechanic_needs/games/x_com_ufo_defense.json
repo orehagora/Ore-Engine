@@ -1,0 +1,1897 @@
+{
+ "key": "x_com_ufo_defense",
+ "world": "tactical arena",
+ "camera": [
+  "top-down",
+  "fixed"
+ ],
+ "unit": "month",
+ "atoms": [
+  {
+   "id": "globe-spin-view",
+   "group": "camera",
+   "what": "The strategy layer shows a spinning globe that can be turned and zoomed.",
+   "input": "drag or arrow buttons",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "map-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "calendar-clock-speeds",
+   "group": "time",
+   "what": "A calendar clock runs in real time at several speeds and pauses on events.",
+   "input": "speed buttons",
+   "numbers": {
+    "start": "1 January"
+   },
+   "feedback": "date and time on the side panel",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-speed",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "event-pause-popup",
+   "group": "ui-hud",
+   "what": "When a saucer is detected, a mission appears or research ends, time stops and a popup asks what to do.",
+   "input": "",
+   "numbers": {},
+   "feedback": "a popup box",
+   "needs": [
+    "calendar-clock-speeds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "random-events",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "radar-circle-detect",
+   "group": "world",
+   "what": "Bases have radar circles; saucers are seen only inside them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dots on the globe",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "radar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "monthly-funding-nations",
+   "group": "economy",
+   "what": "Each of the nations pays money each month based on saucer activity in its land and the player's results.",
+   "input": "",
+   "numbers": {
+    "nations": "16"
+   },
+   "feedback": "a funding report",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "nation-quit-infiltration",
+   "group": "economy",
+   "what": "A nation the aliens infiltrate stops paying and leaves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "a news popup",
+   "needs": [
+    "monthly-funding-nations"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "monthly-score-report",
+   "group": "scoring",
+   "what": "Each month gets a score from wins, losses and alien activity, shown on graphs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "graphs screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loss-two-bad-months",
+   "group": "match-rules",
+   "what": "A bad score two months in a row ends the game.",
+   "input": "",
+   "numbers": {
+    "months": "2"
+   },
+   "feedback": "game over",
+   "needs": [
+    "monthly-score-report"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loss-all-bases",
+   "group": "match-rules",
+   "what": "Losing every base ends the game.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "base-max-count",
+   "group": "building",
+   "what": "The player may build up to eight bases on the globe.",
+   "input": "pick a spot",
+   "numbers": {
+    "bases": "8"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "base-building",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "base-grid-6x6",
+   "group": "building",
+   "what": "A base is a 6 by 6 grid of cells where facilities are placed, all joined to the entry lift.",
+   "input": "place facility",
+   "numbers": {
+    "cells": "36"
+   },
+   "feedback": "the base plan",
+   "needs": [
+    "base-max-count"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "grid-build",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "facility-build-days",
+   "group": "building",
+   "what": "Each facility takes a set number of days and money to build.",
+   "input": "",
+   "numbers": {
+    "lift": "1 day",
+    "quarters": "16 days"
+   },
+   "feedback": "a days-left count",
+   "needs": [
+    "base-grid-6x6"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "building",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "facility-upkeep",
+   "group": "economy",
+   "what": "Facilities and staff cost monthly upkeep.",
+   "input": "",
+   "numbers": {},
+   "feedback": "the funding report",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "budget-ledger",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "facility-quarters-capacity",
+   "group": "building",
+   "what": "Living quarters cap how many people a base can hold.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "base-grid-6x6"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "facility-lab-workshop",
+   "group": "building",
+   "what": "Labs hold scientists for research and workshops hold engineers for making things.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "base-grid-6x6"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "facility-stores-space",
+   "group": "building",
+   "what": "Store rooms cap how many items a base can hold.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "base-grid-6x6"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "facility-containment",
+   "group": "building",
+   "what": "A containment cell is needed to keep live aliens.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "base-grid-6x6"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "facility-hangar-craft",
+   "group": "building",
+   "what": "A hangar holds one craft.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "base-grid-6x6"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "facility-base-defences",
+   "group": "building",
+   "what": "Missile, laser, plasma and fusion defences shoot at a saucer attacking the base.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "base-grid-6x6"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "base-defence",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "facility-shields-decoders",
+   "group": "building",
+   "what": "Shields, mind shields and decoders lower attack odds or reveal saucer missions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "base-grid-6x6"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hire-staff",
+   "group": "economy",
+   "what": "Soldiers, scientists and engineers are hired for a fee and a monthly salary.",
+   "input": "buy screen",
+   "numbers": {
+    "soldier": "40000 money",
+    "max": "250 soldiers"
+   },
+   "feedback": "arriving in days",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "transfer-between-bases",
+   "group": "economy",
+   "what": "People and items can be moved between bases, arriving after a delay.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "buy-equipment",
+   "group": "economy",
+   "what": "Weapons, ammo and craft are bought and arrive after a delay.",
+   "input": "buy screen",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sell-black-market",
+   "group": "economy",
+   "what": "Spare items and alien parts are sold for money.",
+   "input": "sell screen",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "research-tree",
+   "group": "progression",
+   "what": "Scientists spend days on topics; captured aliens, corpses and parts open new topics.",
+   "input": "research screen",
+   "numbers": {},
+   "feedback": "a research-done popup",
+   "needs": [
+    "facility-lab-workshop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "tech-tree",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "manufacture-items",
+   "group": "crafting",
+   "what": "Engineers spend hours and money making items, some from alien materials.",
+   "input": "manufacture screen",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "facility-lab-workshop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "crafting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "encyclopedia-entries",
+   "group": "ui-menus",
+   "what": "Researched topics open encyclopedia entries with stats.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "research-tree"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "craft-intercept-launch",
+   "group": "vehicles",
+   "what": "Fighter craft launch to chase a saucer on the globe and need fuel to return.",
+   "input": "launch button",
+   "numbers": {},
+   "feedback": "a craft path line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "planes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "craft-fuel-range",
+   "group": "vehicles",
+   "what": "Craft fuel runs down in flight; low fuel forces a return.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fuel readout",
+   "needs": [
+    "craft-intercept-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "air-duel-window",
+   "group": "combat-ranged",
+   "what": "An interception opens a small duel window with stances (cautious, standard, aggressive) and weapons with range and ammo.",
+   "input": "stance buttons",
+   "numbers": {},
+   "feedback": "a duel window with damage",
+   "needs": [
+    "craft-intercept-launch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "vehicle-combat",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "craft-damage-repair",
+   "group": "vehicles",
+   "what": "Damaged craft return to base and take days to repair and rearm.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "air-duel-window"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "vehicle-damage",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "shootdown-crash-site",
+   "group": "world",
+   "what": "A downed saucer leaves a crash site for a ground mission.",
+   "input": "",
+   "numbers": {},
+   "feedback": "a marker",
+   "needs": [
+    "air-duel-window"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "troop-carrier-send",
+   "group": "vehicles",
+   "what": "A carrier takes up to its capacity of soldiers to a site.",
+   "input": "send",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "squad-command",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "alien-mission-kinds",
+   "group": "enemies",
+   "what": "Aliens fly research, harvest, abduction, terror, supply and base-building missions on a monthly schedule.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "strategy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alien-retaliation",
+   "group": "enemies",
+   "what": "Interceptions raise the chance that aliens find and attack a base.",
+   "input": "",
+   "numbers": {
+    "chance": "4-20 percent"
+   },
+   "feedback": "",
+   "needs": [
+    "alien-mission-kinds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "strategy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alien-base-build",
+   "group": "enemies",
+   "what": "Aliens can build hidden bases on the globe that must be found and assaulted.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "alien-mission-kinds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "strategy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-kinds-ground",
+   "group": "quests",
+   "what": "Ground missions are crash sites, landed saucers, terror sites, alien bases, base defence and the final assault.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "squad-loadout-screen",
+   "group": "ui-menus",
+   "what": "Before a mission each soldier's items are chosen within weight and slot limits.",
+   "input": "drag items",
+   "numbers": {},
+   "feedback": "equip screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "iso-battle-view",
+   "group": "camera",
+   "what": "Ground battles are seen from above at an angle with floors on levels the player steps between.",
+   "input": "level buttons",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "isometric",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "battle-map-from-blocks",
+   "group": "world",
+   "what": "Battle maps are put together at random from fixed map blocks of a terrain style.",
+   "input": "",
+   "numbers": {
+    "block": "10x10 squares"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "terrain-styles",
+   "group": "world",
+   "what": "Maps use terrain styles: farm, forest, desert, jungle, polar, mountain, urban and more.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "battle-map-from-blocks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "biomes",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "turn-based-sides",
+   "group": "match-rules",
+   "what": "Battles alternate player and alien turns.",
+   "input": "end turn button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "turn-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "time-units-pool",
+   "group": "combat-ranged",
+   "what": "Each unit has a pool of time units each turn; every action spends some.",
+   "input": "",
+   "numbers": {
+    "recruit": "50-60"
+   },
+   "feedback": "a time bar",
+   "needs": [
+    "turn-based-sides"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "grid-tactics",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-cost-terrain",
+   "group": "movement",
+   "what": "Walking costs time units per square by terrain, diagonal more, turning a little.",
+   "input": "click a square",
+   "numbers": {
+    "square": "4-18 TU",
+    "turn": "1 TU"
+   },
+   "feedback": "a path preview",
+   "needs": [
+    "time-units-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "click-to-move",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fire-cost-percent",
+   "group": "combat-ranged",
+   "what": "Shots cost a share of the unit's full time units, with snap, aimed and auto modes trading cost for accuracy.",
+   "input": "pick mode and target",
+   "numbers": {
+    "snap": "18 percent",
+    "aimed": "30 percent"
+   },
+   "feedback": "",
+   "needs": [
+    "time-units-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fire-auto-burst",
+   "group": "combat-ranged",
+   "what": "Auto mode fires a short burst of shots.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "fire-cost-percent"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-chance-from-stat",
+   "group": "combat-ranged",
+   "what": "Hit chance comes from the shooter's accuracy and the weapon mode.",
+   "input": "",
+   "numbers": {},
+   "feedback": "a percent shown",
+   "needs": [
+    "fire-cost-percent"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "reload-unload-cost",
+   "group": "weapons",
+   "what": "Reloading and unloading cost time units.",
+   "input": "",
+   "numbers": {
+    "reload": "15 TU",
+    "unload": "8 TU"
+   },
+   "feedback": "",
+   "needs": [
+    "time-units-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "energy-stamina",
+   "group": "combat-ranged",
+   "what": "Moving also uses energy that comes back partly each turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "time-units-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stamina",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kneel-accuracy",
+   "group": "combat-ranged",
+   "what": "Kneeling raises own aimed accuracy and makes the unit harder to hit.",
+   "input": "kneel button",
+   "numbers": {
+    "kneel": "4 TU",
+    "stand": "8 TU"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "reaction-fire",
+   "group": "combat-ranged",
+   "what": "Units with spare time units may shoot at enemies that move in view during the other side's turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "an interrupt shot",
+   "needs": [
+    "time-units-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "line-of-sight-fog",
+   "group": "world",
+   "what": "Units see only what is in their line of sight; the rest of the map stays dark.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dark squares",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "fog-of-war",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "night-sight-shrink",
+   "group": "world",
+   "what": "Night missions shorten sight range; flares light areas.",
+   "input": "throw flare",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "line-of-sight-fog"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "limited-light",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "grenade-timer-throw",
+   "group": "weapons",
+   "what": "Grenades are primed with a turn timer and thrown, exploding when the timer runs out.",
+   "input": "prime, throw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "proximity-grenade",
+   "group": "weapons",
+   "what": "Proximity grenades explode when something moves next to them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "grenade-timer-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "explosives",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "throw-accuracy-strength",
+   "group": "combat-ranged",
+   "what": "Throw range depends on strength and the item's weight; aim on throwing accuracy.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "grenade-timer-throw"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "throwing",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "rocket-launcher-guided",
+   "group": "weapons",
+   "what": "A guided missile launcher flies along a path of set points.",
+   "input": "set waypoints",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "projectiles",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "explosions-destroy-terrain",
+   "group": "world",
+   "what": "Explosions destroy walls and floors.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "destructible-props",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fire-smoke-spread",
+   "group": "hazards",
+   "what": "Fire and smoke spread and block sight or burn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "explosions-destroy-terrain"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hazards",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-tiers-tech",
+   "group": "weapons",
+   "what": "Weapons improve by research tier: bullets, then laser, then plasma.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "research-tree"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour-tiers",
+   "group": "inventory",
+   "what": "Armour suits by research tier lower damage; the last one flies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "research-tree"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "armour",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "armour-facing",
+   "group": "damage",
+   "what": "Units have front, side, rear and under armour; hits from behind hurt more.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "armour",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "flying-suit",
+   "group": "movement",
+   "what": "A flying suit lets a soldier hover between levels and over walls.",
+   "input": "up/down",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "armour-tiers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "flying",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "wounds-bleed",
+   "group": "health",
+   "what": "Wounds bleed health each turn until treated with a medical kit.",
+   "input": "use kit",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "unconscious-stun",
+   "group": "health",
+   "what": "Stun damage can knock a unit out; stunned aliens can be captured.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stun-capture-alive",
+   "group": "quests",
+   "what": "Aliens knocked out and held at mission end are captured alive for research.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "unconscious-stun"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cage-trap",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "medkit-heal",
+   "group": "health",
+   "what": "A medical kit heals, stops bleeding and wakes stunned allies.",
+   "input": "use on unit",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "wounds-bleed"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "morale-start-100",
+   "group": "status",
+   "what": "Every unit starts a mission at full morale.",
+   "input": "",
+   "numbers": {
+    "start": "100"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "panic-berserk",
+   "group": "status",
+   "what": "Below half morale a unit may panic (drop weapon) or go berserk (shoot wildly).",
+   "input": "",
+   "numbers": {
+    "chance": "100 minus twice morale"
+   },
+   "feedback": "a panic message",
+   "needs": [
+    "morale-start-100"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "morale-loss-ally-death",
+   "group": "status",
+   "what": "A friendly death lowers the survivors' morale; officers reduce the loss.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "morale-start-100"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "morale-gain-alien-kill",
+   "group": "status",
+   "what": "Killing an alien raises everyone's morale, the killer more.",
+   "input": "",
+   "numbers": {
+    "all": "10",
+    "killer": "20"
+   },
+   "feedback": "",
+   "needs": [
+    "morale-start-100"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bravery-grows",
+   "group": "progression",
+   "what": "Bravery grows for units that keep their nerve under low morale.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "morale-start-100"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "psi-panic-attack",
+   "group": "abilities",
+   "what": "Psychic units can make a target panic from a distance.",
+   "input": "pick target",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "morale-start-100"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "special-abilities",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "psi-mind-control",
+   "group": "abilities",
+   "what": "Psychic units can take over an enemy unit for its side.",
+   "input": "pick target",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "psi-panic-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "psi-train-lab",
+   "group": "progression",
+   "what": "Soldiers trained in a psi lab gain psi skill.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "psi-mind-control"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "soldier-stats-sheet",
+   "group": "progression",
+   "what": "Soldiers have time units, stamina, health, bravery, reactions, firing, throwing, strength, psi and melee.",
+   "input": "",
+   "numbers": {},
+   "feedback": "a stat sheet",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "soldier-stats-grow-on-use",
+   "group": "progression",
+   "what": "Surviving soldiers improve the stats they used in the mission.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "soldier-stats-sheet"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "soldier-ranks",
+   "group": "progression",
+   "what": "Soldiers are promoted from rookie toward commander as their kills grow and squad size allows.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rank badges",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "xp-levels",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "soldier-permadeath",
+   "group": "save",
+   "what": "A soldier killed in battle is gone for good.",
+   "input": "",
+   "numbers": {},
+   "feedback": "memorial list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "permadeath",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-end-rules",
+   "group": "match-rules",
+   "what": "A mission ends when one side is dead or the player withdraws to the carrier.",
+   "input": "abort",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-clear",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "abort-loses-outside",
+   "group": "match-rules",
+   "what": "Soldiers outside the carrier when aborting are lost.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "mission-end-rules"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mission-score-tally",
+   "group": "scoring",
+   "what": "A results screen scores kills, captures, losses, civilians saved and artefacts recovered.",
+   "input": "",
+   "numbers": {},
+   "feedback": "a tally screen",
+   "needs": [
+    "mission-end-rules"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loot-recovery",
+   "group": "economy",
+   "what": "Alien items and corpses on the map come back to base after a win.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "mission-end-rules"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-drops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "civilians-terror",
+   "group": "allies",
+   "what": "Civilians on terror missions run about and score if they live.",
+   "input": "",
+   "numbers": {
+    "count": "0-16"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "npc-crowds",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "base-defence-mission",
+   "group": "quests",
+   "what": "An alien attack on a base becomes a battle on the base's own layout.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "base-grid-6x6"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "base-defence",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "final-assault",
+   "group": "quests",
+   "what": "A final mission on a fixed multi-level map ends the game when its core is destroyed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "research-tree"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "reach-goal",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alien-turn-ai",
+   "group": "enemies",
+   "what": "Aliens spend time units like soldiers, look for soldiers, take cover and hold reaction fire.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "turn-based-sides"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "alien-psychic-caste",
+   "group": "enemies",
+   "what": "Small psychic aliens are weak but their leaders panic and control soldiers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "psi-mind-control"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alien-flyer",
+   "group": "enemies",
+   "what": "Floating aliens hover over walls and between levels.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alien-slow-armoured",
+   "group": "enemies",
+   "what": "Slow, sturdy aliens with heavy front armour.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alien-brute-tough",
+   "group": "enemies",
+   "what": "Large aliens with very high health use heavy guns and grenades.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alien-acid-flyer",
+   "group": "enemies",
+   "what": "A floating terror unit spits acid in an arc.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "alien-fire-melee-blob",
+   "group": "enemies",
+   "what": "A slow blob cannot shoot but burns in melee.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "alien-pouncer",
+   "group": "enemies",
+   "what": "A four-legged terror unit sprints and bites.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "alien-infector-zombie",
+   "group": "enemies",
+   "what": "A fast melee unit turns a killed human into a slow zombie that later hatches a new infector.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alien-heavy-walker",
+   "group": "enemies",
+   "what": "A walking war machine with huge front armour and a heavy cannon.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "armour-facing"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alien-explode-on-death",
+   "group": "enemies",
+   "what": "A flying robot explodes when destroyed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "alien-count-by-difficulty",
+   "group": "enemies",
+   "what": "Higher difficulty puts more aliens on a map.",
+   "input": "",
+   "numbers": {
+    "terror": "10-24 aliens"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-five",
+   "group": "ui-menus",
+   "what": "Five difficulty levels scale alien stats, armour, counts and retaliation odds.",
+   "input": "menu",
+   "numbers": {
+    "levels": "5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-unit-panel",
+   "group": "ui-hud",
+   "what": "A bottom panel shows the unit's time, energy, health and morale bars, held items and action buttons.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "time-units-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-enemy-spotted",
+   "group": "ui-hud",
+   "what": "Small red markers show each alien the squad can see; clicking centres on it.",
+   "input": "click marker",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "line-of-sight-fog"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "geoscape-menus",
+   "group": "ui-menus",
+   "what": "Globe menus open bases, intercept, graphs, encyclopedia, options and funding.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "save-many-slots",
+   "group": "save",
+   "what": "Many save slots, including saving in the middle of a battle.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-slots",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title menu starts a new game or loads one.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-tense-ambient",
+   "group": "audio-feedback",
+   "what": "Tense music plays on the globe and in battle, with alien turn sounds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "door-open-walk",
+   "group": "level-pieces",
+   "what": "Doors open when a unit walks into them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "keys-and-doors",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "level-floors-stairs",
+   "group": "level-pieces",
+   "what": "Maps have several floors linked by stairs and lifts.",
+   "input": "",
+   "numbers": {
+    "floors": "up to 4"
+   },
+   "feedback": "",
+   "needs": [
+    "iso-battle-view"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "globe-spin-view",
+  "calendar-clock-speeds",
+  "event-pause-popup",
+  "radar-circle-detect",
+  "monthly-funding-nations",
+  "nation-quit-infiltration",
+  "monthly-score-report",
+  "loss-two-bad-months",
+  "loss-all-bases",
+  "base-max-count",
+  "base-grid-6x6",
+  "facility-build-days",
+  "facility-upkeep",
+  "facility-quarters-capacity",
+  "facility-lab-workshop",
+  "facility-stores-space",
+  "facility-containment",
+  "facility-hangar-craft",
+  "facility-base-defences",
+  "facility-shields-decoders",
+  "hire-staff",
+  "transfer-between-bases",
+  "buy-equipment",
+  "sell-black-market",
+  "research-tree",
+  "manufacture-items",
+  "encyclopedia-entries",
+  "craft-intercept-launch",
+  "craft-fuel-range",
+  "air-duel-window",
+  "craft-damage-repair",
+  "shootdown-crash-site",
+  "troop-carrier-send",
+  "alien-mission-kinds",
+  "alien-retaliation",
+  "alien-base-build",
+  "mission-kinds-ground",
+  "squad-loadout-screen",
+  "iso-battle-view",
+  "battle-map-from-blocks",
+  "terrain-styles",
+  "turn-based-sides",
+  "time-units-pool",
+  "move-cost-terrain",
+  "fire-cost-percent",
+  "fire-auto-burst",
+  "hit-chance-from-stat",
+  "reload-unload-cost",
+  "energy-stamina",
+  "kneel-accuracy",
+  "reaction-fire",
+  "line-of-sight-fog",
+  "night-sight-shrink",
+  "grenade-timer-throw",
+  "proximity-grenade",
+  "throw-accuracy-strength",
+  "rocket-launcher-guided",
+  "explosions-destroy-terrain",
+  "fire-smoke-spread",
+  "weapon-tiers-tech",
+  "armour-tiers",
+  "armour-facing",
+  "flying-suit",
+  "wounds-bleed",
+  "unconscious-stun",
+  "stun-capture-alive",
+  "medkit-heal",
+  "morale-start-100",
+  "panic-berserk",
+  "morale-loss-ally-death",
+  "morale-gain-alien-kill",
+  "bravery-grows",
+  "psi-panic-attack",
+  "psi-mind-control",
+  "psi-train-lab",
+  "soldier-stats-sheet",
+  "soldier-stats-grow-on-use",
+  "soldier-ranks",
+  "soldier-permadeath",
+  "mission-end-rules",
+  "abort-loses-outside",
+  "mission-score-tally",
+  "loot-recovery",
+  "civilians-terror",
+  "base-defence-mission",
+  "final-assault",
+  "alien-turn-ai",
+  "alien-psychic-caste",
+  "alien-flyer",
+  "alien-slow-armoured",
+  "alien-brute-tough",
+  "alien-acid-flyer",
+  "alien-fire-melee-blob",
+  "alien-pouncer",
+  "alien-infector-zombie",
+  "alien-heavy-walker",
+  "alien-explode-on-death",
+  "alien-count-by-difficulty",
+  "difficulty-five",
+  "hud-unit-panel",
+  "hud-enemy-spotted",
+  "geoscape-menus",
+  "save-many-slots",
+  "title-menu",
+  "music-tense-ambient",
+  "door-open-walk",
+  "level-floors-stairs"
+ ],
+ "not_sure": [
+  "Clock step sizes on the globe and the starting funds.",
+  "The alien AI's exact search and cover rules (no source describes them).",
+  "The reaction-fire formula for who shoots first.",
+  "Craft and interception stats; auto-fire burst size.",
+  "How many soldier ranks there are and how promotions are counted."
+ ]
+}

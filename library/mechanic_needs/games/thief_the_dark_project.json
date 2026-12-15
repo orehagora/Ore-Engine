@@ -1,0 +1,1503 @@
+{
+ "key": "thief_the_dark_project",
+ "world": "fixed levels",
+ "camera": [
+  "first person"
+ ],
+ "unit": "mission",
+ "atoms": [
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "The view is from the thief's eyes with the held tool at the bottom.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "The mouse turns the view.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lean-peek",
+   "group": "camera",
+   "what": "The player leans left, right or forward to peek without moving the feet.",
+   "input": "hold lean",
+   "numbers": {},
+   "feedback": "view tilts",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "light-meter",
+   "group": "stealth",
+   "what": "A gem on the HUD shows how lit the thief is from the real light at his spot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gem brightness",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shadow-hide",
+   "group": "stealth",
+   "what": "In shade the thief is hidden, but a guard very close in front can still notice him.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gem dark",
+   "needs": [
+    "light-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk-creep-run",
+   "group": "movement",
+   "what": "Three speeds: creep, walk and run; faster is louder.",
+   "input": "hold creep or run",
+   "numbers": {
+    "speeds": "3"
+   },
+   "feedback": "step loudness",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crouch",
+   "group": "movement",
+   "what": "Crouching lowers the body, darkens the light reading and quiets steps.",
+   "input": "press crouch",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "walk-creep-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jumping",
+   "group": "movement",
+   "what": "A short jump.",
+   "input": "press jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "jumping",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ledge-mantle",
+   "group": "movement",
+   "what": "Holding jump at an edge pulls the thief up onto it.",
+   "input": "hold jump at ledge",
+   "numbers": {},
+   "feedback": "mantle",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ladder-climb",
+   "group": "movement",
+   "what": "Ladders are climbed.",
+   "input": "walk into ladder",
+   "numbers": {},
+   "feedback": "climb",
+   "needs": [
+    "walk-creep-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "swimming",
+   "group": "movement",
+   "what": "Water can be swum; air runs out under water.",
+   "input": "move in water",
+   "numbers": {
+    "air": "unknown"
+   },
+   "feedback": "air bar",
+   "needs": [
+    "walk-creep-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "swimming",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "oxygen",
+   "group": "health",
+   "what": "Under water the thief loses air and then health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bubbles",
+   "needs": [
+    "swimming"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "oxygen",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "fall-damage",
+   "group": "health",
+   "what": "A long drop hurts.",
+   "input": "",
+   "numbers": {
+    "height": "unknown"
+   },
+   "feedback": "pain sound",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "noise-detection",
+   "group": "stealth",
+   "what": "Guards hear the thief's noise; its level comes from speed and surface.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "noise-detection",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "surface-noise-types",
+   "group": "stealth",
+   "what": "Carpet and grass are quiet; tile and metal are loud.",
+   "input": "",
+   "numbers": {},
+   "feedback": "step sound",
+   "needs": [
+    "noise-detection"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arrow-moss-hush",
+   "group": "weapons",
+   "what": "A moss arrow covers a floor patch with growth that muffles steps.",
+   "input": "fire arrow",
+   "numbers": {
+    "radius": "small"
+   },
+   "feedback": "green patch",
+   "needs": [
+    "surface-noise-types",
+    "bow-arrows"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arrow-water-douse",
+   "group": "weapons",
+   "what": "A water arrow puts out torches and fires to make shade and washes away blood.",
+   "input": "fire arrow",
+   "numbers": {},
+   "feedback": "hiss and smoke",
+   "needs": [
+    "bow-arrows",
+    "light-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arrow-fire",
+   "group": "weapons",
+   "what": "A fire arrow explodes, hurts creatures badly and relights torches.",
+   "input": "fire arrow",
+   "numbers": {},
+   "feedback": "blast",
+   "needs": [
+    "bow-arrows"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arrow-rope-climb",
+   "group": "weapons",
+   "what": "A rope arrow shot into wood leaves a climbable rope.",
+   "input": "fire at wood",
+   "numbers": {},
+   "feedback": "rope hangs",
+   "needs": [
+    "bow-arrows",
+    "climbing"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "arrow-noisemaker",
+   "group": "weapons",
+   "what": "A noise arrow makes a sound that draws guards.",
+   "input": "fire arrow",
+   "numbers": {},
+   "feedback": "whistling",
+   "needs": [
+    "bow-arrows"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "arrow-gas-knockout",
+   "group": "weapons",
+   "what": "A gas arrow knocks out people in a small cloud.",
+   "input": "fire arrow",
+   "numbers": {},
+   "feedback": "cloud",
+   "needs": [
+    "bow-arrows"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "arrow-broadhead",
+   "group": "weapons",
+   "what": "A plain arrow deals damage; a sleeping or unaware target takes more.",
+   "input": "fire arrow",
+   "numbers": {},
+   "feedback": "thud",
+   "needs": [
+    "bow-arrows"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "bow-arrows",
+   "group": "weapons",
+   "what": "A bow is drawn and released; longer draw is steadier.",
+   "input": "hold then release",
+   "numbers": {},
+   "feedback": "bow in view",
+   "needs": [
+    "inventory-cycle-held-item"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "climbing",
+   "group": "movement",
+   "what": "Ropes and ladders are climbed by pressing into them.",
+   "input": "move into rope",
+   "numbers": {},
+   "feedback": "climb",
+   "needs": [
+    "walk-creep-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "throwing",
+   "group": "weapons",
+   "what": "Small objects can be picked up and thrown to make noise.",
+   "input": "pick up then throw",
+   "numbers": {},
+   "feedback": "clatter",
+   "needs": [
+    "noise-detection"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "throwing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lure-with-noise",
+   "group": "enemies",
+   "what": "A noise draws a guard to its spot to look around.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "throwing"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "body-carry-hide",
+   "group": "stealth",
+   "what": "Knocked-out or dead bodies can be carried and dropped in shadow.",
+   "input": "pick up body",
+   "numbers": {},
+   "feedback": "carry view",
+   "needs": [
+    "stealth-takedown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "body-discovery-alarm",
+   "group": "enemies",
+   "what": "A guard who sees a body raises the alarm.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shout",
+   "needs": [
+    "enemy-alert-ladder"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blood-trace-alarm",
+   "group": "enemies",
+   "what": "Blood left after a kill can be noticed; water washes it away.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blood stain",
+   "needs": [
+    "body-discovery-alarm"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "stealth-takedown",
+   "group": "combat-melee",
+   "what": "A blackjack hit from behind knocks out an unalerted humanoid.",
+   "input": "swing blackjack from behind",
+   "numbers": {},
+   "feedback": "thump, fall",
+   "needs": [
+    "stealth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stealth-takedown",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stealth",
+   "group": "stealth",
+   "what": "The thief is weak and wins by staying unseen and unheard.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stealth",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sword-attack-parry",
+   "group": "combat-melee",
+   "what": "A sword gives slashes and a parry; the thief takes hits badly.",
+   "input": "swing or block",
+   "numbers": {
+    "attacks": "3"
+   },
+   "feedback": "swing",
+   "needs": [
+    "walk-creep-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "flash-bomb-stun",
+   "group": "weapons",
+   "what": "A flash bomb stuns people nearby for a short time.",
+   "input": "throw",
+   "numbers": {},
+   "feedback": "white flash",
+   "needs": [
+    "throwing"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mine-place",
+   "group": "weapons",
+   "what": "A mine placed on the floor explodes when someone steps on it.",
+   "input": "place",
+   "numbers": {},
+   "feedback": "blink",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "inventory-cycle-held-item",
+   "group": "inventory",
+   "what": "Tools and arrows are picked from a cycling bar with counts.",
+   "input": "next or previous",
+   "numbers": {},
+   "feedback": "item icon and count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory",
+   "group": "inventory",
+   "what": "Tools, arrows, potions and keys are held in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-pool",
+   "group": "health",
+   "what": "The thief has a small health pool shown as shields.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shield icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar",
+   "group": "ui-hud",
+   "what": "Health is shown as a row of small shields.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icons",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "healing-items",
+   "group": "health",
+   "what": "Health potions and food restore health.",
+   "input": "use item",
+   "numbers": {},
+   "feedback": "glow",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "potion-breath",
+   "group": "health",
+   "what": "A breath potion refills air under water.",
+   "input": "use item",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "oxygen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "lockpicking",
+   "group": "puzzles",
+   "what": "Locks are picked with two pick kinds; each lock needs a set order of picks held until it turns.",
+   "input": "hold pick on lock",
+   "numbers": {
+    "kinds": "2"
+   },
+   "feedback": "click sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lockpicking",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "keys-and-doors",
+   "group": "level-pieces",
+   "what": "Found keys open matching doors and chests.",
+   "input": "use key",
+   "numbers": {},
+   "feedback": "unlock click",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "keys-and-doors",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "switch-lever-toggle",
+   "group": "level-pieces",
+   "what": "Levers and buttons open doors or set off traps.",
+   "input": "press use",
+   "numbers": {},
+   "feedback": "clunk",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "trap-pressure-plate",
+   "group": "hazards",
+   "what": "Pressure plates trigger traps such as darts or alarms.",
+   "input": "",
+   "numbers": {},
+   "feedback": "click",
+   "needs": [
+    "switch-lever-toggle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "loot-value-pickup",
+   "group": "pickups",
+   "what": "Coins, gems and goblets have a value each and add to the mission's loot total.",
+   "input": "pick up",
+   "numbers": {},
+   "feedback": "loot counter",
+   "needs": [
+    "inventory"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-loot-total",
+   "group": "ui-hud",
+   "what": "A counter shows loot gathered against the mission total.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number",
+   "needs": [
+    "loot-value-pickup"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "loot-share-goal",
+   "group": "quests",
+   "what": "Harder settings require a minimum share of the level's loot.",
+   "input": "",
+   "numbers": {
+    "share": "by difficulty"
+   },
+   "feedback": "objective line",
+   "needs": [
+    "loot-value-pickup"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-between-missions",
+   "group": "economy",
+   "what": "Between missions loot buys equipment; unused items and loot do not carry over.",
+   "input": "buy screen",
+   "numbers": {},
+   "feedback": "store list",
+   "needs": [
+    "loot-value-pickup"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "readables-notes",
+   "group": "interaction",
+   "what": "Books and scrolls give lore and clues.",
+   "input": "use book",
+   "numbers": {},
+   "feedback": "text page",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-adds-objectives",
+   "group": "match-rules",
+   "what": "Three difficulties; harder ones add objectives such as no killing humans, a loot goal, less health and more alert guards.",
+   "input": "",
+   "numbers": {
+    "levels": "3"
+   },
+   "feedback": "objective list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "objective-list",
+   "group": "quests",
+   "what": "Each mission has an objective list, some of which change during play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "objectives screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "objective-no-kill",
+   "group": "quests",
+   "what": "Killing a human fails the mission on harder settings.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fail screen",
+   "needs": [
+    "difficulty-adds-objectives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "objective-return-start",
+   "group": "quests",
+   "what": "Some missions need the thief to return to the start to finish.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "objective-list"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mission-fail-objective",
+   "group": "match-rules",
+   "what": "Death or a failed key objective fails the mission.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fail screen",
+   "needs": [
+    "objective-list"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-anywhere",
+   "group": "save",
+   "what": "The player can save anywhere.",
+   "input": "press save",
+   "numbers": {},
+   "feedback": "save text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "mission-briefing",
+   "group": "ui-menus",
+   "what": "A short briefing scene sets each mission.",
+   "input": "",
+   "numbers": {},
+   "feedback": "briefing",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-sketch-screen",
+   "group": "ui-menus",
+   "what": "A hand-drawn map sheet of the mission can be viewed; it does not show the thief's position precisely.",
+   "input": "open map",
+   "numbers": {},
+   "feedback": "sketch map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "level-based",
+   "group": "world",
+   "what": "Twelve missions, each one large connected level with several routes.",
+   "input": "missions=12",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-alert-ladder",
+   "group": "enemies",
+   "what": "Humans go calm, suspicious, searching, hunting; suspicious turns toward a cue, searching walks to the last known spot.",
+   "input": "",
+   "numbers": {
+    "steps": "4"
+   },
+   "feedback": "voice lines per step",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ai",
+   "group": "enemies",
+   "what": "Guards and creatures see in light and hear noise.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "patrol-ai",
+   "group": "enemies",
+   "what": "Guards walk fixed routes or stand posts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "patrol-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "vision-cones",
+   "group": "enemies",
+   "what": "Guards see within a forward cone; light level sets how far.",
+   "input": "",
+   "numbers": {
+    "range": "about 15 m (memory)"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-ai",
+    "light-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "vision-cones",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-search-return",
+   "group": "enemies",
+   "what": "After a search a guard gives up and returns to its route.",
+   "input": "",
+   "numbers": {},
+   "feedback": "relief line",
+   "needs": [
+    "enemy-alert-ladder"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-alarm-call",
+   "group": "enemies",
+   "what": "A hunting guard calls others nearby.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shout",
+   "needs": [
+    "enemy-alert-ladder"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flee-low-health",
+   "group": "enemies",
+   "what": "Badly hurt guards flee to find help.",
+   "input": "",
+   "numbers": {},
+   "feedback": "run away",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-civilian-run-for-help",
+   "group": "enemies",
+   "what": "Servants never fight; on seeing the thief or a body they run for a guard.",
+   "input": "",
+   "numbers": {},
+   "feedback": "scream",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ranged-keep-distance",
+   "group": "enemies",
+   "what": "Archer guards keep distance, shoot arrows and back off when the thief closes in.",
+   "input": "",
+   "numbers": {},
+   "feedback": "arrows",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-armoured-heavy",
+   "group": "enemies",
+   "what": "Elite guards are slower with heavy hits and more health.",
+   "input": "",
+   "numbers": {
+    "hits": "about 4"
+   },
+   "feedback": "plate",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ambush-foliage",
+   "group": "enemies",
+   "what": "Some fighters hide in plants and ambush with fast melee.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-sound-only-undead",
+   "group": "enemies",
+   "what": "Undead ignore light, hunt by sound and nearness, never flee and take many hits; holy water hurts them most.",
+   "input": "",
+   "numbers": {},
+   "feedback": "groan",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "holy-water-weapon",
+   "group": "weapons",
+   "what": "Holy water on arrows or thrown hurts undead and ghosts badly.",
+   "input": "use item",
+   "numbers": {},
+   "feedback": "sizzle",
+   "needs": [
+    "enemy-sound-only-undead"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ghost-blink",
+   "group": "enemies",
+   "what": "Ghosts float, scream and blink short distances, some passing through walls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "scream",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-lunge-retreat",
+   "group": "enemies",
+   "what": "A beast lunges, bites and retreats; it flees when low.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ceiling-dropper",
+   "group": "enemies",
+   "what": "Spiders ambush from ceilings and corners with a delayed poison bite.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "status-poison",
+   "group": "status",
+   "what": "Poison drains health over time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "green tint",
+   "needs": [
+    "health-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-arc-spitter",
+   "group": "enemies",
+   "what": "A hopper spits blobs in an arc from range and ignores the thief in the dark.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-water-bound",
+   "group": "enemies",
+   "what": "A water creature leaps from the water's edge to bite.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-fire-floater",
+   "group": "enemies",
+   "what": "A floating fire creature burns anything near, is immune to fire and hurt by water.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glow",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ambient-wildlife",
+   "group": "enemies",
+   "what": "Rats and cats run away and make noise.",
+   "input": "",
+   "numbers": {},
+   "feedback": "squeak",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ambient-wildlife",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "scripted-confrontation-end",
+   "group": "bosses",
+   "what": "The final antagonist appears in a scripted scene rather than a fair fight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "cutscenes",
+   "group": "dialogue",
+   "what": "Story scenes play between missions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "end-of-mission-stats",
+   "group": "ui-menus",
+   "what": "After a mission a screen shows loot, time, kills, knockouts and times seen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stats table",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "Title with new game, load, options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "load-game-menu",
+   "group": "ui-menus",
+   "what": "A load screen lists saves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "first-person",
+  "mouse-look",
+  "lean-peek",
+  "light-meter",
+  "shadow-hide",
+  "walk-creep-run",
+  "crouch",
+  "jumping",
+  "ledge-mantle",
+  "ladder-climb",
+  "swimming",
+  "oxygen",
+  "fall-damage",
+  "noise-detection",
+  "surface-noise-types",
+  "arrow-moss-hush",
+  "arrow-water-douse",
+  "arrow-fire",
+  "arrow-rope-climb",
+  "arrow-noisemaker",
+  "arrow-gas-knockout",
+  "arrow-broadhead",
+  "bow-arrows",
+  "climbing",
+  "throwing",
+  "lure-with-noise",
+  "body-carry-hide",
+  "body-discovery-alarm",
+  "blood-trace-alarm",
+  "stealth-takedown",
+  "stealth",
+  "sword-attack-parry",
+  "flash-bomb-stun",
+  "mine-place",
+  "inventory-cycle-held-item",
+  "inventory",
+  "health-pool",
+  "health-bar",
+  "healing-items",
+  "potion-breath",
+  "lockpicking",
+  "keys-and-doors",
+  "switch-lever-toggle",
+  "trap-pressure-plate",
+  "loot-value-pickup",
+  "hud-loot-total",
+  "loot-share-goal",
+  "shop-between-missions",
+  "readables-notes",
+  "difficulty-adds-objectives",
+  "objective-list",
+  "objective-no-kill",
+  "objective-return-start",
+  "mission-fail-objective",
+  "save-anywhere",
+  "mission-briefing",
+  "map-sketch-screen",
+  "level-based",
+  "enemy-alert-ladder",
+  "enemy-ai",
+  "patrol-ai",
+  "vision-cones",
+  "enemy-search-return",
+  "enemy-alarm-call",
+  "enemy-flee-low-health",
+  "enemy-civilian-run-for-help",
+  "enemy-ranged-keep-distance",
+  "enemy-armoured-heavy",
+  "enemy-ambush-foliage",
+  "enemy-sound-only-undead",
+  "holy-water-weapon",
+  "enemy-ghost-blink",
+  "enemy-lunge-retreat",
+  "enemy-ceiling-dropper",
+  "status-poison",
+  "enemy-arc-spitter",
+  "enemy-water-bound",
+  "enemy-fire-floater",
+  "ambient-wildlife",
+  "scripted-confrontation-end",
+  "cutscenes",
+  "end-of-mission-stats",
+  "title-menu",
+  "load-game-menu"
+ ],
+ "not_sure": [
+  "Sword hit counts (guard dies in 5-6, you die in 2) are from a guide summary of unclear version.",
+  "Light gem step count and guard sight distance (about 15 m) are from memory.",
+  "Exact potion kinds and lockpick rules are from memory."
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "key": "star_fox_64",
+ "title": "8 stages with 2 branches: easy opener, split into two routes, joining stage, final boss",
+ "archetype": "branch_rail",
+ "grid": 2,
+ "speed": 20.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "OPENER STAGE",
+   "rect": [
+    0,
+    0,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "ROUTE SPLIT",
+   "rect": [
+    16,
+    0,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "MEDIUM STAGE",
+   "rect": [
+    32,
+    0,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "JOIN STAGE",
+   "rect": [
+    48,
+    0,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "TANK STAGE",
+   "rect": [
+    48,
+    10,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FINAL BOSS",
+   "rect": [
+    28,
+    10,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HARD ROUTE",
+   "rect": [
+    32,
+    -8,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "b1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SECRET ROUTE",
+   "rect": [
+    48,
+    -8,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    32,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    48,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    63,
+    10
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    48,
+    11
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    33,
+    0
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "b1",
+   "kind": "door",
+   "at": [
+    49,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    55,
+    5
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    37,
+    17
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    39,
+    17
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "b0",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "optional": [
+  [
+   "r2",
+   "b0"
+  ],
+  [
+   "r3",
+   "b1"
+  ]
+ ],
+ "notes": []
+}

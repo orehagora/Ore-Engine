@@ -1,0 +1,1125 @@
+{
+ "key": "r_type",
+ "world": "side view",
+ "camera": [
+  "side"
+ ],
+ "unit": "stage",
+ "atoms": [
+  {
+   "id": "side-scroller",
+   "group": "camera",
+   "what": "The view looks at the play plane from the side.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "side-scroller",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "forced-scroll-right",
+   "group": "camera",
+   "what": "The screen moves right on its own at a slow steady pace; the player cannot stop or reverse it.",
+   "input": "",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "side-scroller"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scroll-pause-boss",
+   "group": "camera",
+   "what": "The scroll stops when a boss arena is reached.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "forced-scroll-right"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "move-8-dir-clamped",
+   "group": "movement",
+   "what": "The ship flies freely in eight directions inside the screen with no gravity; it cannot leave the screen edges.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "speed-up-pickup",
+   "group": "pickups",
+   "what": "A speed pickup raises the ship's flying speed one step; speed never goes back down except on death.",
+   "input": "fly into it",
+   "numbers": {
+    "steps": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "move-8-dir-clamped"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "terrain-touch-kills",
+   "group": "hazards",
+   "what": "Walls, floors and ceilings of the stage kill the ship on contact.",
+   "input": "",
+   "numbers": {},
+   "feedback": "explosion",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "one-hit-death",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "one-hit-death",
+   "group": "health",
+   "what": "Any enemy, bullet or wall touch destroys the ship.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "hit-points"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "one-hit-death",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shot-rapid-main",
+   "group": "combat-ranged",
+   "what": "Tapping fire shoots a weak, fast straight shot forward.",
+   "input": "tap fire",
+   "numbers": {
+    "rate": "unknown"
+   },
+   "feedback": "small shots",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hold-to-charge",
+   "group": "combat-ranged",
+   "what": "Holding fire builds a charge gauge; releasing fires a beam whose size and damage depend on the charge.",
+   "input": "hold and release fire",
+   "numbers": {
+    "levels": "3",
+    "full": "about 1.5 s (memory)"
+   },
+   "feedback": "gauge fills, glow on the nose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hold-to-charge",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "charge-beam-pierce",
+   "group": "combat-ranged",
+   "what": "A charged beam passes through weak enemies and keeps going.",
+   "input": "release",
+   "numbers": {},
+   "feedback": "long beam",
+   "needs": [
+    "hold-to-charge"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "charge-gauge-hud",
+   "group": "ui-hud",
+   "what": "A bar at the bottom shows the charge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gauge",
+   "needs": [
+    "hold-to-charge"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "homing-missiles-sidearm",
+   "group": "combat-ranged",
+   "what": "Once collected, each shot also launches two small homing missiles; they cannot be upgraded.",
+   "input": "fire",
+   "numbers": {
+    "count": "2"
+   },
+   "feedback": "missiles curve to targets",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "orb-companion-detachable",
+   "group": "abilities",
+   "what": "A collected orb sticks to the ship's front or back; it can be sent away to fly and fire on its own and called back.",
+   "input": "orb button",
+   "numbers": {},
+   "feedback": "orb flies off or back",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "orb-attach-front-or-back",
+   "group": "abilities",
+   "what": "The orb attaches to whichever side of the ship it touches when it returns.",
+   "input": "fly into it",
+   "numbers": {},
+   "feedback": "snap",
+   "needs": [
+    "orb-companion-detachable"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "orb-indestructible-shield",
+   "group": "abilities",
+   "what": "The orb cannot be destroyed, blocks most enemy bullets and hurts anything it touches.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bullets vanish on it",
+   "needs": [
+    "orb-companion-detachable"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "orb-ram-damage",
+   "group": "combat-melee",
+   "what": "Pushing the orb into enemies damages them every frame they touch.",
+   "input": "fly into enemy",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "orb-companion-detachable"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "orb-detached-auto-fire",
+   "group": "abilities",
+   "what": "A detached orb fires its own shots, a pattern set by its level, and the attached lasers stop.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "orb-companion-detachable"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "orb-levels",
+   "group": "progression",
+   "what": "Each colour crystal raises the orb one level, up to three.",
+   "input": "collect crystal",
+   "numbers": {
+    "levels": "3"
+   },
+   "feedback": "orb grows",
+   "needs": [
+    "orb-companion-detachable"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "laser-kind-by-crystal",
+   "group": "weapons",
+   "what": "The crystal's colour sets which laser the attached orb fires: forward pair, wall-bouncing, or wall-crawling.",
+   "input": "collect crystal",
+   "numbers": {
+    "kinds": "3"
+   },
+   "feedback": "colour",
+   "needs": [
+    "orb-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "laser-bounce-walls",
+   "group": "weapons",
+   "what": "One laser kind fires forward and two diagonal beams that bounce off walls.",
+   "input": "fire",
+   "numbers": {
+    "angle": "45 degrees"
+   },
+   "feedback": "",
+   "needs": [
+    "laser-kind-by-crystal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "laser-crawl-walls",
+   "group": "weapons",
+   "what": "One laser kind sends beams up and down that run along floors and ceilings.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "laser-kind-by-crystal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "laser-forward-pair",
+   "group": "weapons",
+   "what": "One laser kind fires a pair of twisting forward beams.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "laser-kind-by-crystal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-laser-while-charging",
+   "group": "weapons",
+   "what": "Lasers do not fire while the beam is being charged.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hold-to-charge",
+    "laser-kind-by-crystal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bit-helpers-orbit",
+   "group": "abilities",
+   "what": "Up to two small helpers float above and below the ship, block bullets, hurt on touch and pass through walls; they trail and catch up.",
+   "input": "collect",
+   "numbers": {
+    "max": "2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bit-helpers-fire-laser",
+   "group": "abilities",
+   "what": "With the forward-pair laser the helpers also fire it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "bit-helpers-orbit",
+    "laser-forward-pair"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "powerup-carrier-enemy",
+   "group": "enemies",
+   "what": "An armoured carrier crosses the screen once without shooting and drops a crystal when destroyed.",
+   "input": "shoot it",
+   "numbers": {},
+   "feedback": "crystal drops",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "power-loss-on-death",
+   "group": "pickups",
+   "what": "Death removes the orb, helpers, speed-ups and lasers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "items burst out",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "checkpoints",
+   "group": "save",
+   "what": "Each stage has a few restart points; death sends the ship back to the last one passed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "checkpoint sound or flag",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives",
+   "group": "health",
+   "what": "Three lives; the game ends when the last is lost.",
+   "input": "",
+   "numbers": {
+    "start": "3 (memory)"
+   },
+   "feedback": "lives counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "extra-life-at-score",
+   "group": "scoring",
+   "what": "A life is added at score thresholds.",
+   "input": "",
+   "numbers": {
+    "threshold": "unknown"
+   },
+   "feedback": "life icon added, sound",
+   "needs": [
+    "lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lives",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-timeout-life-bonus",
+   "group": "bosses",
+   "what": "Letting one boss's timer run out instead of killing it gives an extra life and a big score.",
+   "input": "survive",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-fight",
+    "lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "continue-screen",
+   "group": "save",
+   "what": "After the last life a countdown offers a continue.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "game-over",
+   "group": "ui-menus",
+   "what": "Losing the last life or failing the run shows a game-over screen with continue or quit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loop-harder-second-pass",
+   "group": "progression",
+   "what": "After the last stage play starts again from the first stage at a higher difficulty without the orb; enemies take more hits and fire faster.",
+   "input": "",
+   "numbers": {
+    "loops": "2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stage-linear-scroll",
+   "group": "world",
+   "what": "Stages are played in a fixed order, each a long corridor ending in a boss.",
+   "input": "",
+   "numbers": {
+    "stages": "8",
+    "loop": "about 17.5 min"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-wave-script",
+   "group": "enemies",
+   "what": "Enemies appear at fixed positions and times as the screen scrolls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-entry-path-curves",
+   "group": "enemies",
+   "what": "Small flyers enter in lines or arcs on fixed curves and die in one hit.",
+   "input": "",
+   "numbers": {
+    "per_wave": "6-10 (memory)"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-wave-script"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-turret-scroll",
+   "group": "enemies",
+   "what": "Gun nests fixed to floors and ceilings fire aimed shots on a timer.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pattern-aimed-single",
+   "group": "enemies",
+   "what": "Enemies fire single shots aimed at where the ship is.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bullet-patterns",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-walker-patrol",
+   "group": "enemies",
+   "what": "Ground walkers move along floors toward the ship, hop low things and shoot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-dive-contact",
+   "group": "enemies",
+   "what": "Floating mines and drones drift then dive to the ship's height and explode on contact.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-sine-snake",
+   "group": "enemies",
+   "what": "Worm and insect forms follow a wave path or slither along walls, some spitting round shots.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-segmented-snake",
+   "group": "enemies",
+   "what": "A long segmented body winds across the screen; only some segments can be hurt.",
+   "input": "",
+   "numbers": {},
+   "feedback": "chain of segments",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-orb-bullet-blocks-weapons",
+   "group": "enemies",
+   "what": "Some enemy shots are large orbs that the main shot cannot destroy.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hazard-crushing-walls",
+   "group": "hazards",
+   "what": "Moving terrain walls close in or push the ship.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "terrain-touch-kills"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hazard-debris-chute",
+   "group": "hazards",
+   "what": "Chutes drop debris and boxes in a pattern with safe gaps.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "set-piece-capital-ship",
+   "group": "level-pieces",
+   "what": "A huge enemy ship scrolls past and must be taken apart turret by turret.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-fight",
+   "group": "bosses",
+   "what": "A big enemy with lots of health holds an arena; beating it opens the way on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boss health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-weak-point",
+   "group": "bosses",
+   "what": "Each boss can only be hurt at one exposed spot, often only while it is open.",
+   "input": "hit the spot",
+   "numbers": {},
+   "feedback": "flash on the spot",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-eye-opens-weak",
+   "group": "bosses",
+   "what": "A weak point is open only at times (an eye blinks open), so shots must be timed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "eye opens",
+   "needs": [
+    "boss-weak-point"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-multi-part-split",
+   "group": "bosses",
+   "what": "A boss splits into parts that must each be destroyed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-barrier-wait",
+   "group": "bosses",
+   "what": "The final boss sits behind a barrier that must be waited out while it releases spawns on fixed timing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-push-off-screen",
+   "group": "bosses",
+   "what": "A huge boss crowds the ship and can push it against the screen edge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-fight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bullet-blocked-by-orb",
+   "group": "combat-ranged",
+   "what": "Enemy bullets that hit the orb or helpers vanish.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "orb-indestructible-shield"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-points-per-kill",
+   "group": "scoring",
+   "what": "Kills score points; bosses give a bonus.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "score-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-counter",
+   "group": "ui-hud",
+   "what": "A score number on screen rises with points earned.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-hud",
+   "group": "ui-hud",
+   "what": "The best score shows at the top.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number",
+   "needs": [
+    "score-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "high-score-stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives-icons-hud",
+   "group": "ui-hud",
+   "what": "Remaining lives show as ship icons.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icons at the bottom",
+   "needs": [
+    "lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Music and ambient sound play under play and change by place or moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-combat",
+   "group": "meta",
+   "what": "The auto-player dodges bullets, uses the orb as a shield and charges beams for bosses.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shooting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-combat",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shooting",
+   "group": "combat-ranged",
+   "what": "Firing sends a shot from the weapon toward the aim.",
+   "input": "fire button",
+   "numbers": {},
+   "feedback": "muzzle flash, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "side-scroller",
+  "forced-scroll-right",
+  "scroll-pause-boss",
+  "move-8-dir-clamped",
+  "speed-up-pickup",
+  "terrain-touch-kills",
+  "one-hit-death",
+  "shot-rapid-main",
+  "hold-to-charge",
+  "charge-beam-pierce",
+  "charge-gauge-hud",
+  "homing-missiles-sidearm",
+  "orb-companion-detachable",
+  "orb-attach-front-or-back",
+  "orb-indestructible-shield",
+  "orb-ram-damage",
+  "orb-detached-auto-fire",
+  "orb-levels",
+  "laser-kind-by-crystal",
+  "laser-bounce-walls",
+  "laser-crawl-walls",
+  "laser-forward-pair",
+  "no-laser-while-charging",
+  "bit-helpers-orbit",
+  "bit-helpers-fire-laser",
+  "powerup-carrier-enemy",
+  "power-loss-on-death",
+  "checkpoints",
+  "lives",
+  "extra-life-at-score",
+  "boss-timeout-life-bonus",
+  "continue-screen",
+  "game-over",
+  "loop-harder-second-pass",
+  "stage-linear-scroll",
+  "enemy-wave-script",
+  "enemy-entry-path-curves",
+  "enemy-turret-scroll",
+  "pattern-aimed-single",
+  "enemy-walker-patrol",
+  "enemy-dive-contact",
+  "enemy-sine-snake",
+  "enemy-segmented-snake",
+  "enemy-orb-bullet-blocks-weapons",
+  "hazard-crushing-walls",
+  "hazard-debris-chute",
+  "set-piece-capital-ship",
+  "boss-fight",
+  "boss-weak-point",
+  "boss-eye-opens-weak",
+  "boss-multi-part-split",
+  "boss-barrier-wait",
+  "boss-push-off-screen",
+  "bullet-blocked-by-orb",
+  "score-points-per-kill",
+  "score-counter",
+  "high-score-hud",
+  "lives-icons-hud",
+  "title-menu",
+  "pause-menu",
+  "music-ambience",
+  "bot-combat",
+  "shooting"
+ ],
+ "not_sure": [
+  "Full-charge time, starting lives, extra-life score thresholds and scoring rules are from memory.",
+  "Checkpoint count per stage is unknown except one late in one stage.",
+  "Wave sizes, enemy health, ship speed steps and the carrier spawn rule are unknown.",
+  "Whether holding past full charge does anything is left out (belongs to a sequel)."
+ ]
+}

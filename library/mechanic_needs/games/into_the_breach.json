@@ -1,0 +1,1746 @@
+{
+ "key": "into_the_breach",
+ "world": "tactical arena",
+ "camera": [
+  "top-down",
+  "screen"
+ ],
+ "unit": "island",
+ "atoms": [
+  {
+   "id": "cam-isometric-board",
+   "group": "camera",
+   "what": "The battle is a small board seen from a fixed angled overhead view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "isometric",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-click-controls",
+   "group": "interaction",
+   "what": "Everything is done with a mouse: clicking camera buttons and the report form.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "cursor",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cursor-picking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "board-8x8",
+   "group": "world",
+   "what": "Each battle is fought on one 8 by 8 square grid of tiles.",
+   "input": "",
+   "numbers": {
+    "size": "8 x 8"
+   },
+   "feedback": "tile grid",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "grid-tactics",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "board-from-chunks",
+   "group": "world",
+   "what": "Boards are built from a pool of hand-made pieces so no two match.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "board-8x8"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "procedural-runs",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "squad-three-units",
+   "group": "allies",
+   "what": "The player commands three units every battle.",
+   "input": "",
+   "numbers": {
+    "units": "3"
+   },
+   "feedback": "unit portraits",
+   "needs": [
+    "board-8x8"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "squad-command",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "player-phase-any-order",
+   "group": "match-rules",
+   "what": "In the player phase every own unit acts once, in any order the player chooses.",
+   "input": "select unit",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "squad-three-units"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "turn-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-then-act",
+   "group": "movement",
+   "what": "A unit moves up to its move range on the grid, then uses one weapon; acting ends its turn.",
+   "input": "click tile, then weapon and target",
+   "numbers": {
+    "move": "3 to 4 tiles"
+   },
+   "feedback": "reachable tiles highlighted",
+   "needs": [
+    "board-8x8"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "grid-step",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-path-blockers",
+   "group": "movement",
+   "what": "Walking units go around other units and mountains; flying units pass over anything.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "move-then-act"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "undo-move",
+   "group": "match-rules",
+   "what": "A unit's move can be taken back before it acts.",
+   "input": "undo button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "move-then-act"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "reset-turn-once",
+   "group": "match-rules",
+   "what": "Once per battle the whole player turn can be reset to its start.",
+   "input": "reset button",
+   "numbers": {
+    "uses": "1 per battle"
+   },
+   "feedback": "",
+   "needs": [
+    "player-phase-any-order"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "end-turn-confirm",
+   "group": "match-rules",
+   "what": "Ending the turn is final; an optional confirm step guards it.",
+   "input": "end turn button",
+   "numbers": {},
+   "feedback": "confirm pop-up",
+   "needs": [
+    "player-phase-any-order"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-telegraph-tiles",
+   "group": "enemies",
+   "what": "Before the player's phase each enemy shows exactly which tiles it will strike.",
+   "input": "",
+   "numbers": {},
+   "feedback": "red tile markers, arrows",
+   "needs": [
+    "board-8x8"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-attack-relative-aim",
+   "group": "enemies",
+   "what": "An enemy's strike is set by direction from where it stands; if pushed, it strikes the matching tile from its new place.",
+   "input": "",
+   "numbers": {},
+   "feedback": "markers move with it",
+   "needs": [
+    "enemy-telegraph-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-phase-in-order",
+   "group": "match-rules",
+   "what": "After the player phase enemies act one at a time in a shown order.",
+   "input": "",
+   "numbers": {},
+   "feedback": "order numbers",
+   "needs": [
+    "enemy-telegraph-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "attack-order-view",
+   "group": "ui-hud",
+   "what": "A button shows the order in which enemy attacks will resolve.",
+   "input": "hold button",
+   "numbers": {},
+   "feedback": "numbers over enemies",
+   "needs": [
+    "enemy-phase-in-order"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "no-random-combat",
+   "group": "match-rules",
+   "what": "Combat has no chance rolls; every hit lands as shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "push-one-tile",
+   "group": "combat-ranged",
+   "what": "Many weapons push the target one tile in a direction.",
+   "input": "",
+   "numbers": {
+    "tiles": "1"
+   },
+   "feedback": "push arrow",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "directional-influence-knock",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "push-collision-damage",
+   "group": "damage",
+   "what": "A unit pushed into another unit, a mountain or a building takes damage and so does what it hit.",
+   "input": "",
+   "numbers": {
+    "damage": "1"
+   },
+   "feedback": "bump",
+   "needs": [
+    "push-one-tile"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "push-into-water-drown",
+   "group": "hazards",
+   "what": "A walking, non-heavy unit pushed into deep water drowns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "splash",
+   "needs": [
+    "push-one-tile"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "push-into-chasm-kill",
+   "group": "hazards",
+   "what": "A non-flying unit pushed into a chasm falls and dies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "push-one-tile"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-friendly-fire",
+   "group": "enemies",
+   "what": "Enemy strikes hit whatever is on the target tile, including other enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-telegraph-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "unit-health-small",
+   "group": "health",
+   "what": "Units have small health numbers; damage removes points.",
+   "input": "",
+   "numbers": {
+    "mechs": "2 to 5",
+    "enemies": "1 to 7"
+   },
+   "feedback": "health pips",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-damage-small",
+   "group": "damage",
+   "what": "Weapons deal 1 to 5 damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "unit-health-small"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "idle-repair",
+   "group": "health",
+   "what": "A unit that uses its action to repair restores some health instead of attacking.",
+   "input": "repair button",
+   "numbers": {
+    "heal": "1"
+   },
+   "feedback": "",
+   "needs": [
+    "unit-health-small"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "full-repair-between",
+   "group": "health",
+   "what": "Units are fully repaired between battles.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "unit-health-small"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "unit-disabled-not-dead",
+   "group": "health",
+   "what": "A player unit at zero health is disabled for the battle and returns after it; its pilot may be lost.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wreck",
+   "needs": [
+    "unit-health-small"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "downed-revive",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-melee-punch",
+   "group": "weapons",
+   "what": "A punch hits the next tile and pushes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "push-one-tile"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-projectile-line",
+   "group": "weapons",
+   "what": "A shot flies straight until it hits the first unit or obstacle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "projectiles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-artillery-arc",
+   "group": "weapons",
+   "what": "An artillery shot arcs over blockers to a tile, often pushing the tiles beside it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "arc",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "artillery-aim",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-pull",
+   "group": "weapons",
+   "what": "A weapon pulls the target toward the user.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "push-one-tile"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-swap-teleport",
+   "group": "weapons",
+   "what": "A weapon swaps places of two units.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-shield-grant",
+   "group": "weapons",
+   "what": "A weapon puts a shield on a unit or building.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-shield"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-slots-two",
+   "group": "inventory",
+   "what": "Each unit has one or two weapon slots.",
+   "input": "",
+   "numbers": {
+    "slots": "2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "equipment",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-upgrade-power",
+   "group": "progression",
+   "what": "Weapon upgrades are bought by spending power cores on the unit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "reactor-core-power"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "upgrades",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "reactor-core-power",
+   "group": "progression",
+   "what": "Cores raise a unit's power, spent on health, move or weapon upgrades.",
+   "input": "assign core",
+   "numbers": {},
+   "feedback": "power bars",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-armour",
+   "group": "status",
+   "what": "Armour lowers each hit by one.",
+   "input": "",
+   "numbers": {
+    "reduce": "1"
+   },
+   "feedback": "armour icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "armour",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "status-shield",
+   "group": "status",
+   "what": "A shield absorbs one hit and then breaks.",
+   "input": "",
+   "numbers": {
+    "hits": "1"
+   },
+   "feedback": "bubble",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "energy-shield",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-frozen",
+   "group": "status",
+   "what": "A frozen unit cannot move or act; the next hit just breaks the ice.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ice block",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-fire-burn",
+   "group": "status",
+   "what": "A burning unit takes damage each turn; flame weapons set tiles on fire.",
+   "input": "",
+   "numbers": {
+    "damage": "1 per turn"
+   },
+   "feedback": "flames",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-acid-double",
+   "group": "status",
+   "what": "A unit with acid takes double weapon damage until repaired or washed in water.",
+   "input": "",
+   "numbers": {
+    "factor": "2"
+   },
+   "feedback": "green drip",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-smoke-cancel",
+   "group": "status",
+   "what": "A unit standing in smoke cannot attack or repair.",
+   "input": "",
+   "numbers": {},
+   "feedback": "smoke cloud",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-web-hold",
+   "group": "status",
+   "what": "A webbed unit cannot move until the webber dies or it is pushed free.",
+   "input": "",
+   "numbers": {},
+   "feedback": "web",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "terrain-forest-burns",
+   "group": "level-pieces",
+   "what": "Forest tiles catch fire when hit by fire or damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-fire-burn"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "terrain-mountain-block",
+   "group": "level-pieces",
+   "what": "Mountains block movement and shots and break after two hits.",
+   "input": "",
+   "numbers": {
+    "hits": "2"
+   },
+   "feedback": "cracks",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "destructible-props",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "terrain-ice-tile",
+   "group": "level-pieces",
+   "what": "Ice tiles crack under hits and become water.",
+   "input": "",
+   "numbers": {
+    "hits": "2"
+   },
+   "feedback": "",
+   "needs": [
+    "push-into-water-drown"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "terrain-sand-smoke",
+   "group": "level-pieces",
+   "what": "Sand tiles become smoke when hit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-smoke-cancel"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "terrain-acid-pool",
+   "group": "level-pieces",
+   "what": "Acid pool tiles give acid to units entering them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-acid-double"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "building-civilian-tile",
+   "group": "level-pieces",
+   "what": "Civilian buildings sit on tiles with 1 or 2 health; each hit lowers the shared grid.",
+   "input": "",
+   "numbers": {
+    "health": "1 to 2"
+   },
+   "feedback": "building lights",
+   "needs": [
+    "power-grid-shared"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "building-defend-chance",
+   "group": "level-pieces",
+   "what": "A building has a percent chance to resist a hit and keep the grid.",
+   "input": "",
+   "numbers": {
+    "chance": "unknown"
+   },
+   "feedback": "defence percent",
+   "needs": [
+    "building-civilian-tile"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "power-grid-shared",
+   "group": "health",
+   "what": "A shared grid bar across the whole run falls when buildings are hit; at zero the run is lost.",
+   "input": "",
+   "numbers": {
+    "start": "5",
+    "max": "7"
+   },
+   "feedback": "grid pips",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "civilians-saved-count",
+   "group": "scoring",
+   "what": "A counter tallies people saved across the run.",
+   "input": "",
+   "numbers": {
+    "max": "500 per mission"
+   },
+   "feedback": "number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "emerge-tiles-telegraph",
+   "group": "enemies",
+   "what": "New enemies are shown as emerge tiles at turn end and come out next turn; a unit on the tile blocks it and takes damage.",
+   "input": "stand on tile",
+   "numbers": {
+    "damage": "1"
+   },
+   "feedback": "bubbling tile",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-limit-battle",
+   "group": "match-rules",
+   "what": "A battle lasts a set number of turns; surviving to the end wins it.",
+   "input": "",
+   "numbers": {
+    "turns": "about 5"
+   },
+   "feedback": "turn counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "time-limit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-objectives-bonus",
+   "group": "quests",
+   "what": "Each mission has a main goal plus up to two bonus goals (protect a thing, kill a number, keep damage low).",
+   "input": "",
+   "numbers": {
+    "bonus": "up to 2"
+   },
+   "feedback": "goal list with checks",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "reputation-reward",
+   "group": "economy",
+   "what": "Finishing goals gives reputation, spent only after an island is secured, on weapons, cores or grid.",
+   "input": "",
+   "numbers": {},
+   "feedback": "star count",
+   "needs": [
+    "mission-objectives-bonus"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "reputation-no-carry",
+   "group": "economy",
+   "what": "Unspent reputation is lost when the next island starts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "reputation-reward"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "shop-after-island",
+   "group": "economy",
+   "what": "After an island the player spends reputation in a shop on weapons, cores and grid.",
+   "input": "buy",
+   "numbers": {},
+   "feedback": "shop screen",
+   "needs": [
+    "reputation-reward"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "island-region-map",
+   "group": "progression",
+   "what": "An island map shows regions to pick missions from, each with its reward and threat.",
+   "input": "click region",
+   "numbers": {
+    "regions": "4"
+   },
+   "feedback": "island map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "overworld-map",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "island-final-mission",
+   "group": "progression",
+   "what": "Each island ends with a defence mission at its headquarters.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "island-region-map"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "islands-any-order",
+   "group": "progression",
+   "what": "After the first, islands are chosen in any order; the final battle opens after at least two.",
+   "input": "",
+   "numbers": {
+    "islands": "4"
+   },
+   "feedback": "",
+   "needs": [
+    "island-region-map"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "final-assault-mission",
+   "group": "progression",
+   "what": "The final battle is a longer two-part mission at the enemy nest.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "islands-any-order"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pilot-passive-skill",
+   "group": "allies",
+   "what": "Each unit has a pilot with a passive skill.",
+   "input": "",
+   "numbers": {
+    "pilots": "13"
+   },
+   "feedback": "pilot portrait",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pilot-xp-levels",
+   "group": "progression",
+   "what": "Pilots gain experience from kills and unlock extra skills at levels.",
+   "input": "",
+   "numbers": {
+    "levels": "unknown"
+   },
+   "feedback": "xp bar",
+   "needs": [
+    "pilot-passive-skill"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pilot-carry-time-travel",
+   "group": "progression",
+   "what": "When a run is lost one pilot keeps its experience and starts the next run.",
+   "input": "pick pilot",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "pilot-xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "meta-progression",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "squad-select-unlock",
+   "group": "progression",
+   "what": "A squad is a themed set of three units; more squads unlock with achievement coins.",
+   "input": "pick squad",
+   "numbers": {
+    "squads": "8"
+   },
+   "feedback": "squad screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "unlockables",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-special-rules",
+   "group": "world",
+   "what": "Some boards add a special rule such as storms, tides, a crossing train or a dam.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "board-8x8"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "environment-hazard-telegraph",
+   "group": "hazards",
+   "what": "Moving hazards hit tiles on a telegraph like enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tile markers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "hazards",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-charge-line",
+   "group": "enemies",
+   "what": "An enemy charges along a line, hitting and pushing the first thing it meets.",
+   "input": "",
+   "numbers": {
+    "health": "4",
+    "move": "2"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-telegraph-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-lob-blob-delayed",
+   "group": "enemies",
+   "what": "An enemy lobs a small blob that bursts next turn, hurting the four tiles around it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-telegraph-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-burrow-three-tiles",
+   "group": "enemies",
+   "what": "A burrowing enemy hits three tiles in a row, cannot be pushed and hides when hurt.",
+   "input": "",
+   "numbers": {
+    "move": "4"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-telegraph-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-spit-acid-sides",
+   "group": "enemies",
+   "what": "An enemy spits goo that hurts and leaves acid on the tiles beside the target.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "status-acid-double"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-artillery-two-tile",
+   "group": "enemies",
+   "what": "An artillery enemy lobs a shot hitting two tiles from far away.",
+   "input": "",
+   "numbers": {
+    "range": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-telegraph-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-raise-wall",
+   "group": "enemies",
+   "what": "An enemy raises a rock wall on a tile, then hits its neighbours.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-telegraph-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-line-shot-first-hit",
+   "group": "enemies",
+   "what": "An enemy fires a straight shot stopped by the first unit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-telegraph-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-flyer-stab",
+   "group": "enemies",
+   "what": "A flying enemy moves far over any terrain and stabs a near tile.",
+   "input": "",
+   "numbers": {
+    "move": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-telegraph-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-web-then-stab",
+   "group": "enemies",
+   "what": "An enemy webs a target and strikes it hard next turn.",
+   "input": "",
+   "numbers": {
+    "damage": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "status-web-hold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-egg-spawn",
+   "group": "enemies",
+   "what": "An enemy throws an egg that hatches into a small enemy next turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "summons",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-aura-psion",
+   "group": "enemies",
+   "what": "A floating support enemy gives all other enemies a bonus: explode on death, heal each turn, take less damage or gain health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "aura icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-aura-hurt-player",
+   "group": "enemies",
+   "what": "A final support enemy hurts every player unit at the end of each turn.",
+   "input": "",
+   "numbers": {
+    "damage": "1"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-aura-psion"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-leader-heavy",
+   "group": "enemies",
+   "what": "Leader versions are big, cannot drown and use stronger forms of their kind's attack.",
+   "input": "",
+   "numbers": {
+    "health": "6 to 7"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-split-on-death",
+   "group": "enemies",
+   "what": "A blob enemy splits into two smaller ones when killed.",
+   "input": "",
+   "numbers": {
+    "sizes": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-elite-variant",
+   "group": "enemies",
+   "what": "Stronger variants of each enemy have more health and damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "elite-variants",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-target-picker",
+   "group": "enemies",
+   "what": "Each turn the game picks each enemy's move and target, preferring buildings and player units.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-telegraph-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "strategy-ai",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-death-effect",
+   "group": "enemies",
+   "what": "A killed enemy plays a death effect and disappears.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst or fall animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-end-tally",
+   "group": "ui-menus",
+   "what": "After a battle a screen shows goals met and rewards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tally",
+   "needs": [
+    "mission-objectives-bonus"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-bonus-tally",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "run-end-screen",
+   "group": "ui-menus",
+   "what": "When the grid falls or the game is won, a screen shows the run's results and offers a new run.",
+   "input": "",
+   "numbers": {},
+   "feedback": "result screen",
+   "needs": [
+    "power-grid-shared"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "game-over",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "tile-hover-info",
+   "group": "ui-hud",
+   "what": "Hovering a tile or unit shows its terrain, health and effects.",
+   "input": "hover",
+   "numbers": {},
+   "feedback": "info panel",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-preview-result",
+   "group": "ui-hud",
+   "what": "Picking a weapon target previews pushes, damage and deaths before confirming.",
+   "input": "hover target",
+   "numbers": {},
+   "feedback": "arrows and ghost numbers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "campaign-timer",
+   "group": "ui-hud",
+   "what": "A clock shows total play time for the run.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clock",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "The player picks a difficulty that changes enemy toughness or timing windows.",
+   "input": "menu choice",
+   "numbers": {
+    "levels": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "difficulty",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "colour-blind-palette",
+   "group": "ui-menus",
+   "what": "A setting switches to palettes readable for colour-blind players.",
+   "input": "setting",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "accessibility-toggles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-tactics-planner",
+   "group": "meta",
+   "what": "The auto-player tries moves for each unit and picks the plan that blocks the most telegraphed damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-telegraph-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-combat",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-isometric-board",
+  "mouse-click-controls",
+  "board-8x8",
+  "board-from-chunks",
+  "squad-three-units",
+  "player-phase-any-order",
+  "move-then-act",
+  "move-path-blockers",
+  "undo-move",
+  "reset-turn-once",
+  "end-turn-confirm",
+  "enemy-telegraph-tiles",
+  "enemy-attack-relative-aim",
+  "enemy-phase-in-order",
+  "attack-order-view",
+  "no-random-combat",
+  "push-one-tile",
+  "push-collision-damage",
+  "push-into-water-drown",
+  "enemy-friendly-fire",
+  "unit-health-small",
+  "weapon-damage-small",
+  "idle-repair",
+  "full-repair-between",
+  "unit-disabled-not-dead",
+  "weapon-melee-punch",
+  "weapon-projectile-line",
+  "weapon-artillery-arc",
+  "weapon-slots-two",
+  "status-armour",
+  "status-fire-burn",
+  "status-smoke-cancel",
+  "status-web-hold",
+  "terrain-forest-burns",
+  "terrain-mountain-block",
+  "building-civilian-tile",
+  "building-defend-chance",
+  "power-grid-shared",
+  "civilians-saved-count",
+  "emerge-tiles-telegraph",
+  "turn-limit-battle",
+  "mission-objectives-bonus",
+  "reputation-reward",
+  "reputation-no-carry",
+  "shop-after-island",
+  "island-region-map",
+  "island-final-mission",
+  "pilot-passive-skill",
+  "pilot-xp-levels",
+  "pilot-carry-time-travel",
+  "squad-select-unlock",
+  "enemy-charge-line",
+  "enemy-artillery-two-tile",
+  "enemy-line-shot-first-hit",
+  "enemy-flyer-stab",
+  "enemy-web-then-stab",
+  "enemy-aura-psion",
+  "enemy-leader-heavy",
+  "enemy-target-picker",
+  "enemy-death-effect",
+  "mission-end-tally",
+  "run-end-screen",
+  "tile-hover-info",
+  "weapon-preview-result",
+  "campaign-timer",
+  "autosave",
+  "difficulty-select",
+  "colour-blind-palette",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "music-per-area",
+  "achievements-list",
+  "bot-tactics-planner"
+ ],
+ "not_sure": [
+  "Grid start value (5) and cap (7) are from memory.",
+  "Typical turn limit per battle (5) is from memory.",
+  "Whether a unit pushed into another unit deals 1 damage to both is from memory.",
+  "Damage to a unit standing on an emerge tile (1) is from memory.",
+  "Regions per island (4) and the shop visit limit are from memory.",
+  "Whether easy difficulty changes building defence chances is from memory."
+ ]
+}

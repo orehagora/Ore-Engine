@@ -1,0 +1,355 @@
+{
+ "key": "archetype:course",
+ "title": "archetype example",
+ "archetype": "course",
+ "grid": 2,
+ "speed": 10,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "track",
+   "label": "START",
+   "rect": [
+    0,
+    0,
+    40,
+    24
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "SECTION 2",
+   "rect": [
+    40,
+    2,
+    48,
+    20
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "track",
+   "label": "SECTION 3",
+   "rect": [
+    88,
+    4,
+    36,
+    18
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "track",
+   "label": "SECTION 4",
+   "rect": [
+    124,
+    4,
+    42,
+    18
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "track",
+   "label": "SECTION 5",
+   "rect": [
+    126,
+    32,
+    40,
+    18
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "",
+   "rect": [
+    144,
+    22,
+    4,
+    10
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "track",
+   "label": "SECTION 6",
+   "rect": [
+    92,
+    30,
+    34,
+    20
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "track",
+   "label": "SECTION 7",
+   "rect": [
+    46,
+    32,
+    46,
+    16
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "track",
+   "label": "FINISH",
+   "rect": [
+    4,
+    32,
+    42,
+    18
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    40,
+    13
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    88,
+    13
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    124,
+    13
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    147,
+    22
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    147,
+    32
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    126,
+    41
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    92,
+    41
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r9",
+   "kind": "door",
+   "at": [
+    46,
+    41
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    37,
+    7
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    119,
+    13
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    93,
+    47
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    17,
+    33
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    51,
+    15
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    61,
+    11
+   ],
+   "floor": "f0",
+   "label": "BONUS"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    93,
+    7
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    133,
+    11
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    157,
+    5
+   ],
+   "floor": "f0",
+   "label": "BONUS"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    141,
+    35
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    115,
+    39
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    95,
+    33
+   ],
+   "floor": "f0",
+   "label": "BONUS"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    87,
+    47
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    17,
+    47
+   ],
+   "floor": "f0",
+   "label": "OBSTACLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    45,
+    33
+   ],
+   "floor": "f0",
+   "label": "BONUS"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r7",
+  "r8",
+  "r9"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "reach-goal",
+  "time-limit"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

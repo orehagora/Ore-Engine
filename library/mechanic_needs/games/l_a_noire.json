@@ -1,0 +1,1363 @@
+{
+ "key": "l_a_noire",
+ "world": "large map",
+ "camera": [
+  "third person follow"
+ ],
+ "unit": "desk",
+ "atoms": [
+  {
+   "id": "cam-third-person-follow",
+   "group": "camera",
+   "what": "A camera stays behind and above the avatar and follows it.",
+   "input": "",
+   "numbers": {
+    "distance": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-orbit-stick",
+   "group": "camera",
+   "what": "The second stick or mouse turns the follow camera around the avatar.",
+   "input": "right stick or mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-orbit",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cam-interview-closeup",
+   "group": "camera",
+   "what": "During questioning the camera frames the witness's face in close-up.",
+   "input": "",
+   "numbers": {},
+   "feedback": "close face shot",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-vehicle-chase",
+   "group": "camera",
+   "what": "In a vehicle the camera sits behind it and follows its heading.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "chase-camera",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cam-object-inspect",
+   "group": "camera",
+   "what": "A picked-up clue is shown close in front of the view to be turned and examined.",
+   "input": "rotate stick",
+   "numbers": {},
+   "feedback": "object fills view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "inspect-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run",
+   "group": "movement",
+   "what": "The avatar's normal ground speed is a run; no separate button is needed.",
+   "input": "stick or keys",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "run animation",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "sprint",
+   "group": "movement",
+   "what": "Holding a button raises ground speed while held.",
+   "input": "hold sprint",
+   "numbers": {
+    "speed_factor": "unknown"
+   },
+   "feedback": "faster animation, wider camera",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "jump-vault-chase",
+   "group": "movement",
+   "what": "In chases the detective vaults, climbs and jumps over set obstacles with one button.",
+   "input": "jump at obstacle",
+   "numbers": {},
+   "feedback": "vault animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "parkour",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "climb-ladder",
+   "group": "movement",
+   "what": "At a ladder the avatar climbs up and down along it.",
+   "input": "up/down at ladder",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "climbing",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "vehicle-enter-exit",
+   "group": "vehicles",
+   "what": "The player gets into a parked vehicle by clicking it and out with a key, leaving it where it stops.",
+   "input": "click vehicle, exit key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "vehicle-drive-car",
+   "group": "vehicles",
+   "what": "Road vehicles steer left and right and accelerate and brake on the ground.",
+   "input": "arrows or mouse",
+   "numbers": {},
+   "feedback": "engine sound pitch",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "driving",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "siren-clear-traffic",
+   "group": "vehicles",
+   "what": "Switching on the siren makes traffic pull over.",
+   "input": "siren button",
+   "numbers": {},
+   "feedback": "siren sound, lights",
+   "needs": [
+    "vehicle-drive-car"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "travel-skip-partner-drives",
+   "group": "vehicles",
+   "what": "The partner can drive to the destination, skipping the drive.",
+   "input": "ask partner",
+   "numbers": {},
+   "feedback": "fade to arrival",
+   "needs": [
+    "vehicle-drive-car"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "fast-travel",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "destination-route-line",
+   "group": "ui-hud",
+   "what": "A route on the minimap or road shows the way to the next place.",
+   "input": "",
+   "numbers": {},
+   "feedback": "route line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "waypoint",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "minimap-hud",
+   "group": "ui-hud",
+   "what": "A small map in a corner shows the surroundings and marks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "minimap",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "minimap",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "map-screen",
+   "group": "ui-menus",
+   "what": "A full-screen map of explored areas can be opened.",
+   "input": "map button",
+   "numbers": {},
+   "feedback": "map screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "map-screen",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "traffic-cars",
+   "group": "world",
+   "what": "Civilian cars drive the roads.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "traffic",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "civilian-flee-gunfire",
+   "group": "world",
+   "what": "Townsfolk walk and drive about and run from gunfire.",
+   "input": "",
+   "numbers": {},
+   "feedback": "screams",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "npc-crowds",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "scene-search-walk",
+   "group": "puzzles",
+   "what": "At a scene the detective walks about looking for clues.",
+   "input": "walk",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "detective-evidence",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clue-proximity-buzz",
+   "group": "puzzles",
+   "what": "Near a clue the controller buzzes and a chime plays.",
+   "input": "walk close",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "buzz, chime",
+   "needs": [
+    "scene-search-walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "clue-pick-rotate",
+   "group": "puzzles",
+   "what": "A clue item is picked up and turned in the hands to read details.",
+   "input": "grab and rotate",
+   "numbers": {},
+   "feedback": "item close up",
+   "needs": [
+    "cam-object-inspect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "inspect-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clue-detail-hotspot",
+   "group": "puzzles",
+   "what": "Turning an item to a certain side or touching a part reveals more information.",
+   "input": "rotate and press",
+   "numbers": {},
+   "feedback": "detail chime",
+   "needs": [
+    "clue-pick-rotate"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clue-false-item",
+   "group": "puzzles",
+   "what": "Some items at a scene are not clues and say nothing new.",
+   "input": "pick up",
+   "numbers": {},
+   "feedback": "flat sound",
+   "needs": [
+    "clue-pick-rotate"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "scene-complete-music-stop",
+   "group": "audio-feedback",
+   "what": "The search music stops when every key clue at a scene has been found.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music fades",
+   "needs": [
+    "scene-search-walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "notebook-screen",
+   "group": "ui-menus",
+   "what": "A notebook lists clues, people and places found and can be opened at any time.",
+   "input": "notebook button",
+   "numbers": {},
+   "feedback": "notebook pages",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "notebook-new-entry-notice",
+   "group": "ui-hud",
+   "what": "A small notice shows when a new clue, person or place is added.",
+   "input": "",
+   "numbers": {},
+   "feedback": "notice",
+   "needs": [
+    "notebook-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "place-unlock-from-clue",
+   "group": "quests",
+   "what": "Clues and statements add new places to visit to the notebook.",
+   "input": "",
+   "numbers": {},
+   "feedback": "new place notice",
+   "needs": [
+    "notebook-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interview-topic-list",
+   "group": "dialogue",
+   "what": "A witness is asked about topics drawn from the notebook, one after another.",
+   "input": "pick topic",
+   "numbers": {
+    "topics": "unknown"
+   },
+   "feedback": "question list",
+   "needs": [
+    "notebook-screen"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interview-three-answers",
+   "group": "dialogue",
+   "what": "After each statement the detective answers believe, doubt or accuse of lying.",
+   "input": "choose one of three",
+   "numbers": {
+    "answers": "3"
+   },
+   "feedback": "three options",
+   "needs": [
+    "interview-topic-list"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "dialogue-choices",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interview-lie-needs-evidence",
+   "group": "dialogue",
+   "what": "Accusing a lie needs a notebook item that contradicts the statement; the wrong item loses ground.",
+   "input": "pick evidence",
+   "numbers": {},
+   "feedback": "evidence list",
+   "needs": [
+    "interview-three-answers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "present-evidence",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interview-doubt-press",
+   "group": "dialogue",
+   "what": "Doubting a shaky statement makes the witness add a detail without needing evidence.",
+   "input": "choose doubt",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "interview-three-answers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interview-answer-graded",
+   "group": "dialogue",
+   "what": "Each answer is checked against whether the statement was true, shaky or false; a correct one gets a tick and more information.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tick or cross sound",
+   "needs": [
+    "interview-three-answers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interview-wrong-loses-topic",
+   "group": "dialogue",
+   "what": "A wrong answer closes that topic or the witness grows silent; the case goes on with less.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "interview-answer-graded"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "interview-confession",
+   "group": "dialogue",
+   "what": "Breaking enough lies makes the guilty suspect confess; otherwise they get away and the case rating drops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "confession scene",
+   "needs": [
+    "interview-answer-graded"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "face-tell-animation",
+   "group": "dialogue",
+   "what": "A witness's face shows a tell (looking away, fidgeting, a fixed smile) on shaky or false lines and none on true ones.",
+   "input": "watch the face",
+   "numbers": {},
+   "feedback": "facial animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "witness-truthful",
+   "group": "npcs",
+   "what": "A truthful witness answers honestly and gets upset when doubted.",
+   "input": "",
+   "numbers": {},
+   "feedback": "no tell",
+   "needs": [
+    "interview-answer-graded"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "witness-withholding",
+   "group": "npcs",
+   "what": "A withholding witness hides part of what they know and gives it up when doubted or shown evidence.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tell on shaky lines",
+   "needs": [
+    "interview-answer-graded"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "witness-lying-suspect",
+   "group": "npcs",
+   "what": "A lying suspect gives false lines that only the right evidence breaks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tell on false lines",
+   "needs": [
+    "interview-lie-needs-evidence"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "intuition-points",
+   "group": "abilities",
+   "what": "Intuition points are spent to remove a wrong answer, show the clues left at a scene, or see what most other players chose.",
+   "input": "intuition button",
+   "numbers": {
+    "pool": "up to 5"
+   },
+   "feedback": "points icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "rank-xp-intuition",
+   "group": "progression",
+   "what": "Experience from cases and street crimes raises rank; each rank gives an intuition point.",
+   "input": "",
+   "numbers": {
+    "top_rank": "20"
+   },
+   "feedback": "rank up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "charge-suspect-choice",
+   "group": "quests",
+   "what": "At a case end the detective picks which suspect to charge; the wrong one lowers the rating and changes later lines.",
+   "input": "choose suspect",
+   "numbers": {
+    "suspects": "2 or more"
+   },
+   "feedback": "",
+   "needs": [
+    "story-flags"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "story-flags",
+   "group": "world",
+   "what": "Earlier choices and events set flags that later scenes read to change what happens.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "case-rating-stars",
+   "group": "scoring",
+   "what": "Each case ends with a one to five star rating from clues found, answers right and driving damage.",
+   "input": "",
+   "numbers": {
+    "stars": "5"
+   },
+   "feedback": "rating screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-clear-tally",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "case-chain-sites",
+   "group": "quests",
+   "what": "A case is a chain of three to six sites; the middle ones can be visited in any order.",
+   "input": "",
+   "numbers": {
+    "sites": "3-6"
+   },
+   "feedback": "",
+   "needs": [
+    "place-unlock-from-clue"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "desk-progression",
+   "group": "progression",
+   "what": "Cases are grouped into desks played in order; the next desk opens when the last case closes.",
+   "input": "",
+   "numbers": {
+    "desks": "5"
+   },
+   "feedback": "desk title card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "goal-gates",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "case-replay-select",
+   "group": "ui-menus",
+   "what": "Finished cases can be replayed to change answers.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "case list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-select",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "chase-foot-suspect",
+   "group": "quests",
+   "what": "A suspect flees on foot along a set route, vaulting and climbing; touching them catches them.",
+   "input": "run after",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jump-vault-chase"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "chase-sequences",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tackle-catch-suspect",
+   "group": "combat-melee",
+   "what": "Closing in during a foot chase tackles and catches the suspect.",
+   "input": "button when close",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "tackle",
+   "needs": [
+    "chase-foot-suspect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "warning-shot-stop",
+   "group": "combat-ranged",
+   "what": "In some foot chases a warning shot makes the suspect stop.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "shot, suspect stops",
+   "needs": [
+    "chase-foot-suspect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chase-car-suspect",
+   "group": "quests",
+   "what": "A suspect car flees through traffic; ramming it to a stop catches it.",
+   "input": "drive and ram",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vehicle-drive-car"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "chase-sequences",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "partner-shoot-tyres",
+   "group": "allies",
+   "what": "In car chases the partner shoots at the suspect car when asked or by script.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gunshots",
+   "needs": [
+    "chase-car-suspect"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tail-suspect-distance",
+   "group": "stealth",
+   "what": "Following a suspect needs staying close enough to see them but not so close they notice.",
+   "input": "follow",
+   "numbers": {
+    "distance": "unknown"
+   },
+   "feedback": "suspicion meter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "action-skip-after-fails",
+   "group": "save",
+   "what": "After three failed tries an action scene can be skipped.",
+   "input": "skip button",
+   "numbers": {
+    "fails": "3"
+   },
+   "feedback": "skip offer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cover-snap-to-wall",
+   "group": "combat-ranged",
+   "what": "One press near a wall, crate, pillar or corner presses the body flat against it.",
+   "input": "cover button near cover",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "body snaps to cover",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cover-peek-aim",
+   "group": "combat-ranged",
+   "what": "Holding aim in cover leans the body out to aim and shoot; letting go snaps back to safety.",
+   "input": "hold aim in cover",
+   "numbers": {},
+   "feedback": "lean animation",
+   "needs": [
+    "cover-snap-to-wall",
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "shoot-aim",
+   "group": "combat-ranged",
+   "what": "The player points a weapon at a spot and fires a shot that travels or hits instantly toward it.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "muzzle flash, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A mark in the centre of the view or at the cursor shows where shots go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crosshair",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "crosshair",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "health-points",
+   "group": "health",
+   "what": "The avatar has a pool of health; damage lowers it and at zero the avatar dies.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "health bar or icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "health-regen-out-of-combat",
+   "group": "health",
+   "what": "Health slowly comes back a little when not hurt for a while.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "death-restart-checkpoint-nearby",
+   "group": "save",
+   "what": "Getting shot down fails the scene and it restarts from a checkpoint nearby.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fade, retry",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "fistfight-scripted",
+   "group": "combat-melee",
+   "what": "Short brawls use punch, block and grab against one opponent.",
+   "input": "punch, block, grab",
+   "numbers": {},
+   "feedback": "punch sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-take-cover",
+   "group": "enemies",
+   "what": "Soldiers move to cover and shoot from behind it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-surrender",
+   "group": "enemies",
+   "what": "Some criminals throw down their weapons and give up when cornered.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hands up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "partner-follow-comment",
+   "group": "allies",
+   "what": "The partner follows on foot and comments on clues and statements.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "companions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "street-crime-dispatch",
+   "group": "quests",
+   "what": "Optional short incidents come over the radio between cases and give experience when finished.",
+   "input": "accept on radio",
+   "numbers": {},
+   "feedback": "radio call",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "random-events",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "collectible-hidden",
+   "group": "pickups",
+   "what": "Hidden collectibles are placed about the levels; a count of found ones is kept.",
+   "input": "walk over",
+   "numbers": {
+    "total": "unknown"
+   },
+   "feedback": "counter, jingle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "landmark-discover",
+   "group": "pickups",
+   "what": "Driving past landmarks marks them found.",
+   "input": "drive by",
+   "numbers": {},
+   "feedback": "notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "world",
+   "what": "A non-interactive scene plays between play parts; it can usually be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "full scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-box",
+   "group": "dialogue",
+   "what": "A character's lines appear in a text box, advanced by a button.",
+   "input": "advance button",
+   "numbers": {},
+   "feedback": "text box, voice or beeps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "dialogue",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "subtitles-on",
+   "group": "ui-menus",
+   "what": "Spoken lines are shown as subtitles in a chosen language.",
+   "input": "setting",
+   "numbers": {
+    "languages": "6"
+   },
+   "feedback": "subtitle text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "subtitles-language",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loading-screen",
+   "group": "ui-menus",
+   "what": "A loading screen shows while the next area loads.",
+   "input": "",
+   "numbers": {},
+   "feedback": "loading screen, hints",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "loading-screen",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-third-person-follow",
+  "cam-orbit-stick",
+  "cam-interview-closeup",
+  "cam-vehicle-chase",
+  "cam-object-inspect",
+  "walk",
+  "run",
+  "sprint",
+  "jump-vault-chase",
+  "climb-ladder",
+  "vehicle-enter-exit",
+  "vehicle-drive-car",
+  "siren-clear-traffic",
+  "travel-skip-partner-drives",
+  "destination-route-line",
+  "minimap-hud",
+  "map-screen",
+  "traffic-cars",
+  "civilian-flee-gunfire",
+  "scene-search-walk",
+  "clue-proximity-buzz",
+  "clue-pick-rotate",
+  "clue-detail-hotspot",
+  "clue-false-item",
+  "scene-complete-music-stop",
+  "notebook-screen",
+  "notebook-new-entry-notice",
+  "place-unlock-from-clue",
+  "interview-topic-list",
+  "interview-three-answers",
+  "interview-lie-needs-evidence",
+  "interview-doubt-press",
+  "interview-answer-graded",
+  "interview-wrong-loses-topic",
+  "face-tell-animation",
+  "witness-truthful",
+  "witness-withholding",
+  "intuition-points",
+  "rank-xp-intuition",
+  "story-flags",
+  "case-rating-stars",
+  "case-chain-sites",
+  "desk-progression",
+  "case-replay-select",
+  "chase-foot-suspect",
+  "tackle-catch-suspect",
+  "warning-shot-stop",
+  "action-skip-after-fails",
+  "cover-snap-to-wall",
+  "cover-peek-aim",
+  "shoot-aim",
+  "crosshair",
+  "health-points",
+  "health-regen-out-of-combat",
+  "death-restart-checkpoint-nearby",
+  "partner-follow-comment",
+  "street-crime-dispatch",
+  "collectible-hidden",
+  "landmark-discover",
+  "cutscene-play",
+  "dialogue-box",
+  "subtitles-on",
+  "autosave",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "loading-screen",
+  "music-per-area",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "Intuition point pool size (five or up to 20 ranks) is not settled.",
+  "Whether the controller buzz near clues is real or memory is not settled.",
+  "Health model in gunfights (regenerating or fail on a few hits) is from memory.",
+  "Cases per desk and case order inside a desk are from memory.",
+  "Whether a wrong answer can make a witness stop talking for the rest of the case or only one topic is not settled."
+ ]
+}

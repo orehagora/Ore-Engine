@@ -1,0 +1,126 @@
+{
+ "key": "archetype:sports_field",
+ "title": "archetype example",
+ "archetype": "sports_field",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "",
+   "rect": [
+    0,
+    0,
+    6,
+    40
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "PITCH",
+   "rect": [
+    6,
+    0,
+    60,
+    40
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "",
+   "rect": [
+    66,
+    0,
+    6,
+    40
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    6,
+    21
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    66,
+    21
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    33,
+    21
+   ],
+   "label": "KICK-OFF"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    70,
+    21
+   ],
+   "label": "THEIR GOAL"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    4,
+    21
+   ],
+   "label": "OUR GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "opponent",
+     "count": 5
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r2",
+  "r3"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "score",
+  "time-limit"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

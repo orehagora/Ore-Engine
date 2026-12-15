@@ -1,0 +1,843 @@
+{
+ "key": "larax_and_zaco",
+ "world": "side view",
+ "camera": [
+  "side"
+ ],
+ "unit": "level group",
+ "atoms": [
+  {
+   "id": "cam-side-scroll",
+   "group": "camera",
+   "what": "The camera looks at the play plane from the side and scrolls to keep the avatar in view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "side-scroller",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "parallax-backdrop-toggle",
+   "group": "camera",
+   "what": "Background layers scroll at different speeds; a key switches the backdrop on or off.",
+   "input": "backdrop key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-side-scroll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "playfield-width-key",
+   "group": "camera",
+   "what": "A key makes the single-player playfield narrower or wider.",
+   "input": "width key",
+   "numbers": {},
+   "feedback": "border changes",
+   "needs": [
+    "cam-side-scroll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "A button launches the avatar upward from the ground; gravity brings it back.",
+   "input": "jump button",
+   "numbers": {
+    "height": "unknown"
+   },
+   "feedback": "jump animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fall-gravity",
+   "group": "movement",
+   "what": "Without ground below, the avatar accelerates downward to a top fall speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fall pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "air-control",
+   "group": "movement",
+   "what": "The avatar can be steered left and right while airborne.",
+   "input": "stick in air",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "drop-through-platform",
+   "group": "movement",
+   "what": "Pressing down drops through a one-way platform.",
+   "input": "down",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "special-platform-operate",
+   "group": "level-pieces",
+   "what": "Pressing down on a special platform works it.",
+   "input": "down on platform",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "telepod-teleport",
+   "group": "level-pieces",
+   "what": "A telepod carries the player to another spot in the level.",
+   "input": "enter telepod",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "portals",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "bomb-types-four",
+   "group": "weapons",
+   "what": "Four bomb kinds from small and harmless to strong, each with its own count.",
+   "input": "",
+   "numbers": {
+    "counts": "200, 20, 6, 0"
+   },
+   "feedback": "bomb icons and counts",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bomb-type-switch",
+   "group": "weapons",
+   "what": "A key cycles the selected bomb kind.",
+   "input": "change key",
+   "numbers": {},
+   "feedback": "HUD highlight moves",
+   "needs": [
+    "bomb-types-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "weapon-switching",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bomb-throw-momentum",
+   "group": "weapons",
+   "what": "A thrown bomb takes one and a half times the player's sideways speed plus an upward kick; a standing throw goes straight up and lands back on the thrower.",
+   "input": "fire",
+   "numbers": {
+    "factor": "1.5"
+   },
+   "feedback": "arc",
+   "needs": [
+    "bomb-types-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "throwing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bomb-count-hud",
+   "group": "ui-hud",
+   "what": "The count of each bomb kind is shown.",
+   "input": "",
+   "numbers": {
+    "blue_display_cap": "99"
+   },
+   "feedback": "numbers",
+   "needs": [
+    "bomb-types-four"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blast-push-tiles",
+   "group": "level-pieces",
+   "what": "A blast pushes structure tiles and debris away from it.",
+   "input": "",
+   "numbers": {
+    "radius": "unknown"
+   },
+   "feedback": "explosion",
+   "needs": [
+    "bomb-throw-momentum"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "explosives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "structure-collapse-debris",
+   "group": "level-pieces",
+   "what": "Unsupported structure tiles fall as boulders and break into small pieces and rubble.",
+   "input": "",
+   "numbers": {},
+   "feedback": "falling rubble, crash",
+   "needs": [
+    "blast-push-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "destructible-props",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "falling-debris-hurt",
+   "group": "hazards",
+   "what": "Falling boulders and debris can hurt the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "structure-collapse-debris"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "self-blast-damage",
+   "group": "damage",
+   "what": "The player's own blasts drain their energy.",
+   "input": "",
+   "numbers": {
+    "amount": "unknown"
+   },
+   "feedback": "flash",
+   "needs": [
+    "blast-push-tiles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "destruction-percent-goal",
+   "group": "match-rules",
+   "what": "Each level has a target share of structures to destroy; the HUD counts it down to zero.",
+   "input": "",
+   "numbers": {
+    "targets": "50, 60, 20, 70, 65, 40, 10 percent"
+   },
+   "feedback": "countdown number",
+   "needs": [
+    "structure-collapse-debris"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-collect-goal",
+   "group": "match-rules",
+   "what": "Each level asks for a set number of one bonus kind.",
+   "input": "walk over",
+   "numbers": {
+    "counts": "1, 3, 7, 3, 8, 8, 1"
+   },
+   "feedback": "bonus count",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-two-goals-clear",
+   "group": "match-rules",
+   "what": "A level ends when both the destruction and the bonus targets are met.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level complete tally",
+   "needs": [
+    "destruction-percent-goal",
+    "bonus-collect-goal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-clear",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-from-rubble",
+   "group": "pickups",
+   "what": "A bonus can appear from settled debris at random.",
+   "input": "",
+   "numbers": {
+    "chance": "unknown"
+   },
+   "feedback": "bonus appears",
+   "needs": [
+    "structure-collapse-debris"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bonus-shatter-on-fall",
+   "group": "pickups",
+   "what": "A bonus that falls too far shatters and is lost.",
+   "input": "",
+   "numbers": {},
+   "feedback": "breaking sound",
+   "needs": [
+    "bonus-collect-goal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "energy-bar",
+   "group": "health",
+   "what": "The player has an energy bar drained by monster touch and own bombs; at zero a life is lost.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "energy bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lives-counter",
+   "group": "health",
+   "what": "The player has a number of lives; dying spends one; at zero the game is over.",
+   "input": "",
+   "numbers": {
+    "start": "unknown"
+   },
+   "feedback": "lives icon and number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "life-lost-return-rule",
+   "group": "save",
+   "what": "After losing a life the player returns to the level start; if the bonus objective was destroyed, the level restarts fresh.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "lives-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "game-over-screen",
+   "group": "ui-menus",
+   "what": "When the run or the last life ends a game-over screen offers retry or quit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-contact-damage",
+   "group": "enemies",
+   "what": "An enemy hurts the player just by touching them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "damage-on-contact"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "damage-on-contact",
+   "group": "damage",
+   "what": "Touching an enemy or hazard costs health.",
+   "input": "",
+   "numbers": {
+    "amount": "unknown"
+   },
+   "feedback": "flash and knockback",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-points",
+   "group": "health",
+   "what": "The avatar has a pool of health; damage lowers it and at zero the avatar dies.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "health bar or icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-spawner-timed",
+   "group": "enemies",
+   "what": "Spawners create monsters on a timer and replace them when one dies, up to a cap.",
+   "input": "",
+   "numbers": {
+    "max_actors": "30"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-wander",
+   "group": "enemies",
+   "what": "An enemy walks about at random in its area.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-patrol-route",
+   "group": "enemies",
+   "what": "An enemy walks a set route or back and forth until it notices the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "patrol-ai",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "monster-set-per-level",
+   "group": "enemies",
+   "what": "A level can load its own monster set and look.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-counter-hud",
+   "group": "ui-hud",
+   "what": "The current score is shown as a number.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-clear-tally",
+   "group": "scoring",
+   "what": "At the end of a level a screen tallies the results (score, time, collectibles).",
+   "input": "",
+   "numbers": {},
+   "feedback": "tally screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-bonus-tally",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "level-tally-destroy-bomb-bonus",
+   "group": "scoring",
+   "what": "The level-complete tally pays bonuses for destruction and for bombs left.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tally lines",
+   "needs": [
+    "level-clear-tally"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "get-ready-screen",
+   "group": "ui-menus",
+   "what": "A get-ready screen shows before each level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-table",
+   "group": "scoring",
+   "what": "A table keeps the best scores with initials.",
+   "input": "enter initials",
+   "numbers": {
+    "entries": "unknown"
+   },
+   "feedback": "table",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "leaderboards",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "two-player-split",
+   "group": "match-rules",
+   "what": "Two players play at once in split screen, each with own energy, score, lives and bombs, sharing the objective box.",
+   "input": "second keys",
+   "numbers": {
+    "players": "2"
+   },
+   "feedback": "two panes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "split-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-order-linear",
+   "group": "progression",
+   "what": "Levels are played in order; after the last the game ends.",
+   "input": "",
+   "numbers": {
+    "levels": "7"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "abandon-key",
+   "group": "ui-menus",
+   "what": "Esc abandons the current game.",
+   "input": "Esc",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "language-toggle",
+   "group": "ui-menus",
+   "what": "The menu switches the text language between two languages.",
+   "input": "menu",
+   "numbers": {
+    "languages": "2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "subtitles-language",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "instructions-screen",
+   "group": "ui-menus",
+   "what": "Info and instruction screens explain the controls and goals.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "text pages",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "speed-adapt-timing",
+   "group": "meta",
+   "what": "The game measures frame timing and adapts its speed to keep a steady pace.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "speaker-beep-sounds",
+   "group": "audio-feedback",
+   "what": "Simple beeps play for blasts, jumps and pickups.",
+   "input": "",
+   "numbers": {},
+   "feedback": "beeps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-side-scroll",
+  "parallax-backdrop-toggle",
+  "playfield-width-key",
+  "walk",
+  "jump",
+  "fall-gravity",
+  "air-control",
+  "drop-through-platform",
+  "bomb-types-four",
+  "bomb-type-switch",
+  "bomb-throw-momentum",
+  "bomb-count-hud",
+  "blast-push-tiles",
+  "structure-collapse-debris",
+  "falling-debris-hurt",
+  "self-blast-damage",
+  "destruction-percent-goal",
+  "bonus-collect-goal",
+  "level-two-goals-clear",
+  "bonus-from-rubble",
+  "bonus-shatter-on-fall",
+  "energy-bar",
+  "lives-counter",
+  "life-lost-return-rule",
+  "game-over-screen",
+  "enemy-contact-damage",
+  "damage-on-contact",
+  "health-points",
+  "enemy-spawner-timed",
+  "enemy-wander",
+  "enemy-patrol-route",
+  "score-counter-hud",
+  "level-clear-tally",
+  "level-tally-destroy-bomb-bonus",
+  "get-ready-screen",
+  "high-score-table",
+  "two-player-split",
+  "level-order-linear",
+  "abandon-key",
+  "title-menu",
+  "language-toggle",
+  "instructions-screen",
+  "speed-adapt-timing",
+  "speaker-beep-sounds"
+ ],
+ "not_sure": [
+  "The monster kinds, their speed, health and attacks are unknown; only contact drain is known.",
+  "Names and strengths of bomb types 3 and 4 are unknown.",
+  "What special platforms and telepods do is unconfirmed.",
+  "Destruction targets for levels 3-7 are unconfirmed.",
+  "How much energy one monster touch or one own blast drains is unknown."
+ ]
+}

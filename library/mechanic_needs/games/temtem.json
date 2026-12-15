@@ -1,0 +1,1586 @@
+{
+ "key": "temtem",
+ "world": "large map",
+ "camera": [
+  "third person follow",
+  "screen"
+ ],
+ "unit": "island",
+ "atoms": [
+  {
+   "id": "camera-angled-follow",
+   "group": "camera",
+   "what": "An angled top-down camera follows the player around the overworld.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "third-person",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The avatar walks on the ground in any direction at a set speed.",
+   "input": "stick or WASD",
+   "numbers": {},
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sprint",
+   "group": "movement",
+   "what": "Holding a button moves faster than normal running.",
+   "input": "hold button",
+   "numbers": {},
+   "feedback": "faster run animation",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "battle-scene-separate",
+   "group": "world",
+   "what": "Fights happen on a separate battle screen, not in the overworld.",
+   "input": "",
+   "numbers": {},
+   "feedback": "transition swirl",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "turn-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-based-doubles",
+   "group": "combat-melee",
+   "what": "Each side fields up to two creatures; every turn each picks an action, then all resolve.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "battle screen",
+   "needs": [
+    "battle-scene-separate"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "turn-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-action-menu",
+   "group": "ui-menus",
+   "what": "In battle the player picks a technique, swap, item or run for each creature.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "four-button menu",
+   "needs": [
+    "turn-based-doubles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "techniques-four-slot",
+   "group": "combat-melee",
+   "what": "Each creature knows four techniques with type, class, power, cost, hold and priority.",
+   "input": "pick technique",
+   "numbers": {},
+   "feedback": "technique animation",
+   "needs": [
+    "turn-based-doubles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "special-moves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "damage-physical-special",
+   "group": "damage",
+   "what": "Physical techniques use attack against defence; special ones use special attack against special defence; status ones do no damage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "type-chart",
+   "group": "damage",
+   "what": "Each technique and creature has a type; hits on weak types do double, on resistant types half; dual types multiply.",
+   "input": "",
+   "numbers": {
+    "types": "12",
+    "effective": "x2",
+    "resisted": "x0.5"
+   },
+   "feedback": "effective message",
+   "needs": [
+    "turn-based-doubles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "damage-types-resist",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "same-type-bonus",
+   "group": "damage",
+   "what": "Using a technique of the creature's own type adds half again.",
+   "input": "",
+   "numbers": {
+    "bonus": "50 percent"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "priority-tiers",
+   "group": "combat-melee",
+   "what": "Techniques have priority tiers that scale speed or act before everything.",
+   "input": "",
+   "numbers": {
+    "tiers": "6",
+    "high": "x1.5 speed",
+    "very high": "x1.75"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "turn-order-speed",
+   "group": "combat-melee",
+   "what": "Actions within a priority tier resolve by speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stamina-cost-technique",
+   "group": "combat-melee",
+   "what": "Each technique costs stamina; the creature's stamina falls by that cost.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stamina bar",
+   "needs": [
+    "stamina"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stamina",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "overexertion-self-damage",
+   "group": "combat-melee",
+   "what": "Using a technique without enough stamina hurts the user by the shortfall and forces a rest next turn; it can knock itself out.",
+   "input": "",
+   "numbers": {
+    "damage per point": "2 to 5 by level"
+   },
+   "feedback": "self-hit, stunned turn",
+   "needs": [
+    "stamina-cost-technique"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stamina-regen-per-turn",
+   "group": "combat-melee",
+   "what": "Every creature regains a small share of stamina at the end of each turn, even when benched.",
+   "input": "",
+   "numbers": {
+    "per turn": "5 percent plus 1"
+   },
+   "feedback": "bar refills",
+   "needs": [
+    "stamina-cost-technique"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rest-action",
+   "group": "combat-melee",
+   "what": "Resting skips the creature's attack for a turn and regains more stamina.",
+   "input": "rest",
+   "numbers": {
+    "rest": "20 percent plus 1"
+   },
+   "feedback": "rest pose",
+   "needs": [
+    "stamina-cost-technique"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stamina-refill-after-battle",
+   "group": "combat-melee",
+   "what": "Stamina fully refills after a fight, health does not.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "technique-hold-cooldown",
+   "group": "combat-melee",
+   "what": "A technique cannot be used until a set number of turns pass; using it resets the count.",
+   "input": "",
+   "numbers": {},
+   "feedback": "greyed button with count",
+   "needs": [
+    "techniques-four-slot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ability-cooldown",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "synergy-partner-type",
+   "group": "combat-melee",
+   "what": "Some techniques gain extra power, status or priority when the partner beside the user is a set type.",
+   "input": "",
+   "numbers": {},
+   "feedback": "synergy flash",
+   "needs": [
+    "turn-based-doubles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "targeting-kinds",
+   "group": "combat-melee",
+   "what": "Techniques target self, one, a team, all, all but self or the partner.",
+   "input": "pick target",
+   "numbers": {},
+   "feedback": "target arrows",
+   "needs": [
+    "techniques-four-slot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stat-stages",
+   "group": "status",
+   "what": "Battle stats rise or fall in stages up to plus or minus eight, a quarter of base per stage, reset after battle.",
+   "input": "",
+   "numbers": {
+    "range": "-8 to +8",
+    "per stage": "25 percent"
+   },
+   "feedback": "arrows on stats",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-two-slot",
+   "group": "status",
+   "what": "A creature holds up to two conditions; a new one pushes out the oldest.",
+   "input": "",
+   "numbers": {},
+   "feedback": "condition icons",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-poison",
+   "group": "status",
+   "what": "Poison drains health over time until cured or worn off.",
+   "input": "",
+   "numbers": {
+    "damage": "1/8 max hp per turn"
+   },
+   "feedback": "green tint, icon",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-burning",
+   "group": "status",
+   "what": "Fire sets the target alight, dealing damage over time.",
+   "input": "",
+   "numbers": {
+    "damage": "1/16 max hp per turn",
+    "attack": "-30 percent"
+   },
+   "feedback": "flames on body",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-sleep",
+   "group": "status",
+   "what": "An asleep creature cannot attack until hit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "zzz",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-cold-freeze",
+   "group": "status",
+   "what": "Two cold hits freeze the creature; frozen ones cannot attack but can rest.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ice",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-freeze",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-exhausted",
+   "group": "status",
+   "what": "Techniques cost half again as much stamina.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sweat icon",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-trapped",
+   "group": "status",
+   "what": "A trapped creature cannot be swapped out.",
+   "input": "",
+   "numbers": {},
+   "feedback": "chain icon",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-evading",
+   "group": "status",
+   "what": "The next attacking technique on the creature does nothing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blur",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-regenerated",
+   "group": "status",
+   "what": "The creature heals a tenth of its health each turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "green sparkle",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-invigorated",
+   "group": "status",
+   "what": "Techniques cost half as much stamina.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glow",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-isolated-seized",
+   "group": "status",
+   "what": "Isolated turns off partner synergy; seized turns off held gear.",
+   "input": "",
+   "numbers": {},
+   "feedback": "icons",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "status-doomed",
+   "group": "status",
+   "what": "A doom counter ticks down; at zero the creature faints.",
+   "input": "",
+   "numbers": {},
+   "feedback": "counter icon",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "type-status-immunity",
+   "group": "status",
+   "what": "Some types are immune to some conditions (fire to burn, toxic to poison, mental to sleep).",
+   "input": "",
+   "numbers": {},
+   "feedback": "immune text",
+   "needs": [
+    "type-chart"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "traits-passive",
+   "group": "abilities",
+   "what": "Each creature has one of two passive traits per species that change damage, block stat drops, reflect hits and so on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "trait pop-up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "held-gear",
+   "group": "inventory",
+   "what": "Each creature can hold one gear item with a passive effect.",
+   "input": "squad menu",
+   "numbers": {},
+   "feedback": "gear icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "equipment",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swap-creature",
+   "group": "combat-melee",
+   "what": "A creature on the field can be swapped for a benched one as its action.",
+   "input": "swap",
+   "numbers": {},
+   "feedback": "swap animation",
+   "needs": [
+    "turn-based-doubles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-items",
+   "group": "inventory",
+   "what": "Healing and other items can be used in battle as an action.",
+   "input": "item menu",
+   "numbers": {},
+   "feedback": "item effect",
+   "needs": [
+    "turn-based-doubles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run-from-wild",
+   "group": "combat-melee",
+   "what": "The player may try to run from a wild fight; the chance depends on health, level, speed and tries; never from tamers.",
+   "input": "run",
+   "numbers": {},
+   "feedback": "ran away text",
+   "needs": [
+    "turn-based-doubles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "taming-card-throw",
+   "group": "interaction",
+   "what": "Throwing a card at a wild creature tries to tame it; weaker, slowed or ailing creatures are easier, better cards are stronger.",
+   "input": "card from item menu",
+   "numbers": {
+    "sure catch value": "140",
+    "card strength": "1.0, 1.5, 2.0, 2.5",
+    "sleep or freeze bonus": "1.5"
+   },
+   "feedback": "card shakes four times",
+   "needs": [
+    "turn-based-doubles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "monster-collecting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-collect-log",
+   "group": "ui-menus",
+   "what": "A log lists every species seen and caught.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "entries",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "squad-six",
+   "group": "inventory",
+   "what": "The player carries up to six creatures; more go to storage boxes.",
+   "input": "",
+   "numbers": {
+    "squad": "6",
+    "storage": "10 boxes of 30"
+   },
+   "feedback": "squad screen",
+   "needs": [
+    "monster-collecting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "party-members",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-storage-box",
+   "group": "inventory",
+   "what": "Spare creatures are kept in storage boxes reached from menus.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "box grid",
+   "needs": [
+    "squad-six"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stats-seven",
+   "group": "progression",
+   "what": "Each creature has seven stats: health, stamina, speed, attack, defence, special attack, special defence.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stat screen",
+   "needs": [
+    "stats"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hidden-single-values",
+   "group": "progression",
+   "what": "Each creature has fixed hidden values per stat that make it stronger or weaker than others of its kind.",
+   "input": "",
+   "numbers": {
+    "range": "1 to 50"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "training-values",
+   "group": "progression",
+   "what": "Fighting adds training points to stats, capped per stat and in total.",
+   "input": "",
+   "numbers": {
+    "per stat": "500",
+    "total": "1000"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "xp-levels",
+   "group": "progression",
+   "what": "Experience from actions fills a bar; full bar raises the level and stats.",
+   "input": "",
+   "numbers": {
+    "cap": "100",
+    "tame bonus": "50 percent"
+   },
+   "feedback": "level-up flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "xp-split-participants",
+   "group": "progression",
+   "what": "Experience from a fight is shared evenly among the creatures that took part.",
+   "input": "",
+   "numbers": {},
+   "feedback": "xp bars fill",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "evolution-triggers",
+   "group": "progression",
+   "what": "A creature changes into a stronger form by level, item, trade, place visited or training total; it can be cancelled.",
+   "input": "",
+   "numbers": {},
+   "feedback": "evolve flash",
+   "needs": [
+    "xp-levels"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "transform-evolve",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tamer-level",
+   "group": "progression",
+   "what": "The player's level is the highest level any of their creatures reached; it scales rewards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level badge",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "heal-station-town",
+   "group": "health",
+   "what": "A station in every town fully heals the squad for free.",
+   "input": "use station",
+   "numbers": {},
+   "feedback": "heal jingle",
+   "needs": [
+    "hit-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loss-return-town",
+   "group": "meta",
+   "what": "If every squad creature faints, the player returns to the last healing town and loses some money.",
+   "input": "",
+   "numbers": {
+    "cost": "250 per wild defeated or 250 per tamer"
+   },
+   "feedback": "fade to town",
+   "needs": [
+    "heal-station-town"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "economy",
+   "group": "economy",
+   "what": "Money is earned and spent.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money readout",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shops",
+   "group": "economy",
+   "what": "Traders sell and buy items for money.",
+   "input": "talk to trader",
+   "numbers": {},
+   "feedback": "shop screen",
+   "needs": [
+    "economy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-second-endgame",
+   "group": "economy",
+   "what": "A second currency from endgame activities buys special goods.",
+   "input": "",
+   "numbers": {},
+   "feedback": "second counter",
+   "needs": [
+    "economy"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "breeding-eggs",
+   "group": "progression",
+   "what": "Two creatures sharing a type make an egg that inherits stats and techniques; the egg hatches after a time.",
+   "input": "breeding menu",
+   "numbers": {
+    "fertility": "8",
+    "lay time": "5 to 10 minutes",
+    "hatch": "3 to 30 minutes"
+   },
+   "feedback": "egg",
+   "needs": [
+    "creature-storage-box"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "breeding-family",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rare-colour-variant",
+   "group": "pickups",
+   "what": "A wild creature very rarely appears in a rare colour; breeding and chaining raise the odds.",
+   "input": "",
+   "numbers": {
+    "chance": "1 in 2000",
+    "chained": "1 in 200"
+   },
+   "feedback": "sparkle",
+   "needs": [
+    "monster-collecting"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "loot-rarity",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weekly-rotation-reserve",
+   "group": "world",
+   "what": "A reserve area features two different creatures every week.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "calendar-events",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wild-encounter-zone",
+   "group": "world",
+   "what": "Walking in grass, caves or water may start a fight with a wild creature of that area's level range.",
+   "input": "walk in zone",
+   "numbers": {},
+   "feedback": "screen flash",
+   "needs": [
+    "battle-scene-separate"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "random-events",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "wild-ai-no-self-ko",
+   "group": "allies",
+   "what": "Wild creatures avoid techniques that would knock themselves out through overexertion.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-ai-chooser",
+   "group": "allies",
+   "what": "Opponent tamers choose techniques by type chart, stamina, hold and targets.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tamer-challenge-on-sight",
+   "group": "enemies",
+   "what": "Route tamers challenge the player when they see them; the fight cannot be refused and pays money.",
+   "input": "",
+   "numbers": {},
+   "feedback": "exclamation, walk up",
+   "needs": [
+    "turn-based-doubles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-sight-cone",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gym-master-duel",
+   "group": "bosses",
+   "what": "A master in each hall fights with a squad of one type focus; beating them is a story gate.",
+   "input": "",
+   "numbers": {
+    "masters": "8"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gym-rematch-weekly",
+   "group": "bosses",
+   "what": "Masters can be refought weekly for money, a harder version at competitive rules.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "villain-boss-squads",
+   "group": "bosses",
+   "what": "Rival group leaders fight with full themed squads.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "gauntlet-four-bosses",
+   "group": "bosses",
+   "what": "Four strong tamers are fought one after another; a loss restarts the gauntlet.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "traversal-tool-gate",
+   "group": "level-pieces",
+   "what": "One-off tools found in the story open shortcuts and blocked areas.",
+   "input": "use at spot",
+   "numbers": {},
+   "feedback": "path opens",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "keys-and-doors",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fast-travel",
+   "group": "world",
+   "what": "The player jumps instantly to found places from the map.",
+   "input": "map choice",
+   "numbers": {},
+   "feedback": "load",
+   "needs": [
+    "map-screen"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "fast-travel",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "island-chain-world",
+   "group": "world",
+   "what": "The world is a chain of islands, each with routes, towns, caves and halls; transport links them.",
+   "input": "",
+   "numbers": {
+    "islands": "6"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "open-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "endgame-park-activities",
+   "group": "meta",
+   "what": "An endgame area holds several challenge modes: a random tower, an endless run of wild fights, a draft arena, a restricted arena and a gauntlet.",
+   "input": "",
+   "numbers": {
+    "activities": "6"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "draft-pick-ban",
+   "group": "match-rules",
+   "what": "A format where each side brings eight, bans two and picks five, with turn timers and a turn limit.",
+   "input": "",
+   "numbers": {
+    "turn": "30 s",
+    "reserve": "3 minutes",
+    "turn limit": "25"
+   },
+   "feedback": "pick screen",
+   "needs": [
+    "battle-ai-chooser"
+   ],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "yes",
+   "existing_id": "card-draft",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ally-partner-tamer",
+   "group": "allies",
+   "what": "A partner tamer fights beside the player in two-player battles.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "yes",
+   "existing_id": "co-op-bot",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "dialogue",
+   "group": "dialogue",
+   "what": "Characters speak lines the player reads or hears.",
+   "input": "talk",
+   "numbers": {},
+   "feedback": "text box",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "dialogue",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quests",
+   "group": "quests",
+   "what": "Tasks from characters with steps and a reward.",
+   "input": "",
+   "numbers": {},
+   "feedback": "quest log",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "quests",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "quest-log",
+   "group": "ui-menus",
+   "what": "A screen lists active and done tasks with their steps.",
+   "input": "journal button",
+   "numbers": {},
+   "feedback": "journal",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "quests",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "map-screen",
+   "group": "ui-menus",
+   "what": "A full map screen shows the area explored and markers.",
+   "input": "map button",
+   "numbers": {},
+   "feedback": "map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "map-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-auto",
+   "group": "save",
+   "what": "The game saves by itself at set moments.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "save-point-object",
+   "group": "save",
+   "what": "The player saves only at set spots in the world.",
+   "input": "use save spot",
+   "numbers": {},
+   "feedback": "save menu",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen with start, continue and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "The game stops and a menu opens with resume, options and quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options screen for sound, controls and display.",
+   "input": "",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Achievements are awarded for set feats.",
+   "input": "",
+   "numbers": {},
+   "feedback": "achievement pop-up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-crowds",
+   "group": "world",
+   "what": "Townsfolk walk around living their routine.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "npc-crowds",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound set the mood.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "battle-music",
+   "group": "audio-feedback",
+   "what": "Fights have their own music, with special tracks for masters.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-battle-bars",
+   "group": "ui-hud",
+   "what": "In battle each creature shows health and stamina bars, level and conditions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bars by creatures",
+   "needs": [
+    "turn-based-doubles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "effectiveness-message",
+   "group": "ui-hud",
+   "what": "After a hit, text says if it was effective or not.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text box",
+   "needs": [
+    "type-chart"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "repel-decoy-item",
+   "group": "inventory",
+   "what": "An item makes running from a wild fight always succeed.",
+   "input": "use item",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "run-from-wild"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cutscenes",
+   "group": "meta",
+   "what": "Short scenes play between parts to show events.",
+   "input": "",
+   "numbers": {},
+   "feedback": "movie",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "camera-angled-follow",
+  "walking",
+  "sprint",
+  "battle-scene-separate",
+  "turn-based-doubles",
+  "battle-action-menu",
+  "techniques-four-slot",
+  "damage-physical-special",
+  "type-chart",
+  "same-type-bonus",
+  "priority-tiers",
+  "turn-order-speed",
+  "stamina-cost-technique",
+  "overexertion-self-damage",
+  "stamina-regen-per-turn",
+  "rest-action",
+  "stamina-refill-after-battle",
+  "technique-hold-cooldown",
+  "synergy-partner-type",
+  "targeting-kinds",
+  "stat-stages",
+  "status-two-slot",
+  "status-poison",
+  "status-burning",
+  "status-sleep",
+  "status-cold-freeze",
+  "status-exhausted",
+  "status-trapped",
+  "status-evading",
+  "status-regenerated",
+  "status-invigorated",
+  "status-isolated-seized",
+  "status-doomed",
+  "type-status-immunity",
+  "traits-passive",
+  "held-gear",
+  "swap-creature",
+  "battle-items",
+  "run-from-wild",
+  "taming-card-throw",
+  "creature-collect-log",
+  "squad-six",
+  "creature-storage-box",
+  "stats-seven",
+  "hidden-single-values",
+  "training-values",
+  "xp-levels",
+  "xp-split-participants",
+  "evolution-triggers",
+  "tamer-level",
+  "heal-station-town",
+  "loss-return-town",
+  "economy",
+  "shops",
+  "rare-colour-variant",
+  "wild-encounter-zone",
+  "wild-ai-no-self-ko",
+  "battle-ai-chooser",
+  "tamer-challenge-on-sight",
+  "island-chain-world",
+  "dialogue",
+  "quests",
+  "quest-log",
+  "map-screen",
+  "save-auto",
+  "save-point-object",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "achievements",
+  "npc-crowds",
+  "music-ambience",
+  "battle-music",
+  "hud-battle-bars",
+  "effectiveness-message",
+  "cutscenes"
+ ],
+ "not_sure": [
+  "Exact type chart grid beyond water beats fire.",
+  "How wild encounters trigger (step roll in grass is memory).",
+  "Route tamer squad sizes, save points, fast travel rules and story length.",
+  "Whether wild creatures can flee."
+ ]
+}

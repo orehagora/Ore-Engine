@@ -1,0 +1,2757 @@
+{
+ "key": "hollow_knight",
+ "world": "side view",
+ "camera": [
+  "side"
+ ],
+ "unit": "region",
+ "atoms": [
+  {
+   "id": "cam-side-scroll",
+   "group": "camera",
+   "what": "The camera looks at the play plane from the side and scrolls to keep the avatar in view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "side-scroller",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-room-bounds",
+   "group": "camera",
+   "what": "Each room has its own camera box; the follow camera stops at the room's edges.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-side-scroll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cam-look-up-down",
+   "group": "camera",
+   "what": "Holding up or down while standing still pans the view up or down a little.",
+   "input": "hold up or down",
+   "numbers": {},
+   "feedback": "view pans",
+   "needs": [
+    "cam-side-scroll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cam-shake-on-impact",
+   "group": "camera",
+   "what": "Hits, explosions and heavy landings shake the view for a moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "screen shake",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-shake",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "room-edge-transition",
+   "group": "world",
+   "what": "Rooms join at their edges; walking off one edge fades into the next room.",
+   "input": "walk to edge",
+   "numbers": {},
+   "feedback": "fade",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "room-graph",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "interconnected-map",
+   "group": "world",
+   "what": "The whole world is one web of rooms with branches, loops, one-way drops and shortcuts.",
+   "input": "",
+   "numbers": {
+    "regions": "about 12"
+   },
+   "feedback": "",
+   "needs": [
+    "room-edge-transition"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "interconnected-map",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shortcut-one-side",
+   "group": "level-pieces",
+   "what": "A door, lever or breakable wall opens only from its far side, making a shortcut.",
+   "input": "hit or use from far side",
+   "numbers": {},
+   "feedback": "gate opens",
+   "needs": [
+    "interconnected-map"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "one-way-drop",
+   "group": "level-pieces",
+   "what": "A drop that cannot be climbed back until a movement ability is gained.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "interconnected-map"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "area-name-on-entry",
+   "group": "ui-hud",
+   "what": "Entering a new region shows its name in large text.",
+   "input": "",
+   "numbers": {},
+   "feedback": "title text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "area-names",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "run",
+   "group": "movement",
+   "what": "The avatar's normal ground speed is a run; no separate button is needed.",
+   "input": "stick or keys",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "run animation",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "health-points",
+   "group": "health",
+   "what": "The avatar has a pool of health; damage lowers it and at zero the avatar dies.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "health bar or icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "A button launches the avatar upward from the ground; gravity brings it back.",
+   "input": "jump button",
+   "numbers": {
+    "height": "unknown"
+   },
+   "feedback": "jump animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "jump-variable-height",
+   "group": "movement",
+   "what": "Holding jump longer gives a higher jump; releasing early cuts the rise.",
+   "input": "hold or tap jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "variable-jump",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "air-control",
+   "group": "movement",
+   "what": "The avatar can be steered left and right while airborne.",
+   "input": "stick in air",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "fall-gravity",
+   "group": "movement",
+   "what": "Without ground below, the avatar accelerates downward to a top fall speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fall pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "fall-speed-cap",
+   "group": "movement",
+   "what": "Falling speed is capped so long drops stay readable.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "fall-gravity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dash",
+   "group": "movement",
+   "what": "A button gives a short fast horizontal burst on the ground or once in the air, then a short cooldown.",
+   "input": "dash button",
+   "numbers": {
+    "distance": "unknown",
+    "cooldown": "unknown"
+   },
+   "feedback": "streak effect, whoosh",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "dash",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dash-air-once",
+   "group": "movement",
+   "what": "Only one dash may be made per jump until the avatar lands, clings or is hit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "dash"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "wall-cling-slide",
+   "group": "movement",
+   "what": "Touching a wall in the air the avatar clings and slides slowly down.",
+   "input": "hold toward wall",
+   "numbers": {
+    "slide_speed": "unknown"
+   },
+   "feedback": "cling pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "wall-jump",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wall-jump",
+   "group": "movement",
+   "what": "From a wall cling a jump leaps up and away from the wall.",
+   "input": "jump while clinging",
+   "numbers": {},
+   "feedback": "leap animation",
+   "needs": [
+    "wall-cling-slide"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "wall-jump",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump-double",
+   "group": "movement",
+   "what": "A second jump can be made once while in the air.",
+   "input": "jump in air",
+   "numbers": {},
+   "feedback": "puff or flip animation",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "double-jump",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "super-dash-charge",
+   "group": "movement",
+   "what": "Holding a button on the ground or a wall charges, then launches the avatar in a straight line at very high speed until stopped.",
+   "input": "hold then release",
+   "numbers": {
+    "charge_time": "unknown",
+    "speed": "unknown"
+   },
+   "feedback": "charge glow, streak",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "hold-to-charge",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dash-through-enemies",
+   "group": "movement",
+   "what": "An upgraded dash passes through enemies and their attacks without harm, on a longer cooldown.",
+   "input": "dash",
+   "numbers": {
+    "cooldown": "unknown"
+   },
+   "feedback": "dark trail",
+   "needs": [
+    "dash"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "dodge-roll",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pogo-bounce",
+   "group": "combat-melee",
+   "what": "Striking down in the air onto an enemy, spike or object bounces the avatar upward, and can be chained.",
+   "input": "down attack in air",
+   "numbers": {},
+   "feedback": "bounce",
+   "needs": [
+    "slash-directional"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stomp-enemies",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bounce-mushroom",
+   "group": "level-pieces",
+   "what": "Hitting down on a springy mushroom launches the avatar higher than a normal bounce.",
+   "input": "down attack on it",
+   "numbers": {},
+   "feedback": "big bounce",
+   "needs": [
+    "pogo-bounce"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "bounce-pads",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "acid-swim-unlock",
+   "group": "movement",
+   "what": "An ability lets the avatar swim through acid pools that otherwise hurt.",
+   "input": "move in acid",
+   "numbers": {},
+   "feedback": "swim animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "swimming",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dark-room-lantern",
+   "group": "world",
+   "what": "Some rooms are nearly black until a lantern item lights a small circle around the avatar.",
+   "input": "carry lantern",
+   "numbers": {},
+   "feedback": "light circle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "darkness-hazard",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "slash-directional",
+   "group": "combat-melee",
+   "what": "A short blade swing hits forward, up or (in the air) down, with a small reach.",
+   "input": "attack + direction",
+   "numbers": {
+    "damage": "5 to 21 by level",
+    "rate": "unknown"
+   },
+   "feedback": "arc effect, hit sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "slash-recoil",
+   "group": "combat-melee",
+   "what": "Hitting something pushes the avatar back a little from it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "slash-directional"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "knockback",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-stop-on-strike",
+   "group": "audio-feedback",
+   "what": "A landed hit freezes the action for a split moment with a flash.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "freeze frame",
+   "needs": [
+    "slash-directional"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "hit-feedback",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "blade-upgrade-tiers",
+   "group": "progression",
+   "what": "A smith raises the blade's damage through five tiers for currency and rare ore.",
+   "input": "pay smith",
+   "numbers": {
+    "tiers": "5",
+    "damage": "5/9/13/17/21"
+   },
+   "feedback": "",
+   "needs": [
+    "slash-directional",
+    "currency-pickup"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "tool-tiers",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "charge-attack-arts",
+   "group": "combat-melee",
+   "what": "Holding attack charges a special attack: a spin, a dash slash or a heavy slash, learned from teachers.",
+   "input": "hold attack then release or dash",
+   "numbers": {
+    "arts": "3",
+    "multiplier": "1 to 2.5 x"
+   },
+   "feedback": "charge flash",
+   "needs": [
+    "slash-directional"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "hold-to-charge",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "spirit-meter-from-hits",
+   "group": "abilities",
+   "what": "Each blade hit on an enemy fills a spirit meter by a fixed amount.",
+   "input": "",
+   "numbers": {
+    "per_hit": "11",
+    "max": "99"
+   },
+   "feedback": "meter fills",
+   "needs": [
+    "slash-directional"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spirit-meter-extra-vessels",
+   "group": "progression",
+   "what": "Extra small vessels fill after the main meter; three vessel pieces make one vessel.",
+   "input": "",
+   "numbers": {
+    "vessels": "3",
+    "pieces_each": "3",
+    "per_hit": "6"
+   },
+   "feedback": "small vessels",
+   "needs": [
+    "spirit-meter-from-hits"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "focus-heal-hold",
+   "group": "health",
+   "what": "Standing still and holding a button spends spirit to restore one health unit; being hit cancels it.",
+   "input": "hold focus",
+   "numbers": {
+    "cost": "33",
+    "time": "about 1.5 s"
+   },
+   "feedback": "glow gathers",
+   "needs": [
+    "spirit-meter-from-hits"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "health-regen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-projectile",
+   "group": "abilities",
+   "what": "A spell throws a spirit bolt forward that pierces enemies.",
+   "input": "spell button",
+   "numbers": {
+    "cost": "33"
+   },
+   "feedback": "bolt effect",
+   "needs": [
+    "spirit-meter-from-hits"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "projectiles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-dive-slam",
+   "group": "abilities",
+   "what": "A spell slams the avatar straight down, hurting enemies on landing and breaking some floors.",
+   "input": "down + spell",
+   "numbers": {
+    "cost": "33"
+   },
+   "feedback": "shockwave",
+   "needs": [
+    "spirit-meter-from-hits"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "ground-pound",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-up-blast",
+   "group": "abilities",
+   "what": "A spell blasts a column of damage above the avatar.",
+   "input": "up + spell",
+   "numbers": {
+    "cost": "33"
+   },
+   "feedback": "blast column",
+   "needs": [
+    "spirit-meter-from-hits"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-upgrade-grade",
+   "group": "progression",
+   "what": "Each spell has a stronger second grade found later.",
+   "input": "",
+   "numbers": {
+    "grades": "2"
+   },
+   "feedback": "",
+   "needs": [
+    "spell-projectile"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dream-blade-read",
+   "group": "abilities",
+   "what": "A second blade reads thoughts of creatures and gives spirit instead of damage; it also opens dream fights.",
+   "input": "hold dream button",
+   "numbers": {
+    "per_hit": "33"
+   },
+   "feedback": "text over the target",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "dream-gate-warp",
+   "group": "abilities",
+   "what": "A marker can be set on the ground and later warped back to with the dream blade.",
+   "input": "set then warp",
+   "numbers": {
+    "cost": "essence"
+   },
+   "feedback": "",
+   "needs": [
+    "dream-blade-read"
+   ],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "no",
+   "existing_id": "teleport",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "health-masks",
+   "group": "health",
+   "what": "Health is a row of mask icons; a hit removes one, sometimes two.",
+   "input": "",
+   "numbers": {
+    "start": "5",
+    "max": "9"
+   },
+   "feedback": "mask icons",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mask-shard-pieces",
+   "group": "progression",
+   "what": "Four shards found or bought make one extra health mask.",
+   "input": "find",
+   "numbers": {
+    "shards": "16"
+   },
+   "feedback": "shard fill icon",
+   "needs": [
+    "health-masks"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "damage-on-contact",
+   "group": "damage",
+   "what": "Touching an enemy or hazard costs health.",
+   "input": "",
+   "numbers": {
+    "amount": "unknown"
+   },
+   "feedback": "flash and knockback",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "invulnerable-after-hit",
+   "group": "damage",
+   "what": "After taking a hit the avatar cannot be hurt again for a short time and blinks.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "blinking avatar",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "hit-feedback",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "knockback-on-hit",
+   "group": "damage",
+   "what": "A hit pushes the target away from the source.",
+   "input": "",
+   "numbers": {},
+   "feedback": "the body is pushed back",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "knockback",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-stop-when-hurt",
+   "group": "audio-feedback",
+   "what": "When the avatar is hurt the action freezes for a beat and the screen cracks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "freeze and screen flash",
+   "needs": [
+    "health-masks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "hit-feedback",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "temp-blue-masks",
+   "group": "health",
+   "what": "Some items or charms add extra temporary masks that are lost first and do not heal back.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blue masks",
+   "needs": [
+    "health-masks"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "armour",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "trinket-equip-notches",
+   "group": "inventory",
+   "what": "Collected trinkets are worn at rest points; each costs slot points from a limited budget.",
+   "input": "equip at rest point",
+   "numbers": {
+    "trinkets": "45",
+    "slots": "3 to 11",
+    "cost": "1 to 6"
+   },
+   "feedback": "trinket screen",
+   "needs": [
+    "rest-bench"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "equipment",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trinket-overcharm",
+   "group": "inventory",
+   "what": "Wearing more than the budget allows is possible once, but then the avatar takes double damage.",
+   "input": "equip past budget",
+   "numbers": {
+    "factor": "2"
+   },
+   "feedback": "overcharmed glow",
+   "needs": [
+    "trinket-equip-notches"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trinket-effect-kinds",
+   "group": "inventory",
+   "what": "Trinkets change numbers or add effects: more reach, faster heal, more spirit, extra masks, spell power, companions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "trinket-equip-notches"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trinket-notch-buy-find",
+   "group": "progression",
+   "what": "More budget slots are found or bought.",
+   "input": "buy or find",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "trinket-equip-notches"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "parry-clash",
+   "group": "combat-melee",
+   "what": "Blade hits that meet an enemy blade clash and cancel with a spark; a trinket turns a timed strike into a counter.",
+   "input": "attack into an attack",
+   "numbers": {},
+   "feedback": "spark, ring",
+   "needs": [
+    "slash-directional"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "parry",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "death-shade-drop",
+   "group": "health",
+   "what": "On death the currency and part of the spirit meter are left behind with a shade at the death place.",
+   "input": "",
+   "numbers": {
+    "spirit_max": "66 until recovered"
+   },
+   "feedback": "shade figure",
+   "needs": [
+    "currency-pickup"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shade-fight-recover",
+   "group": "enemies",
+   "what": "The shade attacks when approached; beating it returns the currency and spirit capacity.",
+   "input": "fight it",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "death-shade-drop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shade-replace-on-death",
+   "group": "health",
+   "what": "Dying again before reaching the shade loses the old one and its currency for good.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "death-shade-drop"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-respawn-checkpoint",
+   "group": "save",
+   "what": "When the avatar dies it reappears at the last checkpoint reached.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fade or death screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spike-hazard",
+   "group": "hazards",
+   "what": "Spikes or similar hurt or kill on touch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "damage-on-contact"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hazards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hazard-reset-safe-ground",
+   "group": "hazards",
+   "what": "Touching spikes or acid costs a mask and puts the avatar back on the last safe ground.",
+   "input": "",
+   "numbers": {
+    "cost": "1 mask"
+   },
+   "feedback": "fade",
+   "needs": [
+    "spike-hazard"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "fall-respawn",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "saw-trap-moving",
+   "group": "hazards",
+   "what": "Spinning blades move on rails or spin in place and hurt on touch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "spike-hazard"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "hazards",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "falling-crumble-floor",
+   "group": "level-pieces",
+   "what": "Some floors collapse after the avatar stands on them or when hit.",
+   "input": "stand or hit",
+   "numbers": {},
+   "feedback": "crumble",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "falling-platforms",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "breakable-wall-secret",
+   "group": "level-pieces",
+   "what": "Some walls and floors break after several hits, hiding secrets and shortcuts.",
+   "input": "hit repeatedly",
+   "numbers": {
+    "hits": "unknown"
+   },
+   "feedback": "cracks",
+   "needs": [
+    "slash-directional"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "breakable-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lever-gate",
+   "group": "level-pieces",
+   "what": "Striking a lever opens a linked gate.",
+   "input": "hit lever",
+   "numbers": {},
+   "feedback": "gate rises",
+   "needs": [
+    "slash-directional"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "switches",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "elevator-platform",
+   "group": "level-pieces",
+   "what": "Lifts carry the avatar between floors when a lever is hit.",
+   "input": "stand and hit lever",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "moving-platforms",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tram-ride",
+   "group": "vehicles",
+   "what": "A tram on rails carries the avatar along a line between stops once a pass is owned.",
+   "input": "call and ride",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "currency-pickup",
+   "group": "pickups",
+   "what": "Coins or money items lie about or drop and add to a currency count when touched.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "count rises, chime",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pickups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-rock-deposit",
+   "group": "pickups",
+   "what": "Rock deposits release currency when hit several times.",
+   "input": "hit",
+   "numbers": {},
+   "feedback": "coins burst",
+   "needs": [
+    "currency-pickup"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-counter",
+   "group": "ui-hud",
+   "what": "A number on screen shows how much currency the player has.",
+   "input": "",
+   "numbers": {},
+   "feedback": "counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "essence-collect",
+   "group": "economy",
+   "what": "A second resource is collected from glowing trees and dream fights; it opens dream upgrades and an ending.",
+   "input": "",
+   "numbers": {},
+   "feedback": "essence count",
+   "needs": [
+    "dream-blade-read"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "relic-sell-items",
+   "group": "economy",
+   "what": "Relic items found in the world are sold to one trader for currency.",
+   "input": "sell",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "currency-pickup"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "rare-ore-pickup",
+   "group": "pickups",
+   "what": "Rare ore pieces are needed for higher blade tiers.",
+   "input": "find",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "blade-upgrade-tiers"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "captive-rescue-reward",
+   "group": "quests",
+   "what": "Small trapped creatures are freed from jars; freeing many gives rewards from their parent.",
+   "input": "break jar",
+   "numbers": {
+    "total": "46"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "collectibles",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "At a shop the player spends currency on items or upgrades from a list.",
+   "input": "choose item",
+   "numbers": {},
+   "feedback": "shop list, price, sound",
+   "needs": [
+    "currency-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rest-bench",
+   "group": "save",
+   "what": "Sitting on a rest point refills health and spirit, sets the respawn point and saves.",
+   "input": "sit",
+   "numbers": {},
+   "feedback": "sit pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rest-resets-enemies",
+   "group": "save",
+   "what": "Resting brings back defeated common enemies.",
+   "input": "sit",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "rest-bench"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "map-buy-region",
+   "group": "progression",
+   "what": "A map seller in each region sells its blank map.",
+   "input": "buy",
+   "numbers": {},
+   "feedback": "map pages",
+   "needs": [
+    "currency-pickup"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-fill-on-rest",
+   "group": "ui-menus",
+   "what": "Rooms walked since the last rest are drawn onto the map when the avatar sits at a rest point.",
+   "input": "rest",
+   "numbers": {},
+   "feedback": "map updates",
+   "needs": [
+    "map-buy-region",
+    "rest-bench"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "map-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-pins-markers",
+   "group": "ui-menus",
+   "what": "Bought pins mark benches, shops and transports; the player can place own marker icons.",
+   "input": "buy pins, place markers",
+   "numbers": {},
+   "feedback": "map icons",
+   "needs": [
+    "map-fill-on-rest"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "map-show-position",
+   "group": "ui-menus",
+   "what": "A compass item shows the avatar's current position on the map.",
+   "input": "wear item",
+   "numbers": {},
+   "feedback": "position marker",
+   "needs": [
+    "map-fill-on-rest"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "map-quick-view",
+   "group": "ui-hud",
+   "what": "Holding a button shows the current region's map while still standing in the world.",
+   "input": "hold map",
+   "numbers": {},
+   "feedback": "overlay map",
+   "needs": [
+    "map-fill-on-rest"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "fast-travel-stations",
+   "group": "movement",
+   "what": "A network of stations carries the avatar between any opened stations.",
+   "input": "call at a station",
+   "numbers": {
+    "stations": "11",
+    "toll": "50 to 300"
+   },
+   "feedback": "travel list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "fast-travel",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "key-item-gate",
+   "group": "level-pieces",
+   "what": "Some doors open only with a simple key or a special quest item.",
+   "input": "use at door",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "keys-and-doors",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-gate-movement",
+   "group": "progression",
+   "what": "Paths are closed by gaps, walls and drops that need a specific movement ability to pass.",
+   "input": "",
+   "numbers": {
+    "gates": "about 5 kinds"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "goal-gates",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-from-boss",
+   "group": "progression",
+   "what": "Beating a key boss or reaching a shrine grants a new movement or spell ability.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ability get screen",
+   "needs": [
+    "ability-gate-movement"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-shopkeeper",
+   "group": "allies",
+   "what": "A friendly character stands at a fixed spot, talks when near and sells items.",
+   "input": "interact",
+   "numbers": {},
+   "feedback": "text box",
+   "needs": [
+    "dialogue-box"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-wanderer-meets",
+   "group": "allies",
+   "what": "Some friendly travellers move to new places through the game and are met again.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "dialogue-box"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dialogue-box",
+   "group": "dialogue",
+   "what": "A character's lines appear in a text box, advanced by a button.",
+   "input": "advance button",
+   "numbers": {},
+   "feedback": "text box, voice or beeps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "dialogue",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-crawler-edge-turn",
+   "group": "enemies",
+   "what": "A slow ground crawler walks back and forth and turns at edges and walls; touch hurts.",
+   "input": "",
+   "numbers": {
+    "health": "light"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-contact-damage"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "patrol-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-surface-crawler",
+   "group": "enemies",
+   "what": "A crawler walks along floors, walls and ceilings, ignoring gravity.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-contact-damage"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-fly-chase-drift",
+   "group": "enemies",
+   "what": "A flier drifts idly, then glides at the avatar when it comes within range and backs off after contact.",
+   "input": "",
+   "numbers": {
+    "range": "8 to 10 m"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-contact-damage"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-float-burst",
+   "group": "enemies",
+   "what": "A floating bag drifts toward the avatar and bursts into a harmful cloud or small enemies when hit or killed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-charge-dash",
+   "group": "enemies",
+   "what": "An enemy lowers its head in a short tell, then charges in a straight line; hitting a wall stuns it.",
+   "input": "",
+   "numbers": {
+    "windup": "0.3 to 0.5 s"
+   },
+   "feedback": "head-down tell",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-hop-leap",
+   "group": "enemies",
+   "what": "An enemy crouches as a tell and leaps in an arc toward the avatar, then waits; big ones hop several times.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crouch tell",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-shield-front",
+   "group": "enemies",
+   "what": "An enemy's shield blocks hits from the front; it must be hit from behind or after its attack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clang on block",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "blocking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-lance-thrust",
+   "group": "enemies",
+   "what": "A sentry thrusts or throws a lance in a straight line at long reach, then reloads.",
+   "input": "",
+   "numbers": {
+    "reach": "about 6 m",
+    "reload": "about 2 s"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ranged-shot",
+   "group": "enemies",
+   "what": "An enemy fires projectiles at the player from range.",
+   "input": "",
+   "numbers": {},
+   "feedback": "projectile and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ranged-arc-glob",
+   "group": "enemies",
+   "what": "An enemy spits slow arcing globs that leave a harmful pool where they land.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-ranged-shot"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-swarm-dive",
+   "group": "enemies",
+   "what": "Small fliers come in groups and dive at the avatar one after another.",
+   "input": "",
+   "numbers": {
+    "group": "3 to 6"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-fly-chase-drift"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-bomb-drop",
+   "group": "enemies",
+   "what": "A flier above the avatar drops or lobs an explosive that bursts after a short time.",
+   "input": "",
+   "numbers": {
+    "fuse": "1 to 2 s"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ambush-hidden",
+   "group": "enemies",
+   "what": "An enemy hidden in the floor, ceiling or a fake object springs out when the avatar comes close.",
+   "input": "",
+   "numbers": {
+    "range": "about 3 m"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-burrow-surface",
+   "group": "enemies",
+   "what": "An enemy tunnels underground and pops up under the avatar after a ground shake tell.",
+   "input": "",
+   "numbers": {
+    "tell": "0.5 s"
+   },
+   "feedback": "ground shake",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-teleport-caster",
+   "group": "enemies",
+   "what": "A floating caster vanishes and reappears a few metres away every few seconds, then fires a bolt.",
+   "input": "",
+   "numbers": {
+    "hop": "3 to 8 m",
+    "interval": "2 to 3 s"
+   },
+   "feedback": "fade out and in",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-roll-bounce",
+   "group": "enemies",
+   "what": "A rolling enemy rolls along surfaces and bounces off walls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-contact-damage"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-heavy-slam",
+   "group": "enemies",
+   "what": "A big slow enemy winds up a long sweep or stomp that deals more damage.",
+   "input": "",
+   "numbers": {
+    "damage": "1 to 2 masks"
+   },
+   "feedback": "long windup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-spore-cloud",
+   "group": "enemies",
+   "what": "A plant or fungus enemy releases a cloud that hurts while inside it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cloud",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-mimic-wake",
+   "group": "enemies",
+   "what": "An enemy disguised as a harmless object or fallen body wakes when hit or approached.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-beam-charge",
+   "group": "enemies",
+   "what": "A turret or walker charges for a moment then fires a straight beam.",
+   "input": "",
+   "numbers": {
+    "tell": "about 1 s"
+   },
+   "feedback": "glow tell, beam",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-wall-leap-combo",
+   "group": "enemies",
+   "what": "A fighter leaps off walls and attacks in fast two-hit combos or throws curved blades.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-run-on-sight",
+   "group": "enemies",
+   "what": "A shambling enemy turns and runs at the avatar once it sees it, then slashes or headbutts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-chase-on-sight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-chase-on-sight",
+   "group": "enemies",
+   "what": "An enemy that sees the player moves toward them.",
+   "input": "",
+   "numbers": {
+    "sight_range": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-death-burst-infection",
+   "group": "enemies",
+   "what": "Some enemies burst into harmful spores or blobs when they die.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-water-home",
+   "group": "enemies",
+   "what": "Swimming enemies home in at short range and split into small ones on death.",
+   "input": "",
+   "numbers": {
+    "range": "2 to 3 m"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-rise-from-floor",
+   "group": "enemies",
+   "what": "Shadow enemies rise from the floor and thrust tentacles; normal hits do less.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-contact-damage",
+   "group": "enemies",
+   "what": "An enemy hurts the player just by touching them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "damage-on-contact"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-respawn-on-reenter",
+   "group": "enemies",
+   "what": "Killed enemies come back when the area is left and entered again.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-death-effect",
+   "group": "enemies",
+   "what": "A killed enemy plays a death effect and disappears.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst or fall animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loot-drop-from-enemy",
+   "group": "pickups",
+   "what": "A killed enemy may drop an item or currency.",
+   "input": "",
+   "numbers": {
+    "chance": "unknown"
+   },
+   "feedback": "item pops out",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "loot-drops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-health-light-medium-heavy",
+   "group": "enemies",
+   "what": "Enemies come in health classes taking about 1-2, 3-6 or 7-15 hits at the start blade.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-arena-lock",
+   "group": "bosses",
+   "what": "Entering a boss room closes the way out until the boss is beaten.",
+   "input": "",
+   "numbers": {},
+   "feedback": "doors close",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-title-card",
+   "group": "ui-hud",
+   "what": "When a boss fight starts the boss's name appears on screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "title text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "boss-phases",
+   "group": "bosses",
+   "what": "When the boss's health falls past set points it changes to new attacks or speeds up.",
+   "input": "",
+   "numbers": {
+    "phases": "unknown"
+   },
+   "feedback": "change effect",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "boss-phases",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-armour-break-weakspot",
+   "group": "bosses",
+   "what": "A boss's armour must be hit until it breaks, exposing a soft body that staggers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "armour cracks",
+   "needs": [
+    "boss-phases"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-charge-wall-stun",
+   "group": "bosses",
+   "what": "A boss charges across the room and is stunned after crashing into a wall.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-charge-dash"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-leap-shockwave",
+   "group": "bosses",
+   "what": "A boss leaps to the avatar's position and sends out shockwaves on landing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ground wave",
+   "needs": [
+    "enemy-hop-leap"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-spawn-adds",
+   "group": "bosses",
+   "what": "A boss stays out of reach and releases waves of small enemies.",
+   "input": "",
+   "numbers": {
+    "adds": "3 to 5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-duelist-dash-thread",
+   "group": "bosses",
+   "what": "A fast fencer boss dashes across, throws a needle on a thread and spins; faster each phase.",
+   "input": "",
+   "numbers": {
+    "phases": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-phases"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-multi-linked",
+   "group": "bosses",
+   "what": "Several linked bosses fight together, one then two at once.",
+   "input": "",
+   "numbers": {
+    "count": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-teleport-volley",
+   "group": "bosses",
+   "what": "A boss teleports around and fires spreads of bolts and ground slams.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-teleport-caster"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-beam-sweep",
+   "group": "bosses",
+   "what": "A boss fires charged beams across the room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-beam-charge"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-burrow-pop",
+   "group": "bosses",
+   "what": "A boss tunnels, pops up under the avatar and leaves harmful clouds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-burrow-surface"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-ceiling-drop",
+   "group": "bosses",
+   "what": "A boss hangs from the ceiling and drops onto the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-float-orb-electric",
+   "group": "bosses",
+   "what": "A huge floating boss releases electric orbs and lowers slowly.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-bounce-split",
+   "group": "bosses",
+   "what": "A bouncing boss splits into smaller ones when cut.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "boss-jar-spawn-throw",
+   "group": "bosses",
+   "what": "A boss throws jars that release small enemies, then runs away.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-spawn-adds"
+   ],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-final-multiphase",
+   "group": "bosses",
+   "what": "The final boss chains combos, slams with falling rocks and air stabs over three stages.",
+   "input": "",
+   "numbers": {
+    "stages": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-phases"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-dream-variant",
+   "group": "bosses",
+   "what": "A harder dream form of a beaten boss is fought through a dream-blade hit, faster and with more health.",
+   "input": "dream blade hit",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "dream-blade-read"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-ghost-duelists",
+   "group": "bosses",
+   "what": "Optional ghost fighters each use one single trick and give essence when beaten.",
+   "input": "dream blade hit",
+   "numbers": {
+    "count": "7"
+   },
+   "feedback": "",
+   "needs": [
+    "dream-blade-read"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-joke-weak",
+   "group": "bosses",
+   "what": "A comic boss flails about with very low health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "arena-wave-trials",
+   "group": "match-rules",
+   "what": "An optional arena runs waves of enemies on changing platforms and hazards for a prize.",
+   "input": "pay entry",
+   "numbers": {
+    "trials": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "enemy-waves",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ending-multiple",
+   "group": "progression",
+   "what": "Several endings depend on items found and the final fight chosen.",
+   "input": "",
+   "numbers": {
+    "endings": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "steel-mode-permadeath",
+   "group": "match-rules",
+   "what": "An unlocked mode deletes the save on death.",
+   "input": "pick at new game",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "death-respawn-checkpoint"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "permadeath",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "completion-percent",
+   "group": "scoring",
+   "what": "The save shows a completion percent from abilities, items and bosses.",
+   "input": "",
+   "numbers": {},
+   "feedback": "percent on save",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "inventory-list",
+   "group": "inventory",
+   "what": "Carried items are kept in a list or grid the player can open.",
+   "input": "inventory button",
+   "numbers": {
+    "slots": "unknown"
+   },
+   "feedback": "inventory screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-slots",
+   "group": "save",
+   "what": "Progress is saved into one of several slots, loaded from the title screen.",
+   "input": "menu",
+   "numbers": {
+    "slots": "unknown"
+   },
+   "feedback": "save list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-slots",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar-hud",
+   "group": "ui-hud",
+   "what": "Masks and the spirit vessel show at the top left with the currency count.",
+   "input": "",
+   "numbers": {},
+   "feedback": "masks, vessel",
+   "needs": [
+    "health-masks"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spirit-vessel-hud",
+   "group": "ui-hud",
+   "what": "A round vessel fills with white as the spirit meter rises.",
+   "input": "",
+   "numbers": {},
+   "feedback": "vessel",
+   "needs": [
+    "spirit-meter-from-hits"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "boss-music",
+   "group": "audio-feedback",
+   "what": "Boss fights play their own music.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "footstep-sounds",
+   "group": "audio-feedback",
+   "what": "Steps make sounds that match the ground surface.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "footsteps",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "npc-gibberish-voice",
+   "group": "audio-feedback",
+   "what": "Characters speak in short made-up sounds as their text appears.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice sounds",
+   "needs": [
+    "dialogue-box"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "world",
+   "what": "A non-interactive scene plays between play parts; it can usually be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "full scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "memory",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-side-scroll",
+  "cam-room-bounds",
+  "cam-look-up-down",
+  "cam-shake-on-impact",
+  "room-edge-transition",
+  "interconnected-map",
+  "shortcut-one-side",
+  "one-way-drop",
+  "area-name-on-entry",
+  "walk",
+  "run",
+  "health-points",
+  "jump",
+  "jump-variable-height",
+  "air-control",
+  "fall-gravity",
+  "fall-speed-cap",
+  "pogo-bounce",
+  "slash-directional",
+  "slash-recoil",
+  "hit-stop-on-strike",
+  "spirit-meter-from-hits",
+  "focus-heal-hold",
+  "health-masks",
+  "damage-on-contact",
+  "invulnerable-after-hit",
+  "knockback-on-hit",
+  "hit-stop-when-hurt",
+  "death-shade-drop",
+  "shade-fight-recover",
+  "shade-replace-on-death",
+  "death-respawn-checkpoint",
+  "spike-hazard",
+  "hazard-reset-safe-ground",
+  "breakable-wall-secret",
+  "lever-gate",
+  "currency-pickup",
+  "currency-rock-deposit",
+  "currency-counter",
+  "shop-buy-with-currency",
+  "rest-bench",
+  "rest-resets-enemies",
+  "map-buy-region",
+  "map-fill-on-rest",
+  "map-show-position",
+  "map-quick-view",
+  "ability-gate-movement",
+  "npc-shopkeeper",
+  "dialogue-box",
+  "enemy-crawler-edge-turn",
+  "enemy-surface-crawler",
+  "enemy-fly-chase-drift",
+  "enemy-charge-dash",
+  "enemy-hop-leap",
+  "enemy-ranged-shot",
+  "enemy-run-on-sight",
+  "enemy-chase-on-sight",
+  "enemy-contact-damage",
+  "enemy-respawn-on-reenter",
+  "enemy-death-effect",
+  "loot-drop-from-enemy",
+  "enemy-health-light-medium-heavy",
+  "boss-arena-lock",
+  "boss-title-card",
+  "boss-phases",
+  "boss-armour-break-weakspot",
+  "steel-mode-permadeath",
+  "completion-percent",
+  "inventory-list",
+  "autosave",
+  "save-slots",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "health-bar-hud",
+  "spirit-vessel-hud",
+  "achievements-list",
+  "music-per-area",
+  "boss-music",
+  "footstep-sounds",
+  "npc-gibberish-voice",
+  "cutscene-play"
+ ],
+ "not_sure": [
+  "Focus hold time (about 1.5 s) and the invulnerable time after a hit (about 1.3 s) are from memory.",
+  "Soul per hit with the strongest soul charm: the wiki gives both 19 and 22.",
+  "Enemy health values and which areas deal 2 masks per hit are from memory.",
+  "Nail upgrade prices past the second tier are from memory.",
+  "Whether spikes always send the player back to the last safe ground or only in some rooms is from memory."
+ ]
+}

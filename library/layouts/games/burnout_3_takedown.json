@@ -1,0 +1,263 @@
+{
+ "key": "burnout_3_takedown",
+ "title": "first event (173 listed)",
+ "archetype": "race_loop",
+ "grid": 2,
+ "speed": 25,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "track",
+   "label": "START / FINISH STRAIGHT",
+   "rect": [
+    0,
+    0,
+    300,
+    24
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "",
+   "rect": [
+    276,
+    24,
+    24,
+    112
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "track",
+   "label": "BACK STRAIGHT",
+   "rect": [
+    0,
+    136,
+    300,
+    24
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "track",
+   "label": "",
+   "rect": [
+    0,
+    24,
+    24,
+    112
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "INFIELD (no driving)",
+   "rect": [
+    24,
+    24,
+    252,
+    112
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "oneway": true,
+   "at": [
+    289,
+    24
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "oneway": true,
+   "at": [
+    289,
+    136
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "oneway": true,
+   "at": [
+    13,
+    136
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r1",
+   "kind": "opening",
+   "oneway": true,
+   "at": [
+    13,
+    24
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r5",
+   "kind": "door",
+   "flag": "pit",
+   "at": [
+    151,
+    24
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "switch",
+   "at": [
+    107,
+    19
+   ],
+   "floor": "f0",
+   "label": "PIT LANE",
+   "id": "pit"
+  },
+  {
+   "kind": "start",
+   "at": [
+    203,
+    7
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    241,
+    17
+   ],
+   "floor": "f0",
+   "label": "FINISH LINE"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    291,
+    103
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    127,
+    151
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    23,
+    107
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    281,
+    41
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    249,
+    155
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    15,
+    33
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    157,
+    5
+   ],
+   "floor": "f0",
+   "label": "BOOST"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    299,
+    89
+   ],
+   "floor": "f0",
+   "label": "BOOST"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    227,
+    139
+   ],
+   "floor": "f0",
+   "label": "BOOST"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    23,
+    59
+   ],
+   "floor": "f0",
+   "label": "BOOST"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r1"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "racing-laps",
+  "race-ai",
+  "boost"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

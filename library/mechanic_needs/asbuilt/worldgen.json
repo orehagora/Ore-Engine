@@ -1,0 +1,137 @@
+{
+ "file": "engine/game/worldgen.cpp",
+ "lines": 357,
+ "summary": "The walking sim's endless world (worldgen.gd port, a record's \"world\"): seeded square chunks streamed round the player, each a coloured ground sheet from height and biome noise with props scattered on a jittered grid, notable things to visit, optional goal gates and optional deep lakes. Not used by the block sandbox (Voxel only borrows its Chunk and INF).",
+ "atoms": [
+  {
+   "id": "endless-world",
+   "what": "With a record \"world\", chunks of world.chunk (16 m) are made in a (2r+1)^2 square round the player (world.radius 3 -> 49), nearest first, one a frame (on a below-normal thread in the game worker), and chunks beyond r + 1 are freed; 'changed' tells the path-finder and creature spawner.",
+   "record_keys": ["world", "world.chunk", "world.radius", "world.seed"],
+   "data_files": [],
+   "functions": ["WorldGen::setup", "WorldGen::update", "WorldGen::chunk_of", "WorldGen::free_all"],
+   "hooks": {"build": "game.cpp:174-177 Game::prepare -> gen.setup(Swim::world_spec(rec)); game.cpp:521 load_record moves it in; game.cpp:532 creatures per chunk", "step": "game.cpp:911 Game::physics -> gen.update (before the box return); game.cpp:1582 another update path", "save": "game.cpp:1662 load: gen.update(player, 9999)", "draw": "game.cpp:1560 draws gen.chunks"},
+   "modes": {"fixed_level": "no", "endless_world": "yes", "block_world": "untested", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "none directly (the bot walks on it)",
+   "checked_by": ["sim.cpp: endless world: 7 x 7 chunks around the player", "sim.cpp: old chunks are dropped behind the player (most held: ...)", "sim.cpp: same seed twice: the same forest, thing for thing"],
+   "hard_coded": ["drop margin r + 1", "budget 1 chunk a frame"]
+  },
+  {
+   "id": "ground-heightfield",
+   "what": "Ground height is hills noise * 2 + bumps * 0.15 + the biomes' weighted lift; the chunk's ground is one sheet on a 2 m grid with smooth normals, and its collision (surface) is the drawn triangles where the chunk exists, else the height function.",
+   "record_keys": ["world.biomes[].lift"],
+   "data_files": [],
+   "functions": ["WorldGen::raw_height", "WorldGen::height", "WorldGen::surface", "WorldGen::build"],
+   "hooks": {"step": "game.cpp:1140 ground for move_and_slide; game.cpp:649 start lifted onto it; game.cpp:149 road ground"},
+   "modes": {"fixed_level": "no", "endless_world": "yes", "block_world": "untested", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": ["sim.cpp: the steepest ground in 400 x 400 m is ... degrees, under the 18 degree cap", "cursor_checks.cpp: cursor: in the endless world the ground sheet is picked where the ray meets it"],
+   "hard_coded": ["CELL 2 m", "HILLS 2", "BUMPS 0.15", "noise sizes 110 / 10"]
+  },
+  {
+   "id": "biomes",
+   "what": "Biome weights at a point come from temperature and moisture noise against each biome's 'at' (gaussian, blend 0.14, normalised); they blend lift, prop density, ground colour and which biome a prop comes from; the heaviest biome's name is reported. Same formula as Voxel::weights (block world).",
+   "record_keys": ["world.biomes", "world.biomes[].at", "world.biome_scale", "world.biomes[].name"],
+   "data_files": [],
+   "functions": ["WorldGen::weights", "WorldGen::ground"],
+   "hooks": {"events": "game.cpp:871 _notice emits biome <name> after 2.5 s inside"},
+   "modes": {"fixed_level": "no", "endless_world": "yes", "block_world": "untested", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": ["sim.cpp: forest types blend along a 400 m line: largest change per 2 m ...", "sim.cpp: the game told the streamer what came into view and where it is", "map_checks.cpp: map: the endless world's picture comes from its ground ..., its biomes are regions"],
+   "hard_coded": ["BLEND 0.14", "default biome_scale 90"]
+  },
+  {
+   "id": "ground-colour-sheet",
+   "what": "Each ground vertex is coloured by the biome-weighted 'ground' colours, darker under thickets and lighter in clearings, trails in world.trail and water in world.water, with a grain noise of 0.92-1.08.",
+   "record_keys": ["world.biomes[].ground", "world.trail", "world.water"],
+   "data_files": [],
+   "functions": ["WorldGen::colour", "WorldGen::thicket"],
+   "hooks": {"build": "WorldGen::build"},
+   "modes": {"fixed_level": "no", "endless_world": "yes", "block_world": "untested", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": ["map_checks.cpp: map: the endless world's picture comes from its ground (... shades)"],
+   "hard_coded": ["default trail #b09a68, water #3a6ea8", "thicket shade 1.06 -> 0.88", "grain 0.92 + 0.16"]
+  },
+  {
+   "id": "trails",
+   "what": "Where |trail noise| < 0.035 the ground is a trail: drawn in the trail colour and kept free of props; thickets thin out towards trails.",
+   "record_keys": ["world.trail"],
+   "data_files": [],
+   "functions": ["WorldGen::ground", "WorldGen::thicket", "WorldGen::build"],
+   "hooks": {"build": "WorldGen::build"},
+   "modes": {"fixed_level": "no", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": ["0.035 width", "thicket ramp 0.035-0.08", "trail noise size 1/0.012"]
+  },
+  {
+   "id": "flat-lakes",
+   "what": "Ground below WATER (-1.7) is water: flat at -1.7 for collision and colour; with world.deep (set from \"swim\" by Swim::world_spec) the bed sinks by (WATER - h) * deep up to deep_max and a thin water slab is drawn over it; water props float on the surface.",
+   "record_keys": ["world.deep", "world.deep_max", "swim.deep", "swim.deep_max"],
+   "data_files": ["game/swim.json (defaults deep, deep_max)"],
+   "functions": ["WorldGen::height", "WorldGen::build"],
+   "hooks": {"build": "game.cpp:177 Swim::world_spec rewrites the spec"},
+   "modes": {"fixed_level": "no", "endless_world": "yes", "block_world": "untested", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "swim.cpp's walking-sim bot finds a deep lake",
+   "checked_by": ["swim_checks.cpp: swim: an old walking sim's lakes stay flat water at -1.7", "swim_checks.cpp: swim: the walking sim's auto-player finds a deep lake, swims and dives for both achievements"],
+   "hard_coded": ["WATER -1.7", "default deep_max 8", "slab 0.04 m"]
+  },
+  {
+   "id": "prop-scatter",
+   "what": "Props are rolled on a jittered 3.2 m grid with probability density * thicket * area / 16, chosen by weight from the blended biome's props (water props only on water), scaled by 'scale', kept off trails, roads (keep_clear), 6 m round the start and 5 m round a gate, spaced by their footprint (+0.6 m, notables first) and sunk to the lowest ground under them.",
+   "record_keys": ["world.biomes[].density", "world.biomes[].props", "world.biomes[].props[].glb", "world.biomes[].props[].w", "world.biomes[].props[].water", "world.biomes[].props[].scale", "world.biomes[].props[].c"],
+   "data_files": ["<prop>.json sidecar 'solid' (footprint)"],
+   "functions": ["WorldGen::build", "WorldGen::foot"],
+   "hooks": {"build": "WorldGen::build; game.cpp:176 roads set keep_clear"},
+   "modes": {"fixed_level": "no", "endless_world": "yes", "block_world": "untested", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Roads::on (via keep_clear)"],
+   "bot": "none",
+   "checked_by": ["sim.cpp: every thing's base sits on the ground under it, never floating", "sim.cpp: no two solid things overlap; each pair leaves a 1.2 m gap to walk through", "road_checks.cpp: roads: the endless world puts no props on the roads or pavements"],
+   "hard_coded": ["GRID 3.2 m, jitter 0.9", "6 m start clearing", "5 m gate clearing", "0.6 m spacing", "sink 0.04 m", "default density 0.3"]
+  },
+  {
+   "id": "things-worth-a-look",
+   "what": "Props with 'notable' become Notables (name, use, key); next_notable gives the nearest unvisited within a range, next_notable_ahead the best unvisited 10-70 m off within about 70 degrees of the heading, node_at the model standing there.",
+   "record_keys": ["world.biomes[].props[].notable", "world.biomes[].props[].use"],
+   "data_files": [],
+   "functions": ["WorldGen::next_notable", "WorldGen::next_notable_ahead", "WorldGen::node_at"],
+   "hooks": {"step": "game.cpp:856 Game::_notice (see, visit, use)", "bot": "game.cpp:823 Game::goal roams to next_notable_ahead", "save": "game.cpp:1598/1666 gen.seen saved and loaded; taken things hidden again at 1674"},
+   "modes": {"fixed_level": "no", "endless_world": "yes", "block_world": "untested", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "heads for the best notable ahead, else 45 m along its roam",
+   "checked_by": ["sim.cpp: auto-player wandered ... m over rolling ground to ... things worth a look", "sim.cpp: the game told the streamer what came into view and where it is"],
+   "hard_coded": ["ahead window 10-70 m, best at 35 m, score floor 0.35", "notable spacing +1 m"]
+  },
+  {
+   "id": "goal-gates",
+   "what": "With world.gate_every N, a chunk (not 0,0) whose seeded hash mod N is 0 holds a stone arch (world.gate) with two glow boxes at its middle; next_gate searches up to 12 rings for the nearest gate not yet found, which becomes the goal; reaching it counts a win and adds it to found.",
+   "record_keys": ["world.gate_every", "world.gate"],
+   "data_files": ["assets/level/stone_arch_gate/stone_arch_gate.glb (default)"],
+   "functions": ["WorldGen::has_gate", "WorldGen::gate_at", "WorldGen::next_gate"],
+   "hooks": {"bot": "game.cpp:810 Game::goal", "step": "game.cpp:1041-1046 goal reached -> win, gen.found", "plan": "game.cpp:1730 plan()", "save": "game.cpp:1599/1667 gen.found", "events": "win"},
+   "modes": {"fixed_level": "no", "endless_world": "yes", "block_world": "untested", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "walks to the nearest unfound gate",
+   "checked_by": ["progress.cpp progress_gate_check: checkpoints: in the endless world a found gate is the continue point", "quest_checks.cpp: quests: in the endless world a quest's objective hears the found gate", "sim.cpp: same seed, same world; a walking sim has no goal gates", "join_checks.cpp: joins: a goal-less fixed level runs the auto-player 5 s (WorldGen::next_gate guards a null world)"],
+   "hard_coded": ["12 search rings", "glow boxes 1.4 x 1.7 and 1.0 x 0.5 colour #ffe9a0"]
+  }
+ ],
+ "overlaps": [
+  {"with": "voxel.cpp", "what": "a second seeded chunk-streaming generator with its own biome weights (same formula), noise heights, worker thread and drop radius; nothing is shared but Chunk and INF"},
+  {"with": "game.cpp (Game::_notice, Game::goal)", "what": "visiting notables, using them (take/part turn), biome callouts and gate wins live in game.cpp, while the data and queries live here; extras_h open_world landmarks (discover/<name>) are a second 'discover a place' mechanic on top"},
+  {"with": "swim.cpp", "what": "deep lakes are switched by \"swim\" but carved here; Swim::world_spec rewrites the world spec before setup"},
+  {"with": "progress.cpp", "what": "gates are both the endless world's goal and Progress's checkpoints (at_gates)"}
+ ],
+ "coupling": [
+  "keep_clear is a hook only roads.cpp fills (no props on roads)",
+  "Game::prepare sets it up whenever the record has \"world\", even for genre Block sandbox (gen.update then runs at game.cpp:911 before the box return)",
+  "notables' 'use' (take, part, rot, sfx) is interpreted by Game::_use, and Pack::picked hears the names",
+  "the path-finder (_map) and creature spawner read gen.changed and gen.chunks"
+ ],
+ "notes": "Same record gives the same place as Godot: FastNoiseLite seeds seed..seed+6, GodotRng per chunk from godot_hash(seed, cx, cz), and the order of rng draws per grid cell (x, z, roll, pick, which, yaw, size). Collision height must match the drawn triangles (diagonal (0,0)-(1,1)). update builds at most one chunk a frame on a thread only when WorldGen::threads; tests build in place. A chunk finished out of reach is freed and re-queued (shortcut noted in code: its GL objects may stay unfreed). found and seen are carried by Game::save/load."
+}

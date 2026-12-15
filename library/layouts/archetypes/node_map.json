@@ -1,0 +1,518 @@
+{
+ "key": "archetype:node_map",
+ "title": "archetype example",
+ "archetype": "node_map",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "START",
+   "rect": [
+    32,
+    112,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "EVENT",
+   "rect": [
+    12,
+    96,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ELITE",
+   "rect": [
+    48,
+    96,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "EVENT",
+   "rect": [
+    8,
+    80,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CHEST",
+   "rect": [
+    32,
+    80,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "FIGHT",
+   "rect": [
+    56,
+    80,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CHEST",
+   "rect": [
+    12,
+    64,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CHEST",
+   "rect": [
+    48,
+    64,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "REST",
+   "rect": [
+    4,
+    48,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "FIGHT",
+   "rect": [
+    22,
+    48,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r11",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "FIGHT",
+   "rect": [
+    40,
+    48,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r12",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "REST",
+   "rect": [
+    58,
+    48,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r13",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CHEST",
+   "rect": [
+    12,
+    32,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r14",
+   "floor": "f0",
+   "kind": "room",
+   "label": "EVENT",
+   "rect": [
+    48,
+    32,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r15",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "FIGHT",
+   "rect": [
+    4,
+    16,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r16",
+   "floor": "f0",
+   "kind": "shop",
+   "label": "SHOP",
+   "rect": [
+    22,
+    16,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r17",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CHEST",
+   "rect": [
+    40,
+    16,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r18",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ELITE",
+   "rect": [
+    58,
+    16,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r19",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS",
+   "rect": [
+    32,
+    0,
+    10,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r1",
+   "to": "r3",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r2",
+   "to": "r4",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r2",
+   "to": "r5",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r3",
+   "to": "r5",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r3",
+   "to": "r6",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r4",
+   "to": "r7",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r5",
+   "to": "r7",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r5",
+   "to": "r8",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r6",
+   "to": "r8",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r7",
+   "to": "r9",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r7",
+   "to": "r11",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r8",
+   "to": "r11",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r8",
+   "to": "r12",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r8",
+   "to": "r10",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r9",
+   "to": "r13",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r10",
+   "to": "r13",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r10",
+   "to": "r14",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r11",
+   "to": "r14",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r12",
+   "to": "r14",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r13",
+   "to": "r15",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r13",
+   "to": "r17",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r14",
+   "to": "r17",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r14",
+   "to": "r18",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r14",
+   "to": "r16",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r15",
+   "to": "r19",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r16",
+   "to": "r19",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r17",
+   "to": "r19",
+   "kind": "warp",
+   "oneway": true
+  },
+  {
+   "from": "r18",
+   "to": "r19",
+   "kind": "warp",
+   "oneway": true
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    35,
+    119
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    41,
+    5
+   ],
+   "floor": "f0"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "enemy",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "enemy",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r10",
+   "enemies": [
+    {
+     "kind": "enemy",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r11",
+   "enemies": [
+    {
+     "kind": "enemy",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r15",
+   "enemies": [
+    {
+     "kind": "enemy",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r18",
+   "enemies": [
+    {
+     "kind": "enemy",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r4",
+  "r7",
+  "r9",
+  "r13",
+  "r15",
+  "r19"
+ ],
+ "optional": [],
+ "notes": [
+  "each box is a stop; the player picks one of the joined stops above"
+ ],
+ "mechanics": [
+  "overworld-map"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

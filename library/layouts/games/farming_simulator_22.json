@@ -1,0 +1,169 @@
+{
+ "key": "farming_simulator_22",
+ "title": "one map: farm yard and fields",
+ "archetype": "build_plot",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "track",
+   "label": "FARM YARD ROAD",
+   "rect": [
+    0,
+    100,
+    140,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "FIELDS (20-ish)",
+   "rect": [
+    0,
+    0,
+    140,
+    100
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    71,
+    100
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    47,
+    107
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    107,
+    13
+   ],
+   "floor": "f0",
+   "label": "FIELD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    37,
+    5
+   ],
+   "floor": "f0",
+   "label": "FIELD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    19,
+    21
+   ],
+   "floor": "f0",
+   "label": "FIELD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    77,
+    19
+   ],
+   "floor": "f0",
+   "label": "FIELD"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    65,
+    5
+   ],
+   "floor": "f0",
+   "label": "FIELD"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    23,
+    35
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    5,
+    79
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    121,
+    89
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    83,
+    83
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    105,
+    85
+   ],
+   "floor": "f0",
+   "label": "FIRST HARVEST"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "building",
+  "economy"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

@@ -1,0 +1,246 @@
+{
+ "key": "ultima_underworld_the_stygian_abyss",
+ "title": "First level: rooms, caves, halls and corridors with a friendly camp, stairs down, a hidden stair (8 levels plus an ending zone)",
+ "archetype": "dungeon_levels",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ARRIVAL",
+   "rect": [
+    0,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "CORRIDOR",
+   "rect": [
+    10,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CAVE",
+   "rect": [
+    22,
+    0,
+    12,
+    10
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "FRIENDLY CAMP",
+   "rect": [
+    34,
+    0,
+    10,
+    10
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HALL",
+   "rect": [
+    32,
+    10,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HIDDEN STAIR",
+   "rect": [
+    26,
+    10,
+    6,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STAIRS DOWN",
+   "rect": [
+    18,
+    10,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    10,
+    5
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    22,
+    5
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    34,
+    5
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    35,
+    10
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    32,
+    14
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    26,
+    14
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    5
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    5,
+    5
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    39,
+    5
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    38,
+    4
+   ],
+   "label": "SHOP"
+  },
+  {
+   "kind": "key",
+   "at": [
+    38,
+    14
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    23,
+    15
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ]
+}

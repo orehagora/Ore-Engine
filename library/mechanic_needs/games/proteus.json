@@ -1,0 +1,916 @@
+{
+ "key": "proteus",
+ "world": "other: one generated island per game, bounded by sea",
+ "camera": [
+  "first person"
+ ],
+ "unit": "season",
+ "atoms": [
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "Eye at walking height; the body is never seen.",
+   "input": "",
+   "numbers": {
+    "eye_height": "1.6 m"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "The mouse or right stick turns the view; vertical look is clamped.",
+   "input": "mouse / right stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "A slow ground walk with no sprint and no jump; the walker cannot be hurt or die.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-jump",
+   "group": "movement",
+   "what": "There is no jump; slopes are walked up and down and steep edges block.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "jumping"
+   ],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "no-fall-damage",
+   "group": "movement",
+   "what": "Falls and steep drops never hurt.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "fall-damage"
+   ],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "wading-shallow-water",
+   "group": "movement",
+   "what": "Shallow water is walked into and slows the walker; deeper sea blocks the way.",
+   "input": "walk in",
+   "numbers": {
+    "slow": "unknown"
+   },
+   "feedback": "splashes",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "footsteps",
+   "group": "audio-feedback",
+   "what": "Steps sound softly and change with ground (grass, sand, snow).",
+   "input": "",
+   "numbers": {},
+   "feedback": "step sounds",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "footsteps",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "look-up-sky",
+   "group": "camera",
+   "what": "Tilting the view fully up shows the sky with stars, clouds and weather that move with the clock.",
+   "input": "look up",
+   "numbers": {
+    "pitch_clamp": "unknown"
+   },
+   "feedback": "stars twinkle",
+   "needs": [
+    "mouse-look"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hold-key-to-end",
+   "group": "ui-menus",
+   "what": "Holding the quit key for a while closes the eyes and ends the session.",
+   "input": "hold escape",
+   "numbers": {
+    "hold_time": "unknown"
+   },
+   "feedback": "screen fades as eyes close",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-fail-state",
+   "group": "match-rules",
+   "what": "Nothing can hurt or stop the player; there is no death, score or loss.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "hit-points",
+    "lives",
+    "game-over"
+   ],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-hud",
+   "group": "ui-hud",
+   "what": "No text or bars are shown during play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "island-procedural",
+   "group": "world",
+   "what": "Each new game builds a new bounded island from a seed: hills, a lake, forest patches, a few structures and a coast.",
+   "input": "new game",
+   "numbers": {
+    "size": "about 1 km (memory)"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "island-seed-from-date",
+   "group": "world",
+   "what": "An option can make the island seed from the real date and place.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "island-procedural"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "start-at-sea-shore",
+   "group": "world",
+   "what": "The player starts in the water off the shore and walks onto the island.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "island-procedural"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "island-sea-boundary",
+   "group": "world",
+   "what": "The sea around the island holds the walker in; walking out only goes so far.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "island-procedural"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "biome-patches",
+   "group": "world",
+   "what": "Areas of the island differ (forest, meadow, hilltop, lake shore) and hold different plants and animals.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "island-procedural"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "billboard-sprites",
+   "group": "world",
+   "what": "Plants, trees and animals are flat sprites that always face the camera in a soft 3D landscape.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "plants-sway-and-change",
+   "group": "world",
+   "what": "Trees, flowers and grass change look by season; trees drop leaves in autumn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "falling leaves",
+   "needs": [
+    "seasons"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "structures-standing",
+   "group": "level-pieces",
+   "what": "A few small houses, towers and shrines stand on the island to be found; they make their own sound.",
+   "input": "walk near",
+   "numbers": {
+    "count": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "island-procedural"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "day-night",
+   "group": "time",
+   "what": "Day passes into night on a clock; the sky, light and stars change.",
+   "input": "",
+   "numbers": {
+    "day": "about 5 min",
+    "night": "about 5 min"
+   },
+   "feedback": "sky and light change",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "day-night",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "seasons",
+   "group": "time",
+   "what": "The island goes through four seasons in order; colours, plants, animals and weather change with each.",
+   "input": "",
+   "numbers": {
+    "count": "4"
+   },
+   "feedback": "palette and prop swaps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "seasons",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "season-advance-night-ritual",
+   "group": "progression",
+   "what": "At night a marked spot appears; walking into it moves time on to the next season.",
+   "input": "walk into the spot at night",
+   "numbers": {},
+   "feedback": "glow, swirl, time speeds",
+   "needs": [
+    "seasons",
+    "day-night"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "season-advance-time-speedup",
+   "group": "time",
+   "what": "Entering the ritual spot runs time fast through to the next season while lights swirl.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fast sky",
+   "needs": [
+    "season-advance-night-ritual"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ritual-spot-glow-night",
+   "group": "level-pieces",
+   "what": "The marked spot is only lit and usable at night.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glowing marker",
+   "needs": [
+    "season-advance-night-ritual"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weather",
+   "group": "world",
+   "what": "Rain, snow, fog and a summer storm come and go by season and change the look.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rain, snow, fog",
+   "needs": [
+    "seasons"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "weather",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rain-particles",
+   "group": "world",
+   "what": "Falling rain drops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "weather"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "snow-particles",
+   "group": "world",
+   "what": "Falling snow in winter.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "weather"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "falling-leaf-particles",
+   "group": "world",
+   "what": "Leaves drift down from trees in autumn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "seasons"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "end-after-winter",
+   "group": "progression",
+   "what": "When winter ends the view lifts away from the island and the game finishes with an end card.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rising camera, end card",
+   "needs": [
+    "seasons"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-flee-near",
+   "group": "enemies",
+   "what": "Small animals sit or graze until the player comes close, then run or hop away.",
+   "input": "walk near",
+   "numbers": {
+    "flee_range": "3-8 m (memory)"
+   },
+   "feedback": "hop, note plays",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "creature-hop-away",
+   "group": "enemies",
+   "what": "Hopping animals jump away in short hops with a note on each hop.",
+   "input": "walk near",
+   "numbers": {
+    "range": "3-5 m (memory)"
+   },
+   "feedback": "hop sound note",
+   "needs": [
+    "creature-flee-near"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "creature-run-line",
+   "group": "enemies",
+   "what": "Runner animals dash off in a straight line when the player nears.",
+   "input": "walk near",
+   "numbers": {
+    "range": "8 m (memory)"
+   },
+   "feedback": "",
+   "needs": [
+    "creature-flee-near"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ambient-wildlife",
+   "group": "enemies",
+   "what": "Harmless animals wander, perch, peck or flit about and ignore the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ambient-wildlife",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bird-perch-flap",
+   "group": "enemies",
+   "what": "Birds perch and flap off on a loop, singing when the player is near.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wing flaps, note",
+   "needs": [
+    "ambient-wildlife"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "grazer-look-walk-away",
+   "group": "enemies",
+   "what": "Large grazers stand, turn to look at the player and walk slowly away.",
+   "input": "walk near",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ambient-wildlife"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "insect-swarm-circle",
+   "group": "enemies",
+   "what": "Small insect swarms circle a flower and glow at night.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glow",
+   "needs": [
+    "ambient-wildlife"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "fish-jump",
+   "group": "enemies",
+   "what": "Fish jump out of the lake now and then with a note.",
+   "input": "",
+   "numbers": {},
+   "feedback": "splash, note",
+   "needs": [
+    "ambient-wildlife"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "night-only-creatures",
+   "group": "enemies",
+   "what": "Some animals and spirits only appear at night and vanish at dawn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "day-night"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "night-spirit-follow",
+   "group": "enemies",
+   "what": "Glowing figures float up at night and follow the player at a distance.",
+   "input": "",
+   "numbers": {
+    "distance": "6 m (memory)"
+   },
+   "feedback": "glow",
+   "needs": [
+    "night-only-creatures"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "wildlife-thins-by-season",
+   "group": "world",
+   "what": "Later seasons hold fewer animals; winter is nearly empty.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "seasons"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "object-music-voice",
+   "group": "audio-feedback",
+   "what": "Each kind of object, plant and animal has its own short tune or note.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-distance-layering",
+   "group": "audio-feedback",
+   "what": "The music is the sum of the voices near the player; nearer things are louder and richer, far ones thin out.",
+   "input": "walk",
+   "numbers": {},
+   "feedback": "music changes",
+   "needs": [
+    "object-music-voice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-by-place",
+   "group": "audio-feedback",
+   "what": "Where the player stands changes the base music: near-silence on hilltops, denser lower down.",
+   "input": "walk",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-by-season",
+   "group": "audio-feedback",
+   "what": "Each season changes the key and the set of voices; most seasons have no drums.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music change",
+   "needs": [
+    "seasons"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-by-time-of-day",
+   "group": "audio-feedback",
+   "what": "Night uses different voices from day.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "day-night"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ambient-wind-water",
+   "group": "audio-feedback",
+   "what": "Wind and water make background sound near coasts and in the open.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "photo-mode-postcard",
+   "group": "ui-menus",
+   "what": "A key saves a screenshot together with the island seed so that island can be loaded again.",
+   "input": "postcard key",
+   "numbers": {},
+   "feedback": "shutter, saved",
+   "needs": [
+    "island-procedural"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "photo-mode",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "load-island-from-postcard",
+   "group": "save",
+   "what": "A saved postcard can be picked to rebuild and revisit its island.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "photo-mode-postcard"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A small start menu: new island, load postcard, quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options for sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "first-person",
+  "mouse-look",
+  "walking",
+  "no-jump",
+  "no-fall-damage",
+  "wading-shallow-water",
+  "footsteps",
+  "look-up-sky",
+  "hold-key-to-end",
+  "no-fail-state",
+  "no-hud",
+  "island-procedural",
+  "island-seed-from-date",
+  "start-at-sea-shore",
+  "island-sea-boundary",
+  "biome-patches",
+  "billboard-sprites",
+  "plants-sway-and-change",
+  "structures-standing",
+  "day-night",
+  "seasons",
+  "season-advance-night-ritual",
+  "season-advance-time-speedup",
+  "ritual-spot-glow-night",
+  "weather",
+  "rain-particles",
+  "snow-particles",
+  "falling-leaf-particles",
+  "end-after-winter",
+  "creature-flee-near",
+  "creature-hop-away",
+  "creature-run-line",
+  "ambient-wildlife",
+  "bird-perch-flap",
+  "grazer-look-walk-away",
+  "insect-swarm-circle",
+  "fish-jump",
+  "night-only-creatures",
+  "night-spirit-follow",
+  "wildlife-thins-by-season",
+  "object-music-voice",
+  "music-distance-layering",
+  "music-by-place",
+  "music-by-season",
+  "music-by-time-of-day",
+  "ambient-wind-water",
+  "photo-mode-postcard",
+  "load-island-from-postcard",
+  "title-menu",
+  "settings-menu"
+ ],
+ "not_sure": [
+  "Island size (about 1 km) and run length per season are from memory.",
+  "Animal kinds, their flee distances and the night spirits are from memory.",
+  "Whether deep water blocks or lets the player wade is unclear.",
+  "Weather kinds per season are from memory."
+ ]
+}

@@ -1,0 +1,367 @@
+{
+	"achievement_plan": [
+		{
+			"condition": "Complete the required objective of the planned playable scope and trigger its result.",
+			"id": "first-objective",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Required objective and result or transition trigger"
+				}
+			],
+			"mechanics": [
+				"reach-goal"
+			],
+			"scope": "objective",
+			"tier": "completion"
+		}
+	],
+	"achievements": [
+		{
+			"at": "/money",
+			"kind": "money"
+		},
+		{
+			"at": "/ev/talk",
+			"kind": "talked"
+		},
+		{
+			"at": "/discoveries",
+			"kind": "discoveries"
+		},
+		{
+			"at": "/ev/bought",
+			"kind": "bought"
+		},
+		{
+			"at": "/placed",
+			"kind": "placed"
+		},
+		{
+			"at": "/tamed",
+			"kind": "tamed"
+		},
+		{
+			"at": "/ev/level",
+			"kind": "level_clear"
+		},
+		{
+			"at": "/slept",
+			"kind": "slept"
+		},
+		{
+			"at": "/wins",
+			"kind": "wins"
+		}
+	],
+	"actor_roster": {
+		"achievement_bindings": [
+			{
+				"achievement_id": "first-objective",
+				"sections": [
+					"area1"
+				],
+				"slot_ids": [
+					"goal"
+				]
+			}
+		],
+		"actors": [
+			{
+				"achievement_ids": [],
+				"ai": "Player AI",
+				"animations": [
+					"idle or ready",
+					"primary input action",
+					"interaction or result feedback"
+				],
+				"autonomous": false,
+				"id": "player",
+				"label": "Player-controlled role",
+				"mechanics": [
+					"third-person"
+				],
+				"role": "player",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Player-controlled role"
+			},
+			{
+				"achievement_ids": [
+					"first-objective"
+				],
+				"ai": "NA",
+				"animations": [
+					"available",
+					"objective result",
+					"transition"
+				],
+				"autonomous": false,
+				"id": "goal",
+				"label": "Required goal and result trigger",
+				"mechanics": [
+					"reach-goal"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Required goal and result trigger"
+			}
+		],
+		"non_player_ai": "NA"
+	},
+	"base_genre": "Walking sim",
+	"features": [
+		"day and night",
+		"farm animals",
+		"relationships",
+		"get in and out of vehicles",
+		"driving",
+		"roads and junctions",
+		"simulation handling",
+		"weather (rain, snow, fog)",
+		"time speed controls",
+		"seasons",
+		"missions",
+		"map screen",
+		"combining two items",
+		"physics objects to carry and throw",
+		"grid build mode",
+		"production chains",
+		"pets",
+		"settings menu",
+		"difficulty levels",
+		"loans and bankruptcy",
+		"supply, demand and prices",
+		"farming",
+		"levels",
+		"save slots and save rules",
+		"building pieces (walls, ramps)",
+		"achievements",
+		"tool durability",
+		"sleeping through the night"
+	],
+	"key": "farming game",
+	"layout": "res://library/layouts/games/farming_simulator_22.json",
+	"layout_style": "build_plot",
+	"level_count": 0,
+	"levels": [
+		{
+			"id": "area1",
+			"level": "res://library/layouts/levels/farming_simulator_22.json",
+			"level_from": "farming_simulator_22",
+			"match": 0,
+			"name": "Area 1",
+			"needs": []
+		}
+	],
+	"mechanics": [
+		{
+			"from": "prompt",
+			"id": "third-person",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "day-night",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "economy",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "farm-animals",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "relationships",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "walking",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "mounts",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "enter-vehicle",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "driving",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "road-network",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "sim-handling",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "weather",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "time-speed",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "seasons",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "missions",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "map-screen",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "shops",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "score",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "combine-items",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "physics-objects",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "grid-build",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "production-chains",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "pets",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "settings-menu",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "difficulty",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "loans",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "market-prices",
+			"score": 100
+		}
+	],
+	"missing": [
+		"farming",
+		"level-based",
+		"save-slots",
+		"building",
+		"achievements",
+		"durability",
+		"sleep",
+		"model: Saddle goat"
+	],
+	"passed": false,
+	"prompt": "farming game",
+	"reference_studies": [
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "Honor changes according to choices and affects later interactions and benefits. Helping people can raise it, while theft or harming innocents can reduce it.",
+					"mechanic": "relationships",
+					"source": "https://www.rockstargames.com/newswire/article/ak14o88389271k/Honor-in-Red-Dead-Redemption-2"
+				}
+			],
+			"scope": "PC story mode",
+			"steam_appid": "1174180",
+			"title": "Red Dead Redemption 2"
+		},
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "Scrap gathered on moons is sold against a company quota. Earnings can be spent on items or used to access destinations with different risk and reward.",
+					"mechanic": "economy",
+					"source": "https://store.steampowered.com/app/1966720/Lethal_Company/"
+				}
+			],
+			"scope": "Steam Early Access standard quota runs, with version 80 generation evidence",
+			"steam_appid": "1966720",
+			"title": "Lethal Company"
+		},
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "The time-of-day cycle changes the danger of traversing Harran. The publisher specifically describes more dangerous encounters after sundown.",
+					"mechanic": "day-night",
+					"source": "https://dyinglightgame.com/dying-light-1"
+				}
+			],
+			"scope": "PC original campaign and distinct add-on scopes",
+			"steam_appid": "239140",
+			"title": "Dying Light"
+		}
+	],
+	"removed": [],
+	"stage": 1,
+	"title": "farming_simulator_22",
+	"title_from": "mechanics",
+	"title_ref": "farming_simulator_22",
+	"ui": [
+		{
+			"kind": "counter",
+			"label": "MONEY",
+			"mechanic": "economy"
+		},
+		{
+			"kind": "counter",
+			"label": "SCORE",
+			"mechanic": "score"
+		}
+	]
+}

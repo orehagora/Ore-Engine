@@ -1,0 +1,294 @@
+{
+ "key": "fall_guys",
+ "title": "one race round (31 races listed)",
+ "archetype": "course",
+ "grid": 2,
+ "speed": 6,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "track",
+   "label": "START",
+   "rect": [
+    0,
+    0,
+    26,
+    26
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "SECTION 2",
+   "rect": [
+    26,
+    -4,
+    26,
+    30
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "track",
+   "label": "SECTION 3",
+   "rect": [
+    52,
+    0,
+    26,
+    26
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "track",
+   "label": "SECTION 4",
+   "rect": [
+    78,
+    -6,
+    28,
+    36
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "track",
+   "label": "SECTION 5",
+   "rect": [
+    106,
+    -8,
+    28,
+    38
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "track",
+   "label": "SECTION 6",
+   "rect": [
+    134,
+    -2,
+    32,
+    28
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "track",
+   "label": "FINISH",
+   "rect": [
+    166,
+    0,
+    36,
+    26
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    26,
+    13
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    52,
+    13
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    78,
+    13
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    106,
+    13
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    134,
+    13
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    166,
+    13
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    23
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    57,
+    21
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    111,
+    9
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    201,
+    17
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    41,
+    -1
+   ],
+   "floor": "f0",
+   "label": "SPINNER"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    35,
+    15
+   ],
+   "floor": "f0",
+   "label": "BOUNCE PAD"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    75,
+    25
+   ],
+   "floor": "f0",
+   "label": "SPINNER"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    105,
+    5
+   ],
+   "floor": "f0",
+   "label": "SPINNER"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    95,
+    17
+   ],
+   "floor": "f0",
+   "label": "BOUNCE PAD"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    119,
+    -1
+   ],
+   "floor": "f0",
+   "label": "SPINNER"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    161,
+    23
+   ],
+   "floor": "f0",
+   "label": "SPINNER"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    163,
+    7
+   ],
+   "floor": "f0",
+   "label": "BOUNCE PAD"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    177,
+    15
+   ],
+   "floor": "f0",
+   "label": "SPINNER"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "reach-goal",
+  "time-limit"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

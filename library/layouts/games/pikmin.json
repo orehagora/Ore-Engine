@@ -1,0 +1,278 @@
+{
+ "key": "pikmin",
+ "title": "Area 1: landing spot, drop zones, wall gates, arena, ship parts; 4 more areas",
+ "archetype": "open_loop",
+ "grid": 2,
+ "speed": 4.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LANDING SPOT",
+   "rect": [
+    0,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "DROP ZONE 1",
+   "rect": [
+    16,
+    0,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "WALL GATE",
+   "rect": [
+    32,
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LOOP FIELD",
+   "rect": [
+    40,
+    0,
+    20,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "MINI BOSS",
+   "rect": [
+    40,
+    12,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "DROP ZONE 2",
+   "rect": [
+    24,
+    12,
+    16,
+    12
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SHIP PART NOOK",
+   "rect": [
+    40,
+    -8,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    16,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "gap",
+   "at": [
+    32,
+    1
+   ],
+   "needs": "FOLLOWER"
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    59,
+    12
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    40,
+    13
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    41,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    7,
+    6
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    23,
+    6
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    49,
+    6
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "boss",
+   "at": [
+    49,
+    19
+   ],
+   "label": "BOSS"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    31,
+    18
+   ],
+   "label": "PICKUP",
+   "count": 5
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    32,
+    18
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    43,
+    -4
+   ],
+   "label": "UPGRADE"
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    25,
+    5
+   ],
+   "gives": "FOLLOWER",
+   "label": "ABILITY"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    33,
+    18
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5"
+ ],
+ "optional": [
+  [
+   "r3",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

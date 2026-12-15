@@ -1,0 +1,797 @@
+{
+ "key": "you_don_t_know_jack",
+ "world": "screen or cards",
+ "camera": [
+  "screen"
+ ],
+ "unit": "game",
+ "atoms": [
+  {
+   "id": "question-card-screen",
+   "group": "ui-hud",
+   "what": "Each question is one full-screen card of animated text over a coloured backdrop.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "contestant-strip",
+   "group": "ui-hud",
+   "what": "Contestant names and their cash run along a screen edge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "names and money",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score-counter",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "quiz-buzzer-pad-input",
+   "group": "interaction",
+   "what": "Each human has their own key set: a buzz key and answer keys.",
+   "input": "press own buzz key",
+   "numbers": {},
+   "feedback": "the contestant's slot lights",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "trivia",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "buzz-in-lock",
+   "group": "match-rules",
+   "what": "The first contestant to buzz in locks the answer turn for themselves.",
+   "input": "buzz",
+   "numbers": {},
+   "feedback": "a buzzer sound",
+   "needs": [
+    "quiz-buzzer-pad-input"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "wrong-buzz-pass-to-others",
+   "group": "match-rules",
+   "what": "After a wrong answer the remaining contestants may buzz on the same question.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "buzz-in-lock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "quiz-four-choice",
+   "group": "puzzles",
+   "what": "The common question shows four options to pick from.",
+   "input": "press 1 to 4",
+   "numbers": {
+    "options": "4"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "quiz-questions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "question-fill-in-blank",
+   "group": "puzzles",
+   "what": "Some questions need a typed answer matched against accepted spellings.",
+   "input": "type and enter",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "text-entry-field"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "word-puzzle",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "text-entry-field",
+   "group": "ui-hud",
+   "what": "A text field takes a typed answer.",
+   "input": "type",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "question-sound-alike-phrase",
+   "group": "puzzles",
+   "what": "A nonsense rhyming phrase is shown and the contestant picks the known phrase it sounds like.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "quiz-four-choice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "word-puzzle",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "question-sort-two-boxes",
+   "group": "puzzles",
+   "what": "A run of facts appears one at a time; each must be sorted into one box, the other or both.",
+   "input": "press box 1, 2 or both",
+   "numbers": {
+    "facts": "about 7"
+   },
+   "feedback": "right or wrong per fact",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "quiz-questions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "final-word-match-sprint",
+   "group": "puzzles",
+   "what": "In the closing round a clue word shows and a stream of words flies past; contestants buzz on the one that matches.",
+   "input": "buzz on a match",
+   "numbers": {},
+   "feedback": "each hit or miss shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "quiz-questions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "final-round-hidden-scores",
+   "group": "match-rules",
+   "what": "Scores are hidden during the closing round and revealed at the end.",
+   "input": "",
+   "numbers": {},
+   "feedback": "blanked scores",
+   "needs": [
+    "final-word-match-sprint"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "screw-force-answer",
+   "group": "match-rules",
+   "what": "A contestant may force another to answer at once under a short time limit, once per game.",
+   "input": "press screw and pick a target",
+   "numbers": {
+    "time": "about 5 seconds",
+    "uses": "1 per game"
+   },
+   "feedback": "a screw sound and a timer",
+   "needs": [
+    "buzz-in-lock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "screw-reward-penalty",
+   "group": "scoring",
+   "what": "The screwer gains if the victim is wrong and loses if the victim is right.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cash change",
+   "needs": [
+    "screw-force-answer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cash-right-wrong",
+   "group": "scoring",
+   "what": "A right answer adds the question's value, a wrong one subtracts it, no answer scores nothing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cash count change",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wrong-answer-penalty",
+   "group": "scoring",
+   "what": "Wrong answers cost the question's value, so the total can go below zero.",
+   "input": "",
+   "numbers": {},
+   "feedback": "negative cash in red",
+   "needs": [
+    "cash-right-wrong"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "value-falls-with-time",
+   "group": "scoring",
+   "what": "The question's prize counts down while time runs after it is read.",
+   "input": "",
+   "numbers": {},
+   "feedback": "a falling cash counter",
+   "needs": [
+    "cash-right-wrong"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-limit",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "values-rise-per-round",
+   "group": "scoring",
+   "what": "Later questions are worth more than earlier ones.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cash-right-wrong"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "answer-timer",
+   "group": "time",
+   "what": "Each question has a time limit; when it runs out no one scores.",
+   "input": "",
+   "numbers": {},
+   "feedback": "a timer bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-limit",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "game-length-choice",
+   "group": "ui-menus",
+   "what": "A game is chosen as short or long before it starts.",
+   "input": "menu",
+   "numbers": {
+    "questions": "7 or 21"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "question-order-rule",
+   "group": "match-rules",
+   "what": "Plain questions come first, special kinds are sprinkled between, and the word sprint always closes the game.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "question-no-repeat",
+   "group": "puzzles",
+   "what": "Questions are drawn from a bank without repeats inside one game.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "quiz-questions",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "question-topic-pools",
+   "group": "puzzles",
+   "what": "Questions are tagged by category and drawn across mixed categories.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "quiz-questions",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "answer-reveal",
+   "group": "ui-hud",
+   "what": "After the lock-in the host reveals the answer with a joke and one fact.",
+   "input": "",
+   "numbers": {},
+   "feedback": "answer highlighted",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "trivia",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "winner-highest-cash",
+   "group": "match-rules",
+   "what": "The contestant with the most cash after the final round wins.",
+   "input": "",
+   "numbers": {},
+   "feedback": "winner screen",
+   "needs": [
+    "cash-right-wrong"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tie-breaker-sudden-death",
+   "group": "match-rules",
+   "what": "A tie is settled by one sudden-death question.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "winner-highest-cash"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "host-presenter",
+   "group": "dialogue",
+   "what": "A comic host reads each question, mocks wrong answers and praises right ones.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice or text lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "streamer-reactions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "host-react-character",
+   "group": "dialogue",
+   "what": "Host lines are picked by event: right, wrong, no answer, screw, lead change, comeback.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "host-presenter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "streamer-reactions",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "host-filler-patter",
+   "group": "dialogue",
+   "what": "Short host talk plays between questions without scoring.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "host-presenter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "captions-host-words",
+   "group": "ui-hud",
+   "what": "The host's words are also written on the card.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text lines",
+   "needs": [
+    "host-presenter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "subtitles-language",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-stinger-per-kind",
+   "group": "audio-feedback",
+   "what": "Stingers and music change with each question kind.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "show-dressing-sfx",
+   "group": "audio-feedback",
+   "what": "Buzzer, applause and show light sounds mark each moment.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hit-feedback",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "player-count-select",
+   "group": "ui-menus",
+   "what": "A menu picks one to three human contestants.",
+   "input": "menu",
+   "numbers": {
+    "players": "1-3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "local-multiplayer",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "name-entry",
+   "group": "ui-menus",
+   "what": "Each contestant types a name kept for the session.",
+   "input": "type",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "text-entry-field"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "seats-ai-fill",
+   "group": "allies",
+   "what": "Empty contestant seats are filled with bot contestants.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "bot-quiz-skill",
+   "group": "allies",
+   "what": "A bot knows an answer with a chance set by its skill, higher in its own categories.",
+   "input": "",
+   "numbers": {
+    "know": "40-90 percent"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "bot-answer-delay",
+   "group": "allies",
+   "what": "A bot waits a reaction delay before buzzing, set by its personality.",
+   "input": "",
+   "numbers": {
+    "delay": "1.0-2.5 seconds"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "bot-greed-wait-value",
+   "group": "allies",
+   "what": "Careful bots wait for part of the value to drain before buzzing; greedy bots buzz at once.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "value-falls-with-time"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "bot-screw-rule",
+   "group": "allies",
+   "what": "A bot screws when behind or to hurt the leader, by personality.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "screw-force-answer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "bot-protect-lead",
+   "group": "allies",
+   "what": "A bot far ahead stops guessing and only answers when sure.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "bot-typed-misspell",
+   "group": "allies",
+   "what": "In typed questions a bot answers slowly and sometimes misspells.",
+   "input": "",
+   "numbers": {
+    "misspell": "10 percent"
+   },
+   "feedback": "",
+   "needs": [
+    "question-fill-in-blank"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "bot-sprint-tap-rate",
+   "group": "allies",
+   "what": "In the word sprint a bot taps matches at a set rate and accuracy.",
+   "input": "",
+   "numbers": {
+    "rate": "one per 0.8-2 seconds"
+   },
+   "feedback": "",
+   "needs": [
+    "final-word-match-sprint"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title menu starts a game.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "results-screen",
+   "group": "ui-menus",
+   "what": "A results card shows final cash and the winner.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "quit-mid-game",
+   "group": "ui-menus",
+   "what": "Leaving mid-game ends it with no save.",
+   "input": "escape",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "question-card-screen",
+  "contestant-strip",
+  "quiz-buzzer-pad-input",
+  "buzz-in-lock",
+  "wrong-buzz-pass-to-others",
+  "quiz-four-choice",
+  "question-fill-in-blank",
+  "text-entry-field",
+  "question-sound-alike-phrase",
+  "question-sort-two-boxes",
+  "final-word-match-sprint",
+  "final-round-hidden-scores",
+  "screw-force-answer",
+  "screw-reward-penalty",
+  "cash-right-wrong",
+  "wrong-answer-penalty",
+  "value-falls-with-time",
+  "values-rise-per-round",
+  "answer-timer",
+  "game-length-choice",
+  "question-order-rule",
+  "question-no-repeat",
+  "question-topic-pools",
+  "answer-reveal",
+  "winner-highest-cash",
+  "tie-breaker-sudden-death",
+  "host-presenter",
+  "host-react-character",
+  "host-filler-patter",
+  "captions-host-words",
+  "music-stinger-per-kind",
+  "show-dressing-sfx",
+  "player-count-select",
+  "name-entry",
+  "seats-ai-fill",
+  "bot-quiz-skill",
+  "bot-answer-delay",
+  "bot-greed-wait-value",
+  "bot-screw-rule",
+  "bot-protect-lead",
+  "bot-typed-misspell",
+  "bot-sprint-tap-rate",
+  "title-menu",
+  "results-screen",
+  "quit-mid-game"
+ ],
+ "not_sure": [
+  "The 1995 screw time limit and whether the screwer loses money when the victim is right.",
+  "Whether a wrong buzz passes the question to the others.",
+  "Cash values per question and how fast the value falls.",
+  "Whether the 1995 disc keeps any results between sessions."
+ ]
+}

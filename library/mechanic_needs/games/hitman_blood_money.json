@@ -1,0 +1,2114 @@
+{
+ "key": "hitman_blood_money",
+ "world": "fixed levels",
+ "camera": [
+  "third person follow",
+  "first person"
+ ],
+ "unit": "mission",
+ "atoms": [
+  {
+   "id": "cam-third-person-follow",
+   "group": "camera",
+   "what": "A camera stays behind and above the avatar and follows it.",
+   "input": "",
+   "numbers": {
+    "distance": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-orbit-stick",
+   "group": "camera",
+   "what": "The second stick or mouse turns the follow camera around the avatar.",
+   "input": "right stick or mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-orbit",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cam-wall-avoid",
+   "group": "camera",
+   "what": "The camera moves in closer when a wall would come between it and the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cam-shoulder-swap",
+   "group": "camera",
+   "what": "The camera can be moved to the other shoulder.",
+   "input": "button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "cam-first-person-aim",
+   "group": "camera",
+   "what": "Aiming with some weapons switches to a closer or first-person view; a scope zooms further.",
+   "input": "hold aim",
+   "numbers": {
+    "zoom": "unknown"
+   },
+   "feedback": "scope overlay",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "aim-down-sights",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk-is-quiet-default",
+   "group": "stealth",
+   "what": "The normal walk draws no attention; running makes people look.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run",
+   "group": "movement",
+   "what": "The avatar's normal ground speed is a run; no separate button is needed.",
+   "input": "stick or keys",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "run animation",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run-draws-looks",
+   "group": "stealth",
+   "what": "Running near watchers raises their suspicion.",
+   "input": "hold run",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "run",
+    "suspicion-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "sneak-crouch",
+   "group": "movement",
+   "what": "A sneak stance moves slowly and quietly with a low profile; it looks odd to watchers in public.",
+   "input": "toggle sneak",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "crouched walk",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "crouch",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "climb-ledge-pipe",
+   "group": "movement",
+   "what": "At set spots the avatar climbs over railings, along ledges and up pipes.",
+   "input": "context button",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [
+    "context-action"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "climbing",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ledge-shimmy",
+   "group": "movement",
+   "what": "Hanging from a ledge the avatar moves sideways along it.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "hang pose",
+   "needs": [
+    "climb-ledge-pipe"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "ledge-grab",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "context-action",
+   "group": "interaction",
+   "what": "One button does the action for the thing in front: open, pick up, climb, use, drag.",
+   "input": "action button",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "action menu or prompt",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "interact-use",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "action-menu-choice",
+   "group": "interaction",
+   "what": "When several actions fit, a small menu lists them to pick from.",
+   "input": "scroll and press",
+   "numbers": {},
+   "feedback": "action list",
+   "needs": [
+    "context-action"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "door-open",
+   "group": "level-pieces",
+   "what": "A door opens when the avatar uses or approaches it.",
+   "input": "use or walk into",
+   "numbers": {},
+   "feedback": "door swings, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "door-locked-key",
+   "group": "level-pieces",
+   "what": "A locked door opens only if the player carries its key.",
+   "input": "use door with key",
+   "numbers": {},
+   "feedback": "lock sound, key icon",
+   "needs": [
+    "door-open"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "keys-and-doors",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "lockpick-timed",
+   "group": "interaction",
+   "what": "A locked door can be picked over a few seconds with a lockpick; it can be heard.",
+   "input": "hold action",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "progress bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "lockpicking",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "keyhole-peek",
+   "group": "stealth",
+   "what": "Looking through a keyhole shows the room behind a door.",
+   "input": "action at door",
+   "numbers": {},
+   "feedback": "keyhole view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "disguise-take-clothes",
+   "group": "stealth",
+   "what": "Clothes can be taken from a knocked-out or dead person, or found laid out, and worn.",
+   "input": "action on body or clothes",
+   "numbers": {},
+   "feedback": "outfit swap",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "disguises",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "disguise-role-access",
+   "group": "stealth",
+   "what": "Each outfit belongs to a role; wearing it lets the avatar into that role's areas without suspicion.",
+   "input": "",
+   "numbers": {
+    "roles": "2 to 6 per mission"
+   },
+   "feedback": "",
+   "needs": [
+    "disguise-take-clothes",
+    "area-restriction-zones"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "disguises",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "disguise-peer-scrutiny",
+   "group": "stealth",
+   "what": "People of the same role notice the impostor sooner when they look closely.",
+   "input": "",
+   "numbers": {
+    "range": "unknown",
+    "time": "unknown"
+   },
+   "feedback": "suspicion marker",
+   "needs": [
+    "disguise-take-clothes",
+    "suspicion-meter"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "disguise-wrong-behaviour",
+   "group": "stealth",
+   "what": "Running, carrying a big weapon or entering a place the role cannot breaks the disguise's cover.",
+   "input": "",
+   "numbers": {},
+   "feedback": "suspicion rises",
+   "needs": [
+    "disguise-role-access"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "disguise-clothes-left",
+   "group": "stealth",
+   "what": "Dropped clothes stay where they were left and can be found by guards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "disguise-take-clothes"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "area-restriction-zones",
+   "group": "stealth",
+   "what": "Rooms are public, trespass or armed-staff only; being in one without the right role draws a reaction.",
+   "input": "",
+   "numbers": {
+    "levels": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "trespass-warning",
+   "group": "stealth",
+   "what": "A guard first tells a trespasser to leave, then becomes hostile if they stay.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "spoken warning",
+   "needs": [
+    "area-restriction-zones"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "suspicion-meter",
+   "group": "stealth",
+   "what": "Each watcher builds suspicion while seeing the avatar act oddly; it moves from unsure to alert to hostile.",
+   "input": "",
+   "numbers": {
+    "stages": "3"
+   },
+   "feedback": "suspicion marker on HUD",
+   "needs": [
+    "vision-cone-sight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "vision-cones",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "suspicion-hud-meter",
+   "group": "ui-hud",
+   "what": "A HUD gauge shows how suspicious the nearest watchers are.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gauge",
+   "needs": [
+    "suspicion-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "vision-cone-sight",
+   "group": "stealth",
+   "what": "People see in a cone ahead within a range; walls block their sight.",
+   "input": "",
+   "numbers": {
+    "range": "unknown",
+    "angle": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "vision-cones",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "noise-alerts",
+   "group": "stealth",
+   "what": "Shots, falls and breaking things make noise; people within hearing range turn to look or come to check.",
+   "input": "",
+   "numbers": {
+    "range": "by noise"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "noise-detection",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "witness-flag",
+   "group": "stealth",
+   "what": "A person who sees a killing or a weapon used becomes a witness; witnesses lower the rating and raise notoriety.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vision-cone-sight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "witness-elimination",
+   "group": "stealth",
+   "what": "Killing a witness before they report removes the witness mark.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "witness-flag"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "notoriety-level",
+   "group": "stealth",
+   "what": "A notoriety value rises with witnesses and camera footage; higher values make people recognise the avatar faster.",
+   "input": "",
+   "numbers": {
+    "levels": "unknown"
+   },
+   "feedback": "notoriety bar between missions",
+   "needs": [
+    "witness-flag"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "wanted-level",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "notoriety-carry-over",
+   "group": "progression",
+   "what": "Notoriety carries from one mission to the next.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "notoriety-level"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "notoriety-bribe",
+   "group": "economy",
+   "what": "Paying money between missions lowers notoriety.",
+   "input": "choose bribe",
+   "numbers": {
+    "cost": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "notoriety-level",
+    "mission-payment"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "bribery",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "notoriety-off-easy",
+   "group": "match-rules",
+   "what": "On the easiest difficulty notoriety is switched off.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "notoriety-level",
+    "difficulty-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "security-camera-record",
+   "group": "stealth",
+   "what": "Fixed cameras sweep or watch a view and record crimes in it as footage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "camera light",
+   "needs": [
+    "vision-cone-sight"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "security-cameras",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-tape-destroy",
+   "group": "stealth",
+   "what": "Taking or wiping the recording in the security room removes all footage.",
+   "input": "action on recorder",
+   "numbers": {},
+   "feedback": "tape taken notice",
+   "needs": [
+    "security-camera-record"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-shoot-out",
+   "group": "stealth",
+   "what": "Cameras can be destroyed.",
+   "input": "shoot",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "security-camera-record"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "garrote-from-behind",
+   "group": "combat-melee",
+   "what": "Coming up behind a person, a wire strangles them silently with no blood.",
+   "input": "approach from behind and hold attack",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "struggle animation",
+   "needs": [
+    "sneak-crouch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stealth-takedown",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "subdue-knockout",
+   "group": "combat-melee",
+   "what": "A person can be knocked out from behind instead of killed.",
+   "input": "action from behind",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stealth-takedown",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "syringe-poison-sedate",
+   "group": "combat-melee",
+   "what": "A syringe injected from close kills with poison or puts a person to sleep.",
+   "input": "use syringe on person",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "poison-food-drink",
+   "group": "stealth",
+   "what": "A poison or sedative vial is put into a drink or meal; whoever eats or drinks it dies or sleeps.",
+   "input": "action at the food",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "A button swings a close-range attack that damages what it hits in front.",
+   "input": "attack button",
+   "numbers": {
+    "damage": "unknown",
+    "range": "unknown"
+   },
+   "feedback": "swing animation, hit sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "melee-improvised-weapon",
+   "group": "combat-melee",
+   "what": "Everyday objects picked up in the level (bats, knives, tools) work as melee weapons.",
+   "input": "pick up and attack",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "throw-object",
+   "group": "combat-ranged",
+   "what": "Held objects can be thrown; heavy ones hurt or knock out.",
+   "input": "throw button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "throwing",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "coin-distraction",
+   "group": "stealth",
+   "what": "A thrown coin makes a sound that draws a nearby person to look or walk over.",
+   "input": "throw coin",
+   "numbers": {},
+   "feedback": "clink",
+   "needs": [
+    "noise-alerts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shoot-aim",
+   "group": "combat-ranged",
+   "what": "The player points a weapon at a spot and fires a shot that travels or hits instantly toward it.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "muzzle flash, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-silenced-pistol",
+   "group": "weapons",
+   "what": "A silenced pistol fires quiet shots that only nearby people hear.",
+   "input": "fire",
+   "numbers": {
+    "noise": "low"
+   },
+   "feedback": "",
+   "needs": [
+    "shoot-aim",
+    "noise-alerts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-dual-pistols",
+   "group": "weapons",
+   "what": "Two pistols are held and fired one in each hand.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "dual-wield",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-sniper-rifle",
+   "group": "weapons",
+   "what": "A scoped long rifle is carried in a case and assembled to shoot from far.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "scope view",
+   "needs": [
+    "cam-first-person-aim"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-rifle-shotgun-smg",
+   "group": "weapons",
+   "what": "Loud automatic and spread guns are picked up from guards.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-carry-visible",
+   "group": "stealth",
+   "what": "Big weapons carried in the open alarm people; small ones are hidden in the suit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-briefcase-conceal",
+   "group": "stealth",
+   "what": "A briefcase hides a large weapon so it can be carried past guards.",
+   "input": "carry case",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "weapon-carry-visible"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "frisk-checkpoint",
+   "group": "stealth",
+   "what": "At some doors guards search people and find hidden weapons.",
+   "input": "walk through",
+   "numbers": {},
+   "feedback": "frisk animation",
+   "needs": [
+    "weapon-carry-visible"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "metal-detector-gate",
+   "group": "level-pieces",
+   "what": "A detector gate alarms if the avatar carries metal weapons.",
+   "input": "walk through",
+   "numbers": {},
+   "feedback": "alarm sound",
+   "needs": [
+    "weapon-carry-visible"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo-reserve",
+   "group": "weapons",
+   "what": "A weapon uses ammunition from a limited supply; at zero it cannot fire.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "ammo counter",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo-clip-reload",
+   "group": "weapons",
+   "what": "A weapon holds a clip; when it runs out or on a button, a reload refills it from the reserve over a short time.",
+   "input": "reload button",
+   "numbers": {
+    "clip": "unknown",
+    "reload_time": "unknown"
+   },
+   "feedback": "reload animation",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-switch",
+   "group": "weapons",
+   "what": "The player cycles or picks among carried weapons.",
+   "input": "number keys or cycle button",
+   "numbers": {},
+   "feedback": "weapon change animation, HUD icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "weapon-switching",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "human-shield-grab",
+   "group": "combat-melee",
+   "what": "A person can be grabbed and held in front as a shield; guards may hold fire.",
+   "input": "grab action",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "body-drag",
+   "group": "stealth",
+   "what": "A body can be dragged by the arms or legs.",
+   "input": "hold action on body",
+   "numbers": {
+    "speed": "slow"
+   },
+   "feedback": "drag animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "body-hide-container",
+   "group": "stealth",
+   "what": "A dragged body can be put into a container (chest, closet, freezer) where it cannot be found.",
+   "input": "action at container",
+   "numbers": {},
+   "feedback": "lid closes",
+   "needs": [
+    "body-drag"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "body-found-alarm",
+   "group": "stealth",
+   "what": "A person who sees a body screams and calls guards; a search starts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "scream",
+   "needs": [
+    "vision-cone-sight"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "accident-falling-object",
+   "group": "puzzles",
+   "what": "Damaging a hanging object over a target makes it fall and kill like an accident.",
+   "input": "shoot or rig it",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "accident-push-edge",
+   "group": "puzzles",
+   "what": "A person at a railing or balcony can be pushed off, counted as an accident.",
+   "input": "push action",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "accident-rigged-device",
+   "group": "puzzles",
+   "what": "A device (gas, wiring, grill, prop gun) can be sabotaged so it kills the next user as an accident.",
+   "input": "use item on device",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "accident-counted-clean",
+   "group": "scoring",
+   "what": "Accident deaths do not count as murders for witnesses or the rating.",
+   "input": "",
+   "numbers": {},
+   "feedback": "newspaper says accident",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "explosive-remote",
+   "group": "weapons",
+   "what": "A remote bomb is placed and set off by a button later.",
+   "input": "place then detonate",
+   "numbers": {},
+   "feedback": "explosion",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "explosives",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "item-pickup-carry",
+   "group": "inventory",
+   "what": "Items picked up go into a short carried list to choose from.",
+   "input": "pick up",
+   "numbers": {
+    "slots": "unknown"
+   },
+   "feedback": "inventory strip",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "inventory",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "guard-patrol-loop",
+   "group": "enemies",
+   "what": "A guard walks a loop with pauses and watches people.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "patrol-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guard-check-restricted",
+   "group": "enemies",
+   "what": "A guard reacts to anyone in a restricted room who lacks the right role.",
+   "input": "",
+   "numbers": {},
+   "feedback": "warning line",
+   "needs": [
+    "area-restriction-zones"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guard-shoot-hostile",
+   "group": "enemies",
+   "what": "A hostile guard shoots on sight and calls others.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alarm-raise-run",
+   "group": "enemies",
+   "what": "A person who sees a crime runs to a guard or alarm point; the whole level goes alert.",
+   "input": "",
+   "numbers": {},
+   "feedback": "alert music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "alarm-search-sweep",
+   "group": "enemies",
+   "what": "After an alarm guards sweep rooms one by one for a time before calming down.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "alarm-raise-run"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "police-arrive-alarm",
+   "group": "enemies",
+   "what": "Police arrive after an alarm and search; at high notoriety they shoot on sight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "alarm-raise-run",
+    "notoriety-level"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bodyguard-follow-target",
+   "group": "enemies",
+   "what": "Bodyguards stay near their target and check strangers closely.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "civilian-routine",
+   "group": "allies",
+   "what": "Civilians walk set routes with pauses; they sit, drink and talk in pairs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "npc-schedules",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "civilian-panic-flee",
+   "group": "allies",
+   "what": "Civilians who see a gun or a killing scream and flee to an exit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "scream",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "role-staff-routine",
+   "group": "allies",
+   "what": "Staff of each role walk their own route and area, which their outfit unlocks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "civilian-routine"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "target-routine-weakness",
+   "group": "enemies",
+   "what": "Each target follows a timed routine with private moments where they are alone or near a hazard.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "target-flee-escape",
+   "group": "enemies",
+   "what": "An alerted target runs for an exit; if they leave, the mission fails.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "camera-watcher-npc",
+   "group": "enemies",
+   "what": "A person watching camera screens sends guards when footage shows a crime.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "security-camera-record"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "guard-dog-scent",
+   "group": "enemies",
+   "what": "Dogs bark at the avatar and chase on scent.",
+   "input": "",
+   "numbers": {},
+   "feedback": "barking",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "crowd-blend",
+   "group": "stealth",
+   "what": "Dense crowds hide the avatar and slow watchers' recognition.",
+   "input": "walk in crowd",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "health-points",
+   "group": "health",
+   "what": "The avatar has a pool of health; damage lowers it and at zero the avatar dies.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "health bar or icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "health-regen-out-of-combat",
+   "group": "health",
+   "what": "Health slowly comes back a little when not hurt for a while.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "adrenaline-shot",
+   "group": "pickups",
+   "what": "A carried painkiller restores health.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "healing-items",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "mission-briefing-screen",
+   "group": "ui-menus",
+   "what": "Before a mission a screen shows targets, places and pictures.",
+   "input": "",
+   "numbers": {},
+   "feedback": "briefing pages",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loadout-armoury-screen",
+   "group": "ui-menus",
+   "what": "Before a mission the player picks the weapons and tools to bring; melee weapons cannot be kept.",
+   "input": "choose items",
+   "numbers": {},
+   "feedback": "armoury screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "starting-loadout",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-upgrade-shop",
+   "group": "economy",
+   "what": "Money buys upgrades (scope, silencer, larger clip, faster reload) for featured weapons.",
+   "input": "buy upgrade",
+   "numbers": {
+    "weapons": "5"
+   },
+   "feedback": "upgrade screen",
+   "needs": [
+    "mission-payment"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "upgrades",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-payment",
+   "group": "economy",
+   "what": "Finishing a mission pays money, reduced by witnesses, footage, kills of others and noise.",
+   "input": "",
+   "numbers": {
+    "top": "six figures"
+   },
+   "feedback": "payment tally",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "economy",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "expense-deductions",
+   "group": "economy",
+   "what": "The payment lists deductions such as bribes for witnesses or medical costs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tally lines",
+   "needs": [
+    "mission-payment"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mission-rating-rank",
+   "group": "scoring",
+   "what": "Each mission gives a rating from worst to best; the best needs no witnesses, no footage, cover never blown and only targets killed.",
+   "input": "",
+   "numbers": {
+    "ranks": "unknown"
+   },
+   "feedback": "rating title",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "newspaper-report",
+   "group": "ui-menus",
+   "what": "After a mission a newspaper page tells what the press knew: deaths, weapons, witness sketch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "newspaper screen",
+   "needs": [
+    "mission-rating-rank"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mission-stats-screen",
+   "group": "ui-menus",
+   "what": "A screen after a mission shows shots fired, kills, time and rating.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stats list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-bonus-tally",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "mission-targets-list",
+   "group": "quests",
+   "what": "A mission has one to four targets who must all die; the exit then opens.",
+   "input": "",
+   "numbers": {
+    "targets": "1 to 4"
+   },
+   "feedback": "target list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-exit-point",
+   "group": "level-pieces",
+   "what": "Reaching the exit point after the targets are dead ends the mission.",
+   "input": "reach it",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "mission-targets-list"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "reach-goal",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-fail-rules",
+   "group": "match-rules",
+   "what": "A mission fails if the avatar dies, a target escapes or, on some missions, an innocent person dies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fail screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mission-chain-replay",
+   "group": "progression",
+   "what": "Missions open one after another; finished ones can be replayed for a better rating.",
+   "input": "",
+   "numbers": {
+    "missions": "12"
+   },
+   "feedback": "mission list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hidden-collectible-item",
+   "group": "pickups",
+   "what": "An optional special item is hidden in each mission and unlocks for later use once carried out.",
+   "input": "find it and finish",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "collectibles",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "objective-text",
+   "group": "ui-hud",
+   "what": "The current goal is shown as a line of text.",
+   "input": "",
+   "numbers": {},
+   "feedback": "objective line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "objective-marker",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "map-screen-people",
+   "group": "ui-menus",
+   "what": "A map shows the level's floors with dots for people and targets.",
+   "input": "map button",
+   "numbers": {},
+   "feedback": "map with dots",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "map-screen",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar-hud",
+   "group": "ui-hud",
+   "what": "A bar or row of icons on screen shows current health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "health-bar",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-counter-hud",
+   "group": "ui-hud",
+   "what": "A number shows ammunition in the weapon and in reserve.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo numbers",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "ammo-counter",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A mark in the centre of the view or at the cursor shows where shots go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crosshair",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "crosshair",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "The player picks a difficulty that changes enemy toughness or timing windows.",
+   "input": "menu choice",
+   "numbers": {
+    "levels": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-limited-per-mission",
+   "group": "save",
+   "what": "Manual saves inside a mission are limited by difficulty; unlimited on easiest.",
+   "input": "save from menu",
+   "numbers": {
+    "saves": "unlimited / 7 / 3 / unknown"
+   },
+   "feedback": "saves left count",
+   "needs": [
+    "difficulty-select"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-slots",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-at-position",
+   "group": "save",
+   "what": "A save stores the avatar where they stand and loads there.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "save-limited-per-mission"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "death-restart-mission",
+   "group": "save",
+   "what": "On death the player loads a save or restarts the mission.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "game over screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "game-over-screen",
+   "group": "ui-menus",
+   "what": "When the run or the last life ends a game-over screen offers retry or quit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "game-over",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tutorial-prompt",
+   "group": "ui-hud",
+   "what": "Short on-screen hints teach a control the first time it is needed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hint text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "tutorial-prompts",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "world",
+   "what": "A non-interactive scene plays between play parts; it can usually be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "full scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loading-screen",
+   "group": "ui-menus",
+   "what": "A loading screen shows while the next area loads.",
+   "input": "",
+   "numbers": {},
+   "feedback": "loading screen, hints",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "loading-screen",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "alert-music-switch",
+   "group": "audio-feedback",
+   "what": "Music changes when people become alerted or hostile and calms when they do.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music shift",
+   "needs": [
+    "suspicion-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "npc-barks",
+   "group": "audio-feedback",
+   "what": "People say short lines when they notice, warn, search or panic.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "footstep-sounds",
+   "group": "audio-feedback",
+   "what": "Steps make sounds that match the ground surface.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "footsteps",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-third-person-follow",
+  "cam-orbit-stick",
+  "cam-wall-avoid",
+  "cam-shoulder-swap",
+  "cam-first-person-aim",
+  "walk",
+  "walk-is-quiet-default",
+  "run",
+  "run-draws-looks",
+  "sneak-crouch",
+  "context-action",
+  "action-menu-choice",
+  "door-open",
+  "door-locked-key",
+  "keyhole-peek",
+  "disguise-take-clothes",
+  "disguise-role-access",
+  "disguise-wrong-behaviour",
+  "area-restriction-zones",
+  "trespass-warning",
+  "suspicion-meter",
+  "suspicion-hud-meter",
+  "vision-cone-sight",
+  "noise-alerts",
+  "witness-flag",
+  "witness-elimination",
+  "notoriety-off-easy",
+  "garrote-from-behind",
+  "subdue-knockout",
+  "melee-attack",
+  "melee-improvised-weapon",
+  "coin-distraction",
+  "shoot-aim",
+  "weapon-silenced-pistol",
+  "weapon-rifle-shotgun-smg",
+  "weapon-carry-visible",
+  "ammo-reserve",
+  "ammo-clip-reload",
+  "weapon-switch",
+  "body-drag",
+  "body-hide-container",
+  "body-found-alarm",
+  "accident-push-edge",
+  "accident-counted-clean",
+  "item-pickup-carry",
+  "guard-patrol-loop",
+  "guard-check-restricted",
+  "guard-shoot-hostile",
+  "alarm-raise-run",
+  "alarm-search-sweep",
+  "civilian-routine",
+  "civilian-panic-flee",
+  "role-staff-routine",
+  "target-routine-weakness",
+  "health-points",
+  "health-regen-out-of-combat",
+  "adrenaline-shot",
+  "mission-briefing-screen",
+  "loadout-armoury-screen",
+  "mission-payment",
+  "expense-deductions",
+  "mission-rating-rank",
+  "newspaper-report",
+  "mission-stats-screen",
+  "mission-targets-list",
+  "mission-exit-point",
+  "mission-fail-rules",
+  "mission-chain-replay",
+  "objective-text",
+  "map-screen-people",
+  "health-bar-hud",
+  "ammo-counter-hud",
+  "crosshair",
+  "difficulty-select",
+  "save-limited-per-mission",
+  "save-at-position",
+  "autosave",
+  "death-restart-mission",
+  "game-over-screen",
+  "tutorial-prompt",
+  "cutscene-play",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "loading-screen",
+  "music-per-area",
+  "alert-music-switch",
+  "npc-barks",
+  "footstep-sounds",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "How fast each role sees through a disguise, and at what range, is from memory.",
+  "The suspicion stages (unsure, alert, hostile) and their timings are from memory.",
+  "Save count on the hardest difficulty (1 or 0) is not confirmed.",
+  "Mission count: sources give 11, 12 or 13.",
+  "Exact payment formula by rating is not known."
+ ]
+}

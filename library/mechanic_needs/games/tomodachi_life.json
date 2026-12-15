@@ -1,0 +1,1353 @@
+{
+ "key": "tomodachi_life",
+ "world": "other: one small island of single-screen venues around an apartment building",
+ "camera": [
+  "fixed",
+  "screen"
+ ],
+ "unit": "island stage",
+ "atoms": [
+  {
+   "id": "isometric",
+   "group": "camera",
+   "what": "A fixed tilted bird's-eye view shows the building and venues; no free camera.",
+   "input": "",
+   "numbers": {},
+   "feedback": "whole island or one venue on screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "isometric",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-cut-on-zone",
+   "group": "camera",
+   "what": "Choosing a venue or room cuts to a fixed view of that place.",
+   "input": "tap a venue",
+   "numbers": {},
+   "feedback": "island map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cutscene-close-up-request",
+   "group": "camera",
+   "what": "A request or event cuts to a closer view of the resident or the stage.",
+   "input": "",
+   "numbers": {},
+   "feedback": "zoom-in scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "no-avatar",
+   "group": "movement",
+   "what": "The player has no body; all play is through menus and tapping residents.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "no-avatar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "character-customiser",
+   "group": "meta",
+   "what": "Build a resident from parts: face, hair, body size, colours, name, gender, birthday.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "editor screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "character-customiser",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "resident-voice-tts",
+   "group": "audio-feedback",
+   "what": "Each resident speaks its lines with a synthetic voice whose preset, pitch and speed are chosen at creation.",
+   "input": "",
+   "numbers": {
+    "presets": "6"
+   },
+   "feedback": "spoken lines",
+   "needs": [
+    "character-customiser"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "personality-trait-sliders",
+   "group": "meta",
+   "what": "A personality is set from five sliders that pick one of a set of kinds in groups; it sets walking speed, speech style, likes and reactions.",
+   "input": "sliders at creation",
+   "numbers": {
+    "traits": "5",
+    "kinds": "16",
+    "groups": "4"
+   },
+   "feedback": "personality label",
+   "needs": [
+    "character-customiser"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "move-in-out",
+   "group": "world",
+   "what": "New residents move into the building up to a cap; grown children and travellers can leave.",
+   "input": "",
+   "numbers": {
+    "cap": "100 residents"
+   },
+   "feedback": "moving scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "move-in-out",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "apartment-grows",
+   "group": "world",
+   "what": "The building gets more floors as residents are added.",
+   "input": "",
+   "numbers": {},
+   "feedback": "building visibly taller",
+   "needs": [
+    "move-in-out"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "room-per-resident",
+   "group": "world",
+   "what": "Each resident has its own room that can be visited and shows them at home.",
+   "input": "tap a window",
+   "numbers": {},
+   "feedback": "room view",
+   "needs": [
+    "move-in-out"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "room-interior-style",
+   "group": "economy",
+   "what": "A room's interior style can be bought and applied; one special style is very expensive.",
+   "input": "",
+   "numbers": {
+    "special style": "20000 money"
+   },
+   "feedback": "room look changes",
+   "needs": [
+    "room-per-resident",
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-schedules",
+   "group": "enemies",
+   "what": "Residents wander between their rooms and venues, eat, and sleep at night and sometimes in the day, following the real clock.",
+   "input": "",
+   "numbers": {},
+   "feedback": "room lights out when asleep",
+   "needs": [
+    "move-in-out"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "npc-schedules",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "time-real-clock",
+   "group": "time",
+   "what": "Island time follows the device clock; day and night and daily events follow real hours.",
+   "input": "",
+   "numbers": {
+    "news": "7 AM and 7 PM",
+    "night market": "5-9 PM"
+   },
+   "feedback": "sky colour",
+   "needs": [
+    "npc-schedules"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "life-needs",
+   "group": "enemies",
+   "what": "Residents grow hungry or want something on a timer and raise a request.",
+   "input": "",
+   "numbers": {
+    "interval": "unknown"
+   },
+   "feedback": "thought bubble icon",
+   "needs": [
+    "npc-schedules"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "life-needs",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "request-attention-wave",
+   "group": "ui-hud",
+   "what": "A resident with a request hops and waves in its window until tapped.",
+   "input": "",
+   "numbers": {},
+   "feedback": "jump and wave animation, icon over window",
+   "needs": [
+    "life-needs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "request-kinds",
+   "group": "quests",
+   "what": "A request asks for food, a garment, a hat, advice about a friend or crush, or to play a small game.",
+   "input": "",
+   "numbers": {},
+   "feedback": "request dialogue",
+   "needs": [
+    "life-needs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "happiness-meter",
+   "group": "progression",
+   "what": "Each resident has a happiness meter that fills when requests are met, they eat liked food or get gifts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "meter bar in room",
+   "needs": [
+    "life-needs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "happiness-level-up",
+   "group": "progression",
+   "what": "A full happiness meter gives a level and the resident asks to be given a present.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level-up fanfare",
+   "needs": [
+    "happiness-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-up-pick-gift",
+   "group": "progression",
+   "what": "On a level up the player picks one present from a short list: an item, a phrase, a song genre, a room style, money or a hat.",
+   "input": "pick from list",
+   "numbers": {
+    "choices": "about 4 (memory)"
+   },
+   "feedback": "gift menu",
+   "needs": [
+    "happiness-level-up"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "gift-hat-clothes-from-level",
+   "group": "progression",
+   "what": "From a set level the player may also give owned clothes and hats as presents.",
+   "input": "",
+   "numbers": {
+    "level": "20"
+   },
+   "feedback": "wardrobe list",
+   "needs": [
+    "happiness-level-up"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "problems-solved-count",
+   "group": "progression",
+   "what": "A running count of solved requests unlocks venues.",
+   "input": "",
+   "numbers": {
+    "all unlocks": "about 50"
+   },
+   "feedback": "counter in town hall",
+   "needs": [
+    "request-kinds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "food-groups-stock",
+   "group": "economy",
+   "what": "Food in the shop comes in four groups; each day up to five specials rotate in.",
+   "input": "",
+   "numbers": {
+    "groups": "4",
+    "daily specials": "5"
+   },
+   "feedback": "shop list",
+   "needs": [
+    "shop-buy-with-currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "food-taste-reaction",
+   "group": "enemies",
+   "what": "Each resident has favourite and hated foods; eating shows a reaction from loved to worst, and a favourite gives extra happiness.",
+   "input": "",
+   "numbers": {
+    "reaction steps": "about 6 (memory)"
+   },
+   "feedback": "reaction animation, sparkle or disgust",
+   "needs": [
+    "food-groups-stock",
+    "happiness-meter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "food-favourite-learn",
+   "group": "progression",
+   "what": "Favourite and worst foods are recorded once discovered and shown in the resident's profile.",
+   "input": "",
+   "numbers": {},
+   "feedback": "profile list",
+   "needs": [
+    "food-taste-reaction"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hunger",
+   "group": "health",
+   "what": "A hungry resident always accepts food given in answer to the hunger request.",
+   "input": "",
+   "numbers": {},
+   "feedback": "satisfied animation",
+   "needs": [
+    "life-needs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hunger",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wearable-cosmetics",
+   "group": "inventory",
+   "what": "Clothes and hats can be bought and put on residents; costumes and hair pieces count as hats.",
+   "input": "",
+   "numbers": {
+    "clothing groups": "5",
+    "hats": "157"
+   },
+   "feedback": "resident outfit changes",
+   "needs": [
+    "shop-buy-with-currency"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "wearable-cosmetics",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clothes-daily-specials",
+   "group": "economy",
+   "what": "Up to five outfit specials appear in the clothes shop each day; a section follows the real season.",
+   "input": "",
+   "numbers": {
+    "daily specials": "5"
+   },
+   "feedback": "shop list",
+   "needs": [
+    "wearable-cosmetics",
+    "time-real-clock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "calendar-events",
+   "group": "time",
+   "what": "Birthdays and seasonal events happen on real dates.",
+   "input": "",
+   "numbers": {},
+   "feedback": "party scene",
+   "needs": [
+    "time-real-clock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "calendar-events",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-gold",
+   "group": "economy",
+   "what": "Money is earned from requests, daily donations at the fountain and selling valuables, and spent in shops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "money counter",
+   "needs": [
+    "life-needs"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "Shops sell food, clothes, hats and interiors for money.",
+   "input": "tap item then buy",
+   "numbers": {},
+   "feedback": "money falls",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sell-valuables-pawn",
+   "group": "economy",
+   "what": "Treasures won or found can be sold at a pawn shop for money.",
+   "input": "pick a treasure",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "daily-donation-fountain",
+   "group": "economy",
+   "what": "Some residents give money at the fountain each day.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coins scene",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "relationships",
+   "group": "allies",
+   "what": "Each pair of residents has a relationship value; meetings raise it and they become friends.",
+   "input": "",
+   "numbers": {},
+   "feedback": "friend list in profile",
+   "needs": [
+    "npc-schedules"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "relationships",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "relationship-argument",
+   "group": "allies",
+   "what": "Friends sometimes argue; the player can only help by giving a gift or advice, and the quarrel ends after time or a make-up.",
+   "input": "",
+   "numbers": {
+    "frequency": "unknown"
+   },
+   "feedback": "angry cloud icon",
+   "needs": [
+    "relationships"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "romance-crush",
+   "group": "allies",
+   "what": "A resident can fall for another of the opposite gender and similar age and asks the player for advice.",
+   "input": "",
+   "numbers": {},
+   "feedback": "heart thought bubble",
+   "needs": [
+    "relationships"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "romance-confession",
+   "group": "allies",
+   "what": "The resident confesses at a set venue; the other accepts or rejects based on relationship, and dating starts.",
+   "input": "advise yes or no",
+   "numbers": {},
+   "feedback": "confession scene",
+   "needs": [
+    "romance-crush"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "romance-one-partner",
+   "group": "allies",
+   "what": "A resident dates only one partner at a time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "couple marker",
+   "needs": [
+    "romance-confession"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "proposal-focus-minigame",
+   "group": "puzzles",
+   "what": "To propose, the player keeps the resident focused three times; success makes the proposal, always accepted.",
+   "input": "tap at the right time",
+   "numbers": {
+    "steps": "3"
+   },
+   "feedback": "bouquet scene",
+   "needs": [
+    "romance-one-partner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "marriage-house",
+   "group": "world",
+   "what": "A married couple moves into its own house; divorce is possible.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wedding scene, house on island",
+   "needs": [
+    "proposal-focus-minigame"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "breeding-family",
+   "group": "allies",
+   "what": "A married couple can have a child who lives with them, is babysat on request and grows up.",
+   "input": "",
+   "numbers": {},
+   "feedback": "baby scene",
+   "needs": [
+    "marriage-house"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "breeding-family",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "child-grow-leave",
+   "group": "allies",
+   "what": "A grown child chooses to move into the building or leave the island.",
+   "input": "choose",
+   "numbers": {},
+   "feedback": "farewell scene",
+   "needs": [
+    "breeding-family"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "compatibility-test",
+   "group": "interaction",
+   "what": "A tester gives a pair of residents a compatibility score or a seven-day forecast.",
+   "input": "pick two",
+   "numbers": {},
+   "feedback": "score dial",
+   "needs": [
+    "relationships"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "news-broadcast-random",
+   "group": "time",
+   "what": "At set hours a random resident reads island news and three random residents reply with random lines; items are stored and can be locked.",
+   "input": "",
+   "numbers": {
+    "items stored": "50",
+    "repliers": "3"
+   },
+   "feedback": "news show",
+   "needs": [
+    "time-real-clock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dream-watch",
+   "group": "interaction",
+   "what": "A sleeping resident can be looked in on to watch a random dream scene; an item from it appears when it wakes.",
+   "input": "tap sleeping resident",
+   "numbers": {},
+   "feedback": "dream scene",
+   "needs": [
+    "npc-schedules"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "face-doodle-sleeping",
+   "group": "interaction",
+   "what": "The player can draw on a sleeping resident's face.",
+   "input": "draw",
+   "numbers": {},
+   "feedback": "marks on face",
+   "needs": [
+    "dream-watch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "concert-stage",
+   "group": "interaction",
+   "what": "Up to seven residents perform a learned genre with lyrics the player types; bands and songs can be saved.",
+   "input": "pick band, genre, lyrics",
+   "numbers": {
+    "band size": "1-7"
+   },
+   "feedback": "music performance",
+   "needs": [
+    "level-up-pick-gift"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rap-battle",
+   "group": "interaction",
+   "what": "Two residents trade rhymed insults until one cannot reply.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rhyme scene",
+   "needs": [
+    "relationships"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "venue-group-events",
+   "group": "interaction",
+   "what": "Venues host scheduled group events: drawing contest, quick questions, chats, barbecue, disc throwing, magic show.",
+   "input": "",
+   "numbers": {
+    "quirky questions": "3 to 8 residents"
+   },
+   "feedback": "event scene",
+   "needs": [
+    "time-real-clock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mystery-bag-buy",
+   "group": "economy",
+   "what": "A night market sells mystery bags of random items.",
+   "input": "",
+   "numbers": {
+    "cost": "50",
+    "items": "3"
+   },
+   "feedback": "bag opens",
+   "needs": [
+    "currency-gold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "arcade-quest-mini",
+   "group": "puzzles",
+   "what": "A small turn-based game in which four residents fight bosses.",
+   "input": "",
+   "numbers": {
+    "party": "4"
+   },
+   "feedback": "small battle screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "photo-mode",
+   "group": "interaction",
+   "what": "A photo studio takes pictures of pairs, groups or the whole island.",
+   "input": "",
+   "numbers": {
+    "group up to": "9"
+   },
+   "feedback": "photo saved",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "photo-mode",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "traveller-visitors",
+   "group": "world",
+   "what": "Travellers arrive at the port, stay at a campground, may sell special food, then leave; a guest book lists them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "guest book",
+   "needs": [
+    "move-in-out"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "leaderboards",
+   "group": "ui-menus",
+   "what": "A rankings board lists residents in ten categories with no effect on play.",
+   "input": "",
+   "numbers": {
+    "rankings": "10"
+   },
+   "feedback": "board",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "leaderboards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "venue-unlock-by-progress",
+   "group": "progression",
+   "what": "New venues open as residents move in, levels are reached and problems are solved.",
+   "input": "",
+   "numbers": {
+    "town hall": "second resident",
+    "concert hall": "a level 2 resident"
+   },
+   "feedback": "new building appears",
+   "needs": [
+    "problems-solved-count"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "nested-mini-game",
+   "group": "puzzles",
+   "what": "A request can start one of thirteen small games against the asking resident.",
+   "input": "",
+   "numbers": {
+    "games": "13"
+   },
+   "feedback": "mini-game screen",
+   "needs": [
+    "request-kinds"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "nested-mini-game",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mini-catch-drop",
+   "group": "puzzles",
+   "what": "Catch an item dropped from above; two tries.",
+   "input": "",
+   "numbers": {
+    "tries": "2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mini-card-duel",
+   "group": "puzzles",
+   "what": "A higher-or-lower or pair card duel against the resident.",
+   "input": "",
+   "numbers": {},
+   "feedback": "card table",
+   "needs": [
+    "nested-mini-game"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mini-silhouette-quiz",
+   "group": "puzzles",
+   "what": "Guess an object from its shadow, a pixelated picture or a zoomed crop; three right in a row to win.",
+   "input": "",
+   "numbers": {
+    "streak": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "nested-mini-game"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mini-true-false-facts",
+   "group": "puzzles",
+   "what": "Answer true or false about facts on two residents.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "nested-mini-game"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mini-pair-matching",
+   "group": "puzzles",
+   "what": "Turn over cards on a grid to find pairs within a mistake limit.",
+   "input": "",
+   "numbers": {
+    "grid": "4 x 3",
+    "pairs": "6",
+    "mistakes": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "nested-mini-game"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mini-tap-push-ring",
+   "group": "puzzles",
+   "what": "Tap fast to push the resident out of a ring.",
+   "input": "rapid tap",
+   "numbers": {},
+   "feedback": "ring",
+   "needs": [
+    "nested-mini-game"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "minigame-prize-boxes",
+   "group": "pickups",
+   "what": "A win lets the player pick one of three boxes of different size holding a random treasure; a loss gives junk.",
+   "input": "pick box",
+   "numbers": {
+    "boxes": "3"
+   },
+   "feedback": "box opens",
+   "needs": [
+    "nested-mini-game"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inventory-treasures",
+   "group": "inventory",
+   "what": "Won and given items are kept in a store list to give or sell.",
+   "input": "",
+   "numbers": {},
+   "feedback": "list screen",
+   "needs": [
+    "minigame-prize-boxes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "use-item-on-npc",
+   "group": "interaction",
+   "what": "The player gives a chosen item from storage to a resident.",
+   "input": "pick item, pick resident",
+   "numbers": {},
+   "feedback": "reaction",
+   "needs": [
+    "inventory-treasures"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "resident-profile",
+   "group": "ui-menus",
+   "what": "A profile screen shows a resident's level, personality, likes, friends and partner.",
+   "input": "tap resident",
+   "numbers": {},
+   "feedback": "profile card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "island-map-menu",
+   "group": "ui-menus",
+   "what": "A map screen lists venues to jump to.",
+   "input": "tap venue",
+   "numbers": {},
+   "feedback": "map",
+   "needs": [
+    "camera-cut-on-zone"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "no-fail-state",
+   "group": "match-rules",
+   "what": "There is no losing and no end; unhappy residents only ask more.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress saves automatically.",
+   "input": "",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-box-press",
+   "group": "dialogue",
+   "what": "Lines appear in a text box and advance with a tap.",
+   "input": "tap",
+   "numbers": {},
+   "feedback": "text box",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-choice",
+   "group": "dialogue",
+   "what": "Some requests ask the player to pick an answer, such as advice yes or no or a phrase to teach.",
+   "input": "pick option",
+   "numbers": {},
+   "feedback": "choice buttons",
+   "needs": [
+    "dialogue-box-press"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "teach-phrase-catchphrase",
+   "group": "dialogue",
+   "what": "The player can type a phrase or catchphrase for a resident to use in its lines.",
+   "input": "type text",
+   "numbers": {},
+   "feedback": "resident says it",
+   "needs": [
+    "dialogue-choice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen leads into the island.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "isometric",
+  "camera-cut-on-zone",
+  "cutscene-close-up-request",
+  "no-avatar",
+  "character-customiser",
+  "resident-voice-tts",
+  "personality-trait-sliders",
+  "move-in-out",
+  "apartment-grows",
+  "room-per-resident",
+  "room-interior-style",
+  "npc-schedules",
+  "time-real-clock",
+  "life-needs",
+  "request-attention-wave",
+  "request-kinds",
+  "happiness-meter",
+  "happiness-level-up",
+  "level-up-pick-gift",
+  "gift-hat-clothes-from-level",
+  "problems-solved-count",
+  "food-groups-stock",
+  "food-taste-reaction",
+  "food-favourite-learn",
+  "hunger",
+  "wearable-cosmetics",
+  "clothes-daily-specials",
+  "calendar-events",
+  "currency-gold",
+  "shop-buy-with-currency",
+  "sell-valuables-pawn",
+  "daily-donation-fountain",
+  "relationships",
+  "relationship-argument",
+  "romance-crush",
+  "romance-confession",
+  "romance-one-partner",
+  "proposal-focus-minigame",
+  "marriage-house",
+  "breeding-family",
+  "child-grow-leave",
+  "compatibility-test",
+  "news-broadcast-random",
+  "dream-watch",
+  "face-doodle-sleeping",
+  "concert-stage",
+  "rap-battle",
+  "venue-group-events",
+  "mystery-bag-buy",
+  "arcade-quest-mini",
+  "photo-mode",
+  "traveller-visitors",
+  "leaderboards",
+  "venue-unlock-by-progress",
+  "nested-mini-game",
+  "mini-catch-drop",
+  "mini-card-duel",
+  "mini-silhouette-quiz",
+  "mini-true-false-facts",
+  "mini-pair-matching",
+  "mini-tap-push-ring",
+  "minigame-prize-boxes",
+  "inventory-treasures",
+  "use-item-on-npc",
+  "resident-profile",
+  "island-map-menu",
+  "no-fail-state",
+  "autosave",
+  "dialogue-box-press",
+  "dialogue-choice",
+  "teach-phrase-catchphrase",
+  "title-menu"
+ ],
+ "not_sure": [
+  "Hunger and request intervals per resident are not known.",
+  "How friendship values rise and how often arguments start is not known.",
+  "Exact venue unlock order beyond the few guide facts is unsure."
+ ]
+}

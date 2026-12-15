@@ -1,0 +1,83 @@
+{
+ "key": "wordle",
+ "title": "Minimum playable area: one board of 6 rows by 5 columns and a three-row keyboard (no levels)",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "BOARD",
+   "rect": [
+    0,
+    0,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "KEYBOARD",
+   "rect": [
+    10,
+    0,
+    14,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    10,
+    6
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    5,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 6
+  },
+  {
+   "kind": "goal",
+   "at": [
+    18,
+    7
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1"
+ ]
+}

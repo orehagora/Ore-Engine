@@ -1,0 +1,114 @@
+{
+ "key": "parappa_the_rapper",
+ "title": "Stage 1 one song set: stage with teacher in front and audience; 5 more stages",
+ "archetype": "stage",
+ "grid": 2,
+ "speed": 2.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "area",
+   "label": "AUDIENCE",
+   "rect": [
+    0,
+    0,
+    12,
+    8
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "STAGE",
+   "rect": [
+    12,
+    0,
+    16,
+    10
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BACKSTAGE",
+   "rect": [
+    28,
+    0,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    12,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    28,
+    1
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    5,
+    4
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    19,
+    5
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    31,
+    4
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    33,
+    4
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2"
+ ],
+ "optional": [],
+ "notes": []
+}

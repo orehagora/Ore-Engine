@@ -1,0 +1,1058 @@
+{
+ "key": "the_talos_principle",
+ "world": "fixed levels",
+ "camera": [
+  "first person",
+  "third person follow"
+ ],
+ "unit": "puzzle chamber",
+ "atoms": [
+  {
+   "id": "first-person",
+   "group": "camera",
+   "what": "Eye-level view with a centre dot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "centre dot",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "third-person",
+   "group": "camera",
+   "what": "An option plays the game from behind the robot body.",
+   "input": "toggle view",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-look",
+   "group": "camera",
+   "what": "The mouse turns the view.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "first-person"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "mouse-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The robot walks and runs with no stamina.",
+   "input": "stick and run key",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "A short hop onto boxes and ledges.",
+   "input": "press jump",
+   "numbers": {
+    "height": "about one box"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ladder-climb",
+   "group": "movement",
+   "what": "Ladders are climbed by holding forward or back.",
+   "input": "hold forward at ladder",
+   "numbers": {
+    "default": "3 segments"
+   },
+   "feedback": "",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fan-lift-stream",
+   "group": "level-pieces",
+   "what": "A fan's air stream lifts the player, boxes and tools placed on boxes, with a little air control.",
+   "input": "stand in stream",
+   "numbers": {
+    "push speed": "9.0",
+    "stream": "4.0 x 1.5 x 1.5",
+    "air control": "0.4"
+   },
+   "feedback": "air ripples",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fan-movable-angled",
+   "group": "level-pieces",
+   "what": "Some fans can be picked up, set down and angled to aim the stream.",
+   "input": "pick up and place",
+   "numbers": {},
+   "feedback": "fan",
+   "needs": [
+    "fan-lift-stream"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "grab-hold-object",
+   "group": "interaction",
+   "what": "The player picks up a device or box in reach and carries it in front.",
+   "input": "press use",
+   "numbers": {
+    "reach": "about 3 m (memory)"
+   },
+   "feedback": "held item in view",
+   "needs": [
+    "walking"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "carry-one-item",
+   "group": "inventory",
+   "what": "Only one device or box is carried at a time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "box-stack-step",
+   "group": "level-pieces",
+   "what": "Boxes are stacked and used as steps or weights.",
+   "input": "place box",
+   "numbers": {},
+   "feedback": "box",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "death-zone-respawn",
+   "group": "hazards",
+   "what": "Death areas and guardians kill; the player returns to the last checkpoint with the room reset.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fade",
+   "needs": [
+    "checkpoints"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "checkpoints",
+   "group": "save",
+   "what": "Checkpoint points set where the player respawns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-fall-damage",
+   "group": "health",
+   "what": "Falls do not hurt.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tool-jammer",
+   "group": "puzzles",
+   "what": "A portable jammer placed within range switches off a plasma door, mine or turret it is aimed at.",
+   "input": "place and aim",
+   "numbers": {},
+   "feedback": "beam to target",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-connector-beam",
+   "group": "puzzles",
+   "what": "A portable connector links a generator to a receiver in a straight beam and can chain through other connectors.",
+   "input": "place and link",
+   "numbers": {},
+   "feedback": "coloured beam",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "beam-colour-receiver",
+   "group": "puzzles",
+   "what": "Generators and receivers are red or blue; a receiver must be fed the right colour for a set time before its targets switch.",
+   "input": "link beam",
+   "numbers": {
+    "charge": "1.5 s"
+   },
+   "feedback": "receiver lights",
+   "needs": [
+    "tool-connector-beam"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "beam-line-of-sight",
+   "group": "puzzles",
+   "what": "A beam needs a clear straight line; anything in between breaks it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "beam cut",
+   "needs": [
+    "tool-connector-beam"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-platform-carry",
+   "group": "puzzles",
+   "what": "A flat platform tile carries items and works with the recorder.",
+   "input": "place",
+   "numbers": {},
+   "feedback": "platform",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-time-recorder",
+   "group": "puzzles",
+   "what": "Record your own actions, then a ghost copy replays them while you act alongside.",
+   "input": "start, act, stop",
+   "numbers": {},
+   "feedback": "ghost copy",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "recorder-pause-points",
+   "group": "puzzles",
+   "what": "While recording, pause points make the ghost wait.",
+   "input": "press pause during recording",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tool-time-recorder"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "tool-light-refractor",
+   "group": "puzzles",
+   "what": "A crystal refractor bends a beam to reach a switch.",
+   "input": "place and aim",
+   "numbers": {},
+   "feedback": "bent beam",
+   "needs": [
+    "tool-connector-beam"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "pressure-plates-held",
+   "group": "level-pieces",
+   "what": "A plate is pressed by the player, a box or a tool; releasing it switches targets off.",
+   "input": "stand or place",
+   "numbers": {},
+   "feedback": "plate lit",
+   "needs": [
+    "box-stack-step"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pressure-plates-held",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "switch-lever-toggle",
+   "group": "level-pieces",
+   "what": "A switch toggles its targets.",
+   "input": "press use",
+   "numbers": {},
+   "feedback": "lever",
+   "needs": [
+    "interact-use"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interact-use",
+   "group": "interaction",
+   "what": "One button uses what the player looks at.",
+   "input": "press use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "interact-use",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "plasma-door",
+   "group": "level-pieces",
+   "what": "A plasma barrier door opens when jammed or when its activator is on.",
+   "input": "",
+   "numbers": {
+    "size": "3.0 x 6.0 m"
+   },
+   "feedback": "shimmering wall",
+   "needs": [
+    "tool-jammer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fence-lowering",
+   "group": "level-pieces",
+   "what": "A fence drops when activated, cannot be jammed and often makes a shortcut.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fence drops",
+   "needs": [
+    "switch-lever-toggle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-block-barrier",
+   "group": "level-pieces",
+   "what": "An invisible barrier stops the player carrying tools past it, keeping tools in their room.",
+   "input": "",
+   "numbers": {
+    "size": "2.0 x 4.0 m"
+   },
+   "feedback": "flash on touch",
+   "needs": [
+    "grab-hold-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "keys-and-doors",
+   "group": "level-pieces",
+   "what": "A key opens only its linked gate.",
+   "input": "pick up key",
+   "numbers": {},
+   "feedback": "gate opens",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "keys-and-doors",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trigger-zone",
+   "group": "level-pieces",
+   "what": "Invisible zones switch targets on entry and off on exit, may delay a signal or show a message.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-mine-patrol",
+   "group": "enemies",
+   "what": "A floating mine patrols a marked path, reversing at the end, and blows up the player within range; it can carry a box.",
+   "input": "",
+   "numbers": {
+    "kill range": "5.0 m"
+   },
+   "feedback": "beeping",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-mine-passive-push",
+   "group": "enemies",
+   "what": "A passive mine patrols the same way but pushes the player away instead of killing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bump",
+   "needs": [
+    "enemy-mine-patrol"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-turret-sweep",
+   "group": "enemies",
+   "what": "A fixed turret sweeps an arc and fires at the player within range; activators and jammers switch it off.",
+   "input": "",
+   "numbers": {
+    "range": "1-10 m",
+    "arc": "90 degrees"
+   },
+   "feedback": "laser",
+   "needs": [
+    "enemy-ai"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ai",
+   "group": "enemies",
+   "what": "Guardians follow set paths and sense distance only.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jam-silences-guardian",
+   "group": "puzzles",
+   "what": "A jammed guardian stops and is harmless while jammed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "frozen guardian",
+   "needs": [
+    "tool-jammer",
+    "enemy-mine-patrol"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tile-piece-collect",
+   "group": "pickups",
+   "what": "Each chamber holds one tile piece of seven shapes in five colours.",
+   "input": "",
+   "numbers": {
+    "shapes": "7",
+    "colours": "5"
+   },
+   "feedback": "floating piece",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tile-piece-colour-roles",
+   "group": "progression",
+   "what": "Piece colour sets its use: one opens areas, one gives tools, one opens the tower, one opens a deep secret.",
+   "input": "",
+   "numbers": {},
+   "feedback": "colour",
+   "needs": [
+    "tile-piece-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tile-board-fit-door",
+   "group": "puzzles",
+   "what": "A gate's lock is a board to be filled exactly with held pieces by placing and rotating them.",
+   "input": "place and rotate pieces",
+   "numbers": {
+    "board": "1x1 to 8x8"
+   },
+   "feedback": "board screen",
+   "needs": [
+    "tile-piece-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tool-unlock-by-piece",
+   "group": "progression",
+   "what": "Collecting a set of tool pieces unlocks the next tool.",
+   "input": "",
+   "numbers": {},
+   "feedback": "new tool banner",
+   "needs": [
+    "tile-piece-colour-roles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "star-hidden-collect",
+   "group": "pickups",
+   "what": "Hidden stars need surprising use of tools, sometimes across chambers or outside them.",
+   "input": "",
+   "numbers": {
+    "total": "30 (unconfirmed)"
+   },
+   "feedback": "star",
+   "needs": [
+    "tile-piece-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "star-door-gate",
+   "group": "progression",
+   "what": "Star doors and portals need a number of stars and lead to bonus areas.",
+   "input": "",
+   "numbers": {},
+   "feedback": "star count",
+   "needs": [
+    "star-hidden-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "portal-teleport",
+   "group": "level-pieces",
+   "what": "Portals teleport to a chamber or hub of the same episode.",
+   "input": "walk in",
+   "numbers": {},
+   "feedback": "swirl",
+   "needs": [
+    "tile-piece-collect"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hub-world",
+   "group": "world",
+   "what": "Hubs link to separate closed chambers; three hubs plus a central area unlock with pieces.",
+   "input": "",
+   "numbers": {
+    "hubs": "3",
+    "puzzles": "over 120"
+   },
+   "feedback": "",
+   "needs": [
+    "tile-board-fit-door"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hub-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tower-floors",
+   "group": "progression",
+   "what": "A tall tower is climbed floor by floor with harder puzzles toward an ending.",
+   "input": "",
+   "numbers": {
+    "floors": "5 plus 1"
+   },
+   "feedback": "floor banner",
+   "needs": [
+    "hub-world"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "signpost-hint",
+   "group": "ui-hud",
+   "what": "Sign markers point toward objectives.",
+   "input": "",
+   "numbers": {},
+   "feedback": "arrow signs",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "terminal-text-dialogue",
+   "group": "dialogue",
+   "what": "Terminals show text pages with answer options that change the conversation and can switch targets.",
+   "input": "pick answer",
+   "numbers": {},
+   "feedback": "terminal screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-choice",
+   "group": "dialogue",
+   "what": "Answers chosen at terminals shape later talks and the ending path.",
+   "input": "pick",
+   "numbers": {},
+   "feedback": "options",
+   "needs": [
+    "terminal-text-dialogue"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "narrator-voice",
+   "group": "dialogue",
+   "what": "A voice speaks from above at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hidden-messenger-find",
+   "group": "quests",
+   "what": "Hidden figures can be freed; three are needed for one ending.",
+   "input": "",
+   "numbers": {
+    "needed": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "hub-world"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "endings-by-final-state",
+   "group": "quests",
+   "what": "Three endings: leave early, climb the tower, or finish every secret; plus a hidden one.",
+   "input": "",
+   "numbers": {
+    "endings": "3+"
+   },
+   "feedback": "ending scene",
+   "needs": [
+    "tower-floors"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-fail-state",
+   "group": "match-rules",
+   "what": "There is no clock and no lose state besides respawning.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress saves at checkpoints and on solving.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "collection-screen",
+   "group": "ui-menus",
+   "what": "A screen lists held pieces and stars.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lists",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "audio-log-collect",
+   "group": "pickups",
+   "what": "Recordings and text notes are found in the hubs.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "voice or text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "Title screen with continue and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Sound, graphics and view options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-none",
+   "group": "ui-hud",
+   "what": "There is no combat HUD, only a centre dot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-editor",
+   "group": "meta",
+   "what": "A built-in editor places devices and guardians with default settings.",
+   "input": "editor",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "first-person",
+  "third-person",
+  "mouse-look",
+  "walking",
+  "jump",
+  "ladder-climb",
+  "fan-lift-stream",
+  "fan-movable-angled",
+  "grab-hold-object",
+  "carry-one-item",
+  "box-stack-step",
+  "death-zone-respawn",
+  "checkpoints",
+  "no-fall-damage",
+  "tool-jammer",
+  "tool-connector-beam",
+  "beam-colour-receiver",
+  "beam-line-of-sight",
+  "tool-platform-carry",
+  "tool-time-recorder",
+  "recorder-pause-points",
+  "tool-light-refractor",
+  "pressure-plates-held",
+  "switch-lever-toggle",
+  "interact-use",
+  "plasma-door",
+  "fence-lowering",
+  "tool-block-barrier",
+  "keys-and-doors",
+  "trigger-zone",
+  "enemy-mine-patrol",
+  "enemy-mine-passive-push",
+  "enemy-turret-sweep",
+  "enemy-ai",
+  "jam-silences-guardian",
+  "tile-piece-collect",
+  "tile-piece-colour-roles",
+  "tile-board-fit-door",
+  "tool-unlock-by-piece",
+  "star-hidden-collect",
+  "star-door-gate",
+  "portal-teleport",
+  "hub-world",
+  "tower-floors",
+  "signpost-hint",
+  "terminal-text-dialogue",
+  "dialogue-choice",
+  "narrator-voice",
+  "hidden-messenger-find",
+  "endings-by-final-state",
+  "no-fail-state",
+  "autosave",
+  "collection-screen",
+  "audio-log-collect",
+  "title-menu",
+  "settings-menu",
+  "hud-none",
+  "level-editor"
+ ],
+ "not_sure": [
+  "Star total (30) is from a search summary, not confirmed.",
+  "The light refractor tool's numbers are not confirmed.",
+  "Reach distance (about 3 m), jump height and tool order beyond the recorder are from memory."
+ ]
+}

@@ -1,0 +1,1322 @@
+{
+ "key": "john_madden_football",
+ "world": "tactical arena",
+ "camera": [
+  "third person follow"
+ ],
+ "unit": "match",
+ "atoms": [
+  {
+   "id": "cam-behind-passer-downfield",
+   "group": "camera",
+   "what": "The view looks down the field from above and behind the passer, not from the side.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "cam-side-scroll"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "chase-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-scroll-with-ball",
+   "group": "camera",
+   "what": "The view scrolls along the field to keep the ball in sight.",
+   "input": "",
+   "numbers": {
+    "field": "100 yards plus two end zones"
+   },
+   "feedback": "",
+   "needs": [
+    "cam-behind-passer-downfield"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "team-eleven-a-side",
+   "group": "match-rules",
+   "what": "Each side has eleven players on the field at once, all acting together.",
+   "input": "",
+   "numbers": {
+    "players": "11 per side"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "team-play",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "control-one-player",
+   "group": "movement",
+   "what": "The human steers only one player at a time; every other player follows the called play by itself.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "marker under the controlled player",
+   "needs": [
+    "team-eleven-a-side"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "control-switch-defender",
+   "group": "movement",
+   "what": "On defence a button switches control to another defender, usually the one nearest the ball.",
+   "input": "switch button",
+   "numbers": {},
+   "feedback": "marker jumps to the new player",
+   "needs": [
+    "control-one-player"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "control-auto-ball-carrier",
+   "group": "movement",
+   "what": "On offence control passes automatically to whoever holds the ball.",
+   "input": "",
+   "numbers": {},
+   "feedback": "marker moves with the ball",
+   "needs": [
+    "control-one-player"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "player-ratings",
+   "group": "match-rules",
+   "what": "Each player has ratings (speed, strength, hands and more) that decide races, blocks, catches and tackles.",
+   "input": "",
+   "numbers": {
+    "ratings": "unknown per player"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "playcall-formation-menu",
+   "group": "match-rules",
+   "what": "Before each snap the side picks a formation, which decides the plays offered.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "play menu with formations",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "playcall-play-diagram",
+   "group": "ui-menus",
+   "what": "Each play in the menu is shown with a small diagram of routes and assignments.",
+   "input": "menu choice",
+   "numbers": {
+    "plays": "113 total"
+   },
+   "feedback": "diagram box",
+   "needs": [
+    "playcall-formation-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "playcall-hidden-from-opponent",
+   "group": "match-rules",
+   "what": "Each side's play pick is hidden from the other until the snap.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "playcall-formation-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "play-run-to-hole",
+   "group": "match-rules",
+   "what": "A run play hands the ball to a runner who heads for the called gap or edge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "handoff animation",
+   "needs": [
+    "playcall-formation-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "play-pass-routes",
+   "group": "match-rules",
+   "what": "A pass play sends receivers along drawn routes while the passer drops back.",
+   "input": "",
+   "numbers": {
+    "dropback": "3-7 steps"
+   },
+   "feedback": "",
+   "needs": [
+    "playcall-formation-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "play-action-fake",
+   "group": "match-rules",
+   "what": "A play-action pass fakes a handoff before the passer throws.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fake handoff",
+   "needs": [
+    "play-pass-routes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "audible-change-at-line",
+   "group": "match-rules",
+   "what": "At the line the side can switch to another play before the snap.",
+   "input": "audible button",
+   "numbers": {},
+   "feedback": "play changes",
+   "needs": [
+    "playcall-formation-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "snap-start-play",
+   "group": "match-rules",
+   "what": "Pressing a button snaps the ball and starts the play.",
+   "input": "snap button",
+   "numbers": {},
+   "feedback": "ball snapped",
+   "needs": [
+    "playcall-formation-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pass-receiver-button",
+   "group": "combat-ranged",
+   "what": "During a pass play each receiver is tied to a button; pressing it throws to that receiver.",
+   "input": "receiver button",
+   "numbers": {
+    "receivers": "up to 5"
+   },
+   "feedback": "button letters over receivers",
+   "needs": [
+    "play-pass-routes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pass-catch-roll",
+   "group": "match-rules",
+   "what": "A pass is caught, dropped, batted or intercepted, by receiver hands against defender closeness.",
+   "input": "",
+   "numbers": {},
+   "feedback": "catch or drop animation",
+   "needs": [
+    "pass-receiver-button"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pass-interception",
+   "group": "match-rules",
+   "what": "A defender who catches a pass gains the ball for his side.",
+   "input": "",
+   "numbers": {},
+   "feedback": "turnover text",
+   "needs": [
+    "pass-catch-roll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pass-incomplete-stop",
+   "group": "match-rules",
+   "what": "A pass that hits the ground stops the play with no gain.",
+   "input": "",
+   "numbers": {},
+   "feedback": "incomplete text",
+   "needs": [
+    "pass-catch-roll"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "run-carry-ball",
+   "group": "movement",
+   "what": "The ball carrier runs with the ball until tackled, out of bounds or scoring.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "control-one-player"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run-dive-forward",
+   "group": "movement",
+   "what": "The ball carrier can dive forward for extra distance, ending the run.",
+   "input": "dive button",
+   "numbers": {},
+   "feedback": "dive animation",
+   "needs": [
+    "run-carry-ball"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "speed-burst-button",
+   "group": "movement",
+   "what": "A button gives a short burst of speed to the controlled player.",
+   "input": "burst button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "control-one-player"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "break-tackle-strength",
+   "group": "match-rules",
+   "what": "A carrier may break a tackle when his strength beats the tackler's.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stumble, keeps running",
+   "needs": [
+    "player-ratings"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tackle-on-contact",
+   "group": "combat-melee",
+   "what": "A defender touching the carrier can bring him down, by ratings.",
+   "input": "move into carrier",
+   "numbers": {},
+   "feedback": "tackle animation, crunch",
+   "needs": [
+    "player-ratings"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "charge-tackle",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tackle-dive",
+   "group": "combat-melee",
+   "what": "The controlled defender can dive at the carrier to tackle from a little distance.",
+   "input": "dive button",
+   "numbers": {},
+   "feedback": "dive animation",
+   "needs": [
+    "tackle-on-contact"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pass-swat",
+   "group": "combat-melee",
+   "what": "A defender near a pass in flight can knock it down.",
+   "input": "button near ball",
+   "numbers": {},
+   "feedback": "ball deflects",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "sack-passer",
+   "group": "match-rules",
+   "what": "Tackling the passer behind the line before he throws is a sack with a loss of yards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sack text",
+   "needs": [
+    "tackle-on-contact"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "block-hold-rusher",
+   "group": "match-rules",
+   "what": "Blockers engage the nearest rusher and hold him; the stronger player wins the push.",
+   "input": "",
+   "numbers": {},
+   "feedback": "players lock together",
+   "needs": [
+    "player-ratings"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "downs-four-ten-yards",
+   "group": "match-rules",
+   "what": "The offence has four tries to gain ten yards; doing so gives four new tries, failing gives the ball away.",
+   "input": "",
+   "numbers": {
+    "downs": "4",
+    "distance": "10 yards"
+   },
+   "feedback": "first-down marker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "line-of-scrimmage-marker",
+   "group": "ui-hud",
+   "what": "Lines on the field show where the ball is and where the first-down mark is.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured lines",
+   "needs": [
+    "downs-four-ten-yards"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "down-distance-hud",
+   "group": "ui-hud",
+   "what": "The current down and yards to go are shown before each play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "down and distance text",
+   "needs": [
+    "downs-four-ten-yards"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "match-clock-quarters",
+   "group": "match-rules",
+   "what": "A game is four timed quarters with a running clock; the side ahead at the end wins.",
+   "input": "",
+   "numbers": {
+    "quarters": "4",
+    "length": "adjustable"
+   },
+   "feedback": "clock on the scoreboard",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "match-clock",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "quarter-length-setting",
+   "group": "ui-menus",
+   "what": "The length of a quarter can be set before the game.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "match-clock-quarters"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "clock-stop-rules",
+   "group": "match-rules",
+   "what": "The clock stops on incomplete passes, scores and out of bounds, and runs otherwise.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "match-clock-quarters"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "timeout-call",
+   "group": "match-rules",
+   "what": "A side can call a timeout to stop the clock a limited number of times per half.",
+   "input": "timeout button",
+   "numbers": {
+    "per_half": "3"
+   },
+   "feedback": "timeout text",
+   "needs": [
+    "match-clock-quarters"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "score-touchdown",
+   "group": "scoring",
+   "what": "Carrying or catching the ball in the far end zone scores six points.",
+   "input": "",
+   "numbers": {
+    "points": "6"
+   },
+   "feedback": "touchdown text, crowd cheer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "goals-scoring",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-extra-point",
+   "group": "scoring",
+   "what": "After a touchdown a short kick through the posts adds one point.",
+   "input": "kick button",
+   "numbers": {
+    "points": "1"
+   },
+   "feedback": "kick, posts",
+   "needs": [
+    "score-touchdown"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "score-field-goal",
+   "group": "scoring",
+   "what": "A kick through the posts during a play scores three points.",
+   "input": "kick",
+   "numbers": {
+    "points": "3"
+   },
+   "feedback": "kick, posts",
+   "needs": [
+    "kick-aim-power"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "score-safety",
+   "group": "scoring",
+   "what": "Tackling the carrier in his own end zone gives the defence two points.",
+   "input": "",
+   "numbers": {
+    "points": "2"
+   },
+   "feedback": "safety text",
+   "needs": [
+    "tackle-on-contact"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "kick-aim-power",
+   "group": "combat-ranged",
+   "what": "A kick's direction and strength are set by a moving meter or timed presses.",
+   "input": "press at the meter",
+   "numbers": {},
+   "feedback": "kick meter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "aim-power-shot",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "kickoff-after-score",
+   "group": "match-rules",
+   "what": "After every score the scoring side kicks off to the other.",
+   "input": "",
+   "numbers": {},
+   "feedback": "kick and return",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kick-return-run",
+   "group": "movement",
+   "what": "The side receiving a kick catches it and runs it back.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "run-carry-ball"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "punt-fourth-down",
+   "group": "match-rules",
+   "what": "On a late down the offence may punt the ball far downfield to give it away in a better spot.",
+   "input": "choose punt",
+   "numbers": {},
+   "feedback": "punt kick",
+   "needs": [
+    "kick-aim-power"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "fumble-loose-ball",
+   "group": "match-rules",
+   "what": "A hard tackle can knock the ball loose; any player can fall on it to take it.",
+   "input": "",
+   "numbers": {
+    "chance": "unknown"
+   },
+   "feedback": "ball bounces, scramble",
+   "needs": [
+    "tackle-on-contact"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "out-of-bounds-stop",
+   "group": "match-rules",
+   "what": "A carrier leaving the side of the field ends the play there.",
+   "input": "",
+   "numbers": {},
+   "feedback": "whistle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "scoreboard-hud",
+   "group": "ui-hud",
+   "what": "A scoreboard shows both scores, quarter and clock.",
+   "input": "",
+   "numbers": {},
+   "feedback": "scoreboard",
+   "needs": [
+    "match-clock-quarters"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score-counter",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "team-select-screen",
+   "group": "ui-menus",
+   "what": "Before a game each side picks one of the teams.",
+   "input": "menu",
+   "numbers": {
+    "teams": "16 plus 1 bonus team"
+   },
+   "feedback": "team list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "character-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "team-bonus-all-star",
+   "group": "unlockables",
+   "what": "A bonus all-star team with high ratings can be played or played against.",
+   "input": "",
+   "numbers": {
+    "teams": "1"
+   },
+   "feedback": "",
+   "needs": [
+    "team-select-screen"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mode-select-screen",
+   "group": "ui-menus",
+   "what": "A menu picks the mode: single game, season, playoffs, sudden death.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "mode list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-sudden-death",
+   "group": "match-rules",
+   "what": "In sudden death the first side to score wins.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "match-clock-quarters"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mode-season-schedule",
+   "group": "progression",
+   "what": "A season is a run of games against other teams with a win-loss record.",
+   "input": "",
+   "numbers": {
+    "games": "unknown"
+   },
+   "feedback": "standings",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "mode-playoff-bracket",
+   "group": "progression",
+   "what": "Playoff games are knockout: a loss ends the run; winning them all wins the title.",
+   "input": "",
+   "numbers": {
+    "rounds": "unknown"
+   },
+   "feedback": "bracket screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "tournament-bracket",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "password-save",
+   "group": "save",
+   "what": "Progress through a season or playoffs is shown as a password typed in later to continue.",
+   "input": "enter password",
+   "numbers": {
+    "length": "unknown"
+   },
+   "feedback": "password screen",
+   "needs": [],
+   "excludes": [
+    "save-slots"
+   ],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weather-field-condition",
+   "group": "world",
+   "what": "Some games are played in rain, snow or mud, which makes players slower and slippier.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rain or snow, muddy field",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "weather",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "weather-playoffs-only",
+   "group": "world",
+   "what": "Bad weather only rolls in playoff games; season and sudden-death games stay fair.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "weather-field-condition",
+    "mode-playoff-bracket"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "two-player-versus",
+   "group": "match-rules",
+   "what": "Two people can play each other, each controlling one team.",
+   "input": "second pad",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "local-multiplayer",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-coach-playcall-by-situation",
+   "group": "match-rules",
+   "what": "The computer coach picks plays from a table by down, distance, field spot and score: runs on short yardage, passes on long.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "playcall-formation-menu"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "strategy-ai",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-coach-fourth-down",
+   "group": "match-rules",
+   "what": "On fourth down the computer punts, kicks a field goal inside a set range, or goes for it when behind late.",
+   "input": "",
+   "numbers": {
+    "fg_range": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "ai-coach-playcall-by-situation"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-passer-first-open",
+   "group": "allies",
+   "what": "The computer passer drops back, throws to the first open receiver within a few seconds, or scrambles under pressure.",
+   "input": "",
+   "numbers": {
+    "read_time": "about 3 s"
+   },
+   "feedback": "",
+   "needs": [
+    "play-pass-routes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-runner-follow-hole",
+   "group": "allies",
+   "what": "The computer runner takes the handoff and runs at the called gap, then upfield.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "play-run-to-hole"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-receiver-run-route",
+   "group": "allies",
+   "what": "Receivers run their drawn routes and turn toward the ball when it is thrown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "play-pass-routes"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-rusher-pass-rush",
+   "group": "enemies",
+   "what": "Defensive linemen rush the passer or hold their gap.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "block-hold-rusher"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-linebacker-read",
+   "group": "enemies",
+   "what": "Middle defenders read run or pass and fill a gap, drop into cover or blitz as called.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-coverage-man-zone",
+   "group": "enemies",
+   "what": "Deep defenders cover receivers man to man or guard a zone, and break on the thrown ball.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-pursue-carrier",
+   "group": "enemies",
+   "what": "Once the ball is caught or handed off, defenders chase the carrier to tackle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "tackle-on-contact"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-chase-on-sight",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ai-kicker-rating",
+   "group": "allies",
+   "what": "The kicker's distance and accuracy come from his rating.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "player-ratings"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "stats-screen",
+   "group": "ui-menus",
+   "what": "Team and player statistics (yards, passes, scores) are shown after or during a game.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "stats table",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "high-score-stats",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "replay-instant",
+   "group": "ui-menus",
+   "what": "The last play can be watched again.",
+   "input": "replay button",
+   "numbers": {},
+   "feedback": "replay view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "replay-ghost",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "crowd-reaction-sound",
+   "group": "audio-feedback",
+   "what": "The crowd cheers on big plays and scores.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cheers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "whistle-play-end",
+   "group": "audio-feedback",
+   "what": "A whistle sounds when a play ends.",
+   "input": "",
+   "numbers": {},
+   "feedback": "whistle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-behind-passer-downfield",
+  "cam-scroll-with-ball",
+  "team-eleven-a-side",
+  "control-one-player",
+  "control-switch-defender",
+  "control-auto-ball-carrier",
+  "player-ratings",
+  "playcall-formation-menu",
+  "playcall-play-diagram",
+  "playcall-hidden-from-opponent",
+  "play-run-to-hole",
+  "play-pass-routes",
+  "play-action-fake",
+  "audible-change-at-line",
+  "snap-start-play",
+  "pass-receiver-button",
+  "pass-catch-roll",
+  "pass-interception",
+  "pass-incomplete-stop",
+  "run-carry-ball",
+  "run-dive-forward",
+  "speed-burst-button",
+  "break-tackle-strength",
+  "tackle-on-contact",
+  "tackle-dive",
+  "pass-swat",
+  "sack-passer",
+  "block-hold-rusher",
+  "downs-four-ten-yards",
+  "line-of-scrimmage-marker",
+  "down-distance-hud",
+  "match-clock-quarters",
+  "quarter-length-setting",
+  "clock-stop-rules",
+  "timeout-call",
+  "score-touchdown",
+  "score-extra-point",
+  "score-field-goal",
+  "score-safety",
+  "kick-aim-power",
+  "kickoff-after-score",
+  "kick-return-run",
+  "punt-fourth-down",
+  "fumble-loose-ball",
+  "out-of-bounds-stop",
+  "scoreboard-hud",
+  "team-select-screen",
+  "mode-select-screen",
+  "mode-sudden-death",
+  "two-player-versus",
+  "ai-coach-playcall-by-situation",
+  "ai-coach-fourth-down",
+  "ai-passer-first-open",
+  "ai-runner-follow-hole",
+  "ai-receiver-run-route",
+  "ai-rusher-pass-rush",
+  "ai-linebacker-read",
+  "ai-coverage-man-zone",
+  "ai-pursue-carrier",
+  "ai-kicker-rating",
+  "stats-screen",
+  "replay-instant",
+  "crowd-reaction-sound",
+  "whistle-play-end",
+  "title-menu",
+  "pause-menu",
+  "settings-menu"
+ ],
+ "not_sure": [
+  "Default quarter length is not known (adjustable).",
+  "The split of the 113 plays between offence and defence is not known.",
+  "Whether penalties, injuries or fatigue exist in this edition is not settled.",
+  "Password length and what it records are not known.",
+  "Regular season length and playoff bracket size are from memory only."
+ ]
+}

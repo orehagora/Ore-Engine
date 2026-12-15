@@ -1,0 +1,404 @@
+{
+ "key": "pong",
+ "world": "single screen",
+ "camera": [
+  "fixed"
+ ],
+ "unit": "match",
+ "atoms": [
+  {
+   "id": "single-screen",
+   "group": "world",
+   "what": "The whole court fits on one screen; the view never moves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "single-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "court-walls-top-bottom",
+   "group": "level-pieces",
+   "what": "The court is a wide rectangle with solid top and bottom edges and open ends behind each paddle.",
+   "input": "",
+   "numbers": {},
+   "feedback": "white lines",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "centre-line",
+   "group": "ui-hud",
+   "what": "A plain line down the middle splits the two halves; it has no effect on play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "paddle-one-axis-slide",
+   "group": "movement",
+   "what": "Each paddle moves only up and down along its own line at a capped speed.",
+   "input": "up / down held",
+   "numbers": {
+    "height": "1/6 court"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "paddle-reach-gap",
+   "group": "movement",
+   "what": "Paddles cannot quite reach the top edge, leaving a small gap a ball can pass.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "paddle-one-axis-slide"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ball-straight-bounce",
+   "group": "movement",
+   "what": "The ball travels in straight lines and bounces off the top and bottom edges.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wall tone",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "paddle-zones-angle",
+   "group": "combat-ranged",
+   "what": "The paddle is split into 8 segments; the middle ones return the ball flat, the outer ones at sharper angles.",
+   "input": "where the ball meets the paddle",
+   "numbers": {
+    "segments": "8"
+   },
+   "feedback": "paddle tone",
+   "needs": [
+    "paddle-one-axis-slide",
+    "ball-straight-bounce"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rally-speed-up",
+   "group": "match-rules",
+   "what": "The ball gets faster the longer a rally lasts; a miss resets it to the start speed.",
+   "input": "",
+   "numbers": {
+    "steps at hits": "3 and 12"
+   },
+   "feedback": "",
+   "needs": [
+    "ball-straight-bounce"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "serve-toward-loser",
+   "group": "match-rules",
+   "what": "After a point the ball restarts at the centre aimed at the side that just missed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "miss-point-to-other",
+   "group": "scoring",
+   "what": "A ball that passes a paddle off its end of the court gives one point to the other side.",
+   "input": "",
+   "numbers": {},
+   "feedback": "point tone",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "first-to-target-win",
+   "group": "match-rules",
+   "what": "The first side to reach the target score wins the match.",
+   "input": "",
+   "numbers": {
+    "target": "11 points"
+   },
+   "feedback": "result shown",
+   "needs": [
+    "miss-point-to-other"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-big-numbers",
+   "group": "ui-hud",
+   "what": "Both scores show as big numbers at the top of the court.",
+   "input": "",
+   "numbers": {},
+   "feedback": "numbers",
+   "needs": [
+    "miss-point-to-other"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "match-end-restart",
+   "group": "ui-menus",
+   "what": "At match end the result shows and a new match starts from 0 to 0 on a key press.",
+   "input": "enter",
+   "numbers": {},
+   "feedback": "result text",
+   "needs": [
+    "first-to-target-win"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-paddle-opponent",
+   "group": "allies",
+   "what": "The other paddle is run by the computer: it tracks the ball height with a reaction delay, an aim error and a speed cap, and aims returns away from the player.",
+   "input": "",
+   "numbers": {
+    "delay": "0.15 to 0.4 s",
+    "offset": "up to 1/2 paddle",
+    "speed": "70 to 95 percent"
+   },
+   "feedback": "",
+   "needs": [
+    "paddle-one-axis-slide"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ai-difficulty-settings",
+   "group": "ui-menus",
+   "what": "Easy, normal and hard settings change the computer paddle's delay, aim error and speed.",
+   "input": "menu",
+   "numbers": {
+    "settings": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "ai-paddle-opponent"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "three-tone-sfx",
+   "group": "audio-feedback",
+   "what": "Three plain tones sound for a paddle hit, a wall bounce and a point; there is no music.",
+   "input": "",
+   "numbers": {},
+   "feedback": "beeps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "opponent-react-anim",
+   "group": "audio-feedback",
+   "what": "The opponent figure wobbles when the ball is close and cheers when it scores.",
+   "input": "",
+   "numbers": {},
+   "feedback": "animation",
+   "needs": [
+    "ai-paddle-opponent"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "rally-counter",
+   "group": "scoring",
+   "what": "The number of returns in the current rally is counted for records and achievements.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Doing set feats records an achievement.",
+   "input": "",
+   "numbers": {},
+   "feedback": "popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "auto-player-ball-chase",
+   "group": "allies",
+   "what": "An auto-player moves the player's paddle to meet the ball.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "paddle-one-axis-slide"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "single-screen",
+  "court-walls-top-bottom",
+  "centre-line",
+  "paddle-one-axis-slide",
+  "paddle-reach-gap",
+  "ball-straight-bounce",
+  "paddle-zones-angle",
+  "rally-speed-up",
+  "serve-toward-loser",
+  "miss-point-to-other",
+  "first-to-target-win",
+  "score-big-numbers",
+  "match-end-restart",
+  "ai-paddle-opponent",
+  "ai-difficulty-settings",
+  "three-tone-sfx",
+  "opponent-react-anim",
+  "rally-counter",
+  "title-menu",
+  "pause-menu",
+  "achievements",
+  "auto-player-ball-chase"
+ ],
+ "not_sure": [
+  "The speed-up is described as steps after 3 and 12 hits or as a smooth ramp; exact values not found.",
+  "Paddle height (about a sixth of the court) is from memory.",
+  "The AI tuning numbers are our own, not the original's."
+ ]
+}

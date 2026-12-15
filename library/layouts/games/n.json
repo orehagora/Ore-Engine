@@ -1,0 +1,78 @@
+{
+ "key": "n",
+ "title": "one level room of about 31 x 23 tiles (thousands of levels in episodes of five)",
+ "archetype": "single_room_level",
+ "grid": 2,
+ "speed": 6,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LEVEL ROOM",
+   "rect": [
+    0,
+    0,
+    62,
+    46
+   ]
+  }
+ ],
+ "links": [],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "switch",
+   "at": [
+    3,
+    1
+   ],
+   "id": "A",
+   "label": "SWITCH A"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    4,
+    2
+   ],
+   "count": 12
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    5,
+    1
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1"
+ ],
+ "notes": [
+  "one start, one switch, one exit, 0-30 gold, 0-20 hazards",
+  "10-90 s a level"
+ ],
+ "mechanics": []
+}

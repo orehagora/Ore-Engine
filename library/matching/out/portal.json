@@ -1,0 +1,2516 @@
+{
+ "title": "portal",
+ "mechanics": [
+  {
+   "id": "first-person",
+   "weight": 3,
+   "why": "The whole game is seen through the player's eyes; the body and hands are visible only through portals."
+  },
+  {
+   "id": "mouse-look",
+   "weight": 3,
+   "why": "Aiming the portal gunn is done with the mouse."
+  },
+  {
+   "id": "walking",
+   "weight": 3,
+   "why": "W A S D walking is the only way to move between test chamber areas."
+  },
+  {
+   "id": "jumping",
+   "weight": 3,
+   "why": "Left Shift jumps; jumping over gaps and through portals while airborne is core to flinging."
+  },
+  {
+   "id": "crouch",
+   "weight": 3,
+   "why": "Left Ctrl crouches to fit under low gaps and to carry a cube through tight spots."
+  },
+  {
+   "id": "interact-use",
+   "weight": 3,
+   "why": "E presses pedestal buttons and picks up or drops cubes."
+  },
+  {
+   "id": "new:momentum-through-portals",
+   "weight": 3,
+   "why": "Speed and direction are kept when passing through a portal so falling speed becomes a forward fling; the signature trick of the game."
+  },
+  {
+   "id": "new:portal-surface-white-only",
+   "weight": 3,
+   "why": "Portals can be placed only on pale glazed tiles; dark bronze, wood and glass surfaces refuse them with a fizzle."
+  },
+  {
+   "id": "door-open",
+   "weight": 2,
+   "why": "Chamber doors and the exit door open when a button is held or pressed."
+  },
+  {
+   "id": "switches",
+   "weight": 2,
+   "why": "Pedestal buttons that are pressed with E to open a door or start a timed lift."
+  },
+  {
+   "id": "hazards",
+   "weight": 2,
+   "why": "Toxic water pools and emancipatian fields punish a fall or a careless step."
+  },
+  {
+   "id": "level-based",
+   "weight": 3,
+   "why": "The game is a fixed run of authored puzzle rooms in order."
+  },
+  {
+   "id": "reach-goal",
+   "weight": 3,
+   "why": "Reaching the exit elevator ends each chamber."
+  },
+  {
+   "id": "level-clear",
+   "weight": 2,
+   "why": "Entering the elevator clears the chamber and loads the next one."
+  },
+  {
+   "id": "hit-points",
+   "weight": 3,
+   "why": "Turrat bullets and energy balls hurt; the health bar is the failure state."
+  },
+  {
+   "id": "health-regen",
+   "weight": 2,
+   "why": "Health refills on its own when out of danger."
+  },
+  {
+   "id": "checkpoints",
+   "weight": 2,
+   "why": "Each chamber start is a checkpoint."
+  },
+  {
+   "id": "level-select",
+   "weight": 2,
+   "why": "Chamber select lists the chambers already reached."
+  },
+  {
+   "id": "cutscenes",
+   "weight": 1,
+   "why": "The wake-up, the ride up in the lift and the ending are scripted scenes."
+  },
+  {
+   "id": "scripted-triggers",
+   "weight": 2,
+   "why": "The announcer's lines fire when the player enters zones or finishes a chamber."
+  },
+  {
+   "id": "crosshair",
+   "weight": 2,
+   "why": "A centre crosshair marks where a portal will land."
+  },
+  {
+   "id": "title-menu",
+   "weight": 2,
+   "why": "A start screen with PLAY and chamber select."
+  },
+  {
+   "id": "pause-menu",
+   "weight": 1,
+   "why": "The game can be paused any time against AI only."
+  },
+  {
+   "id": "game-over",
+   "weight": 2,
+   "why": "The end screen shown after the credits, with play again and menu."
+  },
+  {
+   "id": "music-ambience",
+   "weight": 2,
+   "why": "A low electronic ambience runs under play and the end credits song plays at the end."
+  },
+  {
+   "id": "milestone-autosave",
+   "weight": 1,
+   "why": "The game saves at the start of each chamber."
+  },
+  {
+   "id": "pressure-plates-held",
+   "weight": 3,
+   "why": "Big floor buttons stay on only while the player or a cube stands on them; the core puzzle input."
+  },
+  {
+   "id": "portals",
+   "weight": 3,
+   "why": "The portal gun fires a blue and an orange portal with the two mouse buttons and links them; the core of the game."
+  },
+  {
+   "id": "physics-objects",
+   "weight": 3,
+   "why": "E picks up, carries and drops cubes onto buttons or through portals."
+  },
+  {
+   "id": "no-fall-damage",
+   "weight": 2,
+   "why": "Long fall boots mean no fall ever hurts, which makes flinging safe."
+  },
+  {
+   "id": "enemy-turret",
+   "weight": 2,
+   "why": "Fixed guard guns scan a cone, lock on and fire bursts at the player."
+  },
+  {
+   "id": "projectiles",
+   "weight": 2,
+   "why": "Rocket sentries fire slow rockets at the player in the boss chamber."
+  },
+  {
+   "id": "moving-platforms",
+   "weight": 2,
+   "why": "Travelling platforms carry the player over pools in several chambers."
+  },
+  {
+   "id": "new:energy-ball-catcher",
+   "weight": 2,
+   "why": "A launcher shoots a glowing ball that must be bounced through portals into a catcher to open the exit; the ball also kills the player."
+  },
+  {
+   "id": "new:cube-incinerator",
+   "weight": 2,
+   "why": "Cubes and cora spheres are dropped into an incinerator; used in a chamber and in the boss fight."
+  },
+  {
+   "id": "new:poison-gas-flood",
+   "weight": 2,
+   "why": "The boss chamber fills with poison gas that drains health."
+  },
+  {
+   "id": "bosses",
+   "weight": 3,
+   "why": "The machine overseer is the boss at the end of the main path."
+  },
+  {
+   "id": "boss-phases",
+   "weight": 2,
+   "why": "The boss fight has stages, each ended by burning a cora sphere."
+  },
+  {
+   "id": "footsteps",
+   "weight": 2,
+   "why": "Steps are heard in first person and tell the player about the floor."
+  }
+ ],
+ "level": {
+  "level_structure": "chamber_sequence",
+  "difficulty_curve": "authored_per_level",
+  "layout": "test_chambers",
+  "theme": "teal-tiled pump stations that turn into damp brick and rusty pipework behind the scenes",
+  "layout_notes": "Twenty numbered puzzle rooms in a fixed order, each a self-contained room puzzle ending at an exit lift, then the machine boss chamber and the getaway route."
+ },
+ "screens": {
+  "menu": {
+   "elements": [
+    "title",
+    "play_button",
+    "level_select"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n                            +--------------------------------------+                            \n                            |                                      |                            \n                            |                                      |                            \n                            |                                      |                            \n                            |                PORTAL                |                            \n                            |                                      |                            \n                            |                                      |                            \n                            |                                      |                            \n                            +--------------------------------------+                            \n                                                                                                \n                                                                                                \n                                      +------------------+                                      \n                                      |       PLAY       |                                      \n                                      |                  |                                      \n                                      +------------------+                                      \n                                                                                                \n                                                                                                \n                                    +----------------------+                                    \n                                    |    CHAMBER SELECT    |                                    \n                                    |                      |                                    \n                                    +----------------------+                                    \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Style for every screen: clean white sterile lab test-lab panels with thin grey bevelled frames, orange and blue accent lines, light grey backdrop, bold sans-serif capital lettering, flat 3D low-poly look. Copy this 96 by 27 character layout exactly, every box in its place and size, labels are positions only. The big box shows the word PORTAL in capitals. Buttons PLAY and CHAMBER SELECT are drawn as lit panel buttons with their words.\n                                                                                                \n                                                                                                \n                            +--------------------------------------+                            \n                            |                                      |                            \n                            |                                      |                            \n                            |                                      |                            \n                            |                PORTAL                |                            \n                            |                                      |                            \n                            |                                      |                            \n                            |                                      |                            \n                            +--------------------------------------+                            \n                                                                                                \n                                                                                                \n                                      +------------------+                                      \n                                      |       PLAY       |                                      \n                                      |                  |                                      \n                                      +------------------+                                      \n                                                                                                \n                                                                                                \n                                    +----------------------+                                    \n                                    |    CHAMBER SELECT    |                                    \n                                    |                      |                                    \n                                    +----------------------+                                    \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                "
+  },
+  "hud": {
+   "elements": [
+    "crosshair",
+    "ability_icons"
+   ],
+   "empty_boxes": [],
+   "code_art": "                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                        +-----------------+                     \n                                               +        |  ABILITY ICONS  |                     \n                                                        +-----------------+                     \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Style for every screen: clean white sterile lab panels with thin grey bevelled frames, orange and blue accent lines, light grey backdrop, bold sans-serif capital lettering, flat 3D low-poly look. Copy this 96 by 27 character layout exactly. The plus sign is a single small crosshair point at the centre, not a box. ABILITY ICONS is a small empty frame beside it holding two round portal indicators, one blue and one orange, left blank for the engine. Everything else stays transparent so the 3D view shows through. Labels are positions for the image model, not text to paint.\n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                        +-----------------+                     \n                                               +        |  ABILITY ICONS  |                     \n                                                        +-----------------+                     \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                "
+  },
+  "game_over": {
+   "elements": [
+    "match_result_banner",
+    "play_again_button",
+    "menu_button"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n                  +----------------------------------------------------------+                  \n                  |                                                          |                  \n                  |                                                          |                  \n                  |                   MATCH RESULT BANNER                    |                  \n                  |                                                          |                  \n                  |                                                          |                  \n                  |                                                          |                  \n                  +----------------------------------------------------------+                  \n                                                                                                \n                                                                                                \n                          +------------------+    +------------------+                          \n                          |                  |    |                  |                          \n                          |    PLAY AGAIN    |    |       MENU       |                          \n                          |                  |    |                  |                          \n                          +------------------+    +------------------+                          \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Style for every screen: clean white sterile lab test-lab panels with thin grey bevelled frames, orange and blue accent lines, light grey backdrop, bold sans-serif capital lettering, flat 3D low-poly look. Copy this 96 by 27 character layout exactly, every box in its place and size, labels are positions only. The banner shows an end-of-run result message, left blank for the engine text. PLAY AGAIN and MENU are lit panel buttons with their words.\n                                                                                                \n                                                                                                \n                  +----------------------------------------------------------+                  \n                  |                                                          |                  \n                  |                                                          |                  \n                  |                   MATCH RESULT BANNER                    |                  \n                  |                                                          |                  \n                  |                                                          |                  \n                  |                                                          |                  \n                  +----------------------------------------------------------+                  \n                                                                                                \n                                                                                                \n                          +------------------+    +------------------+                          \n                          |                  |    |                  |                          \n                          |    PLAY AGAIN    |    |       MENU       |                          \n                          |                  |    |                  |                          \n                          +------------------+    +------------------+                          \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                "
+  }
+ },
+ "assets": {
+  "models": [
+   {
+    "kind": "weapon",
+    "name": "portal gunn",
+    "prompt": "A bronze and cream hand tool with a wide glass lens ring at the front that glows blue or orange, a ribbed barrel, a wooden grip and a small dial on the side, low-poly, 0.5 metres long, used in first person."
+   },
+   {
+    "kind": "prop",
+    "name": "weighted cube",
+    "prompt": "A plain one metre honey-brown plank crate with brass corner caps and rope wraps, low-poly, carried and dropped on buttons."
+   },
+   {
+    "kind": "prop",
+    "name": "floor button",
+    "prompt": "A round brass pressure disc set in a square stone slab with a shallow dip when pressed and an amber ring light, low-poly, 1 metre across."
+   },
+   {
+    "kind": "prop",
+    "name": "pedestal button",
+    "prompt": "A knee-high stone post with a large green mushroom-shaped brass button on top pressed with the use key, low-poly, 0.4 metres wide."
+   },
+   {
+    "kind": "prop",
+    "name": "chamber door",
+    "prompt": "A heavy sliding double door of bronze-framed teal panels with a small lamp above that turns amber when open, low-poly, 3 metres wide and 3 metres tall."
+   },
+   {
+    "kind": "prop",
+    "name": "energy ball launcher and catcher",
+    "prompt": "A wall-mounted brass cannon mouth that shoots a glowing yellow ball and a matching catcher bowl with a ring of small lamps, low-poly, 1 metre wide each."
+   },
+   {
+    "kind": "prop",
+    "name": "toxic water",
+    "prompt": "A flat pool of murky green-brown liquid in a stone basin with a faint ripple, low-poly, tileable 4 metre sections."
+   },
+   {
+    "kind": "prop",
+    "name": "emancipatian field",
+    "prompt": "A thin shimmering violet curtain between two bronze posts that zaps and removes anything passing through it, low-poly, 4 metres wide."
+   },
+   {
+    "kind": "decal",
+    "name": "portal oval",
+    "prompt": "An oval portal ring decal, 1.1 by 2 metres, in blue and orange versions, a bright rim and a dark centre, low-poly flat decal."
+   },
+   {
+    "kind": "prop",
+    "name": "incinerator hatch",
+    "prompt": "A round brass furnace hatch on a stone pedestal with glowing orange slits and rising sparks, low-poly, 1.5 metres wide."
+   }
+  ],
+  "sheet_rule": "Each prop and weapon has one base sheet; chamber trim, wall and floor sheets are shared per band and swapped per level at run time, never one sheet per combination.",
+  "texture_sheets": [
+   {
+    "id": "portal_gunn",
+    "for": "weapon:portal gunn",
+    "description": "128x128 px texture sheet for the hand tool: bronze barrel plates with cream inlay, a glass lens ring that can glow blue or orange, wooden grip grain, small bevel highlights, flat low-poly style that tiles on the plates."
+   },
+   {
+    "id": "weighted_cube",
+    "for": "prop:weighted cube",
+    "description": "64x64 px seamless texture for the crate: honey-brown plank grain with brass corner caps, rope wraps and a faint teal star, soft bevel lighting, flat colours."
+   },
+   {
+    "id": "floor_button",
+    "for": "prop:floor button",
+    "description": "64x64 px texture: brass disc top with an amber ring light, dark stone square base with chipped edges, soft bevel, flat colours."
+   },
+   {
+    "id": "chamber_door",
+    "for": "prop:chamber door",
+    "description": "64x64 px texture: teal door leaf panels with a thin centre seam, bronze frame, a small lamp strip, flat low-poly style that tiles on the leaves."
+   },
+   {
+    "id": "toxic_water",
+    "for": "prop:toxic water",
+    "description": "64x64 px seamless liquid texture: murky green-brown surface with slow ripple lines and tiny bright flecks, tiles in both directions, flat low-poly style."
+   }
+  ]
+ },
+ "levels": [
+  {
+   "name": "Test Chambar 00",
+   "layout": "test_chambers",
+   "theme": "glazed teal tile pump station",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: an easy starting room with a single door and a pedestal holding the portal gunn, then a straight line of two portals to a raised exit ledge. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 00 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: glazed teal floor tiles with thin grout and a warm lamp glow, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 00 wall",
+     "prompt": "64x64 px seamless tiling wall texture, pale cream glazed wall tiles with thin grout lines and soft edge bevel, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 00 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 00 number sign",
+     "prompt": "A wall plaque with the chamber number 00 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 00 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 00 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 00 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 00 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 00 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 01",
+   "layout": "test_chambers",
+   "theme": "glazed teal tile pump station",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a room split by a low gap, the first dual-portal puzzle: one portal on the near wall, one on the far platform. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 01 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: glazed teal floor tiles with thin grout and a warm lamp glow, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 01 wall",
+     "prompt": "64x64 px seamless tiling wall texture, pale cream glazed wall tiles with thin grout lines and soft edge bevel, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 01 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 01 number sign",
+     "prompt": "A wall plaque with the chamber number 01 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 01 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 01 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 01 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 01 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 01 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 02",
+   "layout": "test_chambers",
+   "theme": "glazed teal tile pump station",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a room with a weighted cube, a floor button and a door; the cube must be carried to the button. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 02 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: glazed teal floor tiles with thin grout and a warm lamp glow, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 02 wall",
+     "prompt": "64x64 px seamless tiling wall texture, pale cream glazed wall tiles with thin grout lines and soft edge bevel, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 02 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 02 number sign",
+     "prompt": "A wall plaque with the chamber number 02 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 02 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 02 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 02 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 02 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 02 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 03",
+   "layout": "test_chambers",
+   "theme": "glazed teal tile pump station",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a tall room with a raised exit ledge reachable only by portal hops across a pit. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 03 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: glazed teal floor tiles with thin grout and a warm lamp glow, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 03 wall",
+     "prompt": "64x64 px seamless tiling wall texture, pale cream glazed wall tiles with thin grout lines and soft edge bevel, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 03 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 03 number sign",
+     "prompt": "A wall plaque with the chamber number 03 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 03 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 03 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 03 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 03 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 03 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 04",
+   "layout": "test_chambers",
+   "theme": "glazed teal tile pump station",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a room with a toxic pool and two ledges; portals bridge the pool. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 04 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: glazed teal floor tiles with thin grout and a warm lamp glow, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 04 wall",
+     "prompt": "64x64 px seamless tiling wall texture, pale cream glazed wall tiles with thin grout lines and soft edge bevel, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 04 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 04 number sign",
+     "prompt": "A wall plaque with the chamber number 04 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 04 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 04 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 04 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 04 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 04 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 05",
+   "layout": "test_chambers",
+   "theme": "glazed teal tile pump station",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a chamber with an energy ball launcher and a catcher across a glass-lined hall; portals redirect the ball to open the exit. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 05 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: glazed teal floor tiles with thin grout and a warm lamp glow, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 05 wall",
+     "prompt": "64x64 px seamless tiling wall texture, pale cream glazed wall tiles with thin grout lines and soft edge bevel, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 05 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 05 number sign",
+     "prompt": "A wall plaque with the chamber number 05 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 05 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 05 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 05 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 05 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 05 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 06",
+   "layout": "test_chambers",
+   "theme": "glazed teal tile pump station",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a long hall with fall gaps and wall panels for flinging across a wide pit. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 06 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: glazed teal floor tiles with thin grout and a warm lamp glow, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 06 wall",
+     "prompt": "64x64 px seamless tiling wall texture, pale cream glazed wall tiles with thin grout lines and soft edge bevel, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 06 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 06 number sign",
+     "prompt": "A wall plaque with the chamber number 06 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 06 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 06 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 06 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 06 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 06 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 07",
+   "layout": "test_chambers",
+   "theme": "glazed teal tile pump station",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: two-level room: button upstairs, cube downstairs, door at the far side. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 07 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: glazed teal floor tiles with thin grout and a warm lamp glow, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 07 wall",
+     "prompt": "64x64 px seamless tiling wall texture, pale cream glazed wall tiles with thin grout lines and soft edge bevel, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 07 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 07 number sign",
+     "prompt": "A wall plaque with the chamber number 07 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 07 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 07 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 07 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 07 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 07 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 08",
+   "layout": "test_chambers",
+   "theme": "glazed teal tile pump station",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a tall shaft with a high exit; a portal on the floor and one high on a wall to fall-fling out of it. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 08 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: glazed teal floor tiles with thin grout and a warm lamp glow, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 08 wall",
+     "prompt": "64x64 px seamless tiling wall texture, pale cream glazed wall tiles with thin grout lines and soft edge bevel, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 08 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 08 number sign",
+     "prompt": "A wall plaque with the chamber number 08 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 08 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 08 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 08 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 08 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 08 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 09",
+   "layout": "test_chambers",
+   "theme": "glazed teal tile pump station",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a hall with a travelling platform over a toxic pool and a cube to hold the button. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 09 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: glazed teal floor tiles with thin grout and a warm lamp glow, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 09 wall",
+     "prompt": "64x64 px seamless tiling wall texture, pale cream glazed wall tiles with thin grout lines and soft edge bevel, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 09 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 09 number sign",
+     "prompt": "A wall plaque with the chamber number 09 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 09 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 09 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 09 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 09 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 09 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 10",
+   "layout": "test_chambers",
+   "theme": "damp brick and rusty pipes",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a room with an energy ball launcher and two catchers separated by walls. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 10 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: dark red brick floor with worn grout and damp patches, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 10 wall",
+     "prompt": "64x64 px seamless tiling wall texture, mossy brick wall with mortar lines, damp streaks and old pipe brackets, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 10 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 10 number sign",
+     "prompt": "A wall plaque with the chamber number 10 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 10 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 10 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 10 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 10 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 10 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 11",
+   "layout": "test_chambers",
+   "theme": "damp brick and rusty pipes",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a chamber mixing a ball catcher with a cube-on-button door in two connected rooms. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 11 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: dark red brick floor with worn grout and damp patches, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 11 wall",
+     "prompt": "64x64 px seamless tiling wall texture, mossy brick wall with mortar lines, damp streaks and old pipe brackets, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 11 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 11 number sign",
+     "prompt": "A wall plaque with the chamber number 11 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 11 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 11 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 11 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 11 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 11 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 12",
+   "layout": "test_chambers",
+   "theme": "damp brick and rusty pipes",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a long-sightline room with a side-wall launch across a gap; the first real long fling. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 12 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: dark red brick floor with worn grout and damp patches, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 12 wall",
+     "prompt": "64x64 px seamless tiling wall texture, mossy brick wall with mortar lines, damp streaks and old pipe brackets, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 12 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 12 number sign",
+     "prompt": "A wall plaque with the chamber number 12 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 12 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 12 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 12 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 12 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 12 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 13",
+   "layout": "test_chambers",
+   "theme": "damp brick and rusty pipes",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a room with a travelling platform and a button on a ledge opposite a high exit. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 13 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: dark red brick floor with worn grout and damp patches, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 13 wall",
+     "prompt": "64x64 px seamless tiling wall texture, mossy brick wall with mortar lines, damp streaks and old pipe brackets, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 13 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 13 number sign",
+     "prompt": "A wall plaque with the chamber number 13 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 13 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 13 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 13 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 13 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 13 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 14",
+   "layout": "test_chambers",
+   "theme": "damp brick and rusty pipes",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a vertical room with an energy ball launcher high on one wall and a catcher low across the pit. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 14 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: dark red brick floor with worn grout and damp patches, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 14 wall",
+     "prompt": "64x64 px seamless tiling wall texture, mossy brick wall with mortar lines, damp streaks and old pipe brackets, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 14 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 14 number sign",
+     "prompt": "A wall plaque with the chamber number 14 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 14 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 14 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 14 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 14 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 14 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 15",
+   "layout": "test_chambers",
+   "theme": "damp brick and rusty pipes",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a compact room needing a cube placed on a distant button while the player flings over a pit. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 15 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: dark red brick floor with worn grout and damp patches, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 15 wall",
+     "prompt": "64x64 px seamless tiling wall texture, mossy brick wall with mortar lines, damp streaks and old pipe brackets, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 15 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 15 number sign",
+     "prompt": "A wall plaque with the chamber number 15 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 15 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 15 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 15 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 15 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 15 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 16",
+   "layout": "test_chambers",
+   "theme": "damp brick and rusty pipes",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a room where the Companion Cuba is delivered through a portal to a button, then sent into an incinerator. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 16 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: dark red brick floor with worn grout and damp patches, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 16 wall",
+     "prompt": "64x64 px seamless tiling wall texture, mossy brick wall with mortar lines, damp streaks and old pipe brackets, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 16 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 16 number sign",
+     "prompt": "A wall plaque with the chamber number 16 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 16 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 16 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 16 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 16 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 16 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 17",
+   "layout": "test_chambers",
+   "theme": "damp brick and rusty pipes",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a wide mixed room of pit, buttons and a catcher requiring chained flings. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 17 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: dark red brick floor with worn grout and damp patches, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 17 wall",
+     "prompt": "64x64 px seamless tiling wall texture, mossy brick wall with mortar lines, damp streaks and old pipe brackets, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 17 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 17 number sign",
+     "prompt": "A wall plaque with the chamber number 17 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 17 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 17 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 17 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 17 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 17 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 18",
+   "layout": "test_chambers",
+   "theme": "damp brick and rusty pipes",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a long shaft room of stacked ledges, buttons and a final energy catcher before the lift. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 18 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: dark red brick floor with worn grout and damp patches, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 18 wall",
+     "prompt": "64x64 px seamless tiling wall texture, mossy brick wall with mortar lines, damp streaks and old pipe brackets, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 18 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 18 number sign",
+     "prompt": "A wall plaque with the chamber number 18 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 18 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 18 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 18 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 18 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 18 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Test Chambar 19",
+   "layout": "test_chambers",
+   "theme": "damp brick and rusty pipes",
+   "prompt": "A single room seen from above, one connected room or two joined rooms: a final chamber with the biggest pit, several cubes and a long fling to the exit lift. The player starts in an entry cell with a glass screen and a door at one end, a high brass-framed balcony window sits above the far wall, and the exit elevator sits behind a door at the other end. Sight lines are mostly long and straight, with pale glazed tiles that accept portals and dark bronze plates that refuse them laid out as a plan. Room size about 20 by 14 metres, ceiling 6 metres.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "entry door",
+    "exit door"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 19 floor",
+     "prompt": "64x64 px seamless tiling floor texture for a chamber: dark red brick floor with worn grout and damp patches, soft bevel lighting, flat low-poly game style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 19 wall",
+     "prompt": "64x64 px seamless tiling wall texture, mossy brick wall with mortar lines, damp streaks and old pipe brackets, tiles continuously with no hatching."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "chamber 19 trim",
+     "prompt": "64x64 px seamless tiling trim and bronze plate texture, dull brass plates with round rivets and a thin darker edge line, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 19 number sign",
+     "prompt": "A wall plaque with the chamber number 19 in bold carved capitals on a bronze plate with a thin raised frame, flat low-poly style, about 1 metre wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 19 viewing booth",
+     "prompt": "A small brass-framed balcony set high above the far wall with a round porthole window, a dark railing and a lamp, low-poly, about 4 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "chamber 19 ceiling light panel",
+     "prompt": "A hanging round brass lamp shade with warm amber glow on a short chain, low-poly, 1 metre wide, repeating along the ceiling."
+    },
+    {
+     "kind": "set_piece",
+     "name": "chamber 19 exit elevator",
+     "prompt": "A small cage lift with brass bars and a sliding folding gate, warm lamp overhead and a wooden floor, low-poly, 3 metres square, gate open on the chamber side."
+    },
+    {
+     "kind": "skybox",
+     "name": "chamber 19 ceiling void",
+     "prompt": "A dark vaulted ceiling void seen through gaps, faint brick arches and pipe silhouettes with a soft gradient from warm grey to black, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "chamber 19 room tone",
+     "prompt": "A low steady hum of pumps and distant water with a faint lamp buzz, calm and damp, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "GLaD0S Chambar",
+   "layout": "one_fixed_screen_arena",
+   "theme": "brass and stone pump hall",
+   "prompt": "A tall circular pump hall with a large hanging brass overseer in the centre on chains, a raised stone walkway ring around a deep pit, a furnace at the bottom, rocket launcher drums standing on side ledges, and a central platform where the player stands. Sight lines are open all around, the platform is about 8 metres across and the ceiling about 25 metres up.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "central platform walkway"
+   ],
+   "features": [
+    "boss-arena-lock"
+   ],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "boss chamber floor",
+     "prompt": "64x64 px seamless tiling dark bronze grating floor texture with pale scratches and soft bevel highlights, low-poly style, tiles in both directions."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "boss chamber wall",
+     "prompt": "64x64 px seamless tiling dark curved wall plating with riveted seams and faint rust at the edges, flat shading, tiles continuously."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "boss chamber cable",
+     "prompt": "64x64 px seamless tiling thick black cable bundle texture with grey sheen strips and small orange tag marks, tiles vertically."
+    },
+    {
+     "kind": "prop",
+     "name": "incinerator pit",
+     "prompt": "A round open furnace pit with glowing orange fire at the bottom and a ring of brass fins around its edge, low-poly, 6 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "core socket",
+     "prompt": "A wall mounted round brass cradle that holds a glass bulb, with a mounting arm and short chain, low-poly, about 1.5 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "hanging cable",
+     "prompt": "A long hanging chain bundle with loose links that sparks at its cut end, low-poly, 10 metres tall and thin."
+    },
+    {
+     "kind": "set_piece",
+     "name": "boss ring walkway",
+     "prompt": "A circular walkway of dark bronze grating with handrails around a central pit, low-poly, 20 metres across."
+    },
+    {
+     "kind": "skybox",
+     "name": "boss chamber ceiling",
+     "prompt": "A very dark ceiling vault with thick pipes and cables converging to a faint red glow, no stars, single panorama."
+    },
+    {
+     "kind": "ambience",
+     "name": "boss chamber hum",
+     "prompt": "A deep machine hum with distant sparks and slow servo noises, tense and heavy, seamless loop about 30 seconds."
+    }
+   ]
+  },
+  {
+   "name": "Escepe",
+   "layout": "interconnected_rooms",
+   "theme": "ruined damp stone passages",
+   "prompt": "A cramped backstage route of maintenance corridors, an office room with a desk and a dead plant, a rusty crawl space and a long final tunnel up to a surface door, joined as one straight path with a few side turns. Sight lines are short in the corridors and long in the final tunnel; rooms are about 6 by 5 metres and the tunnel is 30 metres long.",
+   "spawns": [
+    "player_spawn"
+   ],
+   "chokepoints": [
+    "maintenance door",
+    "crawl space"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "getaway floor",
+     "prompt": "64x64 px seamless tiling worn concrete floor texture with grime streaks, small cracks and soft bevel lighting, grey tones, low-poly style."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "getaway wall",
+     "prompt": "64x64 px seamless tiling rusty corrugated metal wall texture with orange rust runs and bolt rows, flat shading, tiles continuously."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "getaway pipes",
+     "prompt": "64x64 px seamless tiling pipe and conduit texture, grey painted pipes with brown rust and faded yellow stripes, tiles in both directions."
+    },
+    {
+     "kind": "prop",
+     "name": "office desk",
+     "prompt": "A plain grey office desk with a closed drawer, a dead plant and a lamp on top, low-poly, about 1.6 metres wide."
+    },
+    {
+     "kind": "prop",
+     "name": "storage shelf",
+     "prompt": "A tall metal storage shelf with a few dusty boxes and loose cables, low-poly, 2 metres tall."
+    },
+    {
+     "kind": "prop",
+     "name": "warning sign wall",
+     "prompt": "A faded yellow-black hazard stripe sign with a missing corner on a bare wall, flat low-poly, 1 metre wide."
+    },
+    {
+     "kind": "set_piece",
+     "name": "surface door",
+     "prompt": "A heavy bolted exit door at the end of the long tunnel with bright light leaking from its edges, low-poly, 3 metres tall."
+    },
+    {
+     "kind": "skybox",
+     "name": "getaway surface sky",
+     "prompt": "A pale golden daylight sky with a field of wheat and a few soft clouds, single panorama, low-poly painted style, seen at the very end."
+    },
+    {
+     "kind": "ambience",
+     "name": "getaway room tone",
+     "prompt": "A low metallic drone with dripping water, creaking pipes and far-off clanks, quiet and uneasy, seamless loop about 30 seconds."
+    }
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Chel1",
+   "role": "role_player_avatar",
+   "theme": "stocky courier in teal poncho",
+   "prompt": "A low-poly stocky courier with short curly brown hair and a round face, wearing a mustard-yellow hooded poncho over a teal tunic, brown cargo trousers and chunky green rubber boots, a bronze lens tool strapped to one forearm, upright stance, flat colours, PS1 style, about 1.7 metres tall.",
+   "abilities": [
+    {
+     "name": "Portal Shot",
+     "slot": "basic",
+     "mechanic": "portals",
+     "does": "Fires a blue portal with the left mouse button and an orange portal with the right, linking two openings on tiles that accept them."
+    },
+    {
+     "name": "Cube Carry",
+     "slot": "special",
+     "mechanic": "physics-objects",
+     "does": "Picks up a cube or other held object with E, carries it, and drops it on a button or through a portal."
+    },
+    {
+     "name": "Long Fall Boot",
+     "slot": "passive",
+     "mechanic": "no-fall-damage",
+     "does": "Thick rubber boot soles absorb every landing so no fall hurts, however far she drops."
+    }
+   ],
+   "mechanics": [
+    "portals",
+    "physics-objects",
+    "no-fall-damage"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Chel1 body",
+     "prompt": "A low-poly stocky figure with curly brown hair, mustard poncho, teal tunic and green rubber boots, 1.7 metres tall, flat shaded, PS1 style, seen only in reflections."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Chel1 sheet",
+     "prompt": "Texture sheet 128x128 px for the player: mustard poncho panels, teal tunic, green rubber boot plates, brown hair strip and bronze strap buckles, flat colours with fine seams and soft edge shading."
+    },
+    {
+     "kind": "hands_model",
+     "name": "Chel1 hands",
+     "prompt": "First-person arms in mustard poncho sleeves with brown fingerless gloves and a bronze lens tool on the right forearm, low-poly, relaxed forward pose."
+    },
+    {
+     "kind": "ability_effect",
+     "name": "portal swirl",
+     "prompt": "Two oval portal rings, one blue one orange, with a soft glowing rim and a dark inside, about 1.1 by 2 metres, low-poly flat disc with a rim."
+    }
+   ]
+  },
+  {
+   "name": "GLaD0S",
+   "role": "role_boss",
+   "theme": "calm hanging brass overseer",
+   "prompt": "A low-poly overseer hung from the ceiling on chains: a big bronze ring frame holding three round glass lenses with a soft amber glow, a barrel-shaped body of riveted copper plates below it and dangling hoses, swaying slowly, ten metres across, flat colours, PS1 style.",
+   "abilities": [
+    {
+     "name": "Neurotoxen Flood",
+     "slot": "basic",
+     "mechanic": "new:poison-gas-flood",
+     "does": "Fills the chamber with poison gas that slowly drains the player's health unless the fight is finished."
+    },
+    {
+     "name": "Core Drop",
+     "slot": "special",
+     "mechanic": "boss-phases",
+     "does": "Each defeated stage drops a personality cora that the player carries to the incinerator pit."
+    }
+   ],
+   "mechanics": [
+    "new:poison-gas-flood",
+    "boss-phases"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "GLaD0S body",
+     "prompt": "A hanging bronze ring frame with three amber glass lenses, a riveted copper barrel body and loose hoses, low-poly, ten metres across."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "GLaD0S sheet",
+     "prompt": "Texture sheet 128x128 px: green-bronze riveted plates, dark hose strips, amber glowing lens rings, soft verdigris edges, flat colours."
+    },
+    {
+     "kind": "voice_set",
+     "name": "GLaD0S voice",
+     "prompt": "A calm, measured low synthetic voice with a faint echo and occasional glitches speaking over the speakers, polite menace, original, no real recording imitated."
+    },
+    {
+     "kind": "ability_effect",
+     "name": "neurotoxen cloud",
+     "prompt": "A flat green-yellow gas cloud puff with soft edges that fills a room, low-poly sprite style."
+    }
+   ]
+  },
+  {
+   "name": "Turrat",
+   "role": "role_enemy",
+   "theme": "slim tripod guard lamp",
+   "prompt": "A low-poly slim guard on a folding tripod: a tall grey-green cylinder body topped with a round brass dome head, one green glowing lens and two short side barrels that swing out, 1.3 metres tall, flat colours, PS1 style.",
+   "abilities": [
+    {
+     "name": "Bullet Burst",
+     "slot": "basic",
+     "mechanic": "enemy-turret",
+     "does": "Scans a cone, locks on when the player is seen and fires short bursts until the player leaves sight."
+    },
+    {
+     "name": "Tip Over",
+     "slot": "special",
+     "mechanic": "enemy-death-effect",
+     "does": "When knocked over it falls, sputters and goes silent after a last line."
+    }
+   ],
+   "mechanics": [
+    "enemy-turret",
+    "enemy-death-effect"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Turrat body",
+     "prompt": "A tripod guard with a grey-green cylinder body, brass dome head, one green lens and fold-out side barrels, low-poly, 1.3 metres tall."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Turrat sheet",
+     "prompt": "Texture sheet 64x64 px: matte grey-green metal, brass dome with rivets, dark tripod joints, green lens ring, flat colours."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Turrat voice",
+     "prompt": "A soft, quiet, slightly sleepy synthetic voice with short lines on seeing the player and on falling, original, no copied recordings."
+    }
+   ]
+  },
+  {
+   "name": "Rocket Sentri",
+   "role": "role_enemy",
+   "theme": "drum-based rocket launcher unit",
+   "prompt": "A low-poly rocket launcher unit: a round dark-green drum base on short feet carrying a cluster of three thick tubes on a swivel, an orange lens on the front of the drum and yellow chevrons along the rim, 1.5 metres tall, flat colours, PS1 style.",
+   "abilities": [
+    {
+     "name": "Rocket Salvo",
+     "slot": "basic",
+     "mechanic": "projectiles",
+     "does": "Fires slow homing-style rockets at the player that burst on impact and can be dodged around cover."
+    }
+   ],
+   "mechanics": [
+    "projectiles"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Rocket Sentri body",
+     "prompt": "A round dark-green drum with a swivelling cluster of three launch tubes and an orange lens, low-poly, 1.5 metres tall."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Rocket Sentri sheet",
+     "prompt": "Texture sheet 64x64 px: dark green painted drum metal, yellow chevron rim stripes, orange lens ring, scuffed edges, flat colours."
+    },
+    {
+     "kind": "ability_effect",
+     "name": "rocket trail",
+     "prompt": "A short fat orange-brown rocket with a thin grey smoke trail and a small burst flash, low-poly sprite style."
+    }
+   ]
+  },
+  {
+   "name": "Companion Cuba",
+   "role": "role_npc",
+   "theme": "carryable star-stamped crate",
+   "prompt": "A low-poly wooden-and-brass carry crate, one metre across, with rounded corners, rope-wrapped brass corner caps, honey-coloured planks and a painted teal star on each face, sitting still on the floor with a slightly worn finish, flat colours, PS1 style.",
+   "abilities": [
+    {
+     "name": "Hold The Button",
+     "slot": "basic",
+     "mechanic": "pressure-plates-held",
+     "does": "Sits on a floor button and keeps it pressed so doors stay open while the player moves away."
+    }
+   ],
+   "mechanics": [
+    "pressure-plates-held"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Companion Cuba body",
+     "prompt": "A one metre honey-coloured plank crate with brass corner caps, rope wraps and a teal star on every face, low-poly."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Companion Cuba sheet",
+     "prompt": "Texture sheet 64x64 px: honey-brown plank grain, brass corner caps, teal star stamp and fine seams, flat colours."
+    }
+   ]
+  },
+  {
+   "name": "Morality Cora",
+   "role": "role_npc",
+   "theme": "blue glass bulb on hook",
+   "prompt": "A low-poly blue glass bulb about 0.6 metres wide with a glowing blue filament inside, set in a brass cap with a carry hook and a short chain, flat colours, PS1 style.",
+   "abilities": [
+    {
+     "name": "Fall Out",
+     "slot": "basic",
+     "mechanic": "boss-phases",
+     "does": "Is knocked off the boss unit and must be carried to the incinerator by the player."
+    }
+   ],
+   "mechanics": [
+    "boss-phases"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Morality Cora body",
+     "prompt": "A blue glass bulb with a glowing filament in a brass cap with a carry hook, low-poly, 0.6 metres wide."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Morality Cora sheet",
+     "prompt": "Texture sheet 64x64 px: blue tinted glass with a bright filament, worn brass cap plates, small seams, flat colours."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Morality Cora voice",
+     "prompt": "A rapid chattering blue-toned synthetic voice babbling short original lines, no copied recordings."
+    }
+   ]
+  },
+  {
+   "name": "Curiosity Cora",
+   "role": "role_npc",
+   "theme": "green glass bulb on hook",
+   "prompt": "A low-poly green glass bulb about 0.6 metres wide with a glowing green filament inside, set in a brass cap with a carry hook and a short chain, flat colours, PS1 style.",
+   "abilities": [
+    {
+     "name": "Fall Out",
+     "slot": "basic",
+     "mechanic": "boss-phases",
+     "does": "Is knocked off the boss unit and must be carried to the incinerator by the player."
+    }
+   ],
+   "mechanics": [
+    "boss-phases"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Curiosity Cora body",
+     "prompt": "A green glass bulb with a glowing filament in a brass cap with a carry hook, low-poly, 0.6 metres wide."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Curiosity Cora sheet",
+     "prompt": "Texture sheet 64x64 px: green tinted glass with a bright filament, worn brass cap plates, small seams, flat colours."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Curiosity Cora voice",
+     "prompt": "A rapid chattering green-toned synthetic voice babbling short original lines, no copied recordings."
+    }
+   ]
+  },
+  {
+   "name": "Intelligence Cora",
+   "role": "role_npc",
+   "theme": "yellow glass bulb on hook",
+   "prompt": "A low-poly yellow glass bulb about 0.6 metres wide with a glowing yellow filament inside, set in a brass cap with a carry hook and a short chain, flat colours, PS1 style.",
+   "abilities": [
+    {
+     "name": "Fall Out",
+     "slot": "basic",
+     "mechanic": "boss-phases",
+     "does": "Is knocked off the boss unit and must be carried to the incinerator by the player."
+    }
+   ],
+   "mechanics": [
+    "boss-phases"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Intelligence Cora body",
+     "prompt": "A yellow glass bulb with a glowing filament in a brass cap with a carry hook, low-poly, 0.6 metres wide."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Intelligence Cora sheet",
+     "prompt": "Texture sheet 64x64 px: yellow tinted glass with a bright filament, worn brass cap plates, small seams, flat colours."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Intelligence Cora voice",
+     "prompt": "A rapid chattering yellow-toned synthetic voice babbling short original lines, no copied recordings."
+    }
+   ]
+  },
+  {
+   "name": "Anger Cora",
+   "role": "role_npc",
+   "theme": "red glass bulb on hook",
+   "prompt": "A low-poly red glass bulb about 0.6 metres wide with a glowing red filament inside, set in a brass cap with a carry hook and a short chain, flat colours, PS1 style.",
+   "abilities": [
+    {
+     "name": "Fall Out",
+     "slot": "basic",
+     "mechanic": "boss-phases",
+     "does": "Is knocked off the boss unit and must be carried to the incinerator by the player."
+    }
+   ],
+   "mechanics": [
+    "boss-phases"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Anger Cora body",
+     "prompt": "A red glass bulb with a glowing filament in a brass cap with a carry hook, low-poly, 0.6 metres wide."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Anger Cora sheet",
+     "prompt": "Texture sheet 64x64 px: red tinted glass with a bright filament, worn brass cap plates, small seams, flat colours."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Anger Cora voice",
+     "prompt": "A rapid chattering red-toned synthetic voice babbling short original lines, no copied recordings."
+    }
+   ]
+  }
+ ],
+ "sound": {
+  "style": "electronic",
+  "cues": [
+   {
+    "id": "bgm_area",
+    "kind": "music",
+    "weight": 3,
+    "loop": true,
+    "positional": false,
+    "seconds": 60,
+    "plays_when": "In each chamber, a different slow track per area",
+    "prompt": "Electronic ambient music: slow pulsing synth pads, soft low sequenced bass and sparse high bell notes, calm and unsettled, about 70 BPM, quiet under play, loops, no vocals."
+   },
+   {
+    "id": "bgm_menu",
+    "kind": "music",
+    "weight": 2,
+    "loop": true,
+    "positional": false,
+    "seconds": 45,
+    "plays_when": "On the menu",
+    "prompt": "Electronic menu music: warm slow synth chords with a soft tick rhythm and a gentle lead, about 80 BPM, loops."
+   },
+   {
+    "id": "bgm_boss",
+    "kind": "music",
+    "weight": 3,
+    "loop": true,
+    "positional": false,
+    "seconds": 60,
+    "plays_when": "During the machine boss fight",
+    "prompt": "Electronic tense music: driving low synth pulses, harsh filtered sweeps and a ticking noise rhythm, about 120 BPM, builds across the fight, loops."
+   },
+   {
+    "id": "jingle_victory",
+    "kind": "jingle",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 25,
+    "plays_when": "After the getaway ending",
+    "prompt": "Electronic ending song, calm vocal-less synth melody with soft strummed pluck notes and a steady beat, about 100 BPM, one pass without loop, original tune."
+   },
+   {
+    "id": "menu_move",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "Moving menu focus",
+    "prompt": "Short soft electronic tick, a quiet square blip rising slightly, 0.2 seconds."
+   },
+   {
+    "id": "menu_select",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "Confirming a menu choice",
+    "prompt": "Bright electronic confirm beep, two quick rising tones with a clean tail, 0.4 seconds."
+   },
+   {
+    "id": "menu_back",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "Leaving a menu",
+    "prompt": "Soft falling electronic blip with short decay, 0.3 seconds."
+   },
+   {
+    "id": "pause",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "Pausing the game",
+    "prompt": "Low muffled electronic thud as the world dims, 0.4 seconds."
+   },
+   {
+    "id": "resume",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "Resuming the game",
+    "prompt": "Rising soft electronic sweep with light click at the end, 0.4 seconds."
+   },
+   {
+    "id": "footstep",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.3,
+    "plays_when": "Each step of the player",
+    "prompt": "Soft metal-floor footstep: dull knock with a short high tick, small level change per step, 0.3 seconds."
+   },
+   {
+    "id": "jump",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.35,
+    "plays_when": "Pressing jump",
+    "prompt": "Short rubber-and-spring push noise with a light upward air breath, 0.35 seconds."
+   },
+   {
+    "id": "land",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "Landing after a jump or fall",
+    "prompt": "Heavy soft boot thud with a spring creak, louder for longer drops, 0.4 seconds."
+   },
+   {
+    "id": "hurt",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "Taking bullet or energy hits",
+    "prompt": "Quick female grunt with a sharp electric zap, 0.4 seconds."
+   },
+   {
+    "id": "death",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 1.5,
+    "plays_when": "When health reaches zero",
+    "prompt": "Short low electronic crash with a descending tone and fading hiss, 1.5 seconds."
+   },
+   {
+    "id": "heal",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 1.0,
+    "plays_when": "Health returning",
+    "prompt": "Gentle rising synth shimmer with soft pulses, 1 second."
+   },
+   {
+    "id": "pickup",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.5,
+    "plays_when": "Picking up a cube",
+    "prompt": "Metal grab clunk followed by a low humming lift loop start, 0.5 seconds."
+   },
+   {
+    "id": "new:cube_drop",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.5,
+    "plays_when": "Dropping or placing a cube",
+    "prompt": "Heavy metal box thud with a short rattle, 0.5 seconds."
+   },
+   {
+    "id": "new:portal_shot_blue",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.5,
+    "plays_when": "Firing the left mouse portal",
+    "prompt": "Smooth airy whoosh with a rising synth chirp that ends in a bubbling pop, bluer and higher in pitch, 0.5 seconds."
+   },
+   {
+    "id": "new:portal_shot_orange",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.5,
+    "plays_when": "Firing the right mouse portal",
+    "prompt": "Smooth airy whoosh with a rising synth chirp that ends in a bubbling pop, orange version lower in pitch, 0.5 seconds."
+   },
+   {
+    "id": "portal_open",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.6,
+    "plays_when": "A portal opens on a surface",
+    "prompt": "Rounded energy bloom with a low swell and soft shimmer, 0.6 seconds."
+   },
+   {
+    "id": "new:portal_fizzle",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.4,
+    "plays_when": "Shooting at a surface that refuses portals",
+    "prompt": "Short dry crackle and low buzz as the shot dies, 0.4 seconds."
+   },
+   {
+    "id": "new:portal_close",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.4,
+    "plays_when": "An old portal is replaced",
+    "prompt": "Quick falling suck sound and pop, 0.4 seconds."
+   },
+   {
+    "id": "portal_enter",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.4,
+    "plays_when": "Walking or flying through a portal",
+    "prompt": "Airy rush with a swirling low whoosh that doubles at the exit, 0.4 seconds, fades with distance."
+   },
+   {
+    "id": "door_open",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.8,
+    "plays_when": "A door opens",
+    "prompt": "Smooth electric slide with a soft latch click, 0.8 seconds."
+   },
+   {
+    "id": "switch_press",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.3,
+    "plays_when": "A button is pressed",
+    "prompt": "Solid mechanical click and soft clunk, with a rising chirp for floor buttons, 0.3 seconds."
+   },
+   {
+    "id": "new:button_release",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.3,
+    "plays_when": "A button is released",
+    "prompt": "Soft returning click with a short spring tick, 0.3 seconds."
+   },
+   {
+    "id": "gunshot",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.5,
+    "plays_when": "A guard fires",
+    "prompt": "Rapid dry pops in a short burst, high pitched and metallic, 0.5 seconds."
+   },
+   {
+    "id": "bullet_impact",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.2,
+    "plays_when": "Bullets hit surfaces",
+    "prompt": "Tiny sharp ping on metal with a short rattle, 0.2 seconds."
+   },
+   {
+    "id": "new:turrat_spot",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.8,
+    "plays_when": "A guard sees the player",
+    "prompt": "Short rising two-tone electronic ping followed by a polite synthetic spoken greeting, 0.8 seconds."
+   },
+   {
+    "id": "new:turrat_down",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 1.0,
+    "plays_when": "A guard falls or is knocked over",
+    "prompt": "Metal clatter, a descending whirr and a soft spoken sigh, 1 second."
+   },
+   {
+    "id": "explosion",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 1.0,
+    "plays_when": "A rocket bursts",
+    "prompt": "Boom with a short rumble and metallic debris crackle, 1 second."
+   },
+   {
+    "id": "new:rocket_launch",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.8,
+    "plays_when": "A rocket is fired",
+    "prompt": "Hissing whoosh with a hollow thump on launch, 0.8 seconds."
+   },
+   {
+    "id": "new:energy_ball_hum",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": true,
+    "positional": true,
+    "seconds": 1.5,
+    "plays_when": "An energy ball flies",
+    "prompt": "Rising and falling electric hum with a faint crackle, loops, 1.5 seconds."
+   },
+   {
+    "id": "new:energy_catch",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.8,
+    "plays_when": "A catcher receives the energy ball",
+    "prompt": "Deep resonant click then rising chime as the lock lights up, 0.8 seconds."
+   },
+   {
+    "id": "new:emancipation_zap",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.8,
+    "plays_when": "Anything passes through a field",
+    "prompt": "Bright electric zap followed by a sizzling fade, 0.8 seconds."
+   },
+   {
+    "id": "new:acid_splash",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.8,
+    "plays_when": "Falling into toxic water",
+    "prompt": "Thick bubbling splash and a short sizzle, 0.8 seconds."
+   },
+   {
+    "id": "new:elevator_ding",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 1.0,
+    "plays_when": "Reaching the exit lift",
+    "prompt": "Soft two-tone chime, then a quiet hum of the lift moving, 1 second."
+   },
+   {
+    "id": "checkpoint",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.5,
+    "plays_when": "A chamber autosave",
+    "prompt": "Short low electronic click and tiny chirp, 0.5 seconds."
+   },
+   {
+    "id": "announcer_call",
+    "kind": "voice",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 3.0,
+    "plays_when": "Announcer lines on entering areas and clearing chambers",
+    "prompt": "Female flat synthetic voice speaking an original short line, polite and deadpan, through a speaker with small crackle, 3 seconds."
+   },
+   {
+    "id": "new:boss_taunt",
+    "kind": "voice",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 3.0,
+    "plays_when": "During the boss fight",
+    "prompt": "Flat synthetic voice speaking an original taunt that glitches at the end, 3 seconds."
+   },
+   {
+    "id": "new:incinerator_roar",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 2.0,
+    "plays_when": "A core or cube is burned",
+    "prompt": "Rushing fire roar with a low rumble, ending in sparks, 2 seconds."
+   },
+   {
+    "id": "new:gas_hiss",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": true,
+    "positional": false,
+    "seconds": 2.0,
+    "plays_when": "Poison gas floods the boss chamber",
+    "prompt": "Long steady hiss with faint coughing air bubbles, loops, 2 seconds."
+   },
+   {
+    "id": "ambience_area",
+    "kind": "ambience",
+    "weight": 2,
+    "loop": true,
+    "positional": false,
+    "seconds": 30,
+    "plays_when": "Inside each chamber",
+    "prompt": "Low ventilation hum, faint machinery and electric buzz, loops, 30 seconds."
+   },
+   {
+    "id": "new:camera_swivel",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.5,
+    "plays_when": "A wall camera follows the player",
+    "prompt": "Short servo whine with a tiny click, 0.5 seconds."
+   },
+   {
+    "id": "new:cube_buzz",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": true,
+    "positional": true,
+    "seconds": 0.3,
+    "plays_when": "A cube resting on a button",
+    "prompt": "Faint electric hum steady while held, 0.3 seconds loop."
+   }
+  ]
+ },
+ "fun": [
+  {
+   "tag": "puzzle_insight",
+   "weight": 3,
+   "rule": "D12",
+   "how": "Each chamber teaches one portal idea in context before the next chamber combines it."
+  },
+  {
+   "tag": "movement_expression",
+   "weight": 2,
+   "rule": "D03",
+   "how": "Flinging with preserved speed through portals gives the player a physical, expressive way to cross a room."
+  },
+  {
+   "tag": "story_progression",
+   "weight": 2,
+   "rule": "D01",
+   "how": "The announcer's voice lines and hidden backstage rooms reveal the story chamber by chamber."
+  },
+  {
+   "tag": "flow_state_loop",
+   "weight": 2,
+   "rule": "D06",
+   "how": "No waiting: portals open instantly and the exit door never delays the player."
+  },
+  {
+   "tag": "big_moment_payoff",
+   "weight": 2,
+   "rule": "D01",
+   "how": "The boss chamber and the getaway give the strongest payoff after the quiet chambers."
+  },
+  {
+   "tag": "mastery_skill_ceiling",
+   "weight": 2,
+   "rule": "D02",
+   "how": "Chained flings and fast portal aiming let experts skip the intended route."
+  },
+  {
+   "tag": "planning_ahead_info",
+   "weight": 2,
+   "rule": "D09",
+   "how": "The player studies the whole chamber before shooting the first portal."
+  }
+ ],
+ "missing": [
+  "momentum kept through portals (new:momentum-through-portals)",
+  "white-only portal surfaces (new:portal-surface-white-only)",
+  "energy ball launcher and catcher (new:energy-ball-catcher)",
+  "cube incinerator (new:cube-incinerator)",
+  "emancipatian field as a hazard has no mechanic id; modelled as hazards",
+  "poison gas flooding the chamber (new:poison-gas-flood)",
+  "puzzle rooms layout has no mechanic id; used level-based",
+  "portals note describes a copper arch build, not a gun-fired pair of linked ovals; needs the gun-fired portal pair and a portal surface check",
+  "hazards: toxic water and emancipatian field are not in the library's hazards list",
+  "hazards covers toxic water but not the field field or poison gas in its notes",
+  "chamber features per level are shared and live at the top level"
+ ]
+}

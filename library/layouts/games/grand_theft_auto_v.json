@@ -1,0 +1,214 @@
+{
+ "key": "grand_theft_auto_v",
+ "title": "minimum area: city district edge (desert and mountain districts more)",
+ "archetype": "open_city",
+ "grid": 2,
+ "speed": 12,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CITY BLOCKS",
+   "rect": [
+    0,
+    0,
+    40,
+    30
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "track",
+   "label": "BOULEVARD",
+   "rect": [
+    40,
+    0,
+    40,
+    6
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "area",
+   "label": "HILLS",
+   "rect": [
+    80,
+    0,
+    30,
+    30
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "water",
+   "label": "HARBOUR",
+   "rect": [
+    80,
+    30,
+    30,
+    30
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "track",
+   "label": "FREEWAY",
+   "rect": [
+    40,
+    30,
+    40,
+    6
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "DESERT EDGE",
+   "rect": [
+    10,
+    30,
+    30,
+    20
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    40,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    80,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    109,
+    30
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    80,
+    31
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    40,
+    31
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "npc",
+   "at": [
+    2,
+    2
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    3,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    81,
+    1
+   ],
+   "count": 3
+  },
+  {
+   "kind": "key",
+   "at": [
+    81,
+    31
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    11,
+    31
+   ],
+   "count": 2
+  },
+  {
+   "kind": "goal",
+   "at": [
+    12,
+    32
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "notes": [
+  "open from start, free map"
+ ],
+ "mechanics": []
+}

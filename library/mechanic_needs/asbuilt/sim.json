@@ -1,0 +1,38 @@
+{
+  "file": "engine/game/sim.cpp",
+  "lines": 1416,
+  "summary": "The --sim test harness: runs Game::physics/process at 1/60 s with no shell; modes walk, feel, pic, vox, checks (calls every *_checks), per-base *_checks/*_pic, box_* entry points; no game behaviour of its own.",
+  "atoms": [],
+  "proves": [
+    {"scenario": "checks(): endless world", "modes": ["endless_world", "first_person"], "what": "7x7 chunks, same seed same world, forest blend, things on the ground, no overlaps, slope cap, loading screen -> title -> fade, auto-player wanders 200 m with a hand-back, never stuck, plan line 'Goal: explore', bot turn rate cap, see/biome events, chunk drop."},
+    {"scenario": "checks(): pause", "modes": ["endless_world", "first_person"], "what": "Escape pauses (world still 30 steps) and resumes."},
+    {"scenario": "checks(): fixed level with goal", "modes": ["fixed_level", "first_person"], "what": "Goal reached round a wall, no stuck waits; boss_may_fall rule; voice off still plays."},
+    {"scenario": "menu_checks", "modes": ["fixed_level"], "what": "Main menu NEW GAME/CONTINUE, a two-level chain via 'next', LEVEL CLEAR, levels.json, idle takeover waits on the menu, mouse click."},
+    {"scenario": "checks(): voxel remesh", "modes": ["block_world"], "what": "9x9 meshes, a mined block re-meshes off-thread without a gap."},
+    {"scenario": "creature_motion", "modes": [], "what": "Quadruped diagonal gait, blob hop volume, humanoid shares the walk clip, static creature has no motion (motion.cpp, not Game)."},
+    {"scenario": "old_ruins", "modes": ["endless_world"], "what": "An old saved game naming 'ruins' still builds; a Claude answer borrows the biome."},
+    {"scenario": "mechanics_games", "modes": ["block_world", "endless_world", "first_person", "third_person"], "what": "Leaving a block world saves under its own record; every genre word's record (genre + fp) loads and the auto-player walks > 1 m in 4 s with no stuck waits."},
+    {"scenario": "pause_fit_checks", "modes": ["endless_world", "block_world", "tactical_match"], "what": "Pause menu pages fit 240x135..1280x720 for the walking sim, minecraft and valorant records."},
+    {"scenario": "alias_name_checks", "modes": [], "what": "Rule 6: a known game's name is never shown for its record."},
+    {"scenario": "walk", "modes": ["any record"], "what": "--sim walk: the auto-player plays a prompt; reports walked, discoveries, pickups, stuck, decisions, achievements earned, frame timing."},
+    {"scenario": "feel", "modes": ["fixed_level", "first_person"], "what": "Mover numbers: walk speed and time to reach it, camera lag, jump height/time, highest step, steepest slope."},
+    {"scenario": "pic", "modes": ["any record"], "what": "A TV picture after N s of auto-play, block-world judged scenes (box_scene, box_scene_4b2), tactical 'view'/'mapscreen', top-down plan 'top'."},
+    {"scenario": "vox", "modes": ["block_world"], "what": "Voxel cells/biomes/heights round a point and meshing times."},
+    {"scenario": "dispatch", "modes": [], "what": "checks() runs, in order: sandbox, achievement, progress, ui_pack, combat, effects, vehicle, pieces, orbit, physics, join(a,c,d), stance, boss, guns, clock, extras_c, trig, cursor, nav, waves, platformer, side, top_down, talk, charbuild, swim, melee, econ, grid_board, deck, rhythm, fishing, extras_a, flight, abilities, quest, map, loot, run, seats, extras_e, match, squad, sections, scroll, cams, bots, cover, stealth, adventure, stalker, life, road, race, versus, build, battle, cards, tactics, party, towers, rts, shot, sport, board, snap, factory, extras_b, extras_i, extras_j, extras_f, extras_d, extras_h, extras_k, extras_g, standin, tactical, pause_fit, alias_name, kit, traverse, spoils checks; each also runnable alone as --sim <name>_checks."}
+  ],
+  "record_keys_read_or_forced": [
+    "bot.pace (forced 'human' with 'pace human')", "bot.seed (forced in walk with human pace)",
+    "world.biomes[].props[].notable", "world.biomes[].props[].use.take", "world.biomes[].name", "world.biomes[].props",
+    "sandbox.seed (forced in pic world_<seed> and vox)", "sandbox.village",
+    "tactical.map (forced in pic view/mapscreen)", "tactical.pick (forced 0)", "match.lobby (erased)",
+    "title", "genre", "fp", "start", "items", "goal", "next", "prompt", "mover", "cam", "level_file",
+    "sky", "ambient", "sun", "fog_range"
+  ],
+  "overlaps": [],
+  "coupling": [
+    "Shared helpers every *_checks.cpp links to: check, fmt, quiet, step, record, sim_achievements (sim.cpp).",
+    "pic() reaches into Sandbox internals (inv, bench, vox, mobs, realm, village, bow, life, armour) and Game internals (guns, orbit, fp, map->open) to stage scenes.",
+    "record() runs calm(rec) (defined elsewhere) on every library record before a sim plays it."
+  ],
+  "notes": "Mode proof for other files' atoms comes from the *_checks files it dispatches, not from sim.cpp itself. Refuses to run unless started by OreEngine.exe --sim (STREAM_LIBRARY and SDL_AUDIO_DRIVER=dummy). A watchdog fails a check that spins longer than ORE_CHECK_LIMIT_S (240 s default). sim_achievements removes user achievements.json and replaces g.happened."
+}

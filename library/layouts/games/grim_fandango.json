@@ -1,0 +1,259 @@
+{
+ "key": "grim_fandango",
+ "title": "first act (3 more acts)",
+ "archetype": "room_chain",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "START ROOM",
+   "rect": [
+    0,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SMALL ROOM 1",
+   "rect": [
+    10,
+    0,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "HUB",
+   "rect": [
+    18,
+    0,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SMALL ROOM 2",
+   "rect": [
+    32,
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SMALL ROOM 3",
+   "rect": [
+    32,
+    12,
+    8,
+    8
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "PUZZLE PATH B",
+   "rect": [
+    22,
+    12,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "DOOR ROOM",
+   "rect": [
+    12,
+    12,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ACT EXIT",
+   "rect": [
+    2,
+    12,
+    10,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    10,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    18,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    32,
+    1
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    39,
+    12
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    32,
+    13
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    22,
+    13
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    12,
+    13
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "npc",
+   "at": [
+    11,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    19,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "key",
+   "at": [
+    33,
+    1
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "switch",
+   "at": [
+    34,
+    2
+   ],
+   "id": "A",
+   "label": "SWITCH A"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    33,
+    13
+   ]
+  },
+  {
+   "kind": "switch",
+   "at": [
+    23,
+    13
+   ],
+   "id": "B",
+   "label": "SWITCH B"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    3,
+    13
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "parallel puzzle paths all required before the gate",
+  "one room visible at a time"
+ ],
+ "mechanics": []
+}

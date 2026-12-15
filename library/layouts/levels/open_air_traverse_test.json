@@ -1,0 +1,38 @@
+{
+ "from": "hand-made (traverse base test stretch, 30 Nov 2026)",
+ "skin": "stone",
+ "item_count": 10,
+ "counts": {"plateaus": 8, "ramps": 1, "rails": 1, "moving_platforms": 1, "swing_anchors": 1},
+ "level": {
+  "start": [0, 0.1, 2],
+  "goal": [0, 0, -110],
+  "items": [
+   {"p": [0, -1, -1], "s": [8, 2, 10], "c": "#8a7f70"},
+   {"p": [0, -1, -9.75], "s": [8, 2, 4.5], "c": "#857a6c"},
+   {"p": [0, -1, -18], "s": [8, 2, 6], "c": "#8a7f70"},
+   {"p": [0, -3, -32], "s": [8, 2, 10], "c": "#7d7365"},
+   {"glb": "res://assets/level/kit_ramp_stone/kit_ramp_stone.glb", "p": [0, -2, -39], "scale": 2},
+   {"p": [0, -1, -46], "s": [8, 2, 10], "c": "#8a7f70"},
+   {"p": [0, -1, -67], "s": [8, 2, 8], "c": "#857a6c"},
+   {"kind": "platform", "id": "ferry", "p": [0, -1.5, -72.25], "path": [[0, 0, -6], [0, 0, -11.5]], "speed": 3, "wait": 2, "mode": "loop"},
+   {"p": [0, -1, -90], "s": [8, 2, 10], "c": "#8a7f70"},
+   {"p": [0, -1, -110], "s": [8, 2, 10], "c": "#857a6c"}
+  ],
+  "traverse": {
+   "jumps": 2,
+   "glide": {"fall": 1.5, "speed": 6},
+   "kill_y": -8,
+   "fall_damage": 2,
+   "checkpoints": [[0, 0, 2], [0, 0, -9.75], [0, 0, -18], [0, -2, -30], [0, 0, -46], [0, 0, -67], [0, 0, -90]],
+   "rails": [{"points": [[0, 0.6, -49], [0, 0.6, -57], [0, 0.6, -65]], "speed": 9}]
+  },
+  "swing": {"anchors": [{"at": [0, 6, -100]}], "reach": 14}
+ },
+ "notes": [
+  "open air, no walls: plateaus bounded by drops (kill height -8: back at the last checkpoint, 2 health)",
+  "a 1.5 m gap (a jump), a 3 m gap (a double jump), a 6 m gap 2 m down (a glide), a 2 m ramp up, a 12 m gap crossed on a rail, a 14 m gap on the moving platform 'ferry' (through two points), a 10 m gap on the swing anchor",
+  "plain boxes for the plateaus so every size can be moved in the level editor; the ramp is the stone kit ramp at scale 2"
+ ],
+ "games": [],
+ "picture": ""
+}

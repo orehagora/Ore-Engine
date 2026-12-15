@@ -1,0 +1,138 @@
+{
+ "key": "balatro",
+ "title": "the one table (8 antes x 3 rounds)",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "BLIND + SCORE",
+   "rect": [
+    0,
+    0,
+    8,
+    20
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "PLAY AREA + HAND",
+   "rect": [
+    8,
+    0,
+    18,
+    20
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CHARM ROW + DECK",
+   "rect": [
+    26,
+    0,
+    8,
+    20
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    8,
+    11
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    26,
+    11
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "landmark",
+   "at": [
+    5,
+    5
+   ],
+   "floor": "f0",
+   "label": "COUNTERS"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    15,
+    7
+   ],
+   "floor": "f0",
+   "label": "CARDS"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    31,
+    15
+   ],
+   "floor": "f0",
+   "label": "CHARMS"
+  },
+  {
+   "kind": "start",
+   "at": [
+    7,
+    15
+   ],
+   "floor": "f0",
+   "label": "HAND OF 8"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    31,
+    11
+   ],
+   "floor": "f0",
+   "label": "BEAT BLIND"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "single-screen",
+  "score"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

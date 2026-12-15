@@ -1,0 +1,253 @@
+{
+ "key": "donkey_kong",
+ "title": "screen 1: 6 sloping girders and ladders (4 screens)",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "TOP: CAPTIVE",
+   "rect": [
+    0,
+    0,
+    28,
+    4
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "GIRDER 6 (thrower)",
+   "rect": [
+    0,
+    4,
+    28,
+    4
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "GIRDER 5",
+   "rect": [
+    0,
+    8,
+    28,
+    4
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "GIRDER 4",
+   "rect": [
+    0,
+    12,
+    28,
+    4
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "GIRDER 3",
+   "rect": [
+    0,
+    16,
+    28,
+    4
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "GIRDER 2",
+   "rect": [
+    0,
+    20,
+    28,
+    4
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "GIRDER 1 (oil drum)",
+   "rect": [
+    0,
+    24,
+    28,
+    4
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    15,
+    4
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    15,
+    8
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    15,
+    12
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    15,
+    16
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "opening",
+   "at": [
+    15,
+    20
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    15,
+    24
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "spawn",
+   "at": [
+    11,
+    5
+   ],
+   "floor": "f0",
+   "label": "THROWER"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    13,
+    9
+   ],
+   "floor": "f0",
+   "label": "BARREL"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    27,
+    15
+   ],
+   "floor": "f0",
+   "label": "HAMMER"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    3,
+    17
+   ],
+   "floor": "f0",
+   "label": "BARREL"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    27,
+    23
+   ],
+   "floor": "f0",
+   "label": "HAMMER"
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    25,
+    27
+   ],
+   "floor": "f0",
+   "label": "FIRE"
+  },
+  {
+   "kind": "start",
+   "at": [
+    7,
+    25
+   ],
+   "floor": "f0",
+   "label": "START"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    3,
+    1
+   ],
+   "floor": "f0",
+   "label": "RESCUE AT TOP"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r7",
+  "r6",
+  "r5",
+  "r4",
+  "r3",
+  "r2",
+  "r1"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "single-screen",
+  "score"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

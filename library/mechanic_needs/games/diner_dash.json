@@ -1,0 +1,731 @@
+{
+ "key": "diner_dash",
+ "world": "screen or cards",
+ "camera": [
+  "fixed"
+ ],
+ "unit": "restaurant",
+ "atoms": [
+  {
+   "id": "fixed-camera",
+   "group": "camera",
+   "what": "The camera stays at set positions and angles rather than following freely.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fixed view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fixed-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "single-screen",
+   "group": "world",
+   "what": "The whole play area fits on one fixed screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "single-screen",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "click-queue-actions",
+   "group": "interaction",
+   "what": "Each click on a person, table or station adds a walk-and-act job to the worker's queue, done in order.",
+   "input": "click targets",
+   "numbers": {},
+   "feedback": "queued markers",
+   "needs": [
+    "click-to-move"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "worker-walk-auto-path",
+   "group": "movement",
+   "what": "The single worker walks by herself to the next queued place around furniture at a fixed speed.",
+   "input": "",
+   "numbers": {
+    "speed": "a few seconds across the room (memory)"
+   },
+   "feedback": "walking worker",
+   "needs": [
+    "click-queue-actions"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "click-to-move",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "carry-two-hands-limit",
+   "group": "inventory",
+   "what": "The worker can carry only a small number of items at once.",
+   "input": "",
+   "numbers": {},
+   "feedback": "items in hands",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "customer-arrival-queue",
+   "group": "world",
+   "what": "Customers arrive on a timer and wait in a line at the door in arrival order; extras past a maximum leave.",
+   "input": "",
+   "numbers": {},
+   "feedback": "queue at door",
+   "needs": [
+    "order-serving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "seat-group-fit-table",
+   "group": "interaction",
+   "what": "A waiting group is dragged to a free table big enough for it.",
+   "input": "drag group to table",
+   "numbers": {
+    "table_sizes": "2 and 4 seats"
+   },
+   "feedback": "group sits",
+   "needs": [
+    "customer-arrival-queue"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "order-serving",
+   "group": "quests",
+   "what": "Customers order, wait for food, eat and pay; each step is done by the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "order bubbles",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "order-serving",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "customer-read-then-order",
+   "group": "world",
+   "what": "Seated customers read the menu for a few seconds then signal to order.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hand raised",
+   "needs": [
+    "order-serving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kitchen-hatch-cook-timer",
+   "group": "level-pieces",
+   "what": "Orders taken to the hatch are cooked in a fixed time and wait there until collected.",
+   "input": "drop order at hatch",
+   "numbers": {},
+   "feedback": "dish ready",
+   "needs": [
+    "order-serving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "serve-food-eat-timer",
+   "group": "interaction",
+   "what": "Delivering food starts an eating timer.",
+   "input": "carry food to table",
+   "numbers": {},
+   "feedback": "eating animation",
+   "needs": [
+    "kitchen-hatch-cook-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "check-pay-tip",
+   "group": "economy",
+   "what": "After eating customers ask for the check, pay and tip by how many hearts remain.",
+   "input": "bring check",
+   "numbers": {},
+   "feedback": "money popup",
+   "needs": [
+    "order-serving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clear-table-dishes",
+   "group": "interaction",
+   "what": "Dishes stay until cleared; a table cannot be reused until then.",
+   "input": "click dirty table",
+   "numbers": {},
+   "feedback": "dishes taken",
+   "needs": [
+    "order-serving"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "patience-hearts",
+   "group": "health",
+   "what": "Each customer shows hearts that drain while waiting; at zero they leave angry and points are lost.",
+   "input": "",
+   "numbers": {
+    "hearts": "5 (later game)"
+   },
+   "feedback": "hearts over head",
+   "needs": [
+    "customer-arrival-queue"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "restore-patience-drink-chat",
+   "group": "interaction",
+   "what": "Serving a drink or chatting gives a waiting customer hearts back.",
+   "input": "click customer",
+   "numbers": {},
+   "feedback": "hearts refill",
+   "needs": [
+    "patience-hearts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "customer-types-patience-tip",
+   "group": "world",
+   "what": "kinds=about 6",
+   "input": "",
+   "numbers": {},
+   "feedback": "different looks",
+   "needs": [
+    "patience-hearts"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "customer-group-must-all-served",
+   "group": "world",
+   "what": "A large party pays only after every member is served.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "customer-types-patience-tip",
+   "existing_id": "yes",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "score",
+   "group": "scoring",
+   "what": "Actions add points to a running score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "score",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-per-action",
+   "group": "scoring",
+   "what": "Every completed step scores points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "points popup",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "chain-bonus-same-action",
+   "group": "scoring",
+   "what": "Doing the same kind of action several times in a row raises the points each time; a different action breaks the chain.",
+   "input": "",
+   "numbers": {
+    "check_chain": "50, 100, 150 (later game)",
+    "order_chain": "20, 40, 60 (later game)"
+   },
+   "feedback": "chain counter",
+   "needs": [
+    "score-per-action"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "combos",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "combos",
+   "group": "combat-melee",
+   "what": "Linked attacks in a set order make longer, stronger strings.",
+   "input": "button sequence",
+   "numbers": {},
+   "feedback": "combo counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "combos",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-money-goal",
+   "group": "match-rules",
+   "what": "A level is passed by reaching a money target before the shift ends; a higher expert target is optional.",
+   "input": "",
+   "numbers": {
+    "goals": "500 to 40000 over 50 levels (later game)"
+   },
+   "feedback": "goal line on meter",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-shift-timer",
+   "group": "match-rules",
+   "what": "A level lasts a set shift; customers stop arriving near its end.",
+   "input": "",
+   "numbers": {
+    "length": "about 2 to 3 min (memory)"
+   },
+   "feedback": "clock",
+   "needs": [
+    "level-money-goal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-limit",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "stars-lives-missed-goal",
+   "group": "match-rules",
+   "what": "Missing a goal costs one star; no stars left ends the run.",
+   "input": "",
+   "numbers": {},
+   "feedback": "star icons",
+   "needs": [
+    "level-money-goal"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-based",
+   "group": "progression",
+   "what": "Play is split into separate levels entered one after another.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level start card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "restaurant-sequence",
+   "group": "progression",
+   "what": "Restaurants open in order, each with its own room, more tables and harder customers.",
+   "input": "",
+   "numbers": {
+    "restaurants": "4",
+    "levels": "about 10 each (memory)"
+   },
+   "feedback": "new restaurant",
+   "needs": [
+    "level-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "upgrades",
+   "group": "progression",
+   "what": "Spending currency or points permanently improves a stat, weapon or tool.",
+   "input": "upgrade menu",
+   "numbers": {},
+   "feedback": "upgrade shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "upgrades",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "upgrades-between-levels",
+   "group": "progression",
+   "what": "Between levels money buys upgrades: faster walking, more tables, decor that raises tips.",
+   "input": "shop screen",
+   "numbers": {},
+   "feedback": "upgrade shown",
+   "needs": [
+    "upgrades"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "upgrades",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "difficulty-ramp-by-level",
+   "group": "meta",
+   "what": "Each level raises customer count, arrival rate and goal and adds fussier kinds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "endless-mode",
+   "group": "match-rules",
+   "what": "A survival mode goes on until the player loses.",
+   "input": "choose mode",
+   "numbers": {},
+   "feedback": "survival timer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-select-by-place",
+   "group": "ui-menus",
+   "what": "A menu lets the player pick unlocked levels by restaurant.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "level map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "level-select",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hud-score-goal-chain",
+   "group": "ui-hud",
+   "what": "The HUD shows score, goal line, chain count and stars.",
+   "input": "",
+   "numbers": {},
+   "feedback": "HUD bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "game-over",
+   "group": "match-rules",
+   "what": "When the lose condition is met play stops and a fail screen shows.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fail screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "profile-save",
+   "group": "save",
+   "what": "Progress is saved per player profile.",
+   "input": "choose profile",
+   "numbers": {},
+   "feedback": "profile list",
+   "needs": [
+    "save-load"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-slots",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "save-load",
+   "group": "save",
+   "what": "Game state is written to disk and read back to continue later.",
+   "input": "menu or automatic",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "action-sound-cue",
+   "group": "audio-feedback",
+   "what": "Every action plays its own small sound.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A start screen with new game, continue, settings and quit.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key pauses play and opens a menu to resume, change settings or quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "game frozen, menu shown",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A screen to change controls, sound volumes, video and other options.",
+   "input": "menu choice",
+   "numbers": {},
+   "feedback": "settings screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-stats",
+   "group": "scoring",
+   "what": "The best scores are kept and shown.",
+   "input": "",
+   "numbers": {},
+   "feedback": "high score table",
+   "needs": [
+    "score"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "high-score-stats",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound play and change with places and events.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "fixed-camera",
+  "single-screen",
+  "click-queue-actions",
+  "worker-walk-auto-path",
+  "carry-two-hands-limit",
+  "customer-arrival-queue",
+  "seat-group-fit-table",
+  "order-serving",
+  "customer-read-then-order",
+  "kitchen-hatch-cook-timer",
+  "serve-food-eat-timer",
+  "check-pay-tip",
+  "clear-table-dishes",
+  "patience-hearts",
+  "restore-patience-drink-chat",
+  "customer-types-patience-tip",
+  "score",
+  "score-per-action",
+  "chain-bonus-same-action",
+  "combos",
+  "level-money-goal",
+  "level-shift-timer",
+  "stars-lives-missed-goal",
+  "level-based",
+  "restaurant-sequence",
+  "upgrades",
+  "upgrades-between-levels",
+  "difficulty-ramp-by-level",
+  "level-select-by-place",
+  "hud-score-goal-chain",
+  "game-over",
+  "profile-save",
+  "save-load",
+  "action-sound-cue",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "high-score-stats",
+  "music-ambience"
+ ],
+ "not_sure": [
+  "First game's heart count and chain point values (later game numbers used)",
+  "Levels per restaurant (about ten from memory)",
+  "Exact upgrade list and prices",
+  "Carry limit (plates per trip)",
+  "Level timer length"
+ ]
+}

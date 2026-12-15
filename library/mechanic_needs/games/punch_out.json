@@ -1,0 +1,1108 @@
+{
+ "key": "punch_out",
+ "world": "other: one boxing ring, one bout at a time",
+ "camera": [
+  "fixed"
+ ],
+ "unit": "circuit",
+ "atoms": [
+  {
+   "id": "fixed-camera-behind-fighter",
+   "group": "camera",
+   "what": "The camera sits fixed behind and above a small player fighter facing one large opponent; it never moves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "player-see-through-sprite",
+   "group": "camera",
+   "what": "The player's fighter is drawn small and partly see-through so the opponent's moves stay readable.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "fixed-camera-behind-fighter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "no-walking-fixed-stance",
+   "group": "movement",
+   "what": "The player cannot walk; they stand in one spot and only dodge, duck or block.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "walking"
+   ],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dodge-sidestep-left-right",
+   "group": "movement",
+   "what": "A short sidestep left or right makes most straight punches miss, then returns to centre.",
+   "input": "left / right",
+   "numbers": {},
+   "feedback": "lean animation",
+   "needs": [
+    "no-walking-fixed-stance"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "duck-under",
+   "group": "movement",
+   "what": "Ducking makes high punches pass overhead.",
+   "input": "down",
+   "numbers": {},
+   "feedback": "crouch pose",
+   "needs": [
+    "no-walking-fixed-stance"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "duck-repeat-tap",
+   "group": "movement",
+   "what": "Pressing down twice ducks; holding it does not keep the duck.",
+   "input": "down twice",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "duck-under"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "blocking",
+   "group": "combat-melee",
+   "what": "Holding up raises the guard and stops head punches, at a small stamina cost.",
+   "input": "up",
+   "numbers": {
+    "cost": "1 heart"
+   },
+   "feedback": "gloves raised, thud",
+   "needs": [
+    "hearts-stamina"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "blocking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "punch-jab-left-right",
+   "group": "combat-melee",
+   "what": "Two buttons throw left and right punches to the head.",
+   "input": "punch buttons with up",
+   "numbers": {},
+   "feedback": "jab",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "punch-body-left-right",
+   "group": "combat-melee",
+   "what": "The same buttons without up throw left and right punches to the body.",
+   "input": "punch buttons",
+   "numbers": {},
+   "feedback": "body blow",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "uppercut-star-gated",
+   "group": "combat-melee",
+   "what": "A separate button throws a strong uppercut, only when at least one star is held; it spends one star.",
+   "input": "start button",
+   "numbers": {
+    "damage": "unknown"
+   },
+   "feedback": "big swing, flash",
+   "needs": [
+    "star-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "star-counter",
+   "group": "combat-melee",
+   "what": "Hitting the opponent just before or just after certain attacks earns a star, up to three.",
+   "input": "punch in the window",
+   "numbers": {
+    "max": "3"
+   },
+   "feedback": "star icon fills",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "star-lose-on-hit",
+   "group": "combat-melee",
+   "what": "Being hit loses one star; being knocked down loses all.",
+   "input": "",
+   "numbers": {},
+   "feedback": "star icon drops",
+   "needs": [
+    "star-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hearts-stamina",
+   "group": "health",
+   "what": "A heart counter drops when hit, when blocking and when a punch is dodged or blocked; it is not health.",
+   "input": "",
+   "numbers": {
+    "hit": "-3",
+    "block": "-1",
+    "whiff": "-1"
+   },
+   "feedback": "heart number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hearts-zero-exhausted",
+   "group": "status",
+   "what": "At zero hearts the fighter turns pale and cannot punch but can still dodge, duck and block.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fighter goes pink",
+   "needs": [
+    "hearts-stamina"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hearts-refill-by-dodging",
+   "group": "health",
+   "what": "Hearts refill only by avoiding the opponent's punches.",
+   "input": "dodge",
+   "numbers": {},
+   "feedback": "heart number rises",
+   "needs": [
+    "hearts-stamina"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hearts-start-per-bout",
+   "group": "health",
+   "what": "Starting hearts are set per opponent.",
+   "input": "",
+   "numbers": {
+    "start": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "hearts-stamina"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "player-health-meter",
+   "group": "health",
+   "what": "The player has a health meter that drops on each hit taken; at zero they go down.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at top",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "opponent-health-meter",
+   "group": "enemies",
+   "what": "The opponent has a health meter chipped by landed punches; at zero he goes down.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at top",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-only-in-openings",
+   "group": "combat-melee",
+   "what": "Punches land only when the opponent is open (after his attack, during a taunt, when stunned); otherwise he blocks or dodges.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glove bounces off",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "opponent-dodge-block",
+   "group": "enemies",
+   "what": "The opponent blocks or dodges punches thrown at the wrong time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "guard pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "counter-stun-chain",
+   "group": "combat-melee",
+   "what": "A clean counter stuns the opponent for a short time during which several punches land.",
+   "input": "punch fast",
+   "numbers": {},
+   "feedback": "opponent reels",
+   "needs": [
+    "hit-only-in-openings"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "knockdown-count-10",
+   "group": "match-rules",
+   "what": "A fighter knocked down has a 10 count from the referee to get up; failing is a knockout.",
+   "input": "",
+   "numbers": {
+    "count": "10 s"
+   },
+   "feedback": "ref counts aloud",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "get-up-button-mash",
+   "group": "match-rules",
+   "what": "During the count the player presses a button quickly to get up.",
+   "input": "mash button",
+   "numbers": {},
+   "feedback": "fighter struggles up",
+   "needs": [
+    "knockdown-count-10"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "knockdown-hearts-reset",
+   "group": "health",
+   "what": "Being knocked down drains all hearts; getting up restores some.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "knockdown-count-10",
+    "hearts-stamina"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "player-getup-limit",
+   "group": "match-rules",
+   "what": "The player can rise at most three times per bout; the fourth knockdown loses.",
+   "input": "",
+   "numbers": {
+    "getups": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "knockdown-count-10"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tko-three-knockdowns",
+   "group": "match-rules",
+   "what": "Three knockdowns of one fighter in one round is a technical knockout.",
+   "input": "",
+   "numbers": {
+    "knockdowns": "3"
+   },
+   "feedback": "TKO text",
+   "needs": [
+    "knockdown-count-10"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rounds-three",
+   "group": "match-rules",
+   "what": "A bout lasts up to three rounds with a break between them.",
+   "input": "",
+   "numbers": {
+    "rounds": "3",
+    "length": "3 min game clock (memory)"
+   },
+   "feedback": "bell",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "round-clock",
+   "group": "ui-hud",
+   "what": "A clock counts the round time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clock",
+   "needs": [
+    "rounds-three"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "decision-by-points",
+   "group": "match-rules",
+   "what": "If three rounds end with no knockout, points from landed punches decide; star punches and knockdown punches score most.",
+   "input": "",
+   "numbers": {},
+   "feedback": "judges' result",
+   "needs": [
+    "rounds-three"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-decision-win-opponent",
+   "group": "match-rules",
+   "what": "Some opponents cannot be beaten on points; reaching a decision loses.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "decision-by-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "points-counter",
+   "group": "ui-hud",
+   "what": "Each fighter's points show on screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number",
+   "needs": [
+    "decision-by-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "opponent-fixed-pattern",
+   "group": "enemies",
+   "what": "Each opponent runs a fixed, learnable loop of attacks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "opponent-attack-tell",
+   "group": "enemies",
+   "what": "Before each attack the opponent shows a tell (flash, wind-up, pose, blink) that warns which way to dodge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash or pose",
+   "needs": [
+    "opponent-fixed-pattern"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "opponent-taunt-opening",
+   "group": "enemies",
+   "what": "Some opponents taunt and leave themselves open while doing it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "taunt pose",
+   "needs": [
+    "opponent-fixed-pattern"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "opponent-guard-break",
+   "group": "enemies",
+   "what": "Some opponents hold a guard that only a body blow breaks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "opponent-fixed-pattern"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "opponent-lunge-special",
+   "group": "enemies",
+   "what": "Some opponents lunge or dash in with a special and then recover slowly.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "opponent-fixed-pattern"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "opponent-feint",
+   "group": "enemies",
+   "what": "Some opponents start an attack and stop it to catch an early dodge.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "opponent-fixed-pattern"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "opponent-one-hit-ko-special",
+   "group": "enemies",
+   "what": "Some opponents have a special that knocks the player down in one hit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "opponent-fixed-pattern"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "opponent-counter-after-swing",
+   "group": "enemies",
+   "what": "Some opponents can only be hit right after they swing.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "opponent-fixed-pattern"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "opponent-speedup-low-health",
+   "group": "enemies",
+   "what": "Patterns get faster or change as the opponent's health drops or in later rounds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "opponent-fixed-pattern"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "opponent-returner-new-moves",
+   "group": "enemies",
+   "what": "Earlier opponents come back in a later tier with new attacks and more health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "opponent-fixed-pattern"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "opponent-getup-varies",
+   "group": "enemies",
+   "what": "How many times and how fast an opponent gets up varies by opponent and by count.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "knockdown-count-10"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "referee-count",
+   "group": "allies",
+   "what": "A referee stands in, counts knockdowns and stops the fight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ref figure",
+   "needs": [
+    "knockdown-count-10"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "trainer-between-rounds",
+   "group": "dialogue",
+   "what": "Between rounds a trainer gives a short hint and can restore some health.",
+   "input": "press during break",
+   "numbers": {},
+   "feedback": "text",
+   "needs": [
+    "rounds-three"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "opponent-intro-card",
+   "group": "ui-menus",
+   "what": "Before each bout a card shows the opponent and his record.",
+   "input": "",
+   "numbers": {},
+   "feedback": "intro card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "circuit-ladder",
+   "group": "progression",
+   "what": "Opponents are met in a ranked ladder of three tiers, each ending in a title bout, then a final boss bout.",
+   "input": "",
+   "numbers": {
+    "opponents": "14",
+    "tiers": "3"
+   },
+   "feedback": "rank list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rank-climb-on-win",
+   "group": "progression",
+   "what": "Winning a bout moves the player up one rank.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rank number",
+   "needs": [
+    "circuit-ladder"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-bout-gate",
+   "group": "progression",
+   "what": "Only winning a tier's title bout opens the next tier.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "circuit-ladder"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rematch-on-first-loss",
+   "group": "progression",
+   "what": "A first loss to an opponent allows a rematch; losing the rematch drops rank.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "circuit-ladder"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-loss-rank-drop",
+   "group": "progression",
+   "what": "Losing a title bout drops the player one or two places.",
+   "input": "",
+   "numbers": {
+    "drop": "1 or 2"
+   },
+   "feedback": "",
+   "needs": [
+    "circuit-ladder"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "three-losses-game-over",
+   "group": "match-rules",
+   "what": "The third loss, or any loss to the final boss, ends the game.",
+   "input": "",
+   "numbers": {
+    "losses": "3"
+   },
+   "feedback": "game over",
+   "needs": [
+    "circuit-ladder"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "final-boss-unlock",
+   "group": "progression",
+   "what": "The final boss bout opens only after all tiers are cleared.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "circuit-ladder"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "password-resume",
+   "group": "save",
+   "what": "A code shown at set points restores progress when typed at the start.",
+   "input": "enter code",
+   "numbers": {},
+   "feedback": "code screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-hearts-stars-clock",
+   "group": "ui-hud",
+   "what": "The top of the screen shows hearts, stars, both health meters, points and the clock.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "hearts-stamina",
+    "star-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bell-round-sound",
+   "group": "audio-feedback",
+   "what": "A bell rings at the start and end of each round.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bell",
+   "needs": [
+    "rounds-three"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "crowd-sound",
+   "group": "audio-feedback",
+   "what": "The crowd cheers at hits and knockdowns.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crowd roar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hit-feedback",
+   "group": "audio-feedback",
+   "what": "Hits flash the opponent with a punch sound; heavier punches sound heavier.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hit-feedback",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A key stops play and shows resume, options and quit.",
+   "input": "pause key",
+   "numbers": {},
+   "feedback": "pause screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, load, options and quit.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ending-credits",
+   "group": "meta",
+   "what": "Beating the final boss plays an ending.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ending",
+   "needs": [
+    "final-boss-unlock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-pattern-reader",
+   "group": "allies",
+   "what": "The auto-player reads the opponent's tell and dodges then counters in the window.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "opponent-attack-tell"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "fixed-camera-behind-fighter",
+  "player-see-through-sprite",
+  "no-walking-fixed-stance",
+  "dodge-sidestep-left-right",
+  "duck-under",
+  "duck-repeat-tap",
+  "blocking",
+  "punch-jab-left-right",
+  "punch-body-left-right",
+  "uppercut-star-gated",
+  "star-counter",
+  "star-lose-on-hit",
+  "hearts-stamina",
+  "hearts-zero-exhausted",
+  "hearts-refill-by-dodging",
+  "hearts-start-per-bout",
+  "player-health-meter",
+  "opponent-health-meter",
+  "hit-only-in-openings",
+  "opponent-dodge-block",
+  "counter-stun-chain",
+  "knockdown-count-10",
+  "get-up-button-mash",
+  "knockdown-hearts-reset",
+  "player-getup-limit",
+  "tko-three-knockdowns",
+  "rounds-three",
+  "round-clock",
+  "decision-by-points",
+  "no-decision-win-opponent",
+  "points-counter",
+  "opponent-fixed-pattern",
+  "opponent-attack-tell",
+  "opponent-taunt-opening",
+  "opponent-guard-break",
+  "opponent-lunge-special",
+  "opponent-feint",
+  "opponent-one-hit-ko-special",
+  "opponent-counter-after-swing",
+  "opponent-speedup-low-health",
+  "opponent-returner-new-moves",
+  "opponent-getup-varies",
+  "referee-count",
+  "trainer-between-rounds",
+  "opponent-intro-card",
+  "circuit-ladder",
+  "rank-climb-on-win",
+  "title-bout-gate",
+  "rematch-on-first-loss",
+  "title-loss-rank-drop",
+  "three-losses-game-over",
+  "final-boss-unlock",
+  "password-resume",
+  "hud-hearts-stars-clock",
+  "bell-round-sound",
+  "crowd-sound",
+  "hit-feedback",
+  "pause-menu",
+  "title-menu",
+  "ending-credits",
+  "bot-pattern-reader"
+ ],
+ "not_sure": [
+  "Round length on the game clock and in real seconds was not found.",
+  "Starting hearts per opponent, opponent health, uppercut damage and counter-window frames are unknown.",
+  "Exact decision point values are unknown; some opponents cannot be beaten on points at all.",
+  "Get-up input (quick button presses) and the password format are from memory."
+ ]
+}

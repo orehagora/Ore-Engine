@@ -1,0 +1,260 @@
+{
+	"achievement_plan": [
+		{
+			"condition": "Complete the required objective of the planned playable scope and trigger its result.",
+			"id": "first-objective",
+			"locations": [
+				{
+					"section": "area1",
+					"site": "Required objective and result or transition trigger"
+				}
+			],
+			"mechanics": [
+				"reach-goal"
+			],
+			"scope": "objective",
+			"tier": "completion"
+		}
+	],
+	"achievements": [
+		{
+			"at": "/killed",
+			"kind": "killed"
+		},
+		{
+			"at": "/wins",
+			"kind": "wins"
+		}
+	],
+	"actor_roster": {
+		"achievement_bindings": [
+			{
+				"achievement_id": "first-objective",
+				"sections": [
+					"area1"
+				],
+				"slot_ids": [
+					"goal"
+				]
+			}
+		],
+		"actors": [
+			{
+				"achievement_ids": [],
+				"ai": "Player AI",
+				"animations": [
+					"idle or ready",
+					"primary input action",
+					"interaction or result feedback"
+				],
+				"autonomous": false,
+				"id": "player",
+				"label": "Player-controlled role",
+				"mechanics": [
+					"side-scroller"
+				],
+				"role": "player",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Player-controlled role"
+			},
+			{
+				"achievement_ids": [
+					"first-objective"
+				],
+				"ai": "NA",
+				"animations": [
+					"available",
+					"objective result",
+					"transition"
+				],
+				"autonomous": false,
+				"id": "goal",
+				"label": "Required goal and result trigger",
+				"mechanics": [
+					"reach-goal"
+				],
+				"role": "object",
+				"sections": [
+					"area1"
+				],
+				"source_label": "Required goal and result trigger"
+			}
+		],
+		"non_player_ai": "NA"
+	},
+	"base_genre": "Walking sim",
+	"features": [
+		"ring out",
+		"character select",
+		"game over screen",
+		"fighting rounds",
+		"tournament bracket",
+		"a bonus stage on a timer"
+	],
+	"key": "smash bros ultimate",
+	"layout": "res://library/layouts/games/virtua_fighter.json",
+	"layout_style": "closed_arena",
+	"level_count": 0,
+	"levels": [
+		{
+			"id": "area1",
+			"level": "res://library/layouts/levels/virtua_fighter.json",
+			"level_from": "virtua_fighter",
+			"match": 0,
+			"name": "Area 1",
+			"needs": []
+		}
+	],
+	"mechanics": [
+		{
+			"from": "prompt",
+			"id": "side-scroller",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "percent-damage",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "ring-out",
+			"score": 100
+		},
+		{
+			"from": "prompt",
+			"id": "character-select",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "camera-zoom",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "walking",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "crouch",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "combos",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "throwing",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "blocking",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "magic-spells",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "game-over",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "match-clock",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "fighting-rounds",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "tournament-bracket",
+			"score": 100
+		},
+		{
+			"from": "title",
+			"id": "bonus-stage-room",
+			"score": 100
+		}
+	],
+	"missing": [
+		"melee-attack",
+		"ultimate-charge-points",
+		"knockback",
+		"model: square-jawed fighter in plain sash",
+		"model: slim fighter, long braid, slippers",
+		"model: grey-bearded fighter in loose robe",
+		"model: huge fighter in trunks and boots",
+		"model: tanned bulky fighter, cap, overalls",
+		"model: masked fighter in dark wraps",
+		"model: tall fighter in sports jacket",
+		"model: wiry fighter in leather vest"
+	],
+	"passed": false,
+	"prompt": "smash bros ultimate",
+	"reference_studies": [
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "Staff combat uses multiple techniques. Spells, temporary transformations, magical vessels and equipment provide additional choices during combat.",
+					"mechanic": "melee-attack",
+					"source": "https://store.steampowered.com/app/2358720/"
+				}
+			],
+			"scope": "Game Science’s Windows Steam campaign with the free Challenge and Journeyer’s Chart update. Deluxe contains equipment, a curio and a music selection. Console achievement sets are tracked separately.",
+			"steam_appid": "2358720",
+			"title": "Black Myth: Wukong"
+		},
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "The sequel adds melee weapons as part of its combat inventory, alongside ranged weapons and other items.",
+					"mechanic": "melee-attack",
+					"source": "https://store.steampowered.com/app/550/Left_4_Dead_2/"
+				}
+			],
+			"scope": "Valve's launch campaigns and Scavenge rules, with post-release updates called out separately",
+			"steam_appid": "550",
+			"title": "Left 4 Dead 2"
+		},
+		{
+			"checked_on": "2026-12-04",
+			"observations": [
+				{
+					"fact": "The editor distinguishes Classic and Platformer types. Classic lengths are classified by a level's elapsed run time, while the editor presents Platformer levels under a separate length label.",
+					"mechanic": "side-scroller",
+					"source": "https://www.robtopgames.com/files/GDEditor.pdf#page=199"
+				}
+			],
+			"scope": "PC Classic and Platformer rule differences, with update 2.209 features",
+			"steam_appid": "322170",
+			"title": "Geometry Dash"
+		}
+	],
+	"removed": [],
+	"stage": 1,
+	"title": "virtua_fighter",
+	"title_from": "mechanics",
+	"title_ref": "virtua_fighter",
+	"ui": [
+		{
+			"kind": "timer",
+			"label": "TIME",
+			"mechanic": "match-clock"
+		}
+	]
+}

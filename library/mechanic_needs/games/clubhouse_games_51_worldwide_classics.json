@@ -1,0 +1,1174 @@
+{
+ "key": "clubhouse_games_51_worldwide_classics",
+ "world": "screen or cards",
+ "camera": [
+  "screen",
+  "top-down"
+ ],
+ "unit": "game (in the collection)",
+ "atoms": [
+  {
+   "id": "game-collection-menu",
+   "group": "ui-menus",
+   "what": "A menu lists many small separate games, grouped and sortable; each opens straight to its table.",
+   "input": "pick a game",
+   "numbers": {
+    "games": "51"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "title-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "guide-figure-trivia",
+   "group": "ui-menus",
+   "what": "A collectible guide figure shows trivia and history and offers playlists of games.",
+   "input": "",
+   "numbers": {
+    "playlist": "up to 5 games"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cpu-level-unlock-by-win",
+   "group": "progression",
+   "what": "Each game starts at the easiest computer level; beating it unlocks the next.",
+   "input": "",
+   "numbers": {
+    "levels": "up to 5 or more"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "medals-wins-targets",
+   "group": "meta",
+   "what": "Wins at set levels or score targets pay medals.",
+   "input": "",
+   "numbers": {
+    "medals": "161"
+   },
+   "feedback": "medal popup",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rules-tutorial-per-game",
+   "group": "ui-menus",
+   "what": "Each game has a short tutorial, rules text and trivia.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "tutorial-prompts",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "undo-move",
+   "group": "interaction",
+   "what": "In solo play the last move can be taken back.",
+   "input": "undo button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "time-rewind",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "seats-local-pass",
+   "group": "match-rules",
+   "what": "One to four players share one console, passing it around; other seats are computer players here.",
+   "input": "",
+   "numbers": {
+    "seats": "1 to 4"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hot-seat",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "seats-ai-fill",
+   "group": "allies",
+   "what": "Up to four seats play; every seat not taken by the human is played by an AI contestant.",
+   "input": "",
+   "numbers": {
+    "seats": "4"
+   },
+   "feedback": "podium per seat",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "unlock-card-deck-skin",
+   "group": "meta",
+   "what": "A themed card deck unlocks for some card games.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "unlockables",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "playable-toy-piano",
+   "group": "meta",
+   "what": "A bonus toy piano plays notes.",
+   "input": "touch keys",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "playable-instrument",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "board-sowing-pits",
+   "group": "puzzles",
+   "what": "A sowing game: take seeds from a pit and drop one in each following pit; ending in one's own store gives another turn.",
+   "input": "pick a pit",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "turn-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "board-dots-boxes",
+   "group": "puzzles",
+   "what": "Draw one line between dots a turn; closing a box scores it and gives another turn.",
+   "input": "click a line",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "turn-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "board-drop-four-line",
+   "group": "puzzles",
+   "what": "Drop discs into columns; the first to make four in a line wins.",
+   "input": "pick column",
+   "numbers": {
+    "grid": "7 x 6"
+   },
+   "feedback": "",
+   "needs": [
+    "turn-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "board-place-five-line",
+   "group": "puzzles",
+   "what": "Place stones on a large grid; the first to five in a line wins.",
+   "input": "click",
+   "numbers": {
+    "grid": "15 x 15 (memory)"
+   },
+   "feedback": "",
+   "needs": [
+    "turn-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "board-connect-sides-hex",
+   "group": "puzzles",
+   "what": "Place stones on a hex board to join your two opposite sides; no draw is possible.",
+   "input": "click",
+   "numbers": {
+    "grid": "11 x 11 (memory)"
+   },
+   "feedback": "",
+   "needs": [
+    "turn-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "board-mills",
+   "group": "puzzles",
+   "what": "Place then slide stones; three in a row removes a rival stone; with three left a player may jump.",
+   "input": "click",
+   "numbers": {
+    "stones": "9 each"
+   },
+   "feedback": "",
+   "needs": [
+    "turn-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "board-diagonal-capture-kings",
+   "group": "puzzles",
+   "what": "Pieces move diagonally, must jump to capture and become kings at the far row.",
+   "input": "click",
+   "numbers": {
+    "board": "8 x 8",
+    "pieces": "12 each"
+   },
+   "feedback": "",
+   "needs": [
+    "turn-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "board-flip-bracket",
+   "group": "puzzles",
+   "what": "Placing a disc that brackets rival discs flips them to your colour.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "turn-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "board-capture-checkmate",
+   "group": "puzzles",
+   "what": "Six kinds of piece move by their own rules; trapping the king wins.",
+   "input": "click",
+   "numbers": {
+    "board": "8 x 8"
+   },
+   "feedback": "",
+   "needs": [
+    "turn-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "board-capture-drop-promote",
+   "group": "puzzles",
+   "what": "Captured pieces can be dropped back as your own; pieces promote in a far zone.",
+   "input": "click",
+   "numbers": {
+    "board": "9 x 9 or 5 x 5"
+   },
+   "feedback": "",
+   "needs": [
+    "turn-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "board-hunt-asymmetric",
+   "group": "puzzles",
+   "what": "Several hunters try to trap one runner, who tries to slip past.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "turn-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "board-dice-race-capture",
+   "group": "puzzles",
+   "what": "Roll a die to move tokens round a track; a six leaves home; landing on a rival sends it home.",
+   "input": "roll and pick",
+   "numbers": {
+    "tokens": "4 each"
+   },
+   "feedback": "",
+   "needs": [
+    "dice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "board-movement-dice",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "board-dice-race-bearoff",
+   "group": "puzzles",
+   "what": "Two dice move checkers round points toward home, then off the board; a doubling cube raises the stakes.",
+   "input": "roll and pick",
+   "numbers": {
+    "checkers": "15 each"
+   },
+   "feedback": "",
+   "needs": [
+    "dice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "board-movement-dice",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "board-hop-chain-race",
+   "group": "puzzles",
+   "what": "Pieces hop over others in chains to fill the opposite corner first.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "turn-based"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dice-keep-reroll-boxes",
+   "group": "puzzles",
+   "what": "Roll several dice up to three times, keeping some, then score in one of the boxes once each.",
+   "input": "roll, keep, pick box",
+   "numbers": {
+    "dice": "5",
+    "boxes": "12"
+   },
+   "feedback": "",
+   "needs": [
+    "dice"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "dice",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "code-break-feedback",
+   "group": "puzzles",
+   "what": "One side hides a code; each guess returns counts of right-place and right-colour hits.",
+   "input": "pick a guess",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "code-locks",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tiles-end-matching",
+   "group": "puzzles",
+   "what": "Tiles are laid end to end matching pips; the first to empty their hidden hand wins.",
+   "input": "pick tile",
+   "numbers": {
+    "tiles": "28"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tiles-draw-discard-sets",
+   "group": "puzzles",
+   "what": "Draw and discard tiles to build sets and a pair; declare a winning hand scored by its kinds.",
+   "input": "pick discard",
+   "numbers": {
+    "tiles": "136"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tiles-free-pair-removal",
+   "group": "puzzles",
+   "what": "Remove free matching pairs from a stacked layout until it is cleared.",
+   "input": "click pairs",
+   "numbers": {
+    "layouts": "60"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-deck-shuffle",
+   "group": "cards",
+   "what": "A standard deck is shuffled and dealt into hidden hands and piles.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "card-hand",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cards-shedding-match",
+   "group": "cards",
+   "what": "Match the top card by suit or rank to empty your hand first; special cards skip or make others draw.",
+   "input": "pick card",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-deck-shuffle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cards-climbing-ranks",
+   "group": "cards",
+   "what": "Play higher sets than the last; finishing order sets ranks that swap cards next round.",
+   "input": "pick cards",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-deck-shuffle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cards-laying-sevens",
+   "group": "cards",
+   "what": "Build runs outward from the sevens of each suit; passing costs a penalty.",
+   "input": "pick card",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-deck-shuffle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cards-real-time-speed",
+   "group": "cards",
+   "what": "Both players play at once onto centre piles by adjacent rank.",
+   "input": "pick card fast",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-deck-shuffle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cards-memory-pairs",
+   "group": "cards",
+   "what": "Flip two face-down cards; matching pairs are kept; most pairs wins.",
+   "input": "click two",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cards-war-compare",
+   "group": "cards",
+   "what": "Each turn the higher card takes both; no choices.",
+   "input": "flip",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-deck-shuffle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cards-banking-21",
+   "group": "cards",
+   "what": "Draw cards to get near 21 without going over; the dealer draws to a fixed total.",
+   "input": "hit or stand",
+   "numbers": {
+    "dealer": "17"
+   },
+   "feedback": "",
+   "needs": [
+    "card-deck-shuffle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cards-betting-shared",
+   "group": "cards",
+   "what": "Private and shared cards over several betting rounds with chips; the best hand or last bettor wins.",
+   "input": "bet, call, fold",
+   "numbers": {
+    "rounds": "4"
+   },
+   "feedback": "chip stacks",
+   "needs": [
+    "card-deck-shuffle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cards-month-matching-combos",
+   "group": "cards",
+   "what": "Capture cards of matching months and score set combinations.",
+   "input": "pick card",
+   "numbers": {
+    "cards": "48"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cards-patience-tableau",
+   "group": "cards",
+   "what": "Patience: build columns down in alternate colours and move cards to suit piles; one or several decks.",
+   "input": "drag cards",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-deck-shuffle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "aim-power-shot",
+   "group": "combat-ranged",
+   "what": "Set an aim angle and a power then release a shot.",
+   "input": "aim then power meter",
+   "numbers": {},
+   "feedback": "power bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "aim-power-shot",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sport-golf-strokes",
+   "group": "match-rules",
+   "what": "Hole a ball in the fewest strokes over a course of holes.",
+   "input": "aim-power shot",
+   "numbers": {
+    "holes": "9"
+   },
+   "feedback": "",
+   "needs": [
+    "aim-power-shot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "golf-swing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sport-billiards-pockets",
+   "group": "match-rules",
+   "what": "Strike a cue ball to pot balls by a numbered rule.",
+   "input": "aim-power shot",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "aim-power-shot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ball-physics",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "sport-bowling-frames",
+   "group": "match-rules",
+   "what": "Roll a ball at pins over ten frames of two rolls.",
+   "input": "aim and spin",
+   "numbers": {
+    "frames": "10"
+   },
+   "feedback": "",
+   "needs": [
+    "aim-power-shot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "sport-darts-countdown",
+   "group": "match-rules",
+   "what": "Throw darts at a ringed board to count a score down to zero.",
+   "input": "aim and throw",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "sport-flick-pocket",
+   "group": "match-rules",
+   "what": "Flick a striker to knock pieces into corner pockets.",
+   "input": "aim-power shot",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "aim-power-shot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "toy-sports-levers",
+   "group": "match-rules",
+   "what": "Tabletop toy versions of ball sports played with levers and gizmos in short matches.",
+   "input": "buttons",
+   "numbers": {
+    "kinds": "6"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ball-sport-team",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "slot-car-throttle",
+   "group": "vehicles",
+   "what": "A trigger sets a slot car's speed; going too fast on a bend flies off the track.",
+   "input": "hold trigger",
+   "numbers": {
+    "tracks": "3"
+   },
+   "feedback": "car flies off",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fishing-reel-timing",
+   "group": "interaction",
+   "what": "Cast, wait for a bite, then reel in with timing in timed rounds.",
+   "input": "cast, reel",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "fishing",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "toy-tank-arena",
+   "group": "combat-ranged",
+   "what": "Toy tanks drive and shoot shells on a small field; a team version too.",
+   "input": "drive and fire",
+   "numbers": {
+    "players": "up to 4"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "shooting-gallery-rounds",
+   "group": "combat-ranged",
+   "what": "Shoot targets and avoid decoys over short rounds.",
+   "input": "aim and fire",
+   "numbers": {
+    "rounds": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "puzzle-slide-balls-pattern",
+   "group": "puzzles",
+   "what": "Slide balls to match a target pattern.",
+   "input": "slide",
+   "numbers": {
+    "balls": "6"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "puzzle-sliding-tiles",
+   "group": "puzzles",
+   "what": "Slide tiles into order using one gap.",
+   "input": "slide",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pushing-blocks",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-board-search-depth",
+   "group": "allies",
+   "what": "Board-game computer players search moves ahead to a depth set by level, sometimes picking a random legal move at easy levels.",
+   "input": "",
+   "numbers": {
+    "think": "1 to 3 s"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "strategy-ai",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-move-scoring-dice",
+   "group": "allies",
+   "what": "Dice-game computer players score each legal move (capture, safety, progress, expected box value).",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "strategy-ai",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-hidden-info-cards",
+   "group": "allies",
+   "what": "Card computer players play legal cards by simple priorities, bluff and fold by hand strength, and remember seen cards at a level-set rate.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-aim-error-by-level",
+   "group": "allies",
+   "what": "Precision and toy-sport computer players aim with a random error and a reaction delay scaled by level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-slot-car-brake-margin",
+   "group": "allies",
+   "what": "Slot-car computer players brake before bends by a level-set margin.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "race-ai",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ai-tank-drive-dodge",
+   "group": "allies",
+   "what": "Tank computer players drive at the nearest rival, fire when aligned and dodge shells.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "bot-combat",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "opponent-seated-avatar",
+   "group": "allies",
+   "what": "A computer opponent is shown as a character sitting across the table.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "match-winner-screen",
+   "group": "ui-menus",
+   "what": "At the end players are ranked and the winner is celebrated.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cheer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "game-over",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "Pausing stops play and shows resume, settings and quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A settings screen sets volume, controls and display.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-soundtrack",
+   "group": "audio-feedback",
+   "what": "Music plays during play and menus.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-progress-auto",
+   "group": "save",
+   "what": "Progress is saved automatically after each event or step.",
+   "input": "",
+   "numbers": {},
+   "feedback": "save icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "game-collection-menu",
+  "guide-figure-trivia",
+  "cpu-level-unlock-by-win",
+  "medals-wins-targets",
+  "rules-tutorial-per-game",
+  "undo-move",
+  "seats-local-pass",
+  "seats-ai-fill",
+  "unlock-card-deck-skin",
+  "playable-toy-piano",
+  "board-sowing-pits",
+  "board-dots-boxes",
+  "board-drop-four-line",
+  "board-place-five-line",
+  "board-connect-sides-hex",
+  "board-mills",
+  "board-diagonal-capture-kings",
+  "board-flip-bracket",
+  "board-capture-checkmate",
+  "board-capture-drop-promote",
+  "board-hunt-asymmetric",
+  "board-dice-race-capture",
+  "board-dice-race-bearoff",
+  "board-hop-chain-race",
+  "dice-keep-reroll-boxes",
+  "code-break-feedback",
+  "tiles-end-matching",
+  "tiles-draw-discard-sets",
+  "tiles-free-pair-removal",
+  "card-deck-shuffle",
+  "cards-shedding-match",
+  "cards-climbing-ranks",
+  "cards-laying-sevens",
+  "cards-real-time-speed",
+  "cards-memory-pairs",
+  "cards-war-compare",
+  "cards-banking-21",
+  "cards-betting-shared",
+  "cards-month-matching-combos",
+  "cards-patience-tableau",
+  "aim-power-shot",
+  "sport-golf-strokes",
+  "sport-billiards-pockets",
+  "sport-bowling-frames",
+  "sport-darts-countdown",
+  "sport-flick-pocket",
+  "toy-sports-levers",
+  "slot-car-throttle",
+  "fishing-reel-timing",
+  "toy-tank-arena",
+  "shooting-gallery-rounds",
+  "puzzle-slide-balls-pattern",
+  "puzzle-sliding-tiles",
+  "ai-board-search-depth",
+  "ai-move-scoring-dice",
+  "ai-hidden-info-cards",
+  "ai-aim-error-by-level",
+  "ai-slot-car-brake-margin",
+  "ai-tank-drive-dodge",
+  "opponent-seated-avatar",
+  "match-winner-screen",
+  "pause-menu",
+  "settings-menu",
+  "music-soundtrack",
+  "save-progress-auto"
+ ],
+ "not_sure": [
+  "Almost all rule numbers (board sizes, piece, dice and card counts, dealer rule) are traditional rules from memory.",
+  "Rules of two card games and of the six toy sports are not known.",
+  "The computer player behaviours are our own design."
+ ]
+}

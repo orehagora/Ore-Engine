@@ -1,0 +1,66 @@
+{
+	"_about": "Block sandbox realms (game/voxel.gd makes them in the same world far out along x: chunks within 2000 m of `x` belong to the realm). kind cavern: a floor (floor +- floor_amp) under a rock ceiling (ceiling +- ceiling_amp), lava_block up to `lava`, `glow` blocks hung from the ceiling (glow_n a chunk), ores [block, pockets a chunk, [y low, y high]]; kind plain: open ground at base +- amp. ground / stone: the top block and the rock. sky, ambient, fog [near, far], light (0 dark .. 1 day; also what creatures go by). Creatures whose spawn is the realm's name appear there. gate: shape arch (a frame block each side of a 1 x 3 opening and a lintel of three over it) or plate (a 3 x 3 floor of the frame block; the veil stands 2 high on its middle); key: the item used on the frame; veil: the block that fills it. bells: bell stones round the middle (the dragon's realm). A record's sandbox spec \"realms\": false turns the gateways off.",
+	"realms": {
+		"kiln": {
+			"called": "the Kilnlands",
+			"x": 20000,
+			"kind": "cavern",
+			"floor": 14,
+			"floor_amp": 6,
+			"ceiling": 38,
+			"ceiling_amp": 5,
+			"lava": 12,
+			"ground": "ash_soil",
+			"stone": "slag",
+			"lava_block": "melt",
+			"glow": "glowshard",
+			"glow_n": 10,
+			"ores": [
+				[
+					"ember_ore",
+					8,
+					[
+						4,
+						28
+					]
+				]
+			],
+			"sky": "#24120c",
+			"ambient": "#e09068",
+			"fog": [
+				8,
+				34
+			],
+			"light": 0.35,
+			"gate": {
+				"shape": "arch",
+				"frame": "copper_block",
+				"key": "kiln_lamp",
+				"veil": "kiln_veil"
+			}
+		},
+		"steppe": {
+			"called": "the Hollow Steppe",
+			"x": 26000,
+			"kind": "plain",
+			"base": 22,
+			"amp": 3,
+			"ground": "dust",
+			"stone": "slate",
+			"sky": "#24304a",
+			"ambient": "#8a9ab8",
+			"fog": [
+				24,
+				64
+			],
+			"light": 0.15,
+			"bells": 3,
+			"gate": {
+				"shape": "plate",
+				"frame": "ember_block",
+				"key": "steppe_sigil",
+				"veil": "steppe_veil"
+			}
+		}
+	}
+}

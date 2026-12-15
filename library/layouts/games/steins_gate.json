@@ -1,0 +1,210 @@
+{
+ "key": "steins_gate",
+ "title": "Lead-in: about 10 repeated still locations, one decision point, then route forks; 6 endings",
+ "archetype": "graph",
+ "grid": 2,
+ "speed": 3.0,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "room",
+   "label": "LAB",
+   "rect": [
+    0,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROOFTOP",
+   "rect": [
+    10,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STREET",
+   "rect": [
+    20,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "STATION",
+   "rect": [
+    30,
+    0,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROUTE A",
+   "rect": [
+    30,
+    8,
+    10,
+    8
+   ]
+  },
+  {
+   "id": "b0",
+   "floor": "f0",
+   "kind": "room",
+   "label": "ROUTE B",
+   "rect": [
+    30,
+    -8,
+    8,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "opening",
+   "at": [
+    10,
+    1
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    30,
+    1
+   ],
+   "flag": "CHOICE"
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    39,
+    8
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "b0",
+   "kind": "door",
+   "at": [
+    31,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    4,
+    4
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    4,
+    4
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    14,
+    4
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    24,
+    4
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "npc",
+   "at": [
+    34,
+    4
+   ],
+   "label": "NPC"
+  },
+  {
+   "kind": "switch",
+   "at": [
+    26,
+    3
+   ],
+   "id": "CHOICE",
+   "label": "SWITCH"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    36,
+    12
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ],
+ "optional": [
+  [
+   "r3",
+   "b0"
+  ]
+ ],
+ "notes": []
+}

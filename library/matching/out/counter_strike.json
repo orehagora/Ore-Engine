@@ -1,0 +1,1830 @@
+{
+ "title": "counter-strike",
+ "mechanics": [
+  {
+   "id": "first-person",
+   "weight": 3,
+   "why": "Whole game is seen through the player's eyes with the held weapon in view."
+  },
+  {
+   "id": "mouse-look",
+   "weight": 3,
+   "why": "Mouse turns and pitches the view; aim is the view."
+  },
+  {
+   "id": "walking",
+   "weight": 3,
+   "why": "WASD ground movement for human and bot seats."
+  },
+  {
+   "id": "jumping",
+   "weight": 3,
+   "why": "Left Alt jumps; jump timing matters for peeking and clearing cover."
+  },
+  {
+   "id": "crouch",
+   "weight": 3,
+   "why": "Left Ctrl held lowers the body, shrinks the hitbox and steadies aim."
+  },
+  {
+   "id": "quiet-walk",
+   "weight": 3,
+   "why": "Left Shift held walks silently; the core sound-versus-speed choice of the game."
+  },
+  {
+   "id": "air-control",
+   "weight": 2,
+   "why": "Air strafing and bunny-hop style momentum, a named movement technique players learn."
+  },
+  {
+   "id": "fall-damage",
+   "weight": 1,
+   "why": "Long drops cost health."
+  },
+  {
+   "id": "ladder-climb",
+   "weight": 2,
+   "why": "Ladders in several maps; the player climbs while holding forward and is slower and exposed."
+  },
+  {
+   "id": "door-open",
+   "weight": 2,
+   "why": "Walk-through doors in several maps open when pushed and block sight while closed."
+  },
+  {
+   "id": "destructible-props",
+   "weight": 1,
+   "why": "A few windows, crates and glass panes can be shot apart."
+  },
+  {
+   "id": "shooting",
+   "weight": 3,
+   "why": "Left mouse fires the held gun; hitscan bullets with per-weapon rate and damage."
+  },
+  {
+   "id": "aiming",
+   "weight": 3,
+   "why": "Shots go where the crosshair points."
+  },
+  {
+   "id": "aim-down-sights",
+   "weight": 3,
+   "why": "Right mouse zooms scoped weapons (rifle scopes and sniper) and slows walking."
+  },
+  {
+   "id": "movement-inaccuracy",
+   "weight": 3,
+   "why": "Shots land true only when standing still or crouched; running and jumping spreads them. The rule that makes the core action what it is."
+  },
+  {
+   "id": "recoil-spray-pattern",
+   "weight": 2,
+   "why": "Automatic weapons kick in a fixed pattern that players learn to counter."
+  },
+  {
+   "id": "headshot-multiplier",
+   "weight": 3,
+   "why": "Head, body and leg damage differ per weapon; where you hit decides fights."
+  },
+  {
+   "id": "new:wall-penetration",
+   "weight": 2,
+   "why": "Bullets pass through thin walls, doors and crates with reduced damage; players learn which surfaces to spray through."
+  },
+  {
+   "id": "ammo",
+   "weight": 3,
+   "why": "Magazines and a reserve per gun; running dry forces a switch or reload."
+  },
+  {
+   "id": "ammo-clip-reload",
+   "weight": 3,
+   "why": "R reloads from the reserve over a fixed time; a switch cancels it."
+  },
+  {
+   "id": "weapon-switching",
+   "weight": 3,
+   "why": "Keys 1 to 5 select primary, pistol, knife, throwables and the objective device, plus Q to flip to the last weapon, each with a draw time."
+  },
+  {
+   "id": "weapon-drop-pickup",
+   "weight": 3,
+   "why": "G drops the held weapon, dead players drop theirs, E picks one up; team mates take drops."
+  },
+  {
+   "id": "melee-attack",
+   "weight": 3,
+   "why": "Knife slot: quick and heavy stabs, fastest movement speed."
+  },
+  {
+   "id": "throwing",
+   "weight": 3,
+   "why": "Throwables (4 cycles them) arc, bounce off walls and go off on a fuse."
+  },
+  {
+   "id": "explosives",
+   "weight": 3,
+   "why": "The blast grenade damages in a radius with falloff and not through walls."
+  },
+  {
+   "id": "flash-blind",
+   "weight": 3,
+   "why": "The flash grenade whites out the view of everyone facing it and blinds bots."
+  },
+  {
+   "id": "smoke-vision-block",
+   "weight": 3,
+   "why": "The smoke canister makes a sight-blocking cloud for about 18 seconds."
+  },
+  {
+   "id": "area-denial-fire",
+   "weight": 3,
+   "why": "The fire throwables make a burning puddle that hurts and blocks a push or a defuse."
+  },
+  {
+   "id": "new:decoy-grenade-noise",
+   "weight": 1,
+   "why": "A thrown device that fires fake gunshot sounds at its landing spot to mislead listeners."
+  },
+  {
+   "id": "hit-points",
+   "weight": 3,
+   "why": "100 health; at 0 the player is out until the next round."
+  },
+  {
+   "id": "armour",
+   "weight": 3,
+   "why": "Bought vest and helmet soak part of each hit; the helmet stops head damage."
+  },
+  {
+   "id": "new:team-damage",
+   "weight": 1,
+   "why": "Friendly fire is on in the competitive mode: shots and blasts hurt team mates."
+  },
+  {
+   "id": "starting-loadout",
+   "weight": 2,
+   "why": "Every player begins each half with a knife and a basic pistol."
+  },
+  {
+   "id": "level-based",
+   "weight": 3,
+   "why": "The fixed map the whole round happens on."
+  },
+  {
+   "id": "team-match",
+   "weight": 3,
+   "why": "Two teams of five seats, the player plus four AI team mates against five AI opponents, first to 13 round wins."
+  },
+  {
+   "id": "bot-opponents",
+   "weight": 3,
+   "why": "All opponents are AI seats that see, hear, aim, buy and use utility."
+  },
+  {
+   "id": "team-play",
+   "weight": 3,
+   "why": "AI team mates fight beside the player and play the same plan."
+  },
+  {
+   "id": "team-command-chat",
+   "weight": 3,
+   "why": "A quick-command wheel on X (go, hold, rotate, save, plant, defuse, buy for me); bots obey and reply in the chat."
+  },
+  {
+   "id": "bot-callouts",
+   "weight": 2,
+   "why": "Bots report enemies they see and hear in the team chat and by radio voice."
+  },
+  {
+   "id": "ping-markers",
+   "weight": 3,
+   "why": "V pins a map ping that bots treat as a command."
+  },
+  {
+   "id": "currency",
+   "weight": 3,
+   "why": "Round money carried between rounds, spent in the buy phase."
+  },
+  {
+   "id": "buy-phase",
+   "weight": 3,
+   "why": "A 15 second freeze at round start where B opens the buy menu; purchases stop when the barrier drops."
+  },
+  {
+   "id": "round-credit-economy",
+   "weight": 3,
+   "why": "Win, loss-streak, kill and plant bonuses and a money cap; survivors keep gear. The system players name first."
+  },
+  {
+   "id": "new:defuse-kit-faster-defuse",
+   "weight": 2,
+   "why": "A bought kit halves the defuse time and is a main reason defenders save money."
+  },
+  {
+   "id": "plant-defuse",
+   "weight": 3,
+   "why": "Attackers carry the objective device to a site and hold E to plant; defenders hold E to defuse before the fuse ends."
+  },
+  {
+   "id": "attack-defend-side-swap",
+   "weight": 3,
+   "why": "One side attacks, one defends, and sides swap after round 12."
+  },
+  {
+   "id": "win-first-to-target-by-two",
+   "weight": 2,
+   "why": "First to 13 round wins decides the match; the library entry is by-two, see missing."
+  },
+  {
+   "id": "overtime",
+   "weight": 2,
+   "why": "A 12 to 12 tie goes to six-round overtime halves with fixed starting money."
+  },
+  {
+   "id": "time-limit",
+   "weight": 3,
+   "why": "A 1 minute 55 second round clock; at 0 the defenders win unless the device is planted."
+  },
+  {
+   "id": "timer-hud",
+   "weight": 2,
+   "why": "The round clock and the bomb countdown are drawn at the top of the screen."
+  },
+  {
+   "id": "hud-currency-counter",
+   "weight": 2,
+   "why": "The player's money is shown at the bottom right of the view."
+  },
+  {
+   "id": "health-bar",
+   "weight": 2,
+   "why": "Health and armour readout at the bottom of the view."
+  },
+  {
+   "id": "ammo-counter",
+   "weight": 2,
+   "why": "Magazine and reserve count shown bottom right."
+  },
+  {
+   "id": "crosshair",
+   "weight": 2,
+   "why": "A centre crosshair that widens with movement."
+  },
+  {
+   "id": "radar",
+   "weight": 2,
+   "why": "A round radar shows team mates and spotted enemies."
+  },
+  {
+   "id": "kill-feed",
+   "weight": 2,
+   "why": "A top-right list of who killed whom with weapon and headshot mark."
+  },
+  {
+   "id": "scoreboard",
+   "weight": 2,
+   "why": "Hold Z to see kills, deaths and money for both teams."
+  },
+  {
+   "id": "spectator-camera",
+   "weight": 2,
+   "why": "A dead player watches a living team mate until the round ends."
+  },
+  {
+   "id": "positional-audio",
+   "weight": 3,
+   "why": "Steps, shots, reloads, bomb beeps and doors are placed by direction and distance; the main information source."
+  },
+  {
+   "id": "footsteps",
+   "weight": 3,
+   "why": "Steps are audible and loud when running; the reason quiet-walk exists."
+  },
+  {
+   "id": "title-menu",
+   "weight": 2,
+   "why": "A start menu with play."
+  },
+  {
+   "id": "level-select",
+   "weight": 2,
+   "why": "A map pick before the match."
+  },
+  {
+   "id": "game-over",
+   "weight": 2,
+   "why": "Match result screen with scoreboard, mvp, play again and menu."
+  },
+  {
+   "id": "new:round-end-summary",
+   "weight": 2,
+   "why": "A banner after each round naming the winner, the reason (elimination, bomb exploded, bomb defused, time) and a standout play callout."
+  },
+  {
+   "id": "new:round-mvp",
+   "weight": 1,
+   "why": "The best player of a round gets a star and a short music sting."
+  },
+  {
+   "id": "blood-gore-effects",
+   "weight": 1,
+   "why": "Hits spray small blood puffs and decals."
+  },
+  {
+   "id": "pause-menu",
+   "weight": 1,
+   "why": "A solo game against AI can be paused."
+  },
+  {
+   "id": "music-ambience",
+   "weight": 2,
+   "why": "Menu music and map ambience; no music during rounds."
+  }
+ ],
+ "level": {
+  "level_structure": "match_rounds",
+  "difficulty_curve": "opponent_skill",
+  "layout": "competitive_map_lanes",
+  "theme": "grounded tactical match played on rotating fixed maps",
+  "layout_notes": "Five against five rounds, 15 second buy freeze then a 1 minute 55 second round. Attackers plant at one of two sites, defenders hold and retake. First to 13 wins, sides swap after 12, 12 to 12 goes to overtime. The player plus four bots face five bots; opponent skill is the only difficulty."
+ },
+ "screens": {
+  "menu": {
+   "elements": [
+    "title",
+    "play_button"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                    +------------------------------------------------------+                    \n                    |                                                      |                    \n                    |                                                      |                    \n                    |                                                      |                    \n                    |                    COUNTER-STRIKE                    |                    \n                    |                                                      |                    \n                    |                                                      |                    \n                    |                                                      |                    \n                    +------------------------------------------------------+                    \n                                                                                                \n                                                                                                \n                                                                                                \n                                    +----------------------+                                    \n                                    |                      |                                    \n                                    |         PLAY         |                                    \n                                    |                      |                                    \n                                    +----------------------+                                    \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Style for every screen: dark charcoal backdrop, brushed gunmetal frames with a thin amber bevel, condensed white stencil lettering, low-resolution PS1 look, flat colours, no gradients on text areas. Copy the ASCII layout of the menu screen exactly: the same boxes in the same places and sizes on a 16:9 image, using the capital labels only as positions that tell you what each box is, never painting them as text unless the box is a button or the title. Areas where the engine writes numbers or text stay blank with no placeholder digits. The wide top box is the title plate and shows the word COUNTER-STRIKE in capitals; the lower box is a single PLAY button. Nothing else on the screen. The player picks defender or attacker side as a small text choice on this screen before play; there is no character screen."
+  },
+  "stage_select": {
+   "elements": [
+    "stage_grid",
+    "stage_preview",
+    "stage_name"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n  +----------------------------------------------------------+                                  \n  | STAGE GRID                                               |   +---------------------------+  \n  |                                                          |   | STAGE PREVIEW             |  \n  | +-----------+ +-----------+ +-----------+ +-----------+  |   |                           |  \n  | |           | |           | |           | |           |  |   |                           |  \n  | |           | |           | |           | |           |  |   |                           |  \n  | |           | |           | |           | |           |  |   |                           |  \n  | |           | |           | |           | |           |  |   |                           |  \n  | |           | |           | |           | |           |  |   |                           |  \n  | |           | |           | |           | |           |  |   |                           |  \n  | +-----------+ +-----------+ +-----------+ +-----------+  |   |                           |  \n  |                                                          |   |                           |  \n  | +-----------+ +-----------+ +-----------+ +-----------+  |   +---------------------------+  \n  | |           | |           | |           | |           |  |                                  \n  | |           | |           | |           | |           |  |                                  \n  | |           | |           | |           | |           |  |                                  \n  | |           | |           | |           | |           |  |   +---------------------------+  \n  | |           | |           | |           | |           |  |   | STAGE NAME                |  \n  | |           | |           | |           | |           |  |   |                           |  \n  | +-----------+ +-----------+ +-----------+ +-----------+  |   |                           |  \n  |                                                          |   +---------------------------+  \n  |                                                          |                                  \n  +----------------------------------------------------------+                                  \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Style for every screen: dark charcoal backdrop, brushed gunmetal frames with a thin amber bevel, condensed white stencil lettering, low-resolution PS1 look, flat colours, no gradients on text areas. Copy the ASCII layout of the stage select screen exactly: the same boxes in the same places and sizes on a 16:9 image, using the capital labels only as positions that tell you what each box is, never painting them as text unless the box is a button or the title. These boxes stay empty and untouched because the engine renders into them: the eight small map tiles and the large STAGE PREVIEW box. Areas where the engine writes numbers or text stay blank with no placeholder digits. Eight map thumbnail tiles in two rows of four, one large preview on the right, and a name plate under it."
+  },
+  "hud": {
+   "elements": [
+    "minimap",
+    "timer",
+    "round_score",
+    "kill_feed",
+    "team_status",
+    "chat_box",
+    "crosshair",
+    "health_bar",
+    "ammo",
+    "currency"
+   ],
+   "empty_boxes": [
+    "minimap"
+   ],
+   "code_art": "                                                                                                \n +----------------+                        +--------+                +------------------------+ \n | MINIMAP        |                        |TIMER   |                | KILL FEED              | \n |                |                        +--------+                |                        | \n |                |              +----------------------------+      |                        | \n |                |              | ROUND SCORE                |      |                        | \n |                |              +----------------------------+      |                        | \n |                |                                                  +------------------------+ \n |                |                                                                             \n |                |                                                                             \n +----------------+                                                                             \n                                                                                                \n +----------------+                                                                             \n | TEAM STATUS    |                             +                                               \n |                |                                                                             \n |                |                         CROSSHAIR                                           \n |                |                                                                             \n +----------------+                                                           +---------------+ \n                                                                              | CURRENCY      | \n +--------------------------+                                                 +---------------+ \n | CHAT BOX                 |                                                                   \n |                          |                                                                   \n |                          |                                                 +---------------+ \n |                          | +----------------+                              | AMMO          | \n |                          | | HEALTH BAR     |                              |               | \n +--------------------------+ +----------------+                              +---------------+ \n                                                                                                ",
+   "codex_prompt": "Style for every screen: dark charcoal backdrop, brushed gunmetal frames with a thin amber bevel, condensed white stencil lettering, low-resolution PS1 look, flat colours, no gradients on text areas. Copy the ASCII layout of the in-play HUD screen exactly: the same boxes in the same places and sizes on a 16:9 image, using the capital labels only as positions that tell you what each box is, never painting them as text unless the box is a button or the title. These boxes stay empty and untouched because the engine renders into them: the MINIMAP box (a live map is drawn into it), and the whole centre of the view, which is the 3D game view. Areas where the engine writes numbers or text stay blank with no placeholder digits. Draw only thin overlay frames over a transparent view. The crosshair is a single point in the exact centre, never a framed box, and the word CROSSHAIR is only a position note below it. The MINIMAP box is square: 16 columns by 8 rows inside its frame."
+  },
+  "buy_menu": {
+   "elements": [
+    "weapon_grid",
+    "armour_row",
+    "currency",
+    "team_loadouts"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n  +-----------------------------------------------------------+   +--------------------------+  \n  | WEAPON GRID                                               |   | CURRENCY                 |  \n  |                                                           |   |                          |  \n  |                                                           |   |                          |  \n  |                                                           |   +--------------------------+  \n  |                                                           |                                 \n  |                                                           |                                 \n  |                                                           |   +--------------------------+  \n  |                                                           |   | TEAM LOADOUTS            |  \n  |                                                           |   |                          |  \n  |                                                           |   |                          |  \n  |                                                           |   |                          |  \n  |                                                           |   |                          |  \n  |                                                           |   |                          |  \n  |                                                           |   |                          |  \n  +-----------------------------------------------------------+   |                          |  \n                                                                  |                          |  \n  +-----------------------------------------------------------+   |                          |  \n  | ARMOUR ROW                                                |   |                          |  \n  |                                                           |   |                          |  \n  |                                                           |   |                          |  \n  |                                                           |   |                          |  \n  +-----------------------------------------------------------+   +--------------------------+  \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Style for every screen: dark charcoal backdrop, brushed gunmetal frames with a thin amber bevel, condensed white stencil lettering, low-resolution PS1 look, flat colours, no gradients on text areas. Copy the ASCII layout of the buy menu screen exactly: the same boxes in the same places and sizes on a 16:9 image, using the capital labels only as positions that tell you what each box is, never painting them as text unless the box is a button or the title. Areas where the engine writes numbers or text stay blank with no placeholder digits. The weapon grid is a table of weapon slots grouped by class; the armour row holds vest and helmet slots; the ability buy row holds the five throwables and the bomb-disarm tool slot; the right column lists team mates."
+  },
+  "round_end": {
+   "elements": [
+    "round_result_banner",
+    "round_score",
+    "round_reason",
+    "round_callout"
+   ],
+   "code_art": "                                                                                                \n                                                                                                \n              +------------------------------------------------------------------+              \n              | ROUND RESULT BANNER                                              |              \n              |                                                                  |              \n              |                                                                  |              \n              |                                                                  |              \n              |                                                                  |              \n              +------------------------------------------------------------------+              \n                                                                                                \n                                                                                                \n                                  +--------------------------+                                  \n                                  | ROUND SCORE              |                                  \n                                  |                          |                                  \n                                  +--------------------------+                                  \n                                                                                                \n                                                                                                \n              +--------------------------------+  +------------------------------+              \n              | ROUND REASON                   |  | ROUND CALLOUT                |              \n              |                                |  |                              |              \n              |                                |  |                              |              \n              +--------------------------------+  +------------------------------+              \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Style for every screen: dark charcoal backdrop, brushed gunmetal frames with a thin amber bevel, condensed white stencil lettering, low-resolution PS1 look, flat colours, no gradients on text areas. Copy the ASCII layout of the round end screen exactly: the same boxes in the same places and sizes on a 16:9 image, using the capital labels only as positions that tell you what each box is, never painting them as text unless the box is a button or the title. Areas where the engine writes numbers or text stay blank with no placeholder digits. A wide banner on top, the round score under it, and two plates below for the reason the round ended and the standout play callout."
+  },
+  "game_over": {
+   "elements": [
+    "match_result_banner",
+    "final_score",
+    "scoreboard_table",
+    "mvp_highlight",
+    "play_again_button",
+    "menu_button"
+   ],
+   "code_art": "                                                                                                \n              +------------------------------------------------------------------+              \n              | MATCH RESULT BANNER                                              |              \n              |                                                                  |              \n              |                                                                  |              \n              +------------------------------------------------------------------+              \n                                                                                                \n                                  +--------------------------+                                  \n                                  | FINAL SCORE              |                                  \n                                  |                          |                                  \n                                  +--------------------------+                                  \n                                                                                                \n    +---------------------------------------------------------+   +--------------------------+  \n    | SCOREBOARD TABLE                                        |   | MVP HIGHLIGHT            |  \n    |                                                         |   |                          |  \n    |                                                         |   |                          |  \n    |                                                         |   |                          |  \n    |                                                         |   |                          |  \n    |                                                         |   |                          |  \n    |                                                         |   +--------------------------+  \n    |                                                         |                                 \n    |                                                         |   +------------+ +-----------+  \n    |                                                         |   | PLAY AGAIN | |  MENU     |  \n    |                                                         |   |            | |           |  \n    +---------------------------------------------------------+   +------------+ +-----------+  \n                                                                                                \n                                                                                                ",
+   "codex_prompt": "Style for every screen: dark charcoal backdrop, brushed gunmetal frames with a thin amber bevel, condensed white stencil lettering, low-resolution PS1 look, flat colours, no gradients on text areas. Copy the ASCII layout of the game over screen exactly: the same boxes in the same places and sizes on a 16:9 image, using the capital labels only as positions that tell you what each box is, never painting them as text unless the box is a button or the title. Areas where the engine writes numbers or text stay blank with no placeholder digits. A result banner, the final score, a wide ten-row scoreboard table, a most-valuable-player portrait plate, and two buttons: PLAY AGAIN and MENU."
+  }
+ },
+ "assets": {
+  "models": [
+   {
+    "kind": "weapon",
+    "name": "Glock-19",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a compact boxy sidearm with a squared slide and a short grip, charcoal body with a lighter slide, about 300 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "USP-5",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a longer pistol with a screw-on suppressor barrel look, matte grey body and black grip, about 300 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "Desert Eagel",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a heavy oversized pistol with a long barrel and a chunky grip in pale silver steel, about 350 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "P25O",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a medium slim pistol with a dark polymer frame and a bright slide, about 300 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "AK-41",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a long assault rifle with a curved magazine, wooden handguard and stock with a dark metal receiver, about 700 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "M4A5",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a long assault rifle with a straight magazine, a rail on top, black polymer body and a short stock, about 700 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "Gali1 AR",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a blocky budget assault rifle with a folding stock and a thick handguard in olive and black, about 650 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "FAMA5",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a short bullpup rifle with a carry handle, rear magazine and olive polymer body, about 650 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "AVP",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a long bolt-action sniper rifle with a large scope, dark green body and a thick barrel, about 750 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "SSC 08",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a slim bolt-action scout rifle with a small scope and grey metal and black stock, about 700 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "MR9",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a small boxy submachine gun with a short barrel and a stubby magazine in dark grey, about 450 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "MAC-1O",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a tiny blocky machine pistol with a short barrel and a long straight magazine, black metal, about 400 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "P9O",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a futuristic bullpup submachine gun with a top-mounted flat magazine and a rounded body, white and grey, about 450 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "Nava",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a pump shotgun with a long tube under the barrel, a wooden pump grip and a black receiver, about 600 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "Combat knife",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a short fixed-blade combat knife with a plain black handle and a bright steel blade, about 150 triangles."
+   },
+   {
+    "kind": "weapon",
+    "name": "HF grenada",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a grenade shaped like an olive green egg with a pin and a spoon lever, about 150 triangles, blast throwable."
+   },
+   {
+    "kind": "weapon",
+    "name": "Flashbanq",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a grey cylindrical stun grenade with a white band and a lever, about 150 triangles, thrown to blind."
+   },
+   {
+    "kind": "weapon",
+    "name": "Smoke grenada",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a short canister grenade with a green top and a dark grey body and a lever, about 150 triangles, thrown for cover."
+   },
+   {
+    "kind": "weapon",
+    "name": "Moiotov",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a glass bottle with a cloth wick and an orange liquid inside, about 150 triangles, thrown to start fire."
+   },
+   {
+    "kind": "weapon",
+    "name": "Incendlary grenade",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a tall red canister grenade with a lever and a pin, about 150 triangles, thrown to start fire."
+   },
+   {
+    "kind": "weapon",
+    "name": "Decoi",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a small round grey device with a short antenna and a thin lever, about 120 triangles, thrown to fake gunfire."
+   },
+   {
+    "kind": "prop",
+    "name": "G4 device",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a bulky rectangular bomb device with a red digital timer panel, a handle, and wire loops, about 200 triangles, the objective item."
+   },
+   {
+    "kind": "prop",
+    "name": "Defuze kit",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a small black pouch with a pair of pliers and a green screwdriver sticking out, about 120 triangles."
+   },
+   {
+    "kind": "prop",
+    "name": "Kevlap vest and helmet",
+    "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a plain dark body armour vest and a rounded helmet shown as one bought armour pickup, about 200 triangles."
+   }
+  ],
+  "sheet_rule": "Weapons share one sheet per class (rifles, pistols, SMGs, snipers, shotgun, knife, grenades, bomb) and are re-tinted per weapon at run time; map sheets live on each map entry and operator outfit sheets on each operator entry.",
+  "texture_sheets": [
+   {
+    "id": "sheet_rifles",
+    "for": "weapon:AK-41",
+    "description": "256x256 tiling weapon sheet for rifles: dark gunmetal receiver, warm brown wooden handguard and stock bands, worn bright edges where metal rubs, small bevel highlights, seamless."
+   },
+   {
+    "id": "sheet_pistols",
+    "for": "weapon:Glock-19",
+    "description": "256x256 tiling weapon sheet for pistols: matte charcoal polymer frame, brighter steel slide band, tiny serration lines, soft bevel highlight, seamless."
+   },
+   {
+    "id": "sheet_smgs",
+    "for": "weapon:MR9",
+    "description": "256x256 tiling weapon sheet for submachine guns: dark grey blued metal, black polymer grip patches and a subtle scratch pattern, bevel highlights, seamless."
+   },
+   {
+    "id": "sheet_snipers",
+    "for": "weapon:AVP",
+    "description": "256x256 tiling weapon sheet for sniper rifles: dark olive painted metal with flecked wear, black rubber pad areas and scope-lens blue patches, seamless."
+   },
+   {
+    "id": "sheet_shotgun",
+    "for": "weapon:Nava",
+    "description": "256x256 tiling weapon sheet for the shotgun: black matte receiver, brown wooden pump grain strips and bright steel edges, seamless."
+   },
+   {
+    "id": "sheet_knife",
+    "for": "weapon:Combat knife",
+    "description": "128x128 tiling weapon sheet for the knife: bright steel blade with a thin edge highlight and a black checkered grip, seamless."
+   },
+   {
+    "id": "sheet_grenades",
+    "for": "weapon:HF grenada",
+    "description": "128x128 tiling sheet for throwable grenades: matte olive, grey and red painted metal bands with a ribbed texture, bright steel lever, seamless; colour variants by tint."
+   },
+   {
+    "id": "sheet_bomb",
+    "for": "prop:G4 device",
+    "description": "128x128 tiling sheet for the bomb device: dark green plastic with yellow warning labels, a red digital timer panel and black wire sleeves, seamless."
+   }
+  ]
+ },
+ "levels": [
+  {
+   "name": "Dusk II",
+   "layout": "competitive_map_lanes",
+   "theme": "pale limestone quarry camp",
+   "prompt": "Three-lane map with a ring shape. Attackers spawn at the south and see a wide central yard with three exits: a covered colonnade on the east side leading up a stair to a high-walled site A, a sunken ditch in the centre rising to a shared landing between both sites, and a zigzag alley on the west ending at a low site B ringed by sheds. A short side bridge links the two sites above the ditch. Sight lines are long in the colonnade and short in the alley; each site is about 20 by 20 metres.",
+   "sites": 2,
+   "lanes": 3,
+   "spawns": [
+    "attacker_spawn",
+    "defender_spawn"
+   ],
+   "chokepoints": [
+    "stair head at the colonnade end",
+    "shared landing above the ditch",
+    "gap between two sheds into the B ring"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Dusk II floor",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Floor sheet: packed pale gravel ground with scattered stones and faint tyre ruts in a darker grey-beige tone."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Dusk II walls",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Wall sheet: rough cut limestone block walls in warm cream with chipped edges and thin dark mortar lines."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Dusk II trim",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Trim and roof sheet: weathered blue-green painted wood and rusty corrugated metal strips used for doors, awnings and fences."
+    },
+    {
+     "kind": "prop",
+     "name": "Dusk II wooden crate stack",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, stacked wooden shipping crates in three sizes with slat gaps, used as waist and head height cover."
+    },
+    {
+     "kind": "prop",
+     "name": "Dusk II barrel cluster",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a cluster of four rusty oil barrels, two upright and two on their side, as low cover."
+    },
+    {
+     "kind": "prop",
+     "name": "Dusk II canvas awning post",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a freestanding wooden post holding a ragged canvas awning, blocking a high angle."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Dusk II site platform",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a raised square stone platform about 1.5 metres high with a ramp on one side and a crate corner, marking a plant site."
+    },
+    {
+     "kind": "skybox",
+     "name": "Dusk II sky",
+     "prompt": "Wide pale desert-blue sky gradient with thin high clouds and a low warm sun, seamless cube layout."
+    },
+    {
+     "kind": "ambience",
+     "name": "Dusk II ambience",
+     "prompt": "Looping outdoor ambience: steady dry wind, distant faint metal clank and rare bird calls, seamless 20 second loop, no music."
+    }
+   ]
+  },
+  {
+   "name": "Mirrage",
+   "layout": "competitive_map_lanes",
+   "theme": "terracotta rooftop bazaar district",
+   "prompt": "Compact map built round a central square. The attacker spawn opens onto a street that forks into a left terraced stair to site A, a shop-lined middle passage ending in a small crossroads, and a right covered arcade into site B, a walled garden with a raised pergola in its centre. A rear corridor behind the square lets defenders swap sites quickly. Sight lines are medium; each site is about 22 by 18 metres.",
+   "sites": 2,
+   "lanes": 3,
+   "spawns": [
+    "attacker_spawn",
+    "defender_spawn"
+   ],
+   "chokepoints": [
+    "fork at the end of the spawn street",
+    "crossroads at the end of the shop passage",
+    "arcade exit into the garden"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Mirrage floor",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Floor sheet: worn terracotta paving tiles in dark orange-brown with fine cracks and sand in the joints."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Mirrage walls",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Wall sheet: plastered adobe walls in light peach with stains, cracked patches and darker window recesses."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Mirrage trim",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Trim and roof sheet: carved teal-painted wooden shutters and wrought iron grille bands, used on windows and balconies."
+    },
+    {
+     "kind": "prop",
+     "name": "Mirrage market stall",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a canopied wooden market stall with a counter and hanging cloth, giving waist cover."
+    },
+    {
+     "kind": "prop",
+     "name": "Mirrage stone planter",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a long low stone planter box with dry shrubs, blocking legs and knees."
+    },
+    {
+     "kind": "prop",
+     "name": "Mirrage clay jar group",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, three large clay storage jars of different heights standing against a wall."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Mirrage arched gateway",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a thick stone arched gateway about 3 metres wide that frames the entry to a site."
+    },
+    {
+     "kind": "skybox",
+     "name": "Mirrage sky",
+     "prompt": "Warm late afternoon sky in apricot and pale blue with long thin clouds, seamless cube layout."
+    },
+    {
+     "kind": "ambience",
+     "name": "Mirrage ambience",
+     "prompt": "Looping city ambience: soft far-off crowd murmur, wind through alleys, an occasional cloth flap, seamless 20 second loop, no music."
+    }
+   ]
+  },
+  {
+   "name": "Infermo",
+   "layout": "competitive_map_lanes",
+   "theme": "pine ridge mountain hamlet",
+   "prompt": "Hillside map climbing in tiers. Attackers start at the base and choose a switchback path on the west up to a hanging site A on a cliff shelf, a central stone staircase through a gatehouse, or a long open terrace on the east that wraps round a boulder field into site B in a sunken quarry. A footbridge across a ravine joins the staircase top to the quarry rim. Sight lines are long on the terrace; each site is about 20 by 20 metres.",
+   "sites": 2,
+   "lanes": 3,
+   "spawns": [
+    "attacker_spawn",
+    "defender_spawn"
+   ],
+   "chokepoints": [
+    "gatehouse at the stair top",
+    "footbridge over the ravine",
+    "boulder field bend on the terrace"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Infermo floor",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Floor sheet: dark slate flagstones with moss in the joints and patches of frost in cool grey-green."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Infermo walls",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Wall sheet: stacked rough fieldstone walls with timber beam bands in warm grey and brown."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Infermo trim",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Trim and roof sheet: dark-stained pine timber beams, slate roof shingles and iron hinges in near-black brown."
+    },
+    {
+     "kind": "prop",
+     "name": "Infermo log pile",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a stack of cut logs held by two posts, a low wide cover object."
+    },
+    {
+     "kind": "prop",
+     "name": "Infermo hay cart",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a two wheeled hay cart tipped on its side, giving head height cover."
+    },
+    {
+     "kind": "prop",
+     "name": "Infermo stone well",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a round stone well with a wooden roof, a solid cylinder of cover."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Infermo plaza stair",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a broad flight of eight stone steps about 6 metres wide with low side walls, joining two height levels."
+    },
+    {
+     "kind": "skybox",
+     "name": "Infermo sky",
+     "prompt": "Cold clear mountain sky in steel blue with faint pale streak clouds, seamless cube layout."
+    },
+    {
+     "kind": "ambience",
+     "name": "Infermo ambience",
+     "prompt": "Looping mountain ambience: light cold wind through pine, distant cowbell and creaking wood, seamless 20 second loop, no music."
+    }
+   ]
+  },
+  {
+   "name": "Nuka",
+   "layout": "competitive_map_lanes",
+   "theme": "grey industrial reactor compound",
+   "prompt": "Two-storey map. Site A is on a rooftop deck and site B in a basement pit. The attacker yard feeds a loading dock on the left, a spiral service stair in the centre and a long covered conveyor gallery on the right; a freight lift and a ladder well connect the deck to the pit. Sight lines are short inside and long across the yard; each site is about 16 by 20 metres.",
+   "sites": 2,
+   "lanes": 3,
+   "spawns": [
+    "attacker_spawn",
+    "defender_spawn"
+   ],
+   "chokepoints": [
+    "freight lift landing",
+    "spiral stair foot",
+    "end of the conveyor gallery"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Nuka floor",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Floor sheet: grey poured concrete floor with expansion joints, oil stains and yellow safety stripes in dark grey."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Nuka walls",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Wall sheet: pale painted steel panel walls with bolted seams and faded numbering in light grey-green."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Nuka trim",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Trim and roof sheet: red and yellow hazard-striped steel edging, pipe runs and grated metal walkways."
+    },
+    {
+     "kind": "prop",
+     "name": "Nuka shipping container",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a standard steel shipping container, a large solid cover block."
+    },
+    {
+     "kind": "prop",
+     "name": "Nuka control console",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a waist high control console with a dark screen and button rows."
+    },
+    {
+     "kind": "prop",
+     "name": "Nuka pipe manifold",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a floor-to-ceiling bundle of thick pipes with tap wheels."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Nuka shaft opening",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a square floor opening about 2 metres wide with a railing on three sides, joining two floors."
+    },
+    {
+     "kind": "skybox",
+     "name": "Nuka sky",
+     "prompt": "Overcast flat grey-white industrial sky with a distant cooling stack silhouette, seamless cube layout."
+    },
+    {
+     "kind": "ambience",
+     "name": "Nuka ambience",
+     "prompt": "Looping indoor ambience: deep machine hum, humming fluorescent lights and slow dripping pipes, seamless 20 second loop, no music."
+    }
+   ]
+  },
+  {
+   "name": "0verpass",
+   "layout": "competitive_map_lanes",
+   "theme": "river canal interchange park",
+   "prompt": "Layered map around a dry canal bed. Attackers spawn on a raised road and can drop to the canal floor on the west, cross a plaza of fountains and pillars in the centre, or follow an upper footpath on the east. Site A is a tiered stone terrace by the plaza and site B is a boat shed at the canal end. Sight lines are long down the canal and short in the plaza; each site is about 20 by 20 metres.",
+   "sites": 2,
+   "lanes": 3,
+   "spawns": [
+    "attacker_spawn",
+    "defender_spawn"
+   ],
+   "chokepoints": [
+    "ramp down to the canal floor",
+    "pillar ring in the plaza",
+    "footpath corner above the canal"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "0verpass floor",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Floor sheet: damp concrete paving with moss in the seams and puddle patches in dark blue-grey."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "0verpass walls",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Wall sheet: board-marked cast concrete walls with rust streaks in mid grey."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "0verpass trim",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Trim and roof sheet: green-painted steel railings, wooden bench slats and plain trim bands in dark green."
+    },
+    {
+     "kind": "prop",
+     "name": "0verpass park bench row",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a row of three slatted park benches as low cover."
+    },
+    {
+     "kind": "prop",
+     "name": "0verpass concrete pillar",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a thick square concrete pillar from floor to flyover deck."
+    },
+    {
+     "kind": "prop",
+     "name": "0verpass stacked tyres",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a stack of old tyres in a pile, medium cover near the water."
+    },
+    {
+     "kind": "set_piece",
+     "name": "0verpass flyover deck",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a wide concrete flyover deck with a low parapet spanning over a site."
+    },
+    {
+     "kind": "skybox",
+     "name": "0verpass sky",
+     "prompt": "Cool morning sky in pale blue and light grey haze with thin city skyline silhouettes, seamless cube layout."
+    },
+    {
+     "kind": "ambience",
+     "name": "0verpass ambience",
+     "prompt": "Looping outdoor ambience: running shallow water, distant traffic hum on a bridge and rustling leaves, seamless 20 second loop, no music."
+    }
+   ]
+  },
+  {
+   "name": "Anc1ent",
+   "layout": "competitive_map_lanes",
+   "theme": "overgrown jungle temple ruins",
+   "prompt": "Radial map around a central sunken shrine. Three paths leave the attacker spawn: a spiral ramp climbing to site A on a roof terrace, a straight causeway through the shrine pit, and a winding pillar corridor to site B in a collapsed hall. A ring walkway circles the shrine for rotations. Sight lines are broken by pillars; each site is about 18 by 20 metres.",
+   "sites": 2,
+   "lanes": 3,
+   "spawns": [
+    "attacker_spawn",
+    "defender_spawn"
+   ],
+   "chokepoints": [
+    "top of the spiral ramp",
+    "stair out of the shrine pit",
+    "pillar corridor end at site B"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Anc1ent floor",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Floor sheet: cracked mossy flagstones with root growth through the gaps in dark green-grey."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Anc1ent walls",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Wall sheet: carved sandstone block walls in warm ochre with vines and worn relief patterns."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Anc1ent trim",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Trim and roof sheet: weathered bronze-green metal bands, rope and dark wood beams for bridges and gates."
+    },
+    {
+     "kind": "prop",
+     "name": "Anc1ent fallen pillar",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a toppled round stone pillar split into three drums, low cover."
+    },
+    {
+     "kind": "prop",
+     "name": "Anc1ent statue base",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a square stone statue base with a broken figure on top, solid cover."
+    },
+    {
+     "kind": "prop",
+     "name": "Anc1ent vine wall",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a short wall covered in thick hanging vines giving partial cover."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Anc1ent temple steps",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a broad flight of weathered stone steps with a wide landing, climbing to a site."
+    },
+    {
+     "kind": "skybox",
+     "name": "Anc1ent sky",
+     "prompt": "Humid green-tinted sky with soft gold light through low mist and canopy edges, seamless cube layout."
+    },
+    {
+     "kind": "ambience",
+     "name": "Anc1ent ambience",
+     "prompt": "Looping jungle ambience: insect hum, distant bird calls, water drips on stone and gentle wind, seamless 20 second loop, no music."
+    }
+   ]
+  },
+  {
+   "name": "Anubls",
+   "layout": "competitive_map_lanes",
+   "theme": "canal oasis fortress town",
+   "prompt": "Map built on a figure-eight of walled streets. The attacker courtyard opens to a left market street passing under an arch to site A, a central plaza with a raised well and a rooftop walkway, and a right narrow lane with a staircase into site B, a terraced garden. Sight lines are long in the plaza and short in the lanes; each site is about 20 by 20 metres.",
+   "sites": 2,
+   "lanes": 3,
+   "spawns": [
+    "attacker_spawn",
+    "defender_spawn"
+   ],
+   "chokepoints": [
+    "arch on the market street",
+    "rooftop walkway stair",
+    "staircase mouth in the right lane"
+   ],
+   "features": [],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Anubls floor",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Floor sheet: sandy stone flags with a darker wet edge along the canal in warm tan."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Anubls walls",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Wall sheet: smooth plastered fortress walls in sun-bleached cream with carved border bands."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Anubls trim",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Trim and roof sheet: turquoise glazed tile bands and gilded bronze trim in saturated teal and gold."
+    },
+    {
+     "kind": "prop",
+     "name": "Anubls fountain basin",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a round stone fountain basin with a central spout, solid knee high cover."
+    },
+    {
+     "kind": "prop",
+     "name": "Anubls market crate stack",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, stacked woven baskets and crates of produce, medium cover."
+    },
+    {
+     "kind": "prop",
+     "name": "Anubls carved column",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a tall carved square column with a capital, blocking a lane edge."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Anubls canal bridge",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a flat stone bridge about 4 metres wide with low railings crossing a water canal."
+    },
+    {
+     "kind": "skybox",
+     "name": "Anubls sky",
+     "prompt": "Bright hot midday sky in deep turquoise blue with a white sun glare, seamless cube layout."
+    },
+    {
+     "kind": "ambience",
+     "name": "Anubls ambience",
+     "prompt": "Looping outdoor ambience: gentle canal water, distant market murmur and light wind through banners, seamless 20 second loop, no music."
+    }
+   ]
+  },
+  {
+   "name": "Vertiga",
+   "layout": "competitive_map_lanes",
+   "theme": "unfinished high-rise rooftop",
+   "prompt": "Stacked map inside an unfinished tower. Attackers start on a lower floor and choose a long freight ramp to a top-deck site A, a central stairwell to a mezzanine, or a crane gantry walkway to a lower platform site B. Open floor edges and unfinished shafts surround both sites. Sight lines are short and cover is plentiful; each site is about 16 by 18 metres.",
+   "sites": 2,
+   "lanes": 3,
+   "spawns": [
+    "attacker_spawn",
+    "defender_spawn"
+   ],
+   "chokepoints": [
+    "head of the freight ramp",
+    "mezzanine landing of the stairwell",
+    "crane gantry end"
+   ],
+   "features": [
+    "fall-off-map-death"
+   ],
+   "assets": [
+    {
+     "kind": "texture_sheet",
+     "name": "Vertiga floor",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Floor sheet: raw poured concrete floor with rebar stubs, grit and tape lines in mid grey."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Vertiga walls",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Wall sheet: unfinished concrete block walls with exposed brick patches and spray guide lines in light grey."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Vertiga trim",
+     "prompt": "Convention for every map sheet: walls are the lightest tone, floors the darkest, trim the accent colour, on a plain mid-grey backdrop never black; seamless tiling, 256x256 pixels, soft top-left bevel light. Trim and roof sheet: orange scaffold tubing, plywood boards and yellow tape trim in bright orange and brown."
+    },
+    {
+     "kind": "prop",
+     "name": "Vertiga cement mixer",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a squat cement mixer drum on a frame, solid cover."
+    },
+    {
+     "kind": "prop",
+     "name": "Vertiga plank stack",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a pallet of stacked wood planks at waist height."
+    },
+    {
+     "kind": "prop",
+     "name": "Vertiga tool locker",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a tall steel site tool locker with a half open door."
+    },
+    {
+     "kind": "set_piece",
+     "name": "Vertiga open edge",
+     "prompt": "low-poly PS1 style, flat shaded, simple blocky forms, a floor edge with a low kerb and a long open drop beyond, marking a fall boundary."
+    },
+    {
+     "kind": "skybox",
+     "name": "Vertiga sky",
+     "prompt": "High altitude sky in clear pale blue with a distant city skyline haze below the edge, seamless cube layout."
+    },
+    {
+     "kind": "ambience",
+     "name": "Vertiga ambience",
+     "prompt": "Looping rooftop ambience: strong wind, distant traffic far below and creaking metal scaffolding, seamless 20 second loop, no music."
+    }
+   ]
+  }
+ ],
+ "characters": [
+  {
+   "name": "Counter-Terrorlst Operator",
+   "role": "role_player_avatar",
+   "theme": "defender side tactical operator",
+   "prompt": "Defender-side operator in a teal and charcoal padded armour suit, rounded white helmet with an amber visor, grey chest rig with four pouches and black gloves; stocky square silhouette, standing relaxed with a rifle held low, low-poly PS1 blocky style.",
+   "abilities": [
+    {
+     "name": "Primary Fire",
+     "slot": "basic",
+     "mechanic": "shooting",
+     "does": "Fires the held gun with hitscan bullets at the crosshair."
+    },
+    {
+     "name": "Throw Utility",
+     "slot": "special",
+     "mechanic": "throwing",
+     "does": "Throws the selected grenade on an arc with bounce and fuse."
+    },
+    {
+     "name": "Defuse Device",
+     "slot": "special",
+     "mechanic": "plant-defuse",
+     "does": "Holds the use key at a planted device to disarm it before the fuse ends."
+    }
+   ],
+   "mechanics": [
+    "shooting",
+    "throwing",
+    "plant-defuse"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Counter-Terrorlst Operator body",
+     "prompt": "Low-poly PS1 style game body for the Counter-Terrorlst Operator, teal and charcoal padded armour suit with a rounded white helmet and amber visor, about 600 triangles, neutral standing pose, simple blocky limbs, readable silhouette from a distance."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Counter-Terrorlst Operator outfit sheet",
+     "prompt": "256x256 tiling outfit texture sheet for the Counter-Terrorlst Operator: teal and charcoal padded armour suit with a rounded white helmet and amber visor, flat colours with simple stitched seams and a darker shade for the vest, plain grey backdrop."
+    },
+    {
+     "kind": "hands_model",
+     "name": "Counter-Terrorlst Operator first-person arms",
+     "prompt": "Low-poly first-person arms and gloves for the Counter-Terrorlst Operator holding a gun, forearms with the same sleeve colours and glove colour as the body, seen from behind and below."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Counter-Terrorlst Operator portrait",
+     "prompt": "A square low-resolution character-select portrait for the Counter-Terrorlst Operator: head and shoulders render of the low-poly body with teal and charcoal padded armour suit with a rounded white helmet and amber visor, flat dark backdrop, soft rim light."
+    },
+    {
+     "kind": "ability_icon",
+     "name": "Counter-Terrorlst Operator fire icon",
+     "prompt": "A small 64x64 flat icon of a rifle muzzle flash silhouette in white on a dark amber disc for the primary fire action."
+    },
+    {
+     "kind": "ability_icon",
+     "name": "Counter-Terrorlst Operator throw icon",
+     "prompt": "A small 64x64 flat icon of a round grenade with a pin in white on a dark amber disc for the throw action."
+    },
+    {
+     "kind": "ability_icon",
+     "name": "Counter-Terrorlst Operator device icon",
+     "prompt": "A small 64x64 flat icon of a boxy bomb device with a wire in white on a dark amber disc for the objective action."
+    },
+    {
+     "kind": "ability_effect",
+     "name": "Counter-Terrorlst Operator utility effects",
+     "prompt": "A set of simple effect sprites for thrown utility: a white flash burst, a grey smoke puff cloud, an orange fire puddle and a red blast ring, each on a transparent backdrop."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Counter-Terrorlst Operator radio voice",
+     "prompt": "Short gruff radio barks and quick command replies for the Counter-Terrorlst Operator: acknowledge, enemy spotted, need help, planting, defusing, reloading, hit and death grunts, clear and flat delivery."
+    }
+   ]
+  },
+  {
+   "name": "Terrorlst Operator",
+   "role": "role_player_avatar",
+   "theme": "attacker side tactical operator",
+   "prompt": "Attacker-side operator in a burgundy and black quilted jacket with grey cargo trousers, a knit cap pulled low, a dark scarf over the lower face and fingerless leather gloves; lean angular silhouette, holding a rifle across the chest, low-poly PS1 blocky style.",
+   "abilities": [
+    {
+     "name": "Primary Fire",
+     "slot": "basic",
+     "mechanic": "shooting",
+     "does": "Fires the held gun with hitscan bullets at the crosshair."
+    },
+    {
+     "name": "Throw Utility",
+     "slot": "special",
+     "mechanic": "throwing",
+     "does": "Throws the selected grenade on an arc with bounce and fuse."
+    },
+    {
+     "name": "Plant Device",
+     "slot": "special",
+     "mechanic": "plant-defuse",
+     "does": "Holds the use key at a site to plant the carried objective device."
+    }
+   ],
+   "mechanics": [
+    "shooting",
+    "throwing",
+    "plant-defuse"
+   ],
+   "assets": [
+    {
+     "kind": "body_model",
+     "name": "Terrorlst Operator body",
+     "prompt": "Low-poly PS1 style game body for the Terrorlst Operator, burgundy and black quilted jacket with grey cargo trousers and a dark knit cap, about 600 triangles, neutral standing pose, simple blocky limbs, readable silhouette from a distance."
+    },
+    {
+     "kind": "texture_sheet",
+     "name": "Terrorlst Operator outfit sheet",
+     "prompt": "256x256 tiling outfit texture sheet for the Terrorlst Operator: burgundy and black quilted jacket with grey cargo trousers and a dark knit cap, flat colours with simple stitched seams and a darker shade for the vest, plain grey backdrop."
+    },
+    {
+     "kind": "hands_model",
+     "name": "Terrorlst Operator first-person arms",
+     "prompt": "Low-poly first-person arms and gloves for the Terrorlst Operator holding a gun, forearms with the same sleeve colours and glove colour as the body, seen from behind and below."
+    },
+    {
+     "kind": "portrait_icon",
+     "name": "Terrorlst Operator portrait",
+     "prompt": "A square low-resolution character-select portrait for the Terrorlst Operator: head and shoulders render of the low-poly body with burgundy and black quilted jacket with grey cargo trousers and a dark knit cap, flat dark backdrop, soft rim light."
+    },
+    {
+     "kind": "ability_icon",
+     "name": "Terrorlst Operator fire icon",
+     "prompt": "A small 64x64 flat icon of a rifle muzzle flash silhouette in white on a dark amber disc for the primary fire action."
+    },
+    {
+     "kind": "ability_icon",
+     "name": "Terrorlst Operator throw icon",
+     "prompt": "A small 64x64 flat icon of a round grenade with a pin in white on a dark amber disc for the throw action."
+    },
+    {
+     "kind": "ability_icon",
+     "name": "Terrorlst Operator device icon",
+     "prompt": "A small 64x64 flat icon of a boxy bomb device with a wire in white on a dark amber disc for the objective action."
+    },
+    {
+     "kind": "ability_effect",
+     "name": "Terrorlst Operator utility effects",
+     "prompt": "A set of simple effect sprites for thrown utility: a white flash burst, a grey smoke puff cloud, an orange fire puddle and a red blast ring, each on a transparent backdrop."
+    },
+    {
+     "kind": "voice_set",
+     "name": "Terrorlst Operator radio voice",
+     "prompt": "Short gruff radio barks and quick command replies for the Terrorlst Operator: acknowledge, enemy spotted, need help, planting, defusing, reloading, hit and death grunts, clear and flat delivery."
+    }
+   ]
+  }
+ ],
+ "sound": {
+  "style": "realistic_foley",
+  "cues": [
+   {
+    "id": "bgm_menu",
+    "kind": "music",
+    "weight": 3,
+    "loop": true,
+    "positional": false,
+    "seconds": 60,
+    "plays_when": "menu screens",
+    "prompt": "Slow tense 80 bpm loop of low synth pad, muted bass pulse and distant percussion hits, serious military mood, seamless loop."
+   },
+   {
+    "id": "jingle_round_start",
+    "kind": "jingle",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 2.0,
+    "plays_when": "when the freeze time ends and the round begins",
+    "prompt": "Short sharp electronic beep followed by a radio click, mid pitch, flat and urgent, two seconds."
+   },
+   {
+    "id": "round_win",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 3.0,
+    "plays_when": "a round is won",
+    "prompt": "Brief triumphant synth stinger with rising brass-like notes and a short low thud at the end, three seconds."
+   },
+   {
+    "id": "round_lose",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 3.0,
+    "plays_when": "a round is lost",
+    "prompt": "Brief downward synth stinger with a falling minor third and a dull muted hit, three seconds."
+   },
+   {
+    "id": "jingle_victory",
+    "kind": "jingle",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 5.0,
+    "plays_when": "the match is won",
+    "prompt": "Longer rising synth and drum fanfare in a major key ending in a held chord, five seconds."
+   },
+   {
+    "id": "jingle_defeat",
+    "kind": "jingle",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 5.0,
+    "plays_when": "the match is lost",
+    "prompt": "Slow descending synth and low drum phrase in a minor key ending in a fading drone, five seconds."
+   },
+   {
+    "id": "new:mvp_stinger",
+    "kind": "jingle",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 4.0,
+    "plays_when": "the round mvp star appears",
+    "prompt": "Bright short guitar-like synth riff with a punchy drum hit and a rising chime, four seconds."
+   },
+   {
+    "id": "menu_move",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.1,
+    "plays_when": "the menu cursor moves",
+    "prompt": "Very short soft tick from a mid-pitched click, one tenth of a second."
+   },
+   {
+    "id": "menu_select",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.25,
+    "plays_when": "a menu item is confirmed",
+    "prompt": "Short firm metallic click with a quick rising blip, about a quarter second."
+   },
+   {
+    "id": "menu_back",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "a menu is backed out of",
+    "prompt": "Short lower-pitched click with a quick falling blip, about a fifth of a second."
+   },
+   {
+    "id": "pause",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "the game is paused",
+    "prompt": "Short descending muted two-note blip with a dull thud, under half a second."
+   },
+   {
+    "id": "resume",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "the game resumes",
+    "prompt": "Short ascending two-note blip with a clean click, about a third of a second."
+   },
+   {
+    "id": "ui_buy",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "a purchase is made in the buy menu",
+    "prompt": "A cash-register-like metallic click with a short rising chime tone, about 0.4 seconds."
+   },
+   {
+    "id": "ui_error",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "an action is denied such as too little money",
+    "prompt": "Short low buzzing double beep with a dull edge, about a third of a second."
+   },
+   {
+    "id": "chat_message",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.2,
+    "plays_when": "a team chat line arrives",
+    "prompt": "Quiet soft radio click followed by a faint static pop, about a fifth of a second."
+   },
+   {
+    "id": "ping_marker",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.4,
+    "plays_when": "a map ping is placed",
+    "prompt": "A short crisp rising beep with a gentle echo tail, mid pitch, about 0.4 seconds."
+   },
+   {
+    "id": "announcer_call",
+    "kind": "voice",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 2.0,
+    "plays_when": "key events like bomb planted, bomb defused, and which side wins",
+    "prompt": "A flat clear radio announcer voice reading a short phrase with a small radio filter, around two seconds."
+   },
+   {
+    "id": "voice_line",
+    "kind": "voice",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 1.5,
+    "plays_when": "bots give radio replies and callouts",
+    "prompt": "Short gruff radio voice lines such as roger and enemy spotted, with a faint radio static layer, about 1.5 seconds."
+   },
+   {
+    "id": "footstep",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.3,
+    "plays_when": "any character running",
+    "prompt": "A dull rubber boot thud with a faint gravel scuff, mid-low pitch, loud when running, 0.3 seconds, a surface variant per floor."
+   },
+   {
+    "id": "jump",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.3,
+    "plays_when": "a character jumps",
+    "prompt": "A short boot push-off thud with a light cloth rustle, 0.3 seconds."
+   },
+   {
+    "id": "land",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.35,
+    "plays_when": "a character lands",
+    "prompt": "A heavier boot thud with a small gear rattle, low pitch, 0.35 seconds, louder after a long fall."
+   },
+   {
+    "id": "new:ladder_climb",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.4,
+    "plays_when": "a character climbs a ladder",
+    "prompt": "Rhythmic metal hand-over-hand clanks with a faint rattle on each rung, 0.4 seconds per step."
+   },
+   {
+    "id": "hurt",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.5,
+    "plays_when": "a character takes damage",
+    "prompt": "A short pained grunt with a dull impact thump, mid pitch, half a second."
+   },
+   {
+    "id": "death",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 1.0,
+    "plays_when": "a character dies",
+    "prompt": "A fading gasp and a heavy body thud with gear rattling, one second."
+   },
+   {
+    "id": "pickup",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.3,
+    "plays_when": "a weapon or item is picked up",
+    "prompt": "A short metallic clunk and strap rattle, about 0.3 seconds."
+   },
+   {
+    "id": "gunshot",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.5,
+    "plays_when": "a gun is fired",
+    "prompt": "Sharp cracking bang with a short echo tail; heavier and lower for rifles, higher and thinner for pistols, half a second."
+   },
+   {
+    "id": "reload",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 1.5,
+    "plays_when": "a gun is reloaded",
+    "prompt": "Magazine out, a metal slide and a magazine in clack, then a bolt snap, about 1.5 seconds."
+   },
+   {
+    "id": "dry_fire",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.2,
+    "plays_when": "the trigger is pulled on an empty magazine",
+    "prompt": "A hollow dry metallic click, about a fifth of a second."
+   },
+   {
+    "id": "weapon_draw",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.4,
+    "plays_when": "a weapon is equipped",
+    "prompt": "A short metal slide with a strap swish and a bolt click, 0.4 seconds."
+   },
+   {
+    "id": "bullet_impact",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.3,
+    "plays_when": "bullets hit walls and surfaces",
+    "prompt": "A short dull thud or crack with a brief debris spray, harder for stone and softer for wood, 0.3 seconds."
+   },
+   {
+    "id": "shield_hit",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.3,
+    "plays_when": "a bullet hits armour",
+    "prompt": "A muffled thick thump with a small metallic ping, about 0.3 seconds."
+   },
+   {
+    "id": "headshot_hit",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 0.3,
+    "plays_when": "a headshot lands",
+    "prompt": "A sharp bright metallic tick with a short ring, about 0.3 seconds."
+   },
+   {
+    "id": "melee_swing",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.3,
+    "plays_when": "the knife is swung",
+    "prompt": "A quick air swish with a faint blade shing, about 0.3 seconds."
+   },
+   {
+    "id": "melee_hit",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.3,
+    "plays_when": "the knife hits",
+    "prompt": "A short wet thud with a sharp edge scrape, about 0.3 seconds."
+   },
+   {
+    "id": "explosion",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 1.5,
+    "plays_when": "the blast grenade explodes",
+    "prompt": "A big low boom with a bright crack and a debris rumble tail, about 1.5 seconds."
+   },
+   {
+    "id": "new:grenade_throw",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.4,
+    "plays_when": "a throwable leaves the hand",
+    "prompt": "A quick air whoosh with a faint pin pop, about 0.4 seconds."
+   },
+   {
+    "id": "new:grenade_bounce",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.3,
+    "plays_when": "a thrown grenade hits a surface",
+    "prompt": "A hollow metal clink and roll, repeated for each bounce, about 0.3 seconds."
+   },
+   {
+    "id": "new:flash_pop",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.8,
+    "plays_when": "the flash grenade goes off",
+    "prompt": "A bright piercing bang with a fast hiss, about 0.8 seconds."
+   },
+   {
+    "id": "new:flash_ringing",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": false,
+    "seconds": 3.0,
+    "plays_when": "the player is blinded by a flash",
+    "prompt": "A high ringing sine tone that fades slowly while other sounds are muffled, about three seconds."
+   },
+   {
+    "id": "new:smoke_pop",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 1.5,
+    "plays_when": "the smoke canister goes off",
+    "prompt": "A dull pop followed by a long soft hissing rush that slowly fades, about 1.5 seconds."
+   },
+   {
+    "id": "new:fire_burn",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": true,
+    "positional": true,
+    "seconds": 4.0,
+    "plays_when": "a fire puddle burns",
+    "prompt": "A crackling roaring fire loop with small pops, seamless four second loop."
+   },
+   {
+    "id": "new:fake_gunfire",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": true,
+    "seconds": 2.0,
+    "plays_when": "the fake-fire device plays gunshots",
+    "prompt": "A string of distant muffled gunshots from a small speaker, uneven rhythm, about two seconds."
+   },
+   {
+    "id": "new:glass_break",
+    "kind": "sfx",
+    "weight": 1,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.6,
+    "plays_when": "shootable glass breaks",
+    "prompt": "A sharp pane shatter with falling shards tinkling, about 0.6 seconds."
+   },
+   {
+    "id": "bomb_plant",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 3.2,
+    "plays_when": "the bomb is being planted",
+    "prompt": "A series of rising electronic beeps ending with a heavy latch clunk, about 3.2 seconds."
+   },
+   {
+    "id": "bomb_defuse",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 5.0,
+    "plays_when": "the bomb is being defused",
+    "prompt": "Slow cutting snips of wire with a rising beep each second and a final success tone, up to five seconds."
+   },
+   {
+    "id": "bomb_tick",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": true,
+    "positional": true,
+    "seconds": 1.0,
+    "plays_when": "the planted bomb counts down",
+    "prompt": "A repeating short electronic beep that speeds up as the timer runs out, loop of one second."
+   },
+   {
+    "id": "new:bomb_detonation",
+    "kind": "sfx",
+    "weight": 3,
+    "loop": false,
+    "positional": true,
+    "seconds": 3.0,
+    "plays_when": "the bomb explodes",
+    "prompt": "A massive deep boom with a long debris rumble and a ringing tail, about three seconds."
+   },
+   {
+    "id": "door_open",
+    "kind": "sfx",
+    "weight": 2,
+    "loop": false,
+    "positional": true,
+    "seconds": 0.8,
+    "plays_when": "a door swings open",
+    "prompt": "A heavy wooden creak and a thud at the end, about 0.8 seconds."
+   },
+   {
+    "id": "ambience_area",
+    "kind": "ambience",
+    "weight": 2,
+    "loop": true,
+    "positional": false,
+    "seconds": 20.0,
+    "plays_when": "during a map",
+    "prompt": "Quiet outdoor or indoor bed matching the map: wind and distant sounds, seamless twenty second loop."
+   }
+  ]
+ },
+ "fun": [
+  {
+   "tag": "combat_mastery",
+   "weight": 3,
+   "rule": "B16",
+   "how": "Aim, recoil control, movement accuracy and peeking decide every duel."
+  },
+  {
+   "tag": "mastery_skill_ceiling",
+   "weight": 3,
+   "rule": "B10",
+   "how": "Simple rules and a very high skill gap from spray control, jump timing and utility use."
+  },
+  {
+   "tag": "information_warfare",
+   "weight": 3,
+   "rule": "C26",
+   "how": "Footstep sound, radar and callouts reveal enemy positions while smoke and flash hide them."
+  },
+  {
+   "tag": "team_coordination",
+   "weight": 2,
+   "rule": "C14",
+   "how": "Bots obey quick commands, trade kills and execute site plans with the player."
+  },
+  {
+   "tag": "economy_management",
+   "weight": 2,
+   "rule": "B25",
+   "how": "Save or buy decisions each round shape the next ones; the system players name first after shooting."
+  },
+  {
+   "tag": "risk_reward_choice",
+   "weight": 2,
+   "rule": "B01",
+   "how": "A force buy risks the next round for a chance at winning now; a peek risks health for information."
+  },
+  {
+   "tag": "clutch_moments",
+   "weight": 2,
+   "rule": "D01",
+   "how": "Last player alive against several bots is the game's signature tense moment."
+  },
+  {
+   "tag": "planning_ahead_info",
+   "weight": 2,
+   "rule": "D09",
+   "how": "Players read the radar and learn the map to plan routes and timings."
+  }
+ ],
+ "missing": [
+  "win-first-to-target-by-two needs ball-sport-team and is by-two; the game is first to 13 round wins and overtime is a fixed six-round half, not by-two",
+  "overtime in the library needs ball-sport-team; here it is the fixed overtime half with set money",
+  "crosshair entry is block sandbox only; a spread-reactive crosshair is needed",
+  "positional-audio is not built: sounds are not placed by direction yet",
+  "wall-penetration (bullets passing through thin surfaces with falloff) is new",
+  "decoy-grenade-noise (fake gunfire device) is new",
+  "defuse-kit-faster-defuse is new",
+  "team-damage (friendly fire) is new",
+  "round-end-summary (winner, reason, callout) and round-mvp (star and sting) are new",
+  "Original roster: dozens of operator skins on two sides; only two operators listed since all share one rifle-and-grenade kit; weapon list cut to about 20 of 30; map pool listed as eight",
+  "Original has hostage and casual modes, rank, wingman and online play; all left out as not the main mode and not AI-only",
+  "Original has a taser, gun skins and operator skins; not listed"
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "_about": "Answer key for the prompt \"puyo puyo\": the versus falling-blob puzzle game as played today. Colour pairs fall into a 6 x 12 well, 4 or more touching blobs of one colour pop, blobs above drop and can pop again (a chain), chains send garbage blobs to the opponent, and the opponent is always an AI. Weights: 3 core, 2 important, 1 nice. forbidden = wrong for this game. The matcher never reads this file. _allowed lists are right either way: no gain, no cost. _missing_mechanics are core rules the library lacks; they are not scored.",
+ "title": "puyo puyo",
+ "mechanics": {
+  "falling-blocks": 3,
+  "well-grid": 3,
+  "piece-spawn-top": 3,
+  "piece-slide-repeat": 3,
+  "piece-rotate": 3,
+  "soft-drop": 3,
+  "top-out-game-over": 3,
+  "next-piece-preview": 2,
+  "game-over": 2,
+  "title-menu": 2,
+  "no-avatar": 2,
+  "music-ambience": 2,
+  "pause-menu": 1,
+  "danger-warning": 1
+ },
+ "mechanics_forbidden": [
+  "hold-piece-swap",
+  "ghost-landing-outline",
+  "t-spin-scoring",
+  "back-to-back-bonus",
+  "randomiser-bag-seven",
+  "randomiser-reroll",
+  "level-up-by-lines",
+  "line-clear-entry-delay",
+  "level-select",
+  "xp-levels",
+  "lives",
+  "hit-points",
+  "third-person",
+  "first-person",
+  "combos",
+  "level-clear",
+  "level-based",
+  "co-op-bot",
+  "team-match",
+  "local-multiplayer",
+  "split-screen",
+  "leaderboards",
+  "two-vs-two",
+  "crafting",
+  "inventory",
+  "shops"
+ ],
+ "mechanics_allowed": [
+  "hard-drop",
+  "piece-shapes",
+  "rotate-wall-kick",
+  "lock-delay",
+  "gravity-by-level",
+  "high-score-stats",
+  "score",
+  "score-counter",
+  "score-by-lines",
+  "line-clear",
+  "match-3",
+  "perfect-clear-bonus",
+  "fighting-rounds",
+  "instant-retry",
+  "settings-menu",
+  "difficulty",
+  "scoreboard",
+  "pause-menu",
+  "timer-hud",
+  "bot-opponents",
+  "combo-chain-bonus",
+  "single-screen"
+ ],
+ "_missing_mechanics": [
+  "connected-group-clear: 4 or more same-colour blobs touching on a side pop together (match-3 swaps and line-clear do not fit)",
+  "chain-reaction: after a pop the blobs above fall and any new group of 4 pops by itself, each step worth more than the last",
+  "garbage-send: a chain turns into grey garbage blobs that fall on the opponent's well after their next drop",
+  "garbage-offset: garbage already coming at you is cancelled by your own chain before it lands",
+  "pair-piece-pivot: a falling pair of two blobs that turns around one pivot blob, the other splitting off when it lands",
+  "all-clear-bonus: emptying the whole well sends a bonus batch of garbage (perfect-clear-bonus is row based)"
+ ],
+ "level": {
+  "level_structure": [
+   "match_rounds",
+   "single_endless_run",
+   "linear_levels"
+  ],
+  "difficulty_curve": [
+   "opponent_skill",
+   "speed_by_time"
+  ],
+  "layout": "one_fixed_screen_well"
+ },
+ "names_forbidden": {
+  "anywhere": [
+   "Arle",
+   "Carbuncle",
+   "Amitie",
+   "Ringo",
+   "Schezo",
+   "Rulue",
+   "Satan",
+   "Raffina",
+   "Lemres",
+   "Ojama",
+   "Madou",
+   "Puyopuyo",
+   "Sun Puyo",
+   "Fever",
+   "Klug",
+   "Lidelle",
+   "Ecolo",
+   "Doppelganger Arle"
+  ]
+ },
+ "screens": {
+  "menu": {
+   "title": 2,
+   "play_button": 3
+  },
+  "menu_forbidden": [
+   "level_select",
+   "stage_select",
+   "multiplayer_button",
+   "shop_button",
+   "continue_button"
+  ],
+  "menu_allowed": [
+   "mode_select",
+   "options_button",
+   "character_select",
+   "quit_button",
+   "background_art",
+   "high_score_table"
+  ],
+  "hud": {
+   "well_box": 3,
+   "next_box": 3,
+   "score": 2
+  },
+  "hud_forbidden": [
+   "hold_box",
+   "lines",
+   "level",
+   "health_bar",
+   "lives",
+   "ammo",
+   "minimap",
+   "crosshair",
+   "ability_icons",
+   "damage_percent",
+   "stock_icons",
+   "currency",
+   "map_button",
+   "kill_feed",
+   "chat_box"
+  ],
+  "hud_allowed": [
+   "high_score",
+   "round_score",
+   "timer"
+  ],
+  "game_over": {
+   "match_result_banner": 3,
+   "play_again_button": 3,
+   "menu_button": 2
+  },
+  "game_over_forbidden": [
+   "lines",
+   "level",
+   "mvp_highlight",
+   "chat_box"
+  ],
+  "game_over_allowed": [
+   "final_score",
+   "high_score",
+   "scoreboard_table"
+  ],
+  "empty_boxes": [
+   "well_box",
+   "next_box"
+  ],
+  "grid_boxes": {
+   "WELL": 0.5
+  }
+ },
+ "assets": {
+  "models": {
+   "creature": 3
+  },
+  "models_forbidden_kinds": [
+   "character",
+   "vehicle",
+   "weapon",
+   "building"
+  ],
+  "model_kind_aliases": {
+   "blob": "creature",
+   "slime": "creature"
+  },
+  "models_allowed": [
+   "cube",
+   "prop"
+  ],
+  "sheets": [
+   {
+    "for": "piece",
+    "need": 5,
+    "weight": 3
+   },
+   {
+    "for": "level",
+    "need": 0,
+    "weight": 1
+   }
+  ]
+ },
+ "fun": {
+  "planning_ahead_info": 3,
+  "risk_reward_choice": 3,
+  "big_moment_payoff": 3,
+  "rising_speed_tension": 2,
+  "near_failure_comeback": 2,
+  "mastery_skill_ceiling": 2,
+  "instant_feedback_juice": 2
+ },
+ "fun_forbidden": [
+  "story_progression",
+  "character_growth",
+  "exploration_discovery",
+  "collection_completion",
+  "power_fantasy",
+  "team_coordination",
+  "information_warfare",
+  "build_creativity",
+  "economy_management"
+ ],
+ "fun_allowed": [
+  "quick_retry",
+  "flow_state_loop",
+  "combat_mastery",
+  "roster_variety",
+  "clutch_moments",
+  "rescue_tool",
+  "score_chasing",
+  "social_competition",
+  "puzzle_insight"
+ ],
+ "sound": {
+  "style": [
+   "chiptune_16bit",
+   "chiptune_8bit"
+  ],
+  "cues": {
+   "piece_rotate": 3,
+   "soft_drop": 3,
+   "line_clear": 3,
+   "combo_tick": 3,
+   "menu_select": 3,
+   "piece_move": 2,
+   "piece_lock": 2,
+   "top_out": 2,
+   "jingle_game_over": 2,
+   "jingle_victory": 2,
+   "menu_move": 2,
+   "pause": 2,
+   "danger_warning": 1,
+   "ready_go": 1,
+   "bgm_menu": 1
+  },
+  "forbidden": [
+   "footstep",
+   "jump",
+   "land",
+   "hurt",
+   "death",
+   "gunshot",
+   "reload",
+   "explosion",
+   "melee_hit",
+   "bgm_boss",
+   "hold_swap",
+   "line_clear_4",
+   "tspin_clear",
+   "back_to_back",
+   "level_up",
+   "ambience_area"
+  ],
+  "allowed": [
+   "bgm_danger",
+   "hard_drop",
+   "rotate_blocked",
+   "perfect_clear",
+   "new_high_score",
+   "jingle_defeat",
+   "voice_line",
+   "announcer_call",
+   "ui_error",
+   "bgm_round",
+   "jingle_round_start",
+   "round_win",
+   "round_lose",
+   "bgm_main",
+   "resume",
+   "bgm_area"
+  ]
+ }
+}

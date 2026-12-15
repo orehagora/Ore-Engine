@@ -1,0 +1,161 @@
+{
+ "file": "engine/game/factory.cpp",
+ "lines": 266,
+ "summary": "factory_logistics: grid machines with recipes, belts carrying named items, a power ratio, a sink into the economy, and the auto-player placing missing machines and belts (walking sim only).",
+ "atoms": [
+  {
+   "id": "production-chains",
+   "what": "A built machine whose kind has a \"time\" takes its kind's \"in\" counts from its input store, works for \"time\" seconds (scaled by power) and adds its \"out\" counts to its output store.",
+   "record_keys": ["factory.kinds.<k>.in", "factory.kinds.<k>.out", "factory.kinds.<k>.time", "factory.machines[].id", "factory.machines[].kind", "factory.machines[].at", "factory.machines[].built"],
+   "data_files": ["game/factory.json"],
+   "functions": ["Factory::setup", "Factory::tick"],
+   "hooks": {"build": "game.cpp load_record: Snap::setup(*this), Factory::setup(*this) (line ~554, after Pieces::setup, before happened.list.clear)", "step": "game.cpp physics: if (factory) Factory::tick (after _move, Progress::tick, Pieces::tick, Snap::tick; before Run::tick)", "events": "factory_made (item)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game.factory", "Game.state", "Game.happened"],
+   "bot": "none (the machines run by themselves)",
+   "checked_by": ["factory_checks.cpp: factory: ore from a miner over a belt into a furnace, plates over a belt into a chest and the economy", "factory_checks.cpp: factory: no ore in the economy's store ... more"],
+   "hard_coded": ["machine stops starting a cycle when output held >= buffer (buffer default from data, the rule is code)"]
+  },
+  {
+   "id": "factory-belts",
+   "what": "A built belt between two machines carries items from the source's output at \"speed\" m/s, keeping \"spacing\" metres apart, routed along x then z, and hands the head item to the target only if the target takes it.",
+   "record_keys": ["factory.belts[].from", "factory.belts[].to", "factory.belts[].built", "factory.speed", "factory.spacing", "factory.cell"],
+   "data_files": ["game/factory.json"],
+   "functions": ["Factory::tick", "Factory::lay", "length", "along"],
+   "hooks": {"build": "Factory::setup lays every belt with built != false", "step": "Factory::tick", "events": "factory_belt (from>to)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game.factory"],
+   "bot": "lays a belt not yet built once every machine is placed",
+   "checked_by": ["factory_checks.cpp: factory: ore from a miner over a belt into a furnace, plates over a belt into a chest and the economy"],
+   "hard_coded": ["minimum belt length 0.5 m", "belt drawn 0.5 m wide, 0.1 m high, colour #3a3a40"]
+  },
+  {
+   "id": "factory-machine-buffer-backpressure",
+   "what": "A machine holding \"buffer\" or more items in its output does not start a cycle, and a belt head waits while the target's input of that item is at the buffer.",
+   "record_keys": ["factory.buffer"],
+   "data_files": ["game/factory.json"],
+   "functions": ["Factory::tick"],
+   "hooks": {"step": "Factory::tick"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game.factory"],
+   "bot": "none",
+   "checked_by": ["factory_checks.cpp: factory: a furnace with nowhere to put plates stops at its buffer and backs the belt up"],
+   "hard_coded": []
+  },
+  {
+   "id": "factory-power-network",
+   "what": "Every built machine's kind \"power\" is summed as draw and \"gives\" as supply; all machines work at min(1, supply/draw) speed (1 with no draw).",
+   "record_keys": ["factory.kinds.<k>.power", "factory.kinds.<k>.gives"],
+   "data_files": ["game/factory.json"],
+   "functions": ["Factory::tick"],
+   "hooks": {"step": "Factory::tick"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game.factory"],
+   "bot": "none",
+   "checked_by": ["factory_checks.cpp: factory: no generator, no power, nothing is made"],
+   "hard_coded": ["a generator (kind with gives) is drawn 1.4 m tall, others 1.0 m"]
+  },
+  {
+   "id": "factory-sink-to-economy",
+   "what": "A machine whose kind has \"sink\": true takes every item a belt brings and adds 1 of the economy resource of the item's name (no second store of goods).",
+   "record_keys": ["factory.kinds.<k>.sink", "economy.resources"],
+   "data_files": ["game/factory.json"],
+   "functions": ["Factory::tick"],
+   "hooks": {"step": "Factory::tick", "events": "factory_delivered (item)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Econ::add (economy.h)"],
+   "bot": "none",
+   "checked_by": ["factory_checks.cpp: factory: ore from a miner over a belt into a furnace, plates over a belt into a chest and the economy"],
+   "hard_coded": []
+  },
+  {
+   "id": "factory-machine-place-cost",
+   "what": "Placing a machine not yet built pays its kind's \"cost\" from the economy's resources (free without an economy, and free for the record's own built machines), adds a 0.8-cell solid box to the level and tells the creatures' nav grid.",
+   "record_keys": ["factory.kinds.<k>.cost"],
+   "data_files": ["game/factory.json"],
+   "functions": ["Factory::put", "pay", "tell"],
+   "hooks": {"events": "factory_placed (kind)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game.level.solids (appends)", "Game.arena->mobs.nav (changed)", "Econ::get/add/own"],
+   "bot": "places it when within 2.5 cells",
+   "checked_by": ["factory_checks.cpp: factory: the auto-player says it, places 4 machines and 2 belts and the line delivers"],
+   "hard_coded": ["solid 0.8 x 1.0 x 0.8 cells", "nav margin 0.3 m"]
+  },
+  {
+   "id": "factory-machine-owned-producer",
+   "what": "Each built machine counts as one owned producer of its kind in the economy (Econ::own), so the economy panel and /own/<kind> achievements see it.",
+   "record_keys": ["economy.producers"],
+   "data_files": [],
+   "functions": ["Factory::setup", "Factory::put"],
+   "hooks": {"build": "Factory::setup"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Econ::own"],
+   "bot": "none",
+   "checked_by": ["factory_checks.cpp: factory: the record's \"factory\" switches it on; ..."],
+   "hard_coded": []
+  },
+  {
+   "id": "bot-factory-build",
+   "what": "Every \"bot_every\" seconds, when no achievement is aimed or the aimed one is /factory/, /ev/factory_ or /own/, the auto-player walks to the doorstep (1.5 cells south) of the first unbuilt machine and places it when within 2.5 cells, then lays unbuilt belts one at a time.",
+   "record_keys": ["factory.bot_every"],
+   "data_files": ["game/factory.json"],
+   "functions": ["Factory::aim", "Factory::plan", "Factory::tick", "undone", "allowed", "next_machine"],
+   "hooks": {"bot": "game.cpp goal(): second in the chain after Snap::aim (before match->aim and the record goal)", "plan": "game.cpp plan(): how = Factory::plan (after Snap::plan, before Run::plan)", "step": "Factory::tick (the placing)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Ach::aim", "Game.ai", "Game.player.position"],
+   "bot": "walks to and places missing machines, then lays belts; overrides the level goal while anything is unbuilt",
+   "checked_by": ["factory_checks.cpp: factory: the auto-player says it, places 4 machines and 2 belts and the line delivers"],
+   "hard_coded": ["reach 2.5 cells", "doorstep 1.5 cells on +z", "achievement prefixes /factory/, /ev/factory_, /own/"]
+  },
+  {
+   "id": "factory-draw-mesh",
+   "what": "Built machines and belts are drawn as coloured boxes in one mesh rebuilt when anything is placed; items on belts are not drawn.",
+   "record_keys": ["factory.kinds.<k>.colour"],
+   "data_files": [],
+   "functions": ["build_mesh", "Factory::draw"],
+   "hooks": {"draw": "game.cpp draw: Snap::draw(*this), Factory::draw(*this) right after world_draw(level)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": ["default colour #808080"]
+  },
+  {
+   "id": "factory-achievement-view",
+   "what": "Achievements read /factory/machines, /factory/belts, /factory/delivered, /factory/made/<item> and /factory/power.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Factory::ach_view"],
+   "hooks": {"events": "achievements.cpp:116 calls Factory::ach_view"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": ["factory_checks.cpp: factory: the achievement view counts machines, belts, deliveries, power"],
+   "hard_coded": []
+  },
+  {
+   "id": "factory-save-part",
+   "what": "Machines' built flag, stores and progress, belts' items, made and delivered counts are saved as the Progress part \"factory\".",
+   "record_keys": ["saves"],
+   "data_files": [],
+   "functions": ["Factory::dump", "Factory::undump"],
+   "hooks": {"save": "Progress::part(\"factory\") static registration in factory.cpp; NOT in Game::save/load"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game.level.solids (undump appends solids for machines built since)"],
+   "bot": "none",
+   "checked_by": ["factory_checks.cpp: factory: the saved state puts the counts and the belts' items back"],
+   "hard_coded": []
+  }
+ ],
+ "overlaps": [
+  {"with": "snap.cpp", "what": "both add solids to Game.level.solids at run time and both are bot goals at the top of goal(); Snap::aim wins over Factory::aim"},
+  {"with": "build.cpp", "what": "grid_build_mode is described in factory.h as placing machines via Factory::put/lay, but nothing calls them: grid placement exists twice (build grid vs factory cells)"},
+  {"with": "economy.cpp", "what": "machine costs and sink output use the economy's resource store; factory has its own made/delivered counters beside economy's"}
+ ],
+ "coupling": [
+  "assumes Econ (economy.h) for costs, ownership and the sink; without \"economy\" placing is free and delivered items vanish into the counters",
+  "reads Game.arena->mobs.nav to update the creatures' nav grid",
+  "Ach::aim prefixes gate the auto-player"
+ ],
+ "notes": "Walking sim only (setup returns in the block sandbox). Machine solids are appended to level.solids and indexed by position (m.solid) so they must be added in machine order; a world_build/edit_level replaces level.solids and loses them. A worker live rebuild (Game::save/load) does not carry factory state: only the Progress part does, so without \"saves\" a rebuild resets the line. Tick runs after the mover in the step."
+}

@@ -1,0 +1,149 @@
+{
+ "file": "engine/game/sandbox_world.cpp",
+ "lines": 391,
+ "summary": "The block world's rules that follow an edit (falling sand/gravel, leaf decay, crop and sapling growth, flowing water, the pail), chest contents, and the per-record save file (read, restore, state, autosave).",
+ "atoms": [
+  {
+   "id": "block-gravity",
+   "what": "After an edit the cell above (and a placed block with 'falls') is queued; every 0.05 s each queued block with 'falls' and air below (not inside the player) moves down one cell and queues the cells below and above it, so sand and gravel drop and stack.",
+   "record_keys": [],
+   "data_files": ["game/sandbox/blocks.json (falls)"],
+   "functions": ["SandboxWorld::changed", "SandboxWorld::_fall_step", "SandboxWorld::tick"],
+   "hooks": {"step": "sandbox.cpp:209 Sandbox::tick -> world.tick"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Voxel::set_block", "Sandbox::_inside"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp: building: sand and gravel fall when the block under them goes, and stack where they land"],
+   "hard_coded": ["FALL_EVERY 0.05 s"]
+  },
+  {
+   "id": "leaf-decay",
+   "what": "Breaking a log queues every leaves/needles block in a 9 x 8 x 9 box; every 0.25 s one queued leaf with no log within 4 blocks is removed and rolls its 'extra' drops (fruit).",
+   "record_keys": [],
+   "data_files": ["game/sandbox/blocks.json (extra on leaves)"],
+   "functions": ["SandboxWorld::changed", "SandboxWorld::_decay_one", "SandboxWorld::_log_near", "SandboxWorld::_fall_leaf"],
+   "hooks": {"step": "world.tick"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Voxel::set_block", "Sandbox::drop"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp: building: leaves with no log within 4 blocks decay after their trunk is cut", "sandbox_checks.cpp: survival: broken leaves sometimes give fruit"],
+   "hard_coded": ["block names 'log', 'leaves', 'needles'", "queue box dx/dz -4..4, dy -2..5", "log search radius 4", "one leaf per 0.25 s"]
+  },
+  {
+   "id": "fluid-flow",
+   "what": "Cells near water are queued (cap 4096); every 0.15 s up to 12 are settled: a cell's strength is the cell above's (max 3) or one less than a side neighbour resting on solid or a spring (level 4), written as the rill block of that level, and its neighbours are queued again.",
+   "record_keys": [],
+   "data_files": ["game/sandbox/blocks.json (level 1-4)"],
+   "functions": ["SandboxWorld::wake", "SandboxWorld::_fed", "SandboxWorld::_flow_step", "SandboxWorld::_lv"],
+   "hooks": {"step": "world.tick", "save": "restore re-queues edited water cells"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Voxel::set_block", "Voxel::_level", "Voxel::_solid"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp: water_shapes: a pail of water poured makes a spring; its rills run 3 out ... and it settles", "sandbox_checks.cpp: water_shapes: saved and loaded: the spring and its rills"],
+   "hard_coded": ["FLOW_EVERY 0.15 s", "FLOW_CELLS 12", "FLOW_CAP 4096", "spring level 4, max rill 3"]
+  },
+  {
+   "id": "bucket-fluid",
+   "what": "An empty pail scoops a spring or sea water under the crosshair (the sea is left as is) and becomes pail_water; a full pail pours a spring onto the face looked at (into air or a rill) and becomes pail.",
+   "record_keys": [],
+   "data_files": ["game/sandbox/items.json (pail, pail_water)"],
+   "functions": ["SandboxWorld::pail"],
+   "hooks": {"keys": "right mouse -> Sandbox::use_press -> world.pail"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Voxel::ray", "Sandbox::inv[sel]", "Sandbox::eye/aim"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp: water_shapes: the pail scoops the spring back up and every rill it fed dries away"],
+   "hard_coded": ["block names 'spring', 'water'", "item names 'pail', 'pail_water'"]
+  },
+  {
+   "id": "crop-growth-stages",
+   "what": "Placed blocks with 'grows' are kept in a growing set; once a second each one advances to its 'grows' block with chance 1/30 (unloaded cells wait), leaving the set when the next block does not grow.",
+   "record_keys": [],
+   "data_files": ["game/sandbox/blocks.json (grows)"],
+   "functions": ["SandboxWorld::changed", "SandboxWorld::_grow"],
+   "hooks": {"step": "world.tick (every 1 s)", "save": "'grow' list in the save"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Voxel::set_block (direct, no changed())"],
+   "bot": "Bot::_farm waits for ripe wheat",
+   "checked_by": ["sandbox_checks.cpp: building: a hoe makes farmland; seeds grow there only, in stages; ripe wheat gives wheat and seeds back"],
+   "hard_coded": ["grow_chance 1/30 per second (a member, not data)"]
+  },
+  {
+   "id": "tree-grow-from-sapling",
+   "what": "A growing block whose 'grows' is \"tree\" becomes a broadleaf tree (trunk 4-5 logs, leaf crown where air) when the column above is clear, and is added to the chunk's tree list.",
+   "record_keys": [],
+   "data_files": ["game/sandbox/blocks.json (grows tree)"],
+   "functions": ["SandboxWorld::_tree"],
+   "hooks": {"step": "world.tick via _grow"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Voxel::set_block", "Voxel::trees"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp: building: a sapling planted on grass grows into a tree"],
+   "hard_coded": ["trunk 4-5", "crown radius 2/1", "a second copy of voxel.cpp generate's broadleaf shape"]
+  },
+  {
+   "id": "container-break-returns-contents",
+   "what": "Breaking a chest or furnace that holds slots puts every slot back into the bag (what does not fit is lost) and forgets the container.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["SandboxWorld::changed", "SandboxWorld::chest"],
+   "hooks": {"step": "via Sandbox::_break"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Sandbox::put"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp: building: ... a broken chest gives back what it held"],
+   "hard_coded": ["block names 'chest', 'furnace'", "27 slots per chest"]
+  },
+  {
+   "id": "save-load",
+   "what": "Each record has one JSON save at SAVE_DIR/md5(lower-cased stripped prompt or title).json, read before the world is made (only when v == 1 and the seed matches), written every 60 s of play and when the block world goes away (not while the editor holds unsaved blocks); restore puts back bag, armour, day, health, hunger, xp, home, bed, chests, furnace burns, growth, seen items and where the player stood.",
+   "record_keys": ["prompt", "title", "sandbox.seed"],
+   "data_files": ["user://sandbox_saves/<md5>.json"],
+   "functions": ["SandboxWorld::path_for", "SandboxWorld::read", "SandboxWorld::edits_of", "SandboxWorld::restore", "SandboxWorld::_slot", "SandboxWorld::state", "SandboxWorld::save"],
+   "hooks": {"build": "sandbox.cpp:49 Sandbox::prepare -> read/edits_of; sandbox.cpp:137 Sandbox::setup -> restore", "step": "world.tick every 60 s -> save", "save": "game.cpp:513 load_record saves the old block world; game.cpp:745-749 NEW GAME deletes it"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Sandbox::inv", "Sandbox::armour", "Sandbox::day", "Survival::hp/hunger/xp/home/bed", "Crafting::burn", "Crafting::seen", "Realms::return_at/down", "Voxel::edits", "Voxel::facing", "Game::player.position", "Game::yaw", "Game::pitch"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp: saving: a saved game (... bytes) loads back: the glass placed, the bag with a worn pick, the chest, where you stood, health, the time of day", "sandbox_checks.cpp: saving: each record has its own save", "sandbox_checks.cpp: saving: a furnace loads back mid-smelt", "sandbox_checks.cpp: by_hand: saved to ... (beside the scratch library) and read back by a new game", "sandbox_checks.cpp: by_hand: block sandbox menu: a saved world offers CONTINUE first"],
+   "hard_coded": ["autosave every 60 s", "save version 1", "SAVE_DIR 'user://sandbox_saves'"]
+  },
+  {
+   "id": "save-edits-cap",
+   "what": "Block edits are saved per chunk as flat [index, id] lists nearest chunk first; past CAP (4 000 000 estimated bytes) the farthest chunks' edits are dropped (uncapped for a live rebuild).",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["SandboxWorld::state"],
+   "hooks": {"save": "SandboxWorld::save (capped), Sandbox::save (uncapped)"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Voxel::edits"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp: saving: a saved game (... bytes) ... (size < CAP)"],
+   "hard_coded": ["CAP 4000000", "size estimate 6 bytes a number + 16 a chunk"]
+  },
+  {
+   "id": "save-carries-other-mechanics",
+   "what": "The block save also holds the state of mechanics that are not the sandbox's: status effects, the clock, the character build, the economy with wall-clock time (time away is caught up on restore via Econ::away), the Pack wallet, the map's explored cells, bed facings and furnace burns.",
+   "record_keys": ["clock", "character", "economy", "map", "effects", "pack"],
+   "data_files": [],
+   "functions": ["SandboxWorld::state", "SandboxWorld::restore"],
+   "hooks": {"save": "SandboxWorld::state / restore; Clock::setup and Map::setup read box->saved themselves (clock.cpp:205, map.cpp:209)"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Survival::fx", "Game::clk / Clock::save", "Game::cb->save/restore", "Game::econ / Econ::save/restore/away", "Game::pack->money", "Game::map / Map::save"],
+   "bot": "none",
+   "checked_by": ["clock_checks.cpp: clock: the block world's save keeps the clock (day ...) and opened 2 days later it is day ...", "economy_checks.cpp: economy: the block world's save carries the economy", "map_checks.cpp: map: the block world's picture ... the save keeps ... explored tiles", "effects_checks.cpp: effects: a record without \"effects\" plays as before (... the save has no effects)"],
+   "hard_coded": []
+  }
+ ],
+ "overlaps": [
+  {"with": "progress.cpp", "what": "saving exists twice: the block world's own md5-named file (SandboxWorld) and the walking sim's Progress parts (record \"saves\"); other mechanics (clock, economy, map, character) are written into both by hand"},
+  {"with": "voxel.cpp", "what": "the broadleaf tree shape is written twice (Voxel::generate and SandboxWorld::_tree, trunk 4-6 vs 4-5)"},
+  {"with": "swim.cpp", "what": "water exists twice in the block world: flowing rills here (level blocks) and Swim's still deep water; on the Game side only Swim and WorldGen's flat/deep lakes exist, no flowing water"},
+  {"with": "board.cpp", "what": "falling blocks under gravity exist on the Game side only as the board puzzle's fall mode (a different grid), not as world physics"}
+ ],
+ "coupling": [
+  "restore/state know Clock, CharBuild, Econ, Pack, Map and Effects by name (each optional, special-cased)",
+  "hard-coded block names: log, leaves, needles, chest, furnace, spring, water",
+  "Sandbox::hold_save (the level editor in main.cpp) blocks saving"
+ ],
+ "notes": "Timers are GDScript doubles snapped to 1/60 for parity. The flow and grow sets keep Godot dictionary insertion order (CellSet) and the world rng (seed + 29) decides growth and leaf drops; both are in the live-rebuild snapshot (Sandbox::save). _grow and _fall_step call Voxel::set_block without changed(), so growth and falling never wake water or growth themselves. Saving uses Windows BCrypt MD5."
+}

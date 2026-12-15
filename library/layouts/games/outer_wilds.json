@@ -1,0 +1,241 @@
+{
+ "key": "outer_wilds",
+ "title": "one small body with an interior (about 13 bodies)",
+ "archetype": "small_sphere_body",
+ "grid": 2,
+ "speed": 5,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LANDING SPOT",
+   "rect": [
+    0,
+    0,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SURFACE RING",
+   "rect": [
+    20,
+    0,
+    30,
+    16
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CAVE ENTRY",
+   "rect": [
+    50,
+    0,
+    12,
+    16
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "INTERIOR RUINS",
+   "rect": [
+    42,
+    16,
+    20,
+    14
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "water",
+   "label": "POOL ROOM",
+   "rect": [
+    28,
+    16,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CODE ROOM",
+   "rect": [
+    16,
+    16,
+    12,
+    14
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "LOCKED SHAFT",
+   "rect": [
+    16,
+    30,
+    8,
+    10
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "KNOWLEDGE ROOM",
+   "rect": [
+    24,
+    30,
+    12,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    50,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    61,
+    16
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    42,
+    17
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    28,
+    17
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    17,
+    30
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r7",
+   "to": "r8",
+   "kind": "door",
+   "at": [
+    24,
+    31
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    21,
+    1
+   ],
+   "count": 2
+  },
+  {
+   "kind": "npc",
+   "at": [
+    43,
+    17
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    29,
+    17
+   ]
+  },
+  {
+   "kind": "key",
+   "at": [
+    17,
+    17
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    25,
+    31
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7",
+  "r8"
+ ],
+ "notes": [
+  "gates are knowledge, no item gates",
+  "each body 100-1000 m wide"
+ ],
+ "mechanics": []
+}

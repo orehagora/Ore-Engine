@@ -1,0 +1,499 @@
+{
+ "key": "devil_may_cry",
+ "title": "castle first wing (23 missions)",
+ "archetype": "interconnected_gated",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    0,
+    0,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    24,
+    0,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "hub",
+   "label": "HUB (rest point)",
+   "rect": [
+    48,
+    0,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "AREA 2",
+   "rect": [
+    72,
+    0,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    0,
+    20,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    24,
+    20,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    48,
+    20,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r8",
+   "floor": "f0",
+   "kind": "room",
+   "label": "AREA 3",
+   "rect": [
+    72,
+    20,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r9",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    0,
+    40,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r10",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    24,
+    40,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r11",
+   "floor": "f0",
+   "kind": "room",
+   "label": "SIDE AREA (hard)",
+   "rect": [
+    48,
+    40,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r12",
+   "floor": "f0",
+   "kind": "boss",
+   "label": "BOSS AREA",
+   "rect": [
+    72,
+    40,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r13",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "FIRST AREA (closed)",
+   "rect": [
+    52,
+    -20,
+    16,
+    20
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    24,
+    11
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r5",
+   "kind": "opening",
+   "at": [
+    13,
+    20
+   ]
+  },
+  {
+   "from": "r11",
+   "to": "r12",
+   "kind": "opening",
+   "at": [
+    72,
+    51
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r10",
+   "kind": "opening",
+   "at": [
+    37,
+    40
+   ]
+  },
+  {
+   "from": "r9",
+   "to": "r10",
+   "kind": "opening",
+   "at": [
+    24,
+    51
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "opening",
+   "at": [
+    72,
+    11
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r9",
+   "kind": "opening",
+   "at": [
+    13,
+    40
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    48,
+    11
+   ]
+  },
+  {
+   "from": "r8",
+   "to": "r12",
+   "kind": "opening",
+   "at": [
+    85,
+    40
+   ]
+  },
+  {
+   "from": "r6",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    37,
+    20
+   ],
+   "oneway": true
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "opening",
+   "at": [
+    48,
+    31
+   ]
+  },
+  {
+   "from": "r7",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    61,
+    20
+   ],
+   "oneway": true
+  },
+  {
+   "from": "r4",
+   "to": "r8",
+   "kind": "opening",
+   "at": [
+    85,
+    20
+   ],
+   "needs": "move"
+  },
+  {
+   "from": "r11",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    61,
+    40
+   ],
+   "oneway": true
+  },
+  {
+   "from": "r13",
+   "to": "r3",
+   "kind": "one_way",
+   "at": [
+    61,
+    0
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "checkpoint",
+   "at": [
+    63,
+    3
+   ],
+   "floor": "f0",
+   "label": "REST POINT"
+  },
+  {
+   "kind": "start",
+   "at": [
+    57,
+    -1
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    55,
+    -7
+   ],
+   "floor": "f0",
+   "label": "FIRST BOSS"
+  },
+  {
+   "kind": "boss",
+   "at": [
+    79,
+    59
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    83,
+    55
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "upgrade",
+   "at": [
+    91,
+    17
+   ],
+   "floor": "f0",
+   "label": "NEW MOVE",
+   "gives": "move"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    77,
+    25
+   ],
+   "floor": "f0",
+   "label": "REST POINT"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r13",
+   "enemies": [
+    {
+     "kind": "demon",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "demon",
+     "count": 3
+    }
+   ]
+  },
+  {
+   "room": "r8",
+   "enemies": [
+    {
+     "kind": "demon",
+     "count": 4
+    }
+   ]
+  },
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r5",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r6",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r7",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r9",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r10",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  },
+  {
+   "room": "r11",
+   "enemies": [
+    {
+     "kind": "elite",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r13",
+  "r3",
+  "r4",
+  "r8",
+  "r12"
+ ],
+ "optional": [],
+ "notes": [
+  "one-way doors are shortcuts opened from the far side, back towards the hub"
+ ],
+ "mechanics": [
+  "interconnected-map",
+  "checkpoints"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

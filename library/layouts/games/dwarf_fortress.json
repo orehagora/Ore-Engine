@@ -1,0 +1,178 @@
+{
+ "key": "dwarf_fortress",
+ "title": "one embark site",
+ "archetype": "build_plot",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "track",
+   "label": "WAGON START",
+   "rect": [
+    0,
+    96,
+    96,
+    8
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "EMBARK (river, slope)",
+   "rect": [
+    0,
+    0,
+    96,
+    96
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    49,
+    96
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    21,
+    99
+   ],
+   "floor": "f0"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    89,
+    37
+   ],
+   "floor": "f0",
+   "label": "ORE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    69,
+    49
+   ],
+   "floor": "f0",
+   "label": "ORE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    65,
+    11
+   ],
+   "floor": "f0",
+   "label": "ORE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    77,
+    47
+   ],
+   "floor": "f0",
+   "label": "ORE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    81,
+    19
+   ],
+   "floor": "f0",
+   "label": "ORE"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    37,
+    63
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    15,
+    19
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    43,
+    91
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    41,
+    51
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    37,
+    17
+   ],
+   "floor": "f0",
+   "label": "BUILD SPOT"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    31,
+    13
+   ],
+   "floor": "f0",
+   "label": "DIG IN"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "building",
+  "economy"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}

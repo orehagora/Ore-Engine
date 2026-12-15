@@ -1,0 +1,963 @@
+{
+ "key": "braid",
+ "world": "side view",
+ "camera": [
+  "side"
+ ],
+ "unit": "world",
+ "atoms": [
+  {
+   "id": "side-scroller",
+   "group": "camera",
+   "what": "The camera looks at the play plane from the side and scrolls with the player through levels wider than the screen.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "side-scroller",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "camera-fixed-room",
+   "group": "camera",
+   "what": "Single-room puzzles hold the camera still on the whole room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fixed-camera",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "camera-zoom-out-overview",
+   "group": "camera",
+   "what": "The player can zoom the view out to see the whole puzzle.",
+   "input": "hold a view button",
+   "numbers": {},
+   "feedback": "wider view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "camera-zoom",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "parallax-painted-backdrop",
+   "group": "camera",
+   "what": "Painted background layers scroll slower than the play layer.",
+   "input": "",
+   "numbers": {},
+   "feedback": "depth illusion",
+   "needs": [
+    "side-scroller"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "walking",
+   "group": "movement",
+   "what": "The player runs left and right at one set speed.",
+   "input": "left/right",
+   "numbers": {},
+   "feedback": "run animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jumping",
+   "group": "movement",
+   "what": "A single jump with no air jump.",
+   "input": "jump",
+   "numbers": {
+    "air jumps": "0"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "jump-air-count"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "variable-jump",
+   "group": "movement",
+   "what": "Releasing jump early gives a lower jump.",
+   "input": "hold or tap jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "variable-jump",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "air-control",
+   "group": "movement",
+   "what": "The player steers left and right while airborne.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "crouch-disabled",
+   "group": "movement",
+   "what": "There is no crouch, slide or double jump.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ladder-climb",
+   "group": "movement",
+   "what": "Ladders, vines and chains can be climbed up and down and jumped off.",
+   "input": "up/down at ladder",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stomp-enemy",
+   "group": "combat-melee",
+   "what": "Landing on most enemies from above kills them.",
+   "input": "land on an enemy",
+   "numbers": {},
+   "feedback": "enemy falls off screen",
+   "needs": [
+    "jumping"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stomp-enemies",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stomp-bounce-higher",
+   "group": "movement",
+   "what": "A jump made off an enemy's head goes higher than a normal jump.",
+   "input": "jump on a head",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "stomp-enemy"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "no-attack",
+   "group": "combat-melee",
+   "what": "The player has no attack except stomping.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "melee-attack"
+   ],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "bounce-pad",
+   "group": "level-pieces",
+   "what": "A spring pad throws the player or an enemy high when landed on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spring animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "bounce-pads",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cannon-spawner",
+   "group": "level-pieces",
+   "what": "A fixed cannon fires a ball or spawns walking enemies at set intervals.",
+   "input": "",
+   "numbers": {
+    "interval": "unknown"
+   },
+   "feedback": "shot puff",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "rideable-projectile",
+   "group": "level-pieces",
+   "what": "Some fired balls can be stood on and ridden like a moving platform.",
+   "input": "land on it",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cannon-spawner"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "moving-platforms",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "moving-platform-track",
+   "group": "level-pieces",
+   "what": "Platforms move along tracks on a timer and carry the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "moving-platforms",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "switch-lever-toggle",
+   "group": "level-pieces",
+   "what": "A lever switches a gate or platform between two states.",
+   "input": "interact at lever",
+   "numbers": {},
+   "feedback": "lever flips, gate moves",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "switches",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "door-key-single-use",
+   "group": "puzzles",
+   "what": "Picking up a key and touching a locked door opens it; key and lock both vanish.",
+   "input": "carry key to door",
+   "numbers": {},
+   "feedback": "door opens",
+   "needs": [
+    "key-carry"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "keys-and-doors",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "key-carry",
+   "group": "inventory",
+   "what": "A key is carried by the player or an enemy; enemies can carry keys and drop them when killed.",
+   "input": "touch key",
+   "numbers": {
+    "keys held": "1 (memory)"
+   },
+   "feedback": "key floats with carrier",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "keys-and-doors",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "hazard-spikes",
+   "group": "hazards",
+   "what": "Spikes and fire kill on touch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "death pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hazards",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "one-hit-death",
+   "group": "health",
+   "what": "Touching a hazard or an enemy's side kills the player at once.",
+   "input": "",
+   "numbers": {
+    "hits": "1"
+   },
+   "feedback": "death pose, screen hint to rewind",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "one-hit-death",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "no-game-over",
+   "group": "health",
+   "what": "There are no lives or game over; death just waits for a rewind.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "time-rewind-hold"
+   ],
+   "excludes": [
+    "lives"
+   ],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "time-rewind-hold",
+   "group": "time",
+   "what": "Holding a button plays the whole world backward smoothly for as long as it is held, back to the level start.",
+   "input": "hold rewind",
+   "numbers": {
+    "limit": "level start"
+   },
+   "feedback": "world runs backward with a reversed music track",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-rewind",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "time-rewind-speed-steps",
+   "group": "time",
+   "what": "Rewind speed can be raised in steps while held, and forward fast-forward exists too.",
+   "input": "shoulder buttons while rewinding",
+   "numbers": {
+    "steps": "unknown"
+   },
+   "feedback": "speed marker",
+   "needs": [
+    "time-rewind-hold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-rewind",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "rewind-after-death",
+   "group": "time",
+   "what": "Rewind still works after dying, undoing the death.",
+   "input": "hold rewind while dead",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "time-rewind-hold",
+    "one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-rewind",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rewind-visual-filter",
+   "group": "audio-feedback",
+   "what": "While rewinding the picture is tinted and the music plays backward.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tint, reversed music",
+   "needs": [
+    "time-rewind-hold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "screen-filters",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "time-immune-objects",
+   "group": "time",
+   "what": "Objects marked by a glow ignore rewind and keep their own state, falling out of step with the world.",
+   "input": "",
+   "numbers": {},
+   "feedback": "green glow outline",
+   "needs": [
+    "time-rewind-hold"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "time-immune-key-and-lever",
+   "group": "puzzles",
+   "what": "A time-immune key or lever keeps its state after a rewind, so a used key can be used again or a switch stays flipped.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "time-immune-objects"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "time-by-horizontal-position",
+   "group": "time",
+   "what": "Moving right moves world time forward, moving left moves it back, and standing still or moving vertically freezes it.",
+   "input": "walk left/right",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shadow-replay-after-rewind",
+   "group": "time",
+   "what": "After a rewind, a shadow copy of the player repeats the undone actions while the player acts again, so two things happen at once.",
+   "input": "rewind then act",
+   "numbers": {},
+   "feedback": "dark copy of the player",
+   "needs": [
+    "time-rewind-hold"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "replay-ghost",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shadow-only-switches",
+   "group": "puzzles",
+   "what": "Some levers can be worked only by the shadow; the shadow can be killed by hazards like the player.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shadow-replay-after-rewind"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "time-slow-field-item",
+   "group": "time",
+   "what": "A carried ring, when dropped, slows time for everything within a radius around it; it can be picked up and thrown again.",
+   "input": "drop/pick up/throw",
+   "numbers": {
+    "radius": "unknown",
+    "slow": "unknown"
+   },
+   "feedback": "visible circle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "time-reversed-level",
+   "group": "time",
+   "what": "In the final level the world runs backward by default and the rewind button makes it run forward.",
+   "input": "hold rewind",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "time-rewind-hold"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "time-rewind",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "collect-puzzle-piece",
+   "group": "pickups",
+   "what": "Each puzzle hides jigsaw pieces placed in sight but out of reach until the puzzle is solved; touching one collects it for good.",
+   "input": "touch",
+   "numbers": {
+    "total": "60",
+    "per world": "12"
+   },
+   "feedback": "piece flies to a counter, chime",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jigsaw-assemble-picture",
+   "group": "puzzles",
+   "what": "Collected pieces are placed into frame pictures by sliding and turning them.",
+   "input": "drag pieces",
+   "numbers": {
+    "pictures": "6 (memory)"
+   },
+   "feedback": "picture completes",
+   "needs": [
+    "collect-puzzle-piece"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "pictures-unlock-final",
+   "group": "progression",
+   "what": "The last world opens only once every piece is collected and placed.",
+   "input": "",
+   "numbers": {
+    "pieces": "60"
+   },
+   "feedback": "",
+   "needs": [
+    "jigsaw-assemble-picture"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hidden-star-collect",
+   "group": "pickups",
+   "what": "Hidden stars need very unusual or patient solutions to reach; collecting all changes the ending stage.",
+   "input": "",
+   "numbers": {
+    "stars": "8"
+   },
+   "feedback": "star in the sky outside the hub",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "collectibles",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hub-world-doors",
+   "group": "world",
+   "what": "A hub house has a door per world; doors open in order and any opened world can be replayed.",
+   "input": "walk into door",
+   "numbers": {
+    "worlds": "6"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "hub-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-exit-door",
+   "group": "progression",
+   "what": "Each level ends at a door that leads to the next level of the world.",
+   "input": "enter door",
+   "numbers": {
+    "levels per world": "4-8"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "reach-goal",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "story-books-read",
+   "group": "dialogue",
+   "what": "Books on stands before each world give story text to read; reading is optional.",
+   "input": "stand at book",
+   "numbers": {},
+   "feedback": "text page",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "things-worth-a-look",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-walker-patrol",
+   "group": "enemies",
+   "what": "A walking enemy moves along a platform at fixed speed, turns at edges and walls, and kills on touch from the side.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "patrol-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-walker-falls-off-edges",
+   "group": "enemies",
+   "what": "Some walkers walk straight off ledges instead of turning.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-walker-patrol"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-snap-plant",
+   "group": "enemies",
+   "what": "A rooted plant rises and snaps on a timer; safe only while it is down.",
+   "input": "",
+   "numbers": {
+    "cycle": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ladder-climber",
+   "group": "enemies",
+   "what": "An enemy climbs ladders up and down in a loop.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ladder-climb"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-straight-flyer",
+   "group": "enemies",
+   "what": "A flying object moves in a straight line and kills on touch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-drop-chandelier",
+   "group": "bosses",
+   "what": "A boss world fight is won by dropping a hanging object on the boss rather than hitting it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bosses",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "npc-runaway",
+   "group": "allies",
+   "what": "A story figure runs ahead at fixed speed and opens or closes ways in the last level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "hud-none",
+   "group": "ui-hud",
+   "what": "No HUD during play beyond a small time-direction hint.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "rewind-prompt-on-death",
+   "group": "ui-hud",
+   "what": "On death a prompt shows the rewind button.",
+   "input": "",
+   "numbers": {},
+   "feedback": "button icon",
+   "needs": [
+    "one-hit-death"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "tutorial-prompts",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen with start or continue.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "Pause stops play with resume, return to hub and options.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "speed-run-mode",
+   "group": "match-rules",
+   "what": "After finishing, a timed mode runs each world without pieces on a clock.",
+   "input": "",
+   "numbers": {},
+   "feedback": "timer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "n/a",
+   "existing_id": "time-trial",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress (pieces, worlds open) saves automatically.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Slow music per world plays and follows the time direction.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements",
+   "group": "meta",
+   "what": "Feats such as first rewind, all pieces and stars are tracked.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "side-scroller",
+  "walking",
+  "jumping",
+  "air-control",
+  "ladder-climb",
+  "stomp-enemy",
+  "stomp-bounce-higher",
+  "bounce-pad",
+  "cannon-spawner",
+  "moving-platform-track",
+  "switch-lever-toggle",
+  "key-carry",
+  "door-key-single-use",
+  "hazard-spikes",
+  "one-hit-death",
+  "no-game-over",
+  "time-rewind-hold",
+  "rewind-after-death",
+  "collect-puzzle-piece",
+  "jigsaw-assemble-picture",
+  "hub-world-doors",
+  "level-exit-door",
+  "enemy-walker-patrol",
+  "rewind-prompt-on-death",
+  "hud-none"
+ ],
+ "not_sure": [
+  "Whether rewind after death works from the very first world played or only after the first level.",
+  "Exact radius and slow factor of the time-slow ring.",
+  "Whether the shadow can carry keys.",
+  "Rewind speed steps and fast-forward controls.",
+  "How the boss fights work in detail."
+ ]
+}

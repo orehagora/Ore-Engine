@@ -1,0 +1,68 @@
+{
+ "file": "engine/game/bow.cpp",
+ "lines": 103,
+ "summary": "The block sandbox's bow: hold use to draw, release to shoot the first arrow kind in the bag on a gravity arc; arrows hurt the first creature hit, stick in blocks for a while, burst arrows hurt every creature in a radius.",
+ "atoms": [
+  {
+   "id": "bow-draw-charge",
+   "what": "Holding the use button with a bow item in hand and an arrow in the bag draws the bow up to the item's \"draw\" seconds; releasing at or above 0.15 s of draw shoots with power = draw fraction.",
+   "record_keys": [],
+   "data_files": ["game/sandbox/items.json"],
+   "functions": ["Bow::tick", "Bow::pull", "Bow::arrow"],
+   "hooks": {"build": "sandbox.cpp:136 bow.init", "step": "sandbox.cpp:206 bow.tick (inside Sandbox::tick, game.cpp:985)", "keys": "the sandbox's use button (right mouse, box->using_; sandbox.cpp:601 marks a held bow as a use item)"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["Sandbox::inv", "Sandbox::held", "Sandbox::using_"],
+   "bot": "sandbox_bot.cpp _shoot_at: holds the bow and leads the target using Bow::GRAVITY",
+   "checked_by": ["sandbox_checks.cpp bow: the bow: held 1 s it is fully drawn ...", "sandbox_checks.cpp bow: a tap shoots nothing"],
+   "hard_coded": ["MIN_DRAW 0.15 s"]
+  },
+  {
+   "id": "projectiles",
+   "what": "An arrow leaves along the aim with speed lerped between the bow's \"shot\" min and max by power and damage lerped across the arrow's \"hit\" range, falls with gravity 12, hurts the first creature on its path, and is dropped below y -8 or beyond 120 m.",
+   "record_keys": [],
+   "data_files": ["game/sandbox/items.json"],
+   "functions": ["Bow::shoot", "Bow::_fly"],
+   "hooks": {"step": "sandbox.cpp:206 bow.tick", "events": "sfx shoot / projectile_hit; box->stats[\"shot\"] (achievement /shot)", "save": "sandbox.cpp:1091-1095 live.bow (draw, flying, stuck) and 1145-1147 load"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["Sandbox::take", "Sandbox::wear", "Sandbox::stats", "Mobs::pick", "Mobs::hurt", "Game::sfx"],
+   "bot": "shoots at flyers it cannot reach",
+   "checked_by": ["sandbox_checks.cpp bow: ... let go the arrow flies 12 m on its arc and hurts the creature", "sandbox_checks.cpp bow: the auto-player shoots arrows at a dragon on the wing"],
+   "hard_coded": ["GRAVITY 12", "despawn y < -8 or 120 m", "spawn 0.4 m ahead of the eye"]
+  },
+  {
+   "id": "arrow-stick-in-block",
+   "what": "An arrow that reaches a solid block stops with its tip in it and stays drawn there for 20 s, at most 16 stuck arrows kept; the block is not damaged.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["Bow::_fly", "Bow::render"],
+   "hooks": {"draw": "sandbox.cpp:1006 bow.render"},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["Sandbox::vox"],
+   "bot": "none",
+   "checked_by": ["sandbox_checks.cpp bow: an arrow into the ground sticks in it and the block stays"],
+   "hard_coded": ["STICK 20 s", "MAX_STUCK 16", "arrow drawn as a 0.05x0.05x0.7 stick tinted #c8b088"]
+  },
+  {
+   "id": "explosives",
+   "what": "An arrow kind with \"burst\" [radius, damage] hurts every creature within the radius where it lands (creature or block), through the weapons' shared blast, never blocks or the player.",
+   "record_keys": [],
+   "data_files": ["game/sandbox/items.json"],
+   "functions": ["Bow::_burst", "gun_blast (guns.h)"],
+   "hooks": {},
+   "modes": {"fixed_level": "no", "endless_world": "no", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "no", "top_down": "no", "tactical_match": "no", "screen_mode": "no"},
+   "reaches_into": ["gun_blast (guns.cpp)", "Sandbox::mobs"],
+   "bot": "none specific",
+   "checked_by": ["sandbox_checks.cpp bow: a burst arrow (an arrow and gunpowder) landing 2 m off hurts all three creatures"],
+   "hard_coded": []
+  }
+ ],
+ "overlaps": [
+  {"with": "guns.cpp", "what": "a second projectile system (arc flight, hit pick, despawn) beside guns.cpp's projectile kinds; only the blast is shared (gun_blast)."},
+  {"with": "sandbox.cpp", "what": "the bow's use button is the sandbox's single use action, shared with eating, placing and other held items."}
+ ],
+ "coupling": [
+  "Lives inside Sandbox (struct Bow in sandbox.h, member box.bow): block sandbox only, no record key switches it; it is on whenever items.json has a bow and arrows.",
+  "sandbox_bot.cpp reads Bow::GRAVITY and the bow item's \"shot\" speed to lead targets."
+ ],
+ "notes": "Delta is snapped to exactly 1/60 when within 1e-7 of it (parity with the Godot original). Flight state is saved with the sandbox (live.bow), not by Game::save."
+}

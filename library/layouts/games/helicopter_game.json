@@ -1,0 +1,113 @@
+{
+ "key": "helicopter_game",
+ "title": "endless tunnel (one stage, no goal)",
+ "archetype": "side_scroll_corridor",
+ "grid": 2,
+ "speed": 8,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "TUNNEL START",
+   "rect": [
+    0,
+    0,
+    40,
+    16
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "NARROWING",
+   "rect": [
+    0,
+    16,
+    40,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "NARROW END",
+   "rect": [
+    0,
+    28,
+    40,
+    8
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    39,
+    16
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    1,
+    28
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    1,
+    17
+   ]
+  },
+  {
+   "kind": "hazard",
+   "at": [
+    1,
+    29
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    2,
+    30
+   ]
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "notes": [
+  "wall heights drift, gap narrows with distance",
+  "no gates, no checkpoints"
+ ],
+ "mechanics": []
+}

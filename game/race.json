@@ -1,0 +1,15 @@
+{
+	"_about": "Base race_manager_ai (engine/game/race.cpp): a walking sim record's \"race\" object switches a race on; its keys win over \"defaults\" here. track: the checkpoints in order [[x, z], ...] (the first is the start and finish line); without it an oval of oval.points checkpoints, oval.rx by oval.rz m, whose first checkpoint is the record's start. width: how wide each checkpoint is (m). laps. kind: the vehicles.json kind everyone races (the record's first vehicle of that kind is the player's; none: one is made). rivals: how many, or a list of {name, skill, kind, any vehicle number}; skill is the share of the kind's top speed a rival drives at (skills and names below by grid order). grid: [across, back] m between grid places behind the line; slot: the player's place on the grid (-1 the last). countdown: s before GO. look: the driver's look-ahead [s of travel, least m, most m]; brake_look: m ahead it looks for a bend; corner: its speed share in a right-angle bend; lane: how far off the middle rivals keep, as a share of half the width. rubber: a rival over ahead m in front of the player drives at ease x its speed, over behind m behind it at catch x. lost: s off the track (width from the line) or stuck before a rival is put back on the line. wrong: [over deg facing back the WRONG WAY shows after s, clears under deg]. results: s the results stay before the race ends. marker / flag: models at the checkpoints' edges and the start line's.",
+	"defaults": {
+		"width": 12, "laps": 3, "kind": "kart", "rivals": 3,
+		"oval": {"rx": 45, "rz": 28, "points": 12},
+		"grid": [4, 6], "slot": -1, "countdown": 3,
+		"look": [0.6, 6, 22], "brake_look": 22, "corner": 0.6, "lane": 0.35,
+		"rubber": {"ahead": 30, "ease": 0.9, "behind": 25, "catch": 1.06},
+		"lost": 2.5, "wrong": [100, 80, 1], "results": 4,
+		"skills": [0.9, 0.87, 0.84, 0.81, 0.78, 0.75, 0.72],
+		"names": ["BRINDLE", "QUILL", "MARROW", "TANSY", "CORVO", "PIPKIN", "EMBERLY"],
+		"marker": "res://assets/props/traffic_cone/traffic_cone.glb",
+		"flag": "res://assets/props/checkered_flag/checkered_flag.glb"
+	}
+}

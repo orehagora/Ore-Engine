@@ -1,0 +1,1332 @@
+{
+ "key": "ico",
+ "world": "fixed levels",
+ "camera": [
+  "third person follow",
+  "fixed"
+ ],
+ "unit": "area",
+ "atoms": [
+  {
+   "id": "cam-fixed-swivel",
+   "group": "camera",
+   "what": "The camera sits at a set place per area and turns to keep the pair in view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "fixed-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-pan-look",
+   "group": "camera",
+   "what": "The player can pan the view a little around the avatar to look about; it springs back.",
+   "input": "right stick",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-fixed-swivel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-zoom",
+   "group": "camera",
+   "what": "The player zooms the view in and out.",
+   "input": "wheel or buttons",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-zoom",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "no-hud",
+   "group": "ui-hud",
+   "what": "There are no bars, counters or icons; feedback comes only from sound, poses and the scene.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "health-bar-hud"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "walk-analog-speed",
+   "group": "movement",
+   "what": "Partial stick tilt moves slower, full tilt moves at full speed.",
+   "input": "partial stick tilt",
+   "numbers": {},
+   "feedback": "walk blends to run",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "run",
+   "group": "movement",
+   "what": "The avatar's normal ground speed is a run; no separate button is needed.",
+   "input": "stick or keys",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "run animation",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "A button launches the avatar upward from the ground; gravity brings it back.",
+   "input": "jump button",
+   "numbers": {
+    "height": "unknown"
+   },
+   "feedback": "jump animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump-running-long",
+   "group": "movement",
+   "what": "A running jump crosses longer gaps than a standing jump.",
+   "input": "run then jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ledge-grab",
+   "group": "movement",
+   "what": "Reaching for a ledge edge in a jump catches it; the avatar can then pull up.",
+   "input": "jump at ledge",
+   "numbers": {},
+   "feedback": "hang pose",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ledge-grab",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ledge-shimmy",
+   "group": "movement",
+   "what": "Hanging from a ledge the avatar moves sideways along it.",
+   "input": "stick",
+   "numbers": {},
+   "feedback": "hang pose",
+   "needs": [
+    "climb-ledge-pipe"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ledge-grab",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "climb-ladder",
+   "group": "movement",
+   "what": "At a ladder the avatar climbs up and down along it.",
+   "input": "up/down at ladder",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "climb-chain-rope",
+   "group": "movement",
+   "what": "The avatar climbs hanging chains and ropes and can swing on them to reach a ledge.",
+   "input": "up/down, swing",
+   "numbers": {},
+   "feedback": "swing animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "swinging",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hang-no-stamina",
+   "group": "movement",
+   "what": "Hanging by the hands lasts forever; there is no grip meter.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "ledge-grab"
+   ],
+   "excludes": [
+    "stamina"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "grab-hold-button",
+   "group": "interaction",
+   "what": "Holding one button grabs the object or edge in front; letting go releases it.",
+   "input": "hold grab",
+   "numbers": {},
+   "feedback": "grab pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "push-object",
+   "group": "interaction",
+   "what": "Walking against a movable object pushes it along the ground.",
+   "input": "walk into object",
+   "numbers": {},
+   "feedback": "pushing pose, scrape sound",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pushing-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pull-object",
+   "group": "interaction",
+   "what": "While grabbing, walking backward drags the object after the boy.",
+   "input": "hold grab, walk back",
+   "numbers": {},
+   "feedback": "strain pose",
+   "needs": [
+    "grab-hold-button"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pushing-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crate-stack-step",
+   "group": "puzzles",
+   "what": "Pushed boxes are lined up as steps to climb higher.",
+   "input": "push box under a ledge",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "push-object"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pushing-blocks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "explosive-barrel-wall",
+   "group": "puzzles",
+   "what": "A bomb or barrel lit by a flame blows open a weak wall.",
+   "input": "carry fire to it",
+   "numbers": {},
+   "feedback": "explosion",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "explosives",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "torch-light-carry",
+   "group": "interaction",
+   "what": "The avatar's stick can be lit from a fire and carried to light other things.",
+   "input": "touch fire with stick",
+   "numbers": {},
+   "feedback": "burning stick",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "torches-light",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "fall-death-height",
+   "group": "hazards",
+   "what": "Falling from too high kills on landing.",
+   "input": "",
+   "numbers": {
+    "height": "unknown"
+   },
+   "feedback": "death animation",
+   "needs": [
+    "fall-gravity"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "fall-return-save",
+   "group": "save",
+   "what": "A deadly fall or a lost companion sends the player back to the last bench save.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fade to black",
+   "needs": [
+    "save-point"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "companion-hand-hold",
+   "group": "allies",
+   "what": "Holding a button takes the companion's hand; she is pulled along faster and stays at the avatar's side.",
+   "input": "hold hand button",
+   "numbers": {},
+   "feedback": "hands joined",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "companion-hand-drag-pull",
+   "group": "allies",
+   "what": "When held hands and the avatar runs, she stumbles to keep up and can be yanked along.",
+   "input": "run while holding",
+   "numbers": {},
+   "feedback": "stumble animation",
+   "needs": [
+    "companion-hand-hold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "companion-call-follow",
+   "group": "allies",
+   "what": "A call button makes her walk to the avatar; she answers and follows within a short distance.",
+   "input": "call button",
+   "numbers": {
+    "follow_range": "2 to 3 m"
+   },
+   "feedback": "voice answer",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "companions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "companion-wait-here",
+   "group": "allies",
+   "what": "She stays where she was left until called.",
+   "input": "leave her",
+   "numbers": {},
+   "feedback": "idle pose",
+   "needs": [
+    "companion-call-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "companion-lift-ledge",
+   "group": "allies",
+   "what": "The avatar reaches down from a ledge to pull her up, or she is lifted to a higher place.",
+   "input": "press near her at a ledge",
+   "numbers": {},
+   "feedback": "pull-up animation",
+   "needs": [
+    "companion-hand-hold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "companion-short-jump",
+   "group": "allies",
+   "what": "She can only jump short gaps and only when called across; the avatar catches her hand on landing.",
+   "input": "call across gap",
+   "numbers": {
+    "gap": "about 1.5 m"
+   },
+   "feedback": "catch animation",
+   "needs": [
+    "companion-call-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "companion-door-opener",
+   "group": "level-pieces",
+   "what": "Some magic doors open only when she walks up to them; they bar the way until then.",
+   "input": "bring her to it",
+   "numbers": {},
+   "feedback": "door lights and opens",
+   "needs": [
+    "companion-call-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "goal-gates",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "companion-idle-wander",
+   "group": "allies",
+   "what": "Left alone she looks around at things, wanders a little and sits down.",
+   "input": "",
+   "numbers": {},
+   "feedback": "idle poses",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "companion-cower-near-enemy",
+   "group": "allies",
+   "what": "She shrinks back when a shadow comes near.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cower pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "companion-path-limits",
+   "group": "allies",
+   "what": "She cannot climb ladders, chains or high ledges by herself; the route must be made walkable for her.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "companion-call-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "companion-lost-game-over",
+   "group": "match-rules",
+   "what": "If she is fully dragged into a vortex the game is over and play returns to the last save.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stone fade",
+   "needs": [
+    "vortex-sink-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "game-over",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "A button swings a close-range attack that damages what it hits in front.",
+   "input": "attack button",
+   "numbers": {
+    "damage": "unknown",
+    "range": "unknown"
+   },
+   "feedback": "swing animation, hit sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-stick-pickup",
+   "group": "weapons",
+   "what": "The first weapon is a plain stick or plank picked up early.",
+   "input": "pick up",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-upgrade-find",
+   "group": "weapons",
+   "what": "Better weapons such as a mace or a magic sword are picked up on the route.",
+   "input": "pick up",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "weapon-stick-pickup"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "melee-combo-chain",
+   "group": "combat-melee",
+   "what": "Pressing attack again in rhythm chains swings into a combo with a stronger finisher.",
+   "input": "repeated attack",
+   "numbers": {
+    "hits": "unknown"
+   },
+   "feedback": "different swing per step",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "combos",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "magic-sword-dispel",
+   "group": "weapons",
+   "what": "A magic sword wipes shadows out in one hit and opens the final room.",
+   "input": "swing",
+   "numbers": {},
+   "feedback": "light burst",
+   "needs": [
+    "weapon-upgrade-find"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "avatar-cannot-be-hurt",
+   "group": "health",
+   "what": "The avatar has no health; shadows can knock him down but never hurt him.",
+   "input": "",
+   "numbers": {},
+   "feedback": "knocked down",
+   "needs": [],
+   "excludes": [
+    "health-points"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-knockdown-avatar",
+   "group": "enemies",
+   "what": "A shadow's swipe knocks the avatar to the ground for a moment.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "fall animation",
+   "needs": [
+    "avatar-cannot-be-hurt"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shadow-rise-from-pool",
+   "group": "enemies",
+   "what": "Shadows rise from black pools in certain rooms in groups, or when she is left alone too long.",
+   "input": "",
+   "numbers": {
+    "group": "2 to 4"
+   },
+   "feedback": "black pool",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shadow-target-companion",
+   "group": "enemies",
+   "what": "Shadows ignore the avatar and run at her to grab her.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shadow-rise-from-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shadow-carry-to-vortex",
+   "group": "enemies",
+   "what": "A shadow that grabs her lifts her and carries her to a vortex in the floor.",
+   "input": "",
+   "numbers": {},
+   "feedback": "she struggles",
+   "needs": [
+    "shadow-target-companion"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "escort-rescue",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shadow-drop-on-hit",
+   "group": "enemies",
+   "what": "Hitting a carrying shadow makes it drop her.",
+   "input": "swing",
+   "numbers": {},
+   "feedback": "she falls",
+   "needs": [
+    "shadow-carry-to-vortex"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "shadow-fade-on-hits",
+   "group": "enemies",
+   "what": "Shadows have light health and fade away after a few hits.",
+   "input": "",
+   "numbers": {
+    "hits": "1 to 3"
+   },
+   "feedback": "fade out",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-death-effect",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shadow-fly-leap",
+   "group": "enemies",
+   "what": "Later shadows fly or leap across gaps to reach her.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shadow-target-companion"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "shadow-respawn-until-cleared",
+   "group": "enemies",
+   "what": "Shadows keep rising until every pool in the room is cleared.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "shadow-rise-from-pool"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-waves",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "vortex-sink-timer",
+   "group": "hazards",
+   "what": "A vortex slowly swallows her; the avatar must pull her out by the hand before she sinks fully.",
+   "input": "grab her hand",
+   "numbers": {
+    "time": "5 to 10 s"
+   },
+   "feedback": "black arms, sinking",
+   "needs": [
+    "shadow-carry-to-vortex"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "vortex-pull-out",
+   "group": "interaction",
+   "what": "Grabbing her hand from a vortex pulls her free.",
+   "input": "hand button at vortex",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "vortex-sink-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-ranged-magic",
+   "group": "bosses",
+   "what": "The final boss attacks from range with magic and uses dark vortices; it can only be beaten with the magic sword.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "magic-sword-dispel"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "final-room-shadow-horde",
+   "group": "enemies",
+   "what": "The last room holds many shadows around the stone companion, each falling to one or two hits.",
+   "input": "",
+   "numbers": {
+    "count": "39"
+   },
+   "feedback": "",
+   "needs": [
+    "magic-sword-dispel"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "save-point",
+   "group": "save",
+   "what": "The game saves only at fixed save spots in the world.",
+   "input": "use the save spot",
+   "numbers": {},
+   "feedback": "save menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fall-gravity",
+   "group": "movement",
+   "what": "Without ground below, the avatar accelerates downward to a top fall speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fall pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "climb-ledge-pipe",
+   "group": "movement",
+   "what": "At set spots the avatar climbs over railings, along ledges and up pipes.",
+   "input": "context button",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [
+    "context-action"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "context-action",
+   "group": "interaction",
+   "what": "One button does the action for the thing in front: open, pick up, climb, use, drag.",
+   "input": "action button",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "action menu or prompt",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "interact-use",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "bench-both-sit",
+   "group": "save",
+   "what": "Saving needs the companion to sit on the bench beside the avatar.",
+   "input": "sit",
+   "numbers": {},
+   "feedback": "both sit",
+   "needs": [
+    "save-point",
+    "companion-call-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "switch-lever",
+   "group": "level-pieces",
+   "what": "A lever or switch changes the state of something elsewhere (door, bridge, platform).",
+   "input": "use or hit",
+   "numbers": {},
+   "feedback": "lever moves, linked thing reacts",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "switches",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lever-bridge-lower",
+   "group": "level-pieces",
+   "what": "A lever or wheel lowers a bridge or lifts a gate elsewhere.",
+   "input": "pull lever or turn wheel",
+   "numbers": {},
+   "feedback": "bridge swings down",
+   "needs": [
+    "switch-lever"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "wheel-crank",
+   "group": "level-pieces",
+   "what": "A wheel turned by pushing round raises a gate or moves a platform.",
+   "input": "push wheel",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "push-object"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "moving-platform",
+   "group": "level-pieces",
+   "what": "A platform moves on a set path and carries what stands on it.",
+   "input": "",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "moving-platforms",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "breakable-object",
+   "group": "level-pieces",
+   "what": "Some objects break when hit, sometimes giving an item.",
+   "input": "attack it",
+   "numbers": {},
+   "feedback": "breaks into pieces",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "destructible-props",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "water-swim-dive",
+   "group": "movement",
+   "what": "The avatar can swim in water and dive under; she cannot follow through deep water.",
+   "input": "stick in water",
+   "numbers": {},
+   "feedback": "swim animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "swimming",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "area-connected-castle",
+   "group": "world",
+   "what": "The areas form one connected place; later rooms open back onto earlier ones from a new side.",
+   "input": "",
+   "numbers": {
+    "areas": "about 10 to 12"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "interconnected-map",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "area-one-gate-each",
+   "group": "world",
+   "what": "Each area has one way on, locked by a switch, lever, bridge or a companion-only door.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "area-connected-castle"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "goal-gates",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "final-escape-chase",
+   "group": "world",
+   "what": "The last part is a run to the exit with her hand held while the place falls apart behind.",
+   "input": "run",
+   "numbers": {},
+   "feedback": "crumbling bridge",
+   "needs": [
+    "companion-hand-hold"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "no",
+   "existing_id": "chase-sequences",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bridge-jump-gap-ending",
+   "group": "level-pieces",
+   "what": "A bridge splits apart and the pair must leap the growing gap.",
+   "input": "jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "final-escape-chase"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "second-player-companion",
+   "group": "match-rules",
+   "what": "After finishing, a second person can control the companion with her same limits.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 9,
+   "ai_uses": "no",
+   "existing_id": "co-op-bot",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "world",
+   "what": "A non-interactive scene plays between play parts; it can usually be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "full scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ambient-only-music",
+   "group": "audio-feedback",
+   "what": "There is no music while exploring; a few notes play at benches and fights.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "music-per-area"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "call-voice-sounds",
+   "group": "audio-feedback",
+   "what": "Calls and answers are spoken in made-up words.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice",
+   "needs": [
+    "companion-call-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "footstep-sounds",
+   "group": "audio-feedback",
+   "what": "Steps make sounds that match the ground surface.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "footsteps",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "low"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-fixed-swivel",
+  "cam-pan-look",
+  "cam-zoom",
+  "no-hud",
+  "walk",
+  "walk-analog-speed",
+  "run",
+  "jump",
+  "jump-running-long",
+  "ledge-grab",
+  "ledge-shimmy",
+  "climb-ladder",
+  "climb-chain-rope",
+  "hang-no-stamina",
+  "grab-hold-button",
+  "push-object",
+  "pull-object",
+  "crate-stack-step",
+  "fall-death-height",
+  "fall-return-save",
+  "companion-hand-hold",
+  "companion-hand-drag-pull",
+  "companion-call-follow",
+  "companion-wait-here",
+  "companion-lift-ledge",
+  "companion-short-jump",
+  "companion-door-opener",
+  "companion-idle-wander",
+  "companion-cower-near-enemy",
+  "companion-path-limits",
+  "companion-lost-game-over",
+  "melee-attack",
+  "weapon-stick-pickup",
+  "melee-combo-chain",
+  "avatar-cannot-be-hurt",
+  "enemy-knockdown-avatar",
+  "shadow-rise-from-pool",
+  "shadow-target-companion",
+  "shadow-carry-to-vortex",
+  "shadow-drop-on-hit",
+  "shadow-fade-on-hits",
+  "shadow-respawn-until-cleared",
+  "vortex-sink-timer",
+  "vortex-pull-out",
+  "save-point",
+  "fall-gravity",
+  "climb-ledge-pipe",
+  "context-action",
+  "bench-both-sit",
+  "switch-lever",
+  "lever-bridge-lower",
+  "area-connected-castle",
+  "area-one-gate-each",
+  "cutscene-play",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "ambient-only-music",
+  "call-voice-sounds",
+  "footstep-sounds",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "Number of areas and of save benches is from memory (about 10 to 12 areas, about 10 benches).",
+  "The fall height that sends the player back to a save is from memory (about 5 to 6 m).",
+  "How long the companion takes to sink into a vortex is from memory (about 5 to 10 s).",
+  "Follow distance and the short jump width of the companion are from memory.",
+  "The final boss fight details are unverified."
+ ]
+}

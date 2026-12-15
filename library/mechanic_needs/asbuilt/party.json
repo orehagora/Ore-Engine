@@ -1,0 +1,92 @@
+{
+ "file": "engine/game/party.cpp",
+ "lines": 165,
+ "summary": "Creature collection on the turn-based battle loop: species, a party and storage box, timed wild encounters, CATCH with a health-scaled chance, trainer fights with rewards, health kept between fights.",
+ "atoms": [
+  {
+   "id": "creature-species-as-data",
+   "what": "Creatures are made from the record's species (name, vals such as hp and speed, skill def ids, catch rate), with hp defaulting to 20 and max_hp to hp, each given a unique id species#n.",
+   "record_keys": ["party", "party.species.<id>.name", "party.species.<id>.vals", "party.species.<id>.skills", "party.species.<id>.catch"],
+   "data_files": [],
+   "functions": ["Party::make", "species", "unit_of"],
+   "hooks": {"build": "battle.cpp Battle::setup calls Party::setup (after Abl::setup), itself from game.cpp load_record Battle::setup"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["AbWorld units (abilities)"],
+   "bot": "none",
+   "checked_by": ["battle_checks.cpp party_checks: party: one LEAFLING to start; after 3 s a wild ... from the table; CATCH is offered"],
+   "hard_coded": ["default hp 20", "default catch 0.5"]
+  },
+  {
+   "id": "party-and-storage-box",
+   "what": "The party holds up to `size` creatures (starting with `start`), extra catches go to a box of `box`; the party panel moves a creature between party and box (the party keeps at least one, a full party takes none).",
+   "record_keys": ["party.start", "party.size", "party.box"],
+   "data_files": [],
+   "functions": ["Party::setup", "open_box", "room"],
+   "hooks": {"step": "ui verb \"party\" opens the panel"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Ui panels"],
+   "bot": "picks DONE in the box panel",
+   "checked_by": ["battle_checks.cpp party_checks: party: a full party sends the next catch to the box; the party panel moves creatures across"],
+   "hard_coded": ["default size 6, box 30"]
+  },
+  {
+   "id": "random-encounter-timer",
+   "what": "Every encounters.every seconds of play outside a fight and with no panel open, a wild fight starts against a species drawn from the weighted table (else the first species), from the effect world's seeded generator.",
+   "record_keys": ["party.encounters.every", "party.encounters.table[].species", "party.encounters.table[].weight"],
+   "data_files": [],
+   "functions": ["Party::tick", "Party::encounter", "Party::fight"],
+   "hooks": {"step": "battle.cpp Battle::tick calls Party::tick (from game.cpp physics Battle::tick)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Game::battle->phase", "Game::abil->w.rand01", "Game::ui panels"],
+   "bot": "ui verb \"encounter\" scored 3 for /vars/caught or /vars/battles_won aims",
+   "checked_by": ["battle_checks.cpp party_checks: party: ... after 3 s a wild ... from the table"],
+   "hard_coded": ["default every 20 s"]
+  },
+  {
+   "id": "creature-catch",
+   "what": "In a wild fight a CATCH command (costing one catch_item from the pack when set) succeeds with chance catch x (1.5 - hp/max_hp) clamped 0..1; a caught creature keeps its current vals, joins party or box, leaves the fight (a win), sets ui var caught and fires \"caught\".",
+   "record_keys": ["party.catch_item"],
+   "data_files": [],
+   "functions": ["Party::commands", "Party::throw_at", "Party::chance", "wild_one"],
+   "hooks": {"step": "battle.cpp command list (Party::commands) and act (Party::throw_at)", "events": "happened(\"caught\", species)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["AbWorld units (marks dead)", "Pack::count/take", "Ui vars"],
+   "bot": "throws CATCH when catch_score = 20 x chance - 5 beats its other commands (battle.cpp)",
+   "checked_by": ["battle_checks.cpp party_checks: ... the creature weakened, it joins the party with its health", "battle_checks.cpp party_checks: party: the auto-player fights wild encounters and throws CATCH when it pays, earning the caught goal"],
+   "hard_coded": ["formula 1.5 - hp/max_hp", "bot score 20 x chance - 5"]
+  },
+  {
+   "id": "trainer-battle-reward",
+   "what": "A trainer fight (ui verb trainer <id>) uses the trainer's species list, offers no CATCH, and on a win sets trainers_beaten, fires \"trainer_beaten\" and runs the trainer's win ui actions.",
+   "record_keys": ["party.trainers.<id>.name", "party.trainers.<id>.party", "party.trainers.<id>.win"],
+   "data_files": [],
+   "functions": ["Party::trainer", "Party::fight", "Party::ended"],
+   "hooks": {"step": "battle.cpp Battle end calls Party::ended", "events": "happened(\"trainer_beaten\", id)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Ui::act", "Ui vars"],
+   "bot": "ui verb \"trainer\" scored 3 for a /vars/trainers_beaten aim",
+   "checked_by": ["battle_checks.cpp party_checks: party: a trainer's two creatures, no CATCH, beaten for the reward"],
+   "hard_coded": []
+  },
+  {
+   "id": "health-persists-between-battles",
+   "what": "After a fight each party creature keeps its battle hp; a lost fight heals the whole party; ui verb heal_party heals all; `active` creatures with hp above 0 fight at once.",
+   "record_keys": ["party.active"],
+   "data_files": [],
+   "functions": ["Party::ended", "Party::fight"],
+   "hooks": {"step": "battle.cpp end of battle"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["AbWorld units"],
+   "bot": "none",
+   "checked_by": ["battle_checks.cpp party_checks: ... a lost fight heals the party"],
+   "hard_coded": ["default active 1"]
+  }
+ ],
+ "overlaps": [
+  {"with": "battle.cpp", "what": "Party clears and refills the shared AbWorld units for every fight (w.units.clear()), so any other user of the effect world's units (abilities, cards, tactics) loses its units when an encounter starts."},
+  {"with": "game.cpp save/load", "what": "PartyState (party, box, made, enc_t) is not in Game::save nor a Progress part: a live rebuild or continue loses caught creatures."},
+  {"with": "pack.cpp", "what": "catch_item reads/takes the pack directly; without a pack a set catch_item makes CATCH free."}
+ ],
+ "coupling": ["Needs \"abilities\" (g.abil) and \"battle\": set up only from Battle::setup, not load_record", "Battle::setup's start default is !g.party (party special-cases the battle's auto-start)", "battle.cpp special-cases the \"catch\" command kind for party", "Achievement aim strings /vars/caught, /vars/battles_won, /vars/trainers_beaten in verb scores"],
+ "notes": "Unsaved state: a worker rebuild resets the party to start and the encounter timer. Catch rolls use AbWorld::rand01, so the order of encounter draws and catch draws shares one seeded stream with the effect interpreter (parity depends on it)."
+}

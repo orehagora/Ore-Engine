@@ -1,0 +1,109 @@
+{
+  "file": "engine/game/tactics.cpp",
+  "lines": 219,
+  "summary": "Grid tactics layer over the turn battle: units on a cell grid with action points, BFS move ranges, Manhattan ability range with wall line-of-sight, adjacent cover that cuts damage, a grid-cursor MOVE panel and a planner for the AI side and the auto-player.",
+  "atoms": [
+    {
+      "id": "grid-tactics-board",
+      "what": "Builds a w x h cell board ('.' floor, '#' wall, '+' cover) from the record and places each battle unit on a cell (given, else the player's side down the left column and the rest down the right).",
+      "record_keys": ["tactics", "tactics.size", "tactics.walls", "tactics.cover", "tactics.at", "tactics.at.<unit id>", "battle.side"],
+      "data_files": [],
+      "functions": ["Tactics::setup"],
+      "hooks": {"build": "battle.cpp:292 Battle::setup -> Tactics::setup (load_record Battle 602; needs Abl, i.e. g.abil)", "draw": "battle.cpp:68 Tactics::where on the battle screen ' @x,y'"},
+      "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+      "reaches_into": ["Game::tactics", "Abl world units (g.abil->w.units)"],
+      "bot": "none",
+      "checked_by": ["battle_checks.cpp tactics_checks: MOVE reaches 3 cells round walls and units; a wall blocks sight; cover ... (setup with given 'at')"],
+      "hard_coded": ["size default [8, 6], clamped 2-16 by 2-12", "default placement columns 0 and w-1"]
+    },
+    {
+      "id": "action-points-per-turn",
+      "what": "Each unit gets a number of actions per turn from its 'ap' value, else the record's tactics.ap; MOVE and each ability spend one.",
+      "record_keys": ["tactics.ap", "abilities units vals.ap"],
+      "data_files": [],
+      "functions": ["Tactics::acts"],
+      "hooks": {"step": "battle.cpp:17 acts_of -> Tactics::acts"},
+      "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+      "reaches_into": ["Battle::acts (battle.cpp)", "Abl unit vals"],
+      "bot": "none",
+      "checked_by": ["battle_checks.cpp tactics_checks: ... Tactics::acts(g, mage) == 2; a picked cell moves the mage 2 cells for 1 of 2 AP"],
+      "hard_coded": ["ap default 2"]
+    },
+    {
+      "id": "grid-move-range",
+      "what": "MOVE walks a unit to any floor cell within its 'move' steps by 4-way breadth-first search around walls, cover and standing units, counting the player's side's cells in the Ui var cells_moved.",
+      "record_keys": ["tactics.move", "abilities units vals.move"],
+      "data_files": [],
+      "functions": ["Tactics::reach", "Tactics::move", "Tactics::commands"],
+      "hooks": {"step": "battle.cpp:107 Battle::act MOVE -> Tactics::move; battle.cpp:84 commands -> Tactics::commands (MOVE first)", "events": "Ui var cells_moved (achievements '/vars/cells_moved')"},
+      "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+      "reaches_into": ["Ui::set cells_moved", "Battle::say", "g.battle->side"],
+      "bot": "Planner picks a move cell (see grid-tactics-planner).",
+      "checked_by": ["battle_checks.cpp tactics_checks: MOVE reaches 3 cells round walls and units", "battle_checks.cpp tactics_checks: a picked cell moves the mage 2 cells for 1 of 2 AP"],
+      "hard_coded": ["move default 3", "4-way only"]
+    },
+    {
+      "id": "grid-cursor-move-panel",
+      "what": "The MOVE command opens a Ui panel that is the grid itself (one item per cell, walls/cover/unit initials as marks, reachable cells lit); picking the unit's own cell goes back.",
+      "record_keys": [],
+      "data_files": [],
+      "functions": ["Tactics::open_grid"],
+      "hooks": {"keys": "battle.cpp:222 command pick 'move' -> Tactics::open_grid (Ui panel cursor keys or mouse)", "bot": "panel bot -> Battle::plan -> plan_cell"},
+      "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+      "reaches_into": ["Ui::open/close", "Battle::act, Battle::close, Battle::name"],
+      "bot": "Picks the planner's cell, or its own cell to go back.",
+      "checked_by": ["battle_checks.cpp tactics_checks: MOVE opens the grid (walls '#', the mage 'M', unreachable grey)"],
+      "hard_coded": ["unit marks = first letter, upper for own side, lower for foes"]
+    },
+    {
+      "id": "grid-range-line-of-sight",
+      "what": "An ability reaches only targets within its Manhattan range (the def's 'range', else the unit's, else tactics.range) with no wall cell on the sampled line between the two cells; skills with nobody in range are greyed.",
+      "record_keys": ["tactics.range", "abilities.defs.<id>.range", "abilities.defs.<id>.aim", "abilities units vals.range"],
+      "data_files": [],
+      "functions": ["Tactics::sight", "Tactics::can_hit", "Tactics::filter", "range_of", "Tactics::commands"],
+      "hooks": {"step": "battle.cpp:99 Battle::targets -> Tactics::filter; battle.cpp:84 Tactics::commands"},
+      "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+      "reaches_into": ["Abl defs and unit vals", "Battle::targets, Battle::needs_target"],
+      "bot": "Planner only scores targets that pass.",
+      "checked_by": ["battle_checks.cpp tactics_checks: a wall blocks sight; a skill with nobody in range is grey"],
+      "hard_coded": ["range default 1", "line sampled at 2*max(dx,dy) points"]
+    },
+    {
+      "id": "grid-cover-damage-cut",
+      "what": "A target with a cover cell beside it that lies nearer the attacker takes cover_cut less damage, applied as a temporary 'taken' multiplier on its status base while the ability resolves.",
+      "record_keys": ["tactics.cover_cut", "tactics.cover"],
+      "data_files": [],
+      "functions": ["Tactics::covered", "Tactics::cover"],
+      "hooks": {"step": "battle.cpp:109/114 around the ability -> Tactics::cover(on/off)"},
+      "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+      "reaches_into": ["Abl unit fx.base['taken'] (status store, writes and erases)"],
+      "bot": "Planner simulates with cover on; prefers cells covered from foes (+5).",
+      "checked_by": ["battle_checks.cpp tactics_checks: cover nearer the attacker halves SPARK (10 -> 5), none in the open"],
+      "hard_coded": ["cover_cut default 0.5", "only 4-neighbour cover cells count"]
+    },
+    {
+      "id": "grid-tactics-planner",
+      "what": "The AI side's and auto-player's turn: the best-scoring targeted ability now (Abl::score simulated with cover), else the reachable cell (or staying) that allows an attack next, is covered from foes and is nearest a foe, else an untargeted ability, else END TURN.",
+      "record_keys": ["battle.commands"],
+      "data_files": [],
+      "functions": ["Tactics::plan"],
+      "hooks": {"bot": "battle.cpp:119 Battle::plan -> Tactics::plan (enemy turns and g.ai)", "plan": "why string becomes the Plan line ('move to x,y', 'use ...')"},
+      "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+      "reaches_into": ["Abl::score", "Battle::commands, targets", "TacState::at (temporarily moved while scoring)", "TacState::plan_cell"],
+      "bot": "This is the bot behaviour.",
+      "checked_by": ["battle_checks.cpp tactics_checks: the AI moves toward the party", "battle_checks.cpp tactics_checks: the auto-player plans moves and attacks on the grid, earns the cells_moved goal and wins"],
+      "hard_coded": ["attack-next score 100", "cover bonus +5", "distance penalty 1 per cell", "commands pile default 'skills'"]
+    }
+  ],
+  "overlaps": [
+    {"with": "engine/game/cover.cpp", "what": "Cover twice: grid cover cutting damage by a 'taken' multiplier here vs cover.cpp's 3D cover for shooters (and Tac::unseen/Cover::hidden in bots)."},
+    {"with": "engine/game/top_down.cpp", "what": "Grid movement twice: this battle grid's cell moves vs top_down's grid-step on the 3D level; unrelated grids with their own walls."},
+    {"with": "engine/game/tactical.cpp", "what": "Name clash only: Game::tactics (TacState, grid battle) vs Game::tac (Tac, the tactical shooter); no shared behaviour."}
+  ],
+  "coupling": [
+    "Requires the abilities interpreter (g.abil) and the battle loop (g.battle, battle.cpp calls in seven places guarded by g.tactics).",
+    "Writes the status store's fx.base['taken'] directly (assumes effects.h semantics).",
+    "Reads rec 'battle'.side and battle spec 'commands'."
+  ],
+  "notes": "The grid is only the Ui panel's picture, not units in the 3D world. Positions (TacState::at) are not saved by Game::save; a worker rebuild re-runs setup from the record. The planner temporarily rewrites t.at[u] while scoring cells and restores it; cover() adds then removes the cut and erases 'taken' when it returns to ~0, so a unit with its own 'taken' base keeps it."
+}

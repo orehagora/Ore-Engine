@@ -1,0 +1,230 @@
+{
+ "key": "no_man_s_sky",
+ "title": "first planet of 12 (3 systems of 4 planets)",
+ "archetype": "open_planet",
+ "grid": 2,
+ "speed": 5,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "CRASH SITE",
+   "rect": [
+    0,
+    0,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RESOURCE FIELD",
+   "rect": [
+    24,
+    0,
+    30,
+    24
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "building",
+   "label": "OUTPOST",
+   "rect": [
+    54,
+    0,
+    16,
+    24
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "room",
+   "label": "CAVE",
+   "rect": [
+    50,
+    24,
+    20,
+    16
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "area",
+   "label": "RUINS",
+   "rect": [
+    26,
+    24,
+    24,
+    20
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "area",
+   "label": "LAUNCH PAD",
+   "rect": [
+    10,
+    24,
+    16,
+    16
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    24,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    54,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    69,
+    24
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    50,
+    25
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    26,
+    25
+   ],
+   "key": "A"
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    2,
+    2
+   ],
+   "count": 3
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    25,
+    1
+   ],
+   "count": 3
+  },
+  {
+   "kind": "key",
+   "at": [
+    26,
+    2
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "shop",
+   "at": [
+    55,
+    1
+   ]
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    51,
+    25
+   ],
+   "count": 2
+  },
+  {
+   "kind": "npc",
+   "at": [
+    27,
+    25
+   ]
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    28,
+    26
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    11,
+    25
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r3",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 2
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6"
+ ],
+ "notes": [
+  "repair broken ship (3 element types), fuel, launch",
+  "20 minutes to leave first planet"
+ ],
+ "mechanics": []
+}

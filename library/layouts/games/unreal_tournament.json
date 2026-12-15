@@ -1,0 +1,193 @@
+{
+ "key": "unreal_tournament",
+ "title": "First map: compact arena of three levels joined by ramps, lifts and jump pads, 10-16 pickups, 8-16 spawns (many maps and four ladders)",
+ "archetype": "symmetric_arena",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r0",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "LOW BASE",
+   "rect": [
+    0,
+    0,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "RAMP HALL",
+   "rect": [
+    14,
+    0,
+    10,
+    12
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "MID LEVEL",
+   "rect": [
+    24,
+    0,
+    14,
+    12
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "LIFT ROOM",
+   "rect": [
+    38,
+    0,
+    8,
+    12
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "HIGH LEVEL",
+   "rect": [
+    32,
+    12,
+    14,
+    12
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r0",
+   "to": "r1",
+   "kind": "ramp",
+   "at": [
+    14,
+    6
+   ]
+  },
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "ramp",
+   "at": [
+    24,
+    6
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "lift",
+   "at": [
+    38,
+    6
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "lift",
+   "at": [
+    39,
+    12
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    7,
+    6
+   ],
+   "label": "START"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    7,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    19,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 3
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    31,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    30,
+    5
+   ],
+   "label": "CHECKPOINT"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    42,
+    6
+   ],
+   "label": "PICKUPS",
+   "count": 2
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    39,
+    18
+   ],
+   "label": "PICKUPS",
+   "count": 4
+  },
+  {
+   "kind": "goal",
+   "at": [
+    40,
+    19
+   ],
+   "label": "GOAL"
+  }
+ ],
+ "zones": [],
+ "route": [
+  "r0",
+  "r1",
+  "r2",
+  "r3",
+  "r4"
+ ]
+}

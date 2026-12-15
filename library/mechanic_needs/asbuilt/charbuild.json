@@ -1,0 +1,151 @@
+{
+ "file": "engine/game/charbuild.cpp",
+ "lines": 500,
+ "summary": "Base rpg_character_build: experience from game counts, a level curve, points spent on attributes and skills (ranks, prerequisites, level gates), classes, pack gear, abilities on keys with cooldowns paid from regenerating meters, all stats fed into the status store's base table; a character screen, HUD boxes and an auto-player that spends and uses.",
+ "atoms": [
+  {
+   "id": "xp-levels",
+   "what": "Every 0.25 s each \"xp\" source (a pointer into the world's stats or a Ui value) that rose gives its points per +1; the level curve is base + per*L or a table; points to spend = start + per_level x highest level reached - spent; Ui verb \"xp <n>\" adds experience.",
+   "record_keys": ["character", "character.kit", "character.curve.base", "character.curve.per", "character.curve.table", "character.xp", "character.points.start", "character.points.per_level"],
+   "data_files": ["game/character.json"],
+   "functions": ["CharBuild::load", "CharBuild::tick", "CharBuild::points", "count_of"],
+   "hooks": {"build": "game.cpp:535 CharBuild::load (after Ui::load, Pack::load)", "step": "game.cpp:972 cb->tick (state play, not paused, before the sandbox return)", "save": "game.cpp Game::save/load cb (lines ~1614/1688); Progress part \"character\" (continue points, kept on death); sandbox_world.cpp:292/358", "events": "Ui sources level, xp, points; achievement /level"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Survival (box->life, arena->life or its own)", "Survival::xp_base/xp_per/xp_table", "Sandbox::stats", "Arena::stats", "Ui::value"],
+   "bot": "none directly (earns xp by playing)",
+   "checked_by": ["charbuild_checks.cpp: character build: two kills give 10 xp, level ...", "charbuild_checks.cpp: character build: in the block sandbox its xp ... gives points", "charbuild_checks.cpp: character build: a record without \"character\" has none"],
+   "hard_coded": ["xp look every 0.25 s", "default curve base 10 per 5"]
+  },
+  {
+   "id": "stats",
+   "what": "Attributes start at a value plus class points plus bought points; each point feeds named stats (damage, taken, speed and any other into Effects::base, health into max hp, <meter>_max into a meter's top), as do per-level feeds.",
+   "record_keys": ["character.attributes", "character.attributes.<id>.start", "character.attributes.<id>.feeds", "character.attributes.<id>.called", "character.per_level"],
+   "data_files": ["game/character.json"],
+   "functions": ["CharBuild::raise", "CharBuild::refresh"],
+   "hooks": {"keys": "Ui verb \"raise <attr>\"; Ui source attr:<id>"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Effects::base (clears it whole on every refresh)", "Survival::max_hp/hp"],
+   "bot": "spends points by its order list, else the first attribute",
+   "checked_by": ["charbuild_checks.cpp: character build: ... the fighter's MIGHT 2 + HARD HITS make damage x1.35", "charbuild_checks.cpp: character build: a strength buff stacks with the build in one table"],
+   "hard_coded": ["raise costs 1 point"]
+  },
+  {
+   "id": "skill-tree",
+   "what": "Skills cost points, have ranks, need other skills learnt and a level; a learnt skill feeds stats and may give an ability.",
+   "record_keys": ["character.skills", "character.skills.<id>.cost", "character.skills.<id>.ranks", "character.skills.<id>.needs", "character.skills.<id>.level", "character.skills.<id>.feeds", "character.skills.<id>.gives", "character.skills.<id>.called"],
+   "data_files": ["game/character.json"],
+   "functions": ["CharBuild::can_learn", "CharBuild::learn"],
+   "hooks": {"keys": "Ui verb \"learn <skill>\"", "events": "Game::happened(\"skill\", id); achievement /ev/skill/<id>"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::happened", "Game::sfx"],
+   "bot": "learns by the class's or spec's \"bot\" order (default: every skill then every attribute); a goal /ev/skill/<id> scores the learn button",
+   "checked_by": ["charbuild_checks.cpp: character build: skills need others first ...", "charbuild_checks.cpp: character build: the auto-player takes FIGHTER ... learns HARD HITS then BURST"],
+   "hard_coded": []
+  },
+  {
+   "id": "character-class-choice",
+   "what": "A class gives attribute points, skills (as if taken) and abilities; with classes and none named in the record a CHOOSE A CLASS panel opens at the start.",
+   "record_keys": ["character.classes", "character.classes.<id>.attributes", "character.classes.<id>.skills", "character.classes.<id>.abilities", "character.classes.<id>.bot", "character.classes.<id>.called", "character.classes.<id>.text", "character.class", "character.bot_class"],
+   "data_files": ["game/character.json"],
+   "functions": ["CharBuild::take_class", "open_classes"],
+   "hooks": {"keys": "Ui verb \"class <id>\"", "events": "Game::happened(\"class\", id)"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Ui::open"],
+   "bot": "picks bot_class or the first class",
+   "checked_by": ["charbuild_checks.cpp: character build: no class in the record asks for one (Enter takes FIGHTER)"],
+   "hard_coded": ["panel title CHOOSE A CLASS"]
+  },
+  {
+   "id": "equipment",
+   "what": "A pack item with \"gear\" {slot, feeds} is worn in its slot (one item a slot) and feeds stats; gear no longer carried comes off at the next refresh.",
+   "record_keys": ["pack.items.<item>.gear", "pack.items.<item>.gear.slot", "pack.items.<item>.gear.feeds"],
+   "data_files": [],
+   "functions": ["CharBuild::equip", "gear_of", "CharBuild::refresh"],
+   "hooks": {"keys": "Ui verb \"equip <item>\""},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::pack (items, count, called)"],
+   "bot": "wears any carried gear whose slot is empty",
+   "checked_by": ["charbuild_checks.cpp: character build: a worn blade (gear in the pack) adds its damage"],
+   "hard_coded": ["default slot \"hand\""]
+  },
+  {
+   "id": "special-abilities",
+   "what": "Known abilities (free, given by skills or by the class) are used by their own key or a Ui action when not cooling down and payable from meters: heal, apply a status effect, strike every non-tame creature in a radius (damage x damage stat, optional effect) and/or run a Ui action; then the cooldown starts.",
+   "record_keys": ["character.abilities", "character.abilities.<id>.key", "character.abilities.<id>.cooldown", "character.abilities.<id>.cost", "character.abilities.<id>.heal", "character.abilities.<id>.effect", "character.abilities.<id>.strike", "character.abilities.<id>.strike.damage", "character.abilities.<id>.strike.radius", "character.abilities.<id>.strike.effect", "character.abilities.<id>.do", "character.abilities.<id>.free", "character.abilities.<id>.called"],
+   "data_files": ["game/character.json"],
+   "functions": ["CharBuild::abilities", "CharBuild::can_use", "CharBuild::use"],
+   "hooks": {"keys": "raw SDL scancodes from each ability's \"key\" read in CharBuild::tick (not through Game::press); game.cpp:462 settle_keys reserves them first", "events": "Game::happened(\"ability\", id), sfx magic_cast, Ui::pop; achievement /ev/ability/<id>"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Mobs (box or arena) live/hurt/tame", "Effects::apply", "Survival::hp", "Ui::act", "Game::player.position", "Game::keys"],
+   "bot": "uses an ability when its \"bot\" rule holds (hurt below 60%, a hostile within its radius, ready) or the achievement aim names it",
+   "checked_by": ["charbuild_checks.cpp: character build: BURST hits the boar 2 m off ..., costs 3 mana ..., cools down 5 s", "charbuild_checks.cpp: character build: ... V uses MEND", "charbuild_checks.cpp: character build: the auto-player ... uses it for \"Big Burst\""],
+   "hard_coded": ["bot heals below 0.6 max hp", "default strike radius 3, damage 4; bot foe radius 6", "pop text colour"]
+  },
+  {
+   "id": "resource-meters-regen",
+   "what": "Named meters (mana, energy, rage) with a max, a start and a regen per second pay ability costs; <id>_max feeds raise their top.",
+   "record_keys": ["character.meters", "character.meters.<id>.max", "character.meters.<id>.start", "character.meters.<id>.regen", "character.meters.<id>.colour", "character.meters.<id>.called"],
+   "data_files": ["game/character.json"],
+   "functions": ["CharBuild::tick", "CharBuild::refresh"],
+   "hooks": {"draw": "hud.cpp:307 CharBuild::draw (bars)", "events": "Ui source <meter id>"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "yes", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": ["charbuild_checks.cpp: character build: mana fills at 0.5 a second"],
+   "hard_coded": ["default max 10, colour #4080ff"]
+  },
+  {
+   "id": "character-screen",
+   "what": "The character key (default C) or Ui verb \"character\" opens a LEVEL/XP/POINTS panel with HP, damage and speed multipliers, rows to raise attributes, learn skills and wear gear, and OK; it stops the sandbox body while open.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["CharBuild::open", "rows", "CharBuild::shown"],
+   "hooks": {"keys": "key table \"character\" (game.cpp:285, default C, live with cb)", "draw": "Ui panel", "plan": "panel bot closes it"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game::ui", "Sandbox::open (sandbox.cpp:197 reads shown)"],
+   "bot": "closes the screen once points are spent",
+   "checked_by": ["charbuild_checks.cpp: character build: ... K opens and shuts the character screen"],
+   "hard_coded": ["panel title prefix \"LEVEL \" is how shown() recognises it"]
+  },
+  {
+   "id": "ability-cooldown-hud",
+   "what": "Bottom right: a box per known ability with its key, darkened by cooldown left and grey when unusable, the meters' bars, and (outside the sandbox) the level and its progress bar.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["CharBuild::draw"],
+   "hooks": {"draw": "hud.cpp:307 CharBuild::draw"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Ui::fill/bar/text"],
+   "bot": "none",
+   "checked_by": ["charbuild_checks.cpp: charbuild_pic (picture only, no assertion)"],
+   "hard_coded": ["14 px boxes, 56 px bars, colours"]
+  },
+  {
+   "id": "build-plan-line",
+   "what": "Appends the level, points, the last thing the build did and the abilities ready now to every auto-player plan line.",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["CharBuild::note"],
+   "hooks": {"plan": "game.cpp:1721-1786 every return of Game::plan wraps CharBuild::note"},
+   "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": [],
+   "bot": "reports",
+   "checked_by": ["charbuild_checks.cpp: character build: the auto-player ... its plan: ..."],
+   "hard_coded": []
+  }
+ ],
+ "overlaps": [
+  {"with": "abilities.cpp", "what": "two ability systems with costs: CharBuild abilities (meters, cooldowns, real time) and Abl defs (named-value costs, turn based); both send the same event name \"ability\" with an id, so /ev/ability/<id> achievements cannot tell them apart."},
+  {"with": "effects.cpp", "what": "refresh() clears Effects::base whole and rewrites it, while Fx::resist writes taken_<type> into the same map at setup: a refresh wipes the damage-type resistances."},
+  {"with": "survival.cpp (sandbox)", "what": "the sandbox already has its own xp/level (Survival add_xp, level); the build overrides the curve fields and the sandbox HUD shows the level instead of this file's level bar."},
+  {"with": "stance.cpp", "what": "meters are described as shareable with the stamina base, but stamina is its own bar there."},
+  {"with": "adventure.cpp / game.cpp key table", "what": "ability keys are raw scancodes from data (kit uses V, B, Z) that settle_keys reserves ahead of every table action, so they can push other actions (e.g. examine R if a kit used R) to other keys."}
+ ],
+ "coupling": [
+  "life() picks g.box->life, else g.arena->life, else its own Survival: assumes one of the sandbox or the arena owns health.",
+  "mobs_of() reaches into Sandbox or Arena mobs for strikes and the bot's foe test.",
+  "Equipment needs the pack base (g.pack).",
+  "The auto-player reads Ach::aim for /ev/ability/<id>."
+ ],
+ "notes": "Saved in three places: Game::save/load (cb), the Progress part \"character\" (a death keeps it), and the sandbox world save. restore() refreshes only after the first tick (started), because base_hp is taken from the world's health at the first tick: order matters, the world's own max hp must be set before CharBuild's first tick. xp sources count only rises after the start (last[] baselined at first tick)."
+}

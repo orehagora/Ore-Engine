@@ -1,0 +1,16 @@
+{
+	"_about": "Roads, traffic and law (engine/game/roads.cpp, base road_network_traffic). A walking sim record turns it on with \"roads\": {} (endless world or fixed level); any key below in the record's object wins. The road graph: \"grid\" {at [x, z] (default the start), cells [nx, nz] blocks, block m} or \"nodes\" [[x, z]...] with \"edges\" [[a, b]...] (node indexes). lanes: lanes each way; lane: lane width m; walk: pavement width m; left: true drives on the left. colours: road, line, walk (#rrggbb). traffic: count cars, kinds (game/vehicles.json kinds; an entry may be {kind, model, any number}), speed m/s, turn_speed m/s, gap m (centre to centre to the car ahead), stop m (before a junction it must wait at), hold s (a junction is held at most this long), near m (closer to the player: the full mover; further: moved along its lane without the mover), draw m (further: not drawn), seed. people: count, models (actor .glb), speed m/s, near m (animated), draw m, knock s (lying down). wanted (only when the record's roads has \"wanted\"): max stars, crimes {what: stars added}, seen_only (crimes that count only with a police car in sight), sight m (police closer than this see you), spawn_lo / spawn_hi m (police cars come onto the roads this far beyond sight), cool s (out of sight this long loses a star), per_star police cars, police {a ride entry for their car}, direct m (closer: they drive straight at you), bust_r m and bust_t s (that close, you slower than 3 m/s, that long: busted), respawn: back at the start when busted. Achievements: added to the game's list when it has roads (wanted ones only with wanted).",
+	"grid": {"cells": [3, 3], "block": 48},
+	"lanes": 1, "lane": 3.5, "walk": 2.5, "left": false,
+	"colours": {"road": "#6e6e76", "line": "#d8c048", "walk": "#8c8a84", "edge": "#e8e8e0"},
+	"traffic": {"count": 12, "kinds": ["car", {"kind": "car", "model": "res://assets/props/car_taxi/car_taxi.glb"}, {"kind": "car", "model": "res://assets/props/car_sports/car_sports.glb"}],
+		"speed": 10, "turn_speed": 5, "gap": 7.5, "stop": 8, "hold": 5, "near": 70, "draw": 180, "seed": 7},
+	"people": {"count": 8, "models": ["res://assets/actors/h_civilian/h_civilian.glb", "res://assets/actors/h_farmer/h_farmer.glb", "res://assets/actors/t25_florist/t25_florist.glb", "res://assets/actors/t27_courier/t27_courier.glb"],
+		"speed": 1.4, "near": 45, "draw": 70, "knock": 4},
+	"wanted": {"max": 5, "crimes": {"steal": 1, "hit_person": 1, "hit_car": 0.5}, "seen_only": ["hit_car"], "sight": 60, "cool": 10, "spawn_lo": 5, "spawn_hi": 35, "per_star": 1,
+		"police": {"kind": "car", "model": "res://assets/props/car_police/car_police.glb", "top": 21}, "speed": 18, "direct": 40, "bust_r": 6, "bust_t": 2, "respawn": true},
+	"achievements": [
+		{"id": "joyride", "name": "Joyride", "text": "Take a car off the street.", "at": "/ev/stole", "n": 1, "plan": "step into the road in front of a car so it stops, then take it"},
+		{"id": "clean_getaway", "name": "Clean Getaway", "text": "Lose the police.", "at": "/ev/evaded", "n": 1, "plan": "get a wanted star, then drive out of the police's sight until it fades", "wanted": true}
+	]
+}

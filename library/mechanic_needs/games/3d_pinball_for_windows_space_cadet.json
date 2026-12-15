@@ -1,0 +1,875 @@
+{
+ "key": "3d_pinball_for_windows_space_cadet",
+ "world": "other: one pinball table",
+ "camera": [
+  "fixed"
+ ],
+ "unit": "mission tier",
+ "atoms": [
+  {
+   "id": "camera-fixed-whole-board",
+   "group": "camera",
+   "what": "A fixed camera shows the whole play area at once; it never moves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "static view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "fixed-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ball-rolling-physics",
+   "group": "world",
+   "what": "A ball rolls on a sloped surface with real momentum, bouncing off edges by each edge's elasticity and smoothness.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rolling ball",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "ball-physics",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "table-slope-gravity",
+   "group": "world",
+   "what": "A constant pull draws the ball down the table toward the drain.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ball drifts down",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "physics-substep-continuous",
+   "group": "world",
+   "what": "Physics runs in small time slices with ray-based collision so a fast ball never passes through a wall.",
+   "input": "",
+   "numbers": {},
+   "feedback": "none",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "flipper-hold-raise",
+   "group": "interaction",
+   "what": "Holding a key raises its flipper; releasing drops it; the ball is flung by the flipper's swing speed.",
+   "input": "left/right flipper keys",
+   "numbers": {},
+   "feedback": "flipper swings, clack",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pinball-flippers-bumpers",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "plunger-pull-release",
+   "group": "interaction",
+   "what": "Holding pulls a spring back; releasing launches the ball with power from the pull plus a small random boost.",
+   "input": "hold and release launch key",
+   "numbers": {
+    "random boost": "0-10%"
+   },
+   "feedback": "plunger pulls back",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "slingshot-pull-release",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ball-feed-after-drain",
+   "group": "match-rules",
+   "what": "After a ball is lost, the next ball is placed at the launcher after a short delay.",
+   "input": "",
+   "numbers": {
+    "delay": "1 s"
+   },
+   "feedback": "ball appears",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "nudge-table",
+   "group": "interaction",
+   "what": "Nudge keys shove the table left, right or up, giving the ball a small velocity kick.",
+   "input": "nudge keys",
+   "numbers": {
+    "push time": "0.4 s"
+   },
+   "feedback": "screen jolts a pixel",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tilt-counter-lock",
+   "group": "match-rules",
+   "what": "Nudging fills a tilt meter that drains slowly; past a warning level text appears; past the limit flippers and lights die for the rest of the ball.",
+   "input": "",
+   "numbers": {
+    "lock": "30 s"
+   },
+   "feedback": "warning text, all lights off",
+   "needs": [
+    "nudge-table"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ball-drain-loss",
+   "group": "match-rules",
+   "what": "A ball falling through the bottom gap is lost and ends the current ball.",
+   "input": "",
+   "numbers": {},
+   "feedback": "drain sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ball-save-shoot-again",
+   "group": "match-rules",
+   "what": "While a light is lit, a drained ball is returned to the launcher instead of lost.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shoot-again lamp",
+   "needs": [
+    "ball-drain-loss"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "balls-per-game-lives",
+   "group": "match-rules",
+   "what": "Each player has a fixed number of balls; losing the last one ends their game.",
+   "input": "",
+   "numbers": {
+    "balls": "3"
+   },
+   "feedback": "ball number shown",
+   "needs": [
+    "ball-drain-loss"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "extra-ball-award",
+   "group": "pickups",
+   "what": "Certain lit shots award one extra ball.",
+   "input": "",
+   "numbers": {},
+   "feedback": "extra ball lamp, voice",
+   "needs": [
+    "balls-per-game-lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bumper-pop",
+   "group": "level-pieces",
+   "what": "A round bumper fires the ball away when touched, lights up and scores; repeated hits escalate the score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash, pop sound",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pinball-flippers-bumpers",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "slingshot-rebounder",
+   "group": "level-pieces",
+   "what": "Triangular rebounders beside the flippers kick the ball sideways and score.",
+   "input": "",
+   "numbers": {},
+   "feedback": "kick, flash",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kickback-outlane",
+   "group": "level-pieces",
+   "what": "A lit kickback in an outer lane fires a draining ball back up once.",
+   "input": "",
+   "numbers": {
+    "delay": "0.7 s"
+   },
+   "feedback": "thump",
+   "needs": [
+    "ball-drain-loss"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drain-blocker-post",
+   "group": "level-pieces",
+   "what": "A post rises to close a drain channel while lit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "post rises",
+   "needs": [
+    "ball-drain-loss"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "one-way-gate",
+   "group": "level-pieces",
+   "what": "A gate lets the ball pass in one direction only.",
+   "input": "",
+   "numbers": {},
+   "feedback": "gate flap",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ramp-rail-route",
+   "group": "level-pieces",
+   "what": "A ramp lifts the ball onto a rail that returns it to another part of the table; scores on completion.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ball runs the rail",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "kickout-hole",
+   "group": "level-pieces",
+   "what": "A hole catches the ball, holds it, scores and fires it out.",
+   "input": "",
+   "numbers": {
+    "hold": "1.5 s"
+   },
+   "feedback": "ball held, then fired",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sink-hole-lock",
+   "group": "level-pieces",
+   "what": "A hole holds the ball for a timed release or locks it toward multiball.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lock lamp",
+   "needs": [
+    "kickout-hole"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spinner-flag",
+   "group": "level-pieces",
+   "what": "A flag spins when the ball passes, scoring per spin.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spinning flag",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "drop-target-bank",
+   "group": "level-pieces",
+   "what": "A row of targets drops when hit; hitting all in the bank completes it and awards a reward.",
+   "input": "",
+   "numbers": {},
+   "feedback": "targets drop, bank lamp",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "solo-target",
+   "group": "level-pieces",
+   "what": "A single fixed target scores and advances a rule or mission.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rollover-lane-lamp",
+   "group": "level-pieces",
+   "what": "Passing over a lane lights its lamp; lighting all lamps in a group awards something.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lamp lights",
+   "needs": [
+    "ball-rolling-physics"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lamp-group-rules",
+   "group": "puzzles",
+   "what": "Lamps on the table track progress: complete a set of lamps or hit shots in order to earn awards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lamps on/off",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "switches",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lamp-timer-60s",
+   "group": "time",
+   "what": "Some lit features stay lit only for a fixed time before going out.",
+   "input": "",
+   "numbers": {
+    "timer": "60 s"
+   },
+   "feedback": "lamp flashes before off",
+   "needs": [
+    "lamp-group-rules"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-multiplier-lamps",
+   "group": "scoring",
+   "what": "A multiplier on all scoring rises by completing a bank and lighting its lamps.",
+   "input": "",
+   "numbers": {
+    "steps": "x1 x2 x3 x5 x10"
+   },
+   "feedback": "multiplier lamps",
+   "needs": [
+    "drop-target-bank"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-accumulator-paid-at-end",
+   "group": "scoring",
+   "what": "A bonus pot grows while lit and is paid when the ball ends.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bonus count-up at drain",
+   "needs": [
+    "ball-drain-loss"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-bonus-tally",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jackpot-pot",
+   "group": "scoring",
+   "what": "A jackpot pot grows while lit and pays out at a set hole, then resets to a base value.",
+   "input": "",
+   "numbers": {},
+   "feedback": "jackpot voice and flash",
+   "needs": [
+    "kickout-hole"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "skill-shot-launch",
+   "group": "scoring",
+   "what": "Right after launch, a lit gate gives a big award if the plunge strength sends the ball through it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "skill shot text",
+   "needs": [
+    "plunger-pull-release"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "reflex-shot-window",
+   "group": "scoring",
+   "what": "After a launch a particular shot is lit for a short window for a bonus.",
+   "input": "",
+   "numbers": {},
+   "feedback": "lamp flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "multiball-after-locks",
+   "group": "match-rules",
+   "what": "Locking enough balls starts multiball: several balls in play at once until all but one drain.",
+   "input": "",
+   "numbers": {
+    "balls": "3"
+   },
+   "feedback": "multiball voice",
+   "needs": [
+    "sink-hole-lock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-select-and-timer",
+   "group": "quests",
+   "what": "Hitting mission targets and a ramp starts a mission with its own goal shots, lit arrows and timer; finishing awards points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "mission text, arrows",
+   "needs": [
+    "lamp-group-rules"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "missions",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mission-fuel-bar",
+   "group": "quests",
+   "what": "A fuel bar filled by fuel lanes drains during a mission; empty fuel aborts the mission.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fuel bar",
+   "needs": [
+    "mission-select-and-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rank-ladder",
+   "group": "progression",
+   "what": "Lighting all lamps of the middle circle raises a rank on a nine-step ladder; ranks unlock harder missions.",
+   "input": "",
+   "numbers": {},
+   "feedback": "rank lamp, voice",
+   "needs": [
+    "mission-select-and-timer"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hole-level-awards",
+   "group": "scoring",
+   "what": "A special hole gives a rising award each visit, with extra lamps lit at each level.",
+   "input": "",
+   "numbers": {},
+   "feedback": "award text",
+   "needs": [
+    "kickout-hole"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hot-seat-turns",
+   "group": "match-rules",
+   "what": "Up to four players take turns ball by ball; each keeps their own score, ball count and table state; extra seats are AI.",
+   "input": "",
+   "numbers": {
+    "players": "1-4"
+   },
+   "feedback": "player number lit",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hot-seat",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bot-flipper-player",
+   "group": "allies",
+   "what": "An AI player plays the table: varied plunge strength, flips when the ball enters the flipper zone with small delay, aims at lit targets, nudges rarely.",
+   "input": "",
+   "numbers": {},
+   "feedback": "none",
+   "needs": [
+    "flipper-hold-raise"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "attract-demo-mode",
+   "group": "ui-menus",
+   "what": "When idle, the game plays itself as a demo.",
+   "input": "",
+   "numbers": {},
+   "feedback": "table plays alone",
+   "needs": [
+    "bot-flipper-player"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "info-text-strip",
+   "group": "ui-hud",
+   "what": "A short text strip names what just happened: awards, tilt, mission goals.",
+   "input": "",
+   "numbers": {},
+   "feedback": "text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hud-score-per-player",
+   "group": "ui-hud",
+   "what": "Large digits show each player's score and the current ball number.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score panel",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "high-score-initials",
+   "group": "save",
+   "what": "At game end a top-five table takes initials for a qualifying score and is saved.",
+   "input": "type initials",
+   "numbers": {},
+   "feedback": "table",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "high-score-stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "light-animation-show",
+   "group": "audio-feedback",
+   "what": "Lamps flash, chase and animate in groups to mark events.",
+   "input": "",
+   "numbers": {},
+   "feedback": "light shows",
+   "needs": [
+    "lamp-group-rules"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "Play freezes and a menu offers resume, restart, options and quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "menu over dimmed frame",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "Options set resolution, music, sound and key bindings.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sfx-feedback",
+   "group": "audio-feedback",
+   "what": "Every action has its own sound: movement, hits, pickups, menus.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-level",
+   "group": "audio-feedback",
+   "what": "A music track plays per mode of play.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "camera-fixed-whole-board",
+  "ball-rolling-physics",
+  "table-slope-gravity",
+  "physics-substep-continuous",
+  "flipper-hold-raise",
+  "plunger-pull-release",
+  "ball-feed-after-drain",
+  "nudge-table",
+  "tilt-counter-lock",
+  "ball-drain-loss",
+  "ball-save-shoot-again",
+  "balls-per-game-lives",
+  "extra-ball-award",
+  "bumper-pop",
+  "slingshot-rebounder",
+  "kickback-outlane",
+  "drain-blocker-post",
+  "one-way-gate",
+  "ramp-rail-route",
+  "kickout-hole",
+  "sink-hole-lock",
+  "spinner-flag",
+  "drop-target-bank",
+  "solo-target",
+  "rollover-lane-lamp",
+  "lamp-group-rules",
+  "lamp-timer-60s",
+  "score-multiplier-lamps",
+  "bonus-accumulator-paid-at-end",
+  "jackpot-pot",
+  "skill-shot-launch",
+  "reflex-shot-window",
+  "multiball-after-locks",
+  "mission-select-and-timer",
+  "mission-fuel-bar",
+  "rank-ladder",
+  "hole-level-awards",
+  "hot-seat-turns",
+  "bot-flipper-player",
+  "attract-demo-mode",
+  "info-text-strip",
+  "hud-score-per-player",
+  "high-score-initials",
+  "light-animation-show",
+  "pause-menu",
+  "settings-menu",
+  "sfx-feedback",
+  "music-per-level"
+ ],
+ "not_sure": [
+  "Ball radius, flipper angles and speeds, bumper strength and table slope are in the game's data file, not known.",
+  "Mission goals and which missions have part-missions.",
+  "How the bot should choose shots exactly (tuning value)."
+ ]
+}

@@ -1,0 +1,1949 @@
+{
+ "key": "kirby_s_adventure",
+ "world": "side view",
+ "camera": [
+  "side"
+ ],
+ "unit": "world",
+ "atoms": [
+  {
+   "id": "cam-side-scroll",
+   "group": "camera",
+   "what": "The camera looks at the play plane from the side and scrolls to keep the avatar in view.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "side-scroller",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-vertical-scroll",
+   "group": "camera",
+   "what": "Some stages scroll up or down instead of sideways.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-side-scroll"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "run-double-tap",
+   "group": "movement",
+   "what": "Pressing a direction twice quickly makes the hero run.",
+   "input": "double tap direction",
+   "numbers": {},
+   "feedback": "dust puffs",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "sprint",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "A button launches the avatar upward from the ground; gravity brings it back.",
+   "input": "jump button",
+   "numbers": {
+    "height": "unknown"
+   },
+   "feedback": "jump animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump-variable-height",
+   "group": "movement",
+   "what": "Holding jump longer gives a higher jump; releasing early cuts the rise.",
+   "input": "hold or tap jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "variable-jump",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "air-control",
+   "group": "movement",
+   "what": "The avatar can be steered left and right while airborne.",
+   "input": "stick in air",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "fall-gravity",
+   "group": "movement",
+   "what": "Without ground below, the avatar accelerates downward to a top fall speed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fall pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "float-inflate-fly",
+   "group": "movement",
+   "what": "Pressing up or jump in the air puffs the hero up to fly upward in small flaps, without limit; he cannot attack while puffed.",
+   "input": "up or repeated jump",
+   "numbers": {
+    "flights": "unlimited"
+   },
+   "feedback": "puffed body, flap sound",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "flapping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "float-exhale-puff",
+   "group": "combat-ranged",
+   "what": "Releasing a flight puffs out a small air shot that hurts enemies and breaks blocks, then the hero falls.",
+   "input": "attack while flying",
+   "numbers": {},
+   "feedback": "air puff",
+   "needs": [
+    "float-inflate-fly"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "crouch-squat",
+   "group": "movement",
+   "what": "Pressing down squats the hero low to duck under things.",
+   "input": "down",
+   "numbers": {},
+   "feedback": "squat pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "crouch",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "slide-kick",
+   "group": "combat-melee",
+   "what": "Down plus jump slides along the floor, hurting what it hits.",
+   "input": "down plus jump",
+   "numbers": {
+    "distance": "unknown"
+   },
+   "feedback": "slide dust",
+   "needs": [
+    "crouch-squat"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "slide",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "climb-ladder",
+   "group": "movement",
+   "what": "At a ladder the avatar climbs up and down along it.",
+   "input": "up/down at ladder",
+   "numbers": {},
+   "feedback": "climb animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "climbing",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "door-enter-up",
+   "group": "level-pieces",
+   "what": "Pressing up at a door goes through it into another room or stage.",
+   "input": "up at door",
+   "numbers": {},
+   "feedback": "fade",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "room-graph",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swim-jump-button",
+   "group": "movement",
+   "what": "In water the hero swims, rising with the jump button.",
+   "input": "jump in water",
+   "numbers": {},
+   "feedback": "swim animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "swimming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "water-spout-shot",
+   "group": "combat-ranged",
+   "what": "Underwater the attack button squirts water that hurts enemies.",
+   "input": "attack in water",
+   "numbers": {},
+   "feedback": "water jet",
+   "needs": [
+    "swim-jump-button"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inhale-pull",
+   "group": "combat-ranged",
+   "what": "Holding attack pulls nearby enemies and small objects into the hero's mouth.",
+   "input": "hold attack",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "wind lines, suction sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "inhale-hold-mouth",
+   "group": "combat-ranged",
+   "what": "An inhaled enemy is held in the puffed mouth until spat or swallowed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "puffed cheeks",
+   "needs": [
+    "inhale-pull"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spit-star-shot",
+   "group": "combat-ranged",
+   "what": "Spitting a held enemy fires it as a star that hurts enemies; inhaling several at once makes a bigger shot.",
+   "input": "attack while holding",
+   "numbers": {},
+   "feedback": "star projectile",
+   "needs": [
+    "inhale-hold-mouth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swallow-copy-ability",
+   "group": "abilities",
+   "what": "Swallowing an enemy that has a power copies that power until the hero is hurt.",
+   "input": "down while holding",
+   "numbers": {
+    "abilities": "24 plus 1"
+   },
+   "feedback": "flash, ability name card, hat change",
+   "needs": [
+    "inhale-hold-mouth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "power-ups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "swallow-no-ability",
+   "group": "abilities",
+   "what": "Swallowing an enemy with no power just removes it.",
+   "input": "down while holding",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "inhale-hold-mouth"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-lost-on-hit",
+   "group": "abilities",
+   "what": "Taking damage knocks the copied power out as a bouncing star that can be inhaled again before it vanishes.",
+   "input": "",
+   "numbers": {
+    "vanish_time": "unknown"
+   },
+   "feedback": "star bounces away",
+   "needs": [
+    "swallow-copy-ability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-drop-button",
+   "group": "abilities",
+   "what": "A button drops the copied power on purpose as a star.",
+   "input": "select",
+   "numbers": {},
+   "feedback": "star pops out",
+   "needs": [
+    "swallow-copy-ability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-mix-roulette",
+   "group": "abilities",
+   "what": "Swallowing two or more power enemies at once spins a roulette that picks one power at random.",
+   "input": "swallow several",
+   "numbers": {},
+   "feedback": "roulette",
+   "needs": [
+    "swallow-copy-ability"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-name-card",
+   "group": "ui-hud",
+   "what": "The current power shows as a picture card on the HUD.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ability card",
+   "needs": [
+    "swallow-copy-ability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cannot-inhale-heavy",
+   "group": "enemies",
+   "what": "Some enemies and hazards cannot be inhaled.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "inhale-pull"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-spin-body",
+   "group": "abilities",
+   "what": "Body powers turn the hero into a rolling wheel, bouncing ball, falling stone, high leap or flying saucer.",
+   "input": "attack",
+   "numbers": {
+    "kinds": "5"
+   },
+   "feedback": "body transforms",
+   "needs": [
+    "swallow-copy-ability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-stone-invulnerable",
+   "group": "abilities",
+   "what": "The stone power turns the hero into a heavy rock that drops and cannot be hurt while still.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "rock form",
+   "needs": [
+    "ability-spin-body"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ability-blade-throw",
+   "group": "abilities",
+   "what": "Thrown and bladed powers throw a returning blade, swing a sword, grab and throw, swing a hammer or grow spikes.",
+   "input": "attack",
+   "numbers": {
+    "kinds": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "swallow-copy-ability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-element-breath",
+   "group": "abilities",
+   "what": "Elemental powers breathe fire, freeze, zap in a ring, shoot a beam or a bouncing laser, light dark rooms or spin a tornado.",
+   "input": "attack",
+   "numbers": {
+    "kinds": "8"
+   },
+   "feedback": "",
+   "needs": [
+    "swallow-copy-ability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-screen-clear",
+   "group": "abilities",
+   "what": "Sound and blast powers hurt every enemy on the screen, then are used up.",
+   "input": "attack",
+   "numbers": {
+    "uses": "1-3"
+   },
+   "feedback": "screen flash",
+   "needs": [
+    "swallow-copy-ability"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-utility",
+   "group": "abilities",
+   "what": "Utility powers float with a parasol, fall asleep, or show a picture.",
+   "input": "attack",
+   "numbers": {
+    "kinds": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "swallow-copy-ability"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-light-dark-room",
+   "group": "abilities",
+   "what": "The light power lights up dark rooms for the rest of that room.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "room brightens",
+   "needs": [
+    "ability-element-breath"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "health-points",
+   "group": "health",
+   "what": "The avatar has a pool of health; damage lowers it and at zero the avatar dies.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "health bar or icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "health-bar-hud",
+   "group": "ui-hud",
+   "what": "A bar or row of icons on screen shows current health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "damage-on-contact",
+   "group": "damage",
+   "what": "Touching an enemy or hazard costs health.",
+   "input": "",
+   "numbers": {
+    "amount": "unknown"
+   },
+   "feedback": "flash and knockback",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "invulnerable-after-hit",
+   "group": "damage",
+   "what": "After taking a hit the avatar cannot be hurt again for a short time and blinks.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "blinking avatar",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "hit-feedback",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "knockback-on-hit",
+   "group": "damage",
+   "what": "A hit pushes the target away from the source.",
+   "input": "",
+   "numbers": {},
+   "feedback": "the body is pushed back",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "knockback",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "lives-counter",
+   "group": "health",
+   "what": "The player has a number of lives; dying spends one; at zero the game is over.",
+   "input": "",
+   "numbers": {
+    "start": "unknown"
+   },
+   "feedback": "lives icon and number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "extra-life-pickup",
+   "group": "pickups",
+   "what": "A rare item gives one more life.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "life count rises, jingle",
+   "needs": [
+    "lives-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "game-over-screen",
+   "group": "ui-menus",
+   "what": "When the run or the last life ends a game-over screen offers retry or quit.",
+   "input": "",
+   "numbers": {},
+   "feedback": "game over text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "game-over",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "heal-food-pickup",
+   "group": "pickups",
+   "what": "Food items restore some health; a large one restores all.",
+   "input": "walk over",
+   "numbers": {
+    "amount": "unknown"
+   },
+   "feedback": "health bar fills",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "invincibility-candy",
+   "group": "pickups",
+   "what": "A candy makes the hero invincible for a short time; touching enemies defeats them.",
+   "input": "walk over",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "flashing body, special music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "power-ups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-star-pickup",
+   "group": "pickups",
+   "what": "A floating star gives a power when inhaled.",
+   "input": "inhale",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "swallow-copy-ability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "warp-star-ride",
+   "group": "level-pieces",
+   "what": "A goal star carries the hero to the end of the stage.",
+   "input": "touch",
+   "numbers": {},
+   "feedback": "flight scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "goal-bonus-timing",
+   "group": "scoring",
+   "what": "At a stage end, jumping onto a goal platform at the right moment sends the hero higher for a better bonus, possibly a life.",
+   "input": "time a jump",
+   "numbers": {},
+   "feedback": "height meter, prize",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "score-counter-hud",
+   "group": "ui-hud",
+   "what": "The current score is shown as a number.",
+   "input": "",
+   "numbers": {},
+   "feedback": "score number",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "score-counter",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "breakable-block",
+   "group": "level-pieces",
+   "what": "Star blocks break when hit by a shot or puff.",
+   "input": "hit it",
+   "numbers": {},
+   "feedback": "block shatters",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "breakable-blocks",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "bomb-block-chain",
+   "group": "level-pieces",
+   "what": "Hitting a bomb block destroys a chain of linked blocks.",
+   "input": "hit it",
+   "numbers": {},
+   "feedback": "blocks explode in order",
+   "needs": [
+    "breakable-block"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "metal-block-needs-power",
+   "group": "level-pieces",
+   "what": "Some blocks break only with certain powers.",
+   "input": "use the right power",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "breakable-block"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "spike-hazard",
+   "group": "hazards",
+   "what": "Spikes or similar hurt or kill on touch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "damage-on-contact"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hazards",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "fall-death-pit",
+   "group": "hazards",
+   "what": "Falling into a pit or off the world kills or costs health and returns the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fall out of view",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "fall-respawn",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-hazard-invulnerable",
+   "group": "hazards",
+   "what": "Some floating or swinging hazards cannot be hurt or inhaled and must be avoided.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "hazards",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-crawler-edge-turn",
+   "group": "enemies",
+   "what": "A slow ground crawler walks back and forth and turns at edges and walls; touch hurts.",
+   "input": "",
+   "numbers": {
+    "health": "light"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-contact-damage"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "patrol-ai",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-contact-damage",
+   "group": "enemies",
+   "what": "An enemy hurts the player just by touching them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "damage-on-contact"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-beam-charge",
+   "group": "enemies",
+   "what": "A turret or walker charges for a moment then fires a straight beam.",
+   "input": "",
+   "numbers": {
+    "tell": "about 1 s"
+   },
+   "feedback": "glow tell, beam",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-flame-hop",
+   "group": "enemies",
+   "what": "A hopping enemy breathes a short line of fire.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flame",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-boomerang-throw",
+   "group": "enemies",
+   "what": "An enemy throws a returning blade, then walks on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spinning blade",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-slash-when-near",
+   "group": "enemies",
+   "what": "Sword enemies walk and slash when the hero is close; some jump first.",
+   "input": "",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "swing",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-fly-sine-wave",
+   "group": "enemies",
+   "what": "A slow flier moves across the screen in a smooth wave.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-hover-swoop-return",
+   "group": "enemies",
+   "what": "A bird hovers, swoops at the hero and goes back up.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-hop-zap-radius",
+   "group": "enemies",
+   "what": "A ball sits, hops toward the hero and zaps in a ring.",
+   "input": "",
+   "numbers": {
+    "radius": "unknown"
+   },
+   "feedback": "sparks",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-freeze-breath",
+   "group": "enemies",
+   "what": "A cold walker breathes a freezing cloud in front.",
+   "input": "",
+   "numbers": {},
+   "feedback": "frost",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-stone-drop",
+   "group": "enemies",
+   "what": "A rock walker drops heavy and cannot be inhaled while hard.",
+   "input": "",
+   "numbers": {},
+   "feedback": "thud",
+   "needs": [
+    "cannot-inhale-heavy"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-bomb-lob-arc",
+   "group": "enemies",
+   "what": "An enemy walks, then throws a bomb in an arc.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-hammer-spin-throw",
+   "group": "enemies",
+   "what": "An enemy spins and throws a hammer in an arc.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-spiked-sitter",
+   "group": "enemies",
+   "what": "A spiked enemy sits still and hurts on touch.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-ufo-beam-down",
+   "group": "enemies",
+   "what": "A small saucer hovers back and forth and fires a beam downward.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-wheel-roll-bounce",
+   "group": "enemies",
+   "what": "A wheel enemy speeds along the floor and bounces.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-parasol-drift-down",
+   "group": "enemies",
+   "what": "A floater drifts down slowly under a parasol.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-swim-line-bite",
+   "group": "enemies",
+   "what": "Water enemies swim in a line; some bite.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-tornado-pull",
+   "group": "enemies",
+   "what": "A spinning enemy twirls along the ground, pulling the hero in.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-sleep-wake-near",
+   "group": "enemies",
+   "what": "A sleeping enemy stands still and wakes when the hero comes close.",
+   "input": "",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "Zs over the head",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-screen-song",
+   "group": "enemies",
+   "what": "A singing enemy hurts the whole screen with sound.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sound waves",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-wall-turret",
+   "group": "enemies",
+   "what": "Shooters fixed in wall slots fire on a pattern.",
+   "input": "",
+   "numbers": {
+    "interval": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "block-fall-on-pass",
+   "group": "hazards",
+   "what": "Blocks fall when the hero passes under them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "falling-platforms",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-death-effect",
+   "group": "enemies",
+   "what": "A killed enemy plays a death effect and disappears.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst or fall animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "hit-flash",
+   "group": "audio-feedback",
+   "what": "A struck character flashes or tints for a moment and a hit sound plays.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-feedback",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "miniboss-arena",
+   "group": "bosses",
+   "what": "Mid-bosses fight in a closed arena with two or three patterns and visible tells, and give a power when beaten and swallowed.",
+   "input": "",
+   "numbers": {
+    "count": "8"
+   },
+   "feedback": "arena locks, health bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-health-bar",
+   "group": "ui-hud",
+   "what": "A large health bar for the boss is shown while the boss fight lasts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at the top or bottom of the screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "bosses",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "boss-arena-lock",
+   "group": "bosses",
+   "what": "Entering a boss room closes the way out until the boss is beaten.",
+   "input": "",
+   "numbers": {},
+   "feedback": "doors close",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-stationary-drop-items",
+   "group": "bosses",
+   "what": "A rooted boss attacks from fixed points, drops items and blows wind; the dropped items are inhaled and spat back.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "spit-star-shot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-hit-with-spat-item",
+   "group": "bosses",
+   "what": "Bosses without inhalable parts are hurt by spitting items or minions they drop.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "spit-star-shot"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "boss-roll-across-drop",
+   "group": "bosses",
+   "what": "A boss rolls across the screen, then drops hazards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-twin-dive-beam",
+   "group": "bosses",
+   "what": "Twin bosses dive in rhythm and fire beams.",
+   "input": "",
+   "numbers": {
+    "bodies": "2"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-hover-spawn-minions",
+   "group": "bosses",
+   "what": "A flying boss hovers, fires bolts, swoops and spawns small copies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-dig-throw-leap",
+   "group": "bosses",
+   "what": "A burrowing boss digs, throws rocks and leaps out.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-duel-dash-slash",
+   "group": "bosses",
+   "what": "A duelling boss dashes, spins in a slash and flies; it gives the hero a sword first.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-hammer-shockwave",
+   "group": "bosses",
+   "what": "A heavy boss slams a hammer to make shock waves, jump-slams and dashes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shockwave",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 7,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-final-two-forms",
+   "group": "bosses",
+   "what": "The final boss has two forms: one floats firing star bolts and summoning, the next has an eye and a big beam fought with a special power.",
+   "input": "",
+   "numbers": {
+    "forms": "2"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-phases"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "special-final-ability",
+   "group": "abilities",
+   "what": "For the last fight the hero gets a special power that fires big stars.",
+   "input": "attack",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-final-two-forms"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-phases",
+   "group": "bosses",
+   "what": "When the boss's health falls past set points it changes to new attacks or speeds up.",
+   "input": "",
+   "numbers": {
+    "phases": "unknown"
+   },
+   "feedback": "change effect",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "boss-phases",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "world-hub-stage-doors",
+   "group": "world",
+   "what": "Each world is a hub map with numbered stage doors entered in order.",
+   "input": "enter door",
+   "numbers": {
+    "stages": "41-46"
+   },
+   "feedback": "hub map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "hub-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "world-unlock-by-boss",
+   "group": "progression",
+   "what": "Each world opens when the previous world's boss is beaten.",
+   "input": "",
+   "numbers": {
+    "worlds": "7 plus 1"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "goal-gates",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stage-revisit",
+   "group": "progression",
+   "what": "Cleared stages can be replayed for lives or powers.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "world-hub-stage-doors"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-select",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-museum-room",
+   "group": "level-pieces",
+   "what": "A museum room offers a power for free by inhaling a statue.",
+   "input": "inhale",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "swallow-copy-ability"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "miniboss-arena-door",
+   "group": "level-pieces",
+   "what": "Hub doors lead to arenas with a mid-boss for a power.",
+   "input": "enter door",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "miniboss-arena"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "big-switch-secret",
+   "group": "level-pieces",
+   "what": "Hidden big switches open new doors and content in the hub.",
+   "input": "press it",
+   "numbers": {},
+   "feedback": "door opens on hub",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "switches",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "secret-door-needs-power",
+   "group": "level-pieces",
+   "what": "Some secret doors are reached only with a certain power.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "swallow-copy-ability"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "minigame-door-once",
+   "group": "quests",
+   "what": "Three small games behind hub doors (a crane grab, a quick-draw duel, an egg catch) can be played once each for lives.",
+   "input": "enter door",
+   "numbers": {
+    "games": "3"
+   },
+   "feedback": "door boarded up after",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "minigame-crane-grab",
+   "group": "quests",
+   "what": "A crane is moved and dropped to grab a prize.",
+   "input": "move and drop",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-door-once"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "minigame-quick-draw",
+   "group": "quests",
+   "what": "A button must be pressed as soon as a signal shows, faster than the rival.",
+   "input": "press on signal",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-door-once"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "minigame-egg-catch",
+   "group": "quests",
+   "what": "Eggs must be caught while avoiding bombs.",
+   "input": "move and catch",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "minigame-door-once"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "completion-percent-file",
+   "group": "progression",
+   "what": "The save file shows a percentage of everything found.",
+   "input": "",
+   "numbers": {},
+   "feedback": "percent",
+   "needs": [
+    "autosave"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "bonus-mode-three-hp",
+   "group": "match-rules",
+   "what": "At 100% a bonus run unlocks with only three health and no saving.",
+   "input": "",
+   "numbers": {
+    "health": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "completion-percent-file"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "no",
+   "existing_id": "unlockables",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-rush-mode",
+   "group": "match-rules",
+   "what": "At 100% a mode of back-to-back boss fights unlocks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "completion-percent-file"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "save-slots",
+   "group": "save",
+   "what": "Progress is saved into one of several slots, loaded from the title screen.",
+   "input": "menu",
+   "numbers": {
+    "slots": "unknown"
+   },
+   "feedback": "save list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-slots",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "boss-music",
+   "group": "audio-feedback",
+   "what": "Boss fights play their own music.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "world",
+   "what": "A non-interactive scene plays between play parts; it can usually be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "full scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "memory",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-side-scroll",
+  "walk",
+  "run-double-tap",
+  "jump",
+  "jump-variable-height",
+  "air-control",
+  "fall-gravity",
+  "float-inflate-fly",
+  "float-exhale-puff",
+  "crouch-squat",
+  "slide-kick",
+  "climb-ladder",
+  "door-enter-up",
+  "inhale-pull",
+  "inhale-hold-mouth",
+  "spit-star-shot",
+  "swallow-copy-ability",
+  "swallow-no-ability",
+  "ability-lost-on-hit",
+  "ability-drop-button",
+  "ability-name-card",
+  "cannot-inhale-heavy",
+  "ability-spin-body",
+  "ability-blade-throw",
+  "ability-element-breath",
+  "health-points",
+  "health-bar-hud",
+  "damage-on-contact",
+  "invulnerable-after-hit",
+  "knockback-on-hit",
+  "lives-counter",
+  "extra-life-pickup",
+  "game-over-screen",
+  "heal-food-pickup",
+  "ability-star-pickup",
+  "warp-star-ride",
+  "goal-bonus-timing",
+  "score-counter-hud",
+  "breakable-block",
+  "spike-hazard",
+  "fall-death-pit",
+  "enemy-crawler-edge-turn",
+  "enemy-contact-damage",
+  "enemy-beam-charge",
+  "enemy-flame-hop",
+  "enemy-boomerang-throw",
+  "enemy-fly-sine-wave",
+  "enemy-death-effect",
+  "hit-flash",
+  "miniboss-arena",
+  "boss-health-bar",
+  "boss-arena-lock",
+  "boss-stationary-drop-items",
+  "boss-hit-with-spat-item",
+  "boss-phases",
+  "world-hub-stage-doors",
+  "world-unlock-by-boss",
+  "stage-revisit",
+  "ability-museum-room",
+  "minigame-door-once",
+  "minigame-crane-grab",
+  "autosave",
+  "completion-percent-file",
+  "title-menu",
+  "pause-menu",
+  "save-slots",
+  "music-per-area",
+  "boss-music",
+  "cutscene-play"
+ ],
+ "not_sure": [
+  "Health bar size (6 units) and starting lives are from memory.",
+  "Heal amounts of food items are not known.",
+  "Whether swallowing an enemy with no ability does anything is from memory.",
+  "Stage count differs by source (41 or 46).",
+  "Which secret doors need which ability is from memory."
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "key": "geometry_wars_retro_evolved",
+ "title": "single arena (1 mode only)",
+ "archetype": "arena_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "arena",
+   "label": "ARENA",
+   "rect": [
+    0,
+    0,
+    40,
+    24
+   ]
+  }
+ ],
+ "links": [],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    2,
+    2
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 30
+    }
+   ]
+  },
+  {
+   "room": "r1",
+   "enemies": [
+    {
+     "kind": "ranged",
+     "count": 20
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1"
+ ],
+ "notes": [
+  "flat, no obstacles, walls at edges; no goal, runs until lives end"
+ ],
+ "mechanics": []
+}

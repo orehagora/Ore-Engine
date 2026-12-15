@@ -1,0 +1,1820 @@
+{
+ "key": "inscryption",
+ "world": "screen or cards",
+ "camera": [
+  "first person",
+  "top-down",
+  "screen"
+ ],
+ "unit": "act",
+ "atoms": [
+  {
+   "id": "cam-first-person-seated",
+   "group": "camera",
+   "what": "In the first act the player sits at a table in first person and can turn to look around the room or stand to walk to set spots.",
+   "input": "mouse or arrows",
+   "numbers": {},
+   "feedback": "view turns",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "first-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-top-down",
+   "group": "camera",
+   "what": "The camera looks straight down or steeply down on the play area and follows the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "top-down",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mouse-click-controls",
+   "group": "interaction",
+   "what": "Everything is done with a mouse: clicking camera buttons and the report form.",
+   "input": "mouse",
+   "numbers": {},
+   "feedback": "cursor",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cursor-picking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "lane-board",
+   "group": "cards",
+   "what": "The duel board is a grid of lanes: a player row, an opponent row and a row of queued opponent cards behind it.",
+   "input": "",
+   "numbers": {
+    "lanes": "4",
+    "rows": "3"
+   },
+   "feedback": "board",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "card-hand",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lane-board-extra-column",
+   "group": "cards",
+   "what": "In the third act the board may have an extra lane.",
+   "input": "",
+   "numbers": {
+    "lanes": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "lane-board"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "creature-power-toughness",
+   "group": "cards",
+   "what": "A creature has an attack number and a toughness number; damage at or above toughness destroys it.",
+   "input": "",
+   "numbers": {
+    "range": "1-8"
+   },
+   "feedback": "two numbers on card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-zero-attack-blocker",
+   "group": "cards",
+   "what": "Cards with zero attack exist only to block or to be sacrificed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "creature-power-toughness"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "strike-across-lane",
+   "group": "cards",
+   "what": "At the end of a turn each card hits the card across its lane; if the lane is empty the damage goes to the opponent directly.",
+   "input": "",
+   "numbers": {},
+   "feedback": "attack animation",
+   "needs": [
+    "lane-board"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scale-tip-win",
+   "group": "match-rules",
+   "what": "Direct damage puts weights on a scale; the first side to lead by five wins the duel; overflow damage ends it at once.",
+   "input": "",
+   "numbers": {
+    "lead": "5"
+   },
+   "feedback": "weighing scale with teeth",
+   "needs": [
+    "strike-across-lane"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "scale-as-lifetotal",
+   "group": "match-rules",
+   "what": "In later acts the same race is shown as a cleaner life counter.",
+   "input": "",
+   "numbers": {},
+   "feedback": "number bar",
+   "needs": [
+    "scale-tip-win"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bell-end-turn",
+   "group": "match-rules",
+   "what": "The player plays any number of cards, then rings a bell to end the turn and start combat.",
+   "input": "click bell",
+   "numbers": {},
+   "feedback": "bell sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "turn-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "opponent-queue-advance",
+   "group": "cards",
+   "what": "Opponent cards wait in a back row a turn ahead and step forward into empty front lanes after the player's attack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cards slide forward",
+   "needs": [
+    "lane-board"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "opponent-plays-visible",
+   "group": "cards",
+   "what": "The opponent's next cards are shown before they arrive, so both sides plan ahead.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "opponent-queue-advance"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "draw-choose-pile",
+   "group": "cards",
+   "what": "Each turn the player draws one card from either the main deck or a side pile of free weak blockers.",
+   "input": "click a pile",
+   "numbers": {},
+   "feedback": "card slides to hand",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "card-draw",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "side-pile-free-blockers",
+   "group": "cards",
+   "what": "A side pile holds cheap 0-attack blockers used to block or to pay sacrifice costs.",
+   "input": "",
+   "numbers": {
+    "size": "unknown"
+   },
+   "feedback": "side pile",
+   "needs": [
+    "draw-choose-pile"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "opening-hand",
+   "group": "cards",
+   "what": "A duel begins with a few cards drawn from the deck plus one blocker.",
+   "input": "",
+   "numbers": {
+    "cards": "4"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "deck-shuffle-random",
+   "group": "cards",
+   "what": "The deck is shuffled at random before play and whenever an effect says so.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shuffle animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "card-draw",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "deck-out-penalty",
+   "group": "cards",
+   "what": "When the deck is empty the player takes direct damage each turn instead of drawing.",
+   "input": "",
+   "numbers": {
+    "damage": "1 per turn"
+   },
+   "feedback": "",
+   "needs": [
+    "draw-choose-pile"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "deck-out-loss",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cost-sacrifice-blood",
+   "group": "cards",
+   "what": "A card is played by sacrificing one or more own cards already on the board; each sacrifice is one point.",
+   "input": "click cards to sacrifice",
+   "numbers": {},
+   "feedback": "knife or mark over sacrificed cards",
+   "needs": [
+    "lane-board"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cost-bones",
+   "group": "cards",
+   "what": "Each own card that dies or is sacrificed gives bones that are spent like money to play other cards.",
+   "input": "",
+   "numbers": {
+    "per_death": "1"
+   },
+   "feedback": "bone pile count",
+   "needs": [
+    "lane-board"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "resources",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cost-energy-cells",
+   "group": "cards",
+   "what": "The player has energy cells that refill each turn and grow by one per turn up to a cap.",
+   "input": "",
+   "numbers": {
+    "start": "1",
+    "cap": "6"
+   },
+   "feedback": "energy bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "resources",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cost-gem-colour",
+   "group": "cards",
+   "what": "Some cards need a gem of a colour present on the own board; if the gem card dies, cards that need it are lost.",
+   "input": "",
+   "numbers": {
+    "colours": "3"
+   },
+   "feedback": "gem icons",
+   "needs": [
+    "lane-board"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-sigil-abilities",
+   "group": "cards",
+   "what": "Cards carry ability marks that change how they fight; a card can hold several.",
+   "input": "",
+   "numbers": {
+    "kinds": "79"
+   },
+   "feedback": "small icons on the card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "special-abilities",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sigil-flying",
+   "group": "cards",
+   "what": "A flying card strikes the opponent directly past a blocker unless the blocker has a reach mark.",
+   "input": "",
+   "numbers": {},
+   "feedback": "wing icon",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sigil-reach-block-flyer",
+   "group": "cards",
+   "what": "A tall card blocks flying cards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "sigil-flying"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sigil-multi-lane-strike",
+   "group": "cards",
+   "what": "A card hits two or three lanes at once.",
+   "input": "",
+   "numbers": {
+    "lanes": "2 to 3"
+   },
+   "feedback": "",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sigil-thorns-reactive",
+   "group": "cards",
+   "what": "A card damages whatever strikes it.",
+   "input": "",
+   "numbers": {
+    "damage": "1"
+   },
+   "feedback": "",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sigil-move-end-turn",
+   "group": "cards",
+   "what": "A card slides, pushes or steps to another lane at the end of its turn.",
+   "input": "",
+   "numbers": {},
+   "feedback": "slide",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sigil-dodge-to-empty-lane",
+   "group": "cards",
+   "what": "A card steps into an empty lane when it would be struck.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "sigil-on-death-effect",
+   "group": "cards",
+   "what": "A card does something when it dies: returns to hand, leaves a gift card, or passes a trait to the next card.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sigil-summon-on-play",
+   "group": "cards",
+   "what": "Playing a card fills empty lanes with small blockers or adds cards to hand.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sigil-economy",
+   "group": "cards",
+   "what": "A card gives bones each turn, draws a card on damage or produces extra resources.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sigil-activated-pay",
+   "group": "cards",
+   "what": "A card has an ability used by paying a cost such as bones or energy.",
+   "input": "click and pay",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sigil-deathtouch",
+   "group": "cards",
+   "what": "A card kills any card it damages.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "sigil-many-lives-sacrifice",
+   "group": "cards",
+   "what": "A card can be sacrificed many times without dying.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cost-sacrifice-blood"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "sigil-evolve-turns",
+   "group": "cards",
+   "what": "A card grows into a stronger form after a turn on the board.",
+   "input": "",
+   "numbers": {
+    "turns": "1"
+   },
+   "feedback": "card changes",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "transform-evolve",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "sigil-conduit-circuit",
+   "group": "cards",
+   "what": "Conduit cards in the same row link the lanes between them; linked cards gain effects such as attack, healing or spawning.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glowing links",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "card-tribe-tags",
+   "group": "cards",
+   "what": "Cards belong to a tribe or family used by some effects and by totems.",
+   "input": "",
+   "numbers": {},
+   "feedback": "tribe icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "conveyor-board-shift",
+   "group": "cards",
+   "what": "In one boss fight all cards shift one lane in a set direction each round, and can pass under the opponent's control.",
+   "input": "",
+   "numbers": {},
+   "feedback": "belt moves",
+   "needs": [
+    "lane-board"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-hover-zoom",
+   "group": "ui-hud",
+   "what": "Hovering over a card shows a large readable copy.",
+   "input": "hover",
+   "numbers": {},
+   "feedback": "big card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "deck-discard-counts-hud",
+   "group": "ui-hud",
+   "what": "Each side's deck and discard piles show how many cards they hold and can be viewed.",
+   "input": "click pile",
+   "numbers": {},
+   "feedback": "pile numbers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "card-play-animations",
+   "group": "audio-feedback",
+   "what": "Casting, attacking and damage play effects and sounds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "effects, sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "run-node-map-branching",
+   "group": "progression",
+   "what": "Between duels the player picks a route through a branching map of event spots toward a boss.",
+   "input": "click next spot",
+   "numbers": {
+    "nodes": "8 to 12 per region"
+   },
+   "feedback": "lit map with paths",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "procedural-runs",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "map-node-kinds",
+   "group": "progression",
+   "what": "Map spots are fights, card choices, campfires, altars, traders, trials, item spots and rest.",
+   "input": "",
+   "numbers": {},
+   "feedback": "node icons",
+   "needs": [
+    "run-node-map-branching"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "run-lives-candles",
+   "group": "health",
+   "what": "A run has a few lit candles as lives; losing a duel snuffs one; with none left the run ends.",
+   "input": "",
+   "numbers": {
+    "start": "2"
+   },
+   "feedback": "candles",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "lives",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "death-card-create",
+   "group": "progression",
+   "what": "When a run ends the player builds a card from parts of their deck, which can appear in later runs.",
+   "input": "pick stats, cost and sigil",
+   "numbers": {},
+   "feedback": "card printing",
+   "needs": [
+    "run-lives-candles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "meta-progression",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-reward-pick",
+   "group": "progression",
+   "what": "After some spots the player picks one card from a few offered to add to the deck.",
+   "input": "click card",
+   "numbers": {
+    "choices": "3"
+   },
+   "feedback": "three cards on the table",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "card-draft",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "card-reward-cost-or-tribe",
+   "group": "progression",
+   "what": "Some card choices are offered face down by cost or by tribe.",
+   "input": "click",
+   "numbers": {},
+   "feedback": "card backs",
+   "needs": [
+    "card-reward-pick"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "campfire-upgrade-risk",
+   "group": "progression",
+   "what": "At a campfire a card's attack or health is raised; each further use risks the card being taken and eaten.",
+   "input": "click card",
+   "numbers": {
+    "max_safe": "unknown"
+   },
+   "feedback": "flames",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "upgrades",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "campfire-eaters-sick",
+   "group": "progression",
+   "what": "Feeding the campfire eaters a poisoned card makes them leave, allowing several safe upgrades.",
+   "input": "",
+   "numbers": {
+    "safe_uses": "5"
+   },
+   "feedback": "",
+   "needs": [
+    "campfire-upgrade-risk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "sacrifice-altar-transfer",
+   "group": "progression",
+   "what": "At an altar one card is destroyed to pass its abilities to another card.",
+   "input": "pick two cards",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "enchanting-brewing",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pelt-trap-trade",
+   "group": "economy",
+   "what": "Pelt tokens are bought with currency and traded at a trader for cards; pelts in the deck are dead weight.",
+   "input": "buy and trade",
+   "numbers": {},
+   "feedback": "pelt cards",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "trading",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "teeth-currency",
+   "group": "economy",
+   "what": "Overflow damage on the scale and some events give teeth used as money.",
+   "input": "",
+   "numbers": {},
+   "feedback": "teeth count",
+   "needs": [
+    "scale-tip-win"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "consumable-items",
+   "group": "inventory",
+   "what": "Up to three single-use items are held and used during a duel: extra blocker, move damage, skip opponent's turn, move a card, steal a card.",
+   "input": "click item",
+   "numbers": {
+    "slots": "3"
+   },
+   "feedback": "item tray",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "inventory",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boon-run-modifier",
+   "group": "progression",
+   "what": "Rare spots give run-long bonuses such as an extra candle, a better start or bones at the start of each duel.",
+   "input": "",
+   "numbers": {},
+   "feedback": "boon card",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "run-upgrades",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "totem-tribe-sigil",
+   "group": "progression",
+   "what": "A totem made of a tribe head and a sigil base gives that sigil to every card of that tribe.",
+   "input": "build totem",
+   "numbers": {},
+   "feedback": "totem on table",
+   "needs": [
+    "card-tribe-tags"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "item-synergies",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-merge-two",
+   "group": "progression",
+   "what": "Two copies of a card are fused into one stronger card.",
+   "input": "pick two",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "trial-node-check",
+   "group": "progression",
+   "what": "A trial spot checks a deck condition; passing gives a reward.",
+   "input": "click trial",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "run-node-map-branching"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "deck-trim-remove",
+   "group": "progression",
+   "what": "Some spots remove a card from the deck.",
+   "input": "pick card",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-scripted-deck",
+   "group": "enemies",
+   "what": "An ordinary opponent plays a fixed or random hand of cheap cards a turn ahead with no special rules.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "opponent-queue-advance"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "bot-opponents",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-phases",
+   "group": "bosses",
+   "what": "When the boss's health falls past set points it changes to new attacks or speeds up.",
+   "input": "",
+   "numbers": {
+    "phases": "unknown"
+   },
+   "feedback": "change effect",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "boss-phases",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-extra-lives",
+   "group": "bosses",
+   "what": "A boss has two or three lives; each one lost starts a new phase with a new rule.",
+   "input": "",
+   "numbers": {
+    "phases": "2 to 3"
+   },
+   "feedback": "candle snuffed, board cleared",
+   "needs": [
+    "boss-phases"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-rule-turn-to-gold",
+   "group": "bosses",
+   "what": "A boss phase turns every player card on the board into a block that cannot be sacrificed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-extra-lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-rule-hook-steal",
+   "group": "bosses",
+   "what": "A boss hooks and takes control of the card the player played last.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hook",
+   "needs": [
+    "boss-extra-lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-rule-bait-transform",
+   "group": "bosses",
+   "what": "A boss puts bait across from player cards; striking it turns the card into a weak one.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-extra-lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-rule-trap-to-pelt",
+   "group": "bosses",
+   "what": "A boss lays traps that, when killed, turn the striking card into a pelt; later it trades pelts for its own cards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-extra-lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-rule-cycle-earlier",
+   "group": "bosses",
+   "what": "The final boss of the act cycles the rules of earlier bosses and ends with a huge all-lane card.",
+   "input": "",
+   "numbers": {
+    "final_health": "40"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-extra-lives"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-rule-return-weak",
+   "group": "bosses",
+   "what": "A boss clears the player's board and returns the cards with no attack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-extra-lives"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-rule-randomise-sigils",
+   "group": "bosses",
+   "what": "A boss changes the abilities on cards as they enter hand.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-extra-lives"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-rule-save-restore-board",
+   "group": "bosses",
+   "what": "A boss saves the board at set moments and later restores it, swapping cards back.",
+   "input": "",
+   "numbers": {},
+   "feedback": "snapshot flash",
+   "needs": [
+    "boss-extra-lives"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-rule-player-writes",
+   "group": "bosses",
+   "what": "For one boss the player chooses the match rules.",
+   "input": "pick rules",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "boss-extra-lives"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-rule-death-card-reuse",
+   "group": "bosses",
+   "what": "A boss uses the player's own death cards against them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "death-card-create"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "boss-photograph-death-card",
+   "group": "bosses",
+   "what": "An opponent builds a growing death card from the player's dead cards.",
+   "input": "",
+   "numbers": {},
+   "feedback": "camera flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "minions-before-boss",
+   "group": "enemies",
+   "what": "In the second act each themed boss has three minion opponents fought first.",
+   "input": "",
+   "numbers": {
+    "minions": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-scripted-deck"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cabin-room-puzzles",
+   "group": "puzzles",
+   "what": "The room around the table holds puzzles (a safe, a clock, a cabinet, a painting) that give cards, items and totems.",
+   "input": "walk to spot, interact",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-first-person-seated"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "code-locks",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "safe-code-from-clue",
+   "group": "puzzles",
+   "what": "A safe opens with a number code found in a clue elsewhere in the room.",
+   "input": "enter code",
+   "numbers": {},
+   "feedback": "dial",
+   "needs": [
+    "cabin-room-puzzles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "code-lock-panel",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clock-hands-set",
+   "group": "puzzles",
+   "what": "Setting a clock to a hinted time opens a hidden compartment.",
+   "input": "move hands",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cabin-room-puzzles"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "opponent-talks-in-character",
+   "group": "dialogue",
+   "what": "The opponent narrates, comments on play and voices characters through masks and figures.",
+   "input": "",
+   "numbers": {},
+   "feedback": "spoken text",
+   "needs": [
+    "dialogue-box"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-box",
+   "group": "dialogue",
+   "what": "A character's lines appear in a text box, advanced by a button.",
+   "input": "advance button",
+   "numbers": {},
+   "feedback": "text box, voice or beeps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "dialogue",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "overworld-top-down-walk",
+   "group": "movement",
+   "what": "The second act is a small top-down world walked in four directions with towns, temples and paths.",
+   "input": "arrow keys",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "grid-step",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-pack-open",
+   "group": "economy",
+   "what": "Card packs are found or bought and opened to add random cards of a theme to the collection.",
+   "input": "open pack",
+   "numbers": {
+    "per_pack": "unknown"
+   },
+   "feedback": "cards fan out",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "deck-edit-screen",
+   "group": "ui-menus",
+   "what": "In the second act a screen lets the player choose which collected cards form the deck, within a minimum size.",
+   "input": "drag cards",
+   "numbers": {
+    "min": "20"
+   },
+   "feedback": "card grid",
+   "needs": [
+    "card-pack-open"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "currency-counter",
+   "group": "ui-hud",
+   "what": "A number on screen shows how much currency the player has.",
+   "input": "",
+   "numbers": {},
+   "feedback": "counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lose-costs-nothing-act2",
+   "group": "match-rules",
+   "what": "In the second act losing a duel costs nothing; the player retries.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [
+    "run-lives-candles"
+   ],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "instant-retry",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "factory-room-grid",
+   "group": "world",
+   "what": "The third act is a grid of rooms in zones with puzzles gating zones.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "room-graph",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "checkpoint-antenna",
+   "group": "save",
+   "what": "In the third act losing a duel returns the player to the last activated checkpoint.",
+   "input": "activate",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "factory-room-grid"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-from-wins-act3",
+   "group": "economy",
+   "what": "Wins in the third act give a currency spent at shops.",
+   "input": "",
+   "numbers": {},
+   "feedback": "counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "At a shop the player spends currency on items or upgrades from a list.",
+   "input": "choose item",
+   "numbers": {},
+   "feedback": "shop list, price, sound",
+   "needs": [
+    "currency-counter"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "card-edit-add-sigil",
+   "group": "progression",
+   "what": "In the third act shops add or swap abilities on cards and change cards.",
+   "input": "pay",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "card-sigil-abilities"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "upgrade-armour-first-hit",
+   "group": "progression",
+   "what": "A bought upgrade gives a card armour that blocks the first hit.",
+   "input": "buy",
+   "numbers": {
+    "price": "26"
+   },
+   "feedback": "shield icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "gemify-card",
+   "group": "progression",
+   "what": "A card can be changed so its stats rise when gems are on the board.",
+   "input": "pay",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cost-gem-colour"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "puzzle-room-gate",
+   "group": "puzzles",
+   "what": "Small puzzle rooms gate zones in the third act.",
+   "input": "solve",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "factory-room-grid"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "fourth-wall-frame",
+   "group": "world",
+   "what": "The game talks about itself, its save and the player, and changes genre between acts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "act-chain-three",
+   "group": "progression",
+   "what": "The story runs through three acts in order, each a different style of play.",
+   "input": "",
+   "numbers": {
+    "acts": "3",
+    "length": "6 to 14 h"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "level-based",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "endless-handicap-mode",
+   "group": "match-rules",
+   "what": "After the story an endless run mode adds optional handicaps for points; points unlock harder levels.",
+   "input": "pick handicaps",
+   "numbers": {
+    "handicaps": "15",
+    "levels": "12"
+   },
+   "feedback": "",
+   "needs": [
+    "run-node-map-branching"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "procedural-runs",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ambient-room-sounds",
+   "group": "audio-feedback",
+   "what": "Candle flicker, wind and creaks fill the room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "sounds",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "bot-card-player",
+   "group": "meta",
+   "what": "The auto-player picks cards and lanes by a simple scoring of attack, health and threats.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "lane-board"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-first-person-seated",
+  "mouse-click-controls",
+  "lane-board",
+  "creature-power-toughness",
+  "card-zero-attack-blocker",
+  "strike-across-lane",
+  "scale-tip-win",
+  "bell-end-turn",
+  "opponent-queue-advance",
+  "opponent-plays-visible",
+  "draw-choose-pile",
+  "side-pile-free-blockers",
+  "opening-hand",
+  "deck-shuffle-random",
+  "deck-out-penalty",
+  "cost-sacrifice-blood",
+  "cost-bones",
+  "card-sigil-abilities",
+  "sigil-flying",
+  "sigil-reach-block-flyer",
+  "sigil-multi-lane-strike",
+  "sigil-thorns-reactive",
+  "sigil-move-end-turn",
+  "sigil-on-death-effect",
+  "sigil-summon-on-play",
+  "sigil-economy",
+  "sigil-deathtouch",
+  "sigil-many-lives-sacrifice",
+  "sigil-evolve-turns",
+  "card-tribe-tags",
+  "card-hover-zoom",
+  "deck-discard-counts-hud",
+  "card-play-animations",
+  "run-node-map-branching",
+  "map-node-kinds",
+  "run-lives-candles",
+  "death-card-create",
+  "card-reward-pick",
+  "card-reward-cost-or-tribe",
+  "campfire-upgrade-risk",
+  "campfire-eaters-sick",
+  "sacrifice-altar-transfer",
+  "pelt-trap-trade",
+  "teeth-currency",
+  "consumable-items",
+  "deck-trim-remove",
+  "enemy-scripted-deck",
+  "boss-phases",
+  "boss-extra-lives",
+  "boss-rule-turn-to-gold",
+  "boss-rule-hook-steal",
+  "boss-rule-bait-transform",
+  "boss-rule-trap-to-pelt",
+  "boss-rule-cycle-earlier",
+  "cabin-room-puzzles",
+  "safe-code-from-clue",
+  "clock-hands-set",
+  "opponent-talks-in-character",
+  "dialogue-box",
+  "fourth-wall-frame",
+  "act-chain-three",
+  "autosave",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "music-per-area",
+  "ambient-room-sounds",
+  "achievements-list",
+  "bot-card-player"
+ ],
+ "not_sure": [
+  "The number of lives (candles) at the start of a run is from memory (2).",
+  "Whether the card reward is a pick of three every time is from memory.",
+  "The energy cap (6) and the extra fifth lane in the third act are from memory.",
+  "Node counts per map region are from memory.",
+  "The upgrade price list in act 3 has conflicting sources (18 or 26 for one item).",
+  "Two act 3 boss rules (the shelf boss and the zone boss) are from memory."
+ ]
+}

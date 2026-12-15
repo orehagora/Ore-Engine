@@ -1,0 +1,2267 @@
+{
+ "key": "mass_effect_2",
+ "world": "fixed levels",
+ "camera": [
+  "third person follow"
+ ],
+ "unit": "mission",
+ "atoms": [
+  {
+   "id": "cam-third-person-follow",
+   "group": "camera",
+   "what": "A camera stays behind and above the avatar and follows it.",
+   "input": "",
+   "numbers": {
+    "distance": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-over-shoulder-aim-zoom",
+   "group": "camera",
+   "what": "Aiming moves the camera over the shoulder and zooms in a little.",
+   "input": "hold aim",
+   "numbers": {},
+   "feedback": "closer view",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "over-the-shoulder",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-shoulder-swap",
+   "group": "camera",
+   "what": "The camera can be moved to the other shoulder.",
+   "input": "button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "run",
+   "group": "movement",
+   "what": "The avatar's normal ground speed is a run; no separate button is needed.",
+   "input": "stick or keys",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "run animation",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sprint",
+   "group": "movement",
+   "what": "Holding a button raises run speed with no stamina limit; the gun cannot be aimed while sprinting.",
+   "input": "hold sprint",
+   "numbers": {
+    "speed_factor": "unknown"
+   },
+   "feedback": "camera shakes, wider view",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sprint",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "no-jump-context-vault",
+   "group": "movement",
+   "what": "There is no free jump; low walls are vaulted with the action button.",
+   "input": "action at obstacle",
+   "numbers": {},
+   "feedback": "vault animation",
+   "needs": [],
+   "excludes": [
+    "jump"
+   ],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "cover-snap-to-wall",
+   "group": "combat-ranged",
+   "what": "One press near a wall, crate, pillar or corner presses the body flat against it.",
+   "input": "cover button near cover",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "body snaps to cover",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cover-low-crouched",
+   "group": "combat-ranged",
+   "what": "Low cover protects only when the body is crouched behind it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cover-snap-to-wall",
+    "crouch"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cover-peek-aim",
+   "group": "combat-ranged",
+   "what": "Holding aim in cover leans the body out to aim and shoot; letting go snaps back to safety.",
+   "input": "hold aim in cover",
+   "numbers": {},
+   "feedback": "lean animation",
+   "needs": [
+    "cover-snap-to-wall",
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cover-blind-fire",
+   "group": "combat-ranged",
+   "what": "Firing from cover without aiming pokes only the gun out; spread is wide and the body is almost never hit.",
+   "input": "fire in cover without aim",
+   "numbers": {
+    "spread": "large"
+   },
+   "feedback": "gun pokes out",
+   "needs": [
+    "cover-snap-to-wall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "cover-corner-swap",
+   "group": "movement",
+   "what": "At the end of a piece of cover the body can move round the corner or dash to the next cover.",
+   "input": "stick at edge plus button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cover-snap-to-wall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cover-release-roll-out",
+   "group": "movement",
+   "what": "Releasing cover steps away from it; a quick tap rolls sideways out of it.",
+   "input": "release or tap",
+   "numbers": {},
+   "feedback": "roll animation",
+   "needs": [
+    "cover-snap-to-wall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "dodge-roll",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cover-vault-over",
+   "group": "movement",
+   "what": "From waist-high cover a button vaults over it toward the enemy.",
+   "input": "action",
+   "numbers": {},
+   "feedback": "vault",
+   "needs": [
+    "cover-snap-to-wall"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dodge-roll",
+   "group": "movement",
+   "what": "A button rolls the avatar a short distance; during part of the roll it cannot be hurt.",
+   "input": "dodge button",
+   "numbers": {
+    "invulnerable_time": "unknown"
+   },
+   "feedback": "roll animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "dodge-roll",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shoot-aim",
+   "group": "combat-ranged",
+   "what": "The player points a weapon at a spot and fires a shot that travels or hits instantly toward it.",
+   "input": "aim and fire",
+   "numbers": {},
+   "feedback": "muzzle flash, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "shooting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-hitscan",
+   "group": "combat-ranged",
+   "what": "Gun shots hit instantly along a line from the muzzle.",
+   "input": "fire",
+   "numbers": {},
+   "feedback": "tracer, impact puff",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo-clip-reload",
+   "group": "weapons",
+   "what": "A weapon holds a clip; when it runs out or on a button, a reload refills it from the reserve over a short time.",
+   "input": "reload button",
+   "numbers": {
+    "clip": "unknown",
+    "reload_time": "unknown"
+   },
+   "feedback": "reload animation",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ammo-shared-pickup",
+   "group": "weapons",
+   "what": "Spent clips are picked up from the ground and fill the reserve of all carried guns.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "ammo counter rises",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo-reserve",
+   "group": "weapons",
+   "what": "A weapon uses ammunition from a limited supply; at zero it cannot fire.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "ammo counter",
+   "needs": [
+    "shoot-aim"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ammo",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-types-class-locked",
+   "group": "weapons",
+   "what": "Each class can carry only certain weapon types out of six.",
+   "input": "",
+   "numbers": {
+    "types": "6"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-loadout-before-mission",
+   "group": "weapons",
+   "what": "Weapons for each slot are chosen at a locker before a mission.",
+   "input": "locker menu",
+   "numbers": {
+    "weapons": "19"
+   },
+   "feedback": "loadout screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-switch",
+   "group": "weapons",
+   "what": "The player cycles or picks among carried weapons.",
+   "input": "number keys or cycle button",
+   "numbers": {},
+   "feedback": "weapon change animation, HUD icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "weapon-switching",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-heavy-limited",
+   "group": "weapons",
+   "what": "A heavy weapon slot holds a launcher with very little ammo and its own pickups.",
+   "input": "switch, fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weapon-sniper-zoom",
+   "group": "weapons",
+   "what": "A sniper rifle zooms on aim and slows time slightly for some classes.",
+   "input": "aim",
+   "numbers": {},
+   "feedback": "scope",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "headshot-bonus",
+   "group": "combat-ranged",
+   "what": "Shots to the head deal extra damage.",
+   "input": "",
+   "numbers": {
+    "multiplier": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "melee-quick-strike",
+   "group": "combat-melee",
+   "what": "A button makes a single quick close-range hit.",
+   "input": "melee button",
+   "numbers": {
+    "damage": "unknown"
+   },
+   "feedback": "strike animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "power-cooldown-shared",
+   "group": "abilities",
+   "what": "Using any power starts one shared cooldown before any power can be used again.",
+   "input": "power key",
+   "numbers": {
+    "cooldown": "unknown"
+   },
+   "feedback": "cooldown fill on icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "power-wheel-pause",
+   "group": "ui-menus",
+   "what": "Holding a button pauses the fight and opens a wheel to choose powers and weapons for the hero and squad.",
+   "input": "hold button",
+   "numbers": {},
+   "feedback": "radial wheel, frozen scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "power-hotkey",
+   "group": "abilities",
+   "what": "Powers can be mapped to quick keys to use without pausing.",
+   "input": "hotkey",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "power-rank-points",
+   "group": "progression",
+   "what": "Each power has four ranks costing 1, 2, 3 and 4 points from level-up points.",
+   "input": "spend points",
+   "numbers": {
+    "ranks": "4"
+   },
+   "feedback": "rank pips",
+   "needs": [
+    "xp-level-up"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "power-evolve-choice",
+   "group": "progression",
+   "what": "The top rank of a power asks the player to pick one of two upgraded forms.",
+   "input": "choose",
+   "numbers": {
+    "options": "2"
+   },
+   "feedback": "",
+   "needs": [
+    "power-rank-points"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "power-pull-lift",
+   "group": "abilities",
+   "what": "A power lifts an unprotected enemy into the air, helpless.",
+   "input": "aim, use",
+   "numbers": {},
+   "feedback": "float effect",
+   "needs": [
+    "power-cooldown-shared"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "power-throw-push",
+   "group": "abilities",
+   "what": "A power throws an enemy away with force.",
+   "input": "aim, use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "power-cooldown-shared"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "power-warp-strip-barrier",
+   "group": "abilities",
+   "what": "A power eats barriers and armour quickly.",
+   "input": "aim, use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "power-cooldown-shared"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "power-overload-shield",
+   "group": "abilities",
+   "what": "A power drains shields and hurts machines.",
+   "input": "aim, use",
+   "numbers": {},
+   "feedback": "sparks",
+   "needs": [
+    "power-cooldown-shared"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "power-incinerate-armour",
+   "group": "abilities",
+   "what": "A fire power burns armour and organic health over time.",
+   "input": "aim, use",
+   "numbers": {},
+   "feedback": "flames",
+   "needs": [
+    "power-cooldown-shared"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "power-hack-machine",
+   "group": "abilities",
+   "what": "A power makes a machine enemy fight for the squad for a while.",
+   "input": "aim, use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "power-cooldown-shared"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "power-charge-dash",
+   "group": "abilities",
+   "what": "A power dashes the hero into an enemy across a gap, knocking it back and refilling shields.",
+   "input": "aim, use",
+   "numbers": {},
+   "feedback": "streak",
+   "needs": [
+    "power-cooldown-shared"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "power-cloak-invisible",
+   "group": "abilities",
+   "what": "A power turns the hero nearly invisible for a short time; the first shot out of it does extra damage.",
+   "input": "use",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "shimmer",
+   "needs": [
+    "power-cooldown-shared"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "power-adrenaline-slow-time",
+   "group": "abilities",
+   "what": "A power slows time for a few seconds to aim.",
+   "input": "use",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "slow motion",
+   "needs": [
+    "power-cooldown-shared"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "power-tech-armour",
+   "group": "abilities",
+   "what": "A power adds an armour shell that bursts when broken, hurting nearby foes.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "glowing shell",
+   "needs": [
+    "power-cooldown-shared"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "power-combo-detonate",
+   "group": "abilities",
+   "what": "Hitting a lifted enemy with a push or detonating a power makes a bigger effect.",
+   "input": "use in order",
+   "numbers": {},
+   "feedback": "blast",
+   "needs": [
+    "power-pull-lift"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "special-ammo-types",
+   "group": "weapons",
+   "what": "Special rounds change gun damage to suit one defence layer or add burning or freezing.",
+   "input": "power menu",
+   "numbers": {
+    "types": "unknown"
+   },
+   "feedback": "coloured shots",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "class-select",
+   "group": "progression",
+   "what": "At the start the player chooses one of six classes that set weapons and powers.",
+   "input": "menu",
+   "numbers": {
+    "classes": "6"
+   },
+   "feedback": "class screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "defence-layers",
+   "group": "damage",
+   "what": "Targets can have shields, armour or barriers over health; damage takes the outer layer first.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured bars",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "armour-damage-cut",
+   "group": "damage",
+   "what": "Armour cuts each hit's damage by a share depending on the weapon.",
+   "input": "",
+   "numbers": {
+    "share": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "defence-layers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "power-blocked-by-layer",
+   "group": "damage",
+   "what": "While a shield, armour or barrier is up, lift and throw powers do not work on that enemy.",
+   "input": "",
+   "numbers": {},
+   "feedback": "immune text",
+   "needs": [
+    "defence-layers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "shield-regen-delay",
+   "group": "health",
+   "what": "The hero's shield and then health refill after a short time without being hit.",
+   "input": "",
+   "numbers": {
+    "delay": "unknown"
+   },
+   "feedback": "shield bar refills",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-points",
+   "group": "health",
+   "what": "The avatar has a pool of health; damage lowers it and at zero the avatar dies.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "health bar or icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shield-health-hud",
+   "group": "ui-hud",
+   "what": "Shield and health show as bars or blocks in a corner.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bars",
+   "needs": [
+    "shield-regen-delay"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "blood-screen-low-health",
+   "group": "ui-hud",
+   "what": "At low health the screen reddens and sound muffles.",
+   "input": "",
+   "numbers": {},
+   "feedback": "red edges",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "medi-gel-revive",
+   "group": "health",
+   "what": "A limited healing item heals the squad and revives fallen squad mates.",
+   "input": "use",
+   "numbers": {
+    "uses": "limited"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "death-respawn-checkpoint",
+   "group": "save",
+   "what": "When the avatar dies it reappears at the last checkpoint reached.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fade or death screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "checkpoints",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "checkpoint-touch",
+   "group": "save",
+   "what": "Passing a checkpoint spot records it as the return point after death.",
+   "input": "walk past",
+   "numbers": {},
+   "feedback": "checkpoint marker changes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "checkpoints",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "crosshair",
+   "group": "ui-hud",
+   "what": "A mark in the centre of the view or at the cursor shows where shots go.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crosshair",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "crosshair",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-health-bar-target",
+   "group": "ui-hud",
+   "what": "The aimed enemy's defence layers and health show as bars over the crosshair.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured bars",
+   "needs": [
+    "defence-layers"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ammo-counter-hud",
+   "group": "ui-hud",
+   "what": "A number shows ammunition in the weapon and in reserve.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ammo numbers",
+   "needs": [
+    "ammo-reserve"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "ammo-counter",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "squad-icons-hud",
+   "group": "ui-hud",
+   "what": "Squad mates' state and power cooldowns show as icons.",
+   "input": "",
+   "numbers": {},
+   "feedback": "portraits",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "squad-two-mates",
+   "group": "allies",
+   "what": "Two chosen squad mates go on each mission.",
+   "input": "choose before mission",
+   "numbers": {
+    "squad": "2",
+    "roster": "12"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "squad-order-move",
+   "group": "allies",
+   "what": "The player orders each squad mate to move to a spot or regroup.",
+   "input": "order button",
+   "numbers": {},
+   "feedback": "marker",
+   "needs": [
+    "squad-two-mates"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "squad-order-power",
+   "group": "allies",
+   "what": "The player orders a squad mate to use one of its powers on a target.",
+   "input": "power wheel",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "squad-two-mates"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ally-auto-cover",
+   "group": "allies",
+   "what": "Squad mates take cover and shoot on their own.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "squad-two-mates"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ally-auto-power",
+   "group": "allies",
+   "what": "Squad mates use their powers by themselves when not ordered.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "squad-two-mates"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ally-downed-revive",
+   "group": "allies",
+   "what": "A squad mate brought to zero is down until revived or the fight ends.",
+   "input": "",
+   "numbers": {},
+   "feedback": "down icon",
+   "needs": [
+    "squad-two-mates"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "squad-select-screen",
+   "group": "ui-menus",
+   "what": "A screen picks the two squad mates before a mission.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "portraits",
+   "needs": [
+    "squad-two-mates"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-take-cover",
+   "group": "enemies",
+   "what": "Soldiers move to cover and shoot from behind it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "cover",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-burst-fire",
+   "group": "enemies",
+   "what": "Soldiers fire in short bursts with spread.",
+   "input": "",
+   "numbers": {},
+   "feedback": "muzzle flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-lean-out-interval",
+   "group": "enemies",
+   "what": "An enemy in cover leans out to shoot at intervals, ducking back when hit.",
+   "input": "",
+   "numbers": {
+    "interval": "2-4 s"
+   },
+   "feedback": "",
+   "needs": [
+    "enemy-take-cover"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-flank-reposition",
+   "group": "enemies",
+   "what": "When flanked, an enemy moves to better cover.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-take-cover"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-suppress-cover",
+   "group": "enemies",
+   "what": "An enemy keeps firing at the player's cover so they cannot peek, until they are out of sight for a while.",
+   "input": "",
+   "numbers": {
+    "hold": "about 3 s"
+   },
+   "feedback": "rounds hit the cover",
+   "needs": [
+    "enemy-take-cover"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-rush-flush-out",
+   "group": "enemies",
+   "what": "A close-range enemy runs up to drive the player out of cover.",
+   "input": "",
+   "numbers": {
+    "range": "under 6 m"
+   },
+   "feedback": "charge",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-sniper-laser-tell",
+   "group": "enemies",
+   "what": "A far sniper shows a laser line on its target before one heavy shot.",
+   "input": "",
+   "numbers": {},
+   "feedback": "red line",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-caster-shield-allies",
+   "group": "enemies",
+   "what": "A specialist enemy shields its allies and throws powers at the hero, pulling them out of cover.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-regen-pack-rush",
+   "group": "enemies",
+   "what": "Fast raiders rush in packs and heal themselves when not hit.",
+   "input": "",
+   "numbers": {
+    "pack": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-armoured-charger",
+   "group": "enemies",
+   "what": "A large armoured brute charges the hero when they leave cover.",
+   "input": "",
+   "numbers": {},
+   "feedback": "roar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-machine-squad",
+   "group": "enemies",
+   "what": "Machine foot soldiers march in groups with shields over health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-drone-explode",
+   "group": "enemies",
+   "what": "Small flying drones fire light bolts and burst when destroyed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-walker-rear-weak",
+   "group": "enemies",
+   "what": "A big walking machine fires guns and missiles; its back is weak.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-turret-arc",
+   "group": "enemies",
+   "what": "A fixed turret fires across an arc; it can be destroyed or taken over.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "power-hack-machine"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-swarm-melee-rush",
+   "group": "enemies",
+   "what": "Swarms of weak bodies sprint to melee with no cover use.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-suicide-burst",
+   "group": "enemies",
+   "what": "A creature runs at the hero and bursts, hurting all nearby.",
+   "input": "",
+   "numbers": {
+    "radius": "3 m"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-fly-hover-shoot",
+   "group": "enemies",
+   "what": "Flying soldiers float and shoot; when their barrier falls they drop to the ground.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "defence-layers"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-stun-grenade",
+   "group": "enemies",
+   "what": "An enemy throws a stunning grenade.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "boss-possessed-elite",
+   "group": "bosses",
+   "what": "An elite controlled by a distant voice gains barrier and armour, uses powers on cooldown and calls in more enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice lines",
+   "needs": [
+    "defence-layers"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-summon-adds",
+   "group": "bosses",
+   "what": "A boss calls in waves of normal enemies while it fights.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-weak-spot-exposed",
+   "group": "bosses",
+   "what": "A giant boss shows a weak point at set times; only hits there hurt it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "glowing spot",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-phases",
+   "group": "bosses",
+   "what": "When the boss's health falls past set points it changes to new attacks or speeds up.",
+   "input": "",
+   "numbers": {
+    "phases": "unknown"
+   },
+   "feedback": "change effect",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "boss-phases",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-health-bar",
+   "group": "ui-hud",
+   "what": "A large health bar for the boss is shown while the boss fight lasts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at the top or bottom of the screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "bosses",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "wave-arena-cover-rows",
+   "group": "level-pieces",
+   "what": "Fights happen in arenas with rows of cover where enemies arrive in two or three waves.",
+   "input": "",
+   "numbers": {
+    "waves": "2-3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hack-minigame",
+   "group": "puzzles",
+   "what": "Opening locks and safes is a short matching or tracing minigame against a timer.",
+   "input": "match items",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "minigame screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "loot-terminal-credits",
+   "group": "pickups",
+   "what": "Safes, terminals and crates in missions give money or research when opened.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "money gained",
+   "needs": [
+    "hack-minigame"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dialogue-choice-wheel",
+   "group": "dialogue",
+   "what": "Conversation replies appear on a wheel: friendly choices on top, hard ones below, questions on the left.",
+   "input": "stick",
+   "numbers": {
+    "options": "up to 6"
+   },
+   "feedback": "radial menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "dialogue-choices",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "morality-two-meters",
+   "group": "dialogue",
+   "what": "Kind and hard choices raise two separate meters that never cancel each other.",
+   "input": "",
+   "numbers": {
+    "meters": "2"
+   },
+   "feedback": "meter bars",
+   "needs": [
+    "dialogue-choice-wheel"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-option-needs-meter",
+   "group": "dialogue",
+   "what": "Some reply choices appear only if a meter is high enough.",
+   "input": "",
+   "numbers": {},
+   "feedback": "coloured option",
+   "needs": [
+    "morality-two-meters"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "interrupt-prompt",
+   "group": "dialogue",
+   "what": "During some scenes a prompt allows a quick kind or hard action that adds to that meter.",
+   "input": "press when shown",
+   "numbers": {
+    "window": "unknown"
+   },
+   "feedback": "flashing icon",
+   "needs": [
+    "morality-two-meters"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-voiced",
+   "group": "dialogue",
+   "what": "Story scenes are voiced with subtitles.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "world",
+   "what": "A non-interactive scene plays between play parts; it can usually be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "full scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "story-flags",
+   "group": "world",
+   "what": "Earlier choices and events set flags that later scenes read to change what happens.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-import-flags",
+   "group": "save",
+   "what": "A save from the previous game sets earlier choices at the start.",
+   "input": "import",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "story-flags"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "galaxy-map-travel",
+   "group": "world",
+   "what": "Missions are chosen by flying a small ship icon across a map of star systems; fuel is spent travelling between them.",
+   "input": "map",
+   "numbers": {},
+   "feedback": "map with routes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "world-map",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fuel-limited-travel",
+   "group": "economy",
+   "what": "Fuel runs down while travelling and is bought at depots.",
+   "input": "",
+   "numbers": {},
+   "feedback": "fuel gauge",
+   "needs": [
+    "galaxy-map-travel"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "planet-scan-probe",
+   "group": "economy",
+   "what": "Planets are scanned with a moving cross; a readout shows mineral strength and launching a probe collects it.",
+   "input": "move cross, launch",
+   "numbers": {
+    "probes": "limited"
+   },
+   "feedback": "wave readout",
+   "needs": [
+    "galaxy-map-travel"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "research-upgrades",
+   "group": "progression",
+   "what": "Minerals buy upgrades to weapons, powers, armour and the ship at a research station.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "upgrade list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "At a shop the player spends currency on items or upgrades from a list.",
+   "input": "choose item",
+   "numbers": {},
+   "feedback": "shop list, price, sound",
+   "needs": [
+    "currency-counter"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "shops",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "currency-counter",
+   "group": "ui-hud",
+   "what": "A number on screen shows how much currency the player has.",
+   "input": "",
+   "numbers": {},
+   "feedback": "counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "armour-parts-customize",
+   "group": "inventory",
+   "what": "The hero's armour is made from chosen parts that give small bonuses.",
+   "input": "locker",
+   "numbers": {},
+   "feedback": "look changes",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "xp-level-up",
+   "group": "progression",
+   "what": "Defeating enemies or finishing tasks gives experience; enough raises the level and stats.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level-up text and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hub-ship-walk",
+   "group": "world",
+   "what": "Between missions the hero walks a ship with decks, crew to talk to and stations.",
+   "input": "walk",
+   "numbers": {
+    "decks": "4-5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "elevator-deck-select",
+   "group": "interaction",
+   "what": "A lift moves between hub decks from a list.",
+   "input": "use lift",
+   "numbers": {},
+   "feedback": "deck list",
+   "needs": [
+    "hub-ship-walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "recruit-mission",
+   "group": "quests",
+   "what": "Each new squad mate is recruited by a mission; they can be done in any order.",
+   "input": "",
+   "numbers": {
+    "count": "10"
+   },
+   "feedback": "",
+   "needs": [
+    "squad-two-mates"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "loyalty-mission",
+   "group": "quests",
+   "what": "Each squad mate has one personal mission; finishing it makes them loyal, unlocking a power and an outfit.",
+   "input": "",
+   "numbers": {
+    "count": "12"
+   },
+   "feedback": "loyal notice",
+   "needs": [
+    "squad-two-mates"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "side-mission-list",
+   "group": "quests",
+   "what": "Small optional missions are found by scanning planets.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "planet-scan-probe"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "point-of-no-return",
+   "group": "progression",
+   "what": "Starting the last mission locks the player in; unfinished side work is lost.",
+   "input": "",
+   "numbers": {},
+   "feedback": "warning",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "final-role-assign",
+   "group": "quests",
+   "what": "In the last mission the player assigns squad mates to jobs; a wrong pick gets them killed.",
+   "input": "choose",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "loyalty-mission"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "final-survival-outcome",
+   "group": "progression",
+   "what": "Who survives the last mission depends on ship upgrades, loyalty and job picks; all can die, the hero too.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "final-role-assign",
+    "research-upgrades"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ship-upgrade-gate",
+   "group": "progression",
+   "what": "Missing a ship upgrade causes a set squad mate to die in the final run.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "research-upgrades"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "codex-entries",
+   "group": "ui-menus",
+   "what": "A journal holds background entries unlocked during play.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "journal-quest-log",
+   "group": "ui-menus",
+   "what": "A log lists active and finished missions.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "The player picks a difficulty that changes enemy toughness or timing windows.",
+   "input": "menu choice",
+   "numbers": {
+    "levels": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "difficulty",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "save-slots",
+   "group": "save",
+   "what": "Progress is saved into one of several slots, loaded from the title screen.",
+   "input": "menu",
+   "numbers": {
+    "slots": "unknown"
+   },
+   "feedback": "save list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-slots",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "autosave",
+   "group": "save",
+   "what": "Progress is saved automatically at set points.",
+   "input": "",
+   "numbers": {},
+   "feedback": "saving icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "loading-screen",
+   "group": "ui-menus",
+   "what": "A loading screen shows while the next area loads.",
+   "input": "",
+   "numbers": {},
+   "feedback": "loading screen, hints",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "loading-screen",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "squad-voice-callouts",
+   "group": "audio-feedback",
+   "what": "Squad mates call out reloads, kills and threats.",
+   "input": "",
+   "numbers": {},
+   "feedback": "voice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-third-person-follow",
+  "cam-over-shoulder-aim-zoom",
+  "cam-shoulder-swap",
+  "walk",
+  "run",
+  "sprint",
+  "no-jump-context-vault",
+  "cover-snap-to-wall",
+  "cover-low-crouched",
+  "cover-peek-aim",
+  "cover-blind-fire",
+  "cover-corner-swap",
+  "cover-release-roll-out",
+  "cover-vault-over",
+  "dodge-roll",
+  "shoot-aim",
+  "weapon-hitscan",
+  "ammo-clip-reload",
+  "ammo-shared-pickup",
+  "ammo-reserve",
+  "weapon-types-class-locked",
+  "weapon-loadout-before-mission",
+  "weapon-switch",
+  "weapon-heavy-limited",
+  "weapon-sniper-zoom",
+  "headshot-bonus",
+  "melee-quick-strike",
+  "power-cooldown-shared",
+  "power-wheel-pause",
+  "power-hotkey",
+  "power-rank-points",
+  "power-pull-lift",
+  "power-throw-push",
+  "power-warp-strip-barrier",
+  "power-overload-shield",
+  "power-incinerate-armour",
+  "power-hack-machine",
+  "power-charge-dash",
+  "power-cloak-invisible",
+  "power-adrenaline-slow-time",
+  "power-tech-armour",
+  "class-select",
+  "defence-layers",
+  "armour-damage-cut",
+  "power-blocked-by-layer",
+  "shield-regen-delay",
+  "health-points",
+  "shield-health-hud",
+  "blood-screen-low-health",
+  "medi-gel-revive",
+  "death-respawn-checkpoint",
+  "checkpoint-touch",
+  "crosshair",
+  "enemy-health-bar-target",
+  "ammo-counter-hud",
+  "squad-icons-hud",
+  "squad-two-mates",
+  "squad-order-move",
+  "squad-order-power",
+  "ally-auto-cover",
+  "ally-auto-power",
+  "ally-downed-revive",
+  "squad-select-screen",
+  "enemy-take-cover",
+  "enemy-burst-fire",
+  "enemy-lean-out-interval",
+  "enemy-suppress-cover",
+  "enemy-machine-squad",
+  "enemy-drone-explode",
+  "enemy-turret-arc",
+  "boss-phases",
+  "boss-health-bar",
+  "wave-arena-cover-rows",
+  "hack-minigame",
+  "loot-terminal-credits",
+  "dialogue-choice-wheel",
+  "morality-two-meters",
+  "dialogue-option-needs-meter",
+  "interrupt-prompt",
+  "dialogue-voiced",
+  "cutscene-play",
+  "story-flags",
+  "save-import-flags",
+  "galaxy-map-travel",
+  "research-upgrades",
+  "shop-buy-with-currency",
+  "currency-counter",
+  "xp-level-up",
+  "hub-ship-walk",
+  "elevator-deck-select",
+  "recruit-mission",
+  "codex-entries",
+  "journal-quest-log",
+  "difficulty-select",
+  "title-menu",
+  "pause-menu",
+  "settings-menu",
+  "save-slots",
+  "autosave",
+  "loading-screen",
+  "music-per-area",
+  "squad-voice-callouts",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "Cooldown lengths, armour damage cuts and enemy health tables were not found.",
+  "Mission counts, side missions and hub city count are memory.",
+  "Boss phase counts are memory.",
+  "Special ammo types and how much each adds are memory."
+ ]
+}

@@ -1,0 +1,2657 @@
+{
+ "key": "kingdom_hearts",
+ "world": "fixed levels",
+ "camera": [
+  "third person orbit"
+ ],
+ "unit": "world",
+ "atoms": [
+  {
+   "id": "cam-third-person-follow",
+   "group": "camera",
+   "what": "A camera stays behind and above the avatar and follows it.",
+   "input": "",
+   "numbers": {
+    "distance": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "third-person",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-orbit-stick",
+   "group": "camera",
+   "what": "The second stick or mouse turns the follow camera around the avatar.",
+   "input": "right stick or mouse",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "camera-orbit",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cam-recentre",
+   "group": "camera",
+   "what": "A button swings the camera back behind the avatar.",
+   "input": "camera button",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "cam-wall-avoid",
+   "group": "camera",
+   "what": "The camera moves in closer when a wall would come between it and the avatar.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "cam-third-person-follow"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "lock-on-target",
+   "group": "combat-melee",
+   "what": "A button locks the camera and facing onto one enemy; movement circles it.",
+   "input": "lock button",
+   "numbers": {},
+   "feedback": "marker on the target",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "lock-on",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lock-on-cycle-target",
+   "group": "combat-melee",
+   "what": "While locked on, a button moves the lock to the next enemy.",
+   "input": "cycle button",
+   "numbers": {},
+   "feedback": "marker moves",
+   "needs": [
+    "lock-on-target"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "target-auto-face",
+   "group": "combat-melee",
+   "what": "Attacks without a lock turn the hero toward the nearest enemy in range.",
+   "input": "",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "walk",
+   "group": "movement",
+   "what": "The avatar moves on the ground in the direction of the stick or keys at walking speed.",
+   "input": "stick or WASD",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "walk animation, footsteps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "walking",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "run",
+   "group": "movement",
+   "what": "The avatar's normal ground speed is a run; no separate button is needed.",
+   "input": "stick or keys",
+   "numbers": {
+    "speed": "unknown"
+   },
+   "feedback": "run animation",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "turn-to-move-direction",
+   "group": "movement",
+   "what": "The avatar faces the direction it moves.",
+   "input": "",
+   "numbers": {},
+   "feedback": "body turns",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "jump",
+   "group": "movement",
+   "what": "A button launches the avatar upward from the ground; gravity brings it back.",
+   "input": "jump button",
+   "numbers": {
+    "height": "unknown"
+   },
+   "feedback": "jump animation and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "jumping",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "jump-high-ability",
+   "group": "abilities",
+   "what": "A learned ability raises jump height.",
+   "input": "jump",
+   "numbers": {
+    "levels": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "glide-ability",
+   "group": "abilities",
+   "what": "A learned ability lets the hero glide slowly down while holding jump in the air.",
+   "input": "hold jump in air",
+   "numbers": {},
+   "feedback": "glide pose",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "no",
+   "existing_id": "gliding",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "dodge-roll",
+   "group": "movement",
+   "what": "A button rolls the avatar a short distance; during part of the roll it cannot be hurt.",
+   "input": "dodge button",
+   "numbers": {
+    "invulnerable_time": "unknown"
+   },
+   "feedback": "roll animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "dodge-roll",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "ledge-grab",
+   "group": "movement",
+   "what": "Reaching for a ledge edge in a jump catches it; the avatar can then pull up.",
+   "input": "jump at ledge",
+   "numbers": {},
+   "feedback": "hang pose",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "ledge-grab",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "swim-form-world",
+   "group": "movement",
+   "what": "In some worlds the hero takes another body that swims freely underwater in three dimensions.",
+   "input": "stick and buttons",
+   "numbers": {},
+   "feedback": "swim animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "no",
+   "existing_id": "swimming",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "fly-world-ability",
+   "group": "movement",
+   "what": "In one world the hero can fly freely.",
+   "input": "hold jump",
+   "numbers": {},
+   "feedback": "flying pose",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 9,
+   "ai_uses": "no",
+   "existing_id": "flying",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "melee-attack",
+   "group": "combat-melee",
+   "what": "A button swings a close-range attack that damages what it hits in front.",
+   "input": "attack button",
+   "numbers": {
+    "damage": "unknown",
+    "range": "unknown"
+   },
+   "feedback": "swing animation, hit sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "melee-attack",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "melee-combo-chain",
+   "group": "combat-melee",
+   "what": "Pressing attack again in rhythm chains swings into a combo with a stronger finisher.",
+   "input": "repeated attack",
+   "numbers": {
+    "hits": "unknown"
+   },
+   "feedback": "different swing per step",
+   "needs": [
+    "melee-attack"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "combos",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "combo-length-ability",
+   "group": "abilities",
+   "what": "Learned abilities make the combo longer and add finishers.",
+   "input": "",
+   "numbers": {
+    "hits": "3 at start"
+   },
+   "feedback": "new finisher animations",
+   "needs": [
+    "melee-combo-chain"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "combos",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "aerial-combo",
+   "group": "combat-melee",
+   "what": "Attacks can be chained in the air against airborne enemies.",
+   "input": "attack in air",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "melee-combo-chain"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "block-guard",
+   "group": "combat-melee",
+   "what": "Holding a button blocks frontal attacks, taking no or less damage.",
+   "input": "hold block",
+   "numbers": {},
+   "feedback": "guard pose, clang",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "blocking",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "guard-ability-learn",
+   "group": "abilities",
+   "what": "Guarding is itself a learned ability that blocks frontal hits with a well-timed press.",
+   "input": "guard button",
+   "numbers": {},
+   "feedback": "clang",
+   "needs": [
+    "block-guard"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "command-menu-realtime",
+   "group": "ui-hud",
+   "what": "A menu in the corner lists attack, magic, items and summon; picking from it acts at once while the fight keeps running.",
+   "input": "menu up/down and confirm",
+   "numbers": {},
+   "feedback": "menu in a corner",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-shortcut-buttons",
+   "group": "ui-hud",
+   "what": "Up to three spells can be set on shoulder-button shortcuts for instant casting.",
+   "input": "shoulder plus button",
+   "numbers": {
+    "slots": "3"
+   },
+   "feedback": "shortcut list",
+   "needs": [
+    "command-menu-realtime"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-points",
+   "group": "health",
+   "what": "The avatar has a pool of health; damage lowers it and at zero the avatar dies.",
+   "input": "",
+   "numbers": {
+    "max": "unknown"
+   },
+   "feedback": "health bar or icons",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-points",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "health-bar-hud",
+   "group": "ui-hud",
+   "what": "A bar or row of icons on screen shows current health.",
+   "input": "",
+   "numbers": {},
+   "feedback": "health bar",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "health-bar",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "magic-points",
+   "group": "abilities",
+   "what": "A magic bar is spent by spells and refilled by melee hits and orbs.",
+   "input": "",
+   "numbers": {},
+   "feedback": "magic bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mp-cost-spells",
+   "group": "abilities",
+   "what": "Each spell uses magic points; with too few it cannot be cast.",
+   "input": "",
+   "numbers": {
+    "costs": "unknown"
+   },
+   "feedback": "magic bar",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "mp-refill-on-melee",
+   "group": "abilities",
+   "what": "Each melee hit that lands refills a little magic.",
+   "input": "hit enemies",
+   "numbers": {},
+   "feedback": "magic bar rises",
+   "needs": [
+    "magic-points"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "spell-fire-bolt",
+   "group": "abilities",
+   "what": "A fire spell shoots a fireball at the target.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "fireball",
+   "needs": [
+    "mp-cost-spells"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "magic-spells",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "spell-ice-burst",
+   "group": "abilities",
+   "what": "An ice spell makes a burst of ice at the target.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "ice shards",
+   "needs": [
+    "mp-cost-spells"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "magic-spells",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "spell-thunder-area",
+   "group": "abilities",
+   "what": "A thunder spell strikes bolts on enemies round the hero.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "lightning",
+   "needs": [
+    "mp-cost-spells"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "magic-spells",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "spell-heal-self",
+   "group": "abilities",
+   "what": "A heal spell restores the hero's health, at a large magic cost.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "sparkles",
+   "needs": [
+    "mp-cost-spells"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "magic-spells",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "spell-gravity-crush",
+   "group": "abilities",
+   "what": "A gravity spell cuts a share of a target's health.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "dark sphere",
+   "needs": [
+    "mp-cost-spells"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "no",
+   "existing_id": "magic-spells",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "spell-stop-freeze",
+   "group": "abilities",
+   "what": "A stop spell freezes enemies in time for a while.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "time freeze",
+   "needs": [
+    "mp-cost-spells"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "no",
+   "existing_id": "magic-spells",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "spell-wind-shield",
+   "group": "abilities",
+   "what": "A wind spell wraps the hero in a shield that blocks hits.",
+   "input": "cast",
+   "numbers": {},
+   "feedback": "wind swirl",
+   "needs": [
+    "mp-cost-spells"
+   ],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "no",
+   "existing_id": "magic-spells",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "spell-level-upgrade",
+   "group": "progression",
+   "what": "Each spell gains stronger levels when found again.",
+   "input": "",
+   "numbers": {
+    "levels": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "mp-cost-spells"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "summon-gem-ally",
+   "group": "abilities",
+   "what": "A summon gem calls a helper creature that fights or heals for a short time, removing the companions while it lasts.",
+   "input": "summon command",
+   "numbers": {
+    "duration": "20-30 s",
+    "summons": "6"
+   },
+   "feedback": "big entrance",
+   "needs": [
+    "magic-points"
+   ],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "summons",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "item-quick-slots",
+   "group": "inventory",
+   "what": "A few healing items are set in quick slots for use in battle.",
+   "input": "items command",
+   "numbers": {
+    "slots": "unknown"
+   },
+   "feedback": "slot list",
+   "needs": [
+    "command-menu-realtime"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "hotbar",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "potion-heal-hp",
+   "group": "pickups",
+   "what": "A drink restores health.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "heal sparkle",
+   "needs": [
+    "item-quick-slots"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "healing-items",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "ether-restore-mp",
+   "group": "pickups",
+   "what": "A drink restores magic.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "item-quick-slots"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "tent-rest-save",
+   "group": "save",
+   "what": "A tent item at a save point restores the party.",
+   "input": "use at save",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "save-point"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "orb-drop-hp",
+   "group": "pickups",
+   "what": "Defeated enemies and broken objects drop small orbs that restore health.",
+   "input": "walk near",
+   "numbers": {},
+   "feedback": "orbs fly to the hero",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "orb-drop-mp",
+   "group": "pickups",
+   "what": "Blue orbs restore magic.",
+   "input": "walk near",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "orb-drop-hp"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "currency-pickup",
+   "group": "pickups",
+   "what": "Coins or money items lie about or drop and add to a currency count when touched.",
+   "input": "walk over",
+   "numbers": {},
+   "feedback": "count rises, chime",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "pickups",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "orb-magnet-pull",
+   "group": "pickups",
+   "what": "Orbs near the hero fly to him on their own.",
+   "input": "",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "orb-drop-hp"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "currency-counter",
+   "group": "ui-hud",
+   "what": "A number on screen shows how much currency the player has.",
+   "input": "",
+   "numbers": {},
+   "feedback": "counter",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "shop-buy-with-currency",
+   "group": "economy",
+   "what": "At a shop the player spends currency on items or upgrades from a list.",
+   "input": "choose item",
+   "numbers": {},
+   "feedback": "shop list, price, sound",
+   "needs": [
+    "currency-counter"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "shops",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "item-synthesis-materials",
+   "group": "crafting",
+   "what": "A crafter makes new items from materials dropped by enemies.",
+   "input": "pick recipe",
+   "numbers": {},
+   "feedback": "synthesis list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "crafting",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "material-drop",
+   "group": "pickups",
+   "what": "Some enemies drop crafting materials.",
+   "input": "",
+   "numbers": {
+    "chance": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "loot-drop-from-enemy"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "loot-drops",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "loot-drop-from-enemy",
+   "group": "pickups",
+   "what": "A killed enemy may drop an item or currency.",
+   "input": "",
+   "numbers": {
+    "chance": "unknown"
+   },
+   "feedback": "item pops out",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "loot-drops",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "xp-level-up",
+   "group": "progression",
+   "what": "Defeating enemies or finishing tasks gives experience; enough raises the level and stats.",
+   "input": "",
+   "numbers": {},
+   "feedback": "level-up text and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "xp-levels",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "level-cap",
+   "group": "progression",
+   "what": "Levels stop at a cap.",
+   "input": "",
+   "numbers": {
+    "cap": "99"
+   },
+   "feedback": "",
+   "needs": [
+    "xp-level-up"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "start-stat-choice",
+   "group": "progression",
+   "what": "A choice at the start sets which of strength, defence or magic grows fastest, changing when abilities arrive.",
+   "input": "pick an item",
+   "numbers": {
+    "choices": "3"
+   },
+   "feedback": "",
+   "needs": [
+    "xp-level-up"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-unlock-on-level",
+   "group": "progression",
+   "what": "New abilities arrive at set levels.",
+   "input": "",
+   "numbers": {},
+   "feedback": "ability message",
+   "needs": [
+    "xp-level-up"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ability-equip-points",
+   "group": "progression",
+   "what": "Learned abilities are switched on or off against a limited ability point budget.",
+   "input": "ability menu",
+   "numbers": {
+    "points": "unknown"
+   },
+   "feedback": "ability list",
+   "needs": [
+    "ability-unlock-on-level"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "equipment-slots",
+   "group": "inventory",
+   "what": "Weapons and accessories go into equip slots that change stats.",
+   "input": "equip menu",
+   "numbers": {},
+   "feedback": "stat change preview",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "equipment",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "weapon-key-variants",
+   "group": "weapons",
+   "what": "Different key-weapons found or earned change reach, strength and magic.",
+   "input": "equip",
+   "numbers": {},
+   "feedback": "weapon model changes",
+   "needs": [
+    "equipment-slots"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "party-two-companions",
+   "group": "allies",
+   "what": "Two computer companions fight alongside in most worlds.",
+   "input": "",
+   "numbers": {},
+   "feedback": "their bars on screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "party-members",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ally-follow-leader",
+   "group": "allies",
+   "what": "AI teammates stay within a short distance of the player along the route.",
+   "input": "",
+   "numbers": {
+    "range": "5-10 m"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ally-attack-nearest-enemy",
+   "group": "allies",
+   "what": "Companions attack the enemy nearest to them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "party-two-companions"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ally-heal-hero-low",
+   "group": "allies",
+   "what": "A healer companion casts heal on the hero when his health is low.",
+   "input": "",
+   "numbers": {
+    "threshold": "unknown"
+   },
+   "feedback": "heal sparkle",
+   "needs": [
+    "party-two-companions"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ally-strategy-options",
+   "group": "allies",
+   "what": "The player sets a few behaviour options for each companion (attack often, use items, save magic).",
+   "input": "menu",
+   "numbers": {
+    "options": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "party-two-companions"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "squad-command",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "ally-world-swap",
+   "group": "allies",
+   "what": "Some worlds swap one companion for a local one with its own attacks.",
+   "input": "party menu",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "party-two-companions"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ally-knocked-out-revive",
+   "group": "allies",
+   "what": "A companion at zero health falls and gets back up after a while.",
+   "input": "",
+   "numbers": {
+    "time": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "party-two-companions"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "downed-revive",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "party-bars-hud",
+   "group": "ui-hud",
+   "what": "Companion health bars are shown with the hero's.",
+   "input": "",
+   "numbers": {},
+   "feedback": "small bars",
+   "needs": [
+    "party-two-companions"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "game-over-retry",
+   "group": "save",
+   "what": "At zero health a continue screen restarts from the area entrance or the boss start.",
+   "input": "continue",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [
+    "lives-counter"
+   ],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "instant-retry",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "save-point",
+   "group": "save",
+   "what": "The game saves only at fixed save spots in the world.",
+   "input": "use the save spot",
+   "numbers": {},
+   "feedback": "save menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-load",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "save-point-heal",
+   "group": "save",
+   "what": "Standing on a save point slowly restores health and magic.",
+   "input": "stand on it",
+   "numbers": {},
+   "feedback": "glow",
+   "needs": [
+    "save-point"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "save-point-world-travel",
+   "group": "world",
+   "what": "Save points let the hero leave the world for the flight map.",
+   "input": "menu at save point",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "save-point"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "world-hub-town",
+   "group": "world",
+   "what": "A hub town is revisited between worlds and holds shops and crafters.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "hub-world",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "world-room-cluster",
+   "group": "world",
+   "what": "Each world is a cluster of rooms joined by doors with loading between them.",
+   "input": "walk through door",
+   "numbers": {
+    "rooms": "4-8"
+   },
+   "feedback": "fade",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "room-graph",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "world-keyhole-seal",
+   "group": "progression",
+   "what": "After a world's boss its hidden keyhole is found and sealed, finishing the world.",
+   "input": "use at keyhole",
+   "numbers": {},
+   "feedback": "beam scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "goal-gates",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "world-unlock-story-flags",
+   "group": "progression",
+   "what": "New worlds open by story flags and by flight route pieces found.",
+   "input": "",
+   "numbers": {
+    "worlds": "13 reachable"
+   },
+   "feedback": "new world on map",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "door-open",
+   "group": "level-pieces",
+   "what": "A door opens when the avatar uses or approaches it.",
+   "input": "use or walk into",
+   "numbers": {},
+   "feedback": "door swings, sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "door-locked-key",
+   "group": "level-pieces",
+   "what": "A locked door opens only if the player carries its key.",
+   "input": "use door with key",
+   "numbers": {},
+   "feedback": "lock sound, key icon",
+   "needs": [
+    "door-open"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "keys-and-doors",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "switch-lever",
+   "group": "level-pieces",
+   "what": "A lever or switch changes the state of something elsewhere (door, bridge, platform).",
+   "input": "use or hit",
+   "numbers": {},
+   "feedback": "lever moves, linked thing reacts",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "switches",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "push-object",
+   "group": "interaction",
+   "what": "Walking against a movable object pushes it along the ground.",
+   "input": "walk into object",
+   "numbers": {},
+   "feedback": "pushing pose, scrape sound",
+   "needs": [
+    "walk"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "pushing-blocks",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "block-puzzle-stack",
+   "group": "puzzles",
+   "what": "Blocks are pushed and stacked to climb or open a way.",
+   "input": "push, climb",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "push-object"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "pushing-blocks",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "platform-section",
+   "group": "level-pieces",
+   "what": "Jumping sections over platforms and ledges lead to hidden spots.",
+   "input": "jump",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "jump"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "chest-open-item",
+   "group": "pickups",
+   "what": "Opening a chest gives the item inside once.",
+   "input": "use",
+   "numbers": {},
+   "feedback": "lid opens, item name",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "treasure-chests",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "breakable-object",
+   "group": "level-pieces",
+   "what": "Some objects break when hit, sometimes giving an item.",
+   "input": "attack it",
+   "numbers": {},
+   "feedback": "breaks into pieces",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "destructible-props",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "collectible-hidden",
+   "group": "pickups",
+   "what": "Hidden collectibles are placed about the levels; a count of found ones is kept.",
+   "input": "walk over",
+   "numbers": {
+    "total": "unknown"
+   },
+   "feedback": "counter, jingle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "collectibles",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "map-screen",
+   "group": "ui-menus",
+   "what": "A full-screen map of explored areas can be opened.",
+   "input": "map button",
+   "numbers": {},
+   "feedback": "map screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "map-screen",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "minimap-hud",
+   "group": "ui-hud",
+   "what": "A small map in a corner shows the surroundings and marks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "minimap",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "minimap",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-health-light-medium-heavy",
+   "group": "enemies",
+   "what": "Enemies come in health classes taking about 1-2, 3-6 or 7-15 hits at the start blade.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-spawn-room-entry",
+   "group": "enemies",
+   "what": "Enemies appear out of dark puddles when the hero enters a room or area.",
+   "input": "",
+   "numbers": {},
+   "feedback": "dark puddle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-pack-crawler",
+   "group": "enemies",
+   "what": "Low crawlers come in packs of 3 to 8, leap and claw twice, and can sink into the floor.",
+   "input": "",
+   "numbers": {
+    "pack": "3-8",
+    "sight": "12 m"
+   },
+   "feedback": "sink into shadow",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-chase-on-sight",
+   "group": "enemies",
+   "what": "An enemy that sees the player moves toward them.",
+   "input": "",
+   "numbers": {
+    "sight_range": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "enemy-ai",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-melee-lunge",
+   "group": "enemies",
+   "what": "An enemy close enough winds up and strikes or lunges at the player.",
+   "input": "",
+   "numbers": {
+    "windup": "unknown"
+   },
+   "feedback": "windup animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-hop-leap",
+   "group": "enemies",
+   "what": "An enemy crouches as a tell and leaps in an arc toward the avatar, then waits; big ones hop several times.",
+   "input": "",
+   "numbers": {},
+   "feedback": "crouch tell",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-guard-front-weak-back",
+   "group": "enemies",
+   "what": "A big slow enemy guards its front with its belly and is weak from behind.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bounce off sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-shield-front",
+   "group": "enemies",
+   "what": "An enemy's shield blocks hits from the front; it must be hit from behind or after its attack.",
+   "input": "",
+   "numbers": {},
+   "feedback": "clang on block",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "blocking",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-element-caster",
+   "group": "enemies",
+   "what": "Floating casters keep 6-10 m away and cast fire, ice or thunder after a short windup, or heal others.",
+   "input": "",
+   "numbers": {
+    "range": "6-10 m",
+    "windup": "2 s"
+   },
+   "feedback": "windup glow",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-weak-to-element",
+   "group": "enemies",
+   "what": "An elemental enemy takes more damage from the opposite element and less from its own.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-support-heal-others",
+   "group": "enemies",
+   "what": "A support enemy heals or buffs nearby enemies.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-fly-circle-dive",
+   "group": "enemies",
+   "what": "A flier circles and dives at the hero every few seconds.",
+   "input": "",
+   "numbers": {
+    "interval": "about 5 s"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-pounce-claw",
+   "group": "enemies",
+   "what": "A beast bounds at the hero, pounces and spins its claws.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-wall-bounce-ricochet",
+   "group": "enemies",
+   "what": "A bouncing beast springs off walls toward the hero.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-statue-wake-dive",
+   "group": "enemies",
+   "what": "A statue stays still until the hero comes close, then flies and dives.",
+   "input": "",
+   "numbers": {
+    "range": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-wing-swoop-tail",
+   "group": "enemies",
+   "what": "A winged enemy swoops, tail-slaps and fires a breath bolt.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-steal-and-flee",
+   "group": "enemies",
+   "what": "A thief runs in, steals an item or money and flees; killing it gets it back.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stolen item pop-up",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-spore-cloud",
+   "group": "enemies",
+   "what": "A plant or fungus enemy releases a cloud that hurts while inside it.",
+   "input": "",
+   "numbers": {},
+   "feedback": "cloud",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-flee-keep-distance",
+   "group": "enemies",
+   "what": "A rare enemy runs away when the hero keeps distance and gives a rare drop.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "damage-on-contact",
+   "group": "damage",
+   "what": "Touching an enemy or hazard costs health.",
+   "input": "",
+   "numbers": {
+    "amount": "unknown"
+   },
+   "feedback": "flash and knockback",
+   "needs": [
+    "health-points"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "enemy-contact-damage",
+   "group": "enemies",
+   "what": "An enemy hurts the player just by touching them.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "damage-on-contact"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-roll-bounce",
+   "group": "enemies",
+   "what": "A rolling enemy rolls along surfaces and bounces off walls.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "enemy-contact-damage"
+   ],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-ship-gun-platform",
+   "group": "enemies",
+   "what": "A ship-sized gun platform fires shells over a deck.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-water-strike-below",
+   "group": "enemies",
+   "what": "Water enemies wait under the surface and strike from below or sting.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-teleport-caster",
+   "group": "enemies",
+   "what": "A floating caster vanishes and reappears a few metres away every few seconds, then fires a bolt.",
+   "input": "",
+   "numbers": {
+    "hop": "3 to 8 m",
+    "interval": "2 to 3 s"
+   },
+   "feedback": "fade out and in",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-heavy-sword-block",
+   "group": "enemies",
+   "what": "An armoured knight swings a heavy sword and blocks.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-invisible-flicker",
+   "group": "enemies",
+   "what": "An invisible enemy shows only as a flicker and attacks from near.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flicker",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 8,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-drill-ram",
+   "group": "enemies",
+   "what": "A spinning drill-top spins in to ram.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-fixed-shooter-pattern",
+   "group": "enemies",
+   "what": "A fixed gun fires in a set rhythm from long range.",
+   "input": "",
+   "numbers": {
+    "interval": "2 s"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-mirror-hero",
+   "group": "enemies",
+   "what": "A dark copy of the hero mirrors his combos.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 12,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-float-burst",
+   "group": "enemies",
+   "what": "Floating spheres drift in groups and burst on the hero.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 12,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "low"
+  },
+  {
+   "id": "enemy-summon-wave",
+   "group": "enemies",
+   "what": "Near a boss, enemies are called in waves of four.",
+   "input": "",
+   "numbers": {
+    "wave": "4"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-mimic-wake",
+   "group": "enemies",
+   "what": "An enemy disguised as a harmless object or fallen body wakes when hit or approached.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "enemy-death-effect",
+   "group": "enemies",
+   "what": "A killed enemy plays a death effect and disappears.",
+   "input": "",
+   "numbers": {},
+   "feedback": "burst or fall animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hit-flash",
+   "group": "audio-feedback",
+   "what": "A struck character flashes or tints for a moment and a hit sound plays.",
+   "input": "",
+   "numbers": {},
+   "feedback": "flash and sound",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "hit-feedback",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "knockback-on-hit",
+   "group": "damage",
+   "what": "A hit pushes the target away from the source.",
+   "input": "",
+   "numbers": {},
+   "feedback": "the body is pushed back",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "knockback",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "damage-numbers",
+   "group": "ui-hud",
+   "what": "Numbers pop up over a target showing damage dealt.",
+   "input": "",
+   "numbers": {},
+   "feedback": "floating numbers",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "damage-numbers",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "boss-health-bar",
+   "group": "ui-hud",
+   "what": "A large health bar for the boss is shown while the boss fight lasts.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar at the top or bottom of the screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "bosses",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-phases",
+   "group": "bosses",
+   "what": "When the boss's health falls past set points it changes to new attacks or speeds up.",
+   "input": "",
+   "numbers": {
+    "phases": "unknown"
+   },
+   "feedback": "change effect",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "boss-phases",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-arena-lock",
+   "group": "bosses",
+   "what": "Entering a boss room closes the way out until the boss is beaten.",
+   "input": "",
+   "numbers": {},
+   "feedback": "doors close",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-hands-then-head",
+   "group": "bosses",
+   "what": "A giant boss's floating hands must be hit to bring its head into reach.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-detached-parts",
+   "group": "bosses",
+   "what": "A boss's limbs move and attack on their own; destroying them exposes the core body.",
+   "input": "",
+   "numbers": {},
+   "feedback": "parts fall",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "boss-multi-form",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "boss-spin-fire-arcs",
+   "group": "bosses",
+   "what": "A staff boss spins fast and throws arcs of fire.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-invisible-ambush",
+   "group": "bosses",
+   "what": "A boss turns invisible and strikes from hiding.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-segmented-body",
+   "group": "bosses",
+   "what": "A long segmented boss is hit at the head or tail and burrows.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-caged-core",
+   "group": "bosses",
+   "what": "A boss hides its weak core in a cage that must be jumped into and out of.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-spawn-adds",
+   "group": "bosses",
+   "what": "A boss stays out of reach and releases waves of small enemies.",
+   "input": "",
+   "numbers": {
+    "adds": "3 to 5"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-transform-final",
+   "group": "bosses",
+   "what": "A villain boss changes into a huge form for the last part of its fight.",
+   "input": "",
+   "numbers": {},
+   "feedback": "transformation",
+   "needs": [
+    "boss-phases"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-mirror-copy-fast",
+   "group": "bosses",
+   "what": "A dark copy of the hero mirrors his combos, faster.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 12,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-final-multistage",
+   "group": "bosses",
+   "what": "The final boss has several stages with many attack sets and flight between them.",
+   "input": "",
+   "numbers": {
+    "stages": "unknown"
+   },
+   "feedback": "",
+   "needs": [
+    "boss-phases"
+   ],
+   "excludes": [],
+   "first_unit": 14,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "boss-optional-superboss",
+   "group": "bosses",
+   "what": "Optional hard bosses with long health bars wait in set places.",
+   "input": "",
+   "numbers": {
+    "count": "3"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 10,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tournament-arena-cups",
+   "group": "quests",
+   "what": "An arena runs cups of set fights for prizes, including hard duels.",
+   "input": "enter cup",
+   "numbers": {},
+   "feedback": "bracket",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "tournament-bracket",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "rail-shooter-travel",
+   "group": "vehicles",
+   "what": "Flights between worlds are on-rails shooting stages.",
+   "input": "steer and fire",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "yes",
+   "existing_id": "on-rails",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "ship-builder-blocks",
+   "group": "building",
+   "what": "The flying ship is built from blocks on a grid.",
+   "input": "place blocks",
+   "numbers": {},
+   "feedback": "builder screen",
+   "needs": [
+    "rail-shooter-travel"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "no",
+   "existing_id": "vehicle-building",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "warp-drive-visited",
+   "group": "world",
+   "what": "A later drive warps straight to visited worlds without a flight stage.",
+   "input": "choose world",
+   "numbers": {},
+   "feedback": "",
+   "needs": [
+    "rail-shooter-travel"
+   ],
+   "excludes": [],
+   "first_unit": 6,
+   "ai_uses": "no",
+   "existing_id": "fast-travel",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "world-map-route-select",
+   "group": "ui-menus",
+   "what": "A world map shows reachable worlds and routes to fly.",
+   "input": "pick world",
+   "numbers": {},
+   "feedback": "world map",
+   "needs": [
+    "rail-shooter-travel"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "overworld-map",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "minigame-collect-race",
+   "group": "quests",
+   "what": "Small optional games (gathering, racing, flying) give prizes.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "npc-shopkeeper-crafter",
+   "group": "allies",
+   "what": "Small creature shopkeepers sell items and craft.",
+   "input": "talk",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "npc-talk-at-mark",
+   "group": "allies",
+   "what": "A character stays at a set spot, turns to face the player when near and speaks fixed lines.",
+   "input": "",
+   "numbers": {
+    "stay_range": "3 m"
+   },
+   "feedback": "head turns, subtitle",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "dialogue-box",
+   "group": "dialogue",
+   "what": "A character's lines appear in a text box, advanced by a button.",
+   "input": "advance button",
+   "numbers": {},
+   "feedback": "text box, voice or beeps",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "dialogue",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "cutscene-play",
+   "group": "world",
+   "what": "A non-interactive scene plays between play parts; it can usually be skipped.",
+   "input": "skip button",
+   "numbers": {},
+   "feedback": "full scene",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "cutscenes",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "tutorial-prompt",
+   "group": "ui-hud",
+   "what": "Short on-screen hints teach a control the first time it is needed.",
+   "input": "",
+   "numbers": {},
+   "feedback": "hint text",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "tutorial-prompts",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "title-menu",
+   "group": "ui-menus",
+   "what": "A title screen offers start, continue, options and quit.",
+   "input": "menu keys",
+   "numbers": {},
+   "feedback": "title screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "title-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "pause-menu",
+   "group": "ui-menus",
+   "what": "A button pauses play and opens a menu to resume, change options or quit.",
+   "input": "pause button",
+   "numbers": {},
+   "feedback": "pause menu",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "pause-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "save-slots",
+   "group": "save",
+   "what": "Progress is saved into one of several slots, loaded from the title screen.",
+   "input": "menu",
+   "numbers": {
+    "slots": "unknown"
+   },
+   "feedback": "save list",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "save-slots",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "settings-menu",
+   "group": "ui-menus",
+   "what": "A menu changes sound volume, controls and display.",
+   "input": "menu",
+   "numbers": {},
+   "feedback": "options screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "settings-menu",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "difficulty-select",
+   "group": "ui-menus",
+   "what": "The player picks a difficulty that changes enemy toughness or timing windows.",
+   "input": "menu choice",
+   "numbers": {
+    "levels": "unknown"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "difficulty",
+   "source": "memory",
+   "sure": "low"
+  },
+  {
+   "id": "loading-screen",
+   "group": "ui-menus",
+   "what": "A loading screen shows while the next area loads.",
+   "input": "",
+   "numbers": {},
+   "feedback": "loading screen, hints",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "loading-screen",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-per-area",
+   "group": "audio-feedback",
+   "what": "Each area or situation has its own music that changes when the situation does.",
+   "input": "",
+   "numbers": {},
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "boss-music",
+   "group": "audio-feedback",
+   "what": "Boss fights play their own music.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "high"
+  },
+  {
+   "id": "achievements-list",
+   "group": "meta",
+   "what": "Set feats award achievements or trophies kept in a list.",
+   "input": "",
+   "numbers": {},
+   "feedback": "pop-up notice",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "no",
+   "existing_id": "achievements",
+   "source": "breakdown",
+   "sure": "low"
+  }
+ ],
+ "unit1_atoms": [
+  "cam-third-person-follow",
+  "cam-orbit-stick",
+  "cam-recentre",
+  "cam-wall-avoid",
+  "lock-on-target",
+  "lock-on-cycle-target",
+  "target-auto-face",
+  "walk",
+  "run",
+  "turn-to-move-direction",
+  "jump",
+  "ledge-grab",
+  "melee-attack",
+  "melee-combo-chain",
+  "block-guard",
+  "command-menu-realtime",
+  "health-points",
+  "health-bar-hud",
+  "mp-cost-spells",
+  "item-quick-slots",
+  "potion-heal-hp",
+  "orb-drop-hp",
+  "currency-pickup",
+  "orb-magnet-pull",
+  "currency-counter",
+  "loot-drop-from-enemy",
+  "xp-level-up",
+  "level-cap",
+  "start-stat-choice",
+  "game-over-retry",
+  "save-point",
+  "save-point-heal",
+  "world-room-cluster",
+  "chest-open-item",
+  "breakable-object",
+  "map-screen",
+  "minimap-hud",
+  "enemy-health-light-medium-heavy",
+  "enemy-spawn-room-entry",
+  "enemy-pack-crawler",
+  "enemy-chase-on-sight",
+  "enemy-melee-lunge",
+  "damage-on-contact",
+  "enemy-death-effect",
+  "hit-flash",
+  "knockback-on-hit",
+  "damage-numbers",
+  "boss-health-bar",
+  "boss-phases",
+  "boss-arena-lock",
+  "boss-hands-then-head",
+  "npc-talk-at-mark",
+  "dialogue-box",
+  "cutscene-play",
+  "tutorial-prompt",
+  "title-menu",
+  "pause-menu",
+  "save-slots",
+  "settings-menu",
+  "difficulty-select",
+  "loading-screen",
+  "music-per-area",
+  "boss-music",
+  "achievements-list"
+ ],
+ "not_sure": [
+  "Which movement abilities (glide, dodge roll, high jump) unlock at which level is from memory.",
+  "Enemy sight ranges, caster distances and dive intervals are from memory.",
+  "Companion strategy options and their exact effect are from memory.",
+  "Summon duration (20-30 s) is from memory.",
+  "Level cap 99 and the magic list are from memory."
+ ]
+}

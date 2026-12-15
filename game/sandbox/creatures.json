@@ -1,0 +1,474 @@
+{
+	"_about": "Block sandbox creatures, keyed by the model's name in assets/index.json (its motion comes from the model's anim category, ps1/ps1_creature.gd). One shared AI (game/creature_ai.gd) reads these traits; nothing is written per creature. called: the name said in game events. behaviour: passive (wanders, flees when hit) | hostile (chases the player within 16 m and hits in reach) | neutral (wanders; hostile for 20 s after being hit; angered_by [\"hit\", \"looked_at\", \"near\"] (default [\"hit\"]) with look_range m (24), look_time s (0.3), near_range m (3); calms_after: s unseen before it calms) | ranged (keeps range [near, far] metres from the player and shoots a bolt every reload seconds). health, damage (per hit or bolt), speed (m/s). spawn: day | night (night = only at light level 0: no sky light and no torch, lamp or glowshard near; creature_ai.gd light_level). burns_in_daylight: smoulders under open sky by day (2 health a second). leaves_at_dawn: walks off and is gone by day. tameable + tame_food + feeds: feed it that many times (hold the food, use button on it) and it is yours; follows_owner: a tamed one follows and fights what threatens you. rideable: a flag only (riding is not built). on: the top blocks it may appear on; group: [fewest, most] appearing together; drops: [[item, fewest, most]] or [[item, fewest, most, chance]] (chance 0..1: rolled first, then the count; default 1). A record overrides any of this in its sandbox spec: \"creatures\": {\"tameable\": \"all\" | \"none\" | \"default\", \"hostile\": \"none\" | \"default\", \"<name>\": {trait: value}}. villager: wanders round its village by day, goes into its hut at night, never fights; the use button on one opens its trades (village.json). spawn may also be a realm's name (realms.json): it appears only there, in that realm's dark at any hour. dragon: flies round its realm's middle (circle: [radius, height]), breathes a fan of embers and dives at the player (attacks); in the air a hit does air_damage of itself; ringing a bell stone brings it down to rest land_offset m beside the bell for land_time s; its jaw opens for jaw_time s at each breath. model: the index model (or the built-in blocky_human, six boxes made in code) to use instead of the key; several entries may share one. tint: one colour for every part; c: {part: colour} per part. scale: the model made that much bigger, a number or [x, y, z] (height and hit box follow y, the width the larger of x and z). xp: experience it leaves when it falls. h, r: body height and half width when the index has no size. The record override also takes \"boss\": \"none\" (no dragon).",
+	"creatures": {
+		"tallerman": {
+			"tint": "#101010",
+			"scale": [1, 2.4, 1],
+			"teleport": {
+				"range": 8,
+				"cooldown": 4,
+				"when": ["looked_at"], 
+				"liquids": false
+			},
+			"carry": true,
+			"takes_blocks": true,
+			"takes": ["dirt", "sand"],
+			"attacks": [{
+				"range": [0, 1.7],
+				"every": 1,
+				"damage": 4,
+				"lethal": false,
+				"shape": "target" }],
+			"called": "tallerman",
+			"model": "blocky_human",
+			"behaviour": "neutral",
+			"health": 20,
+			"damage": 4,
+			"speed": 1.6,
+			"spawn": "night",
+			"on": [
+				"grass",
+				"dirt",
+				"sand",
+				"snow",
+				"gravel"
+			],
+			"group": [
+				1,
+				1
+			],
+			"drops": [],
+			"xp": 5
+		},
+		"goat": {
+			"called": "goat",
+			"behaviour": "passive",
+			"health": 8,
+			"damage": 1,
+			"speed": 1.3,
+			"spawn": "day",
+			"on": [
+				"grass",
+				"snow"
+			],
+			"group": [
+				1,
+				3
+			],
+			"tame_food": "fruit",
+			"feeds": 2,
+			"follows_owner": true,
+			"drops": [
+				[
+					"raw_meat",
+					1,
+					2
+				],
+				[
+					"hide",
+					0,
+					1
+				]
+			],
+			"xp": 1
+		},
+		"boar": {
+			"called": "boar",
+			"behaviour": "passive",
+			"health": 10,
+			"damage": 2,
+			"speed": 1.2,
+			"spawn": "day",
+			"on": [
+				"grass"
+			],
+			"group": [
+				1,
+				2
+			],
+			"tame_food": "fruit",
+			"feeds": 2,
+			"follows_owner": true,
+			"drops": [
+				[
+					"raw_meat",
+					1,
+					3
+				],
+				[
+					"hide",
+					0,
+					1
+				]
+			],
+			"xp": 1
+		},
+		"horse": {"called": "horse", "behaviour": "passive", "health": 14, "damage": 1, "speed": 2.2, "spawn": "day", "on": ["grass"], "group": [1, 2],
+			"tame_food": "fruit", "feeds": 3, "follows_owner": true, "rideable": true, "drops": [["hide", 0, 2]], "xp": 2},
+		"cow": {"called": "cow", "behaviour": "passive", "health": 12, "damage": 1, "speed": 1.0, "spawn": "day", "on": ["grass"], "group": [1, 3],
+			"tame_food": "fruit", "feeds": 2, "follows_owner": true, "drops": [["raw_meat", 1, 3], ["hide", 0, 2]], "xp": 1},
+		"sheep": {"called": "sheep", "behaviour": "passive", "health": 8, "damage": 1, "speed": 1.1, "spawn": "day", "on": ["grass", "snow"], "group": [2, 4],
+			"tame_food": "fruit", "feeds": 2, "follows_owner": true, "drops": [["raw_meat", 1, 2], ["hide", 0, 1]], "xp": 1},
+		"pig": {"called": "pig", "behaviour": "passive", "health": 9, "damage": 1, "speed": 1.1, "spawn": "day", "on": ["grass", "dirt"], "group": [1, 3],
+			"tame_food": "fruit", "feeds": 2, "follows_owner": true, "drops": [["raw_meat", 1, 3]], "xp": 1},
+		"woolly": {
+			"called": "fleeceback",
+			"behaviour": "passive",
+			"health": 8,
+			"damage": 1,
+			"speed": 1.1,
+			"spawn": "day",
+			"on": ["grass"],
+			"group": [2, 3],
+			"tame_food": "wheat",
+			"feeds": 2,
+			"follows_owner": true,
+			"drops": [["wool", 1, 2], ["raw_meat", 1, 2]],
+			"xp": 1
+		},
+		"wolf": {
+			"called": "wolf",
+			"behaviour": "neutral",
+			"health": 14,
+			"damage": 3,
+			"speed": 2.4,
+			"spawn": "day",
+			"on": [
+				"grass",
+				"snow"
+			],
+			"group": [
+				1,
+				2
+			],
+			"tameable": true,
+			"tame_food": "raw_meat",
+			"feeds": 3,
+			"follows_owner": true,
+			"rideable": false,
+			"drops": [
+				[
+					"hide",
+					0,
+					1
+				]
+			],
+			"xp": 2
+		},
+		"zombie": {
+			"called": "dusk walker",
+			"behaviour": "hostile",
+			"health": 16,
+			"damage": 4,
+			"speed": 1.5,
+			"spawn": "night",
+			"burns_in_daylight": true,
+			"on": [
+				"grass",
+				"dirt",
+				"sand",
+				"snow",
+				"gravel"
+			],
+			"group": [
+				1,
+				2
+			],
+			"tame_food": "raw_meat",
+			"feeds": 4,
+			"drops": [
+				["rotten_meat", 0, 2],
+				["iron_ingot", 1, 1, 0.05]
+			],
+			"xp": 3
+		},
+		"boomer": {
+			"called": "boomer",
+			"model": "blocky_human",
+			"tint": "#3fae3f",
+			"behaviour": "hostile",
+			"health": 16,
+			"damage": 20,
+			"speed": 1.5,
+			"spawn": "night",
+			"burns_in_daylight": false,
+			"attacks": [
+				{
+					"range": [0, 2.5],
+					"every": 5,
+					"damage": 20,
+					"shape": "area",
+					"radius": 3,
+					"windup": 3.0,
+					"self_destruct": true,
+					"breaks_blocks": true,
+					"lethal": true
+				}
+			],
+			
+			"on": [
+				"grass",
+				"dirt",
+				"sand",
+				"snow",
+				"gravel"
+			],
+			"group": [
+				1,
+				2
+			],
+			"tame_food": "gun_powder",
+			"feeds": 4,
+			"drops": [
+				[
+					"gun_powder",
+					0,
+					1
+				]
+			],
+			"xp": 3
+		},
+		"skeleton_warrior": {
+			"called": "bone archer",
+			"behaviour": "ranged",
+			"health": 12,
+			"damage": 3,
+			"speed": 1.6,
+			"range": [
+				6,
+				11
+			],
+			"reload": 2.4,
+			"spawn": "night",
+			"leaves_at_dawn": true,
+			"on": [
+				"grass",
+				"dirt",
+				"sand",
+				"snow",
+				"gravel"
+			],
+			"group": [
+				1,
+				1
+			],
+			"tame_food": "raw_meat",
+			"feeds": 4,
+			"drops": [
+				[
+					"stick",
+					1,
+					2
+				]
+			],
+			"xp": 3
+		},
+		"slime": {
+			"called": "bog slime",
+			"behaviour": "neutral",
+			"health": 10,
+			"damage": 2,
+			"speed": 1.8,
+			"spawn": "night",
+			"leaves_at_dawn": true,
+			"on": [
+				"grass",
+				"sand",
+				"dirt"
+			],
+			"group": [
+				1,
+				3
+			],
+			"tame_food": "fruit",
+			"feeds": 2,
+			"follows_owner": true,
+			"drops": [
+				[
+					"fruit",
+					0,
+					2
+				]
+			],
+			"xp": 2
+		},
+		"giant_beetle": {
+			"climb": true,
+			"called": "dusk beetle",
+			"behaviour": "hostile",
+			"health": 10,
+			"damage": 2,
+			"speed": 2.6,
+			"spawn": "night",
+			"leaves_at_dawn": true,
+			"on": [
+				"grass",
+				"dirt",
+				"sand",
+				"gravel",
+				"snow"
+			],
+			"group": [
+				1,
+				2
+			],
+			"tame_food": "fruit",
+			"feeds": 3,
+			"drops": [
+				[
+					"hide",
+					0,
+					1
+				]
+			],
+			"xp": 3
+		},
+		"h_farmer": {
+			"called": "farmer",
+			"behaviour": "villager",
+			"health": 20,
+			"damage": 0,
+			"speed": 1.1,
+			"spawn": "village",
+			"h": 1.8,
+			"r": 0.3,
+			"xp": 0,
+			"drops": []
+		},
+		"h_builder": {
+			"called": "builder",
+			"behaviour": "villager",
+			"health": 20,
+			"damage": 0,
+			"speed": 1.1,
+			"spawn": "village",
+			"h": 1.8,
+			"r": 0.3,
+			"xp": 0,
+			"drops": []
+		},
+		"h_healer": {
+			"called": "healer",
+			"behaviour": "villager",
+			"health": 20,
+			"damage": 0,
+			"speed": 1.1,
+			"spawn": "village",
+			"h": 1.8,
+			"r": 0.3,
+			"xp": 0,
+			"drops": []
+		},
+		"voidling_small": {
+			"called": "slag crawler",
+			"behaviour": "hostile",
+			"health": 14,
+			"damage": 4,
+			"speed": 2.2,
+			"spawn": "kiln",
+			"group": [
+				1,
+				2
+			],
+			"xp": 4,
+			"drops": [
+				[
+					"slag",
+					1,
+					2
+				]
+			]
+		},
+		"shadow_hound": {
+			"called": "kiln hound",
+			"behaviour": "hostile",
+			"health": 12,
+			"damage": 3,
+			"speed": 3.0,
+			"spawn": "kiln",
+			"group": [
+				2,
+				3
+			],
+			"xp": 4,
+			"drops": [
+				[
+					"hide",
+					0,
+					1
+				]
+			]
+		},
+		"lamplight": {
+			"called": "kiln maw",
+			"behaviour": "neutral",
+			"health": 30,
+			"damage": 6,
+			"speed": 1.0,
+			"spawn": "kiln",
+			"group": [
+				1,
+				1
+			],
+			"xp": 8,
+			"drops": [
+				[
+					"glowshard",
+					1,
+					2
+				]
+			]
+		},
+		"dragon_red": {
+			"called": "the ashwing",
+			"behaviour": "dragon",
+			"health": 300,
+			"damage": 0,
+			"speed": 7.0,
+			"spawn": "steppe",
+			"scale": 1.1,
+			"xp": 100,
+			"circle": [
+				16,
+				11
+			],
+			"land_time": 8.0,
+			"air_damage": 0.3,
+			"drops": [
+				[
+					"wingscale",
+					3,
+					4
+				]
+			],
+			"attacks": [
+				{
+					"kind": "breath",
+					"range": [
+						0,
+						26
+					],
+					"bolts": 5,
+					"spread": 0.14,
+					"damage": 3,
+					"every": 5.0
+				},
+				{
+					"kind": "dive",
+					"range": [
+						0,
+						30
+					],
+					"speed": 14.0,
+					"damage": 7,
+					"every": 11.0
+				}
+			],
+			"h": 3.0,
+			"r": 1.6,
+			"land_offset": 4.5,
+			"jaw_time": 0.8
+		}
+		
+	}
+}

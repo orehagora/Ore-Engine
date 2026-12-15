@@ -1,0 +1,611 @@
+{
+ "key": "tamagotchi",
+ "world": "screen or cards",
+ "camera": [
+  "screen"
+ ],
+ "unit": "life stage",
+ "atoms": [
+  {
+   "id": "fixed-camera",
+   "group": "camera",
+   "what": "The camera does not move; the whole play area fits on one screen or set angle per room.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "fixed-camera",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "virtual-pet",
+   "group": "allies",
+   "what": "One creature lives with the player and has needs the player must meet in time.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "virtual-pet",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "three-button-control",
+   "group": "interaction",
+   "what": "Three buttons run everything: one steps through icons, one picks, one cancels or shows the clock.",
+   "input": "three buttons",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "icon-menu-row",
+   "group": "ui-menus",
+   "what": "A row of care icons (feed, light, play, medicine, clean, check, scold) is stepped through with a cursor.",
+   "input": "step and pick",
+   "numbers": {},
+   "feedback": "highlighted icon",
+   "needs": [
+    "three-button-control"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "attention-call",
+   "group": "interaction",
+   "what": "The pet beeps and an alert icon lights when it needs something.",
+   "input": "",
+   "numbers": {},
+   "feedback": "beep and flashing icon",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "virtual-pet",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "feed-meal",
+   "group": "interaction",
+   "what": "A meal fills one hunger heart and adds one weight.",
+   "input": "feed, meal",
+   "numbers": {
+    "weight": "+1"
+   },
+   "feedback": "eating animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "virtual-pet-care",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "feed-snack",
+   "group": "interaction",
+   "what": "A snack fills one happy heart and adds two weight; too many make the pet sick.",
+   "input": "feed, snack",
+   "numbers": {
+    "weight": "+2"
+   },
+   "feedback": "eating animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "virtual-pet-care",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "play-guess-game",
+   "group": "interaction",
+   "what": "A small game asks the player to guess a hidden direction; a win adds a happy heart and takes off weight.",
+   "input": "left or right guess",
+   "numbers": {
+    "happy": "+1",
+    "weight": "-1",
+    "rounds": "five (memory)"
+   },
+   "feedback": "pet looks one way",
+   "needs": [
+    "three-button-control"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "nested-mini-game",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "clean-droppings",
+   "group": "interaction",
+   "what": "Cleaning removes the droppings on the screen.",
+   "input": "clean icon",
+   "numbers": {},
+   "feedback": "wash sweep",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cleaning",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "droppings-spawn",
+   "group": "interaction",
+   "what": "The pet leaves droppings from time to time; left uncleaned they cause sickness.",
+   "input": "",
+   "numbers": {
+    "max": "four (memory)"
+   },
+   "feedback": "pile on screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "cleaning",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "medicine-cure",
+   "group": "interaction",
+   "what": "Medicine cures sickness; it may take more than one dose.",
+   "input": "medicine icon",
+   "numbers": {},
+   "feedback": "skull icon goes",
+   "needs": [
+    "sickness-flag"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "healing-items",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sickness-flag",
+   "group": "status",
+   "what": "The pet falls sick from droppings left, too many snacks or chance; repeated sickness kills.",
+   "input": "",
+   "numbers": {},
+   "feedback": "skull icon",
+   "needs": [
+    "status-effects"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "status-effects",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "discipline-scold",
+   "group": "interaction",
+   "what": "Scolding when the pet misbehaves on purpose fills a quarter of the discipline bar; scolding without cause costs a happy heart.",
+   "input": "scold icon",
+   "numbers": {
+    "step": "25 percent"
+   },
+   "feedback": "pet looks sad",
+   "needs": [
+    "attention-call"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "discipline-bar",
+   "group": "status",
+   "what": "A discipline bar carries between stages, halves at growth and helps decide the adult form.",
+   "input": "",
+   "numbers": {},
+   "feedback": "bar on check screen",
+   "needs": [
+    "discipline-scold"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "lights-toggle",
+   "group": "interaction",
+   "what": "The player turns the light off when the pet sleeps.",
+   "input": "light icon",
+   "numbers": {},
+   "feedback": "dark screen",
+   "needs": [
+    "sleep-window"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "sleep",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "sleep-window",
+   "group": "status",
+   "what": "The pet sleeps for set hours at night and cannot be fed or played with.",
+   "input": "",
+   "numbers": {
+    "hours": "8 to 10 (memory)"
+   },
+   "feedback": "sleeping pet",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "sleep",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "health-check-screen",
+   "group": "ui-menus",
+   "what": "A screen shows age, weight, discipline, hunger and happy hearts.",
+   "input": "check icon",
+   "numbers": {},
+   "feedback": "status pages",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "hearts-hunger-happy",
+   "group": "status",
+   "what": "Hunger and happy each have four hearts that drop over time.",
+   "input": "",
+   "numbers": {
+    "hearts": "4 each",
+    "drop": "about one per 3 to 4 hours (memory)"
+   },
+   "feedback": "heart rows",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "life-needs",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "weight-age-counters",
+   "group": "status",
+   "what": "Weight grows with food and falls with play; age counts days.",
+   "input": "",
+   "numbers": {},
+   "feedback": "numbers on check screen",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "stats",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "care-mistake-count",
+   "group": "status",
+   "what": "Leaving a call unanswered too long counts a care mistake; the count carries across stages.",
+   "input": "",
+   "numbers": {
+    "window": "about 15 minutes (memory)"
+   },
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "growth-stages",
+   "group": "status",
+   "what": "The pet grows from egg to baby, child, teen and adult over real days.",
+   "input": "",
+   "numbers": {
+    "egg": "about 5 minutes",
+    "life": "about a week (memory)"
+   },
+   "feedback": "growth flash",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "transform-evolve",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "form-by-care",
+   "group": "status",
+   "what": "Which teen and adult form appears depends on care mistakes and discipline.",
+   "input": "",
+   "numbers": {
+    "teen forms": "2",
+    "adult forms": "6"
+   },
+   "feedback": "new body shape",
+   "needs": [
+    "growth-stages",
+    "care-mistake-count"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "transform-evolve",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "special-neglect-form",
+   "group": "status",
+   "what": "Heavy neglect grows a special poor-care form.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 4,
+   "ai_uses": "n/a",
+   "existing_id": "transform-evolve",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "egg-hatch",
+   "group": "status",
+   "what": "A new game starts with a wobbling egg that hatches after a few minutes.",
+   "input": "",
+   "numbers": {
+    "time": "about 5 minutes"
+   },
+   "feedback": "wobble and crack",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "virtual-pet",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "pet-death-permanent",
+   "group": "status",
+   "what": "Neglect, sickness or old age kills the pet for good; a grave and its age show, then a new egg.",
+   "input": "",
+   "numbers": {},
+   "feedback": "grave and age",
+   "needs": [
+    "permadeath"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "permadeath",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "old-age-death",
+   "group": "status",
+   "what": "Even a well-kept pet dies of old age after a lifespan set by care.",
+   "input": "",
+   "numbers": {},
+   "feedback": "grave",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 5,
+   "ai_uses": "n/a",
+   "existing_id": "permadeath",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "real-time-clock",
+   "group": "time",
+   "what": "Time runs on the real clock, set at the start, and never pauses except while setting it.",
+   "input": "set clock",
+   "numbers": {},
+   "feedback": "clock display",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "time-away",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "offline-catch-up",
+   "group": "time",
+   "what": "Time passes while the player is away; on return the pet's state has moved on.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "offline-progress",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "pet-idle-wander",
+   "group": "status",
+   "what": "The pet walks left and right and plays small idle animations.",
+   "input": "",
+   "numbers": {},
+   "feedback": "idle animation",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "yes",
+   "existing_id": "creature-animation",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "single-pet-persist",
+   "group": "save",
+   "what": "One pet lives on the device all the time; there are no save slots.",
+   "input": "",
+   "numbers": {},
+   "feedback": "",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "save-auto",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "music-ambience",
+   "group": "audio-feedback",
+   "what": "Background music and ambient sound set the mood.",
+   "input": "",
+   "numbers": {
+    "beeps and short tunes": "unknown"
+   },
+   "feedback": "music",
+   "needs": [],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "music-ambience",
+   "source": "memory",
+   "sure": "medium"
+  },
+  {
+   "id": "clock-display",
+   "group": "ui-hud",
+   "what": "One button shows the time of day and the pet's age.",
+   "input": "cancel button",
+   "numbers": {},
+   "feedback": "clock screen",
+   "needs": [
+    "real-time-clock"
+   ],
+   "excludes": [],
+   "first_unit": 1,
+   "ai_uses": "n/a",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  },
+  {
+   "id": "stink-warning",
+   "group": "interaction",
+   "what": "Before leaving droppings the pet shows a stink sign; cleaning then prevents the pile.",
+   "input": "",
+   "numbers": {},
+   "feedback": "stink lines",
+   "needs": [
+    "droppings-spawn"
+   ],
+   "excludes": [],
+   "first_unit": 2,
+   "ai_uses": "n/a",
+   "existing_id": "cleaning",
+   "source": "breakdown",
+   "sure": "medium"
+  },
+  {
+   "id": "refuse-food-misbehave",
+   "group": "interaction",
+   "what": "The pet sometimes refuses food or play while needy or beeps for nothing, asking to be scolded.",
+   "input": "",
+   "numbers": {},
+   "feedback": "shakes head",
+   "needs": [
+    "discipline-scold"
+   ],
+   "excludes": [],
+   "first_unit": 3,
+   "ai_uses": "yes",
+   "existing_id": "",
+   "source": "breakdown",
+   "sure": "high"
+  }
+ ],
+ "unit1_atoms": [
+  "fixed-camera",
+  "virtual-pet",
+  "three-button-control",
+  "icon-menu-row",
+  "attention-call",
+  "feed-meal",
+  "feed-snack",
+  "play-guess-game",
+  "clean-droppings",
+  "droppings-spawn",
+  "medicine-cure",
+  "sickness-flag",
+  "discipline-scold",
+  "discipline-bar",
+  "lights-toggle",
+  "sleep-window",
+  "health-check-screen",
+  "hearts-hunger-happy",
+  "weight-age-counters",
+  "care-mistake-count",
+  "growth-stages",
+  "form-by-care",
+  "egg-hatch",
+  "pet-death-permanent",
+  "real-time-clock",
+  "offline-catch-up",
+  "pet-idle-wander",
+  "single-pet-persist",
+  "music-ambience",
+  "clock-display"
+ ],
+ "not_sure": [
+  "Stage durations, heart decay rate, dropping count, sleep hours, care-mistake window and lifespan are from memory.",
+  "Whether a sleeping pet with the light left on counts as a care mistake in the first release.",
+  "Rounds per play session (memory: five)."
+ ]
+}

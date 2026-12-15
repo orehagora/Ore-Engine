@@ -1,0 +1,113 @@
+{
+  "file": "engine/game/seats.cpp",
+  "lines": 290,
+  "summary": "Local multiplayer in one world with 2-4 seats: seat 0 is the game's player, the other seats are always the auto-player, stepped by swapping their state into the Game; split-screen views, one shared framing camera with a leash, or hot-seat turns; per-seat HUD labels, goal events and achievements.",
+  "atoms": [
+    {
+      "id": "local-multiplayer",
+      "what": "Seats 1..count-1 each get their own body, walk state and copies of the platformer/side/top_down/orbit bases, start 'spread' m apart along x, and every play step are swapped into the Game, run through _bot, top->steer, _move (vehicles kept for seat 0), fall-out recovery and _aim with no keys, then swapped back.",
+      "record_keys": ["seats", "seats.count", "seats.spread", "start", "cursor"],
+      "data_files": ["game/seats.json"],
+      "functions": ["Seats::setup", "Seats::swap", "Seats::tick", "home"],
+      "hooks": {"build": "game.cpp:597 load_record Seats::setup (refused when box or cursor)", "step": "game.cpp:1090 Game::physics end: Seats::tick", "draw": "game.cpp:1528 Game::process: Seats::process (other seats' orbit pose / side follow, body anims)"},
+      "modes": {"fixed_level": "yes", "endless_world": "yes", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Game::player, want, yaw, pitch, body_yaw, body, ai, plat, side, top, orbit and ~20 private auto-player fields (_path_t, _stuck_t, _fix, _dest, _path, _solid, _region, ...) swapped", "Game::_bot, Game::_move, Game::_aim", "Game::keys (replaced by an all-up table)", "Game::rides (moved out during other seats' move)", "TopDown::steer/after, Orbit::tick/pose, Side::follow"],
+      "bot": "Every seat but 0 is the auto-player (Game::_bot in its swapped state).",
+      "checked_by": ["seats_checks.cpp: a record without 'seats' has none", "seats_checks.cpp: seats: W walks seat 1; seat 2 stays the auto-player whatever is pressed"],
+      "hard_coded": ["count clamp 2-4", "fall-out 8 m under ground", "seats 1+ never human (owner rule)"]
+    },
+    {
+      "id": "seat-goal-race",
+      "what": "A non-zero seat within the tune reach of the record's goal (or the endless world's next gate) raises 'seat_goal P<n>', counts a goal, shows a HUD message and is put back at its start (or the gate is marked found); seat 0's goal stays the Game's own win.",
+      "record_keys": ["goal", "tune.reach"],
+      "data_files": ["game/seats.json (achievement seat_goal)"],
+      "functions": ["Seats::tick", "Seats::note", "seat_achievements"],
+      "hooks": {"step": "game.cpp:1090 Seats::tick", "events": "seat_goal", "plan": "game.cpp:1809 goal line Seats::note", "draw": "main.cpp:674 Seats::hud labels 'P2 AUTO x<goals>'"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Game::hud, hud_t", "Game::gen.found, gen.next_gate", "Ach list (achievements.cpp:43 seat_achievements)"],
+      "bot": "Seats run for the goal by the normal auto-player; the note line says each seat's distance.",
+      "checked_by": ["seats_checks.cpp: split seats: the auto-player plays seat 2 to the goal (seat_goal), earning 'Couch Rival'", "seats_checks.cpp: the goal line names each seat's player"],
+      "hard_coded": ["reach default 2.0", "'REACHED THE GOAL' text"]
+    },
+    {
+      "id": "split-screen",
+      "what": "In view 'split' the picture is divided (two stacked or side by side, three/four in a 2x2 grid), the world drawn once per view with that seat's camera and per-view chunk culling, other seats' bodies interpolated, and each share gets its own HUD with seat 0's full HUD in its share and black dividing lines.",
+      "record_keys": ["seats.view", "seats.split", "seats.far", "seats.colours"],
+      "data_files": ["game/seats.json"],
+      "functions": ["Seats::rects", "Seats::draw", "Seats::sees", "Seats::hud", "label"],
+      "hooks": {"draw": "main.cpp:648 Seats::draw replaces the single view; game.cpp:1561 Game::draw chunk culling Seats::sees; main.cpp:674 Seats::hud"},
+      "modes": {"fixed_level": "yes", "endless_world": "yes", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["main.cpp camera()", "Game::draw", "GL viewport/scissor state", "hud_draw"],
+      "bot": "none",
+      "checked_by": ["seats_checks.cpp: split picture: both views drawn, a black line between them", "seats_checks.cpp: split views hold 60 fps at the larger real picture (426 x 240)", "seats_checks.cpp: rects (stack, side, 2x2 grid areas)"],
+      "hard_coded": ["fov 70/50 fallback duplicated from main.cpp", "chunk cull radius size*0.75+12"]
+    },
+    {
+      "id": "shared-camera",
+      "what": "In view 'shared' one camera frames the middle of every seat along the record's cam offset, pulled back 'fit' m per m of spread, first person is turned off, and seats are held within 'leash' m of the others' middle.",
+      "record_keys": ["seats.view", "seats.leash", "seats.fit", "cam.offset"],
+      "data_files": ["game/seats.json"],
+      "functions": ["Seats::camera", "Seats::tick (leash)"],
+      "hooks": {"draw": "main.cpp:570 camera() -> Seats::camera when shared", "step": "game.cpp:1090 Seats::tick leash"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "no", "third_person": "yes", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Game::fp (forces false)", "Game::player.position (leash clamps seat 0 too)"],
+      "bot": "none",
+      "checked_by": ["seats_checks.cpp: shared camera: all three seats in the one picture; a seat put 30 m off is held from the others' middle (leash 6)"],
+      "hard_coded": ["cam offset fallback (0, 4, 6.5)", "look-at +1 m"]
+    },
+    {
+      "id": "endless-world-seat-leash",
+      "what": "In the endless world (split or shared) the other seats are held within 'leash' m of seat 0, because chunks are only made around seat 0.",
+      "record_keys": ["seats.leash"],
+      "data_files": ["game/seats.json"],
+      "functions": ["Seats::tick"],
+      "hooks": {"step": "game.cpp:1090 Seats::tick"},
+      "modes": {"fixed_level": "no", "endless_world": "yes", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Seat::player.position (clamps)"],
+      "bot": "none",
+      "checked_by": [],
+      "hard_coded": ["leash default 30 in code and seats.json (seats.h comment says 10)"]
+    },
+    {
+      "id": "hot-seat",
+      "what": "In view 'hotseat' one view is shown and the seats take turns of 'turn' seconds (or until the playing seat reaches the goal, which is not a level clear): the outgoing seat stands idle, the next is swapped in, seat 0's turns keep its human/auto state and the others are the auto-player.",
+      "record_keys": ["seats.view", "seats.turn", "goal"],
+      "data_files": ["game/seats.json (achievement seat_turns, views hotseat)"],
+      "functions": ["Seats::tick", "Seats::note", "label"],
+      "hooks": {"step": "game.cpp:1090 Seats::tick (rewrites g.state win->play and g.wins-- for another seat's goal)", "events": "turn, seat_goal", "plan": "Seats::note 'Hot seat: P2's turn ...'", "draw": "Seats::hud 'TURN n'"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "yes", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Game::state, Game::wins (undoes a win)", "Game::ai (switched per turn)", "Game::body.play('idle')", "Game::hud"],
+      "bot": "The auto-player plays every seat but 0, and seat 0 when the game is ai.",
+      "checked_by": ["seats_checks.cpp: hot seat: after 2 s P2's turn while P1 waits where it stood; then P1's turn again", "seats_checks.cpp: hot seat: P2 (the auto-player) reaches the goal: told (seat_goal), the turn passes to P1, no level clear"],
+      "hard_coded": ["turn default 30 s"]
+    },
+    {
+      "id": "seat-run-reset",
+      "what": "When the game enters play anew every seat is put back at its start with its auto-player memory cleared and seat 0 swapped back in.",
+      "record_keys": ["start", "seats.spread"],
+      "data_files": [],
+      "functions": ["Seats::tick", "home"],
+      "hooks": {"step": "game.cpp:1090 Seats::tick (state edge into 'play')"},
+      "modes": {"fixed_level": "yes", "endless_world": "untested", "block_world": "no", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+      "reaches_into": ["Game::gen.height"],
+      "bot": "none",
+      "checked_by": [],
+      "hard_coded": []
+    }
+  ],
+  "overlaps": [
+    {"with": "engine/game/squad.cpp, bots.cpp", "what": "Other AI-controlled players twice: seats run extra full auto-player bodies through Game::_bot, while squad.cpp / bots 'mates' run co-op bot creatures through the creature brain."},
+    {"with": "engine/game/top_down.cpp, orbit.cpp, side.cpp, platformer.cpp", "what": "Seats clones each of these bases per seat and calls their steer/after/tick/pose/follow itself, a second call site beside game.cpp's step chain; any base not in Seat's swap list (stance, swim, guns, arena life, xb...) is silently shared by all seats."},
+    {"with": "main.cpp camera()", "what": "Two cameras fight: shared view returns Seats::camera before top_down/orbit; split re-calls ::camera per swapped seat."},
+    {"with": "engine/game/race.cpp", "what": "A goal reached by another seat is reported as seat_goal and reset, separate from race.cpp's own finish/position logic."}
+  ],
+  "coupling": [
+    "Refuses itself with 'cursor' or in the block world.",
+    "Seat::swap lists ~30 Game members by hand, including private auto-player fields (_path_t, _stuck_t, _fix_t, _step_left, _linger, _dest_t, _grid_at, _last_pos, _safe, _roam, _dest, _glance, _path, _solid, _region, _fix, _fix_key, _dest_kind, _tries, _air); a new Game walk/bot field must be added here or it leaks between seats.",
+    "Copies Plat, Side, TopDown, Orbit by value at setup (later changes to seat 0's copy are not seen by others).",
+    "Hot seat edits Game::state and Game::wins to undo another seat's win.",
+    "main.cpp calls Seats::camera/draw/hud; game.cpp calls Seats::sees in Game::draw; achievements.cpp adds seat_achievements from game/seats.json.",
+    "Moves g.rides out during other seats' _move (vehicles assumed seat 0's)."
+  ],
+  "notes": "Seats::tick runs last in the step (game.cpp 1090), after seat 0 moved, so other seats see this step's world. Draw swaps state on the render thread too (Seats::draw swaps and restores per view). Seats' positions and auto-player state are not saved by Game::save: a worker rebuild resets the other seats to the start. Hotseat swaps keep g.ai per seat via human_ai; the 'live' slot in seat[] is a spare."
+}

@@ -1,0 +1,106 @@
+{
+ "file": "engine/game/fishing.cpp",
+ "lines": 205,
+ "summary": "fishing_minigame on the ui screen: charge-and-release cast, seeded bite wait and hook window, a tension reel fight, catch into the pack; registered as a Ui::mod (load, step, draw).",
+ "atoms": [
+  {
+   "id": "fishing-cast-charge",
+   "what": "Holding the one button from idle charges 0..1 over charge_s; letting go casts charge x cast_max metres, and a cast under min_cast ends as TOO SHORT.",
+   "record_keys": ["fishing.cast_max", "fishing.charge_s", "fishing.min_cast"],
+   "data_files": [],
+   "functions": ["Fishing::update"],
+   "hooks": {"build": "ui_kit.cpp Ui::load runs the mod's load (from game.cpp load_record: Ui::load(*this), Pack::load(*this))", "step": "ui_kit.cpp Ui::play: mods' step only while no panel is open (game.cpp physics: if (Ui::play(*this, delta)) return, after Talk::tick)", "keys": "raw SDL_SCANCODE_SPACE (not in the key table)", "events": "none for the cast itself (update returns \"cast\")"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Game.ui->mods[\"fishing\"]", "Game.keys", "Game.typing"],
+   "bot": "charges to a seeded 0.35..0.85 then lets go; waits until the result message has shown 1 s and the button is released",
+   "checked_by": ["fishing_checks.cpp: fishing: holding 0.6 s of a 1.2 s charge casts half way, a tap is TOO SHORT"],
+   "hard_coded": ["bot charge target 0.35 + rnd*0.5", "message shown 1.5 s, bot waits until under 0.5 s left"]
+  },
+  {
+   "id": "fishing-bite-wait-and-hook-window",
+   "what": "After a cast a seeded wait in bite_wait passes, then a fish kind whose range holds the cast distance is picked by rarity (none: NOTHING BITES HERE); a press within hook_window hooks it, otherwise IT GOT AWAY.",
+   "record_keys": ["fishing.bite_wait", "fishing.hook_window", "fishing.seed", "fishing.fish.<id>.range", "fishing.fish.<id>.rarity"],
+   "data_files": [],
+   "functions": ["Fishing::update", "rnd"],
+   "hooks": {"step": "Ui::play mod step", "events": "escaped (via g.happened in step)"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Game.happened", "Game.sfx"],
+   "bot": "presses after its reaction time",
+   "checked_by": ["fishing_checks.cpp: fishing: a bite comes after the wait, a bite not answered in the 0.5 s window gets away", "fishing_checks.cpp: fishing: a press inside the window hooks the fish and the fight starts with the fish at the cast distance", "fishing_checks.cpp: fishing: a fish that lives 60 to 100 m out does not bite a 25 m cast and bites an 83 m cast"],
+   "hard_coded": ["xorshift32 rng seeded seed*2654435761+3 (its own, not Game.rng)"]
+  },
+  {
+   "id": "fishing-reel-tension-fight",
+   "what": "Hooked, holding reels the line in at reel m/s (x0.2 while the fish runs, x1.3 once it is tired) and raises tension by reel_up/s, letting go lowers it by relax/s; the fish alternates running (adds pull to tension, pulls 6 x pull m/s out, spends stamina) and resting; tension at snap breaks the line, slack_s seconds slack loses it, distance 0 lands it with a weight of 0.8..1.2 x the kind's.",
+   "record_keys": ["fishing.reel", "fishing.reel_up", "fishing.relax", "fishing.snap", "fishing.slack_s", "fishing.fish.<id>.pull", "fishing.fish.<id>.stamina", "fishing.fish.<id>.weight", "fishing.fish.<id>.called"],
+   "data_files": [],
+   "functions": ["Fishing::update"],
+   "hooks": {"step": "Ui::play mod step", "events": "caught (kind id), snapped, escaped"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Game.happened", "Game.sfx"],
+   "bot": "reels while tension < resume, eases above ease (hysteresis)",
+   "checked_by": ["fishing_checks.cpp: fishing: Space charges and casts, a press at the dip hooks the fish, holding the reel for good snap", "fishing_checks.cpp: fishing: two runs of the same seed and the same auto-player are identical"],
+   "hard_coded": ["start tension 0.35", "run lengths 0.8..1.6 s, rests 1.2..2.4 s", "tension cap 1.2", "slack when tension <= 0.02", "pull multiplier 1.2, outward pull 6 x pull", "three default fish kinds inline (minnow, perch, pike)"]
+  },
+  {
+   "id": "fishing-catch-to-pack",
+   "what": "A caught fish gives its kind's \"item\" to the pack through the ui action \"give <item>\" (when the record has a pack), pops CAUGHT! and plays level_clear.",
+   "record_keys": ["fishing.fish.<id>.item", "pack"],
+   "data_files": [],
+   "functions": ["step"],
+   "hooks": {"step": "Ui::play mod step", "events": "caught"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "untested"},
+   "reaches_into": ["Game.pack", "Ui::act", "Ui::pop"],
+   "bot": "none beyond the fight",
+   "checked_by": [],
+   "hard_coded": ["sfx level_clear on catch, ui_denied on loss"]
+  },
+  {
+   "id": "fishing-stats-ui-vars",
+   "what": "Ui vars caught, snapped, escaped, casts, species (kinds caught), best and weight (tenths of a kg), tension and charge (percent) mirror the state each step.",
+   "record_keys": ["ui"],
+   "data_files": [],
+   "functions": ["sync"],
+   "hooks": {"step": "Ui::play mod step"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Ui::set", "Ui::value"],
+   "bot": "none",
+   "checked_by": [],
+   "hard_coded": ["species is a 32-bit mask: at most 32 kinds"]
+  },
+  {
+   "id": "fishing-screen-draw",
+   "what": "Draws a side view of sky, pond, shore, angler, rod, line, lure, the hooked fish bobbing, the prompt line, CAUGHT count, the cast bar and a tension gauge (green, yellow from 0.7, red from 0.9 of snap).",
+   "record_keys": [],
+   "data_files": [],
+   "functions": ["draw"],
+   "hooks": {"draw": "ui_kit.cpp canvas draw loops mods' draw"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": [],
+   "bot": "none",
+   "checked_by": ["fishing_checks.cpp: fishing: picture saved under engine/judging/bases/fishing_minigame (fight_bot)"],
+   "hard_coded": ["all layout pixels and colours", "prompt texts name SPACE"]
+  },
+  {
+   "id": "bot-fishing",
+   "what": "The auto-player's button and its plan line (ui->why) for each phase.",
+   "record_keys": ["fishing.bot.reaction", "fishing.bot.ease", "fishing.bot.resume"],
+   "data_files": [],
+   "functions": ["Fishing::bot_button", "Fishing::bot_says"],
+   "hooks": {"bot": "Ui::play mod step: button = g.ai ? bot_button : Space", "plan": "writes g.ui->why, read by Ui::plan from game.cpp plan()"},
+   "modes": {"fixed_level": "untested", "endless_world": "untested", "block_world": "untested", "first_person": "untested", "third_person": "untested", "side_view": "untested", "top_down": "untested", "tactical_match": "untested", "screen_mode": "yes"},
+   "reaches_into": ["Game.ui->why", "Game.ai"],
+   "bot": "plays the whole loop",
+   "checked_by": ["fishing_checks.cpp: fishing: two runs of the same seed and the same auto-player are identical"],
+   "hard_coded": []
+  }
+ ],
+ "overlaps": [
+  {"with": "game.cpp", "what": "reads Space directly (SDL_SCANCODE_SPACE) instead of the key table's \"jump\" action, so a record's \"keys\" cannot move it and settle_keys does not know it is taken"}
+ ],
+ "coupling": [
+  "needs the record's \"ui\" (state lives in g.ui->mods); without ui the \"fishing\" key does nothing",
+  "the catch goes to the pack only through the ui action string \"give <item>\""
+ ],
+ "notes": "Registered through the one existing registration table (Ui::mod static Reg). State is not saved by Game::save unless Ui::save covers mods (it saves ui vars, not FishingState), so a live rebuild restarts the fishing state from its seed. Own rng: deterministic per seed."
+}

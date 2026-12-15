@@ -1,0 +1,236 @@
+{
+ "key": "grand_theft_auto_iii",
+ "title": "first island (2 locked islands more)",
+ "archetype": "open_city",
+ "grid": 2,
+ "speed": 12,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "area",
+   "label": "SPAWN PLAZA",
+   "rect": [
+    0,
+    0,
+    20,
+    20
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BLOCK GRID A",
+   "rect": [
+    20,
+    0,
+    30,
+    20
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "track",
+   "label": "AVENUE",
+   "rect": [
+    50,
+    0,
+    40,
+    20
+   ]
+  },
+  {
+   "id": "r4",
+   "floor": "f0",
+   "kind": "area",
+   "label": "BLOCK GRID B",
+   "rect": [
+    60,
+    20,
+    30,
+    20
+   ]
+  },
+  {
+   "id": "r5",
+   "floor": "f0",
+   "kind": "water",
+   "label": "HARBOUR",
+   "rect": [
+    30,
+    20,
+    30,
+    20
+   ]
+  },
+  {
+   "id": "r6",
+   "floor": "f0",
+   "kind": "corridor",
+   "label": "BRIDGE TO ISLAND 2",
+   "rect": [
+    10,
+    20,
+    20,
+    20
+   ]
+  },
+  {
+   "id": "r7",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "SAFEHOUSE",
+   "rect": [
+    10,
+    40,
+    10,
+    10
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "door",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "door",
+   "at": [
+    50,
+    1
+   ]
+  },
+  {
+   "from": "r3",
+   "to": "r4",
+   "kind": "door",
+   "at": [
+    89,
+    20
+   ]
+  },
+  {
+   "from": "r4",
+   "to": "r5",
+   "kind": "door",
+   "at": [
+    60,
+    21
+   ]
+  },
+  {
+   "from": "r5",
+   "to": "r6",
+   "kind": "door",
+   "at": [
+    30,
+    21
+   ],
+   "key": "A"
+  },
+  {
+   "from": "r6",
+   "to": "r7",
+   "kind": "door",
+   "at": [
+    11,
+    40
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "start",
+   "at": [
+    1,
+    1
+   ]
+  },
+  {
+   "kind": "npc",
+   "at": [
+    21,
+    1
+   ]
+  },
+  {
+   "kind": "shop",
+   "at": [
+    61,
+    21
+   ]
+  },
+  {
+   "kind": "key",
+   "at": [
+    62,
+    22
+   ],
+   "key": "A",
+   "label": "KEY A"
+  },
+  {
+   "kind": "checkpoint",
+   "at": [
+    11,
+    41
+   ]
+  },
+  {
+   "kind": "goal",
+   "at": [
+    12,
+    42
+   ]
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  },
+  {
+   "room": "r4",
+   "enemies": [
+    {
+     "kind": "melee",
+     "count": 6
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3",
+  "r4",
+  "r5",
+  "r6",
+  "r7"
+ ],
+ "notes": [
+  "dense grid, bridge locked by story event"
+ ],
+ "mechanics": []
+}

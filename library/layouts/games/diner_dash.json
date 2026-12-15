@@ -1,0 +1,175 @@
+{
+ "key": "diner_dash",
+ "title": "restaurant 1, level 1 (about 40 levels)",
+ "archetype": "single_screen",
+ "grid": 2,
+ "speed": 4,
+ "floors": [
+  {
+   "id": "f0",
+   "y": 0,
+   "label": "ground"
+  }
+ ],
+ "rooms": [
+  {
+   "id": "r1",
+   "floor": "f0",
+   "kind": "safe",
+   "label": "DOOR + WAITING",
+   "rect": [
+    0,
+    0,
+    6,
+    18
+   ]
+  },
+  {
+   "id": "r2",
+   "floor": "f0",
+   "kind": "room",
+   "label": "TABLES (4)",
+   "rect": [
+    6,
+    0,
+    16,
+    18
+   ]
+  },
+  {
+   "id": "r3",
+   "floor": "f0",
+   "kind": "room",
+   "label": "HATCH + BIN",
+   "rect": [
+    22,
+    0,
+    6,
+    18
+   ]
+  }
+ ],
+ "links": [
+  {
+   "from": "r1",
+   "to": "r2",
+   "kind": "opening",
+   "at": [
+    6,
+    9
+   ]
+  },
+  {
+   "from": "r2",
+   "to": "r3",
+   "kind": "opening",
+   "at": [
+    22,
+    9
+   ]
+  }
+ ],
+ "points": [
+  {
+   "kind": "spawn",
+   "at": [
+    1,
+    7
+   ],
+   "floor": "f0",
+   "label": "CUSTOMERS"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    11,
+    17
+   ],
+   "floor": "f0",
+   "label": "TABLE"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    11,
+    13
+   ],
+   "floor": "f0",
+   "label": "TABLE"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    7,
+    3
+   ],
+   "floor": "f0",
+   "label": "TABLE"
+  },
+  {
+   "kind": "landmark",
+   "at": [
+    7,
+    15
+   ],
+   "floor": "f0",
+   "label": "TABLE"
+  },
+  {
+   "kind": "pickup",
+   "at": [
+    27,
+    5
+   ],
+   "floor": "f0",
+   "label": "PLATES"
+  },
+  {
+   "kind": "start",
+   "at": [
+    1,
+    3
+   ],
+   "floor": "f0",
+   "label": "DOOR"
+  },
+  {
+   "kind": "goal",
+   "at": [
+    25,
+    15
+   ],
+   "floor": "f0",
+   "label": "DAY GOAL"
+  }
+ ],
+ "zones": [
+  {
+   "room": "r2",
+   "enemies": [
+    {
+     "kind": "customer",
+     "count": 4
+    }
+   ]
+  }
+ ],
+ "route": [
+  "r1",
+  "r2",
+  "r3"
+ ],
+ "optional": [],
+ "notes": [],
+ "mechanics": [
+  "single-screen",
+  "score"
+ ],
+ "kit": {
+  "skin": "stone",
+  "pieces": [
+   "kit_floor_stone",
+   "kit_wall_stone"
+  ]
+ }
+}
