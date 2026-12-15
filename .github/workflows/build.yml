@@ -1,0 +1,22 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    env:
+      SDL_AUDIODRIVER: dummy
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: cmd
+        run: engine\build.cmd
+      - name: Engine checks
+        shell: cmd
+        run: engine\build\bin\RelWithDebInfo\ore_tests.exe

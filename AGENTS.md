@@ -1,6 +1,6 @@
 # Ore Engine: repository workflow
 
-At session start run `python tools/capabilities_check.py` (it only reads the owner's `Engine capabilites.md`; never edit that file). Where things stand is [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md); the owner's own list is [docs/OWNER_TASKS.md](docs/OWNER_TASKS.md).
+At session start run `python tools/capabilities_check.py` (it only reads the owner's `Engine capabilites.md`; never edit that file). Where things stand is [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md); the owner's own list is docs/OWNER_TASKS.md.
 
 **Roles first.** Who judges, plans, models, codes, makes sound, pictures and voices on this machine is in `roles.json` (git-ignored). If that file is missing, ask the person which agent or model they want for each role in [roles.example.json](roles.example.json) before any other work, save their answers to `roles.json`, then run `python tools/roles.py`. Roles are independent and any agent may be named; a blank role uses the program's own default.
 

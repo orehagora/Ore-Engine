@@ -1,5 +1,12 @@
 # Ore Engine
 
+[![build](https://github.com/orehagora/Ore-Engine/actions/workflows/build.yml/badge.svg)](https://github.com/orehagora/Ore-Engine/actions/workflows/build.yml)
+
+| | |
+|---|---|
+| ![valorant on the stream screen](docs/screenshots/valorant.png) | ![tetris on the stream screen](docs/screenshots/tetris.png) |
+| ![smash bros on the stream screen](docs/screenshots/smash.png) | ![portal on the stream screen](docs/screenshots/portal.png) |
+
 Ore Engine turns a prompt into a stream. Type who the streamer is, what their room looks like and what game they are playing, and the engine assembles all three in a low-poly PS1 look: the game runs on a television, chat scrolls beside it, and the streamer reacts in their room.
 
 - **One engine, many games.** Every mechanic exists once and is switched on per game from data, so a new game is mostly a record, not new code.
@@ -108,7 +115,7 @@ Requests that arrive while Ore is closed are not replayed; check the StreamEleme
 | `assets/` | Models, textures, animations, sounds, voices and fonts |
 | `tools/`, `tests/` | Python scripts that make things, and their checks. Run them from the repository root |
 | `scripts/` | Windows launchers |
-| `docs/` | [Game workflow](docs/PLAN_FAST_GAMES.md), [new platform fighter](docs/NEW_PLATFORM_FIGHTER.md), [known issues](docs/KNOWN_ISSUES.md), [owner tasks](docs/OWNER_TASKS.md) |
+| `docs/` | [Game workflow](docs/PLAN_FAST_GAMES.md), [new platform fighter](docs/NEW_PLATFORM_FIGHTER.md), [known issues](docs/KNOWN_ISSUES.md) |
 | `skills/` | The step-by-step instructions an agent follows to build a streamer, a room or a game. If your coding agent only reads skills from its own folder, copy or link `skills/stream-everything-ps1` there |
 
 | I want to change... | Go to |
