@@ -13,7 +13,7 @@ described by what they do; none copies or imitates any game's sound, jingle, the
 Self-check: 446 breakdowns read, 6635 sound requests (game x sound), 3778 covered by an existing file, 2857 to be made.
 
 "Ref clips": how many clips in the owner's style reference set (`$ORE_REFS\sounds`, catalogue
-`$SOUND_LIBRARY\catalog.json`; named as the style source in `.claude/skills/stream-everything-ps1/motion-sound-voice.md`)
+`$SOUND_LIBRARY\catalog.json`; named as the style source in `skills/stream-everything-ps1/motion-sound-voice.md`)
 have a title with the same keyword. It hints where his taste has examples to measure (length, attack, pitch centre). Measure
 only: never copy, sample, pitch-shift or trace them.
 

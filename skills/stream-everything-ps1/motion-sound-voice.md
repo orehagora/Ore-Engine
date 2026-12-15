@@ -2,7 +2,7 @@
 
 ## Rig: every character and humanoid monster moves the same way
 
-- In a game build, animation rigs are generated in parallel with modelling and linked to each model when it is done; the Stitching phase gives every model its animations ([the phases](../../../docs/PLAN_FAST_GAMES.md#the-five-phases)).
+- In a game build, animation rigs are generated in parallel with modelling and linked to each model when it is done; the Stitching phase gives every model its animations ([the phases](../../docs/PLAN_FAST_GAMES.md#the-five-phases)).
 
 - A ps1kit model is already a rig: rigid parts parented at their joints (PS1 style). Exported **unposed** (`tools/make_actors.py`, which runs the build with `PS1KIT_NOPOSE=1`), every joint's rest rotation is zero.
 - All humanoids use the same part names (streamer.md), so **one set of clips drives all of them**. `engine/core/actor.cpp` samples the clip, cross-fades from whatever the body was doing (`Actor::play`), then applies IK and the head look. That cross-fade is what keeps motion fluid when the action or the game changes.
@@ -76,7 +76,7 @@ Room records give the targets: `keyboard`, `mouse` (wrist positions), `look_scre
 ## Voice
 
 - **Streamer commentary.** See [personas](personas.md) for the Voice Tool server, cache in `assets/voice/cache/`, and requests in `library/voice_queue/`. Voices come only from Voice Tool (`tools/voice_say.py`).
-- **Scripted game dialogue.** Use the [Voice Tool and audio acceptance workflow](../../../docs/PLAN_FAST_GAMES.md#write-and-produce-cutscene-dialogue-in-the-build-brief) for saved character identities, directed takes, staged WAV checks, listening and builder handoff.
+- **Scripted game dialogue.** Use the [Voice Tool and audio acceptance workflow](../../docs/PLAN_FAST_GAMES.md#write-and-produce-cutscene-dialogue-in-the-build-brief) for saved character identities, directed takes, staged WAV checks, listening and builder handoff.
 
 ## Fonts
 

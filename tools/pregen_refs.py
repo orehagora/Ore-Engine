@@ -1,7 +1,7 @@
-"""FLUX reference contact sheets (4 x 3 cells, PS1 style) for the pre-generated streamer prompts.
+"""Picture Maker reference contact sheets (4 x 3 cells, PS1 style) for the pre-generated streamer prompts.
 
     python tools/pregen_refs.py plan            # writes library/pregen/refs/plan.json (12 prompts per sheet)
-    python tools/pregen_refs.py run [first] [last]   # asks FLUX for each missing sheet, one at a time, then cuts cells
+    python tools/pregen_refs.py run [first] [last]   # asks Picture Maker for each missing sheet, one at a time, then cuts cells
     python tools/pregen_refs.py cut NN          # re-cut one sheet into refs/cells/<slug>.png
     python tools/pregen_refs.py redo NN         # delete and remake one sheet
 

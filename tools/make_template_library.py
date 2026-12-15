@@ -1,5 +1,5 @@
 """Update the webcam presets and the walking and block-world mechanic fixtures.
-The room follows library/refs/room_generic.png (the Codex reference picture).
+The room follows library/refs/room_generic.png (the Worker reference picture).
 Blender models from assets/ are used wherever they exist; a piece without a model yet falls back to boxes."""
 import json, os, random
 

@@ -40,7 +40,7 @@ def main():
     for s, *_ in scores.values():
         dist[s] = dist.get(s, 0) + 1
     md = ["# Remake list (streamers)", "",
-          "Judged %d streamer presets side by side with a Codex PS1 reference (library/pregen/judge/streamer_judge_NN.png)." % len(scores),
+          "Judged %d streamer presets side by side with a Worker PS1 reference (library/pregen/judge/streamer_judge_NN.png)." % len(scores),
           "Proposed resemblance scores: " + ", ".join("%d: %d" % (k, dist[k]) for k in sorted(dist, reverse=True)) + ".",
           "%d at 9+ (confirm). Everything under 9 is grouped below by the ONE part that would lift it, most presets first." % len(keep),
           "`wording:` = no new model, the answer in answers/streamer.json was changed (re-shoot); `answer:` = no new model but needs a different body/head picked (untested); `colour:` = needs a colour word in",

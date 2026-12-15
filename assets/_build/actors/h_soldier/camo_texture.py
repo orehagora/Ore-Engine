@@ -1,4 +1,4 @@
-"""Makes the fatigues' camouflage read at PS1 size: the blotches Codex painted were too faint (an olive smear in game).
+"""Makes the fatigues' camouflage read at PS1 size: the blotches Worker painted were too faint (an olive smear in game).
 Stretches each fatigue island's colour away from its mean (x STRETCH), so the same blotches become clear dark-green,
 brown and khaki patches. Run once on texture.png (the original is kept as texture_soft_camo.png), then
 python tools/make_actors.py --grey h_soldier."""

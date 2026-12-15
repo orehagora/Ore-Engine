@@ -288,7 +288,7 @@ static int smash_alias_titles(const std::string& dir) {
 }
 
 static json kong_record(json record) {
-  const std::string root="res://work/fighter-sheets/mellum-89/f02/test/";
+  const std::string root="res://work/fighter-sheets/local-modeller-89/f02/test/";
   auto& branch=record["versus"]["platform"];
   branch["data"]=root+"runtime.json";
   branch["roster"]=root+"roster.json";
@@ -733,7 +733,7 @@ static int stock_fight_capture(json record, const std::string& dir, bool rules_o
   if (fixture=="kong") {
     using PlatformFight::Input;
     if (state.profiles.size()!=2 || !state.profiles[1].kong) return 2;
-    state.profiles[1].preview_dir="res://work/fighter-sheets/mellum-89/f02/game/";
+    state.profiles[1].preview_dir="res://work/fighter-sheets/local-modeller-89/f02/game/";
     const auto stage=std::find_if(state.arenas.begin(),state.arenas.end(),[](const auto& a){return a.id=="observatory";});
     if (stage==state.arenas.end()) return 2;
     state.arena=int(stage-state.arenas.begin());
@@ -3766,7 +3766,7 @@ static std::string pose_of(const World& w) { // every part's transform as the dr
 }
 
 // _forest_checks' old saved game: a ruins-only world made from any saved game's ruins biome (by name, not a named
-// preset), put into this run's copy of prompts.json; then a Claude answer naming the ruins borrows them from it.
+// preset), put into this run's copy of prompts.json; then an AI answer naming the ruins borrows them from it.
 static void old_ruins() {
   Json lib = Lib::read(Lib::PROMPTS, Json::object());
   Json ruins, from = Json::array();
@@ -3788,9 +3788,9 @@ static void old_ruins() {
   check(built && old.chunks.size() == 49 && things > 20 && old.spec["biomes"][old.ground(10, 10).first].value("name", "") == "ruins",
         fmt("an old saved game naming \"ruins\" still builds, on rolling ground (%d things)", things));
   old.free_all();
-  Json borrowed = Lib::from_claude("game", "test walk through old ruins", {{"title", ""}, {"sky", ""}, {"biomes", {{{"name", "ruins"}, {"ground", ""}}}}, {"add", Json::array()}});
+  Json borrowed = Lib::from_ai("game", "test walk through old ruins", {{"title", ""}, {"sky", ""}, {"biomes", {{{"name", "ruins"}, {"ground", ""}}}}, {"add", Json::array()}});
   Json bs = json_get(json_get(borrowed, "world", Json::object()), "biomes", Json::array());
-  check(bs.size() == 1 && bs[0].value("name", "") == "ruins" && !json_get(bs[0], "props", Json::array()).empty(), "a Claude answer naming an old biome the forest lacks takes it from a saved game");
+  check(bs.size() == 1 && bs[0].value("name", "") == "ruins" && !json_get(bs[0], "props", Json::array()).empty(), "an AI answer naming an old biome the forest lacks takes it from a saved game");
 }
 
 // mechanics_test.gd: leaving a block world for a walking sim saves under the block world's own record (a scratch
@@ -4600,7 +4600,7 @@ int sim(int argc, char** argv) {
     auto gallery=record("smash bros ultimate");
     {
       auto& branch=gallery["versus"]["platform"];
-      const auto root="res://work/fighter-sheets/mellum-89/"+id+"/test/";
+      const auto root="res://work/fighter-sheets/local-modeller-89/"+id+"/test/";
       branch["data"]=root+"runtime.json";
       branch["roster"]=root+"roster.json";
     }

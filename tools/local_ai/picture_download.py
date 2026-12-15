@@ -1,4 +1,4 @@
-"""Download the three official FLUX 3 Klein files used by the local chat workflow."""
+"""Download the three official Picture Maker files used by the local chat workflow."""
 import os
 from pathlib import Path
 

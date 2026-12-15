@@ -1,6 +1,6 @@
-"""The streamer's live voice: the owner's own voice cloned by VelvetVoice ($VOICE_TOOL_DIR/voices/truth-voice.wav), with
+"""The streamer's live voice: the owner's own voice cloned by Voice Tool ($VOICE_TOOL_DIR/voices/truth-voice.wav), with
 the speech model kept loaded so a new line takes seconds. The game starts this by itself (stream/sfx.gd) and it
-stops when the game does. Nothing here needs the network, Claude or Codex (the model downloads once on first run).
+stops when the game does. Nothing here needs the network, AI or Worker (the model downloads once on first run).
 
     $VOICE_TOOL_DIR/venv/Scripts/python tools/voice_server.py            run until the game stops touching library/voice_queue/alive
     $VOICE_TOOL_DIR/venv/Scripts/python tools/voice_server.py --once     render what is queued, then stop
@@ -8,7 +8,7 @@ stops when the game does. Nothing here needs the network, Claude or Codex (the m
 
 Request:  library/voice_queue/<priority>_<id>.json  {"text": "...", "instruct": "..."}   (0 = a viewer is waiting, 5 = warm-up)
 Result:   assets/voice/cache/<id>.wav   where id = first 16 hex of sha1(instruct + "|" + text): the same words in the
-          same delivery are rendered once and reused for ever. (VelvetVoice clones do not take a delivery
+          same delivery are rendered once and reused for ever. (Voice Tool clones do not take a delivery
           instruction; instruct only keeps the ids the game already asks for.)
           With "voice": "<name>" in the request (a voice of tools/voice_say.py, picked from the character's tags by
           Lib::voice_for), the line is in that voice instead: assets/voice/voices/<name with dashes>/<id>.wav."""

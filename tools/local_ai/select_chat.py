@@ -1,4 +1,4 @@
-"""Select the saved Ore conversation in LM Studio's Windows interface."""
+"""Select the saved Ore conversation in local model's Windows interface."""
 import sys
 
 import uiautomation as ui

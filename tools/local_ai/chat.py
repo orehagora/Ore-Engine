@@ -1,4 +1,4 @@
-"""Project tools for LM Studio. Generated assets live in work/local-ai/outputs."""
+"""Project tools for local model. Generated assets live in work/local-ai/outputs."""
 import os
 from pathlib import Path
 import socket
@@ -25,8 +25,8 @@ COMFY = DATA / "ComfyUI"
 OUT = DATA / "outputs"
 OUT.mkdir(exist_ok=True, parents=True)
 SERVER = FastMCP("Stream Everything Local", instructions=(
-    "Delegate local coding experiments to Mellum via delegate_coding. "
-    "Use make_prop_from_reference for local Ore prop modeling and Fable review. Mellum authors the geometry. "
+    "Delegate local coding experiments to Local Modeller via delegate_coding. "
+    "Use make_prop_from_reference for local Ore prop modeling and Judge review. Local Modeller authors the geometry. "
     "Use find_saved_mesh for existing Ore models and make_image for image generation. "
     "Report the actual paths returned by the tools."
 ))
@@ -37,10 +37,10 @@ ENV = dict(os.environ, HF_HUB_OFFLINE="1", HF_HUB_CACHE=str(DATA / "cache/hub"),
 SOURCE_EXT = {".cpp", ".c", ".h", ".hpp", ".py", ".gd", ".md", ".glsl"}
 SOURCE_DIRS = ("engine/core", "engine/game", "engine/shell", "engine/room", "engine/judging",
                "engine/live", "engine/tests", "engine/tools", "tools", "tests", "game")
-FLUX_FILES = {"diffusion_models": "flux3-image-klein-int8-convrot.safetensors",
+PICTURE_FILES = {"diffusion_models": "flux3-image-klein-int8-convrot.safetensors",
               "text_encoders": "qwen3vl_4b_int8_convrot.safetensors",
               "vae": "flux2-vae.safetensors"}
-BASE_FLUX = "flux3-image-klein-base-int8-convrot.safetensors"
+BASE_PICTURE = "picture-model.safetensors"
 
 def source_path(path):
     resolved = (ROOT / path).resolve()
@@ -102,13 +102,13 @@ def load_worker(identifier):
 
 @SERVER.tool()
 def delegate_coding(task: str, filename: str, source_file: str = "") -> str:
-    """Assign programming to the local Mellum worker. Saves its answer as a new code draft and returns the path."""
+    """Assign programming to the local Local Modeller worker. Saves its answer as a new code draft and returns the path."""
     name = Path(filename)
     if filename != name.name or name.suffix.lower() not in SOURCE_EXT | {".patch", ".diff"}:
         raise ValueError("Use a single source filename")
     context = read_source(source_file) if source_file else ""
     with GPU:
-        worker = load_worker("ore-local-mellum")
+        worker = load_worker("ore-local-modeller")
         result = requests.post(LOCAL + "/v1/chat/completions", json={
             "model": worker, "temperature": 0, "max_tokens": 1400,
             "messages": [{"role": "system", "content": "Write the requested file. Return only its contents, without Markdown fences."},
@@ -118,7 +118,7 @@ def delegate_coding(task: str, filename: str, source_file: str = "") -> str:
     reply = result.json()["choices"][0]
     code = (reply["message"]["content"] or "").strip()
     if not code or reply["finish_reason"] == "length":
-        raise RuntimeError("Mellum returned an empty or truncated draft")
+        raise RuntimeError("Local Modeller returned an empty or truncated draft")
     if code.startswith("```") and code.endswith("```"):
         code = "\n".join(code.splitlines()[1:-1])
     job = DATA / "drafts" / uuid.uuid4().hex
@@ -128,11 +128,11 @@ def delegate_coding(task: str, filename: str, source_file: str = "") -> str:
     return str(output)
 
 @SERVER.tool()
-def make_prop_from_reference(reference: str, task: str, worker: str = "mellum") -> dict:
-    """Model a workspace reference image in Ore. Uses Mellum. Returns the best GLB, capture, and Fable score."""
+def make_prop_from_reference(reference: str, task: str, worker: str = "local_modeller") -> dict:
+    """Model a workspace reference image in Ore. Uses Local Modeller. Returns the best GLB, capture, and Judge score."""
     from reviewed_prop import reviewed_prop
-    if worker != "mellum":
-        raise ValueError("The installed local modeller is mellum")
+    if worker != "local_modeller":
+        raise ValueError("The installed local modeller is local_modeller")
     with GPU:
         return reviewed_prop(reference, task, worker)
 
@@ -164,14 +164,14 @@ def find_saved_mesh(query: str) -> list[str]:
 
 
 def graph(prompt, job, diffusion=None):
-    diffusion = diffusion or FLUX_FILES["diffusion_models"]
-    base = diffusion == BASE_FLUX
+    diffusion = diffusion or PICTURE_FILES["diffusion_models"]
+    base = diffusion == BASE_PICTURE
     def node(kind, **inputs):
         return {"class_type": kind, "inputs": inputs}
     return {
         "1": node("UNETLoader", unet_name=diffusion, weight_dtype="default"),
-        "2": node("CLIPLoader", clip_name=FLUX_FILES["text_encoders"], type="flux3", device="cpu"),
-        "3": node("VAELoader", vae_name=FLUX_FILES["vae"]),
+        "2": node("CLIPLoader", clip_name=PICTURE_FILES["text_encoders"], type="flux3", device="cpu"),
+        "3": node("VAELoader", vae_name=PICTURE_FILES["vae"]),
         "4": node("CLIPTextEncode", clip=["2", 0], text=prompt),
         "5": node("CLIPTextEncode", clip=["2", 0], text=""),
         "6": node("EmptyFlux2LatentImage", width=640, height=480, batch_size=1),
@@ -184,16 +184,16 @@ def graph(prompt, job, diffusion=None):
 
 @SERVER.tool()
 def make_image(prompt: str) -> str:
-    """Generate a local 640x480 PNG with FLUX 3 Klein INT8 for project experiments."""
+    """Generate a local 640x480 PNG with Picture Maker INT8 for project experiments."""
     roots = [COMFY / "models", Path(os.environ["LOCALAPPDATA"]) / "Comfy-Desktop/ComfyUI-Shared/models",
              Path(os.environ.get("COMFY_MODELS", "models"))]
-    diffusion = next((name for name in [FLUX_FILES["diffusion_models"], BASE_FLUX]
+    diffusion = next((name for name in [PICTURE_FILES["diffusion_models"], BASE_PICTURE]
                       if any((p / "diffusion_models" / name).is_file() for p in roots)), None)
     if not diffusion:
-        raise FileNotFoundError("Missing the FLUX 3 Klein INT8 diffusion model")
+        raise FileNotFoundError("Missing the Picture Maker INT8 diffusion model")
     for folder in ("text_encoders", "vae"):
-        if not any((p / folder / FLUX_FILES[folder]).is_file() for p in roots):
-            raise FileNotFoundError(FLUX_FILES[folder])
+        if not any((p / folder / PICTURE_FILES[folder]).is_file() for p in roots):
+            raise FileNotFoundError(PICTURE_FILES[folder])
     job = uuid.uuid4().hex
     with GPU, (OUT / (job + ".log")).open("w", encoding="utf-8") as log:
         with socket.socket() as sock:
@@ -202,7 +202,7 @@ def make_image(prompt: str) -> str:
         url = f"http://127.0.0.1:{port}"
         import yaml
         config = OUT / (job + ".yaml")
-        config.write_text(yaml.safe_dump({f"library{i}": {"base_path": str(p), **{k:k for k in FLUX_FILES}}
+        config.write_text(yaml.safe_dump({f"library{i}": {"base_path": str(p), **{k:k for k in PICTURE_FILES}}
                                          for i,p in enumerate(roots) if p.is_dir()}), encoding="utf-8")
         worker = subprocess.Popen([sys.executable, "main.py", "--listen", "127.0.0.1",
             "--port", str(port), "--offline", "--lowvram", "--disable-all-custom-nodes",
@@ -212,7 +212,7 @@ def make_image(prompt: str) -> str:
         try:
             for _ in range(180):
                 if worker.poll() is not None:
-                    raise RuntimeError(f"ComfyUI startup failed. See {log.name}")
+                    raise RuntimeError(f"Picture Maker startup failed. See {log.name}")
                 try:
                     if requests.get(url + "/system_stats", timeout=2).ok:
                         break
@@ -224,7 +224,7 @@ def make_image(prompt: str) -> str:
             task = response.json()["prompt_id"]
             for _ in range(900):
                 if worker.poll() is not None:
-                    raise RuntimeError(f"ComfyUI exited. See {log.name}")
+                    raise RuntimeError(f"Picture Maker exited. See {log.name}")
                 history = requests.get(f"{url}/history/{task}", timeout=5).json().get(task)
                 if history:
                     if history["status"]["status_str"] != "success":

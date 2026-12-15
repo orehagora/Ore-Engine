@@ -1,7 +1,7 @@
 """Judging sheet for a batch of head parts (head-part agent's helper).
 python tools/_p_sheet.py <rows.json> <shots dir> <out png> <title>
 rows.json: [{"name": "p_wizhat", "ref": [ref png, [x0, y0, x1, y1]], "shots": ["wizhat_0", ...], "score": 9, "note": "..."}]
-Each row: Codex reference crop | the part on its donor (front, three-quarter, side) | grafted on others, then the
+Each row: Worker reference crop | the part on its donor (front, three-quarter, side) | grafted on others, then the
 name, the proposed score and what is still off."""
 import json, os, sys, textwrap
 from PIL import Image, ImageDraw

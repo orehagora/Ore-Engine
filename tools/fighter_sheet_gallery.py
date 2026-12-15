@@ -22,7 +22,7 @@ for item in sources:
         panel = f'<a href="{sheet}"><img loading="lazy" alt="{name} full body" src="{sheet}"></a>'
     cards.append(f'''<article id="{key}"><h2>{name} <small>{key}</small></h2>
     <div><a href="{ref}"><img loading="lazy" alt="{name} splash" src="{ref}"></a>{panel}</div>
-    <footer>Roster splash &nbsp; / &nbsp; FLUX reference sheet
+    <footer>Roster splash &nbsp; / &nbsp; Picture Maker reference sheet
     {' &nbsp; · &nbsp; <a href="'+key+'.json">Workflow</a>' if job else ''}</footer></article>''')
 page = '''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

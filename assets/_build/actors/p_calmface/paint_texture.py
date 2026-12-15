@@ -1,6 +1,6 @@
 """p_calmface paint (tools/_paint_actor.py), for the owner's picture library/refs/owner_pvstelblu.png (5 Dec 2026):
 pale skin with a faint blush, large blue eyes (white, blue iris, highlight) under dark upper lids, thin dark brows, a
-small nose, a small closed smile. Try 2: the anime head (build script), thin light relaxed brows, a smile. Soft shading only (the hard lit/shadow wedge was for the retired Codex picture)."""
+small nose, a small closed smile. Try 2: the anime head (build script), thin light relaxed brows, a smile. Soft shading only (the hard lit/shadow wedge was for the retired Worker picture)."""
 import os, sys
 sys.path.insert(0, r'tools')
 import json

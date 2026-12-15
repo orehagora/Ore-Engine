@@ -66,7 +66,7 @@ def main():
         library(os.path.join(OUT, "lib_godot"))
         library(os.path.join(OUT, "lib_ore"))
         g, o = os.path.join(OUT, "godot_%d.jsonl" % seed), os.path.join(OUT, "ore_%d.jsonl" % seed)
-        env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "CLAUDE_ASK_FAKE")}
+        env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "AI_ASK_FAKE")}
         gl = subprocess.CompletedProcess([], 0, "", "") if no_godot else subprocess.run([GODOT, "--headless", "--audio-driver", "Dummy",  "--log-file", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "run", "godot_log.txt"), "--path", PROJECT, "-s", "res://engine/tools/godot_chat.gd", "--", st, g,
                              os.path.join(OUT, "lib_godot")], env=env, capture_output=True, text=True, timeout=300)
         ol = subprocess.run([ORE, "--chat", st, o, os.path.join(OUT, "lib_ore")], env=env, capture_output=True, text=True, timeout=300)

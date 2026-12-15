@@ -1,6 +1,6 @@
 # Plan: generate whole games quickly
 
-The method for one level is `.claude/skills/stream-everything-ps1/levels.md`; this plan is about making whole games fast.
+The method for one level is `skills/stream-everything-ps1/levels.md`; this plan is about making whole games fast.
 The gameplay viewport (640 × 480, 4:3) and the HD text layer follow [AGENTS.md](../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art).
 
 **The target** is to build, verify, and submit the full playable game within the first hour, with every planned
@@ -125,7 +125,7 @@ Start the one-hour timer when work on the game plan begins. A time checkpoint re
 3. **Connect the finished pieces in play order (Stitching).** Once the models, rooms and core mechanics are ready, the coding agent takes the
    [fun mechanics list](#the-fun-monitor) into Stitching and wires up
    the finished assets, animations, HUD buttons, AI, physics and collisions, and the main generation context coordinates assembly. Start with the first area and work through every required level or
-   content unit in sequence to the ending. Use each level's [map design brief](../.claude/skills/stream-everything-ps1/levels.md#map-design-brief)
+   content unit in sequence to the ending. Use each level's [map design brief](../skills/stream-everything-ps1/levels.md#map-design-brief)
    and verify the progression as each area is connected. Run the complete game
    through Ore's normal entry point and verify every planned achievement on an eligible route, along with required
    save, restart, and resume behavior.
@@ -343,7 +343,7 @@ game's own interface, use its approved visual direction and saved menu artwork.
    in the UI brief. If a change is requested, revise the full mockup and show it again before releasing element work.
    A requirements decision, an earlier version, a different screen or Judge's review cannot stand in for this approval.
 3. **Individual elements.** After the recorded approval, give the image itself to the asset worker.
-   Use one [batch manifest](../tools/FLUX_MENU_BATCH.md) for all approved-screen crops and group missing states on reference-conditioned Picture Maker sheets. Review the exports together.
+   Use one [batch manifest](../tools/PICTURE_MENU_BATCH.md) for all approved-screen crops and group missing states on reference-conditioned Picture Maker sheets. Review the exports together.
    Use Picture Maker for the icons, borders, panel and button skins, focus states, and other modular artwork needed for
    the chosen designs. Export clean transparent layers without baked control labels or dynamic values.
    Give each asset its destination, size, padding or stretch insets, and state mapping. Use the shared style
@@ -450,13 +450,13 @@ eligible locations, prerequisites, and mechanics. Reserve space and reachable tr
 
 ### Specify each area's shape, elevation, and contents
 
-Follow the [Ore map design brief](../.claude/skills/stream-everything-ps1/levels.md#map-design-brief). Apply the
+Follow the [Ore map design brief](../skills/stream-everything-ps1/levels.md#map-design-brief). Apply the
 [tactical map rules](../library/build_plans/TACTICAL_MAP_RULESET.md) and compare with the
 [accepted roster](../library/build_plans/TACTICAL_MAP_ROSTER.md) for tactical games, including competitive shuffle-bag selection.
 
 - Work from the level's reference sheet at a consistent scale. Record aspect ratios, lobes, cuts and voids, connected routes, and landmark positions. Use side views and height profiles to locate level changes, grades, cliffs, ridges, plains, and traversable transitions. Mark uncertain measurements. Use these to preserve the spatial and gameplay characteristics in an original Ore layout. Match its approved overhead and elevation sheets closely.
 - Label each space as roofed and enclosed, open-air with walls, or open. Show the required walls, ceilings, floor edges, deliberate openings and drops, materials, palette, and construction. Specify shared seams and intentional changes in height. Inspect the joins in Ore from overhead and player eye height for daylight through solid seams, unwanted protrusions, mismatched collision, and blocked crossings.
-- List every static obstacle and enemy type with its asset or roster ID and exact count for fixed placements. For generated placements, give each room or region a count range, a density or spawn budget, and limits on clustering. Record positions or placement rules, dimensions, collision footprint, and the purpose of each obstacle or encounter. Include the [obstacle reference sheet](../.claude/skills/stream-everything-ps1/levels.md#obstacle-reference-sheet) and verify sightlines, cover, route clearance, and playable open space in Ore.
+- List every static obstacle and enemy type with its asset or roster ID and exact count for fixed placements. For generated placements, give each room or region a count range, a density or spawn budget, and limits on clustering. Record positions or placement rules, dimensions, collision footprint, and the purpose of each obstacle or encounter. Include the [obstacle reference sheet](../skills/stream-everything-ps1/levels.md#obstacle-reference-sheet) and verify sightlines, cover, route clearance, and playable open space in Ore.
 
 ### Free-camera checks for every level
 

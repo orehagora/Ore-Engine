@@ -1,3 +1,4 @@
+import io
 import json
 import os
 from pathlib import Path
@@ -28,7 +29,8 @@ class RolesTest(unittest.TestCase):
         replies = {"http://127.0.0.1:8188/object_info/UNETLoader": {"UNETLoader": {"input": {"required": {"unet_name": [["a.safetensors"]]}}}},
                    "http://127.0.0.1:11434/v1/models": {"data": [{"id": "local-one"}]}}
         with patch.object(roles, "_get", side_effect=lambda url, headers=None: replies.get(url)), \
-                patch.object(roles, "local_path", return_value=""), patch.object(roles.sys, "stderr"):
+                patch.object(roles, "local_path", return_value=""), patch.object(roles.sys, "stderr"), \
+                patch.object(roles.sys, "stdin", io.StringIO()):
             self.assertEqual(roles.role("picture_maker"), "a.safetensors")
         saved = json.loads(Path(os.environ["ORE_ROLES_FILE"]).read_text(encoding="utf-8"))
         self.assertEqual(saved["local_modeller_url"], "http://127.0.0.1:11434")
@@ -36,6 +38,13 @@ class RolesTest(unittest.TestCase):
         self.assertEqual(saved["voice_tool"], "windows")
         self.assertEqual(saved["judge"], "")
         self.assertEqual(roles.model_flag("judge"), [])
+
+    def test_asking_keeps_enter_takes_answers_and_blanks_a_dash(self):
+        Path(os.environ["ORE_ROLES_FILE"]).write_text(json.dumps({"judge": "old", "planner": "plan", "modeller": "shape"}), encoding="utf-8")
+        with patch.object(roles.sys, "stdin", io.StringIO("\nmy-planner\n-\n")), patch.object(roles.sys, "stderr"):
+            roles.roles(asking=True)
+        saved = json.loads(Path(os.environ["ORE_ROLES_FILE"]).read_text(encoding="utf-8"))
+        self.assertEqual((saved["judge"], saved["planner"], saved["modeller"]), ("old", "my-planner", ""))
 
     def test_saved_file_and_environment_win_and_reach_the_agent_file(self):
         Path(os.environ["ORE_ROLES_FILE"]).write_text(json.dumps({"judge": "mine"}), encoding="utf-8")

@@ -76,7 +76,7 @@ void Commentary::request(uint64_t now, const std::string& title) {
   SetEnvironmentVariableA("STREAM_ASK_LIVE", "1");
   request_ = std::async(std::launch::async, [args] {
     std::string output;
-    if (run_process(claude_python() + " " + args, &output) != 0) return Json();
+    if (run_process(ai_python() + " " + args, &output) != 0) return Json();
     output = strip_edges(output);
     return json_parse(output.substr(output.find_last_of('\n') + 1));
   });
@@ -116,7 +116,7 @@ void Commentary::say(std::string text, uint64_t now) {
   next_speech_ = now + 650;
 }
 
-void Commentary::tick(uint64_t now, bool active, bool use_claude, bool alert, const std::string& title) {
+void Commentary::tick(uint64_t now, bool active, bool use_ai, bool alert, const std::string& title) {
   if (!active) {
     if (active_since_) interrupt(now);
     active_since_ = 0;
@@ -127,10 +127,10 @@ void Commentary::tick(uint64_t now, bool active, bool use_claude, bool alert, co
   } else if (!active_since_) active_since_ = now;
   if (request_.valid() && request_.wait_for(std::chrono::seconds(0)) == std::future_status::ready) {
     auto result = request_.get();
-    if (requested_ && active && use_claude) finish(result);
+    if (requested_ && active && use_ai) finish(result);
     else if (!batch_.empty()) finish(Json());
     requested_ = 0;
-  } else if (requested_ && (now - requested_ >= 4000 || !use_claude)) {
+  } else if (requested_ && (now - requested_ >= 4000 || !use_ai)) {
     finish(Json());
     requested_ = 0;
   }
@@ -150,7 +150,7 @@ void Commentary::tick(uint64_t now, bool active, bool use_claude, bool alert, co
 
   if (!batch_.empty()) return;
   if (!pending_.empty()) {
-    if (use_claude && !request_.valid() && now >= next_request_ && pending_.front().reply.empty()) {
+    if (use_ai && !request_.valid() && now >= next_request_ && pending_.front().reply.empty()) {
       request(now, title);
       return;
     }
@@ -166,7 +166,7 @@ void Commentary::tick(uint64_t now, bool active, bool use_claude, bool alert, co
     lines_.pop_front();
     return;
   }
-  if (use_claude && !request_.valid() && now >= next_request_ && !observations_.empty()) {
+  if (use_ai && !request_.valid() && now >= next_request_ && !observations_.empty()) {
     request(now, title);
     return;
   }

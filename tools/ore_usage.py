@@ -1,4 +1,4 @@
-"""Process-safe accounting for Ore's Claude and Codex workers."""
+"""Process-safe accounting for Ore's AI and Worker workers."""
 import ctypes
 import json
 import math
@@ -13,7 +13,7 @@ import uuid
 COUNTS = ("input_tokens", "output_tokens", "cache_read_tokens", "cache_write_tokens")
 # Standard short-context USD per million, in COUNTS order. Session totals can span many requests.
 # https://developers.openai.com/api/docs/pricing?context-length=short
-CODEX_RATES = {
+WORKER_RATES = {
     "gpt-6.2-sol": (2, 10, .10, 2.50),
     "gpt-6.2-astra": (8, 40, .40, 10),
     "gpt-6-astra": (10, 50, .50, 12.50),
@@ -132,7 +132,7 @@ def _update(root, operation):
         db.execute("BEGIN IMMEDIATE")
         db.execute(SCHEMA)
         if "api_call" not in {column[1] for column in db.execute("PRAGMA table_info(calls)")}:
-            # Older Codex rows don't identify how the request was authenticated.
+            # Older Worker rows don't identify how the request was authenticated.
             db.execute("ALTER TABLE calls ADD COLUMN api_call INTEGER NOT NULL DEFAULT 0")
         for pid, in db.execute("SELECT DISTINCT pid FROM calls WHERE end IS NULL").fetchall():
             if not _alive(pid):
@@ -152,7 +152,7 @@ def _update(root, operation):
 class UsageCall:
     def __init__(self, provider, model, root):
         self.api_call = provider == "openai"
-        self.subscription = False  # set for Claude sign-in sessions: activity only, no tokens or dollars
+        self.subscription = False  # set for the AI sign-in sessions: activity only, no tokens or dollars
         self.provider = {"anthropic": "claude", "openai": "codex"}.get(provider, provider)
         if self.provider not in ("claude", "codex"):
             raise ValueError("Unexpected Ore usage provider")
@@ -197,8 +197,8 @@ class UsageCall:
                                                 cache_write_tokens)]
         if self.subscription or (self.provider == "codex" and not self.api_call):
             return  # Subscription calls record activity only: coins and dollars show API use.
-        if cost_usd is None and any(counts) and self.api_call and self.model in CODEX_RATES:
-            cost_usd = sum(n * rate for n, rate in zip(counts, CODEX_RATES[self.model])) / 1_000_000
+        if cost_usd is None and any(counts) and self.api_call and self.model in WORKER_RATES:
+            cost_usd = sum(n * rate for n, rate in zip(counts, WORKER_RATES[self.model])) / 1_000_000
             estimated = True
         if cost_usd is not None and (not math.isfinite(cost_usd) or cost_usd < 0):
             cost_usd = None

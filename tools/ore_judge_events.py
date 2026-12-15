@@ -1,4 +1,4 @@
-"""Read Claude Code's streaming output and keep a compact, live Ore progress journal."""
+"""Read the coding agent's streaming output and keep a compact, live Ore progress journal."""
 from datetime import datetime, timezone
 import json
 import subprocess
@@ -6,7 +6,7 @@ from ore_usage import COUNTS, track_call
 from ore_background import background_console
 
 
-FABLE_START_UNAVAILABLE = 78
+JUDGE_START_UNAVAILABLE = 78
 
 
 def message_counts(usage):
@@ -166,6 +166,6 @@ def _run(command, directory, env, prompt, log, journal, usage, report_out=None):
     failed = report is None or report.get("is_error", True) or bool(report.get("permission_denials"))
     status = code or int(bool(failed))
     if status and unavailable and not acted:
-        status = FABLE_START_UNAVAILABLE
+        status = JUDGE_START_UNAVAILABLE
     record("coordinator_exited", code=status)
     return status

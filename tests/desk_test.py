@@ -32,7 +32,7 @@ def check(ok, what):
 
 lib = tempfile.mkdtemp(prefix="desk_test_")
 desk = os.path.join(lib, "desk")
-env = {k: v for k, v in os.environ.items() if k not in ("CLAUDE_ASK_FAKE", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "DESK_WAIT_TEST")}
+env = {k: v for k, v in os.environ.items() if k not in ("AI_ASK_FAKE", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "DESK_WAIT_TEST")}
 env["STREAM_LIBRARY"] = lib
 
 
@@ -73,7 +73,7 @@ try:
           "desk.py wait lists the request with a rules file holding the system prompt: %s" % pend)
     check(req.get("system") == ai_ask._system("streamer") and req.get("schema") == ai_ask.SCHEMAS["streamer"] and req.get("prompt") == "Old (b)pirate(/b) captain"
           and set(req) == {"id", "area", "prompt", "system", "schema", "time"} and seen.get("answered") == 0, "the request holds the API's system text, schema and the prompt as sent: %r" % req.get("prompt"))
-    check(not os.path.exists(os.path.join(lib, "claude_usage.json")), "a desk answer is not logged as a paid call")
+    check(not os.path.exists(os.path.join(lib, "ai_usage.json")), "a desk answer is not logged as a paid call")
     stale = time.time() - 100
     os.utime(os.path.join(desk, "alive"), (stale, stale))
     code, out, err, took = run(HELPER, "streamer", "astronaut")

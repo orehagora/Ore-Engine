@@ -176,9 +176,9 @@ static HANDLE g_agent_job;
 static HANDLE g_generation_session;
 static HANDLE g_parts_session;
 static std::string g_generation_phase_file;
-static GameGenerationPhase g_fable_phase = GameGenerationPhase::Idle;
+static GameGenerationPhase g_judge_phase = GameGenerationPhase::Idle;
 static std::string g_generation_title, g_generation_status, g_asset_request;
-static std::vector<court::JobRow> g_session_jobs, g_shared_jobs; // Fable journals: this engine's session; any live Fable
+static std::vector<court::JobRow> g_session_jobs, g_shared_jobs; // Judge journals: this engine's session; any live Judge
 static std::string g_shared_task;
 static std::deque<std::string> g_generation_queue;
 static ULONGLONG g_generation_retry_at;
@@ -1005,7 +1005,7 @@ static bool launch_generation(const std::string& title, const std::string& refre
   }
   g_generation_title = title;
   g_session_jobs.clear();
-  g_fable_phase = GameGenerationPhase::Idle; // The launcher writes its phase after acquiring the shared lock.
+  g_judge_phase = GameGenerationPhase::Idle; // The launcher writes its phase after acquiring the shared lock.
   g_generation_status = "Waiting for planner";
   return true;
 }
@@ -1136,7 +1136,7 @@ static void request_game_refresh(bool active_only) {
   g_generation_queue.erase(std::remove_if(g_generation_queue.begin(), g_generation_queue.end(),
       [&](const std::string& queued) { return Lib::norm(queued) == key; }), g_generation_queue.end());
   stop_game_for_refresh();
-  log_line("Refresh game '%s': waiting for Fable", key.c_str());
+  log_line("Refresh game '%s': waiting for Judge", key.c_str());
 }
 
 static void tick_generation() {
@@ -1147,7 +1147,7 @@ static void tick_generation() {
     g_shared_jobs.clear(), g_shared_task.clear();
     if (!g_automated && g_auto_generation) {
       fs::path root = res_path("res://work/auto-generation");
-      std::ifstream marker(root / "active-fable.json");
+      std::ifstream marker(root / "active-judge.json");
       auto entry = nlohmann::json::parse(marker, nullptr, false);
       if (entry.is_object()) {
         HANDLE proc = OpenProcess(SYNCHRONIZE, FALSE, entry.value("pid", 0u));
@@ -1161,19 +1161,19 @@ static void tick_generation() {
         }
       }
     }
-    if (g_generation_session && g_fable_phase != GameGenerationPhase::Building) {
+    if (g_generation_session && g_judge_phase != GameGenerationPhase::Building) {
       std::ifstream phase(g_generation_phase_file);
       std::string value;
       phase >> value;
       if (value == "planning") {
-        g_fable_phase = GameGenerationPhase::Planning;
+        g_judge_phase = GameGenerationPhase::Planning;
         g_generation_status = "King Alden is planning";
       } else if (value == "production") {
-        g_fable_phase = GameGenerationPhase::Building;
+        g_judge_phase = GameGenerationPhase::Building;
         g_generation_status = "King Alden is overseeing the build";
       }
     }
-    if (g_generation_session && g_fable_phase != GameGenerationPhase::Idle) {
+    if (g_generation_session && g_judge_phase != GameGenerationPhase::Idle) {
       std::ifstream journal(fs::path(g_generation_phase_file).replace_extension(".events.jsonl"));
       g_session_jobs = court::parse_journal(journal);
     }
@@ -1187,7 +1187,7 @@ static void tick_generation() {
     if (!agent_finished(g_generation_session, code)) return;
     CloseHandle(g_generation_session);
     g_generation_session = nullptr;
-    g_fable_phase = GameGenerationPhase::Idle;
+    g_judge_phase = GameGenerationPhase::Idle;
     if (code == agent_stopped_code && g_refresh.phase == RefreshPhase::Idle) {
       g_generation_title.clear();
       g_session_jobs.clear();
@@ -1217,7 +1217,7 @@ static void tick_generation() {
     else if (code == agent_stopped_code) g_generation_status = "Generation cancelled";
     else if (code == 75) g_generation_status = "King Alden is busy in another engine";
     else g_generation_status = "Session failed (see log)";
-    log_line("Auto Generation: Fable exited %d for '%s'", code, g_generation_title.c_str());
+    log_line("Auto Generation: Judge exited %d for '%s'", code, g_generation_title.c_str());
     if (code == 0 && !refreshing) { // a new title: show it on the television the way a typed saved title loads
       Lib::background_prompts = false;
       const bool generated = !Lib::saved_game_key(g_generation_title).empty();
@@ -1692,13 +1692,13 @@ static void apply_stream_mode() {
 }
 
 static bool g_streamer_speech; // tune.json "autoplay_speech" (owner, 8 Dec 2026: off): the streamer's own talk and its caption on autoplay
-static bool ask_claude_on() { // library/tune.json "ask_claude", looked at once a second
+static bool ask_ai_on() { // library/tune.json "ask_ai", looked at once a second
   static bool on;
   static ULONGLONG tick;
   if (GetTickCount64() - tick > 1000) {
     tick = GetTickCount64();
     nlohmann::json t = read_library("tune.json");
-    on = t.is_object() && t.value("ask_claude", false) == true;
+    on = t.is_object() && t.value("ask_ai", false) == true;
     g_streamer_speech = t.is_object() && t.value("autoplay_speech", false) == true;
   }
   return on;
@@ -1826,7 +1826,7 @@ static bool is_checkout_coordinator(HANDLE proc) {
 }
 
 static void cancel_previous_coordinator() {
-  const auto marker = json_parse(read_text(res_path("res://work/auto-generation/active-fable.json")));
+  const auto marker = json_parse(read_text(res_path("res://work/auto-generation/active-judge.json")));
   const auto pid = json_get(marker, "pid");
   if (!pid.is_number_unsigned()) return;
   const DWORD access = PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_SET_QUOTA | PROCESS_TERMINATE | SYNCHRONIZE;
@@ -1913,7 +1913,7 @@ static void tick_webcam_refresh() {
     std::string reason;
     std::getline(error,reason);
     error.close();
-    // The verdict is Fable's (verdict.json from the helper's judge), never the exit code: approved, denied or not assessed.
+    // The verdict is Judge's (verdict.json from the helper's judge), never the exit code: approved, denied or not assessed.
     nlohmann::json verdict = nlohmann::json::parse(read_text((job.directory/"verdict.json").string()), nullptr, false);
     if (!verdict.is_object()) verdict = nlohmann::json::object();
     const std::string said = verdict.value("verdict", "");
@@ -2027,7 +2027,7 @@ static void prompt_box(const char* area, const char* hint, Rect r, bool refresh 
     }
     ImGui::EndDisabled();
     if (ImGui::IsItemHovered(ImGuiHoveredFlags_AllowWhenDisabled))
-      ImGui::SetTooltip("Generate a Codex image and match this %s to it.\n%s",area,webcam_jobs[area].status.c_str());
+      ImGui::SetTooltip("Generate a Worker image and match this %s to it.\n%s",area,webcam_jobs[area].status.c_str());
   }
   ImGui::PopID();
 }
@@ -2594,7 +2594,7 @@ static void draw_ui() {
       parts_attempted = parts_code == agent_stopped_code || parts_code == 75 || waiting + making < parts_attempted ? -1 : waiting + making;
       parts_retry = GetTickCount64() + 10000;
       parts_stall = GetTickCount64() + 600000;
-      log_line("Background parts: Fable exited %d (see parts.log)", parts_code);
+      log_line("Background parts: Judge exited %d (see parts.log)", parts_code);
     }
     if (!(waiting + making) || !g_auto_generation) parts_attempted = -1;
     if (!g_automated && g_auto_generation && waiting + making > 0 && (waiting + making != parts_attempted || GetTickCount64() >= parts_stall) &&
@@ -2606,7 +2606,7 @@ static void draw_ui() {
       g_parts_session = start_agent(args);
       if (!g_parts_session) log_line("Could not start the background parts coordinator (error %lu)", GetLastError());
     }
-    // the agent court: Fable, the workers and the background pile, fed once a second
+    // the agent court: Judge, the workers and the background pile, fed once a second
     static court::Sim court_sim;
     static court::Inputs court_in;
     static ULONGLONG court_next = 0, court_last = 0;
@@ -2616,43 +2616,43 @@ static void draw_ui() {
     const ULONGLONG court_now = GetTickCount64();
     if (court_now >= court_next) {
       court_next = court_now + 1000;
-      const auto phase = g_generation_session ? g_fable_phase : game.prompts[0].generation;
-      const bool waiting_for_planner = g_generation_session ? g_fable_phase == GameGenerationPhase::Idle : !g_generation_queue.empty();
+      const auto phase = g_generation_session ? g_judge_phase : game.prompts[0].generation;
+      const bool waiting_for_planner = g_generation_session ? g_judge_phase == GameGenerationPhase::Idle : !g_generation_queue.empty();
       court_in = {};
       court_in.phase = phase == GameGenerationPhase::Planning || waiting_for_planner ? court::Phase::Planning :
                        phase == GameGenerationPhase::Building ? court::Phase::Building : court::Phase::Idle;
       court_in.repair = note_repair_active();
       court_in.parts = g_parts_session != nullptr;
       court_in.waiting = waiting, court_in.making = making;
-      court_in.tried = !g_parts_session && waiting + making == parts_attempted; // Fable looked at these and kept them pending
-      if (!g_shared_task.empty()) court_in.fable_task = g_shared_task, court_in.jobs = g_shared_jobs;
+      court_in.tried = !g_parts_session && waiting + making == parts_attempted; // Judge looked at these and kept them pending
+      if (!g_shared_task.empty()) court_in.judge_task = g_shared_task, court_in.jobs = g_shared_jobs;
       else {
         court_in.jobs = g_session_jobs;
-        if (g_generation_session) court_in.fable_task = (g_fable_phase == GameGenerationPhase::Building ? "Building " :
-                                                         g_fable_phase == GameGenerationPhase::Planning ? "Planning " : "Starting ") + g_generation_title;
-        else if (court_in.repair) court_in.fable_task = "Starting repair " + active_repair_note();
-        else if (g_parts_session) court_in.fable_task = "Checking background parts";
-        else if (waiting_for_planner) court_in.fable_task = "Plan queued";
-        else if (g_auto_generation && g_usage_display.claude_live()) court_in.fable_task = "Claude session active / awaiting task details";
+        if (g_generation_session) court_in.judge_task = (g_judge_phase == GameGenerationPhase::Building ? "Building " :
+                                                         g_judge_phase == GameGenerationPhase::Planning ? "Planning " : "Starting ") + g_generation_title;
+        else if (court_in.repair) court_in.judge_task = "Starting repair " + active_repair_note();
+        else if (g_parts_session) court_in.judge_task = "Checking background parts";
+        else if (waiting_for_planner) court_in.judge_task = "Plan queued";
+        else if (g_auto_generation && g_usage_display.ai_live()) court_in.judge_task = "AI session active / awaiting task details";
       }
-      bool codex_job = false;
-      for (const auto& [area, job] : webcam_jobs) { // Codex streamer and room pictures
+      bool worker_job = false;
+      for (const auto& [area, job] : webcam_jobs) { // Worker streamer and room pictures
         if (!job.process && job.status.empty()) continue;
         court_in.jobs.push_back({"webcam-" + area, "ore-picture", "New " + area + " picture: " + job.status, false,
                                  job.process ? court::JobState::Live : job.status.starts_with("Saved ") ? court::JobState::Ok : court::JobState::Error, job.hand, job.score});
-        codex_job |= job.process != nullptr;
+        worker_job |= job.process != nullptr;
       }
       if (platform_fighter_title_process) {
         court_in.jobs.push_back({"platform-fighter-title", "ore-picture",
                                  "Title art: " + platform_fighter_titles.front().title});
-        codex_job = true;
+        worker_job = true;
       }
       for (const auto& pr : room.prompts) // the room worker building a new streamer or room
         if (pr.progress >= 0 && (!strcmp(pr.area, "streamer") || !strcmp(pr.area, "room")))
           court_in.jobs.push_back({std::string("build-") + pr.area, "ore-builder", std::string("Loading ") + pr.area + ": " + pr.current});
-      for (const auto& j : court_in.jobs) codex_job |= court::is_codex(j.worker) && j.state == court::JobState::Live;
-      if (g_auto_generation && !codex_job && g_usage_display.codex_live())
-        court_in.jobs.push_back({"codex-live", "ore-picture", "Creating artwork"});
+      for (const auto& j : court_in.jobs) worker_job |= court::is_worker(j.worker) && j.state == court::JobState::Live;
+      if (g_auto_generation && !worker_job && g_usage_display.worker_live())
+        court_in.jobs.push_back({"picture-live", "ore-picture", "Creating artwork"});
       court_in.cam_x = 1078 - left_x, court_in.cam_y = cam_mid - court_y;
       if (court_fake) court::fake_jobs(court_in, court_now, court_scene);
     }
@@ -2667,7 +2667,7 @@ static void draw_ui() {
     court::draw(dl, left_x, court_y, left_r - left_x, court_h, court_sim, court_in, g_court_sheets);
     draw_nickname_ask(left_x + 20, court_y + 4);
     draw_king_verdicts(left_x + 34, court_y, court_h);
-    g_usage_display.draw_coins(g_chrome_font, g_coin_icon, 124, court_y + 3); // beside Fable's throne, before the sleepers
+    g_usage_display.draw_coins(g_chrome_font, g_coin_icon, 124, court_y + 3); // beside Judge's throne, before the sleepers
     // right column (x 888..1268), laid out from the bottom up, 4 apart: the room row, the streamer row, the prompt
     // label, the switch, the webcam, the chat input, the chat box; the chat box takes what is left
     constexpr float right_band = 9;
@@ -2764,9 +2764,9 @@ static void draw_ui() {
     if (ImGui::BeginPopupContextItem("generation_settings")) {
       chrome::window_bezel(3);
       auto settings = read_library("tune.json");
-      bool helper = json_get(settings, "ask_claude") == true;
+      bool helper = json_get(settings, "ask_ai") == true;
       if (ImGui::Checkbox("Ask AI for prompt help (uses API or desk)", &helper) && settings.is_object()) {
-        settings["ask_claude"] = helper;
+        settings["ask_ai"] = helper;
         if (!write_atomic(g_library + "/tune.json", settings.dump(2))) g_generation_status = "Could not save setting";
       }
       bool made_up = g_made_up_chat;
@@ -3166,8 +3166,8 @@ int main(int argc, char** argv) {
     while (GetTickCount64() < deadline) {
       tick_generation();
       if (!g_generation_queue.empty() && g_generation_retry_at > GetTickCount64()) retried = true;
-      if (g_fable_phase == GameGenerationPhase::Planning) planning = true;
-      if (g_fable_phase == GameGenerationPhase::Building) building = true;
+      if (g_judge_phase == GameGenerationPhase::Planning) planning = true;
+      if (g_judge_phase == GameGenerationPhase::Building) building = true;
       // the fixture saves no game record, so a clean exit reads "Finished without a playable game"
       if (g_generation_status == "Session finished" || g_generation_status.rfind("Finished without", 0) == 0) return retried && planning && building ? 0 : 1;
       SDL_Delay(20);
@@ -3227,10 +3227,10 @@ int main(int argc, char** argv) {
     }
     g_library = scratch;
     SetEnvironmentVariableA("STREAM_LIBRARY", scratch.c_str());
-    SetEnvironmentVariableA("CLAUDE_ASK_FAKE", nullptr);   // no canned answers and
+    SetEnvironmentVariableA("AI_ASK_FAKE", nullptr);   // no canned answers and
     SetEnvironmentVariableA("ANTHROPIC_API_KEY", nullptr); // no API money from a test run
   } else if (const char* k = getenv("ANTHROPIC_API_KEY"); !k || !*k) { // the owner's git-ignored key file; the Windows variable wins
-    std::ifstream f(g_library + "/claude_key.txt");
+    std::ifstream f(g_library + "/ai_key.txt");
     std::string key;
     f >> key;
     if (key.rfind("\xEF\xBB\xBF", 0) == 0) key.erase(0, 3); // Notepad's UTF-8 mark
@@ -3313,7 +3313,7 @@ int main(int argc, char** argv) {
   }
   chrome::own_filter = own_texture_filter;
   g_coin_icon = shell_icon_texture("ore-coin.png", 144, 144, true);
-  g_court_sheets = {shell_icon_texture("court/agent_claude.png", 192, 672), shell_icon_texture("court/agent_codex.png", 192, 672),
+  g_court_sheets = {shell_icon_texture("court/agent_ai.png", 192, 672), shell_icon_texture("court/agent_worker.png", 192, 672),
                     shell_icon_texture("court/judge.png", 256, 256), shell_icon_texture("court/props.png", 192, 192)};
   { // a test run's theme is ORE_THEME (default jelly), never the owner's choice
     const char* forced = getenv("ORE_THEME");
@@ -3492,7 +3492,7 @@ int main(int argc, char** argv) {
         const char* key = getenv("ANTHROPIC_API_KEY");
         bool alert = g_tip_voice.speaking() || g_subscription_voice.speaking() || g_truth_voice.speaking(GetTickCount64()) ||
                      !g_subscriptions.empty() || !g_tip_alerts.empty() || GetTickCount64() < g_tip_until;
-        g_commentary.tick(GetTickCount64(), active, key && *key && ask_claude_on(), alert,
+        g_commentary.tick(GetTickCount64(), active, key && *key && ask_ai_on(), alert,
                           g_workers[0].shm->h.prompts[0].current);
       }
       if (!automated) {

@@ -26,7 +26,7 @@ Give the background a clear area for controls. Request an original wordmark on t
 
 When more screens are needed, carry the same design forward. Reuse the existing background where it fits, blank button art, panel colours, type, focus treatment, portraits, and icons. Use the game's existing records for text and state. Generate only missing artwork. For Valorant, Agent Select uses the lobby backdrop and button art with the existing agent busts. Browsing previews an agent, **Lock In** confirms the choice, and the allied lineup and countdown appear before the match.
 
-At the HUD creation stage, follow [HUD creation stage for a game](../../../library/pregen/HUD_SHEETS.md#hud-creation-stage-for-a-game) to inventory the current variation's icons, show them together in a PS1 main-menu reference, and make its standalone sprites.
+At the HUD creation stage, follow [HUD creation stage for a game](../../library/pregen/HUD_SHEETS.md#hud-creation-stage-for-a-game) to inventory the current variation's icons, show them together in a PS1 main-menu reference, and make its standalone sprites.
 
 Capture the assembled menu and each destination. Verify each visible action through the normal input path at 276 × 191 and 426 × 240, including back, cancel, and confirmation where available. Save the captures and the annotated flow alongside the reference.
 
@@ -47,12 +47,12 @@ The catalog renderer writes the background, logo, and blank-button prompts for e
 
 | Reference | What to carry into the live design |
 | --- | --- |
-| [Slay the Spire](../../../library/refs/menus/catalog/concepts/slay_the_spire.png) | Large gold fantasy lettering over a storm-lit tower scene. Give layered foreground silhouettes and the left-side painted controls room to read. |
-| [Minecraft](../../../library/refs/menus/catalog/concepts/minecraft.png) | A wide block-letter title above a centred stack of inset controls. Use an original block-built landscape at dusk, with cool selection colours against warm horizon light. |
-| [1080° Snowboarding](../../../library/refs/menus/catalog/concepts/1080_snowboarding.png) | An oversized, energetic title, a downhill action silhouette against open snow, and angled sports-style controls on the opposite side. |
-| [Valorant](../../../library/refs/menus/catalog/concepts/valorant.png) | Angular lettering and a compact control column on the darker side. Balance it with an original team or arena composition in violet twilight, with a warm accent for focus. |
-| [Ratchet & Clank](../../../library/refs/menus/catalog/concepts/ratchet_and_clank.png) | Bold two-tone title lettering over an industrial sci-fi skyline. Balance an original foreground subject with a framed control panel on the opposite side. |
-| [20 Minutes Till Dawn](../../../library/refs/menus/catalog/concepts/20_minutes_till_dawn.png) | A large crimson-and-cream title, a moonlit scene with an original foreground silhouette, and a compact control stack picked out by a restrained red focus accent. |
+| [Slay the Spire](../../library/refs/menus/catalog/concepts/slay_the_spire.png) | Large gold fantasy lettering over a storm-lit tower scene. Give layered foreground silhouettes and the left-side painted controls room to read. |
+| [Minecraft](../../library/refs/menus/catalog/concepts/minecraft.png) | A wide block-letter title above a centred stack of inset controls. Use an original block-built landscape at dusk, with cool selection colours against warm horizon light. |
+| [1080° Snowboarding](../../library/refs/menus/catalog/concepts/1080_snowboarding.png) | An oversized, energetic title, a downhill action silhouette against open snow, and angled sports-style controls on the opposite side. |
+| [Valorant](../../library/refs/menus/catalog/concepts/valorant.png) | Angular lettering and a compact control column on the darker side. Balance it with an original team or arena composition in violet twilight, with a warm accent for focus. |
+| [Ratchet & Clank](../../library/refs/menus/catalog/concepts/ratchet_and_clank.png) | Bold two-tone title lettering over an industrial sci-fi skyline. Balance an original foreground subject with a framed control panel on the opposite side. |
+| [20 Minutes Till Dawn](../../library/refs/menus/catalog/concepts/20_minutes_till_dawn.png) | A large crimson-and-cream title, a moonlit scene with an original foreground silhouette, and a compact control stack picked out by a restrained red focus accent. |
 
 Review the live capture beside its concept. Check title prominence, scene composition, button treatment, and PS1 finish independently. If the capture retains only the background and a generic title-and-button stack, revise the title and controls before marking the menu complete.
 

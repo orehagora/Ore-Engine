@@ -34,7 +34,7 @@ Legend:
 - `[not ported]`: and why. "Godot-only" = belongs to the Godot editor or test harness, nothing to port.
 
 Not covered (GDScript outside these folders, still Godot-only): `customiser/`, `film/`, `tools/*.gd`,
-`tests/test_character.gd`, `tests/shot*.gd`, `tests/claude_sim/`. All of these, `engine/tools/godot_*.gd`,
+`tests/test_character.gd`, `tests/shot*.gd`, `tests/ai_sim/`. All of these, `engine/tools/godot_*.gd`,
 `parity_dump.gd` and the one-off stage scripts were deleted in stage 6. `engine/tools/parity.py` and
 `engine/tools/chat_parity.py` now compare the engine against the saved answers in `engine/judging/golden/`.
 
@@ -166,7 +166,7 @@ Not covered (GDScript outside these folders, still Godot-only): `customiser/`, `
 - [ported] censor -> core/library.cpp Lib::censor
 - [ported] resolve, _closest, compose, parts_of, build -> core/library.cpp Lib::same names
 - [ported] dictionary, _meanings, _tokens, _tag_phrases, _inside, _tag_part, _words, understood -> core/library.cpp Lib::same names
-- [ported] clean, _clean_words, learn, _queue_gear, _queue_words, ask_text, from_claude, calm, _game_base, _room_now, _item_name -> core/library.cpp Lib::same names
+- [ported] clean, _clean_words, learn, _queue_gear, _queue_words, ask_text, from_ai, calm, _game_base, _room_now, _item_name -> core/library.cpp Lib::same names
 - [ported] is_local, desk_alive, desk_withdraw, no_answer, mark_no_answer -> core/library.cpp Lib::same names
 - [ported] _text, _num, _colour, _part_tints -> core/library.cpp Lib::same names
 - [ported] font -> game/hud.cpp lib_font
@@ -191,7 +191,7 @@ Not covered (GDScript outside these folders, still Godot-only): `customiser/`, `
 - [not ported] _warm_voice: asks the voice server for this world's lines; Ore Engine never asks it (voice off in both)
 - [ported] chat: _on_game, chat_in, _read, _kind, _related, _words, _now, _chat_line -> core/stream.cpp Stream::same names
 - [ported] talk: _recap, _beat_in, _bridge, _back_line, _take_break, _talk, _asker, _next_story -> core/stream.cpp Stream::same names
-- [ported] boxes: apply, _live, _can_ask, _ask_switch, _python, _ask_claude, _claude_answered -> core/boxes.cpp Boxes::apply / _live / _can_ask / ask_switch / _python / _ask_claude / _claude_answered
+- [ported] boxes: apply, _live, _can_ask, _ask_switch, _python, _ask_ai, _ai_answered -> core/boxes.cpp Boxes::apply / _live / _can_ask / ask_switch / _python / _ask_ai / _ai_answered
 - [ported] _exit_tree -> core/boxes.cpp Boxes::withdraw
 - [ported] _show -> room/main.cpp show / commit (room, streamer), game/main.cpp show / commit (game; only "Walking sim" and "Block sandbox", the only genres game.gd has)
 - [ported] _input -> shell/main.cpp input_event (F11, Alt+Enter, keys to both workers), room/main.cpp event, game/main.cpp event (+, -, =, Escape, sandbox buttons)
@@ -323,11 +323,11 @@ _keyword_checks
 - [ported] "20 mixed keyword prompts: deterministic, no ask, no saved preset" -> tests/ore_tests.cpp keyword_checks
 
 _ask_checks
-- [ported] "the Ask AI switch is OFF by default" -> tests/ore_tests.cpp claude_checks
+- [ported] "the Ask AI switch is OFF by default" -> tests/ore_tests.cpp ai_checks
 - [ported] "OFF: no call, even with the stream as the current scene" -> tests/ore_tests.cpp "OFF: no call, even in a real play"
 - [difference] "ON is remembered in tune.json and says plainly when no key is set" -> tests/ore_tests.cpp "ON is remembered in tune.json": the no-key text (drawn by shell/main.cpp) is not checked
-- [ported] "ON, but not a real play ...: no call, no live marker for the helper" -> tests/ore_tests.cpp claude_checks
-- [ported] "OFF again, remembered" -> tests/ore_tests.cpp claude_checks
+- [ported] "ON, but not a real play ...: no call, no live marker for the helper" -> tests/ore_tests.cpp ai_checks
+- [ported] "OFF again, remembered" -> tests/ore_tests.cpp ai_checks
 
 _ring_checks
 - [ported] "game: busy from Enter, a prompt entered meanwhile waits" -> shell/selftest.cpp check 18 (through box_enter, the shell's Enter path)
@@ -362,23 +362,23 @@ _process (stages)
 - [ported] "same seed, same world; a walking sim has no goal gates" -> game/sim.cpp checks()
 - [ported] "a typed chat message is shown, queued to be read out and answered by name, never obeyed" -> tests/ore_tests.cpp stream_room_checks
 - [ported] "a story is being told and real chat is counted towards its score" -> tests/ore_tests.cpp stream_room_checks
-- [ported] "a room answer may take out only furniture that is in the room, never the desk or chair" -> tests/ore_tests.cpp claude_checks
-- [ported] "the room is built without the removed furniture" -> tests/ore_tests.cpp claude_checks
-- [ported] "a desk answer is cleaned like any other and saved as \"by\": \"desk\"" -> tests/ore_tests.cpp claude_checks
-- [ported] "an injected AI answer is cleaned" -> tests/ore_tests.cpp claude_checks
+- [ported] "a room answer may take out only furniture that is in the room, never the desk or chair" -> tests/ore_tests.cpp ai_checks
+- [ported] "the room is built without the removed furniture" -> tests/ore_tests.cpp ai_checks
+- [ported] "a desk answer is cleaned like any other and saved as \"by\": \"desk\"" -> tests/ore_tests.cpp ai_checks
+- [ported] "an injected AI answer is cleaned" -> tests/ore_tests.cpp ai_checks
 - [ported] "a headless run with no canned answer never starts a call" -> tests/ore_tests.cpp "a run with no canned answer never starts a call"
-- [ported] "a prompt is understood only when the library acts on every word (synonyms count)" -> tests/ore_tests.cpp claude_checks
-- [ported] "an understood prompt and a template record make no call, and the understood one is final" -> tests/ore_tests.cpp claude_checks
-- [ported] "a prompt with no saved record asks the AI in the background, once for two quick submissions" -> tests/ore_tests.cpp claude_checks
-- [ported] "the answer teaches the words (a noun, an unknown part dropped), nothing is saved as a preset" -> tests/ore_tests.cpp claude_checks
-- [ported] "bearded face from the learned gear" -> tests/ore_tests.cpp claude_checks
-- [ported] "the answer is shown in the streamer area" -> tests/ore_tests.cpp claude_checks
-- [ported] "the gear it lacks is requested once, with the word waiting on it" -> tests/ore_tests.cpp claude_checks
-- [ported] "the learned words never call again, on any wording" -> tests/ore_tests.cpp claude_checks
-- [ported] "a prompt with a word the library lacks (parrot) is sent" -> tests/ore_tests.cpp claude_checks
-- [ported] "no usable answer: remembered, the keyword streamer stays" -> tests/ore_tests.cpp claude_checks
-- [ported] "a prompt that already cost a call with no answer is never asked again" -> tests/ore_tests.cpp claude_checks
-- [ported] "an answer that builds nothing is remembered too; no canned answer, no calls" -> tests/ore_tests.cpp claude_checks
+- [ported] "a prompt is understood only when the library acts on every word (synonyms count)" -> tests/ore_tests.cpp ai_checks
+- [ported] "an understood prompt and a template record make no call, and the understood one is final" -> tests/ore_tests.cpp ai_checks
+- [ported] "a prompt with no saved record asks the AI in the background, once for two quick submissions" -> tests/ore_tests.cpp ai_checks
+- [ported] "the answer teaches the words (a noun, an unknown part dropped), nothing is saved as a preset" -> tests/ore_tests.cpp ai_checks
+- [ported] "bearded face from the learned gear" -> tests/ore_tests.cpp ai_checks
+- [ported] "the answer is shown in the streamer area" -> tests/ore_tests.cpp ai_checks
+- [ported] "the gear it lacks is requested once, with the word waiting on it" -> tests/ore_tests.cpp ai_checks
+- [ported] "the learned words never call again, on any wording" -> tests/ore_tests.cpp ai_checks
+- [ported] "a prompt with a word the library lacks (parrot) is sent" -> tests/ore_tests.cpp ai_checks
+- [ported] "no usable answer: remembered, the keyword streamer stays" -> tests/ore_tests.cpp ai_checks
+- [ported] "a prompt that already cost a call with no answer is never asked again" -> tests/ore_tests.cpp ai_checks
+- [ported] "an answer that builds nothing is remembered too; no canned answer, no calls" -> tests/ore_tests.cpp ai_checks
 - [ported] "walking sim is first person: the camera is at eye height on the player, level, and the body is hidden" -> game/sim.cpp checks()
 - [ported] "a walking sim: Escape pauses (the menu, the mouse freed, the world still) and Escape again resumes with mouse look" -> shell/selftest.cpp check 9 (and game/sim.cpp without the mouse)
 - [ported] "auto-player wandered %.0f m over rolling ground to %d things worth a look ..." -> game/sim.cpp checks()

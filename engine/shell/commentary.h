@@ -11,7 +11,7 @@ public:
   void observe(const std::string& event, const std::string& what, uint64_t now);
   void interrupt(uint64_t now);
   void thank_subscriber(std::string viewer);
-  void tick(uint64_t now, bool active, bool use_claude, bool alert, const std::string& title);
+  void tick(uint64_t now, bool active, bool use_ai, bool alert, const std::string& title);
   void volume(float gain) { voice_.volume(gain); }
   std::string caption() const { return voice_.speaking() ? caption_ : ""; }
 

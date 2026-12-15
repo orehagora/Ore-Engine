@@ -1,4 +1,4 @@
-"""Fable-only reference briefing and matched-view review for standalone local props."""
+"""Judge-only reference briefing and matched-view review for standalone local props."""
 import argparse
 import base64
 import io
@@ -13,7 +13,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from roles import model_flag
-from ore_judge import clean_claude_environment, local_claude_environment, ClaudeSubscriptionUnavailable
+from ore_judge import clean_ai_environment, local_ai_environment, AiSubscriptionUnavailable
 
 def consult(prompt, images):
     cli = str(ROOT / "engine/build/ore-agent-tools/node_modules/@anthropic-ai/claude-code/bin/claude.exe")
@@ -25,16 +25,16 @@ def consult(prompt, images):
             im.convert("RGB").save(buf, "JPEG", quality=95)
         content.extend([{"type": "text", "text": label}, {"type": "image", "source": {
             "type": "base64", "media_type": "image/jpeg", "data": base64.b64encode(buf.getvalue()).decode()}}])
-    for route in ("Claude Code", "Fable API"):
+    for route in ("the AI Code", "Judge API"):
         flags = []
-        if route == "Claude Code":
+        if route == "the AI Code":
             try:
-                env = local_claude_environment(cli, os.environ)
-            except ClaudeSubscriptionUnavailable:
+                env = local_ai_environment(cli, os.environ)
+            except AiSubscriptionUnavailable:
                 continue
         else:
-            env = clean_claude_environment(os.environ)
-            env["ANTHROPIC_API_KEY"] = os.getenv("ANTHROPIC_API_KEY") or (ROOT / "library/claude_key.txt").read_text("utf-8-sig").strip()
+            env = clean_ai_environment(os.environ)
+            env["ANTHROPIC_API_KEY"] = os.getenv("ANTHROPIC_API_KEY") or (ROOT / "library/ai_key.txt").read_text("utf-8-sig").strip()
             flags = ["--bare"]
         args = [cli, *flags, "--setting-sources", "", "--strict-mcp-config", "--tools", "", *model_flag("judge"),
                 "--effort", "low", "--no-session-persistence", "--print", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose"]
@@ -45,8 +45,8 @@ def consult(prompt, images):
             event = json.loads(line) if line.startswith("{") else {}
             if event.get("type") == "result" and not event.get("is_error") and proc.returncode == 0:
                 return {"route": route, "result": event["result"]}
-        if route == "Fable API":
-            raise RuntimeError(event.get("result") or "Fable unavailable")
+        if route == "Judge API":
+            raise RuntimeError(event.get("result") or "Judge unavailable")
         
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
@@ -59,7 +59,7 @@ if __name__ == "__main__":
     parser.add_argument("--previous-paint", type=Path)
     args = parser.parse_args()
     images = [("Reference", args.reference)]
-    prompt = ("You are Ore Fable. Assign this standalone prop to the owner's local modelling worker, Mellum. "
+    prompt = ("You are Ore Judge. Assign this standalone prop to the owner's local modelling worker, Local Modeller. "
               "Read the actual reference. Describe proportions, materials including sampled base colors, landmark positions, openings and depth. "
               "Give one common precise concise brief. Use Y up, +Z toward the viewer, +X viewer right. Supply estimated dimensions and center coordinates in this convention. Require reference-fitted contours for all mesh parts. No code. Task: " + args.task)
     if args.render:
@@ -76,7 +76,7 @@ if __name__ == "__main__":
                        "Give concrete target hex colors when needed. " + json.dumps(measures))
     if args.render and not args.map_paint:
         if args.texture_only:
-            prompt = ("Act as Ore Fable. Rate only the mesh surface painting against the reference. Geometry is accepted. "
+            prompt = ("Act as Ore Judge. Rate only the mesh surface painting against the reference. Geometry is accepted. "
                       "Use five 0-2 marks for registered markings, preservation of the reference grain at gameplay scale, "
                       "material boundaries, palette, and continuity on inferred surfaces. Look at the original irregular light/dark "
                       "pixel clusters. Return exactly a JSON object with marks as an array of five NUMBERS in the given order, each in [0,2], and feedback as a string naming surfaces and source patches to revise. Format: {\"marks\":[0,0,0,0,0],\"feedback\":\"...\"}.")
@@ -87,7 +87,7 @@ if __name__ == "__main__":
     if args.map_paint:
         with Image.open(args.reference) as ref:
             width,height=ref.size
-        prompt = (f"Act as Ore Fable. Identify clean reference surface patches on the FIRST image, original size {width}x{height}. "
+        prompt = (f"Act as Ore Judge. Identify clean reference surface patches on the FIRST image, original size {width}x{height}. "
                   "Pixel coordinates start at the upper left. Match these mesh names: "+json.dumps([p["name"] for p in measures])+
                   ". Return only JSON with patches mapping each mesh name to an object with any visible x (side), y (top), "
                   "z (front) keys. Each key has four pixel-coordinate pairs in TL,TR,BR,BL order along the actual face boundary. "

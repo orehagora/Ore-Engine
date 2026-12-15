@@ -1,4 +1,4 @@
-"""Fresh Codex Sol assignments and local FLUX reference sheets for Ore's Claude workers."""
+"""Fresh Worker Sol assignments and Picture Maker reference sheets for Ore's AI workers."""
 import argparse
 import json
 import math
@@ -30,7 +30,7 @@ class CreditBalanceExhausted(RuntimeError):
 def key():
     value = os.getenv("OPENAI_API_KEY")
     if not value:
-        value = (ROOT / "library" / "codex_key.txt").read_text(encoding="utf-8-sig")
+        value = (ROOT / "library" / "worker_key.txt").read_text(encoding="utf-8-sig")
     if not value.strip():
         raise ValueError("The OpenAI API key is empty")
     return value.strip()
@@ -68,8 +68,8 @@ def configured_cli_model(directory):
             return "unknown"
     try:
         workdir = Path(directory).resolve()
-        codex_home = Path(os.environ["CODEX_HOME"]) if os.getenv("CODEX_HOME") else Path.home() / ".codex"
-        user_config = (codex_home / "config.toml").resolve()
+        worker_home = Path(os.environ["CODEX_HOME"]) if os.getenv("CODEX_HOME") else Path.home() / ".codex"
+        user_config = (worker_home / "config.toml").resolve()
         project_configs = (parent / ".codex/config.toml" for parent in (workdir, *workdir.parents))
         if any(path.exists() and path.resolve() != user_config for path in project_configs):
             # Project configuration is scoped by trust, which this wrapper does not resolve.
@@ -93,8 +93,8 @@ def _event_model(event):
     return _model_id(event.get("model"))
 
 
-def _codex_events(stream, output, errors, call, configured_model, on_thread=None):
-    """Keep the final answer and diagnostics, and read Codex's latest cumulative usage."""
+def _worker_events(stream, output, errors, call, configured_model, on_thread=None):
+    """Keep the final answer and diagnostics, and read Worker's latest cumulative usage."""
     totals = {}
     final = None
     model = configured_model
@@ -124,10 +124,10 @@ def _codex_events(stream, output, errors, call, configured_model, on_thread=None
                 if not totals and not ambiguous_model and kind in ("thread.started", "turn.started"):
                     call.set_model(model)
             if kind in ("turn.completed", "turn.failed") and isinstance(event.get("usage"), dict):
-                started_work |= any(_codex_usage(event["usage"]).values())
+                started_work |= any(_worker_usage(event["usage"]).values())
                 totals.pop("cost_usd", None)
                 totals.update(event["usage"])
-                counts = _codex_usage(totals)
+                counts = _worker_usage(totals)
                 if any(value is not None for value in counts.values()):
                     ambiguous_model |= priced_model is not None and priced_model != model
                     priced_model = model
@@ -143,11 +143,11 @@ def _codex_events(stream, output, errors, call, configured_model, on_thread=None
                     message = item["message"]
                     exhausted |= bool(CREDIT_EXHAUSTED.search(message))
                     if message.startswith("model rerouted: "):
-                        # Codex exposes a single accumulated usage total across reroutes.
+                        # Worker exposes a single accumulated usage total across reroutes.
                         ambiguous_model = True
                         call.set_model("unknown")
                         if totals:
-                            call.set_totals(**_codex_usage(totals))
+                            call.set_totals(**_worker_usage(totals))
                     print(message, file=errors, flush=True)
             if kind == "error" and event.get("message"):
                 print(event["message"], file=errors, flush=True)
@@ -159,7 +159,7 @@ def _codex_events(stream, output, errors, call, configured_model, on_thread=None
     return exhausted and not started_work
 
 
-def _codex_usage(totals):
+def _worker_usage(totals):
     cache_read = _token_count(totals, "cached_input_tokens")
     cache_write = _token_count(totals, "cache_write_input_tokens")
     input_total = _token_count(totals, "input_tokens")
@@ -168,7 +168,7 @@ def _codex_usage(totals):
             "cache_read_tokens": cache_read, "cache_write_tokens": cache_write, "cost_usd": _reported_cost(totals)}
 
 
-def _codex_lines(stream, process, command, timeout):
+def _worker_lines(stream, process, command, timeout):
     deadline = time.monotonic() + timeout
     pending = bytearray()
     timed_out = False
@@ -198,7 +198,7 @@ def _codex_lines(stream, process, command, timeout):
             return
 
 
-def run_codex(command, *, model="unknown", log=None, timeout, input=None, stdin=None, on_thread=None,
+def run_worker(command, *, model="unknown", log=None, timeout, input=None, stdin=None, on_thread=None,
               fallback_on_exhaustion=False, **options):
     """Run an exec --json command and consume any events emitted before a failure or timeout."""
     options.update(background_console(options.pop("creationflags", 0)))
@@ -215,8 +215,8 @@ def run_codex(command, *, model="unknown", log=None, timeout, input=None, stdin=
         events = Path(directory) / "events.jsonl"
         with events.open("wb") as writer, events.open("rb") as reader, track_call("codex", model) as call:
             with subprocess.Popen(command, stdin=stdin, stdout=writer, stderr=log, **options) as process:
-                lines = _codex_lines(reader, process, command, timeout)
-                exhausted = _codex_events(lines, log, log if log is not None else sys.stderr, call, model, on_thread)
+                lines = _worker_lines(reader, process, command, timeout)
+                exhausted = _worker_events(lines, log, log if log is not None else sys.stderr, call, model, on_thread)
                 status = process.wait()
                 if status and exhausted and fallback_on_exhaustion:
                     raise CreditBalanceExhausted("OpenAI API credits are exhausted")
@@ -232,8 +232,8 @@ def subscription_environment(command):
     auth = subprocess.run(command + ["login", "status"], cwd=ROOT, env=env, capture_output=True, text=True,
                           timeout=15, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     if auth.returncode or "logged in using chatgpt" not in (auth.stdout + auth.stderr).lower():
-        raise RuntimeError("Ore needs a local ChatGPT sign-in for this Codex job. Run codex login, then try again.")
-    print("Ore Codex is using your ChatGPT sign-in.", file=sys.stderr, flush=True)
+        raise RuntimeError("Ore needs a local ChatGPT sign-in for this Worker job. Run codex login, then try again.")
+    print("Ore Worker is using your ChatGPT sign-in.", file=sys.stderr, flush=True)
     return env
 
 
@@ -250,7 +250,7 @@ def dispatch(mode, prompt, reference, model=DEFAULT_MODEL, effort="medium", *, d
     elif js.is_file() and shutil.which("node"):
         command = ["node", str(js)]
     else:
-        raise RuntimeError("Codex CLI was not found")
+        raise RuntimeError("Worker CLI was not found")
     sandbox = "read-only" if mode == "research" else "workspace-write"
     args = ["-a", "never", "exec", "--json", "--ephemeral", *(["-m", model] if model else []),
                 "-c", "model_reasoning_effort=" + json.dumps(effort),
@@ -266,11 +266,11 @@ def dispatch(mode, prompt, reference, model=DEFAULT_MODEL, effort="medium", *, d
     options = dict(model=model or "unknown", input=prompt.encode("utf-8"), cwd=ROOT, timeout=1800, log=log)
     invocation = command + ["-c", 'model_provider="openai"'] + args + ["-"]
     if mode != "model" or reference is None:
-        return run_codex(invocation, env=env, on_thread=on_thread, **options)
+        return run_worker(invocation, env=env, on_thread=on_thread, **options)
     from ore_model_fallback import blocker, handoff
     with tempfile.TemporaryFile(mode="w+", encoding="utf-8") as diagnostics:
         options["log"] = diagnostics
-        status = run_codex(invocation, env=env, on_thread=on_thread, **options)
+        status = run_worker(invocation, env=env, on_thread=on_thread, **options)
         diagnostics.seek(0)
         report = diagnostics.read()
     print(report, file=log, end="", flush=True)
@@ -283,15 +283,15 @@ def dispatch(mode, prompt, reference, model=DEFAULT_MODEL, effort="medium", *, d
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("research", "image", "model", "ui"))
-    parser.add_argument("--model", choices=(DEFAULT_MODEL,) if DEFAULT_MODEL else None, help="Codex worker model for Fable assignments")
+    parser.add_argument("--model", choices=(DEFAULT_MODEL,) if DEFAULT_MODEL else None, help="Worker worker model for Judge assignments")
     parser.add_argument("--effort", choices=("low", "medium", "high", "xhigh", "max", "ultra"),
-                        help="Codex reasoning effort for this assignment (default: medium)")
+                        help="Worker reasoning effort for this assignment (default: medium)")
     parser.add_argument("--prompt-file", type=Path, help="UTF-8 assignment, or pipe it on stdin")
     parser.add_argument("--image", type=Path, help="Reference sheet for a modeling or UI assignment")
     parser.add_argument("--out", type=Path, help="New PNG path for image mode")
     args = parser.parse_args()
     if args.mode == "image" and (args.model or args.effort):
-        parser.error("--model and --effort apply to Codex assignments")
+        parser.error("--model and --effort apply to Worker assignments")
     if args.mode == "ui" and args.image and not args.image.is_file():
         parser.error("--image must point to a readable UI reference")
     if args.mode == "image" and (not args.out or args.out.suffix.lower() != ".png"):
@@ -318,5 +318,5 @@ if __name__ == "__main__":
         sys.exit("OpenAI Images API returned HTTP %d" % error.code)
     except (OSError, RuntimeError, ValueError, KeyError, IndexError, subprocess.TimeoutExpired) as error:
         if isinstance(error, subprocess.TimeoutExpired):
-            sys.exit("Codex assignment timed out")
+            sys.exit("Worker assignment timed out")
         sys.exit(str(error))

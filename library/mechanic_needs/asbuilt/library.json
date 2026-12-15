@@ -306,7 +306,7 @@
     "Lib::_game_base"
    ],
    "hooks": {
-    "build": "mechanics.cpp:209 Mech::game (now=false), library.cpp:918 Lib::from_claude"
+    "build": "mechanics.cpp:209 Mech::game (now=false), library.cpp:918 Lib::from_ai"
    },
    "modes": {
     "fixed_level": "n/a",
@@ -342,7 +342,7 @@
     "Lib::calm"
    ],
    "hooks": {
-    "build": "library.cpp:957 Lib::from_claude"
+    "build": "library.cpp:957 Lib::from_ai"
    },
    "modes": {
     "fixed_level": "n/a",
@@ -358,7 +358,7 @@
    "reaches_into": [],
    "bot": "none",
    "checked_by": [
-    "engine/tests/ore_tests.cpp: from_claude 'test calm woods' check (line ~350)"
+    "engine/tests/ore_tests.cpp: from_ai 'test calm woods' check (line ~350)"
    ],
    "hard_coded": [
     "'Walking sim' only"
@@ -379,7 +379,7 @@
     "Lib::_num"
    ],
    "hooks": {
-    "build": "Lib::from_claude <- boxes.cpp:154 Boxes::_claude_answered"
+    "build": "Lib::from_ai <- boxes.cpp:154 Boxes::_ai_answered"
    },
    "modes": {
     "fixed_level": "n/a",
@@ -422,10 +422,10 @@
     "library/requests.json"
    ],
    "functions": [
-    "Lib::from_claude"
+    "Lib::from_ai"
    ],
    "hooks": {
-    "build": "boxes.cpp:154 Boxes::_claude_answered; sim.cpp:775; ore_tests"
+    "build": "boxes.cpp:154 Boxes::_ai_answered; sim.cpp:775; ore_tests"
    },
    "modes": {
     "fixed_level": "n/a",
@@ -815,9 +815,9 @@
  ],
  "coupling": [
   "Lib::resolve calls Mech::game only for area 'game'; Lib::plan calls Mech::skeleton; Lib::understood calls Mech::resolve.",
-  "clean('game') and from_claude know the two genres by name ('Block sandbox', 'Walking sim') and the sandbox/world biome layout.",
+  "clean('game') and from_ai know the two genres by name ('Block sandbox', 'Walking sim') and the sandbox/world biome layout.",
   "game_answer calls save_record in explain.cpp (editor code) to persist.",
   "_planned and plan() depend on the plan file shape from tools/game_plan.py."
  ],
- "notes": "Only resolve/_closest/_game_base/calm/clean/from_claude/understood/_planned/plan/game_answer touch game records; the rest is the streamer and room engines. The file cache g_files and censor statics are unlocked. Lib::dry makes write() a no-op but job() and skeleton write with write_atomic directly (skeleton checks dry itself; job() is only reached when !dry). from_claude for a block sandbox reseeds with the same formula Mech::game uses."
+ "notes": "Only resolve/_closest/_game_base/calm/clean/from_ai/understood/_planned/plan/game_answer touch game records; the rest is the streamer and room engines. The file cache g_files and censor statics are unlocked. Lib::dry makes write() a no-op but job() and skeleton write with write_atomic directly (skeleton checks dry itself; job() is only reached when !dry). from_ai for a block sandbox reseeds with the same formula Mech::game uses."
 }

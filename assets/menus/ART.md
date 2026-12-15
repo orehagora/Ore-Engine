@@ -1,6 +1,6 @@
 # Menu background prompts
 
-Current menus follow the [background, title logo, and blank button workflow](../../.claude/skills/stream-everything-ps1/level-art.md#main-menu-references). The prompts below document the earlier artwork.
+Current menus follow the [background, title logo, and blank button workflow](../../skills/stream-everything-ps1/level-art.md#main-menu-references). The prompts below document the earlier artwork.
 
 Generate the three layers with the built-in ImageGen tool and assemble them in Ore Engine with live labels and controls. Carry the same assets and style into connected screens, using existing game art such as the Valorant agent busts.
 

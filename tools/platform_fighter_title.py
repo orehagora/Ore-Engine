@@ -8,7 +8,7 @@ from uuid import uuid4
 import numpy as np
 from PIL import Image
 
-from ore_picture import generate as render_flux
+from ore_picture import generate as render_picture
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -32,13 +32,13 @@ def export_wordmark(source, output):
             green = rgb[:,:,1] - np.maximum(rgb[:,:,0], rgb[:,:,2])
             keyed = green > 40
             if np.mean(np.concatenate((keyed[0], keyed[-1], keyed[:,0], keyed[:,-1]))) < .75:
-                raise ValueError("FLUX did not return the requested green isolation background")
+                raise ValueError("Picture Maker did not return the requested green isolation background")
             pixels[:,:,3] = np.clip((40 - green) * 8, 0, 255)
             rgba = Image.fromarray(pixels)
         alpha = rgba.getchannel("A")
         bounds = alpha.getbbox()
         if not bounds or alpha.getextrema()[0] != 0:
-            raise ValueError("FLUX did not produce a visible wordmark on transparent pixels")
+            raise ValueError("Picture Maker did not produce a visible wordmark on transparent pixels")
         rgba = rgba.crop(bounds)
         rgba.thumbnail((1024, 512), Image.Resampling.LANCZOS)
         rgba.save(output)
@@ -75,7 +75,7 @@ def generate(request):
     )
     try:
         with (directory / "generation.log").open("w", encoding="utf-8") as log:
-            receipt = render_flux(prompt, source, STYLE_REFERENCE, width=1024, height=448, log=log)
+            receipt = render_picture(prompt, source, STYLE_REFERENCE, width=1024, height=448, log=log)
         write_json(attempt / "flux-job.json", receipt)
         publish_wordmark(title, attempt)
     except Exception as error:

@@ -38,7 +38,7 @@ if (mode=="fighter_feedback" && (argc==4 || (argc==5 && std::string(argv[4])=="m
   for (const auto& fighter:runtime["fighters"]) {
     const std::string id=fighter.value("id",std::string());
     json row={{"id",id}};
-    const std::filesystem::path moves=res_path("res://work/fighter-sheets/mellum-89/"+id+"/moves");
+    const std::filesystem::path moves=res_path("res://work/fighter-sheets/local-modeller-89/"+id+"/moves");
     if (id.empty() || !std::filesystem::is_directory(moves)) {
       row["status"]="fail"; row["reason"]="no existing moves folder";
       rows.push_back(row); ++failed; continue;

@@ -1,7 +1,7 @@
 # Judging sheets for set B (sb_kit.py): reference left, our renders right (engine light, same three-quarter camera).
 #   python _sb_sheet.py <render folder> <try> <level reference png> [creature before png] [creature after png]
-# The render folder holds sb_kit.py `cells` renders and test.png. Until Codex makes the set B references
-# (library/pregen/PROMPTS_FOR_CHATGPT.md, "models set B"), the buildings and the craft are judged against crops of
+# The render folder holds sb_kit.py `cells` renders and test.png. Until Worker makes the set B references
+# (library/pregen/PROMPTS_FOR_PICTURES.md, "models set B"), the buildings and the craft are judged against crops of
 # the level reference; the guns and the creature sheets show ours only.
 import os, sys
 from PIL import Image, ImageDraw
@@ -50,7 +50,7 @@ def small(n, h=30):
     out = Image.new('RGB', (s1.width * 4 + 12, h * 3 + 4), bg); out.paste(s1, (2, h)); out.paste(s1.resize((s1.width * 3, h * 3), Image.NEAREST), (s1.width + 10, 2)); return out
 
 
-sheet([('no reference yet (Codex limit): ' + ', '.join(G[:4]), None, [cell(g) for g in G[:4]]), (', '.join(G[4:]), None, [cell(g) for g in G[4:]]),
+sheet([('no reference yet (Worker limit): ' + ', '.join(G[:4]), None, [cell(g) for g in G[:4]]), (', '.join(G[4:]), None, [cell(g) for g in G[4:]]),
        ('silhouette check: each gun 30 px tall (left, 1x) and the same pixels at 3x', None, [small(g) for g in G[:4]]), ('', None, [small(g) for g in G[4:]])],
       'SET B guns, try %s: side view, muzzle right, each gun fitted to its cell (real sizes in the sidecars); origin = hand point on the grip' % TRY, os.path.join(OUT, 'setb_guns_try%s.png' % TRY), cw=640, ch=260)
 if len(sys.argv) > 5:

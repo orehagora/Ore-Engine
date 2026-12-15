@@ -1798,7 +1798,7 @@ if (fixture=="fighter_proof") {
     float want[]={0,0,0,6,10,17,3,5,4,2.5f,5,3,8,10,13,4,5,6,8,10,13,4,5,6,15.4f,11,18,5,12,0,13,14,3,25,15,25,0,10.4f,0,0};
     for(int k=0;k<40;++k){
       auto saved=state.profiles[0];
-      if(k==37){auto& x=state.profiles[0];x=p;x.id="f40";x.name="Olimar";x.height=1.19f;x.width=.74f;x.preview_dir="res://work/fighter-sheets/mellum-89/f40/game/";x.specials[1]={10,1,36,1,{9.1f,0,0,0}};}
+      if(k==37){auto& x=state.profiles[0];x=p;x.id="f40";x.name="Olimar";x.height=1.19f;x.width=.74f;x.preview_dir="res://work/fighter-sheets/local-modeller-89/f40/game/";x.specials[1]={10,1,36,1,{9.1f,0,0,0}};}
       state.start();state.screen=Screen::Match;state.countdown=0;state.ticks=60;
       auto& a=state.fighters[0];auto& b=state.fighters[1];a.p={-2,0};b.p={-1.29f,0};a.facing=1;b.facing=-1;
       a.grounded=b.grounded=true;a.protection=b.protection=0;a.meter=100;

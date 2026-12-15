@@ -7,20 +7,20 @@ Where another file disagrees with this one about levels, this one wins; fix the 
 use the resulting build sheet to place pieces where the picture shows them. A script that draws boxes from
 counts is not a level design and is never used alone.
 
-A level is written in the Planning phase and built in the phases after it ([the phases](../../../docs/PLAN_FAST_GAMES.md#the-five-phases)).
-Start with [generation pre-production](../../../docs/PLAN_FAST_GAMES.md#pre-production) for the world and genre choice,
+A level is written in the Planning phase and built in the phases after it ([the phases](../../docs/PLAN_FAST_GAMES.md#the-five-phases)).
+Start with [generation pre-production](../../docs/PLAN_FAST_GAMES.md#pre-production) for the world and genre choice,
 comparable games, generation rules, and full-game schedule. Give every required area a build sheet and
 an allocated part of the complete achievement route.
-Use the [play-time targets](../../../library/titles/PLAYTIME_TARGETS.md) and
-[timing workflow](../../../library/titles/PLAYTIME_WORKFLOW.md) before making the first build sheet or planning any later map.
-Use the [achievement plans](../../../library/titles/ACHIEVEMENT_PLANS.md) to allocate playable locations and required mechanics before drawing.
-Then use the [actor rosters](../../../library/titles/ACTOR_ROSTERS.md) to make sure the map has space for the entities those goals require.
+Use the [play-time targets](../../library/titles/PLAYTIME_TARGETS.md) and
+[timing workflow](../../library/titles/PLAYTIME_WORKFLOW.md) before making the first build sheet or planning any later map.
+Use the [achievement plans](../../library/titles/ACHIEVEMENT_PLANS.md) to allocate playable locations and required mechanics before drawing.
+Then use the [actor rosters](../../library/titles/ACTOR_ROSTERS.md) to make sure the map has space for the entities those goals require.
 Before drawing any playable area, look up its target in the
-[area size guide](../../../library/titles/GAME_AREA_SIZES.md) and put the footprint, course length, or playfield size in the brief.
+[area size guide](../../library/titles/GAME_AREA_SIZES.md) and put the footprint, course length, or playfield size in the brief.
 
 ## Map design brief
 
-Include the [gap-width and catapult measurements](../../../docs/PLAN_FAST_GAMES.md#gap-widths-and-catapult-landings) for every progression-sensitive crossing. Record the collision edges, available abilities, launch target and verified contact or miss in the map's build guide. Carry those measurements into the playable layout and its input tests.
+Include the [gap-width and catapult measurements](../../docs/PLAN_FAST_GAMES.md#gap-widths-and-catapult-landings) for every progression-sensitive crossing. Record the collision edges, available abilities, launch target and verified contact or miss in the map's build guide. Carry those measurements into the playable layout and its input tests.
 
 For every map-based game, start the map-design agent’s brief with this prompt. Replace `insert prompt` with the original game and, when known, the specific map or level being studied. Use a separate brief for maps with different layout goals.
 
@@ -29,7 +29,7 @@ For every map-based game, start the map-design agent’s brief with this prompt.
 This line belongs in the design agent’s brief. The Ore game prompt still identifies the playable record.
 
 1. Start from the original map or level as the answer key and the passed matcher output describe it, and from the level's reference sheet. Record what the key settles and what the plan still has to decide.
-2. Write the rules for this map from that comparison. Capture the objective structure, route choices, timing, sightlines, height, cover, and staging relevant to the game. For tactical shooters, also apply the [general tactical map rules](../../../library/build_plans/TACTICAL_MAP_RULESET.md). Let the original mode determine which objective and setup rules apply.
+2. Write the rules for this map from that comparison. Capture the objective structure, route choices, timing, sightlines, height, cover, and staging relevant to the game. For tactical shooters, also apply the [general tactical map rules](../../library/build_plans/TACTICAL_MAP_RULESET.md). Let the original mode determine which objective and setup rules apply.
 3. Write a **Play-time target** section before laying out the map. Name the catalogue section, the time per pass, and the part of the 100% route it serves. For a competitive map include the match format, round timing and route timing. For a roguelike include the full run target and the portion allocated to this floor or stage. Divide the local target into traversal, objectives or encounters, optional routes and retry allowance. Carry these figures into the generation input and build guide.
    Include an **Achievement locations** list with the goal ID, its required mechanics, where its action happens, and where it is evaluated. Confirm access to prerequisite items, routes, or earlier stages before drawing.
 4. After listing achievements, write the **Actor and object roster** for this section. Include enemies, allies, rivals, neutral mobs, NPCs and objects with their animations, mechanics and AI. Write **NA** when the title needs only player AI. Resolve each required achievement target to a roster slot, spawn or interaction site, and eligible section before laying out the map.
@@ -37,7 +37,7 @@ This line belongs in the design agent’s brief. The Ore game prompt still ident
 6. Make an original Ore layout from those rules. In the comparison, mark what the reference does, where the new map differs, and how that difference affects play. Compare overheads side by side with the nearest layouts in the roster at the same scale. If rotation, reflection, scaling or a palette swap would make two plans read alike, revise the footprint or the routes that define it before handoff.
 7. Use the map-design brief to produce the build sheet and coordinate guide. Before handoff, recheck the comparison against the built map, time each planned route at human pace, and label timing or balance claims that still need an Ore playtest.
 
-For platform fighters, use the [Ore stage catalog](../../../library/build_plans/PLATFORM_FIGHTER_STAGE_CATALOG.md#compare-before-generating) before producing the build sheet. Compare the playable side elevations at the same scale, including main-floor shape, ledges, platforms, and moving surfaces. Reserve the flat deck with matched lower shelves and one high middle shelf for its existing uses and explicitly requested variants, across all themes.
+For platform fighters, use the [Ore stage catalog](../../library/build_plans/PLATFORM_FIGHTER_STAGE_CATALOG.md#compare-before-generating) before producing the build sheet. Compare the playable side elevations at the same scale, including main-floor shape, ledges, platforms, and moving surfaces. Reserve the flat deck with matched lower shelves and one high middle shelf for its existing uses and explicitly requested variants, across all themes.
 
 Plan more than one walkable floor elevation unless the brief explicitly specifies a flat map. Use stairs, ramps, raised platforms, terraces, or sunken areas where the height change serves traversal, pacing, or sightlines. Mark the floor heights and transitions on the build sheet and in the coordinate guide. Walk every required transition in Ore with the intended player controller.
 
@@ -56,9 +56,9 @@ Vary hallway widths within the plan. A straight hallway run, including its end j
 
 ## Obstacle reference sheet
 
-Plan the [obstacle and map sheets](../../../library/titles/PRODUCTION_PLANNING_WORKFLOW.md#reference-sheets-per-category) before production. Give every distinct obstacle and variant a sheet. Give every occurrence a placement ID tied to its map, area, floor height, orientation and a numbered view pinned on the layout. Reuse close-up model views for identical obstacles. The Ore build sheet below records the assembly decisions.
+Plan the [obstacle and map sheets](../../library/titles/PRODUCTION_PLANNING_WORKFLOW.md#reference-sheets-per-category) before production. Give every distinct obstacle and variant a sheet. Give every occurrence a placement ID tied to its map, area, floor height, orientation and a numbered view pinned on the layout. Reuse close-up model views for identical obstacles. The Ore build sheet below records the assembly decisions.
 
-For each map, link the obstacle references before modeling. Use the labelled views on the [shared game asset sheet](../../../docs/PLAN_FAST_GAMES.md#inventory-assets-and-create-visual-references-before-modeling) wherever possible. Add map-specific views for placement and for angles that establish silhouette, footprint, height or orientation. Match the IDs in the overhead plan and coordinate guide.
+For each map, link the obstacle references before modeling. Use the labelled views on the [shared game asset sheet](../../docs/PLAN_FAST_GAMES.md#inventory-assets-and-create-visual-references-before-modeling) wherever possible. Add map-specific views for placement and for angles that establish silhouette, footprint, height or orientation. Match the IDs in the overhead plan and coordinate guide.
 
 Plan obstacle density before export. Mark several distinct cover positions in each objective or major contested space. Where a wide approach has no meaningful action between its ends, add offset cover, a place to regroup, or a landmark. Mix low cover, standing screens, and smaller obstacles. Review the full route overhead and at player eye height. Verify that players can still pass each obstacle, cross gates, use plant areas, and rotate.
 
@@ -171,12 +171,12 @@ redesigned: its role is kept (side A), its look and name are ours.
 - **Hand edits are kept.** A level record changed by hand (the owner in the editor, or an agent's fixes) is not
   overwritten by rerunning the converter: regenerate to a new file and merge, or mark the record `"hand": true`.
 - **No model for a drawn thing:** the Planning phase lists it for the Modelling phase and adds it to the wanted list
-  with the games that need it. Follow the [pink X rule](../../../docs/PLAN_FAST_GAMES.md#plan-asset-matches-and-the-pink-x) for
+  with the games that need it. Follow the [pink X rule](../../docs/PLAN_FAST_GAMES.md#plan-asset-matches-and-the-pink-x) for
   scores below 80. Schedule new models and mechanics in the full-game plan according to their gameplay dependencies.
 - **Open-air levels:** edges are drops; set the record's fall height below the lowest ground and a checkpoint per
   zone; the auto-player needs `"traverse"` on.
 - **Corridors** from the kit are sunk 0.2 m. **Ramps** rise towards the model's -z.
-- **Player keys** in any level: [engine/judging/KEYS.md](../../../engine/judging/KEYS.md) (Q W E R T, A S D F G,
+- **Player keys** in any level: [engine/judging/KEYS.md](../../engine/judging/KEYS.md) (Q W E R T, A S D F G,
   Z X C V B, 1-5, left Shift/Alt/Ctrl, plus the kept Space, Tab, Esc and mouse). The auto-player calls actions directly.
 - **A mechanic marked "done" in `library/mechanics.json` may exist in one kind of world only.** Read its `where`
   and `notes` before relying on it; list it as missing if it does not work in this level's world.
@@ -185,8 +185,8 @@ redesigned: its role is kept (side A), its look and name are ours.
 
 ## World structures and their build sheets
 
-Use the [world structure rules](../../../docs/PLAN_FAST_GAMES.md#choose-the-world-and-write-its-rules) for scope and
-the [wave function collapse rules](../../../docs/PLAN_FAST_GAMES.md#make-the-pieces-fit-with-wave-function-collapse)
+Use the [world structure rules](../../docs/PLAN_FAST_GAMES.md#choose-the-world-and-write-its-rules) for scope and
+the [wave function collapse rules](../../docs/PLAN_FAST_GAMES.md#make-the-pieces-fit-with-wave-function-collapse)
 for assembly. Include every section required by the game's complete achievement route.
 
 | Kind | Scope | Sheets it needs | Built how |

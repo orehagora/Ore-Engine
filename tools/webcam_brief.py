@@ -18,7 +18,7 @@ def brief(area, title, reference, fixes):
         parts = ("wall (unobstructed material sample), floor, left_wall, right_wall, chair, seat, desk (clean "
                  "surface sample), keyboard, mouse, microphone, boom. Add individual visible landmarks and "
                  "furniture as extra parts with their full bounds. Avoid baking furniture into wall samples.")
-    prompt = f"""As Fable assign Mellum a new {area} based on this {width}x{height} image.
+    prompt = f"""As Judge assign Local Modeller a new {area} based on this {width}x{height} image.
 Subject data: {json.dumps(title)}. Trace the material boundaries in image pixels from top left.
 Return only JSON {{"parts":{{"name":{{"box":[left,top,right,bottom],"material":"short description",
 "parent":"head"}}}}}}. Include these exact names: {parts} Use 20 parts maximum.

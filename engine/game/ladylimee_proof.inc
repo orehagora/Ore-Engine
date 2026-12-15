@@ -142,7 +142,7 @@ if (fixture=="ladylimee_proof") {
     for (const char* a:art_ids) if (!exists(game_dir+"c_ladylimee_"+a+".png")) art+=std::string(" ")+a;
     for (const char* c:cue_ids) if (!exists(game_dir+"audio/"+c+".wav")) audio+=std::string(" ")+c;
     if (!exists(game_dir+"audio/sounds.fragment.json")) audio+=" sounds.fragment.json";
-    if (art.empty()) verdict(true,"staged_effect_art","4/4 FLUX exports");
+    if (art.empty()) verdict(true,"staged_effect_art","4/4 Picture Maker exports");
     else not_run("staged_effect_art","art/game exports missing, bolt hit, crest crack, bell ring and bend tick cannot be shown:"+art);
     verdict(audio.empty(),"staged_audio",audio.empty()?"20/20 cues and fragment":"missing:"+audio);
   }

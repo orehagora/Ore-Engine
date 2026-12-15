@@ -73,7 +73,7 @@ sk.tube([((0, 0, .725), .14, .1), ((0, .0, .61), .2, .15, [1.07, .93] * 5)],
         n=10, sq=.92, caps=(False, False))
 
 # --- head: the kit's anime head (round soft young face), pastel straight fringe, high twin tails
-# final pass (Fable 75): head x1.2 and a round wide face (as wide as brow-to-chin is tall), soft small chin
+# final pass (Judge 75): head x1.2 and a round wide face (as wide as brow-to-chin is tall), soft small chin
 # owner (60, 'the head is too wide'): keep the 1.2x height, face width back to .285 (soft oval), head 2 cm lower on the collar
 # owner pass 5 ('face still too wide'): face measured off the picture: visible skin at eye level = .62 x the cardigan
 # shoulders and 1.39 x brow-to-chin, jaw (2.5 cm above the chin) .58 x the eye-level width: skull .245 wide, jaw .92,

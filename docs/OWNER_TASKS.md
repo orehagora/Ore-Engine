@@ -4,7 +4,7 @@ Updated 14 Dec 2026. Three parts: things only you can do, things left out becaus
 
 ## A. Only you can do these
 
-- [ ] **Set the API key.** Paste it into `library/claude_key.txt` (git-ignored, read when the app starts) or set `ANTHROPIC_API_KEY` on the PC yourself (I never see or type it). Until then no live AI call has ever been tested.
+- [ ] **Set the API key.** Paste it into `library/ai_key.txt` (git-ignored, read when the app starts) or set `ANTHROPIC_API_KEY` on the PC yourself (I never see or type it). Until then no live AI call has ever been tested.
 - [ ] **Play the block sandbox by hand** for ten minutes (type `minecraft` in the game box, numpad `+` to take over, numpad `-` for game only). Nothing has been played by a real hand yet. Check: mouse look, mining speed, the bag and chest screens, doors, sleeping in a bed.
 - [ ] **Play the walking sim by hand** (mouse look, `+` to free the mouse).
 - [ ] **Approve or reject new models** when I send a wanted list (dragon, bed, woolly animal, underworld creatures).

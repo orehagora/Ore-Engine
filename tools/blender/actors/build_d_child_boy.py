@@ -1,5 +1,5 @@
 # d_child_boy: a small desert village boy (FF8 class, 700-1000 triangles, one 256x128 sheet).
-# Reference: $VIDEOHUB_WORK\films\ps1-lol-01-kaisa\refs\d_child_boy.png (Codex, front + side).
+# Reference: $VIDEOHUB_WORK\films\ps1-lol-01-kaisa\refs\d_child_boy.png (Worker, front + side).
 # Same child body as d_child_girl (h_trainer's proportions): ~1.40 to the crown, head .23, crotch ~.64, knee .37.
 # Five identifying features: 1 a red hood worn up, framing the face, joined to 2 a short flared shoulder cape
 # (cowl) to mid-chest with a dipped front point, wider than the shoulders; 3 a straight sleeveless knee-length

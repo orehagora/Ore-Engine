@@ -402,7 +402,7 @@ def main():
          'Self-check: %d breakdowns read, %d sound requests (game x sound), %d covered by an existing file, %d to be made.' % (len(files), n_req, n_cov, n_req - n_cov), '']
     if refs is not None:
         o += ['"Ref clips": how many clips in the owner\'s style reference set (`$ORE_REFS\\sounds`, catalogue',
-              '`$SOUND_LIBRARY\\catalog.json`; named as the style source in `.claude/skills/stream-everything-ps1/motion-sound-voice.md`)',
+              '`$SOUND_LIBRARY\\catalog.json`; named as the style source in `skills/stream-everything-ps1/motion-sound-voice.md`)',
               'have a title with the same keyword. It hints where his taste has examples to measure (length, attack, pitch centre). Measure',
               'only: never copy, sample, pitch-shift or trace them.', '']
     def table(t, kinds_first=True):

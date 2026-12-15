@@ -35,15 +35,15 @@ std::string Boxes::apply(const std::string& area, const std::string& prompt, boo
   status[area] = Lib::status_text(area, res); // the keyword engine says what it built from which words
   if (st == "retired" || st == "ambiguous") return st;
   wanted[area] = Lib::norm(prompt);
-  Lib::plan(area, prompt, res); // create the stage-one plan before sending it to Claude
+  Lib::plan(area, prompt, res); // create the stage-one plan before sending it to the AI
   Json tune = Lib::read(TUNE, Json::object());
   bool agent_game = area == "game" && json_get(tune, "auto_generation") == true;
-  if (area == "game" && !agent_game && json_get(tune, "claude_game_plans") == true) {
+  if (area == "game" && !agent_game && json_get(tune, "ai_game_plans") == true) {
     if (!quiet && st != "exact" && Lib::wants_game_draft(prompt) &&
-        (env("ANTHROPIC_API_KEY") != "" || env("CLAUDE_ASK_FAKE") != ""))
-      _ask_claude("game_plan", prompt);
+        (env("ANTHROPIC_API_KEY") != "" || env("AI_ASK_FAKE") != ""))
+      _ask_ai("game_plan", prompt);
   } else if (!agent_game && Lib::would_ask(area, prompt, res)) {
-    _ask_claude(area, prompt);
+    _ask_ai(area, prompt);
   }
   if (res["rec"].empty()) return st;
   if (st != "closest") Lib::set_current(area, prompt);
@@ -52,19 +52,19 @@ std::string Boxes::apply(const std::string& area, const std::string& prompt, boo
   return st;
 }
 
-bool Boxes::ask_on() { return json_get(Lib::read(TUNE, Json::object()), "ask_claude") == true; }
+bool Boxes::ask_on() { return json_get(Lib::read(TUNE, Json::object()), "ask_ai") == true; }
 
 void Boxes::ask_switch(bool on) {
   if (!on) set_env("STREAM_ASK_LIVE", nullptr);
   Json t = Lib::read(TUNE, Json::object());
-  t["ask_claude"] = on;
+  t["ask_ai"] = on;
   Lib::write(TUNE, t);
 }
 
 bool Boxes::_live() { return ask_on() && live; }
 
 bool Boxes::_can_ask() {
-  return env("CLAUDE_ASK_FAKE") != "" || (_live() && (env("ANTHROPIC_API_KEY") != "" || Lib::desk_alive()));
+  return env("AI_ASK_FAKE") != "" || (_live() && (env("ANTHROPIC_API_KEY") != "" || Lib::desk_alive()));
 }
 
 int run_process(const std::string& cmdline, std::string* out) {
@@ -94,7 +94,7 @@ int run_process(const std::string& cmdline, std::string* out) {
 }
 
 // The Python that can import the anthropic package, found once (the first that can, else plain "python").
-std::string claude_python() {
+std::string ai_python() {
   static std::string py;
   static std::mutex m;
   std::lock_guard lock(m);
@@ -127,37 +127,37 @@ std::shared_ptr<Boxes::Ask> Boxes::start_ask(const std::string& area, const std:
   auto a = std::make_shared<Ask>();
   std::string args = quote_arg(Lib::path_of("res://tools/ai_ask.py")) + " " + area + " " + quote_arg(message);
   a->thread = std::thread([a, args] {
-    a->code = run_process(claude_python() + " " + args, &a->out);
+    a->code = run_process(ai_python() + " " + args, &a->out);
     a->done = true;
   });
   return a;
 }
 
-void Boxes::_ask_claude(const std::string& area, const std::string& prompt) {
+void Boxes::_ask_ai(const std::string& area, const std::string& prompt) {
   const bool plan = area == "game_plan";
   const std::string box = plan ? "game" : area;
   std::string key = area + "|" + Lib::norm(prompt);
   if (asking_.count(key) || (!plan && Lib::no_answer(area, prompt))) return;
   if (!_can_ask()) {
-    if (!headless) status[box] += _live() ? "; Claude prompt helper unavailable" : "; using local prompt matching";
+    if (!headless) status[box] += _live() ? "; the AI prompt helper unavailable" : "; using local prompt matching";
     return;
   }
-  if (env("CLAUDE_ASK_FAKE") == "") set_env("STREAM_ASK_LIVE", "1");
+  if (env("AI_ASK_FAKE") == "") set_env("STREAM_ASK_LIVE", "1");
   auto a = start_ask(area, plan ? Lib::censor(left(prompt, 150)) : Lib::ask_text(area, prompt));
   a->area = area;
   a->prompt = prompt;
-  a->api = env("CLAUDE_ASK_FAKE") != "" || env("ANTHROPIC_API_KEY") != "";
+  a->api = env("AI_ASK_FAKE") != "" || env("ANTHROPIC_API_KEY") != "";
   asking_[key] = std::move(a);
-  bool desk = env("CLAUDE_ASK_FAKE") == "" && env("ANTHROPIC_API_KEY") == "";
-  status[box] += plan ? "; Claude is drafting the game plan..." : desk ? "; Sent to the desk: waiting for an answer..." : "; asking Claude...";
-  log_line("asking Claude about %s '%s'", area.c_str(), Lib::norm(prompt).c_str());
+  bool desk = env("AI_ASK_FAKE") == "" && env("ANTHROPIC_API_KEY") == "";
+  status[box] += plan ? "; the AI is drafting the game plan..." : desk ? "; Sent to the desk: waiting for an answer..." : "; asking the AI...";
+  log_line("asking the AI about %s '%s'", area.c_str(), Lib::norm(prompt).c_str());
 }
 
 void Boxes::ask_chat(const std::string& message) {
   if (!live || chat_ || env("ANTHROPIC_API_KEY").empty()) return;
   const uint64_t now = GetTickCount64();
   if ((chat_started_ && now - chat_started_ < 20000) || !ask_on() ||
-      json_get(Lib::read(TUNE, Json::object()), "claude_live_chat") != true) return;
+      json_get(Lib::read(TUNE, Json::object()), "ai_live_chat") != true) return;
   std::string text = Lib::_text(message, 150);
   if (strip_edges(text).empty()) return;
   set_env("STREAM_ASK_LIVE", "1");
@@ -170,10 +170,10 @@ std::string Boxes::take_chat_reply() {
   auto a = std::move(chat_);
   a->thread.join();
   if (a->code != 0) {
-    if (a->code != 4) log_line("Claude chat: %s", left(a->out, 200).c_str());
+    if (a->code != 4) log_line("the AI chat: %s", left(a->out, 200).c_str());
     return "";
   }
-  if (!ask_on() || json_get(Lib::read(TUNE, Json::object()), "claude_live_chat") != true) return "";
+  if (!ask_on() || json_get(Lib::read(TUNE, Json::object()), "ai_live_chat") != true) return "";
   return Lib::_text(json_get(json_parse(a->out), "reply"), 160);
 }
 
@@ -225,7 +225,7 @@ void Boxes::poll() {
     std::string key = it->first;
     it = asking_.erase(it);
     a->thread.join();
-    _claude_answered(key, a->area, a->prompt, a->code, a->out);
+    _ai_answered(key, a->area, a->prompt, a->code, a->out);
   }
   if (!_work_look()) return;
   for (auto& f : work_ready_) {
@@ -243,31 +243,31 @@ void Boxes::poll() {
   work_ready_.clear();
 }
 
-void Boxes::_claude_answered(const std::string&, const std::string& area, const std::string& prompt, int code, const std::string& text) {
+void Boxes::_ai_answered(const std::string&, const std::string& area, const std::string& prompt, int code, const std::string& text) {
   Json answer = code == 0 ? json_parse(text) : Json();
   if (area == "game_plan") {
     bool saved = code == 0 && Lib::save_game_draft(prompt, answer);
     if (wanted["game"] == Lib::norm(prompt)) {
-      status["game"] = saved ? "Claude drafted the game plan. Build work is queued." :
-                              "Claude game plan was not saved. " + (code == 1 ? left(strip_edges(text), 160) : std::string("The draft was unusable or the plan changed."));
+      status["game"] = saved ? "the AI drafted the game plan. Build work is queued." :
+                              "the AI game plan was not saved. " + (code == 1 ? left(strip_edges(text), 160) : std::string("The draft was unusable or the plan changed."));
     }
     return;
   }
-  Json rec = answer.is_object() ? Lib::from_claude(area, prompt, answer) : Json::object();
+  Json rec = answer.is_object() ? Lib::from_ai(area, prompt, answer) : Json::object();
   if (rec.empty()) {
     if (code == 0 || code == 3) {
       Lib::mark_no_answer(area, prompt);
-      status[area] = "Claude gave no usable answer for this " + area + ": kept what was there, it will not be asked again";
+      status[area] = "the AI gave no usable answer for this " + area + ": kept what was there, it will not be asked again";
     } else {
       std::string t = strip_edges(text);
-      status[area] = "No answer from Claude (try again later): " + t.substr(0, t.find('\n'));
+      status[area] = "No answer from the AI (try again later): " + t.substr(0, t.find('\n'));
     }
     return;
   }
   if (wanted[area] != Lib::norm(prompt)) return; // the box has moved on: keep the record for next time, show nothing
   Lib::set_current(area, prompt);
   std::string note = show ? show(area, rec) : "";
-  status[area] = std::string(rec.value("by", "") == "desk" ? "The desk answered: built " : "Asked Claude: built ") + area + " from its description" + note;
+  status[area] = std::string(rec.value("by", "") == "desk" ? "The desk answered: built " : "Asked the AI: built ") + area + " from its description" + note;
 }
 
 void Boxes::withdraw() {

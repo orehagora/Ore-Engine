@@ -144,7 +144,7 @@ Json explain(const std::string& area, const std::string& prompt) {
     line("Closest record: \"" + best + "\", reuse score " + std::to_string(hits) + " (words over 3 letters found in its prompt and tags)");
   }
   if (st == "queued") line("Nothing close enough: the request would be queued for new parts (requests.json) and nothing loads.");
-  if (out["ask"] == true) line("Not every word is understood: with Ask AI on (and a key), Claude would be asked.");
+  if (out["ask"] == true) line("Not every word is understood: with Ask AI on (and a key), the AI would be asked.");
   return out;
 }
 

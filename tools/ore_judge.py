@@ -1,4 +1,4 @@
-"""Launch Ore's Fable coordinator from this checkout."""
+"""Launch Ore's Judge coordinator from this checkout."""
 import argparse
 import hashlib
 import json
@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import sys
 
-from ore_judge_events import FABLE_START_UNAVAILABLE, run_session
+from ore_judge_events import JUDGE_START_UNAVAILABLE, run_session
 from ore_usage import data_root
 from ore_judge_dispatch import coordinate
 from roles import model_flag
@@ -17,11 +17,11 @@ from roles import model_flag
 ROOT = data_root()
 
 
-class ClaudeSubscriptionUnavailable(RuntimeError):
+class AiSubscriptionUnavailable(RuntimeError):
     pass
 
 
-def clean_claude_environment(env):
+def clean_ai_environment(env):
     local_env = env.copy()
     for name in (
         "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "CLAUDE_CODE_OAUTH_TOKEN",
@@ -31,8 +31,8 @@ def clean_claude_environment(env):
     return local_env
 
 
-def local_claude_environment(cli, env):
-    local_env = clean_claude_environment(env)
+def local_ai_environment(cli, env):
+    local_env = clean_ai_environment(env)
     auth = subprocess.run([cli, "auth", "status", "--json"], cwd=ROOT, env=local_env,
                           capture_output=True, timeout=15, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     try:
@@ -41,7 +41,7 @@ def local_claude_environment(cli, env):
         status = None
     if (auth.returncode or not isinstance(status, dict) or status.get("loggedIn") is not True
             or status.get("apiProvider") != "firstParty" or status.get("authMethod") != "claude.ai"):
-        raise ClaudeSubscriptionUnavailable("Sign in through Claude Code to run Fable on your subscription.")
+        raise AiSubscriptionUnavailable("Sign in through the coding agent to run Judge on your subscription.")
     return local_env
 
 
@@ -68,22 +68,22 @@ def launch(game, log=None, run_id=None, refresh_prompt=None, repair=False):
     if isinstance(game, str) and not repair:
         prompt = research_pack(game, log) + "\n\n" + prompt
     if not cli:
-        raise RuntimeError("Claude Code is required to start Fable.")
+        raise RuntimeError("the coding agent is required to start Judge.")
     original_env = env
     def token_route():
         key = original_env.get("ANTHROPIC_API_KEY", "").strip()
-        path = ROOT / "library/claude_key.txt"
+        path = ROOT / "library/ai_key.txt"
         if not key and path.is_file():
             key = path.read_text(encoding="utf-8-sig").strip()
         if not key:
-            raise RuntimeError("Fable is unavailable through Claude Code and no Anthropic API key is configured.")
-        print("Starting Fable with Anthropic API tokens.", file=log, flush=True)
-        return dict(clean_claude_environment(original_env), ANTHROPIC_API_KEY=key)
+            raise RuntimeError("Judge is unavailable through the coding agent and no Anthropic API key is configured.")
+        print("Starting Judge with Anthropic API tokens.", file=log, flush=True)
+        return dict(clean_ai_environment(original_env), ANTHROPIC_API_KEY=key)
 
     try:
-        env = local_claude_environment(cli, env)
-        print("Starting Fable through your Claude Code sign-in.", file=log, flush=True)
-    except ClaudeSubscriptionUnavailable:
+        env = local_ai_environment(cli, env)
+        print("Starting Judge through your the coding agent sign-in.", file=log, flush=True)
+    except AiSubscriptionUnavailable:
         env = token_route()
     agent = "ore-judge"
     if repair:
@@ -91,7 +91,7 @@ def launch(game, log=None, run_id=None, refresh_prompt=None, repair=False):
     command = [cli, "--agent", agent, *model_flag("judge"), "--effort", "medium"]
     if game is None:
         if "ANTHROPIC_API_KEY" in env:
-            raise RuntimeError("Interactive Fable requires Claude Code sign-in. Submit a task for token-funded delegation.")
+            raise RuntimeError("Interactive Judge requires the coding agent sign-in. Submit a task for token-funded delegation.")
         return subprocess.call(command, cwd=ROOT, env=env)
     command.extend(["--print", "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits"])
     if run_id:
@@ -109,15 +109,15 @@ def launch(game, log=None, run_id=None, refresh_prompt=None, repair=False):
         journal = ROOT / "work/auto-generation" / f"repair-{os.getpid()}.events.jsonl"
     def show_route(route):
         if journal:
-            status_file = journal.parent / "active-fable.json"
+            status_file = journal.parent / "active-judge.json"
             temp = status_file.with_suffix(".tmp")
             temp.write_text(json.dumps({"pid": os.getpid(), "journal": journal.name,
                             "task": "Repairing " + game if repair else game, "route": route}), encoding="utf-8")
             temp.replace(status_file)
     if "ANTHROPIC_API_KEY" not in env:
-        show_route("Claude subscription")
+        show_route("the AI subscription")
         status = run_session(command, ROOT, env, prompt, log, journal, agent)
-        if status != FABLE_START_UNAVAILABLE:
+        if status != JUDGE_START_UNAVAILABLE:
             return status
         env = token_route()
     show_route("API tokens")
@@ -248,7 +248,7 @@ def refresh_game(game, key, library, directory, run_id, log):
     prompt = (
         "game_prompt: " + json.dumps(game, ensure_ascii=False) + "\n\n"
         "The owner selected Refresh Game in their running Ore session. Review the existing game and correct "
-        "gaps through the required Fable workflow. Publish the full playable revision to the exact game key "
+        "gaps through the required Judge workflow. Publish the full playable revision to the exact game key "
         f"{json.dumps(key, ensure_ascii=False)} in {(library / 'prompts.json').as_posix()}. "
         "Keep the engine session, library current selections, room, streamer, and other game records intact. "
         "Use a separate verification session and verify the actual published revision in Ore. "
@@ -323,7 +323,7 @@ def main():
             return 75  # Another engine instance is already running the coordinator.
         log_path = directory / ("parts.log" if args.parts else "repair.log" if args.fix_note else "latest.log")
         with log_path.open("w", encoding="utf-8") as log:
-            print("Fable request:", args.fix_note or args.game or "background parts", file=log, flush=True)
+            print("Judge request:", args.fix_note or args.game or "background parts", file=log, flush=True)
             try:
                 if args.parts:
                     import desk
@@ -334,8 +334,8 @@ def main():
                     if not pending and not judge:
                         return 0
                     batch = pending[:4]
-                    prompt = ("You are the Fable delegation agent for Ore's background parts queue. "
-                              "Give pending desk jobs to non-Fable Claude workers or GPT-6.2 Sol workers. "
+                    prompt = ("You are the Judge delegation agent for Ore's background parts queue. "
+                              "Give pending desk jobs to non-Fable AI workers or GPT-6.2 Sol workers. "
                               "Use tools/desk.py jobs, take, made and judged as documented in its module header. "
                               "Assign each job to one maker and a different reviewer. Have the maker claim the job "
                               "when starting. For empty-part room/streamer jobs evaluate each actual named part. "

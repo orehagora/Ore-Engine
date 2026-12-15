@@ -156,7 +156,7 @@ __declspec(noinline) void debug_hang_now() {
   for (volatile int spin = 0;; spin = spin + 1) {}
 }
 
-// A prompt builds on a thread of its own (stream.gd's apply/_show, or a Claude answer arriving); the render thread
+// A prompt builds on a thread of its own (stream.gd's apply/_show, or an AI answer arriving); the render thread
 // keeps presenting the old picture, makes the promised GL objects a few milliseconds a frame, and puts the new
 // record on screen (commit) once they all exist.
 static std::thread g_job;
@@ -299,7 +299,7 @@ int worker_start(WorkerRun& r, const WorkerScene& s) {
     else if (!strcmp(r.argv[i], "--build")) build = atoi(r.argv[++i]);
     else if (!strcmp(r.argv[i], "--restore") && !resumed) restore = r.argv[++i];
   }
-  for (int i = 1; i < r.argc; i++) g_boxes.live |= !strcmp(r.argv[i], "--live"); // a real play: only then may Claude be asked
+  for (int i = 1; i < r.argc; i++) g_boxes.live |= !strcmp(r.argv[i], "--live"); // a real play: only then may the AI be asked
   g_boxes.headless = false; // stream.gd in a window: "; Ask AI is OFF" goes on the status line
   g_boxes.show = s.show;
   if (const char* lib = getenv("STREAM_LIBRARY"); lib && *lib) Lib::set_root(lib); // a test's or shot's scratch copy
@@ -423,7 +423,7 @@ bool worker_step(WorkerRun& r, const WorkerScene& s) {
       }
       h.cmd_done = r.seen_cmd;
     }
-    if (!g_job_on && g_boxes.answered()) job_start("", [] { g_boxes.poll(); return std::string(); }); // a Claude answer to show
+    if (!g_job_on && g_boxes.answered()) job_start("", [] { g_boxes.poll(); return std::string(); }); // an AI answer to show
     for (uint32_t head = h.from_shell.head; r.tail != head; r.tail++) {
       if (head - r.tail > (uint32_t)kShmEvents) r.tail = head - kShmEvents;
       std::atomic_thread_fence(std::memory_order_acquire);

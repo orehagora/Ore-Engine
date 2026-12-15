@@ -59,7 +59,7 @@ The documents name roles, not products, and nothing in the repository says which
 | `local_modeller`, `local_modeller_url` | A model server on your own machine that takes over a refused model |
 | `voice_tool` | Reads alerts and voice lines aloud |
 
-You do not have to write the file. The first time a generation tool runs, it looks at what is installed and running on your machine (a local picture server, a local model server, an API key, a voice folder), fills `roles.json` and prints what it chose. A blank role means "use that program's own default", so the agents simply run on whatever model your coding agent is using. Run `python tools/roles.py` to see the roles and write them into the agent briefs in `.claude/agents/`, `python tools/roles.py --detect` to look again, or edit `roles.json` by hand ([roles.example.json](roles.example.json) lists the names).
+The first time you work in the engine you are asked who does each job: judging, planning (which also hands out the work), modelling, coding, sound, pictures and voices. Run a generation tool in a terminal and it asks for each role in turn, showing what it found on your machine (a local picture server, a local model server, an API key, a voice folder); Enter keeps that, `-` leaves the role blank. A coding agent opening the repository without a `roles.json` asks you the same questions before it starts. Roles are independent, so you can mix: one AI to judge, another to model, a local one for pictures. A blank role means "use that program's own default". `python tools/roles.py --ask` asks again, `--detect` looks at the machine again, and plain `python tools/roles.py` shows the roles and writes them into the agent briefs in `.claude/agents/`. You can also edit `roles.json` by hand ([roles.example.json](roles.example.json) lists the names).
 
 - The scripts in `tools/` and the launchers in `scripts/` are the author's own pipeline and are wired to one particular setup. Treat them as a worked example and swap in your own.
 - Outside programs are found through environment variables or `local_paths.json`: copy [local_paths.example.json](local_paths.example.json) and fill in the ones you use. A tool that needs a missing entry says so and stops.
@@ -109,6 +109,7 @@ Requests that arrive while Ore is closed are not replayed; check the StreamEleme
 | `tools/`, `tests/` | Python scripts that make things, and their checks. Run them from the repository root |
 | `scripts/` | Windows launchers |
 | `docs/` | [Game workflow](docs/PLAN_FAST_GAMES.md), [new platform fighter](docs/NEW_PLATFORM_FIGHTER.md), [known issues](docs/KNOWN_ISSUES.md), [owner tasks](docs/OWNER_TASKS.md) |
+| `skills/` | The step-by-step instructions an agent follows to build a streamer, a room or a game. If your coding agent only reads skills from its own folder, copy or link `skills/stream-everything-ps1` there |
 
 | I want to change... | Go to |
 |---|---|

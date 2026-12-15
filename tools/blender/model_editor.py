@@ -294,7 +294,7 @@ class ORE_OT_local_prop(bpy.types.Operator, ImportHelper):
     bl_idname = "ore_model.local_prop"
     bl_label = "Model Prop from Reference"
     filter_glob: StringProperty(default="*.png;*.jpg;*.jpeg;*.webp", options={"HIDDEN"})
-    worker: EnumProperty(name="Local model", items=[("mellum", "Mellum", "")], default="mellum")
+    worker: EnumProperty(name="Local model", items=[("local_modeller", "Mellum", "")], default="local_modeller")
     task: StringProperty(name="Prop brief", default="Model the pictured prop at real-world scale")
 
     def execute(self, context):

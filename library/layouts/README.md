@@ -1,7 +1,7 @@
 # Level layouts
 
 Two files per layout, saying the same thing: `<name>.json` (a level-building agent builds from it without the picture)
-and `<name>.png` (the owner reads it at a glance). Since 30 Nov 2026 a layout is TRACED from picture-maker sheets, not invented by this script: the whole method is `.claude/skills/stream-everything-ps1/levels.md`. The 448 script-made layouts of 29 Nov are placeholders until their sheets exist. The plan picture itself is still drawn by code:
+and `<name>.png` (the owner reads it at a glance). Since 30 Nov 2026 a layout is TRACED from picture-maker sheets, not invented by this script: the whole method is `skills/stream-everything-ps1/levels.md`. The 448 script-made layouts of 29 Nov are placeholders until their sheets exist. The plan picture itself is still drawn by code:
 
     python tools/level_layout.py render <layout.json> [out.png]   draw the picture
     python tools/level_layout.py check  <layout.json>             one line per problem, exit 1 if any

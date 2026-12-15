@@ -1,4 +1,4 @@
-"""Local FLUX image production and approved-menu sheet extraction."""
+"""Local Picture Maker image production and approved-menu sheet extraction."""
 import argparse
 from contextlib import closing, nullcontext
 import hashlib
@@ -42,7 +42,7 @@ def generate(prompt, output, reference=None, *, width=960, height=640, log=None)
         "8": node("VAEDecode", samples=["7", 0], vae=["3", 0]),
         "9": node("SaveImageWebsocket", images=["8", 0]),
     }
-    # Desktop ComfyUI can run with custom nodes disabled. Use a unique, disposable
+    # Desktop Picture Maker can run with custom nodes disabled. Use a unique, disposable
     # output in its configured local output directory when websocket saving is absent.
     capabilities = requests.get(URL + "/object_info/SaveImageWebsocket", timeout=10)
     capabilities.raise_for_status()
@@ -54,13 +54,13 @@ def generate(prompt, output, reference=None, *, width=960, height=640, log=None)
         argv = stats.json()["system"]["argv"]
     if disk:
         if "--output-directory" not in argv:
-            raise RuntimeError("Local ComfyUI needs a configured output directory or SaveImageWebsocket.")
+            raise RuntimeError("Local Picture Maker needs a configured output directory or SaveImageWebsocket.")
         spool = Path(argv[argv.index("--output-directory") + 1])
         prefix = "ore_" + ident.hex
         graph["9"] = node("SaveImage", images=["8", 0], filename_prefix=prefix)
     if reference:
         if "--input-directory" not in argv:
-            raise RuntimeError("Local ComfyUI must expose its input directory for reference jobs.")
+            raise RuntimeError("Local Picture Maker must expose its input directory for reference jobs.")
         folder = tempfile.TemporaryDirectory(prefix="ore-flux-", dir=argv[argv.index("--input-directory") + 1])
     with folder as temp:
         if reference:
@@ -77,9 +77,9 @@ def generate(prompt, output, reference=None, *, width=960, height=640, log=None)
                                                  timeout=15, suppress_origin=True)) as sock:
             response = requests.post(URL + "/prompt", json={"prompt": graph, "client_id": ident.hex}, timeout=30)
             if not response.ok:
-                raise RuntimeError("Local FLUX rejected the workflow: " + response.text[:1200])
+                raise RuntimeError("Local Picture Maker rejected the workflow: " + response.text[:1200])
             job = response.json()["prompt_id"]
-            print(f"Local FLUX {MODEL}, job {job}", file=log or sys.stderr, flush=True)
+            print(f"Local Picture Maker {MODEL}, job {job}", file=log or sys.stderr, flush=True)
             png = None
             output_node = False
             deadline = time.monotonic() + 1800
@@ -93,19 +93,19 @@ def generate(prompt, output, reference=None, *, width=960, height=640, log=None)
                         png = event[8:]
                     continue
                 if not event:
-                    raise RuntimeError("Local ComfyUI closed the connection.")
+                    raise RuntimeError("Local Picture Maker closed the connection.")
                 message = json.loads(event)
                 data = message.get("data", {})
                 if data.get("prompt_id") != job:
                     continue
                 if message["type"] in ("execution_error", "execution_interrupted"):
-                    raise RuntimeError(f"FLUX {job}: {data.get('exception_message', message['type'])}")
+                    raise RuntimeError(f"Picture Maker {job}: {data.get('exception_message', message['type'])}")
                 if message["type"] == "executing":
                     output_node = data.get("node") == "9"
                     if data.get("node") is None:
                         break
             else:
-                raise TimeoutError(f"FLUX job {job} exceeded 30 minutes")
+                raise TimeoutError(f"Picture Maker job {job} exceeded 30 minutes")
             if disk:
                 saved, = spool.glob(prefix + "_*.png")
                 try:
@@ -113,7 +113,7 @@ def generate(prompt, output, reference=None, *, width=960, height=640, log=None)
                 finally:
                     saved.unlink()
     if png is None:
-        raise RuntimeError(f"FLUX job {job} returned no output image.")
+        raise RuntimeError(f"Picture Maker job {job} returned no output image.")
     with Image.open(io.BytesIO(png)) as check:
         check.verify()
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -23,7 +23,7 @@ class LedgerTest(unittest.TestCase):
     def view(self, provider):
         return json.loads((self.root / "work/auto-generation/usage-display.json").read_text())[provider]
 
-    def test_subscription_claude_shows_no_tokens_or_dollars(self):
+    def test_subscription_ai_shows_no_tokens_or_dollars(self):
         with track_call("claude", "ore-judge", root=self.root) as meter:
             meter.subscription = True
             meter.set_totals(input_tokens=100, output_tokens=5, cost_usd=1.5, estimated=True)
@@ -60,7 +60,7 @@ class LedgerTest(unittest.TestCase):
         self.assertAlmostEqual(got["last_cost_usd"], .00999)
         self.assertTrue(got["last_estimated"])
 
-    def test_codex_spend_only_includes_api_calls(self):
+    def test_worker_spend_only_includes_api_calls(self):
         with track_call("openai", "gpt-6.2-sol", root=self.root) as api:
             api.record(output_tokens=1000)
         with track_call("codex", "gpt-6.2-sol", root=self.root) as subscription:
@@ -79,7 +79,7 @@ class LedgerTest(unittest.TestCase):
         self.assertEqual(got["last_cost_usd"], 0)
         self.assertFalse(got["last_estimated"] or got["unknown_cost"])
 
-    def test_claude_deduplicates_stream_and_prefers_final_usage(self):
+    def test_ai_deduplicates_stream_and_prefers_final_usage(self):
         with track_call("claude", "ore-judge", root=self.root) as call:
             stream = SessionUsage(call)
             msg = {"type": "assistant", "message": {"id": "msg1", "model": "claude-fable-5-2",

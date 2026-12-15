@@ -1,4 +1,4 @@
-"""Build a webcam preset from a disposable local FLUX image. Ore commits the finished record."""
+"""Build a webcam preset from a disposable Picture Maker image. Ore commits the finished record."""
 import argparse
 from contextlib import contextmanager
 import ctypes
@@ -37,7 +37,7 @@ def reference_directory(job):
     try:
         yield folder
     finally:
-        # A retiring Codex process can still hold its Windows working directory.
+        # A retiring Worker process can still hold its Windows working directory.
         # Remove files first; an open handle to the empty folder needn't lose the preset.
         for attempt in range(10):
             try:
@@ -54,8 +54,8 @@ def reference_directory(job):
 
 
 def worker(mode, prompt, reference, *, directory=ROOT, output=None, on_thread=None, **rest):
-    """FLUX generates references. Claude matches and judges appearances."""
-    if mode == "mellum":
+    """Picture Maker generates references. the AI matches and judges appearances."""
+    if mode == "local_modeller":
         task = json.loads(prompt)
         return model_new(task["area"],task["title"],reference,task["fixes"],directory,output)
     if mode == "fable":
@@ -71,7 +71,7 @@ def worker(mode, prompt, reference, *, directory=ROOT, output=None, on_thread=No
     native = ROOT/"engine/build/ore-agent-tools/node_modules/@anthropic-ai/claude-code/bin/claude.exe"
     cli = shutil.which("claude.exe") or (str(native) if native.is_file() else shutil.which("claude"))
     if not cli:
-        raise RuntimeError("Claude Code is not installed")
+        raise RuntimeError("the coding agent is not installed")
     picture = Path(directory)/Path(reference).name
     if not picture.exists():
         shutil.copyfile(reference, picture)
@@ -201,7 +201,7 @@ ROOM_RUBRIC = ("Score out of 10 the right half (the Ore Engine room) for the roo
 
 
 def judge(subject, picture, bar, folder, assign, remember, rubric=RUBRIC, mode="research"):
-    """A judge in a fresh context (a new ephemeral Codex session, never the one that built it) scores the side-by-side.
+    """A judge in a fresh context (a new ephemeral Worker session, never the one that built it) scores the side-by-side.
     ORE_JUDGE_FAKE holds a canned answer for automated runs ("timeout" acts as a timed-out call)."""
     if picture is None:
         return {"verdict":"not_assessed","reason":"no judging picture"}
@@ -257,8 +257,8 @@ def model_new(area, title, reference, fixes, directory, output):
     job = directory.parent
     python = ROOT/"work/local-ai/venv/Scripts/python.exe"
     if not python.is_file():
-        raise RuntimeError("Missing local-ai Python environment for Mellum")
-    (job/"phase.txt").write_text("Fable is measuring the reference",encoding="utf8")
+        raise RuntimeError("Missing local-ai Python environment for Local Modeller")
+    (job/"phase.txt").write_text("Judge is measuring the reference",encoding="utf8")
     data = brief(area,title,reference,fixes)
     previous = job/"retry.json"
     if previous.is_file():
@@ -267,12 +267,12 @@ def model_new(area, title, reference, fixes, directory, output):
     folder.mkdir(parents=True)
     try:
         (folder/"brief.json").write_text(json.dumps(data),encoding="utf8")
-        (job/"phase.txt").write_text("Mellum is modelling and texturing",encoding="utf8")
+        (job/"phase.txt").write_text("Local Modeller is modelling and texturing",encoding="utf8")
         env = {k:v for k,v in os.environ.items() if not k.startswith("ANTHROPIC_") and k!="CLAUDE_CODE_OAUTH_TOKEN"}
         done = subprocess.run([str(python),str(ROOT/"tools/local_ai/webcam_model.py"),str(reference),str(folder)],
                               cwd=ROOT,env=env,capture_output=True,timeout=3400,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
         if done.returncode:
-            raise RuntimeError("Mellum failed: "+done.stderr.decode("utf8","replace").strip()[-480:])
+            raise RuntimeError("Local Modeller failed: "+done.stderr.decode("utf8","replace").strip()[-480:])
         shutil.copyfile(folder/"preset.json",output)
         shutil.copyfile(folder/"source.json",previous)
         (directory/"asset.txt").write_text(str(folder),encoding="utf8")
@@ -287,12 +287,12 @@ def new_preset(request, job, assign, shoot, temp, ref, subject, fixes):
     output = temp/"appearance.json"
     task = json.dumps(dict(area=area,title=title,fixes=fixes,
                            notes="The judge found these wrong: "+"; ".join(fixes) if fixes else ""))
-    if assign("mellum",task,ref,directory=temp,output=output,on_thread=lambda _:None):
-        raise RuntimeError("Mellum could not model the reference")
+    if assign("local_modeller",task,ref,directory=temp,output=output,on_thread=lambda _:None):
+        raise RuntimeError("Local Modeller could not model the reference")
     visual = json.loads(output.read_text("utf-8-sig"))
     carry = ("persona","voice") if area=="streamer" else ("look_chat",)
     rec = {k:v for k,v in request["base"].items() if k in carry}
-    rec.update(visual,by="mellum",customised=True,prompt=title)
+    rec.update(visual,by="local_modeller",customised=True,prompt=title)
     asset_file = temp/"asset.txt"
     folder = Path(asset_file.read_text("utf8")) if asset_file.exists() else None
     if folder:
@@ -348,7 +348,7 @@ def build(request, job, assign=worker, shoot=judging_shot):
         subject = json.dumps(title, ensure_ascii=False)
         prompt = f"PS1-style 3D webcam reference for {subject}. {framing} No captions."
         if area == "room":
-            sheet = (ROOT/".claude/skills/stream-everything-ps1/room.md").read_text(encoding="utf-8")
+            sheet = (ROOT/"skills/stream-everything-ps1/room.md").read_text(encoding="utf-8")
             prompt = sheet.split("```text")[1].split("```")[0].strip().replace("insert prompt here", title)
         # A streamer prompt that names a chatter is guided by that viewer's profile picture.
         guide = chatters.guide(title) if area == "streamer" else None
@@ -365,9 +365,9 @@ def build(request, job, assign=worker, shoot=judging_shot):
             if not target:
                 kept.unlink()
         elif assign("image",prompt,guide,directory=temp,on_thread=remember):
-            raise RuntimeError("Local FLUX image generation failed")
+            raise RuntimeError("Local Picture Maker image generation failed")
         if not ref.is_file():
-            raise RuntimeError("Local FLUX returned no reference image")
+            raise RuntimeError("Local Picture Maker returned no reference image")
         with Image.open(ref) as picture:
             picture.verify()
         if not target:
@@ -402,13 +402,13 @@ def build(request, job, assign=worker, shoot=judging_shot):
                 shutil.copyfile(last, temp/"last_try.json")
                 match += " Your last try is last_try.json: read it and change what was wrong, keeping what was right."
         if assign("research",match,ref,directory=temp,output=output,on_thread=remember):
-            raise RuntimeError("Claude could not match the reference")
+            raise RuntimeError("the AI could not match the reference")
         visual = json.loads(output.read_text(encoding="utf-8-sig"))
         rec = {**base, **appearance(area,visual,assets), "by":"claude","customised":True,"prompt":title}
         for key in ("ref","match","match_est","seen","missed","rewrite"):
             rec.pop(key,None)
         last.write_text(json.dumps(rec,ensure_ascii=False),encoding="utf-8")
-        # Handed in: the engine's court carries the model to the throne until verdict.json says what Fable scored.
+        # Handed in: the engine's court carries the model to the throne until verdict.json says what Judge scored.
         (job/"judging").write_text("handed in",encoding="utf-8")
         shot = shoot(ref,rec,temp)
         if shot and Path(shot).is_file():

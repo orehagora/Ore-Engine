@@ -390,7 +390,7 @@ void tick_note_repair(bool auto_start) {
     repair_status = "Repair stopped. The note is pending.";
     return;
   }
-  if (code == 75) next_repair_scan = GetTickCount64() + 10000; // .repairing stays: retried when Fable is free
+  if (code == 75) next_repair_scan = GetTickCount64() + 10000; // .repairing stays: retried when Judge is free
   else if (code != 0) failed.insert(repair_path);
   repair_status = code == 0 ? "Repair session finished. Test the issue before marking it fixed."
                 : code == 75 ? "King Alden is busy. Try Start fix again when the current job finishes."
@@ -2072,7 +2072,7 @@ static void start_studio_prop(bool revision, bool clipboard) {
   }
   const char* args[] = {python.c_str(), helper.c_str(), job.request.c_str(), nullptr};
   job.process = start_agent(args);
-  job.status = job.process ? "Starting Mellum..." : "Could not start the local Python environment.";
+  job.status = job.process ? "Starting Local Modeller..." : "Could not start the local Python environment.";
   if (job.process) job.task.clear();
 }
 
@@ -2090,11 +2090,11 @@ static void tick_studio_prop() {
   job.process = nullptr;
   if (code == agent_stopped_code) job.status = "Modeling stopped. Previous results are unchanged.";
   else if (!info.is_object() || !info.contains("status") || !info.contains("job"))
-    job.status = "Mellum exited without a result. Check " + job.request;
+    job.status = "Local Modeller exited without a result. Check " + job.request;
   else if (code != 0) job.status += " See " + fs::path(job.request).replace_extension(".log").string();
   else if (info["job"].is_string()) {
     const auto name = info["job"].get<std::string>();
-    if (name.starts_with("mellum-") && name.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789-") == std::string::npos) {
+    if (name.starts_with("local-modeller-") && name.find_first_not_of("abcdefghijklmnopqrstuvwxyz0123456789-") == std::string::npos) {
       job.retained = name;
       open_prop_result(false);
     }
@@ -2109,13 +2109,13 @@ static void studio_prop_controls() {
     revise = false;
     ImGui::OpenPopup("Use Local AI");
   }
-  ImGui::SetItemTooltip("Create or revise a standalone 3D prop with Mellum");
+  ImGui::SetItemTooltip("Create or revise a standalone 3D prop with Local Modeller");
   const ImVec2 space = ImGui::GetMainViewport()->WorkSize;
   ImGui::SetNextWindowSizeConstraints({0, 0}, {space.x * .94f, space.y * .92f});
   ImGui::SetNextWindowSize({std::min(526.f, space.x * .94f), 0}, ImGuiCond_Always);
   if (ImGui::BeginPopupModal("Use Local AI", nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
     chrome::window_bezel();
-    ImGui::SeparatorText("Mellum  /  3D prop");
+    ImGui::SeparatorText("Local Modeller  /  3D prop");
     if (!job.retained.empty()) {
       if (ImGui::RadioButton("New prop", !revise)) revise = false;
       ImGui::SameLine();
@@ -2138,7 +2138,7 @@ static void studio_prop_controls() {
     ImGui::Spacing();
     ImGui::TextUnformatted(revise ? "Revision details" : "Prop description (optional)");
     ImGui::InputTextMultiline("##propBrief", &job.task, {-1, ImGui::GetTextLineHeight() * 3.6f});
-    ImGui::TextWrapped("Mellum runs in LM Studio on this computer. Blender saves an editable model and GLB. Ore opens the preview automatically.");
+    ImGui::TextWrapped("Local Modeller runs in local model on this computer. Blender saves an editable model and GLB. Ore opens the preview automatically.");
     ImGui::TextWrapped("Matching requests reuse saved results. Nothing is added to the level automatically.");
     if (!g_auto_generation) ImGui::TextWrapped("Turn on Auto Generation on the play screen to submit.");
     if (job.process) ImGui::TextWrapped("A prop job is already running.");

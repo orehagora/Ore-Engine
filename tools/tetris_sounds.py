@@ -399,7 +399,7 @@ def build():
     return items
 
 # ------------------------------------------------------------------ checks
-def flux_stats(x):
+def picture_stats(x):
     h = 512; w = 1024
     fr = np.lib.stride_tricks.sliding_window_view(x, w)[::h] * np.hanning(w)
     S = np.abs(np.fft.rfft(fr, axis=1))
@@ -407,7 +407,7 @@ def flux_stats(x):
     return fl, h / SR
 
 def onset_rate(x):
-    fl, dt = flux_stats(x)
+    fl, dt = picture_stats(x)
     thr = fl.mean() + 0.8 * fl.std()
     pk = [i for i in range(1, len(fl) - 1) if fl[i] > thr and fl[i] >= fl[i - 1] and fl[i] > fl[i + 1]]
     return len(pk) / (len(x) / SR)

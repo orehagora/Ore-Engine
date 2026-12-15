@@ -1,4 +1,4 @@
-"""Local FLUX reference for a batch of p_* hair parts: ONE image, 4 x 3 cells = 6 parts x (front, three-quarter).
+"""Local Picture Maker reference for a batch of p_* hair parts: ONE image, 4 x 3 cells = 6 parts x (front, three-quarter).
 python tools/_p_refs.py NN "desc 1" ... "desc 6"   -> library/pregen/judge/parts_hair_ref_NN.png, cells in judge/p_cells/
 python tools/_p_refs.py --cut NN                     (only cut an existing image into cells)"""
 import json, os, subprocess, sys

@@ -1,6 +1,6 @@
 #pragma once
 // stream/stream.gd's prompt boxes: apply() (resolve, the status line, set `current`, show), the "Ask AI" switch
-// and _ask_claude (tools/ai_ask.py in a background thread; the answer is taken in on the worker's own frame).
+// and _ask_ai (tools/ai_ask.py in a background thread; the answer is taken in on the worker's own frame).
 #include "library.h"
 #include "shared.h"
 #include <atomic>
@@ -16,16 +16,16 @@ struct Boxes {
   // an unseen prompt in play: nothing changes on screen; the shell shows NEW_MAKING* while its generator runs
   static constexpr const char* NEW_SAVED = "New prompt saved to the list: it is made the next time the list is processed.";
   static constexpr const char* NEW_MAKING = "New prompt: making a picture, then a model (about 15 minutes). Showing the last one until it is ready.";
-  static constexpr const char* NEW_MAKING_GAME = "New prompt: Fable is making this game. Showing the last one until it is ready.";
+  static constexpr const char* NEW_MAKING_GAME = "New prompt: Judge is making this game. Showing the last one until it is ready.";
   std::map<std::string, std::string> status; // area -> its status line
   std::map<std::string, std::string> wanted; // area -> normalised prompt last typed in its box
 
   std::string apply(const std::string& area, const std::string& prompt, bool quiet = false);
   void ask_switch(bool on);                 // _ask_switch(on, save = true): remembered in library/tune.json
-  bool ask_on();                            // library/tune.json "ask_claude" == true
+  bool ask_on();                            // library/tune.json "ask_ai" == true
   bool _live();
   bool _can_ask();
-  void poll();                              // every frame: a finished ask goes to _claude_answered
+  void poll();                              // every frame: a finished ask goes to _ai_answered
   void withdraw();                          // _exit_tree: desk requests withdrawn, their helpers waited for
   size_t asking() const { return asking_.size(); }
   void ask_chat(const std::string& message); // room render thread, separate from the prompt jobs
@@ -50,10 +50,10 @@ private:
   std::vector<std::string> work_ready_;                // judged work/out files found by the last look
   std::string active_game_build_;                     // normalized prompt with a claimed build job
   bool _work_look();
-  void _ask_claude(const std::string& area, const std::string& prompt);
-  void _claude_answered(const std::string& key, const std::string& area, const std::string& prompt, int code, const std::string& text);
+  void _ask_ai(const std::string& area, const std::string& prompt);
+  void _ai_answered(const std::string& key, const std::string& area, const std::string& prompt, int code, const std::string& text);
 };
 
 int run_process(const std::string& cmdline, std::string* out); // OS.execute with stderr read too; exit code, -1 if it did not start
-std::string claude_python();
+std::string ai_python();
 std::string quote_arg(const std::string& arg);

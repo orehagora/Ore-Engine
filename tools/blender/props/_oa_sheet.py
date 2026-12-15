@@ -23,7 +23,7 @@ def sheet(ref, ours, title, right, out, w):
 
 for g, what in GROUPS.items():
     if ONLY and g not in ONLY: continue
-    sheet(os.path.join(ROOT, 'library', 'refs', 'seta_%s.png' % g), os.path.join(SRC, 'full_%s.png' % g), 'library/refs/seta_%s.png (Codex)' % g,
+    sheet(os.path.join(ROOT, 'library', 'refs', 'seta_%s.png' % g), os.path.join(SRC, 'full_%s.png' % g), 'library/refs/seta_%s.png (Worker)' % g,
           'OURS try %s: %s' % (TRY, what), os.path.join(OUT, 'oa_%s_try%s.png' % (g, TRY)), 640)
 if not ONLY or 'test' in ONLY: sheet(os.path.join(ROOT, 'library', 'refs', 'layout_ratchet_and_clank_view.png'), os.path.join(SRC, 'full_test.png'), 'layout_ratchet_and_clank_view.png (level reference)',
       'OURS try %s: assembled test (plateau, path, arch, cliffs all round, bridge, water, second plateau)' % TRY, os.path.join(OUT, 'oa_test_try%s.png' % TRY), 900)

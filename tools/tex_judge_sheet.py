@@ -7,7 +7,7 @@ texs = {'melt': ['melt'], 'slag': ['slag'], 'door': ['door'], 'wheat': ['wheat_0
 keys = {'melt': 'melt', 'slag': 'slag', 'wheat': 'wheat_0..wheat_3', 'door': 'door, door_open, door_z, door_z_open', 'ladder': 'ladder, ladder_z', 'glass': 'glass'}
 names = ['melt', 'slag', 'wheat', 'door', 'ladder', 'glass']; R = 400; C = (100, 0, 1180, 580); G = (int(R * (C[2] - C[0]) / (C[3] - C[1])), R)
 W = 20 + R + 12 + G[0] + 12 + 200 + 20; sh = Image.new('RGB', (W, len(names) * (R + 40) + 40), (44, 46, 52)); d = ImageDraw.Draw(sh)
-d.text((20, 10), 'Block textures: Codex reference | in game (about two blocks away, game-only view) | the grey texture as stored (tinted in game; black = cut out)', fill=(240, 240, 240))
+d.text((20, 10), 'Block textures: Worker reference | in game (about two blocks away, game-only view) | the grey texture as stored (tinted in game; black = cut out)', fill=(240, 240, 240))
 for k, n in enumerate(names):
     y = 40 + k * (R + 40); cx, cy = cells[n]
     sh.paste(ref.crop((cx * 512 + 4, cy * 512 + 4, cx * 512 + 508, cy * 512 + 508)).resize((R, R)), (20, y + 16))

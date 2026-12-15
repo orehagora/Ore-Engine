@@ -1,4 +1,4 @@
-"""Render static turnaround references using the local FLUX splash preset."""
+"""Render static turnaround references using the Picture Maker splash preset."""
 import hashlib, json, shutil, sys, time
 from pathlib import Path
 import requests

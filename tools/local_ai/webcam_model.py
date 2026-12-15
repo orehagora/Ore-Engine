@@ -1,4 +1,4 @@
-"""Mellum-authored profiles and pixel-mapped Ore webcam GLBs. Run in local-ai's venv."""
+"""Local Modeller-authored profiles and pixel-mapped Ore webcam GLBs. Run in local-ai's venv."""
 import json
 import math
 from pathlib import Path
@@ -46,12 +46,12 @@ L and R are anatomical. Use the correction notes where applicable.
         except requests.ConnectionError:
             subprocess.run([str(Path.home()/".lmstudio/bin/lms.exe"), "server","start","--port","1234"],
                            timeout=90, check=True, env=worker_environment(), creationflags=FLAGS)
-        profiles = run_worker(session,"mellum",[dict(role="user",content=prompt)],
+        profiles = run_worker(session,"local_modeller",[dict(role="user",content=prompt)],
                               dict(type="json_schema",json_schema=dict(name="webcam",strict=True,schema=schema)))
     for name,part in parts.items():
         values = profiles[name]
         if len(values)!=15 or any(type(n) != int or not 1 <= n <= 150 for n in values):
-            raise ValueError("Invalid Mellum profile: "+name)
+            raise ValueError("Invalid Local Modeller profile: "+name)
         part["profile"] = values
     return brief
 

@@ -52,16 +52,16 @@ def completed(folder):
 
 
 def read_job(folder):
-    if folder.resolve().parent != OUTPUT.resolve() or not folder.name.startswith("mellum-"):
-        raise ValueError("Expected a Mellum job folder inside " + str(OUTPUT))
+    if folder.resolve().parent != OUTPUT.resolve() or not folder.name.startswith("local-modeller-"):
+        raise ValueError("Expected a Local Modeller job folder inside " + str(OUTPUT))
     data = json.loads((folder / "assignment.json").read_text(encoding="utf8"))
-    if data["worker"] != "mellum" or not completed(folder):
+    if data["worker"] != "local_modeller" or not completed(folder):
         raise ValueError("This job is incomplete.")
     return data
 
 
 def find_job(task, digest):
-    for folder in sorted(OUTPUT.glob("mellum-*"), key=lambda p:p.stat().st_mtime, reverse=True):
+    for folder in sorted(OUTPUT.glob("local-modeller-*"), key=lambda p:p.stat().st_mtime, reverse=True):
         try:
             job = read_job(folder)
         except (ValueError, OSError, KeyError):
@@ -80,15 +80,15 @@ def generate(src, task, brief, previous, correction):
             response = session.get(API + "/api/v1/models", timeout=8)
             response.raise_for_status()
         except requests.RequestException as exc:
-            raise RuntimeError("Start the LM Studio local server on port 1234.") from exc
-        if not any(m["key"] == MODELS["mellum"] for m in response.json()["models"]):
-            raise RuntimeError("LM Studio cannot find " + MODELS["mellum"])
+            raise RuntimeError("Start the local model local server on port 1234.") from exc
+        if not any(m["key"] == MODELS["local_modeller"] for m in response.json()["models"]):
+            raise RuntimeError("local model cannot find " + MODELS["local_modeller"])
     if not shutil.which(os.getenv("ORE_BLENDER") or "blender") and not Path("blender").is_file():
         raise RuntimeError("Set ORE_BLENDER to the Blender executable.")
     if not (ROOT / "engine/build/bin/RelWithDebInfo/OreEngine.exe").is_file():
         raise RuntimeError("OreEngine.exe is missing from the RelWithDebInfo build.")
-    print("Modeling with local Mellum, exporting in Blender and capturing in Ore...", flush=True)
-    result = Path(model_prop(str(src), task, brief, "mellum", previous, correction))
+    print("Modeling with local Local Modeller, exporting in Blender and capturing in Ore...", flush=True)
+    result = Path(model_prop(str(src), task, brief, "local_modeller", previous, correction))
     if not completed(result):
         raise RuntimeError("Incomplete export in " + str(result))
     return result
@@ -98,7 +98,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("image", nargs="?", help="Reference PNG, JPEG or WebP")
     p.add_argument("description", nargs="?", help="Original prop description and size in metres")
-    p.add_argument("--revise", metavar="JOB", help="Previous Mellum job ID or output folder")
+    p.add_argument("--revise", metavar="JOB", help="Previous Local Modeller job ID or output folder")
     p.add_argument("--correction", help="Describe the change for --revise")
     p.add_argument("--refresh", action="store_true", help="Make a new version of an existing prompt")
     p.add_argument("--preview", action="store_true", help="Open the Ore capture after export")

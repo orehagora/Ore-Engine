@@ -129,7 +129,7 @@ logt = open(pq.LOG, encoding="utf-8").read()
 check(logt.strip().splitlines()[-1].endswith("RUNNER END: nothing left to make"), "clear last log line")
 check(not os.path.exists(pq.LOCK), "lock dropped after the run")
 # --- made elsewhere, prompt ---
-src = os.path.join(tmp, "from_chatgpt.webp")
+src = os.path.join(tmp, "from_picture_maker.webp")
 Image.effect_noise((500, 400), 90).convert("RGB").save(src)
 check(pq.made(small[1]["id"], src, "chatgpt") == 0, "made: accepts a picture from ChatGPT")
 q = {i["id"]: i for i in pq._load(pq.QUEUE, {})["items"]}
@@ -146,10 +146,10 @@ with patch.object(pq, "generate", side_effect=lambda *args, **_: seen.append(arg
     pq.flux({"out": "level_k_top.png", "image": "level_k_ref.png"}, "req", top)
     pq.flux({"out": "study/k_study.png"}, "req2", study)
 check(seen == [("req", top, os.path.join(pq.REFS, "level_k_ref.png")), ("req2", study, None)],
-      "local FLUX receives the guide pixels and each requested output path")
+      "Picture Maker receives the guide pixels and each requested output path")
 # --- reset time and the list lock ---
 noon = __import__("time").mktime((2026, 11, 30, 12, 0, 0, 0, 0, -1))
-check(pq.until_reset("try again at 3:21 PM.", noon) == (3 * 3600 + 21 * 60 + 60), "waits until Codex's reset time")
+check(pq.until_reset("try again at 3:21 PM.", noon) == (3 * 3600 + 21 * 60 + 60), "waits until Worker's reset time")
 check(pq.until_reset("no time given", noon) == 0, "no reset time: plain back-off")
 with pq.list_lock():
     check(os.path.exists(pq.QUEUE + ".wlock"), "list lock file held during a write")

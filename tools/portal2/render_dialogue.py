@@ -1,5 +1,5 @@
-"""Stage Portal 2 dialogue with VelvetVoice (run with $VOICE_TOOL_DIR/venv/Scripts/python).
-Each speaker's reference is a VelvetVoice designed voice (description) saying its sample; cues are cloned from it."""
+"""Stage Portal 2 dialogue with Voice Tool (run with $VOICE_TOOL_DIR/venv/Scripts/python).
+Each speaker's reference is a Voice Tool designed voice (description) saying its sample; cues are cloned from it."""
 
 import argparse
 import csv
@@ -60,9 +60,9 @@ def render(velvet, target, request):
         voice_say.gen(velvet, request["text"], voice, temporary)
         metrics = audio_metrics(temporary)
         if metrics["channels"] != 1:
-            raise ValueError("Expected mono VelvetVoice WAV")
+            raise ValueError("Expected mono Voice Tool WAV")
         if metrics["clipped_samples"] or metrics["peak_pcm16"] < 100:
-            raise ValueError("VelvetVoice returned clipped or silent PCM")
+            raise ValueError("Voice Tool returned clipped or silent PCM")
         temporary.replace(target)
     finally:
         temporary.unlink(missing_ok=True)

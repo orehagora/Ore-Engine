@@ -193,7 +193,7 @@ def write(rows, cell, path):
     return sheet
 
 
-def to_codex(sheet):
+def to_worker(sheet):
     """Orange-range pixels only become blue; the visor, skin and props of other colours stay."""
     px = sheet.load()
     for y in range(sheet.height):
@@ -209,7 +209,7 @@ def to_codex(sheet):
 
 
 def preview(path):
-    sheets = [Image.open(OUT / n) for n in ("agent_claude.png", "agent_codex.png", "judge.png", "props.png")]
+    sheets = [Image.open(OUT / n) for n in ("agent_ai.png", "agent_worker.png", "judge.png", "props.png")]
     w, h = sum(i.width for i in sheets) * 4 + 50, max(i.height for i in sheets) * 4 + 20
     im, x = Image.new("RGBA", (w, h), (14, 8, 17, 255)), 10
     for i in sheets:
@@ -230,7 +230,7 @@ def main():
     a = p.parse_args()
     agent, scales = [], []
     # (sheet, row, col) of a frame whose box is the robot alone, top of antenna to feet
-    # agent_d: row 1 draw on a tablet, row 2 admire/add a stroke (Codex agents only; rows 13 and 14 of the sheet)
+    # agent_d: row 1 draw on a tablet, row 2 admire/add a stroke (Worker agents only; rows 13 and 14 of the sheet)
     for path, scale, (r, c), n in ((a.agent_a, a.scale_a, (0, 0), 4), (a.agent_b, a.scale_b, (3, 0), 4),
                                    (a.agent_c, a.scale_c, (1, 0), 4), (a.agent_d, a.scale_d, (0, 0), 2)):
         if not path.is_file():
@@ -246,8 +246,8 @@ def main():
         scales.append(scale)
         print("cut %s, robot %dpx tall, scale %.4f" % (path.name, grid[r][c].height, scale))
         agent += sheet_rows(path, "agent", 48, scale, n)[0]
-    claude = write(agent, 48, OUT / "agent_claude.png")
-    to_codex(claude.copy()).save(OUT / "agent_codex.png")
+    claude = write(agent, 48, OUT / "agent_ai.png")
+    to_worker(claude.copy()).save(OUT / "agent_worker.png")
     if a.judge.is_file():
         grid = cells(key_green(Image.open(a.judge)))
         scale = 62 / grid[0][0].height  # one scale for the whole judge sheet: the throne fills the cell

@@ -1,4 +1,4 @@
-"""The desk: a Claude Code session answers the game's prompt boxes when there is no ANTHROPIC_API_KEY.
+"""The desk: a coding agent session answers the game's prompt boxes when there is no ANTHROPIC_API_KEY.
 
 The answering agent runs this loop (from the project folder):
     1. python tools/desk.py wait            blocks up to 540 s, keeping library/desk/alive fresh; prints the pending
@@ -9,7 +9,7 @@ The answering agent runs this loop (from the project folder):
        python tools/desk.py answer <id> <answer.json>
        (the game gives up after 240 s: answer quickly, one request at a time)
     3. go to 1. Prompts typed before the desk was up: python tools/desk.py sweep lists them; answer those with the
-       bulk path (stream/library.gd from_claude), not with `answer`.
+       bulk path (stream/library.gd from_ai), not with `answer`.
 The game (tools/ai_ask.py) only uses the desk while `alive` is under 90 s old. Stdlib only.
 
 Background work (library/work/): the engine writes in/<id>.json = {id, area, prompt, part, old: {value, score}, prio}

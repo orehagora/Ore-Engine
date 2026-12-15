@@ -1,4 +1,4 @@
-"""Offline Codex transport for the hidden webcam button integration test."""
+"""Offline Worker transport for the hidden webcam button integration test."""
 import json
 import os
 from pathlib import Path
@@ -20,7 +20,7 @@ def shoot(reference, record, folder):
 
 
 def assign(mode, prompt, reference, *, directory, on_thread, output=None):
-    if mode == "mellum":
+    if mode == "local_modeller":
         task = json.loads(prompt)
         base = {"actor":"res://fixture/new.glb","tints":{},"swap":{}} if task["area"]=="streamer" else {"items":[{"glb":"res://fixture/new.glb"}]}
         (directory/"base.json").write_text(json.dumps(base),encoding="utf8")

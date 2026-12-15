@@ -1,4 +1,4 @@
-"""Ask AI Opus 5.5 what a prompt box's words describe, in the library's own words.
+"""Ask AI model what a prompt box's words describe, in the library's own words.
 
     python tools/ai_ask.py <area> <prompt...>      area: streamer | room | game | game_plan | chat_reply
 
@@ -6,12 +6,12 @@ Prints one JSON object on stdout (exit 0), or a one-line reason on stderr: exit 
 usable (refusal, cut short, not JSON: the game remembers the prompt and never pays for it again), exit 1 = no call
 was made or it failed on the way (no key, daily limit, network, key refused: worth trying again later).
 Needs ANTHROPIC_API_KEY, the `anthropic` package and STREAM_ASK_LIVE=1 (set by the game only in a real play with
-"Ask AI" ON; a localhost ANTHROPIC_BASE_URL, the test mock, needs no marker). Every real call is logged in library/claude_usage.json and
-refused once today's calls or cost reach the caps below. CLAUDE_ASK_FAKE=<json file> returns that file's content
+"Ask AI" ON; a localhost ANTHROPIC_BASE_URL, the test mock, needs no marker). Every real call is logged in library/ai_usage.json and
+refused once today's calls or cost reach the caps below. AI_ASK_FAKE=<json file> returns that file's content
 instead of calling out (tests). The game validates every answer again (stream/library.gd `clean`); nothing in it
 is ever run.
 With no key but a live desk (library/desk/alive touched in the last 90 s by tools/desk.py wait), the request is
-written to library/desk/in/<id>.json for a Claude Code session to answer in desk/out/<id>.json (not logged, no cap).
+written to library/desk/in/<id>.json for a coding agent session to answer in desk/out/<id>.json (not logged, no cap).
 """
 from contextlib import nullcontext
 import datetime
@@ -30,14 +30,14 @@ from roles import role
 
 MAX_CALLS_PER_DAY = 300  # prompt-box asks only; live commentary (ai_talk.py, "kind": "talk") has its own limits
 MAX_DOLLARS_PER_DAY = 5.00
-TIMEOUT = float(os.environ.get("CLAUDE_TIMEOUT_TEST") or 45)  # seconds a call may take (the env override is for tests only)
+TIMEOUT = float(os.environ.get("AI_TIMEOUT_TEST") or 45)  # seconds a call may take (the env override is for tests only)
 DESK_WAIT = float(os.environ.get("DESK_WAIT_TEST") or 240)  # seconds the desk has to answer (the env override is for tests only)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIBRARY = os.environ.get("STREAM_LIBRARY") or os.path.join(os.environ.get("ORE_DATA") or ROOT, "library")  # a test's scratch copy (library.gd set_root)
-USAGE = os.path.join(LIBRARY, "claude_usage.json")
+USAGE = os.path.join(LIBRARY, "ai_usage.json")
 DESK = os.path.join(LIBRARY, "desk")
-CHAT_USAGE = os.path.join(LIBRARY, "claude_chat_usage.json")
+CHAT_USAGE = os.path.join(LIBRARY, "ai_chat_usage.json")
 MODEL = role("ask")
 # Answers are 40-250 tokens; thinking is always on, at low effort a few hundred more. 1024 leaves room for both
 # and caps the worst call at about $0.02 of output.
@@ -290,7 +290,7 @@ def _check_cap():
     today = [c for c in _usage() if c.get("time", "").startswith(_today()) and c.get("kind", "ask") == "ask"]
     spent = sum(c.get("cost", 0.0) for c in today)
     if len(today) >= MAX_CALLS_PER_DAY or spent >= MAX_DOLLARS_PER_DAY:
-        raise RuntimeError("Daily Claude limit reached (%d calls, $%.2f today; the cap is %d calls or $%.2f): no more calls until tomorrow"
+        raise RuntimeError("Daily AI limit reached (%d calls, $%.2f today; the cap is %d calls or $%.2f): no more calls until tomorrow"
                            % (len(today), spent, MAX_CALLS_PER_DAY, MAX_DOLLARS_PER_DAY))
 
 
@@ -341,7 +341,7 @@ def _check_chat_cap():
         hourly += 0 <= (now - at).total_seconds() < 3600
         daily += at.date() == now.date()
     if hourly >= CHAT_HOURLY_LIMIT or daily >= CHAT_DAILY_LIMIT:
-        raise ChatLimit("Claude chat reply allowance used")
+        raise ChatLimit("the AI chat reply allowance used")
 
 
 class NoAnswer(Exception):
@@ -364,7 +364,7 @@ def _create(area, system, user, schema, max_tokens=MAX_TOKENS, kind="ask", *, mo
     """One Messages API call (also used by ai_talk.py): logged when billed; returns the answer text or raises
     NoAnswer (paid, nothing usable) or RuntimeError (one plain line: not asked or failed on the way)."""
     if not live_allowed():
-        raise RuntimeError("Not asking Claude: only a real play with Ask AI ON may use the API (STREAM_ASK_LIVE is not set)")
+        raise RuntimeError("Not asking the AI: only a real play with Ask AI ON may use the API (STREAM_ASK_LIVE is not set)")
     try:
         import anthropic
     except ImportError:
@@ -386,20 +386,20 @@ def _create(area, system, user, schema, max_tokens=MAX_TOKENS, kind="ask", *, mo
                             output_tokens=counts["output"], cache_read_tokens=counts["cache_read"],
                             cache_write_tokens=counts["cache_write"], cost_usd=cost, estimated=True)
     except anthropic.AuthenticationError:
-        raise RuntimeError("Claude refused the API key (401): check ANTHROPIC_API_KEY")
+        raise RuntimeError("the AI refused the API key (401): check ANTHROPIC_API_KEY")
     except anthropic.PermissionDeniedError:
-        raise RuntimeError("Claude says this API key may not use %s (403)" % model)
+        raise RuntimeError("the AI says this API key may not use %s (403)" % model)
     except anthropic.RateLimitError:
-        raise RuntimeError("Claude is rate limited or the account's spend limit is reached (429): try again later")
+        raise RuntimeError("the AI is rate limited or the account's spend limit is reached (429): try again later")
     except anthropic.APITimeoutError:
-        raise RuntimeError("Claude did not answer within %d seconds" % timeout)
+        raise RuntimeError("the AI did not answer within %d seconds" % timeout)
     except anthropic.APIConnectionError:
-        raise RuntimeError("Cannot reach Claude: check the internet connection")
+        raise RuntimeError("Cannot reach the AI: check the internet connection")
     except anthropic.APIStatusError as e:
-        raise RuntimeError("Claude API error %s: %s" % (e.status_code, str(e.message)[:160]))
+        raise RuntimeError("AI API error %s: %s" % (e.status_code, str(e.message)[:160]))
     _record(area, counts, cost, kind, usage_file=usage_file, **extra)
     if response.stop_reason != "end_turn":  # "refusal", or "max_tokens" (cut short): no answer
-        raise NoAnswer("Claude gave no answer (%s)" % response.stop_reason)
+        raise NoAnswer("the AI gave no answer (%s)" % response.stop_reason)
     return next((b.text for b in response.content if b.type == "text"), "")
 
 
@@ -444,10 +444,10 @@ def _via_desk(area, prompt):
 
 
 def ask(area, prompt):
-    """Returns Claude's answer as a dict; raises NoAnswer (paid, nothing usable) or another error (not asked)."""
+    """Returns the AI's answer as a dict; raises NoAnswer (paid, nothing usable) or another error (not asked)."""
     if area not in SCHEMAS:
         raise ValueError("unknown area: " + area)
-    fake = os.environ.get("CLAUDE_ASK_FAKE")
+    fake = os.environ.get("AI_ASK_FAKE")
     desk = False
     if fake:
         text = open(fake, encoding="utf-8").read()
@@ -461,7 +461,7 @@ def ask(area, prompt):
         desk = True
         text = _via_desk(area, prompt)
     else:
-        raise RuntimeError("Claude is not set up: no ANTHROPIC_API_KEY")
+        raise RuntimeError("the AI is not set up: no ANTHROPIC_API_KEY")
     try:
         answer = json.loads(text)
     except ValueError:

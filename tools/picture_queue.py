@@ -1,4 +1,4 @@
-"""Picture queue: keeps local FLUX making reference pictures in the background, one at a time.
+"""Picture queue: keeps Picture Maker making reference pictures in the background, one at a time.
 
     python tools/picture_queue.py build            writes library/pregen/PICTURE_QUEUE.json and PICTURE_QUEUE.md
     python tools/picture_queue.py next             the next TODO item
@@ -657,7 +657,7 @@ class list_lock:
 
 
 def until_reset(text, clock=None):
-    """Seconds until Codex's 'try again at H:MM AM/PM' (+1 min), 0 when the text gives no time."""
+    """Seconds until Worker's 'try again at H:MM AM/PM' (+1 min), 0 when the text gives no time."""
     m = re.search(r"try again at (\d{1,2}):(\d\d) ?([AP]M)", text or "", re.I)
     if not m:
         return 0
@@ -823,7 +823,7 @@ def run(only=None, gen=flux, sleep=time.sleep, max_tries=3):
 
 
 def made(iid, src, by):
-    """Mark an item DONE from a picture made elsewhere (ChatGPT while Codex is at its limit)."""
+    """Mark an item DONE from a picture made elsewhere (ChatGPT while Worker is at its limit)."""
     it = next((i for i in _load(QUEUE, {}).get("items", []) if i["id"] == iid), None)
     if not it:
         print("no item " + iid)

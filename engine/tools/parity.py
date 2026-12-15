@@ -155,7 +155,7 @@ def main():
         json.dump(prompts(), open(plist, "w", encoding="utf-8"), ensure_ascii=False)
     env = dict(os.environ)
     env.pop("ANTHROPIC_API_KEY", None)
-    env.pop("CLAUDE_ASK_FAKE", None)
+    env.pop("AI_ASK_FAKE", None)
     if mode in ("", "--godot-only", "--freeze"):
         subprocess.run([GODOT, "--headless", "--audio-driver", "Dummy",  "--log-file", os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "run", "godot_log.txt"), "--path", PROJECT, "-s", "res://engine/tools/parity_dump.gd", "--",
                         plist, os.path.join(OUT, "godot.jsonl"), scratch("godot_lib")], env=env, check=True)

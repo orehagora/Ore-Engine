@@ -41,7 +41,7 @@ def run(task, previous, report, clipboard=False):
             raise ValueError("The reference changed. Start a new model.")
         if not task.strip():
             raise ValueError("Enter a correction first.")
-        report("Revising the previous prop with Mellum...")
+        report("Revising the previous prop with Local Modeller...")
         return generate(src, job["task"], job["brief"], previous, task.strip())
     report("Reading the copied image..." if clipboard else "Waiting for a reference file...")
     filename = supplied_image() if clipboard else pick()
@@ -52,7 +52,7 @@ def run(task, previous, report, clipboard=False):
     folder = find_job(task, digest)
     if folder:
         return folder
-    report("Mellum is modeling. Blender export and Ore capture follow automatically.")
+    report("Local Modeller is modeling. Blender export and Ore capture follow automatically.")
     return generate(src, task, "Match the supplied prop silhouette, material colors, openings and attachments. " + task, "", "")
 
 

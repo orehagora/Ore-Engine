@@ -1,4 +1,4 @@
-"""Side-by-side judging sheets: Codex reference cell (left) and the in-game shot (right), 12 pairs per sheet.
+"""Side-by-side judging sheets: Worker reference cell (left) and the in-game shot (right), 12 pairs per sheet.
 
     python tools/pregen_judge.py streamer       # library/pregen/judge/streamer_judge_NN.png + index.json
     python tools/pregen_judge.py room|game      # 6 pairs per sheet, from refs/<area>_plan.json
@@ -91,7 +91,7 @@ def main():
             print("sheet %02d: references not ready, skipped" % n)
             continue
         sheet(rows, cols, os.path.join(OUT, "%s_judge_%02d.png" % (area, n)),
-              "%s judge %d   left: Codex reference   right: in game   (maker score | proposed score: reason)" % (area, n), pw, ph)
+              "%s judge %d   left: Worker reference   right: in game   (maker score | proposed score: reason)" % (area, n), pw, ph)
         print("%s_judge_%02d.png" % (area, n))
     json.dump(index, open(ip, "w", encoding="utf-8"), indent=1)
 

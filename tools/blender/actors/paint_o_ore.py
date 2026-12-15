@@ -1,4 +1,4 @@
-"""Paints Ore's texture (no Codex: his look is computable). Shaded smooth (owner, 26 Nov 2026).
+"""Paints Ore's texture (no Worker: his look is computable). Shaded smooth (owner, 26 Nov 2026).
 python tools/blender/actors/paint_o_ore.py   (after build_o_ore.py; writes assets/_build/actors/o_ore/texture.png and
 mouth_anim.json, which build_o_ore.py merges into islands.json after every build)
 Every texel of the body knows its 3D point and its smooth normal (interpolated from mesh.json's triangles), and is

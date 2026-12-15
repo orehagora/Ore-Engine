@@ -1,4 +1,4 @@
-// game/sandbox_bot.gd (box.bot): the block sandbox's auto-player. No learning and no Claude: a goal loop on the same
+// game/sandbox_bot.gd (box.bot): the block sandbox's auto-player. No learning and no AI: a goal loop on the same
 // controls as the human (game.want, box.mining / using_, place(), select() / swap(), craft() with the screen open).
 // Godot writes it as coroutines that await the sandbox's `ticked` signal, so each step is one game tick; here the same
 // code runs on a Windows fiber and every `await` is a plain call that switches back to the game until the next tick

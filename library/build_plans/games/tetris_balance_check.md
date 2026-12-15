@@ -1,6 +1,6 @@
 # Balance Check: tetris difficulty and scoring (run tetris-71207, assignment K1)
 
-Checklist: `.claude/skills/balance-check/SKILL.md`, run by hand. Its startup line (`yaml-helper.sh resolve_config --keys automation`) was run without the skill wrapper and printed only its usage text; no automation config was resolved, so the run was treated as autonomous (Phase 6's question to the user is skipped; this file is the saved report).
+Checklist: `skills/balance-check/SKILL.md`, run by hand. Its startup line (`yaml-helper.sh resolve_config --keys automation`) was run without the skill wrapper and printed only its usage text; no automation config was resolved, so the run was treated as autonomous (Phase 6's question to the user is skipped; this file is the saved report).
 
 Every number below comes from `scratch tetris_balance.py` (computed, not estimated). The script copies the values of the brief and asserts the brief's own tables before computing.
 

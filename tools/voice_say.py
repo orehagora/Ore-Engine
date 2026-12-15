@@ -1,4 +1,4 @@
-"""Speak text in any saved voice with VelvetVoice. The voices (Voice Studio's four presets, moved over) are listed in
+"""Speak text in any saved voice with Voice Tool. The voices (Voice Studio's four presets, moved over) are listed in
 $VOICE_TOOL_DIR/voices/voices.json; a voice with an "effect" gets tools/truth_effect.py applied after the clone.
 
     $VOICE_TOOL_DIR/venv/Scripts/python tools/voice_say.py "<voice>" "<text>" <out.wav>
@@ -22,7 +22,7 @@ def load(mode="tts"):  # "tts" for clones, "voice_gen" to design voices from a d
 
 
 def gen(velvet, text, voice, out):
-    """VelvetVoice writes float WAV; the engine and tools/truth_effect.py read 16-bit PCM, so convert."""
+    """Voice Tool writes float WAV; the engine and tools/truth_effect.py read 16-bit PCM, so convert."""
     import soundfile
     out = Path(out)
     raw = out.with_suffix(".float.wav")
@@ -52,7 +52,7 @@ def say(velvet, voice, text, out):
 
 
 def design():
-    """Make the reference WAV of every voice that has a "description" and no recording yet (VelvetVoice voice design)."""
+    """Make the reference WAV of every voice that has a "description" and no recording yet (Voice Tool voice design)."""
     velvet = load("voice_gen")
     for name, v in registry.items():
         ref = VOICES / v.setdefault("reference", name.replace(" ", "-") + ".wav")

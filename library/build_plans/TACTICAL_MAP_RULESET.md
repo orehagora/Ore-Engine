@@ -21,7 +21,7 @@ Ore uses this three-copy rule for local matchmaking. Riot describes its later co
 
 ## Start with the original map
 
-Use the [map design brief](../../.claude/skills/stream-everything-ps1/levels.md#map-design-brief) for each reference. Compare the original and the new draft on their objective and route structure, first contact, rotations, sightlines, and cover. Mark the important differences on the draft, then check them again after the map is built. Use the source comparison to set gameplay goals and keep the Ore layout original.
+Use the [map design brief](../../skills/stream-everything-ps1/levels.md#map-design-brief) for each reference. Compare the original and the new draft on their objective and route structure, first contact, rotations, sightlines, and cover. Mark the important differences on the draft, then check them again after the map is built. Use the source comparison to set gameplay goals and keep the Ore layout original.
 
 Set the [match and achievement targets](../titles/PLAYTIME_TARGETS.md#valorant) before drawing routes. Record the round limit, setup and objective timers, overtime rule, and expected time from barrier drop to first contact, from staging to site entry, and between sites for a rotation or retake. Check both sides at the configured movement speed.
 
@@ -67,7 +67,7 @@ Use these rules when the mode has a buy or setup phase with restricted movement.
 - Mix approaches. For example, pair a long lane with a tapered approach, a shallow bend or an offset junction. Use a full diagonal section where it changes sightlines. A bevel that leaves movement and visibility identical is cosmetic and does not count toward the shape check.
 - Vary cover by function. A low wedge conceals a crouched player. An elongated machine housing interrupts a cross-site sightline. An irregular wall return creates a short off-angle. Give each important object a reason to be where it is.
 - A plant site or major contested room needs several useful cover positions. Distribute low and standing-height cover between entries and retakes. Give wide approaches offset cover or landmarks at meaningful decisions. Leave deliberate open fights, and check that the added obstacles preserve plant-circle clearance, teammate passing, gate access, and protected rotations.
-- Generate an [obstacle reference sheet](../../.claude/skills/stream-everything-ps1/levels.md#obstacle-reference-sheet) that shows the intended objects. Match each reference to an existing Ore model by silhouette, dimensions, and collision. Keep the reference ID and asset placement in the guide so the object players see corresponds to the cover they use.
+- Generate an [obstacle reference sheet](../../skills/stream-everything-ps1/levels.md#obstacle-reference-sheet) that shows the intended objects. Match each reference to an existing Ore model by silhouette, dimensions, and collision. Keep the reference ID and asset placement in the guide so the object players see corresponds to the cover they use.
 - After shaping, measure the narrowest clear width, walk both sides of each oblique wall, and check for pinches, snag points, stray slivers and long sightlines into staging. Confirm which cover hides a standing or crouched player at the actual controller eye heights.
 
 ### Check the objective and the retake together

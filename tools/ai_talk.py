@@ -1,4 +1,4 @@
-"""Live commentary: the next spoken lines of the streamer, written by Claude Opus 5.5 under the owner's personality
+"""Live commentary: the next spoken lines of the streamer, written by AI model under the owner's personality
 prompt (library/persona_prompt.md, sent verbatim) and what is happening in the stream right now.
 
     python tools/ai_talk.py <context.json>
@@ -9,8 +9,8 @@ Prints {"lines": [{"text", "kind": talk | react | chat, "to", "about"}], "callba
 (exit 0), or a one-line reason: exit 3 = the call ran but gave nothing usable (refusal, cut short, not JSON), exit 4 =
 not asked: the live commentary budget is used (hourly or daily), exit 1 = not asked or failed on the way (no key, no
 package, network). Ore checks the lines again and falls back to saved dialogue or a local chat acknowledgment.
-CLAUDE_TALK_FAKE=<json file> returns that file instead of calling out (tests). Reuses ai_ask.py's call, errors and
-usage log (library/claude_usage.json, "kind": "talk"); the prompt-box daily cap does not apply to talk calls.
+AI_TALK_FAKE=<json file> returns that file instead of calling out (tests). Reuses ai_ask.py's call, errors and
+usage log (library/ai_usage.json, "kind": "talk"); the prompt-box daily cap does not apply to talk calls.
 """
 import datetime
 import json
@@ -132,7 +132,7 @@ def _check_budget(cost):
 
 def talk(context):
     """The next batch of lines as a dict; raises Budget, ca.NoAnswer (paid, nothing usable) or another error (not asked)."""
-    fake = os.environ.get("CLAUDE_TALK_FAKE")
+    fake = os.environ.get("AI_TALK_FAKE")
     if fake:
         text = open(fake, encoding="utf-8").read()
     elif os.environ.get("ANTHROPIC_API_KEY"):
@@ -148,7 +148,7 @@ def talk(context):
     except ValueError:
         raise ca.NoAnswer("Claude's lines were not JSON")
     if not isinstance(answer, dict) or not isinstance(answer.get("lines"), list):
-        raise ca.NoAnswer("Claude gave no lines")
+        raise ca.NoAnswer("the AI gave no lines")
     return answer
 
 
@@ -158,7 +158,7 @@ def prepare_stories():
     if target.exists():
         raise ValueError("streamer_stories.json already exists")
     if not os.getenv("ANTHROPIC_API_KEY"):
-        os.environ["ANTHROPIC_API_KEY"] = (Path(ca.LIBRARY) / "claude_key.txt").read_text(encoding="utf-8-sig").strip()
+        os.environ["ANTHROPIC_API_KEY"] = (Path(ca.LIBRARY) / "ai_key.txt").read_text(encoding="utf-8-sig").strip()
     os.environ["STREAM_ASK_LIVE"] = "1"
     _check_budget(0.08)
     text = ca._create(
@@ -170,11 +170,11 @@ def prepare_stories():
     )
     stories = json.loads(text)["stories"]
     if len(stories) != 3 or any(not 8 <= len(story["lines"]) <= 12 for story in stories):
-        raise ca.NoAnswer("Claude did not return three complete stories")
+        raise ca.NoAnswer("the AI did not return three complete stories")
     for story in stories:
         story["lines"] = [_q(line, 240) for line in story["lines"]]
         if not all(story["lines"]):
-            raise ca.NoAnswer("Claude returned an empty story line")
+            raise ca.NoAnswer("the AI returned an empty story line")
     with target.open("x", encoding="utf-8") as file:
         json.dump(stories, file, ensure_ascii=False, indent=2)
         file.write("\n")

@@ -82,12 +82,12 @@ def render(directory, graph, prompt, endpoint):
             if history:
                 break
             record.rename(directory / (job_id + ".interrupted.json"))
-            raise RuntimeError("ComfyUI lost this queued job. Run again to resubmit.")
+            raise RuntimeError("Picture Maker lost this queued job. Run again to resubmit.")
         time.sleep(2)
     outputs = history.get("outputs", {}).get("9", {}).get("images", [])
     if not outputs:
         record.rename(directory / (job_id + ".failed.json"))
-        raise RuntimeError(str(history.get("status", "ComfyUI produced no image."))[-2000:])
+        raise RuntimeError(str(history.get("status", "Picture Maker produced no image."))[-2000:])
     result = requests.get(endpoint + "/view", params=outputs[0], timeout=30)
     result.raise_for_status()
     staged = directory / "splash.partial.png"

@@ -300,7 +300,7 @@ def characters():
     secs += [("Wanted: " + k, v) for k, v in sorted(want.items())]
     intro = ("Streamer and player characters: bodies, parts, held props and presets. A part counts as its donor body: the "
              "judged score in library/pregen/judge/p_parts_*.json first (x10), else the body's index score; done at %d or "
-             "more. Presets: answers/streamer.json _score (judged against a Codex picture, x10). Unjudged = not done. "
+             "more. Presets: answers/streamer.json _score (judged against a Worker picture, x10). Unjudged = not done. "
              "Wanted = REMAKE.md parts no donor covers yet, parts rejected prompts named, library/catalog/wanted.json.\n\n"
              "Character modelling covers the body, hair, clothing, and physically worn or held gear. Use clear source "
              "views of the character model. Send surrounding visual effects and their reference sheets to a separate "

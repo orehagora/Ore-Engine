@@ -1,5 +1,5 @@
 #pragma once
-// The agent court: the strip under the game view where Fable (the judge) hands jobs to sleeping worker sprites,
+// The agent court: the strip under the game view where Judge (the judge) hands jobs to sleeping worker sprites,
 // they walk to a work station, work, come back and are approved or denied. The sim is a plain struct stepped by
 // step(dt, inputs) so it is checked without a window (selftest()); draw() only reads it.
 #include <istream>
@@ -13,37 +13,37 @@ struct ImFont;
 namespace court {
 
 enum class JobState { Live, Ok, Error };
-enum class Hand { None, In, Approved, Denied, NotAssessed }; // a streamer/room model handed in, then Fable's verdict (or none)
+enum class Hand { None, In, Approved, Denied, NotAssessed }; // a streamer/room model handed in, then Judge's verdict (or none)
 struct JobRow {
   std::string id, worker, description;
   bool background = false;
   JobState state = JobState::Live;
   Hand hand = Hand::None;
-  int score = -1; // Fable's score out of 10 with the verdict; -1 none
+  int score = -1; // Judge's score out of 10 with the verdict; -1 none
 };
-// Fable's events journal (worker_dispatched, worker_tool_returned, task_started, task_notification) as one row per job.
+// Judge's events journal (worker_dispatched, worker_tool_returned, task_started, task_notification) as one row per job.
 std::vector<JobRow> parse_journal(std::istream& journal);
 
-enum class Station { Research, PrePlan, Planning, Coding, Stitching, Bug, Streamer, Room, Draw }; // Draw: Codex only
+enum class Station { Research, PrePlan, Planning, Coding, Stitching, Bug, Streamer, Room, Draw }; // Draw: Worker only
 enum class Phase { Idle, Planning, Building };
-bool is_codex(const std::string& worker);
+bool is_worker(const std::string& worker);
 Station station_for(const std::string& worker, const std::string& description, Phase phase, bool repair);
 // A standing animation whose prop is in the agent's hands (magnifier, clipboard, hologram) lets the agent walk about
 // while it works; one tied to furniture or the floor (desk, paper stack, easel, mannequin, house, bugs) stays put.
 bool roams(Station station);
 
 struct Inputs {
-  std::string fable_task;            // Fable's coordinator task and phase, for the judge's tooltip
+  std::string judge_task;            // Judge's coordinator task and phase, for the judge's tooltip
   Phase phase = Phase::Idle;
   bool repair = false, parts = false; // a bug repair session; the background parts coordinator
   int waiting = 0, making = 0;       // library/work/in and /taken, without whole-title jobs
-  bool tried = false;                // Fable's parts run already looked at the waiting ones and kept them pending
+  bool tried = false;                // Judge's parts run already looked at the waiting ones and kept them pending
   std::vector<JobRow> jobs;          // live and finished jobs; a held job missing from here finished fine
   float cam_x = 0, cam_y = 0;        // the webcam's centre from the strip's top left: where an approved model flies
 };
 
 struct Agent {
-  enum Act { Sleep, Called, Toss, Wake, Out, Work, Back, Queue, Verdict, Home, Carry, Wait } act = Sleep; // Carry: a model to the throne; Wait: for Fable's verdict
+  enum Act { Sleep, Called, Toss, Wake, Out, Work, Back, Queue, Verdict, Home, Carry, Wait } act = Sleep; // Carry: a model to the throne; Wait: for Judge's verdict
   bool codex = false, has_job = false, done = false, ok = true, from_pile = false;
   int slot = 0, order = 0; // sleeping spot; finish order for the queue in front of the throne
   float x = 0, t = 0, face = 1, walk = 0;

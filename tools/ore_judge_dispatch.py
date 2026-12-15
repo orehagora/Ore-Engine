@@ -1,4 +1,4 @@
-"""Run token-funded Fable as a tool-free dispatcher with separate ChatGPT worker processes."""
+"""Run token-funded Judge as a tool-free dispatcher with separate ChatGPT worker processes."""
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
@@ -57,7 +57,7 @@ def coordinate(cli, root, env, prompt, log, journal):
         if (status != "delegate" or not isinstance(items, list) or not 1 <= len(items) <= 3
                 or not all(isinstance(i, dict) and all(isinstance(i.get(k), str) and i[k].strip()
                            for k in ("prompt", "description")) for i in items)):
-            raise ValueError("Fable returned an invalid worker assignment.")
+            raise ValueError("Judge returned an invalid worker assignment.")
         with ThreadPoolExecutor(max_workers=len(items)) as pool:
             results = list(pool.map(work, items))
         history.extend(results)

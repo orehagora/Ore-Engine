@@ -1,5 +1,5 @@
 """Redraws chosen streamer reference cells (library/pregen/refs/cells/<slug>.png) as plainly ORIGINAL designs, in one
-Local FLUX image of up to 8 cells (4 x 2). The old cell is kept as <slug>_old.png. Descriptions come from the current
+Local Picture Maker image of up to 8 cells (4 x 2). The old cell is kept as <slug>_old.png. Descriptions come from the current
 answers (rewrite), like tools/pregen_refs.py, plus an explicit "original, not resembling" rule.
 python tools/_p_hair_refcells.py "prompt 1" "prompt 2" ..."""
 import json, os, shutil, subprocess, sys

@@ -1,6 +1,6 @@
 #pragma once
 // stream/library.gd and stream/mechanics.gd: prompt -> record (exact, the keyword engine, the genre-word rule, closest,
-// queued), the censor, Claude's answers checked as untrusted data, and the library files they read and write. The
+// queued), the censor, the AI's answers checked as untrusted data, and the library files they read and write. The
 // names are the GDScript ones so the two can be read side by side. Paths are Godot's ("res://library/...").
 #include "gd.h"
 #include "ore_api.h"
@@ -42,7 +42,7 @@ void learn(const std::string& area, const Json& items);
 void _queue_gear(const std::string& area, const Json& g, const std::string& word);
 void _queue_words(const std::string& area, const Json& words, const std::string& prompt);
 std::string ask_text(const std::string& area, const std::string& prompt);
-Json from_claude(const std::string& area, std::string prompt, const Json& answer);
+Json from_ai(const std::string& area, std::string prompt, const Json& answer);
 Json& calm(Json& rec);
 Json _game_base(const Json& lib, const std::string& genre, bool now = true);
 Json _room_now();
@@ -66,7 +66,7 @@ std::string saved_game_key(const std::string& prompt); // saved record backing a
 // ---------- stage 5b, new in Ore Engine (core/explain.cpp): the editor's prompt simulator and its edits ----------
 extern ORE_API bool dry;                                                      // while set, write() writes nothing (a simulation)
 std::string status_text(const std::string& area, const Json& res);    // a prompt box's status line for resolve()'s result
-bool would_ask(const std::string& area, const std::string& prompt, const Json& res); // the box would ask Claude
+bool would_ask(const std::string& area, const std::string& prompt, const Json& res); // the box would ask the AI
 Json explain(const std::string& area, const std::string& prompt);     // resolve() run dry, and why: lines, words, rec
 std::string save_record(const std::string& area, const std::string& key, const Json& rec, bool create_only = false); // "" ok, else why not
 std::string save_word(const std::string& area, const std::string& word, const Json& meaning);

@@ -18,8 +18,8 @@ public:
   void volume(float gain);
   void draw_details() const; // the Usage tab in Ore Studio: coins, tokens, cost and time per provider
   void draw_coins(ImFont* font, unsigned texture, float x, float y) const; // coin + "N coins" from (x, y), the spend burst above it
-  bool claude_live() const { return live_[0]; }
-  bool codex_live() const { return live_[1]; }
+  bool ai_live() const { return live_[0]; }
+  bool worker_live() const { return live_[1]; }
   void stop();
   static int selftest();
 

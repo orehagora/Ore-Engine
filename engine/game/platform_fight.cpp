@@ -690,7 +690,7 @@ Profile load_profile(const Json& v, const Json& branch) {
   for (const char* k : {"f09","f12","f13e","f17","f19","f21","f24","f25","f26","f28","f28e","f30","f32","f34","f36","f37","f39","f41","f42","f44","f46","f47","f49"}) p.pulse = p.pulse || p.id==k;
   for (const char* k : {"f03","f79","f80","f81","f82","c_orehagora","c_ctho","c_ladylimee"}) p.rigged = p.rigged || p.id==k;
   if (safe_id(p.id)) {
-    const auto stage="res://work/fighter-sheets/mellum-89/"+p.id+"/";
+    const auto stage="res://work/fighter-sheets/local-modeller-89/"+p.id+"/";
     if (branch.at("data")==stage+"test/runtime.json") p.preview_dir=stage+"game/";
   }
   return p;

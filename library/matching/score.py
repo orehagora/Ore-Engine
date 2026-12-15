@@ -38,7 +38,7 @@ def vec_score(key, got, forbidden, notes, label, slack=0, allowed=()):
             s -= 3 * 100 / total
             notes.append(f"{label}: FORBIDDEN {g}")
         elif str(g).startswith("new:"):
-            notes.append(f"{label}: new id for Fable to judge: {g}")
+            notes.append(f"{label}: new id for Judge to judge: {g}")
         elif g not in key and g not in allowed:
             s -= 0.5 * 100 / total
             notes.append(f"{label}: extra {g}")
@@ -258,7 +258,7 @@ def roster(kk, entries, notes, label, real=frozenset()):
             checks["features"] = isinstance(e.get("features"), list) and all(x in MECH_IDS or str(x).startswith("new:") for x in e["features"])
             fresh = [x for x in e.get("features") or [] if str(x).startswith("new:")]
             if fresh:
-                notes.append(f"{label}: new id for Fable to judge: {e.get('name')} {fresh}")
+                notes.append(f"{label}: new id for Judge to judge: {e.get('name')} {fresh}")
         if "kit" in kk:
             ab = e.get("abilities", [])
             slots = [x.get("slot") for x in ab]
@@ -301,9 +301,9 @@ def score(key, out):
         o = os_.get(name, {})
         s = vec_score(ks[name], {e: None for e in o.get("elements", [])}, set(ks.get(name + "_forbidden", [])), notes, name,
                       allowed=ks.get(name + "_allowed", []))
-        if len(o.get("code_art", "").strip().splitlines()) < 3 or not o.get("codex_prompt", "").strip():
+        if len(o.get("code_art", "").strip().splitlines()) < 3 or not o.get("worker_prompt", "").strip():
             s /= 2
-            notes.append(f"{name}: code_art or codex_prompt missing")
+            notes.append(f"{name}: code_art or worker_prompt missing")
         ca = canvas_aspect(o.get("code_art", ""))
         if not 1.6 <= ca <= 1.95:
             s -= 25
@@ -369,7 +369,7 @@ def score(key, out):
     cues = osd.get("cues", [])
     fresh = [c["id"] for c in cues if str(c["id"]).startswith("new:")]
     if fresh:
-        notes.append(f"sound: new id for Fable to judge: {fresh}")
+        notes.append(f"sound: new id for Judge to judge: {fresh}")
     s = vec_score(ksd["cues"], {c["id"]: c.get("weight") for c in cues}, set(ksd["forbidden"]), notes, "sound", slack=1,
                   allowed=list(ksd.get("allowed", [])) + fresh)
     if osd.get("style") not in alts(ksd["style"]):
@@ -429,7 +429,7 @@ def key_as_output(key):
     out = {
         "mechanics": [{"id": k, "weight": w} for k, w in key["mechanics"].items()],
         "level": {f: alts(v)[0] for f, v in key["level"].items()},
-        "screens": {n: {"elements": list(ks[n]), "code_art": art, "codex_prompt": "p",
+        "screens": {n: {"elements": list(ks[n]), "code_art": art, "worker_prompt": "p",
                         **({"empty_boxes": ks["empty_boxes"]} if n == "hud" else {})} for n in screen_names(ks)},
         "assets": {"models": models, "sheet_rule": words, "texture_sheets": sheets},
         "fun": [{"tag": t, "weight": w} for t, w in key["fun"].items()],

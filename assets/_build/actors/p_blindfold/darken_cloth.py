@@ -1,5 +1,5 @@
 # Judge round 1: the blindfold's default must be dark cloth (#2a2a2e), not light grey. Re-bases the four acc_blindfold*
-# islands of Codex's paint (texture_pre_dark.png) on that colour, keeping and strengthening the folds/hems (x1.6
+# islands of Worker's paint (texture_pre_dark.png) on that colour, keeping and strengthening the folds/hems (x1.6
 # around the mean) so they still read on a dark base. Every other pixel stays.
 import json, os
 import numpy as np

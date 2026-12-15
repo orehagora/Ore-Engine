@@ -1,4 +1,4 @@
-"""Model a standalone reference prop with Mellum and capture it in native Ore."""
+"""Model a standalone reference prop with Local Modeller and capture it in native Ore."""
 import argparse
 import json
 import os
@@ -22,7 +22,7 @@ from prop_sections import FORMAT, GUIDE, convert, arr, pt, entry
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 OUTPUT = ROOT / "work/local-ai/outputs/props"
-MODELS = {"mellum": role("local_modeller")}
+MODELS = {"local_modeller": role("local_modeller")}
 API = role("local_modeller_url") or "http://127.0.0.1:1234"
 FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
@@ -91,7 +91,7 @@ def export(folder, name, task):
     with Image.open(folder / "ore.png") as sheet:
         sheet.verify()
 
-def model_prop(reference, task, brief, worker="mellum", previous="", correction=""):
+def model_prop(reference, task, brief, worker="local_modeller", previous="", correction=""):
     ref = (ROOT / reference).resolve()
     if not ref.is_relative_to(ROOT) or ref.suffix.lower() not in {".png", ".jpg", ".jpeg", ".webp"}:
         raise ValueError("Supply a workspace reference image")
@@ -112,7 +112,7 @@ def model_prop(reference, task, brief, worker="mellum", previous="", correction=
         text = (task + "\nUse +X toward viewer right, +Y up, +Z toward viewer. You are editing an existing asset."
                 "\nExisting part names: " + ", ".join(prior) +
                 "\nThe reference image is the TARGET. The second image is the OLD version. "
-                "Follow Fable's matching-view review below. Use edits for changed dimensions, locations and colors, "
+                "Follow Judge's matching-view review below. Use edits for changed dimensions, locations and colors, "
                 "remove for obsolete parts, and parts for newly constructed details. Parts omitted are retained. "
                 "Use measured target values in the review.\n" + correction)
         views.append(source / "ore.png")
@@ -151,8 +151,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("reference")
     parser.add_argument("task")
-    parser.add_argument("--brief", type=Path, required=True, help="Fable brief JSON returned by prop_review.py")
-    parser.add_argument("--worker", choices=MODELS, default="mellum")
+    parser.add_argument("--brief", type=Path, required=True, help="Judge brief JSON returned by prop_review.py")
+    parser.add_argument("--worker", choices=MODELS, default="local_modeller")
     parser.add_argument("--previous", default="")
     parser.add_argument("--correction", default="")
     args = parser.parse_args()

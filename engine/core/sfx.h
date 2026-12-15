@@ -2,7 +2,7 @@
 // stream/sfx.gd: sounds by id from assets/sounds/sounds.json and the streamer's voice. WAV files read at run time with
 // SDL3 audio; a missing sound is silent, never an error. Same volumes and overlap rules: every play() is a player of
 // its own (they overlap), one loop per channel, one voice (a line cuts in only when urgent).
-// The voice: lines rendered by VelvetVoice (tools/voice_server.py) into assets/voice. The voice switch is off, as in sfx.gd (owner,
+// The voice: lines rendered by Voice Tool (tools/voice_server.py) into assets/voice. The voice switch is off, as in sfx.gd (owner,
 // 25 Nov 2026); switched on, only lines already rendered are said: Ore Engine never starts the voice server nor
 // asks it for a line.
 #include "gd.h"
@@ -29,7 +29,7 @@ struct Sfx {
 
   virtual ~Sfx();
   void setup(); // _ready
-  void set_voice(const std::string& persona_id, const Json& voice_name); // a VelvetVoice voice name; "" = the owner's own
+  void set_voice(const std::string& persona_id, const Json& voice_name); // a Voice Tool voice name; "" = the owner's own
   void warm(const std::string& event, const Json& fill);
   void process(float delta);
   std::string _file(const std::string& text);

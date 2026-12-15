@@ -4,11 +4,11 @@ Author and review every new game at 640 × 480 (4:3). Check fixed-camera framing
 
 **Ore research pack first.** `python tools/ore_rag.py "<prompt>"` retrieves what we already know: the 446 game breakdowns, the per-title mechanic lists, rosters, areas, play times, achievement plans, answer keys, passed matches, built Ore games and every researched mechanic (about 21,600: the catalogue, library/mechanic_needs games, new ids and as-built atoms) with its status, code location and the games that use it. `tools/ore_judge.py` puts the pack in front of every game prompt and the `UserPromptSubmit` hook adds it to chat `game_prompt:` messages. Read it before Ore Matcher's output, reuse the mechanics it lists, and pass it to the blind matcher (`--blind` drops the title's own key and passed match). The index rebuilds itself when a source file changes.
 
-Every new game starts with the [matching workflow](../../../docs/PLAN_FAST_GAMES.md#the-matching-workflow-comes-first-owner-14-dec-2026): Ore Matcher (tools/ore_matcher/) routes the prompt as known or unseen, then answer key, blind match, score 100 (fun 80); only the passed output is built and retrained into Ore Matcher. Score a match with `python library/matching/score.py <title>`.
+Every new game starts with the [matching workflow](../../docs/PLAN_FAST_GAMES.md#the-matching-workflow-comes-first-owner-14-dec-2026): Ore Matcher (tools/ore_matcher/) routes the prompt as known or unseen, then answer key, blind match, score 100 (fun 80); only the passed output is built and retrained into Ore Matcher. Score a match with `python library/matching/score.py <title>`.
 
-Then follow [game prompt intake](../../../docs/PLAN_FAST_GAMES.md#game-prompt-intake) and [the five phases](../../../docs/PLAN_FAST_GAMES.md#the-five-phases), in order: Pre plan -> Planning -> Modelling, HUD, Coding, Animation -> Stitching -> Fun and clean up. The game is playable only after Stitching and Fun and clean up; there is no early playable build.
+Then follow [game prompt intake](../../docs/PLAN_FAST_GAMES.md#game-prompt-intake) and [the five phases](../../docs/PLAN_FAST_GAMES.md#the-five-phases), in order: Pre plan -> Planning -> Modelling, HUD, Coding, Animation -> Stitching -> Fun and clean up. The game is playable only after Stitching and Fun and clean up; there is no early playable build.
 
-- **Pre plan:** the [run length](../../../docs/PLAN_FAST_GAMES.md#pre-plan-run-length) of the main mode only. The prompt
+- **Pre plan:** the [run length](../../docs/PLAN_FAST_GAMES.md#pre-plan-run-length) of the main mode only. The prompt
   is the title; one game; one mode unless the prompt asks for more. `python tools/game_plan.py resolve-title "<prompt>"`
   gives the catalogue slug; `steam-details "<title>"` gives store facts.
 - **Planning:** choose the world structure first and write its rules, the achievement route, the asset plan, the
@@ -21,7 +21,7 @@ Then follow [game prompt intake](../../../docs/PLAN_FAST_GAMES.md#game-prompt-in
   <layout.json>` for the record keys.
 - **Modelling, HUD, Coding, Animation:** build exactly what the plan gives. Code the missing mechanics, model from the
   plan's reference sheets, make HUD art with Picture Maker (the ore-picture agent,
-  [AGENTS.md](../../../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art)), and generate animation rigs in parallel
+  [AGENTS.md](../../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art)), and generate animation rigs in parallel
   with the models. Before coding, read `engine/judging/API_SHEET.md` (`python tools/api_sheet.py` rewrites it).
 - **Stitching:** link animations to models, HUD buttons to actions, mechanics and AI to characters, levels and the
   player, physics and collisions to items.
@@ -37,7 +37,7 @@ and the build against its checklists (pass: 80%, no unfixed **no** in chapter B)
 
 1. **Map the prompt** with `library/genres.json` (genre words and aliases -> mechanics) and `library/mechanics.json`. A named game maps to its genre and the values that give its feel; the content is original (SKILL.md rule 6). A niche game not in the list: look it up on the web, add one alias to `library/genres.json`, then map it.
 2. **Every game is 3D.** A 2D game is the same world with the mover locked to a plane (`"lock": "z"` or `"x"`) and the camera to the side or above (`cam.offset`). Never write a separate 2D controller.
-3. **Reuse first.** Read `engine/game/game.cpp`, `engine/judging/API_SHEET.md` and the records in `library/prompts.json`. Every mechanic exists once and is a per-game toggle ([AGENTS.md](../../../AGENTS.md#mechanic-toggles-and-the-mechanic-tree); `python tools/mechanic_tree.py --check`). In order of preference:
+3. **Reuse first.** Read `engine/game/game.cpp`, `engine/judging/API_SHEET.md` and the records in `library/prompts.json`. Every mechanic exists once and is a per-game toggle ([AGENTS.md](../../AGENTS.md#mechanic-toggles-and-the-mechanic-tree); `python tools/mechanic_tree.py --check`). In order of preference:
    - only values change -> a new record, no code;
    - a mechanic is missing (`library/titles/MECHANICS_LEFT.md`, rewritten by `python tools/mechanics_left.py`) -> add that one module, as few lines as possible, driven by record values so the next game gets it free; log it in fixes.md with the genres it unlocks;
    - never fork `game.cpp` per game.
@@ -54,7 +54,7 @@ What exists: `library/mechanics.json` has 711 mechanics (702 done, 8 partial, 1 
 
 ## World structures and existing world records
 
-Choose from [fixed levels, procedural levels, finite open worlds, infinite procedural worlds, and single playfields](../../../docs/PLAN_FAST_GAMES.md#choose-the-world-and-write-its-rules).
+Choose from [fixed levels, procedural levels, finite open worlds, infinite procedural worlds, and single playfields](../../docs/PLAN_FAST_GAMES.md#choose-the-world-and-write-its-rules).
 
 - **Existing endless world records** have a `"world"` spec. The generator (`engine/game/worldgen.cpp`) makes square chunks around the player and drops them behind. The same seed gives the same world. The spec can describe new biomes by ground colour, density, and weighted model lists.
   ```json
@@ -70,7 +70,7 @@ Choose from [fixed levels, procedural levels, finite open worlds, infinite proce
   (low ground). Each has its own trees, props and notables.
 - **The walking sim is calm: no enemies, chill relaxing vibes** (owner, 25 Nov 2026). One rule, `engine/core/library.cpp`
   `calm`: a `"genre": "Walking sim"` record never holds an `enemy`-kind model. It runs on the AI's adds and borrowed
-  biomes (`from_claude`) and on every loaded record; the template tool refuses enemies, and `tools/ai_ask.py`
+  biomes (`from_ai`) and on every loaded record; the template tool refuses enemies, and `tools/ai_ask.py`
   offers CRITTERS instead of ENEMIES and tells the AI a scary theme keeps its places and mood, not its creatures.
   Harmless wildlife is kind `critter` (bird, fish, snow_slider; the files stay in `assets/enemies`); it is allowed and
   wanders gently, never towards the player (motion-sound-voice.md "Creature animation categories"). Mood: `intensity`
@@ -96,7 +96,7 @@ Choose from [fixed levels, procedural levels, finite open worlds, infinite proce
   (99% under 12), so the player never needs to jump. The path-finder treats boxes relative to the ground under them
   (anything over 8 cm is an obstacle).
 - **Old saved records** naming meadow, forest, ruins, village carry their own biomes. An AI answer naming a biome
-  the current game lacks takes that biome from any saved game that has it (`Lib::from_claude`).
+  the current game lacks takes that biome from any saved game that has it (`Lib::from_ai`).
 - **A walking sim has no goal.** No gates, no portals, no level clear (`"gate_every": 0`): walking around IS the game.
 - **The auto-player explores, it does not potter.** It keeps a heading, picks something worth a look that lies ahead (10 to 70 m off, never back the way it came), walks there without stopping at everything on the way, then turns a little and picks the next; with nothing ahead it walks on. It only pauses (under a second) while something opens.
 - **Things worth a look** are biome props with `"notable": "<what the streamer calls it>"`. Coming within a few metres emits `happened("see", name)`; passing close counts as a discovery, without stopping. The streamer may mention it and chat reacts.

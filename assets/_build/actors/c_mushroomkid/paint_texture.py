@@ -21,7 +21,7 @@ CAP, CAP_TOP, CAP_LOW, FLECK = '#8c4e2b', '#7c432a', '#a05c2c', '#d9c39a'
 KCAP = .6  # measured in the first Ore shot: cap rendered #b3683a against the picture's #844929
 GILL, GILL_D = '#ccb28a', '#8a6f4c'
 SKIN, HAIR, EYE = '#d6a47c', '#7a5a32', '#3a261a'
-LEAF, LEAF_D, LEAF_L = '#86a238', '#4e5c22', '#a8b848'  # Fable: middle shade #7f9a35 as seen (try 3 leaves rendered ~.9x paint)
+LEAF, LEAF_D, LEAF_L = '#86a238', '#4e5c22', '#a8b848'  # Judge: middle shade #7f9a35 as seen (try 3 leaves rendered ~.9x paint)
 LEG, SHOE = '#ccb892', '#6e4424'
 PALE = {FLECK, GILL, GILL_D, SKIN, LEG}
 

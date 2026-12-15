@@ -1,4 +1,4 @@
-"""Execute the reference, author, Ore capture and Fable correction loop for one local prop."""
+"""Execute the reference, author, Ore capture and Judge correction loop for one local prop."""
 import argparse
 import json
 import os
@@ -11,9 +11,9 @@ from model_prop import HERE, ROOT, OUTPUT, MODELS, model_prop, export
 from prop_paint import bake
 from paint_feedback import calibrate
 
-def ask_fable(reference, task, destination, render=None, map_paint=False, texture_only=False, previous_paint=None):
-    # Project Python supplies Fable's normal launcher dependencies.
-    command = [os.getenv("ORE_FABLE_PYTHON", "py"), "-3"] if not os.getenv("ORE_FABLE_PYTHON") else [os.environ["ORE_FABLE_PYTHON"]]
+def ask_judge(reference, task, destination, render=None, map_paint=False, texture_only=False, previous_paint=None):
+    # Project Python supplies Judge's normal launcher dependencies.
+    command = [os.getenv("ORE_JUDGE_PYTHON", "py"), "-3"] if not os.getenv("ORE_JUDGE_PYTHON") else [os.environ["ORE_JUDGE_PYTHON"]]
     command += [str(HERE / "prop_review.py"), str(reference), str(destination), "--task", task]
     if render:
         command += ["--render", str(render)]
@@ -26,13 +26,13 @@ def ask_fable(reference, task, destination, render=None, map_paint=False, textur
     subprocess.run(command, check=True, cwd=ROOT)
     return json.loads(destination.read_text("utf-8"))
 
-def reviewed_prop(reference, task, worker="mellum", brief_file=None, first_job=None, resume=None):
+def reviewed_prop(reference, task, worker="local_modeller", brief_file=None, first_job=None, resume=None):
     ref = (ROOT / reference).resolve()
     if not ref.is_relative_to(ROOT) or not ref.is_file():
         raise ValueError("Choose a reference image inside the Ore workspace")
     book = OUTPUT / ("review-" + uuid.uuid4().hex[:12])
     book.mkdir(parents=True)
-    brief = json.loads(Path(brief_file).read_text("utf-8")) if brief_file else ask_fable(ref, task, book / "brief.json")
+    brief = json.loads(Path(brief_file).read_text("utf-8")) if brief_file else ask_judge(ref, task, book / "brief.json")
     (book / "brief.json").write_text(json.dumps(brief, indent=2), encoding="utf-8")
     history = []
     best = None
@@ -58,7 +58,7 @@ def reviewed_prop(reference, task, worker="mellum", brief_file=None, first_job=N
                 correction += "\nAlso address unresolved issues from the last attempt; preserve the retained geometry where already correct: " + history[-1]["feedback"]
             folder = Path(model_prop(str(ref), task, brief["result"], worker,
                                      best["job"] if best else "", correction))
-        verdict = ask_fable(ref, task, folder / "judge.json", folder / "ore.png")
+        verdict = ask_judge(ref, task, folder / "judge.json", folder / "ore.png")
         candidate = dict(job=folder.name, **verdict)
         history.append(candidate)
         if not best or candidate["score"] > best["score"]:
@@ -90,7 +90,7 @@ def paint_retained_prop(ref, task, book, best, summary):
     stale = 0
     names = {part["name"] for part in json.loads((solid / "parts.json").read_text())["parts"]}
     while True:
-        job = summary.get("pending_paint") or ("mellum-paint-" + uuid.uuid4().hex[:12])
+        job = summary.get("pending_paint") or ("local-modeller-paint-" + uuid.uuid4().hex[:12])
         painted = OUTPUT / job
         painted.mkdir(exist_ok=True)
         summary["pending_paint"] = job
@@ -100,7 +100,7 @@ def paint_retained_prop(ref, task, book, best, summary):
         if not (painted / "ore.png").exists():
             brief_file = painted / "paint-brief.json"
             plan = (json.loads(brief_file.read_text("utf-8")) if brief_file.exists() else
-                    ask_fable(ref, task, brief_file, solid / "ore.png", map_paint=True,
+                    ask_judge(ref, task, brief_file, solid / "ore.png", map_paint=True,
                               previous_paint=OUTPUT / best_paint["job"] if best_paint else None))
             if set(plan["patches"]) != names:
                 raise ValueError(f"Paint plan must cover the retained mesh parts. Saved solid model in {solid}")
@@ -118,7 +118,7 @@ def paint_retained_prop(ref, task, book, best, summary):
             if adjusted:
                 export(painted, painted.name, task)
             (painted / "calibration-complete.json").write_text(json.dumps({"measured_regions":len(adjusted)}))
-        verdict = ask_fable(ref, task, painted / "judge.json", painted / "ore.png", texture_only=True)
+        verdict = ask_judge(ref, task, painted / "judge.json", painted / "ore.png", texture_only=True)
         candidate = dict(job=painted.name, **verdict)
         summary.pop("pending_paint", None)
         summary["paint_history"].append(candidate)
@@ -140,7 +140,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("reference")
     p.add_argument("task")
-    p.add_argument("--worker", choices=MODELS, default="mellum")
+    p.add_argument("--worker", choices=MODELS, default="local_modeller")
     p.add_argument("--brief", type=Path)
     p.add_argument("--first-job")
     p.add_argument("--resume", type=Path, help="Resume the best candidate after a worker improvement")

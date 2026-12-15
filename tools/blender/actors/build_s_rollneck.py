@@ -24,7 +24,7 @@ neck.tube([((0, .01, 1.42), .042, .044), ((0, .004, 1.5), .038, .042), ((0, .006
 # the tall roll neck: a thick ribbed tube up the neck to just under the jaw, folded over at the top
 col = K.part('collar', 'torso', (0, .008, 1.42), uv='tube', color=KNIT)
 # 5 Dec 2026 (owner's picture): a TALL CLOSE-FITTING ribbed roll neck, a little wider than the neck, flaring only where
-# it meets the shoulders, its top just under the chin (the chunky drum was for the retired Codex picture).
+# it meets the shoulders, its top just under the chin (the chunky drum was for the retired Worker picture).
 col.tube([((0, .012, 1.41), .1, .088), ((0, .01, 1.428), .082, .074), ((0, .008, 1.45), .074, .068), ((0, .008, 1.468), .072, .066),
           ((0, .01, 1.476), .066, .06)], n=8, caps=(False, False))
 

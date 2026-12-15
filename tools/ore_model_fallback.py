@@ -1,4 +1,4 @@
-"""Hand a reference-based 3D assignment to Mellum after a primary worker blocker."""
+"""Hand a reference-based 3D assignment to Local Modeller after a primary worker blocker."""
 import argparse
 import json
 import os
@@ -26,13 +26,13 @@ def handoff(worker, reason, reference, task, log=None, output=None):
     ref = Path(reference).resolve(strict=True)
     if not ref.is_relative_to(ROOT) or not task.strip():
         raise ValueError("A workspace reference and the original modeling task are required")
-    print(f"Ore modelling handoff: {worker} -> Mellum ({reason})", file=log, flush=True)
+    print(f"Ore modelling handoff: {worker} -> Local Modeller ({reason})", file=log, flush=True)
     venv = ROOT / "work/local-ai/venv/Scripts/python.exe"
     env = {k:v for k,v in os.environ.items() if k not in {"OPENAI_API_KEY","CODEX_API_KEY","CLAUDE_CODE_OAUTH_TOKEN"} and not k.startswith("ANTHROPIC_")}
     with tempfile.TemporaryDirectory() as tmp:
         result_file = Path(tmp) / "result.json"
         rc = subprocess.run([str(venv), str(ROOT / "tools/local_ai/reviewed_prop.py"), str(ref), task,
-                             "--worker", "mellum", "--result-file", str(result_file)], cwd=ROOT, env=env,
+                             "--worker", "local_modeller", "--result-file", str(result_file)], cwd=ROOT, env=env,
                             stdout=log, stderr=log, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).returncode
         if rc:
             return rc

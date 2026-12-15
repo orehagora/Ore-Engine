@@ -1,5 +1,5 @@
 # p_bigspiky: hair donor (body and bare head from _p_hair_donor.py; only the hair is modelled), 26 Nov 2026.
-# BIG SPIKY HAIR (reference library/refs/owner_pvstelblu_codex.png): a full shell and a big starburst of LONG FLAT
+# BIG SPIKY HAIR (reference library/refs/owner_pvstelblu_worker.png): a full shell and a big starburst of LONG FLAT
 # four-sided spikes (15-20 cm) fanning up and out in every direction, about three faces wide: a front layer and a back
 # layer, each fanned from straight up round to below the ears; two spikes at the cheeks pointing down and out; and four
 # long fringe spikes falling from the hairline between and over the eyes to the nose.

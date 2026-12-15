@@ -436,7 +436,7 @@ static json save() {
 }
 
 static void load(const json& j) { // the motion carries on where the old build left it, with no cross-fade
-  for (const char* area : {"room", "streamer"}) // what was on screen (also a closest match or a Claude answer, not only `current`)
+  for (const char* area : {"room", "streamer"}) // what was on screen (also a closest match or an AI answer, not only `current`)
     if (j.contains(area) && j[area].is_object() && j[area] != (area == std::string("room") ? g_rec : g_streamer)) show(area, Json::parse(j[area].dump()));
   commit();
   if (j.contains("stream")) g_stream.load(Json::parse(j["stream"].dump()));

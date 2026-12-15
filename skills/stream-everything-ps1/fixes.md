@@ -327,8 +327,8 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
   frame of the key press.
 - **Ask AI switch (owner: "a toggle whether or not its on ... never use the api key when you test").** A switch
   above the streamer prompt ("Ask AI: OFF / ON / ON, but no API key is set"), default OFF, remembered in
-  `library/tune.json` `"ask_claude"` (engine/core/boxes.cpp `Boxes::ask_switch`). A real call (API or desk) needs the
-  switch ON and a real play; `CLAUDE_ASK_FAKE` works as before. Only then does the engine set `STREAM_ASK_LIVE=1`, and
+  `library/tune.json` `"ask_ai"` (engine/core/boxes.cpp `Boxes::ask_switch`). A real call (API or desk) needs the
+  switch ON and a real play; `AI_ASK_FAKE` works as before. Only then does the engine set `STREAM_ASK_LIVE=1`, and
   `tools/ai_ask.py` `_create` (also used by `ai_talk.py`) refuses the API without it (exit 1, reason on
   stderr), except for a localhost `ANTHROPIC_BASE_URL` (the `tests/ai_mock.py` mock).
   Rule: anything that can spend money needs an explicit owner switch and a marker the paid path checks itself.
@@ -494,7 +494,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
 - Rule: a mechanic goes into a base's `has` only after the auto-player plays it in that base.
 - Rule: a keyword build never uses the current game as its base, so the same words always give the same game.
 - Bug found on the way: with a word-built game current (current points at a key that is not saved), `_game_base`
-  read the missing record as a walking sim and returned `{}`, so a later Claude/desk answer crashed in `from_claude`
+  read the missing record as a walking sim and returned `{}`, so a later Claude/desk answer crashed in `from_ai`
   (`rec.world`). Fix: an empty current record is skipped. Rule: `current` may name an unsaved prompt (streamer and
   now game); never assume `lib[area][current]` exists.
 
@@ -711,7 +711,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
 - **Change:** genre "Block sandbox" (game.md "Block sandbox"): engine/game/voxel.cpp, engine/game/sandbox.cpp,
   engine/game/sandbox_bot.cpp, data in `game/sandbox/*.json`; the game switches on the genre (`box`); the human's keys
   and buttons go to the block world (engine/game/main.cpp), with `made` / `night` chat reactions (personas.json lines
-  too). `Lib::clean` / `from_claude` take `genre` and `blocks` (unknown block names dropped; `_game_base` builds a
+  too). `Lib::clean` / `from_ai` take `genre` and `blocks` (unknown block names dropped; `_game_base` builds a
   sandbox on a sandbox record, a walking sim on a walking sim, which also fixes an AI walking-sim answer arriving
   while a sandbox is current). `ai_ask.py` offers the genre choice, SANDBOX BIOMES and BLOCKS. Template record
   BLOCKWORKS; the desk's "minecraft" record is a block sandbox. Loading screen and game-only mode: game.md sections.
@@ -876,7 +876,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
   clips. Contact sheet: `library/pregen/sheets/creatures_anim.png`. bird, fish and snow_slider re-filed as kind
   `critter` (harmless; folder unchanged); a non-static critter wanders a slow 1.5 m round and stops while the camera
   is within 4 m.
-  Calm: `Lib::calm` (engine/core/library.cpp) strips enemy-kind models from any walking-sim record in `from_claude`
+  Calm: `Lib::calm` (engine/core/library.cpp) strips enemy-kind models from any walking-sim record in `from_ai`
   and on load; the template tool refuses them and updates its three records in prompts.json instead of overwriting
   the whole file (it used to wipe the 250+ saved games); `ai_ask.py` offers CRITTERS, not ENEMIES. Template
   creatures replaced by beehive, old signpost, hay bale, snow bird (critter), old statue, mossy bench, wildflowers.
@@ -921,7 +921,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
 - **Change:** the library has one root for saved data; `Lib::set_root(dir)` (engine/core/library.cpp) moves every
   library read and write there (read-only data such as censor.json, personas.json, stories.json and tune.json stays
   shared) and sets `STREAM_LIBRARY` for the Python tools (`tools/ai_ask.py` reads prompts.json and writes
-  claude_usage.json there); a worker started with `STREAM_LIBRARY` uses that root (engine/core/worker.cpp). No
+  ai_usage.json there); a worker started with `STREAM_LIBRARY` uses that root (engine/core/worker.cpp). No
   backup-and-restore any more.
 - **Rule:** tests never write real library data. A test sets a scratch root before anything loads and writes only
   through the library's own write path, never a literal `library/` path. Tools meant to write real data leave the
@@ -968,7 +968,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
   first with a 1 m yard, solid things 1.2 m apart and half that inside their own chunk. Height = hills 2 m/110 m +
   bumps 15 cm/10 m + biome `"lift"`; ponds flat under -1.7 m; ground corners, normals and collision come from the same
   function. Things sit at the lowest ground under their footprint - 4 cm. Template record: 7 forest types (game.md
-  "Worlds"). `from_claude` takes a biome the current game lacks from any saved game.
+  "Worlds"). `from_ai` takes a biome the current game lacks from any saved game.
 - **Found on the way:** (1) small rocks sunk into the ground fell under the path-finder's 25 cm "floor" cut but the
   capsule cannot climb 25 cm: the cut is now 8 cm above the ground under the box. (2) In a denser forest the auto-player
   got shut in pockets where trunks stood closer than the body: solid things now keep a 1.2 m gap. (3) The follow
@@ -1034,7 +1034,7 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
 
 ## 25 Nov 2026: pre-generated prompts (no API) and three compose matching bugs
 
-- **What:** ~880 records written as hand-made the AI-shaped answers and run through the real `from_claude` (no key,
+- **What:** ~880 records written as hand-made the AI-shaped answers and run through the real `from_ai` (no key,
   no network): descriptive streamers, original game archetypes, pop-culture lookalikes, rooms and games. Files in
   `library/pregen/` (SKILL.md "Pre-generated prompts"). Each judged out of 10 from the built record and a picture;
   only 7+ saved; the rest is the shopping list in `library/pregen/NOT_MADE.md`.
@@ -1069,9 +1069,9 @@ Add an entry in the same turn as the fix: what went wrong, the cause, the change
   donor's main name; a borrowed face keeps the body's own hair and headwear; a colour word is never a hair shape;
   colours reach swapped-in parts; "robe", "dress" and "beard" take colours; compose reports the words it did not use
   (`missed`).
-- **Spending guard:** `library/claude_usage.json`, 300 calls or $5.00 a day.
+- **Spending guard:** `library/ai_usage.json`, 300 calls or $5.00 a day.
 - **Rule:** never spend a call to check a fix: `tests/ai_mock.py` proves the request path against a local mock,
-  and canned answers (`CLAUDE_ASK_FAKE`) prove what the game builds.
+  and canned answers (`AI_ASK_FAKE`) prove what the game builds.
 
 ## 24 Nov 2026: "bob ross" gave a streamer that looked nothing like him
 

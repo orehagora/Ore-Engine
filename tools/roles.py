@@ -2,9 +2,11 @@
 
     python tools/roles.py             show the roles and write them into the agent files
     python tools/roles.py --detect    look again at what is installed and running here
+    python tools/roles.py --ask       choose each role again
 
 Roles live in roles.json in the repository root (git-ignored; roles.example.json lists the names). A blank role
-means "whatever the program uses by default". The file is made on first use from what is found on this machine.
+means "whatever the program uses by default". The file is made on first use: in a terminal each role is asked for,
+with what was found on this machine as the answer Enter keeps ("-" blanks it); elsewhere what was found is used.
 """
 import json
 import os
@@ -69,18 +71,33 @@ def detect():
     return found
 
 
-def roles(again=False):
+def ask(found):
+    print("Choose who does each job on this machine. Enter keeps the value shown, - leaves it blank.", file=sys.stderr)
+    for name in NAMES:
+        print("  %s [%s]: " % (name, found[name] or "blank"), end="", file=sys.stderr, flush=True)
+        answer = sys.stdin.readline().strip()
+        found[name] = "" if answer == "-" else answer or found[name]
+    return found
+
+
+def roles(again=False, asking=False):
     global _roles
-    if _roles is None or again:
+    if _roles is None or again or asking:
         main = local_path("ORE_MAIN_CHECKOUT")
+        saved = None
         for path in [] if again else [_file()] + ([os.path.join(main, "roles.json")] if main else []):
             try:
                 with open(path, encoding="utf-8") as f:
-                    _roles = {**dict.fromkeys(NAMES, ""), **json.load(f)}
-                return _roles
+                    saved = {**dict.fromkeys(NAMES, ""), **json.load(f)}
+                break
             except (OSError, ValueError):
                 pass
-        _roles = detect()
+        if saved is not None and not asking:
+            _roles = saved
+            return _roles
+        _roles = saved or detect()
+        if asking or sys.stdin and sys.stdin.isatty() and sys.stderr.isatty():
+            _roles = ask(_roles)
         with open(_file(), "w", encoding="utf-8") as f:
             json.dump(_roles, f, indent=2)
         print("Roles for this machine written to roles.json (blank = the program's own default):", file=sys.stderr)
@@ -110,7 +127,7 @@ def apply():
 
 
 if __name__ == "__main__":
-    roles("--detect" in sys.argv)
+    roles("--detect" in sys.argv, "--ask" in sys.argv)
     apply()
     for name in NAMES:
         print("%-20s %s" % (name, role(name) or "-"))

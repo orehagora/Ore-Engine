@@ -74,7 +74,7 @@ const Json SYNONYMS = {{"specs", "glasses"}, {"spectacles", "glasses"}, {"shades
 const Json FACE_WORDS = {"beard", "bearded", "grey beard", "big beard", "old", "old woman", "stubble", "dark stubble"};
 const Json ROOM_KEEP = {"desk", "gaming_chair", "office_chair", "keyboard", "mouse_and_pad", "webcam", "flat_monitor", "crt_monitor"};
 const Json SLOTS = {"hat", "hair", "head", "glasses", "accessory", "prop", "clothing"};
-// A character's voice: the first row whose tags it all has names a VelvetVoice voice ($VOICE_TOOL_DIR/voices/voices.json).
+// A character's voice: the first row whose tags it all has names a Voice Tool voice ($VOICE_TOOL_DIR/voices/voices.json).
 // No row = the owner's own voice.
 static const Json VOICES = Json::parse(R"([
   [["robot"], "cheerful robot"], [["ghost"], "ghost"], [["goblin"], "goblin"], [["monster"], "monster"], [["creature"], "monster"],
@@ -966,7 +966,7 @@ bool understood(const std::string& area, const std::string& key) {
   return true;
 }
 
-// ---------- Claude's answers: untrusted data ----------
+// ---------- the AI's answers: untrusted data ----------
 static Json _part_tints(const Json& entry, const std::string& colour) {
   Json tints = Json::object();
   if (colour != "")
@@ -1150,7 +1150,7 @@ std::string ask_text(const std::string& area, const std::string& prompt) {
   return "base: " + (str(b["base"]) != "" ? str(b["base"]) : "none") + "; unknown words: " + join(strs(b["ask"]), ", ");
 }
 
-Json from_claude(const std::string& area, std::string prompt, const Json& answer) {
+Json from_ai(const std::string& area, std::string prompt, const Json& answer) {
   prompt = censor(prompt);
   Json a = clean(area, answer);
   Json lib = read(PROMPTS, Json::object());
@@ -1226,7 +1226,7 @@ Json from_claude(const std::string& area, std::string prompt, const Json& answer
   calm(rec);
   rec["prompt"] = left(prompt, 150);
   if (area == "streamer") rec["rewrite"] = a["rewrite"];
-  rec["by"] = by; // desk: answered by a Claude Code session (tools/desk.py), kept for review
+  rec["by"] = by; // desk: answered by a coding agent session (tools/desk.py), kept for review
   if (std::string error = save_record(area, norm(prompt), rec); !error.empty()) {
     log_line("cannot save answer: %s", error.c_str());
     return Json::object();
@@ -1324,7 +1324,7 @@ void mark_no_answer(const std::string& area, const std::string& prompt) {
 std::string _text(const Json& v, size_t most) {
   std::u32string out = u32(left(str(v), most));
   for (auto& c : out) c = c >= 32 && c != 127 ? c : U' ';
-  return censor(join(split(u8(out), " "), " ")); // every string of Claude's answer (titles, rewrite, missing...)
+  return censor(join(split(u8(out), " "), " ")); // every string of the AI's answer (titles, rewrite, missing...)
 }
 
 double _num(const Json& v, double lo, double hi) { return v.is_number() ? std::clamp(v.get<double>(), lo, hi) : (lo + hi) * 0.5; }
@@ -1481,7 +1481,7 @@ bool wants_game_draft(const std::string& prompt) {
   if (dry || !saved_game_key(prompt).empty()) return false;
   Json p = read(Mech::plan_path(prompt), Json::object());
   return get(p, "key") == norm(prompt) && get(p, "stage") == 1 &&
-         get(p, "passed") == false && !p.contains("claude_draft");
+         get(p, "passed") == false && !p.contains("ai_draft");
 }
 
 bool save_game_draft(const std::string& prompt, const Json& answer) {
@@ -1513,7 +1513,7 @@ bool save_game_draft(const std::string& prompt, const Json& answer) {
     const char* area = p["base_genre"] == "Block sandbox" ? "world: starting area" : "level: area 1, hand-built (no converted level)";
     if (!json_in(area, p["missing"])) p["missing"].push_back(area);
   }
-  p["claude_draft"] = draft;
+  p["ai_draft"] = draft;
   if (!write_atomic(path_of(_at(path, true)), json_text(p, "\t"))) return false;
   queue_game_parts(prompt);
   return true;
@@ -1532,7 +1532,7 @@ static Json game_answer(const Json& a, const std::string& key, const std::string
     if (rec.empty() && score >= 0 && !part.empty()) {
       Json p = read(Mech::plan_path(key), Json::object());
       std::string genre = str(get(p, "base_genre"));
-      if (get(p, "claude_draft").is_object() && json_in(part, get(p, "missing", Json::array())) &&
+      if (get(p, "ai_draft").is_object() && json_in(part, get(p, "missing", Json::array())) &&
           (genre == "Walking sim" || genre == "Block sandbox"))
         rec = _game_base(read(PROMPTS, Json::object()), genre, false);
     }
