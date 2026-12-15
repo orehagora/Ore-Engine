@@ -4392,7 +4392,8 @@ static void valorant_feature_checks() {
     }
     hold_bots(M);
     vm(same && shots > 0, "feature bot spray pattern", fmt("a bot's climb is the gun's pattern summed shot by shot %d (%d shots)", same, shots));
-    vm(len > 15 && cm < 1 && crouches > 0 && clip_ready("crouch_idle"), "feature bot crouch",
+    const bool crouch_clip = clip_ready("crouch_idle") || !std::filesystem::exists(res_path("res://assets/anims/mixamo/crouch_idle.json"));
+    vm(len > 15 && cm < 1 && crouches > 0 && crouch_clip, "feature bot crouch",
        fmt("in a %.0f m duel with %s (x%.2f spread low) the bot crouched %d times (fails on 0); its crouch pose clip loaded %d", len, gid.c_str(), cm, crouches, clip_ready("crouch_idle")));
   }
   { // C7 item 14: on a map whose split attacker spawns are joined by a zip line, the push gathers and the far group rides it

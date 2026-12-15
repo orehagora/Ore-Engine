@@ -1,0 +1,486 @@
+# Not made (scored under 8)
+
+Each was written as an answer, built and judged; the parts named are what is
+missing from the library (the shopping list for new meshes). Rerun the build after new meshes arrive.
+
+
+## Streamers (144)
+
+- **police officer** (7/10): missing a closer body or part
+- **firefighter** (7/10): missing firefighter helmet, reflective stripes
+- **foreman** (6/10): missing a closer body or part
+- **mechanic** (6/10): missing a closer body or part
+- **female mechanic** (6/10): missing a closer body or part
+- **fisherman** (7/10): missing a closer body or part
+- **sailor** (7/10): missing sailor collar
+- **teacher** (7/10): missing a closer body or part
+- **librarian** (7/10): missing a closer body or part
+- **florist** (5/10): missing a closer body or part
+- **delivery driver** (7/10): missing parcel
+- **army general** (7/10): missing medals
+- **beekeeper** (6/10): missing beekeeper veil, hive tool
+- **dj** (6/10): missing dj turntables
+- **musician** (7/10): missing a closer body or part
+- **rock star** (7/10): missing electric guitar
+- **guitarist** (7/10): missing electric guitar held
+- **office lady** (7/10): missing a closer body or part
+- **paramedic** (7/10): missing paramedic jacket
+- **surgeon** (5/10): missing surgical mask and cap
+- **park ranger** (7/10): missing ranger hat
+- **railway signalman** (7/10): missing a closer body or part
+- **old witch** (7/10): missing crooked nose
+- **king** (7/10): missing king's ermine cape
+- **elf** (5/10): missing pointed elf ears
+- **dwarf** (6/10): missing short stocky dwarf body, braided beard
+- **bard** (7/10): missing a closer body or part
+- **monk** (7/10): missing a closer body or part
+- **barbarian** (7/10): missing fur loincloth, big axe
+- **castle guard** (6/10): missing a closer body or part
+- **pirate with a red beard** (6/10): missing coloured beard on the pirate face
+- **pirate girl** (6/10): missing long hair that fits under a tricorn
+- **assassin** (7/10): missing hood
+- **samurai** (6/10): missing samurai armour, katana
+- **geisha** (6/10): missing a closer body or part
+- **viking** (6/10): missing horned helmet, fur cloak
+- **hooded rogue** (6/10): missing a closer body or part
+- **fairy** (5/10): missing fairy wings
+- **supervillain** (5/10): missing villain mask
+- **cyborg** (5/10): missing half-human face
+- **space marine** (6/10): missing a closer body or part
+- **bounty hunter** (5/10): missing a closer body or part
+- **space pilot** (7/10): missing a closer body or part
+- **alien** (5/10): missing alien head with big black eyes
+- **cyberpunk hacker** (6/10): missing neon visor, mohawk spikes that take the hair colour
+- **space captain** (6/10): missing sci-fi uniform
+- **vampire** (5/10): missing fangs, high-collared cape
+- **zombie** (6/10): missing torn clothes, zombie face
+- **horror survivor** (6/10): missing a closer body or part
+- **ghost hunter** (6/10): missing ghost detector gadget
+- **witch doctor** (5/10): missing mask, bone necklace
+- **grim reaper** (4/10): missing black robe, scythe
+- **pumpkin head** (2/10): missing pumpkin head
+- **imp** (7/10): missing horns
+- **lizard person** (6/10): missing reptile head
+- **cartoon animal mascot** (6/10): missing a closer body or part
+- **girl in a hoodie** (7/10): missing a closer body or part
+- **girl with pink hair and a hoodie** (7/10): missing a closer body or part
+- **punk with a pink mohawk** (6/10): missing mohawk spikes that take the hair colour
+- **hipster** (7/10): missing a closer body or part
+- **biker dude** (6/10): missing a closer body or part
+- **boxer** (6/10): missing boxing gloves
+- **karate master** (5/10): missing a closer body or part
+- **tennis player** (7/10): missing racket
+- **surfer** (7/10): missing surfboard
+- **mountain climber** (7/10): missing rope and ice axe
+- **kid** (5/10): missing a closer body or part
+- **student** (7/10): missing a closer body or part
+- **posh gentleman** (7/10): missing a closer body or part
+- **scared rookie cop** (7/10): missing a closer body or part
+- **rockabilly guy** (6/10): missing quiff that fits other heads
+- **girl next door** (7/10): missing a closer body or part
+- **pop star** (6/10): missing sparkly stage outfit
+- **anime boy with spiky hair** (7/10): missing a closer body or part
+- **woman with a ponytail** (7/10): missing a closer body or part
+- **girl in a beanie** (7/10): missing a closer body or part
+- **blocky miner with a pickaxe** (7/10): missing a closer body or part
+- **cheerful plumber** (5/10): missing a closer body or part
+- **sword and shield hero** (7/10): missing a closer body or part
+- **young swordsman with spiky hair** (7/10): missing a closer body or part
+- **chibi platformer hero** (5/10): missing a closer body or part
+- **battle mage with a braid** (7/10): missing a closer body or part
+- **survival horror cop** (7/10): missing a closer body or part
+- **armoured space soldier** (6/10): missing a closer body or part
+- **fighting game brawler** (5/10): missing a closer body or part
+- **blocky sandbox builder** (6/10): missing a closer body or part
+- **space bounty hunter** (5/10): missing a closer body or part
+- **undead skeleton warrior** (7/10): missing sword and shield
+- **retro arcade hero** (5/10): missing a closer body or part
+- **rhythm game idol** (6/10): missing stage outfit
+- **cosy village shopkeeper** (5/10): missing a closer body or part
+- **village blacksmith** (6/10): missing hammer
+- **tavern keeper** (7/10): missing a closer body or part
+- **sci-fi mechanic** (6/10): missing sci-fi overalls
+- **horror game nurse** (5/10): missing bandaged face
+- **post-apocalyptic scavenger** (6/10): missing gas mask
+- **cosy cafe owner** (6/10): missing a closer body or part
+- **santa claus** (6/10): missing santa hat with white trim, round belly
+- **pewdiepie** (7/10): missing a closer body or part
+- **markiplier** (7/10): missing a closer body or part
+- **pokimane** (6/10): missing cat-ear headphones that fit long hair (they sit over the brow)
+- **valkyrae** (7/10): missing a closer body or part
+- **xqc** (7/10): missing a closer body or part
+- **shroud** (7/10): missing a closer body or part
+- **moistcr1tikal** (7/10): missing a closer body or part
+- **ishowspeed** (7/10): missing a closer body or part
+- **ksi** (7/10): missing a closer body or part
+- **dr disrespect** (6/10): missing sunglasses on a moustached face
+- **bob ross** (7/10): missing painter's palette in hand
+- **guy fieri** (6/10): missing sunglasses on the head
+- **steve irwin** (5/10): missing khaki safari shirt
+- **david attenborough** (7/10): missing a closer body or part
+- **mr bean** (5/10): missing thin red tie
+- **mr rogers** (7/10): missing cardigan
+- **jeremy clarkson** (6/10): missing a closer body or part
+- **abraham lincoln** (7/10): missing chin beard without moustache
+- **elvis presley** (6/10): missing rhinestone collar, quiff that fits other heads
+- **freddie mercury** (6/10): missing a closer body or part
+- **dolly parton** (7/10): missing big curled hair
+- **bob marley** (5/10): missing dreadlocks that move to another head
+- **slash** (6/10): missing long curly hair, sunglasses on a face without a moustache
+- **eminem** (7/10): missing a closer body or part
+- **rick astley** (5/10): missing quiff that fits other heads
+- **johnny cash** (6/10): missing acoustic guitar, quiff that fits other heads
+- **jack black** (6/10): missing a closer body or part
+- **cristiano ronaldo** (6/10): missing a lighter-skinned face on the footballer body
+- **usain bolt** (7/10): missing a closer body or part
+- **lewis hamilton** (6/10): missing a closer body or part
+- **bruce lee** (7/10): missing a closer body or part
+- **hagrid** (7/10): missing long coat
+- **snape** (7/10): missing a closer body or part
+- **captain hook** (6/10): missing hook hand
+- **thor** (7/10): missing hammer
+- **darth vader** (5/10): missing chest panel, black sealed helmet with a mask
+- **stormtrooper** (6/10): missing white sealed helmet
+- **the mandalorian** (5/10): missing smooth visor helmet
+- **princess leia** (7/10): missing a closer body or part
+- **morticia addams** (7/10): missing a closer body or part
+- **rocky balboa** (6/10): missing beanie that takes a colour
+- **rambo** (7/10): missing a closer body or part
+- **the dude** (7/10): missing bathrobe
+- **robin hood** (6/10): missing bow
+- **shaggy** (7/10): missing a closer body or part
+- **fonzie** (6/10): missing quiff that fits other heads
+
+## Rooms (57)
+
+- **cosy cabin in winter** (7/10): missing snowy window
+- **neon cyberpunk bedroom** (7/10): missing neon strip lights
+- **haunted attic** (7/10): missing sloping attic roof, cobwebs
+- **space station bunk** (7/10): missing porthole with stars
+- **pirate ship cabin** (7/10): missing curved hull, porthole
+- **medieval tavern** (7/10): missing tavern bar counter
+- **dungeon cell** (7/10): missing prison bars
+- **horror hospital room** (7/10): missing ceiling lamp (only on the floor)
+- **abandoned asylum** (7/10): missing a closer body or part
+- **classroom** (7/10): missing blackboard
+- **office** (7/10): missing a closer body or part
+- **podcast studio** (7/10): missing acoustic foam panels
+- **band practice room** (7/10): missing drum kit, amplifier
+- **beach hut** (7/10): missing sea view, surfboard
+- **tiki bar** (7/10): missing bamboo bar counter
+- **survival bunker** (7/10): missing a closer body or part
+- **post-apocalyptic shelter** (7/10): missing a closer body or part
+- **alien greenhouse** (7/10): missing a closer body or part
+- **plant filled room** (7/10): missing hanging plants
+- **wild west saloon** (7/10): missing saloon bar and swing doors
+- **desert shack** (7/10): missing a closer body or part
+- **ski lodge** (7/10): missing skis
+- **halloween party room** (7/10): missing carved pumpkins
+- **castle hall** (7/10): missing throne, banners
+- **blacksmith forge** (7/10): missing a closer body or part
+- **alchemist lab** (7/10): missing potion bottles, cauldron
+- **forest camp** (7/10): missing tree trunks for walls
+- **police office** (7/10): missing a closer body or part
+- **pro streamer studio** (7/10): missing rgb light strips
+- **trophy room** (7/10): missing trophy shelves
+- **dojo** (7/10): missing paper screen walls, tatami mats
+- **all pink bedroom** (7/10): missing a closer body or part
+- **haunted living room** (7/10): missing a closer body or part
+- **underground mine** (7/10): missing mine cart track
+- **treasure vault** (7/10): missing piles of gold coins
+- **egyptian tomb** (7/10): missing hieroglyph walls, sarcophagus
+- **city apartment** (7/10): missing city view window
+- **convenience store** (7/10): missing shop shelves
+- **spaceship bridge** (7/10): missing big viewscreen with stars
+- **mars base** (7/10): missing a closer body or part
+- **robot workshop** (7/10): missing robot parts
+- **santa's workshop** (7/10): missing christmas tree
+- **flower shop** (7/10): missing flower buckets
+- **radio station** (7/10): missing a closer body or part
+- **vaporwave room** (7/10): missing statue bust, palm
+- **cosy bedroom at night** (7/10): missing moonlit window
+- **cat lover's room** (6/10): missing cat tree, cats
+- **music producer room** (6/10): missing mixing desk
+- **witch's hut** (7/10): missing cauldron, potion shelves
+- **bedroom with a tv** (6/10): missing a closer body or part
+- **igloo** (6/10): missing ice block dome walls
+- **kitchen** (4/10): missing stove, fridge, kitchen counters
+- **gym** (3/10): missing weights, treadmill, bench press
+- **arcade** (4/10): missing arcade cabinets
+- **bathroom** (2/10): missing toilet, bathtub, sink
+- **christmas living room** (5/10): missing christmas tree, presents, fairy lights
+- **underwater base** (5/10): missing porthole with fish, curved metal walls
+
+## Games (60)
+
+- **spooky graveyard at night** (5/10): missing a closer body or part
+- **sunny farm with crops** (4/10): missing a closer body or part
+- **desert ruins** (7/10): missing a closer body or part
+- **snowy village** (6/10): missing falling snow
+- **pirate cove** (7/10): missing sea
+- **alien jungle** (7/10): missing a closer body or part
+- **medieval kingdom** (5/10): missing castle keep
+- **wild west town** (7/10): missing saloon, tumbleweed
+- **swamp** (7/10): missing murky water pools
+- **city streets** (7/10): missing roads and pavements
+- **zombie town** (5/10): missing a closer body or part
+- **crystal caverns** (7/10): missing cave ceiling
+- **viking village** (7/10): missing longhouse
+- **halloween town** (7/10): missing carved pumpkins
+- **cosy autumn walk** (7/10): missing orange autumn leaves on the trees
+- **goblin camp** (5/10): missing a closer body or part
+- **orc war camp** (5/10): missing a closer body or part
+- **dragon's lair** (5/10): missing big dragon, lava
+- **ghost ship graveyard** (6/10): missing shipwrecks, shipwrecks and sea
+- **military outpost** (7/10): missing military vehicles
+- **robot factory wasteland** (5/10): missing factory buildings
+- **alien invasion countryside** (5/10): missing big flying saucer
+- **fishing village** (7/10): missing the sea
+- **red rock canyon** (7/10): missing canyon walls and height
+- **moonlit woods with wolves** (5/10): missing moon
+- **witch's swamp** (7/10): missing witch's hut
+- **frozen ruins** (7/10): missing a closer body or part
+- **beach holiday** (7/10): missing sea and waves
+- **city park** (7/10): missing paths
+- **suburban neighbourhood** (7/10): missing roads
+- **skate park** (7/10): missing skateboard riding
+- **cyberpunk city** (7/10): missing neon lights, rain
+- **post-apocalyptic wasteland** (7/10): missing a closer body or part
+- **abandoned mine** (7/10): missing tunnels
+- **lighthouse coast** (7/10): missing sea
+- **beast plains** (6/10): missing monsters that roam the plains
+- **slime fields** (5/10): missing a closer body or part
+- **creepy crawly woods** (5/10): missing webs
+- **castle siege** (7/10): missing siege engines
+- **golem quarry** (7/10): missing a closer body or part
+- **floating sky islands** (7/10): missing islands floating over a drop
+- **bouncy platformer hills** (7/10): missing jumping challenges
+- **winter festival village** (7/10): missing christmas tree, presents
+- **foggy moors** (7/10): missing thicker fog
+- **haunted cornfield** (7/10): missing a closer body or part
+- **dungeon ruins** (7/10): missing dungeon corridors and ceiling
+- **apple orchard** (7/10): missing apples on the trees
+- **peaceful forest walk** (7/10): missing a closer body or part
+- **peaceful village** (6/10): missing a closer body or part
+- **monster-filled ruins** (5/10): missing a closer body or part
+- **cute critter meadow** (7/10): missing a closer body or part
+- **sci-fi crash site** (7/10): missing crashed spaceship
+- **giant beanstalk land** (4/10): missing giant beanstalk
+- **space station under attack** (4/10): missing space or indoor biome, starfield sky
+- **underwater kingdom** (4/10): missing underwater biome, coral, water overhead
+- **volcano island** (5/10): missing volcano, lava rivers, hills
+- **racing game** (5/10): missing driving a car, a race track road
+- **cherry blossom garden** (5/10): missing pink blossom trees, stone lanterns
+- **snowy mountains** (6/10): missing hills and mountains
+- **haunted hospital** (5/10): missing indoor corridors
+
+## Shopping list (missing part: how many rejected prompts need it)
+
+- quiff that fits other heads: 5
+- christmas tree: 3
+- mohawk spikes that take the hair colour: 2
+- surfboard: 2
+- hammer: 2
+- carved pumpkins: 2
+- cauldron: 2
+- presents: 2
+- sea: 2
+- firefighter helmet: 1
+- reflective stripes: 1
+- sailor collar: 1
+- parcel: 1
+- medals: 1
+- beekeeper veil: 1
+- hive tool: 1
+- dj turntables: 1
+- electric guitar: 1
+- electric guitar held: 1
+- paramedic jacket: 1
+- surgical mask and cap: 1
+- ranger hat: 1
+- crooked nose: 1
+- king's ermine cape: 1
+- pointed elf ears: 1
+- short stocky dwarf body: 1
+- braided beard: 1
+- fur loincloth: 1
+- big axe: 1
+- coloured beard on the pirate face: 1
+- long hair that fits under a tricorn: 1
+- hood: 1
+- samurai armour: 1
+- katana: 1
+- horned helmet: 1
+- fur cloak: 1
+- fairy wings: 1
+- villain mask: 1
+- half-human face: 1
+- alien head with big black eyes: 1
+- neon visor: 1
+- sci-fi uniform: 1
+- fangs: 1
+- high-collared cape: 1
+- torn clothes: 1
+- zombie face: 1
+- ghost detector gadget: 1
+- mask: 1
+- bone necklace: 1
+- black robe: 1
+- scythe: 1
+- pumpkin head: 1
+- horns: 1
+- reptile head: 1
+- boxing gloves: 1
+- racket: 1
+- rope and ice axe: 1
+- sparkly stage outfit: 1
+- sword and shield: 1
+- stage outfit: 1
+- sci-fi overalls: 1
+- bandaged face: 1
+- gas mask: 1
+- santa hat with white trim: 1
+- round belly: 1
+- cat-ear headphones that fit long hair (they sit over the brow): 1
+- sunglasses on a moustached face: 1
+- painter's palette in hand: 1
+- sunglasses on the head: 1
+- khaki safari shirt: 1
+- thin red tie: 1
+- cardigan: 1
+- chin beard without moustache: 1
+- rhinestone collar: 1
+- big curled hair: 1
+- dreadlocks that move to another head: 1
+- long curly hair: 1
+- sunglasses on a face without a moustache: 1
+- acoustic guitar: 1
+- a lighter-skinned face on the footballer body: 1
+- long coat: 1
+- hook hand: 1
+- chest panel: 1
+- black sealed helmet with a mask: 1
+- white sealed helmet: 1
+- smooth visor helmet: 1
+- beanie that takes a colour: 1
+- bathrobe: 1
+- bow: 1
+- snowy window: 1
+- neon strip lights: 1
+- sloping attic roof: 1
+- cobwebs: 1
+- porthole with stars: 1
+- curved hull: 1
+- porthole: 1
+- tavern bar counter: 1
+- prison bars: 1
+- ceiling lamp (only on the floor): 1
+- blackboard: 1
+- acoustic foam panels: 1
+- drum kit: 1
+- amplifier: 1
+- sea view: 1
+- bamboo bar counter: 1
+- hanging plants: 1
+- saloon bar and swing doors: 1
+- skis: 1
+- throne: 1
+- banners: 1
+- potion bottles: 1
+- tree trunks for walls: 1
+- rgb light strips: 1
+- trophy shelves: 1
+- paper screen walls: 1
+- tatami mats: 1
+- mine cart track: 1
+- piles of gold coins: 1
+- hieroglyph walls: 1
+- sarcophagus: 1
+- city view window: 1
+- shop shelves: 1
+- big viewscreen with stars: 1
+- robot parts: 1
+- flower buckets: 1
+- statue bust: 1
+- palm: 1
+- moonlit window: 1
+- cat tree: 1
+- cats: 1
+- mixing desk: 1
+- potion shelves: 1
+- ice block dome walls: 1
+- stove: 1
+- fridge: 1
+- kitchen counters: 1
+- weights: 1
+- treadmill: 1
+- bench press: 1
+- arcade cabinets: 1
+- toilet: 1
+- bathtub: 1
+- sink: 1
+- fairy lights: 1
+- porthole with fish: 1
+- curved metal walls: 1
+- falling snow: 1
+- castle keep: 1
+- saloon: 1
+- tumbleweed: 1
+- murky water pools: 1
+- roads and pavements: 1
+- cave ceiling: 1
+- longhouse: 1
+- orange autumn leaves on the trees: 1
+- big dragon: 1
+- lava: 1
+- shipwrecks: 1
+- shipwrecks and sea: 1
+- military vehicles: 1
+- factory buildings: 1
+- big flying saucer: 1
+- the sea: 1
+- canyon walls and height: 1
+- moon: 1
+- witch's hut: 1
+- sea and waves: 1
+- paths: 1
+- roads: 1
+- skateboard riding: 1
+- neon lights: 1
+- rain: 1
+- tunnels: 1
+- monsters that roam the plains: 1
+- webs: 1
+- siege engines: 1
+- islands floating over a drop: 1
+- jumping challenges: 1
+- thicker fog: 1
+- dungeon corridors and ceiling: 1
+- apples on the trees: 1
+- crashed spaceship: 1
+- giant beanstalk: 1
+- space or indoor biome: 1
+- starfield sky: 1
+- underwater biome: 1
+- coral: 1
+- water overhead: 1
+- volcano: 1
+- lava rivers: 1
+- hills: 1
+- driving a car: 1
+- a race track road: 1
+- pink blossom trees: 1
+- stone lanterns: 1
+- hills and mountains: 1
+- indoor corridors: 1
+
+## Not attempted
+- Named video game characters and game/platform avatars (policy): only original archetypes were made ("blocky miner
+  with a pickaxe", "cheerful plumber", "armoured space soldier", ...). No record is saved under a game's name.
+- Minors and characters who are minors (e.g. most teen anime/TV leads), private people, and anyone not depictable
+  neutrally from generic traits.
+- Public figures whose look is mostly a face or a mask the kit cannot show (sunglasses on a moustached face, painted
+  faces, full masks): the lookalike would only be "a man with short hair".
+- Games needing a mechanic the walking sim lacks (racing, shooting, fighting, puzzles) or a world the endless
+  generator cannot make: space / starfield sky, indoor levels (hospital corridors, sewers, dungeons with ceilings),
+  underwater, hills and mountains, lava, the sea.
