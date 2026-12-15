@@ -274,9 +274,6 @@ python library/matching/score.py --self-check
 
 ## Common jobs
 
-- **Change a creature** (speed, health, drops, colour): `game/sandbox/creatures.json`. The abilities you can switch on are listed in `.claude/skills/stream-everything-ps1/game.md` under "Creature abilities".
-- **Add a slab or stair for another block:** copy the `planks_slab` / `planks_stair` entries at the end of `game/sandbox/blocks.json` with a new `of`, and add two recipes in `recipes.json`.
-- **Recolour a block or change its texture:** `c` and `tex` in `blocks.json`; textures live in `assets/textures/`.
 - **Restyle Ore's outline:** `outline.colour` and `outline.width` in `assets/actors/o_ore/o_ore.json`.
 - **Change a saved streamer:** its record in `library/prompts.json` under `streamer`: `actor` (body), `swap` (head, hair, hat, glasses, scale), `tints` (colours per part).
 - **Make a genre word build a different game:** `library/genres.json`.
