@@ -250,6 +250,16 @@ void editor_build_done(int i, bool ok) {
 static void dock_bezel() { chrome::window_bezel(6); } // no strip after the tabs: it never lined up with the frame
 
 static void toolbar() {
+  static const char* map_review_error = nullptr;
+  if (g_editor && !ImGui::GetIO().WantTextInput &&
+      ImGui::IsKeyChordPressed(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_G)) {
+    const fs::path report = res_path("res://work/map-reviews/index.html");
+    const auto result = reinterpret_cast<INT_PTR>(
+        ShellExecuteW(nullptr, L"open", report.c_str(), nullptr, nullptr, SW_SHOWNORMAL));
+    map_review_error = result == SE_ERR_FNF || result == SE_ERR_PNF
+        ? "Map review missing: work/map-reviews/index.html"
+        : result <= 32 ? "Could not open work/map-reviews/index.html" : nullptr;
+  }
   if (ImGui::Begin("Editor", nullptr, ImGuiWindowFlags_NoScrollbar)) chrome::window_bezel(7);
   const ImVec2 origin = ImGui::GetCursorScreenPos();
   const float right = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x;
@@ -264,12 +274,13 @@ static void toolbar() {
   ImGui::PopStyleColor();
   ImGui::PopFont();
   // the stream mode (only switched here): what the television is and whether the game may change
-  static const StreamMode modes[] = {StreamMode::GameEngine, StreamMode::GamePlaying, StreamMode::HudEngine};
+  static const StreamMode modes[] = {StreamMode::GameEngine, StreamMode::GamePlaying, StreamMode::HudEngine, StreamMode::JustChilling};
   static const char* const tips[] = {"The Ore game on the TV; game prompts, F5 and paid game prompts change it",
                                      "The Ore game on the TV, locked: game prompts wait until Game engine",
-                                     "Your own game through OBS: the TV is key green, the game worker stops; game prompts wait"};
+                                     "Your own game through OBS: the TV is key green, the game worker stops; game prompts wait",
+                                     "Fixed room camera with automatic pacing and gestures"};
   ImGui::SameLine(0, 24);
-  for (int i = 0; i < 3; ++i) {
+  for (int i = 0; i < std::size(modes); ++i) {
     if (i) ImGui::SameLine(0, 4);
     if (chrome::button(stream_mode_label(modes[i]), {}, g_stream_mode == modes[i])) set_stream_mode(modes[i]);
     ImGui::SetItemTooltip("%s", tips[i]);
@@ -296,7 +307,7 @@ static void toolbar() {
     else g_lvl.msg = "leave the level editor first (Leave)"; // the edit view is not the play screen
   }
   g_play_at[0] = (ImGui::GetItemRectMin().x + ImGui::GetItemRectMax().x) / 2, g_play_at[1] = (ImGui::GetItemRectMin().y + ImGui::GetItemRectMax().y) / 2;
-  ImGui::SetItemTooltip("Back to the play screen (F2 toggles)");
+  ImGui::SetItemTooltip("Back to the play screen (F2 toggles)\nCtrl+Shift+G: Open map review reports");
   ImGui::SameLine();
   if (chrome::button("Reset layout")) g_layout_reset = true;
   ImGui::SetItemTooltip("the panels back where they started (a moved layout is kept between openings and runs)");
@@ -317,7 +328,10 @@ static void toolbar() {
     ImGui::SameLine();
     ImGui::TextDisabled("%s  /  build %d  /  %.0f fps", worker_state_text(w), w.build, w.fps);
   }
-  if (ImGui::GetContentRegionAvail().x >= 660) {
+  if (map_review_error) {
+    ImGui::SameLine();
+    ImGui::TextColored(chrome::color(chrome::warning), "%s", map_review_error);
+  } else if (ImGui::GetContentRegionAvail().x >= 660) {
     ImGui::SameLine();
     ImGui::TextDisabled("   F2 Play  /  F3 Quick note");
   }
@@ -390,7 +404,7 @@ void tick_note_repair(bool auto_start) {
     repair_status = "Repair stopped. The note is pending.";
     return;
   }
-  if (code == 75) next_repair_scan = GetTickCount64() + 10000; // .repairing stays: retried when Judge is free
+  if (code == 75) next_repair_scan = GetTickCount64() + 10000; // .repairing stays: retried when Astra is free
   else if (code != 0) failed.insert(repair_path);
   repair_status = code == 0 ? "Repair session finished. Test the issue before marking it fixed."
                 : code == 75 ? "King Alden is busy. Try Start fix again when the current job finishes."
@@ -1486,7 +1500,9 @@ std::string lvl_world_save(bool confirmed) {
   return g_lvl.msg = "saving the world to " + g_lvl.save_path;
 }
 
+static void builder_event(const std::string&,const std::string&);
 void editor_event(int i, const std::string& name, const std::string& what) {
+  if (!i && (name=="ed_built" || name=="ed_builder_hit")) return builder_event(name,what);
   if (i != g_lvl.worker) return; // an answer for an edit mode already left
   if (name == "ed_ready") {
     nlohmann::json j = nlohmann::json::parse(read_text(what), nullptr, false);
@@ -2264,7 +2280,13 @@ static void level_panel() {
   ImGui::End();
 }
 
+#include "builder_jobs.inc"
+#include "builder_mechanics.inc"
+#include "builder_world.inc"
+#include "game_builder.inc"
+
 void editor_stream_tick() {
+  if (!g_editor) Builder::stop();
   tick_studio_prop();
   quick_box();
   lvl_tick();
@@ -2316,6 +2338,7 @@ void editor_draw() {
     ImGui::DockBuilderDockWindow("Prompts", code); // stage 5b: tabs beside Code
     ImGui::DockBuilderDockWindow("Simulator", code);
     ImGui::DockBuilderDockWindow("Level", code); // stage 5c
+    ImGui::DockBuilderDockWindow("Game Builder", code);
     ImGui::DockBuilderDockWindow("Usage", code);
     ImGui::DockBuilderDockWindow("Poses", code);
     g_editor_focus = "Code";
@@ -2326,6 +2349,7 @@ void editor_draw() {
   }
   ImGui::DockSpaceOverViewport(dock, vp, ImGuiDockNodeFlags_PassthruCentralNode);
   toolbar();
+  if (Builder::panel()) return;
   focus_if("Code");
   code_panel();
   prompts_panel();

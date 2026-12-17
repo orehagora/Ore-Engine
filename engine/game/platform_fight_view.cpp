@@ -1,7 +1,9 @@
 #include "platform_fight.h"
+#include "platform_fight_presentation.h"
 #include "game.h"
 #include "gd.h"
 #include "hud.h"
+#include "ps1_smear.h"
 #include "library.h"
 #include "shared.h"
 #include "ui_kit.h"
@@ -31,6 +33,10 @@ std::shared_ptr<CreatorTask> creator_pick_photo();
 namespace {
 const std::string asset_root = "res://assets/games/smash_bros_ultimate/";
 const glm::vec4 ivory{.96f,.92f,.82f,1}, navy{.08f,.13f,.19f,1}, panel{.12f,.19f,.25f,1};
+const Fighter* show_winner(const State& s);
+int victory_tick(const State& s);
+constexpr int victory_duration=450;
+constexpr int victory_clock_origin=900;
 const glm::vec4 copper{.92f,.49f,.31f,1}, mint{.54f,.87f,.76f,1};
 const std::array<glm::vec4,8> seat_colors{{copper,mint,{.93f,.79f,.42f,1},{.69f,.70f,.96f,1},{.89f,.63f,.80f,1},{.59f,.86f,.51f,1},{.81f,.67f,.58f,1},{.73f,.89f,.96f,1}}};
 struct Button {
@@ -57,7 +63,7 @@ void save_state(const Game& g, State& s) { write_atomic(save_file(g), s.save.dum
 void emit(State& s, const char* id) { if (s.sound) s.sound(id); }
 void screen(State& s, Screen to) {
   if (to == Screen::Creator || s.screen == Screen::Creator) s.key_block = ~0u;
-  if (s.screen == Screen::Paused && (to == Screen::Title || to == Screen::Rules || to == Screen::Arena)) for (auto& f : s.fighters) {f.cth = {};f.lim = {};}
+  if (s.screen == Screen::Paused && (to == Screen::Title || to == Screen::Rules || to == Screen::Arena)) for (auto& f : s.fighters) {f.cth = {};f.lim = {};f.teq = {};f.boni = {};f.pvs = {};f.kei = {};}
   s.screen = to;
   s.selected = to==Screen::Arena && s.arenas.size()==8 ? s.arena : 0;
   if (to == Screen::Roster) {
@@ -380,7 +386,8 @@ std::vector<Button> buttons(const State& s) {
       control(Motion,"motion"); control(Back,"back");
       break;
     case Screen::Results:
-      if (s.results) asset(Continue,"continue_focused","Continue");
+      if (s.results && show_winner(s)) add(Continue,"Continue",{258,438,124,42});
+      else if (s.results) asset(Continue,"continue_focused","Continue");
       else {
         control(Rematch,"rematch");
         if (s.on("rules_menu")) control(ChangeRules,"change_rules");
@@ -736,7 +743,11 @@ void tick(Game& g) {
   s.buttons = pad | board;
   if ((fresh & cancel) && !g.ai && (s.screen != Screen::Match || menu)) return back(s);
   if (s.screen == Screen::Loading) { s.step({}); return; }
-  if (s.screen == Screen::Results && s.results && (g.ai || !(fresh & confirm) && !accept)) { s.step({}); return; }
+  if (s.screen == Screen::Results && s.results && (g.ai || !(fresh & confirm) && !accept)) {
+    if (s.results==victory_duration+1) s.results=1;
+    s.step({});
+    return;
+  }
   if (s.screen == Screen::Roster && roster_pages(s)>1 && (fresh & (page_left|page_right)))
     return choose(g,(fresh & page_right)?PageNext:PagePrevious);
   if (s.screen != Screen::Match) {
@@ -772,26 +783,17 @@ void tick(Game& g) {
   for (int i=1;i<int(s.fighters.size());i++) in[i] = s.bot(i);
   if (!g.ai && s.profiles[s.fighters.front().profile].customizable)
     for (int j=0;j<4;++j) if (held(SDL_SCANCODE_4+j)) in[0].cycle=j+1;
-  const glm::vec2 before = s.fighters.front().p;
   s.step(in);
   const glm::vec2 p = s.fighters.front().p;
   g.player.position = {p.x,p.y,0};
   g.want = {float(in[0].x),0,0};
-  if (s.screen == Screen::Results) achievements(g,s);
-  if (!s.fighters.empty() && glm::length(before-p) < 25) {
-    const auto& a = s.arenas[s.arena];
-    float lo=a.ground.front().left-.6f, hi=a.ground.back().right+.6f, low=-1.5f, high=5.f;
-    for (const auto& f : s.fighters) if (f.stock && !f.revival) {
-      lo=std::min(lo,std::max(f.p.x,-a.horizontal*.73f)); hi=std::max(hi,std::min(f.p.x,a.horizontal*.73f));
-      low=std::min(low,std::max(f.p.y,a.bottom*.61f)); high=std::max(high,std::min(f.p.y+1.7f,a.ceiling*.72f));
-    }
-    const float width = std::max({hi-lo+5.f,(high-low+3.f)*4.f/3,22.f});
-    s.view_width = glm::mix(s.view_width,width,.09f);
-    if(!s.reduce_motion)for(auto& a:s.fighters)if(s.profiles[a.profile].id=="f41"&&a.action==Action::Special&&a.variant==1&&a.caught>=0&&a.f41.power>=1.14f&&a.frame>=16){
-      s.camera=glm::mix(s.camera,a.p+glm::vec2(.4f*a.facing,1),.26f);s.view_width=glm::mix(s.view_width,7.f,.21f);}
-    s.camera = glm::mix(s.camera,glm::vec2((lo+hi)*.5f,(low+high)*.5f),.12f);
+  if (s.screen == Screen::Results) {
+    achievements(g,s);
+    if (show_winner(s) && !s.reduce_motion) s.results=victory_clock_origin;
   }
+  follow_camera(s);
 }
+#include "platform_fight_camera.inc"
 std::string plan(const Game& g) {
   if (!owns(g)) return "";
   const auto& s = *g.platform_fight;
@@ -802,6 +804,7 @@ std::string plan(const Game& g) {
 }
 
 namespace PlatformFight {
+#include "platform_fight_tournament_hud.inc"
 namespace {
 std::string clip_name(const Fighter& f, bool winner, const Profile& profile) {
   static constexpr const char* directions[] = {"forward","up","down"};
@@ -1012,7 +1015,7 @@ std::string clip_name(const Fighter& f, bool winner, const Profile& profile) {
     if(f.action==Action::Special&&f.variant==3&&f.f81.phase)return f.f81.phase==3?"miss_upper":"slam";
   }
 
-  if ((profile.id=="f82"||profile.id=="c_orehagora"||profile.id=="c_ctho"||profile.id=="c_ladylimee") && f.stun && glm::length(f.launch)>8 && f.percent>=100) return "ko";
+  if ((profile.id=="f82"||profile.id=="c_orehagora"||profile.id=="c_ctho"||profile.id=="c_ladylimee"||profile.lean_window()||profile.scarf_pin()||profile.companion()||profile.fortune) && f.stun && glm::length(f.launch)>8 && f.percent>=100) return "ko";
   if(profile.id=="f82"&&f.action==Action::Special){
     if(!f.variant&&f.f82.magic)return f.f82.magic==1?"thunder":"ice";
     if(f.variant==3&&f.f82.riposte)return "riposte";
@@ -1058,7 +1061,7 @@ std::string clip_name(const Fighter& f, bool winner, const Profile& profile) {
       if(profile.id=="f36"&&f.variant==3&&f.f36.branch==8)return "shrug";
     if(profile.id=="f03"&&f.variant==2&&f.startedAir)return "spin_air";if(profile.id=="f03"&&f.variant==3&&f.f03.trigger)return "trigger"; return std::string("special_")+specials[f.variant==4?0:f.variant];
     case Action::Signature: return "signature";
-    case Action::Dodge: if(profile.id=="f03"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f04e"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f09"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f12"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f13e"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f17"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f19"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f21"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f24"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f25"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f26"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f28"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f28e"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f30"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f32"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f34"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f36"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f37"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f39"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f41"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f42"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f44"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f46"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f47"&&f.grounded&&!f.variant)return "spot"; if((profile.id=="f79"||profile.id=="f80")&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f81"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f82"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="c_orehagora"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="c_ctho"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="c_ladylimee"&&f.grounded&&!f.variant)return "spot"; return f.grounded ? "roll" : "dodge";
+    case Action::Dodge: if(profile.id=="f03"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f04e"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f09"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f12"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f13e"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f17"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f19"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f21"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f24"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f25"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f26"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f28"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f28e"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f30"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f32"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f34"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f36"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f37"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f39"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f41"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f42"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f44"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f46"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f47"&&f.grounded&&!f.variant)return "spot"; if((profile.id=="f79"||profile.id=="f80")&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f81"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="f82"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="c_orehagora"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="c_ctho"&&f.grounded&&!f.variant)return "spot"; if(profile.id=="c_ladylimee"&&f.grounded&&!f.variant)return "spot"; if(profile.lean_window()&&f.grounded&&!f.variant)return "spot"; if(profile.scarf_pin()&&f.grounded&&!f.variant)return "spot"; if(profile.companion()&&f.grounded&&!f.variant)return "spot"; if((profile.bee||profile.tiger||profile.fortune)&&f.grounded&&!f.variant)return "spot"; return f.grounded ? "roll" : "dodge";
     case Action::Climb: return f.variant ? "ledge_roll" : "ledge_climb";
     case Action::LedgeAttack: return "ledge_attack";
     case Action::LedgeJump: return "ledge_jump";
@@ -1338,7 +1341,26 @@ std::string lim_clip(const State& s,const Fighter& f,const std::string& name);
 bool lim_time(const Fighter& f,const std::string& name,float& time);
 void lim_body(const State& s,const Fighter& f,const Model& model,const glm::mat4& transform,std::map<int,glm::mat4>& local,bool winner);
 void lim_draw(const State& s);
-void actor_draw(const State& s, const Fighter& f, bool winner,const std::string& pose_clip={},int pose_frame=-1) {
+std::string teq_clip(const State& s,const Fighter& f,const std::string& name);
+bool teq_time(const Fighter& f,const std::string& name,float& time);
+void teq_body(const State& s,const Fighter& f,const Model& model,const glm::mat4& transform,std::map<int,glm::mat4>& local,bool winner,const std::string& name);
+void teq_draw(const State& s);
+std::string boni_clip(const State& s,const Fighter& f,const std::string& name);
+bool boni_time(const Fighter& f,const std::string& name,float& time);
+void boni_draw(const State& s);
+std::string pvs_clip(const State& s,const Fighter& f,const std::string& name);
+bool pvs_time(const Fighter& f,const std::string& name,float& time);
+void pvs_draw(const State& s);
+std::string kei_clip(const State& s,const Fighter& f,const std::string& name);
+bool kei_time(const Fighter& f,const std::string& name,float& time);
+void kei_draw(const State& s);
+bool contact_kit(const Profile& p){
+  return p.tiger||p.bee||p.fortune||p.companion()||p.scarf_pin()||p.lean_window()||p.id=="c_ladylimee";
+}
+void fortune_hand(const State&,const Fighter&,const Model&,const glm::mat4&,const std::map<int,glm::mat4>&);
+void draw_fighter_smear(const State&,const Fighter&,const Model&,const glm::mat4&,
+                         const std::map<int,glm::mat4>&,bool);
+void actor_draw(const State& s, const Fighter& f, bool winner,const std::string& pose_clip={},int pose_frame=-1,float winner_heading=-33.f) {
   const auto& base_profile=s.profiles[f.profile];
   Profile trainee;
   const bool vine=base_profile.id=="f34";
@@ -1403,7 +1425,7 @@ void actor_draw(const State& s, const Fighter& f, bool winner,const std::string&
     if(f.f24.flashTime)suit_effect(source,"wave",glm::translate(transform,glm::vec3(0,1.56f,.1f)),1.53f);
     break;
   }
-  if (winner) transform=glm::rotate(transform,glm::radians(-33.f),{0,1,0});
+  if (winner) transform=glm::rotate(transform,glm::radians(winner_heading),{0,1,0});
   else if (f.facing<0) transform=glm::rotate(transform,glm::pi<float>(),{0,1,0});
   if(profile.id=="f10" && f.action==Action::Special && f.variant==2 && f.option==1 && pose_frame<0){
     transform=glm::translate(transform,{0,.65f,0});
@@ -1426,6 +1448,22 @@ void actor_draw(const State& s, const Fighter& f, bool winner,const std::string&
         auto at=glm::translate(glm::mat4(1),glm::vec3(f.p.x+j*.21f,f.p.y+.44f+.12f*(2-std::abs(j)),.43f));
         suit_effect(kit,"ice",glm::rotate(at,1.57f-j*.21f,{0,0,1}),3.44f);
       }
+  }
+  if(!winner)for(const auto& a:s.fighters){
+    const auto& p=s.profiles[a.profile];
+    if(a.action!=Action::Throw||!contact_kit(p)||p.bee||p.fortune)continue;
+    const int holder=int(&a-s.fighters.data());
+    if(f.held_by!=holder&&!(f.attacker==holder&&f.stun&&a.frame>=a.move.start))continue;
+    const bool press=a.variant==3,lift=a.variant==2&&(p.tiger||p.scarf_pin()),roll=!a.variant&&(p.lean_window()||p.companion());
+    if(!press&&!lift&&!roll)continue;
+    const float t=a.frame-float(a.move.start),u=glm::smoothstep(-11.f,-1.f,t)*(1-glm::smoothstep(p.companion()&&press?8.f:1.f,p.companion()&&press?14.f:7.f,t));
+    const float arc=roll?std::sin(glm::pi<float>()*std::clamp((t+11)/15,0.f,1.f)):0.f;
+    const float mid=profile.height*.48f;
+    glm::vec2 goal=a.p+glm::vec2(a.facing*(press?.73f:lift?.23f:.89f-.68f*arc),press?.29f:lift?p.height+.12f:p.height*.68f+.54f*arc);
+    const auto offset=(goal-f.p-glm::vec2(0,mid))*u;
+    transform=glm::translate(transform,{offset.x*f.facing,mid+offset.y,-.14f*f.facing*u});
+    transform=glm::rotate(transform,(roll?-2.17f:1.53f)*a.facing*f.facing*u,{0,0,1});
+    transform=glm::translate(transform,{0,-mid,0});
   }
   std::map<int,glm::mat4> local;
   if(f.held_by>=0 && f.held_by<int(s.fighters.size())){
@@ -1510,6 +1548,20 @@ void actor_draw(const State& s, const Fighter& f, bool winner,const std::string&
   }
   if(profile.id=="c_ctho"){const auto chosen=cth_clip(s,f,name);if(clips.count(chosen))name=chosen;}
   if(profile.id=="c_ladylimee"){const auto chosen=lim_clip(s,f,name);if(clips.count(chosen))name=chosen;}
+  if(profile.lean_window()){const auto chosen=teq_clip(s,f,name);if(clips.count(chosen))name=chosen;}
+  if(profile.scarf_pin()){const auto chosen=boni_clip(s,f,name);if(clips.count(chosen))name=chosen;}
+  if(profile.companion()){const auto chosen=pvs_clip(s,f,name);if(clips.count(chosen))name=chosen;}
+  if(profile.tiger){
+    if(f.action==Action::Special&&!f.variant&&f.frame==13&&f.tiger.hold)name="special_neutral_hold";
+    else if(f.action==Action::Special&&f.variant==1&&f.pvs.air_used)name="special_side_air";
+    else if(f.action!=Action::Signature&&f.action!=Action::Special)name=kei_clip(s,f,name);
+  }
+  if(profile.bee){
+    if(f.action==Action::Special&&f.variant==3&&f.frame>=8)name="hover_hold";
+    else if(f.action==Action::Special&&f.variant==0&&f.frame==11&&f.bee.aim)name="pin_aim";
+    else if(f.action!=Action::Signature)name=kei_clip(s,f,name);
+  }
+  if(profile.fortune){const auto chosen=kei_clip(s,f,name);if(clips.count(chosen))name=chosen;}
   if(pose_clip.empty() && !winner){
     if(profile.id=="f19"&&f.action==Action::Special&&f.variant==1&&f.frame==12)name="pulse_hold";
     if(profile.id=="f24"&&f.action==Action::Special&&!f.variant&&f.f24.storing&&f.frame==12)name="pulse_hold";
@@ -1550,6 +1602,10 @@ void actor_draw(const State& s, const Fighter& f, bool winner,const std::string&
     else if(profile.id=="c_orehagora" && name=="signature")time=f.frame;
     else if(profile.id=="c_ctho" && cth_time(f,name,time)){}
     else if(profile.id=="c_ladylimee" && lim_time(f,name,time)){}
+    else if(profile.lean_window() && teq_time(f,name,time)){}
+    else if(profile.scarf_pin() && boni_time(f,name,time)){}
+    else if(profile.companion() && pvs_time(f,name,time)){}
+    else if((profile.bee||profile.tiger||profile.fortune) && kei_time(f,name,time)){}
     else if(profile.id=="f30" && name=="wheelie")time=f.f30.wheel;
     else if (winner) time=s.reduce_motion?53:54-s.results;
     else if(profile.id=="f49" && f.action==Action::Special && name!="pulse_hold"){
@@ -1592,7 +1648,7 @@ void actor_draw(const State& s, const Fighter& f, bool winner,const std::string&
     else if (name=="land") time=7-f.landing;
     else if (name=="pummel" && profile.id=="f49") time=(15-f.pummel)*.55f;
     else if (name=="pummel" && (profile.pulse || profile.rigged || profile.id=="f04e"))
-      time=(profile.id=="c_ladylimee"?14:profile.id=="c_ctho"?12:profile.id=="c_orehagora"?20:profile.id=="f81"?33:profile.id=="f30"||profile.id=="f39"?21:profile.id=="f32"||profile.id=="f41"?20:profile.id=="f42"?18:profile.id=="f36"?16:19)-f.pummel;
+      time=(profile.bee||profile.tiger||profile.fortune?14:profile.companion()?12:profile.scarf_pin()?12:profile.lean_window()?13:profile.id=="c_ladylimee"?14:profile.id=="c_ctho"?12:profile.id=="c_orehagora"?20:profile.id=="f81"?33:profile.id=="f30"||profile.id=="f39"?21:profile.id=="f32"||profile.id=="f41"?20:profile.id=="f42"?18:profile.id=="f36"?16:19)-f.pummel;
     else if (name=="pummel") time=8-f.pummel;
     else if(profile.id=="f46"&&(f.action==Action::Jab||((f.action==Action::Tilt||f.action==Action::Air)&&!f.variant)))time=f.frame-f.f46.shot*12;
     else if (name=="flutter") time=32-f.flutter_left;
@@ -1609,6 +1665,9 @@ void actor_draw(const State& s, const Fighter& f, bool winner,const std::string&
     else if (profile.articulated() && name=="apex") time=std::clamp((2.f-f.v.y)*3.f,0.f,12.f);
     else if (profile.articulated() && name=="fall") time=f.motion_ticks;
     else if (!f.grounded) time=std::max(0.f,clip.frames/2.f-std::abs(f.v.y));
+    if (!winner && pose_frame<0 && !s.reduce_motion && f.stun && s.freeze>0 &&
+        f.damage_at==s.ticks && !tournament_name(profile.id).empty())
+      time=std::clamp(clip.frames*.22f,2.f,6.f);
     time=clip.loop?std::fmod(time,std::max(1,clip.frames)):std::min(time,float(clip.frames-1));
     auto next=std::upper_bound(clip.keys.begin(),clip.keys.end(),time,[](float t,const PoseKey& k){return t<k.frame;});
     auto first=next==clip.keys.begin()?next:std::prev(next);
@@ -3585,7 +3644,9 @@ void actor_draw(const State& s, const Fighter& f, bool winner,const std::string&
   }
   if(profile.id=="c_orehagora")orehagora_body(s,f,*model,local,winner);
   if(profile.id=="c_ctho")cth_body(s,f,*model,transform,local,winner);
+  if(profile.fortune&&!winner)fortune_hand(s,f,*model,transform,local);
   if(profile.id=="c_ladylimee")lim_body(s,f,*model,transform,local,winner);
+  if(profile.lean_window())teq_body(s,f,*model,transform,local,winner,name);
 #include "platform_fight_kit_draw.inc"
   if(profile.id=="f54") {
     const float t=pose_frame>=0?pose_frame:f.frame;
@@ -4018,10 +4079,99 @@ void actor_draw(const State& s, const Fighter& f, bool winner,const std::string&
     }
   }
 }
+#include "platform_fight_victory.inc"
+
+void ground_zone_draw(const State& s,glm::vec2 at,float width,int shape,glm::vec3 body,glm::vec3 edge,bool armed,bool show_span=false,bool flash=false) {
+  if (!s.on("ground_zone_rim")) return;
+  ++s.ground_zones;
+  static const GLuint white=[]{const uint8_t px[4]={255,255,255,255};return texture_create(px,1,1);}();
+  static const Mesh quad=mesh_create({Vertex{{-.5f,0,0},{0,0,1},{0,0}},Vertex{{.5f,0,0},{0,0,1},{1,0}},Vertex{{.5f,1,0},{0,0,1},{1,1}},
+    Vertex{{-.5f,1,0},{0,0,1},{0,1}}},{0,1,2,0,2,3});
+  static const Mesh spike=mesh_create({Vertex{{-.5f,0,0},{0,0,1},{0,0}},Vertex{{.5f,0,0},{0,0,1},{1,0}},Vertex{{0,1,0},{0,0,1},{.5f,1}}},{0,1,2});
+  static const Mesh dome=[]{
+    std::vector<Vertex> v{Vertex{{0,0,0},{0,0,1},{.5f,0}}};
+    std::vector<uint32_t> idx;
+    for (int k=0;k<=8;++k) {
+      const float a=glm::pi<float>()*k/8;
+      v.push_back(Vertex{{.5f*std::cos(a),std::sin(a),0},{0,0,1},{.5f,1}});
+      if (k) idx.insert(idx.end(),{0u,uint32_t(k),uint32_t(k+1)});
+    }
+    return mesh_create(v,idx);
+  }();
+  auto put=[&](const Mesh& m,glm::vec3 colour,float x,float y,float w,float h,float z) {
+    Material mat;
+    mat.tex=white;
+    mat.tint=colour;
+    mat.glow=1;
+    mat.unsnapped=true;
+    ps1_draw(m,mat,glm::scale(glm::translate(glm::mat4(1),{x,y,z}),{w,h,1}));
+  };
+  if(show_span){
+    const glm::vec3 ink{.045f,.032f,.09f};
+    const glm::vec3 light{1.f,.98f,.89f};
+    if(flash)body=glm::mix(body,light,.6f);
+    const float front=2.42f,y=at.y+.015f;
+    const float cap=std::min(.065f,width*.12f);
+    if(armed){
+      put(quad,ink,at.x,y,width,.155f,front);
+      put(quad,shape==0?edge:body,at.x,y+.035f,width-2*cap,.085f,front+.01f);
+      for(int side:{-1,1}){
+        const float end=at.x+side*(width-cap)*.5f;
+        put(quad,ink,end,y,cap,.23f,front+.015f);
+        put(quad,light,end,y+.04f,cap*.55f,.16f,front+.02f);
+      }
+    }else{
+      for(int k=0;k<6;++k)put(quad,ink,at.x+width*((k+.5f)/6.f-.5f),y+.04f,width*.095f,.045f,front);
+      return;
+    }
+  }
+  const float z=.5f,grow=armed?1.f+.12f*std::sin(s.ticks*.2f):.45f,band=armed?.12f:.05f;
+  if (armed) {
+    put(quad,body,at.x,at.y,width,band,z);
+    put(quad,edge,at.x,at.y+band,width,.035f,z+.002f);
+  } else
+    for (int k=0;k<6;++k) put(quad,edge,at.x-width*.5f+width*(k+.5f)/6,at.y,width/12,band,z);
+  const float top=at.y+band;
+  if (shape==0)
+    for (int k=0;k<3;++k) {
+      const float x=at.x+width*(k-1)/3.f,w=width/3.f,h=(k==1?.26f:.18f)*grow;
+      put(dome,edge,x,top,w*(show_span?1.f:1.12f),h+.04f,z+.004f);
+      put(dome,body,x,top,w*(show_span?.89f:1.f),h,z+.006f);
+    }
+  if (shape==1) {
+    static const float tall[]={.2f,.34f,.55f,.34f,.2f};
+    for (int k=0;k<5;++k) {
+      const float x=at.x+width*(k-2)/6.f,h=tall[k]*grow;
+      put(spike,edge,x,top,width/6.f*1.15f,h+.05f,z+.004f);
+      put(spike,body,x,top,width/6.f,h,z+.006f);
+    }
+  }
+  if (shape==2)
+    for (int side:{-1,1}) {
+      put(quad,edge,at.x+side*width*.5f,top,.1f,.4f*grow,z+.004f);
+      put(quad,body,at.x+side*width*.5f,top,.06f,.36f*grow,z+.006f);
+    }
+  if (shape==3 || shape==4) {
+    static const Mesh right=mesh_create({Vertex{{0,0,0},{0,0,1},{0,0}},Vertex{{1,.5f,0},{0,0,1},{1,.5f}},Vertex{{0,1,0},{0,0,1},{0,1}}},{0,1,2});
+    static const Mesh left=mesh_create({Vertex{{1,0,0},{0,0,1},{1,0}},Vertex{{1,1,0},{0,0,1},{1,1}},Vertex{{0,.5f,0},{0,0,1},{0,.5f}}},{0,1,2});
+    const Mesh& arrow=shape==3?right:left;
+    const float sign=shape==3?1.f:-1.f,w=width*.24f,h=.34f*grow;
+    for (int k=0;k<2;++k) {
+      const float x=at.x+sign*width*(k*.3f-.15f)-w*.5f;
+      put(arrow,edge,x-.03f,top-.03f,w+.06f,h+.06f,z+.004f);
+      put(arrow,body,x,top,w,h,z+.006f);
+    }
+  }
+}
 #include "platform_fight_orehagora_view.inc"
 #include "platform_fight_ctho_view.inc"
 #include "platform_fight_ladylimee_view.inc"
+#include "platform_fight_teqy_view.inc"
+#include "platform_fight_boni_view.inc"
+#include "platform_fight_pvs_view.inc"
+#include "platform_fight_kei_view.inc"
 #include "platform_fight_feedback_view.inc"
+#include "platform_fight_impact_view.inc"
 
 glm::vec2 project(const State& s, glm::vec2 world) {
   const bool koi=s.arenas[s.arena].id=="koi_hollow";
@@ -4337,6 +4487,23 @@ void menu_draw(UiCanvas& c,const State& s) {
   if (s.screen==Screen::Roster) return roster_draw(c,s);
   if (s.screen==Screen::Creator) return creator_draw(c,s);
   const auto page=approved_page(s);
+  if (const auto* winner=show_winner(s)) {
+    const std::vector<uint8_t> actor(c.px,c.px+size_t(c.w)*c.h*4);
+    Ui::picture(c,std::string(tournament_art)+"victory.png",{0,0,640,480});
+    for (int y=69;y<std::min(c.h,285);++y)
+      for (int x=225;x<std::min(c.w,424);++x) {
+        const size_t index=(size_t(c.h-1-y)*c.w+x)*4;
+        if (actor[index]!=actor[0] || actor[index+1]!=actor[1] || actor[index+2]!=actor[2])
+          std::copy_n(actor.data()+index,4,c.px+index);
+      }
+    const std::string label(tournament_name(s.profiles[winner->profile].id));
+    int size=35;
+    while (size>15 && hud_named_text_w(tournament_font,size,label)>182.f) --size;
+    const float x=324.f-hud_named_text_w(tournament_font,size,label)*.5f;
+    const float y=374.f-hud_named_text_h(tournament_font,size)*.5f;
+    hud_put_named_text(c.px,c.w,c.h,tournament_font,size,x,y,{1.f,.85f,.47f,1},label,2);
+    return;
+  }
   const auto group=buttons(s);
   const int focus=menu_focus(s,group);
   if (s.screen==Screen::Arena && s.arenas.size()==8) {
@@ -4484,6 +4651,43 @@ void special_effect(UiCanvas& c,const State& s,const Fighter& f) {
   Ui::picture_slice(c,asset_root+"ui/special_effects.png",{px[0],px[1],px[2],px[3]},
                     {at.x-extent.x*.5f,at.y-extent.y*.5f,extent.x,extent.y},opacity,f.facing<0);
 }
+static constexpr std::array<glm::vec4,8> marker_colors{{
+  {1.f,.30f,.31f,1},{.33f,.58f,1.f,1},{1.f,.80f,.28f,1},{.31f,.86f,.40f,1},
+  {1.f,.44f,.72f,1},{.30f,.86f,1.f,1},{.73f,.46f,1.f,1},{.75f,.90f,.26f,1}
+}};
+
+static void draw_guard_shell(const State& s,int seat) {
+  const auto& f=s.fighters[seat];
+  if(!f.shield || !f.stock || f.revival || f.stand) return;
+  static const Mesh sphere=[] {
+    constexpr uint32_t rows=20,cols=40;
+    std::vector<Vertex> vertices;
+    std::vector<uint32_t> indices;
+    for(uint32_t i=0;i<=rows;++i) {
+      float a=glm::pi<float>()*i/rows;
+      for(uint32_t j=0;j<cols;++j) {
+        float b=2.f*glm::pi<float>()*j/cols;
+        glm::vec3 n{std::sin(a)*std::cos(b),std::sin(a)*std::sin(b),std::cos(a)};
+        vertices.push_back(Vertex{n,n,{0,0}});
+        if(i==rows) continue;
+        uint32_t u=i*cols+j,v=i*cols+(j+1)%cols;
+        if(i+1<rows) indices.insert(indices.end(),{u,u+cols,v+cols});
+        if(i) indices.insert(indices.end(),{u,v+cols,v});
+      }
+    }
+    return mesh_create(vertices,indices);
+  }();
+  Material shell;
+  shell.glass=shell.plain=shell.unsnapped=true;
+  shell.glow=1.f;
+  shell.tint=glm::vec3(marker_colors[s.rules.teams?f.team:seat]);
+  const float h=s.profiles[f.profile].height;
+  const float strength=std::clamp(f.shield_hp/55.f,0.f,1.f);
+  const float radius=std::max(h*.63f,.85f)*(.82f+.18f*strength);
+  const auto center=glm::translate(glm::mat4(1),{f.p.x,f.p.y+.48f*h,0.f});
+  ps1_draw(sphere,shell,glm::scale(center,glm::vec3(radius)));
+}
+
 void match_draw(UiCanvas& c,const State& s) {
   const auto& a=s.arenas[s.arena];
   if (s.screen==Screen::Loading) {
@@ -4501,13 +4705,14 @@ void match_draw(UiCanvas& c,const State& s) {
     approved_art(c,page,"clock_plate");
     live_label(c,page,"clock",s.sudden>=0?"Tiebreak":clock,26);
   }
+  const bool tournament=tournament_hud(s);
   const int total=int(s.fighters.size());
   for (int i=0;i<total;++i) {
     const auto& f=s.fighters[i];
     const auto color=seat_colors[s.rules.teams?f.team:i];
     const auto seat="seat_"+std::to_string(i+1);
     const auto box=element_rect(page,seat);
-    if (s.on("stock_hud") || s.on("percent_hud")) {
+    if (!tournament && (s.on("stock_hud") || s.on("percent_hud"))) {
       approved_art(c,page,seat);
       if (s.on("percent_hud")) live_label(c,page,seat+"_damage",std::to_string(int(f.percent))+"%",18,ivory);
       if (s.on("stock_hud")) {
@@ -4565,26 +4770,47 @@ void match_draw(UiCanvas& c,const State& s) {
       }
     }
     if(f.stock && s.profiles[f.profile].id=="f71")Ui::bar(c,box.x+53,box.y+41,83,3,f.spirit_ticks?f.spirit_ticks/1800.f:f.rebellion/100,f.spirit_ticks?mint:color);
-    if (s.on("signature_meter") && f.stock) Ui::bar(c,box.x+53,box.y+46,83,2,f.meter/100,mint);
+    if (!tournament && s.on("signature_meter") && f.stock) Ui::bar(c,box.x+53,box.y+46,83,2,f.meter/100,mint);
     if (f.stock && !f.revival && !f.stand) {
       special_effect(c,s,f);
-      auto point=project(s,f.p+glm::vec2(0,s.profiles[f.profile].height+.28f));
-      const bool off=point.x<32 || point.x>608 || point.y<72 || point.y>388;
-      if (!off || (s.camera_marker && s.on("offscreen_marker"))) {
-        point.x=std::clamp(point.x,30.f,610.f); point.y=std::clamp(point.y,70.f,385.f);
-        fill(c,{point.x-3,point.y,6,off?9.f:3.f},color);
-      }
-      if (f.shield) {
-        auto anchor=project(s,f.p+glm::vec2(-.37f,s.profiles[f.profile].height*.65f));
-        fill(c,{anchor.x,anchor.y,23,2},mint);
-      }
     }
     if (f.revival>25 && f.stock>=0 && s.ticks>0) {
       auto point=project(s,f.p);
-      point.x=std::clamp(point.x,32.f,606.f); point.y=std::clamp(point.y,72.f,386.f);
+      point.x=std::clamp(point.x,32.f,606.f); point.y=std::clamp(point.y,72.f,tournament ? 329.f : 386.f);
       fitted(c,{point.x-26,point.y-16,52,25},"KO",18,color);
     }
   }
+
+  if (tournament && (s.on("stock_hud") || s.on("percent_hud"))) tournament_damage(c,s);
+  if (s.camera_marker) {
+    std::array<FighterMarker,8> marker{};
+    for (int seat=0;seat<total;++seat) marker[seat]=fighter_marker(s,seat);
+    if (total==2 && marker[0].visible && marker[1].visible &&
+        std::abs(marker[0].x-marker[1].x)<26 && std::abs(marker[0].y-marker[1].y)<36) {
+      const float center=std::clamp((marker[0].x+marker[1].x)*.5f,42.f,598.f);
+      const float half=marker[0].x<=marker[1].x ? -13.f : 13.f;
+      marker[0].x=center+half;
+      marker[1].x=center-half;
+    }
+    for (int seat=0;seat<total;++seat) if (marker[seat].visible) {
+      const auto& point=marker[seat];
+      if (tournament) {
+        const auto art=seat==0 ? "marker-p1.png" : "marker-p2.png";
+        Ui::picture(c,std::string(tournament_art)+art,
+                    {std::clamp(point.x-12,15.f,601.f),point.y-42,seat==0?24.f:26.f,seat==0?38.f:39.f});
+      } else {
+        // Match the generated stock HUD plates while keeping the glyphs bright over arena art.
+        const auto color=marker_colors[s.rules.teams?s.fighters[seat].team:seat];
+        const auto text=[&](const std::string& glyph,int size,float y) {
+          const float x=point.x-hud_named_text_w(tournament_font,size,glyph)*.5f;
+          hud_put_named_text(c.px,c.w,c.h,tournament_font,size,x,y,color,glyph,2);
+        };
+        text("P"+std::to_string(seat+1),14,point.y-37);
+        text("\xE2\x96\xBC",17,point.y-22);
+      }
+    }
+  }
+
 
   for (const auto& o:s.objects) {
     if (o.owner<0 || o.kind!=Object::Kind::Generic) continue;
@@ -4620,14 +4846,27 @@ void match_draw(UiCanvas& c,const State& s) {
 }
 }
 
+FighterMarker fighter_marker(const State& s,int seat) {
+  if (s.screen!=Screen::Match || seat<0 || seat>=int(s.fighters.size())) return {};
+  const auto& f=s.fighters[seat];
+  if (!f.stock || f.revival || f.stand) return {};
+  const auto point=project(s,f.p+glm::vec2(0,s.profiles[f.profile].height+.28f));
+  const float floor=tournament_hud(s) ? 333.f : 385.f;
+  const bool off=point.x<32 || point.x>608 || point.y<72 || point.y>floor+3;
+  if (off && (!s.camera_marker || !s.on("offscreen_marker"))) return {};
+  return {std::clamp(point.x,30.f,610.f),std::clamp(point.y,70.f,floor),true};
+}
+
 bool scene(const Game& g, View& v, bool inspection) {
   if (!owns(g)) return false;
   const auto& s=*g.platform_fight;
   v.sky={.105f,.16f,.23f}; v.ambient={.46f,.47f,.51f}; v.sun=glm::normalize(glm::vec3(-.2f,1,1)); v.fog={};
-  if (s.screen==Screen::Results && s.results) {
+  if (s.screen==Screen::Results && s.results && !ko_stage_hold(s)) {
     v.sky={0,1,0};
     v.view=glm::lookAt(glm::vec3(0,0,9),glm::vec3(0),glm::vec3(0,1,0));
-    v.proj=glm::ortho(-320.f/84,320.f/84,-240.f/84,240.f/84,.1f,20.f);
+    const auto* winner=show_winner(s);
+    const float zoom=winner ? victory_scale(s.profiles[winner->profile]) : 84.f;
+    v.proj=glm::ortho(-320.f/zoom,320.f/zoom,-240.f/zoom,240.f/zoom,.1f,20.f);
     return true;
   }
   const float dx = s.reduce_motion || !s.camera_shake || !s.on("shake") ? 0 : ((s.shake%2)?1.f:-1.f)*s.shake/7.f*s.view_width/320;
@@ -4998,18 +5237,28 @@ void render_move_pose(const State& s,const std::string& clip,int frame) {
 void render(const Game& g, bool inspection) {
   if (!owns(g)) return;
   const auto& s=*g.platform_fight;
-  if (s.screen==Screen::Results && s.results && s.winner>=0) {
+  const bool stage_hold=ko_stage_hold(s);
+  if (s.screen==Screen::Results && s.results && s.winner>=0 && !stage_hold) {
+    if (const auto* winner=show_winner(s)) {
+      victory_actor(s,*winner);
+      return;
+    }
     for (const auto& f:s.fighters) if (f.team==s.winner) {
       Fighter actor{};
       actor.profile=f.profile;
       actor.p={0,-.66f};
+      actor.ko=f.ko;
+      const auto& winner_profile=s.profiles[f.profile];
+      const bool paired=winner_profile.companion()&&s.on("fighter_companion");
+      if(paired)actor.p.x=-.24f;
       actor_draw(s,actor,true);
+      if(paired)draw_mochi(winner_profile.preview_dir.empty()?asset_root+"fighters/":winner_profile.preview_dir,"win",{.56f,-.66f},-1,float(s.ticks),1.f);
       break;
     }
     return;
   }
   if (s.screen==Screen::Title || s.screen==Screen::Arena || s.screen==Screen::Roster || s.screen==Screen::Rules ||
-      s.screen==Screen::Results || s.screen==Screen::Creator || s.screen==Screen::Keys && s.keys_from==Screen::Title) return;
+      (s.screen==Screen::Results && !stage_hold) || s.screen==Screen::Creator || s.screen==Screen::Keys && s.keys_from==Screen::Title) return;
   const auto& a=s.arenas[s.arena];
   if(a.id=="ovation"){
     const std::string root=s.arenas.size()==8 ? asset_root+"arenas/ovation/" : "res://work/competitive-eight/ovation/preview/";
@@ -5369,12 +5618,72 @@ void render(const Game& g, bool inspection) {
   orehagora_draw(s);
   cth_draw(s);
   lim_draw(s);
+  teq_draw(s);
+  boni_draw(s);
+  pvs_draw(s);
+  kei_draw(s);
+  for(const auto& f:s.fighters)if(s.profiles[f.profile].tiger&&f.stock>0&&!f.revival){
+    const auto& p=s.profiles[f.profile];
+    auto h=tiger_heart(f);
+    auto dir=p.preview_dir.empty()?asset_root+"fighters/":p.preview_dir;
+    kei_prop(dir+p.id+(f.tiger.crack?"_heart_cracked.glb":"_heart.glb"),glm::vec2(h),h.z/.2f,1.570796f,0,1.04f);
+    fight_effect_mesh("halo_ring",{h.x,h.y,1.f},{h.z*2.65f,h.z*2.65f,1},0,f.tiger.crack?glm::vec3(.76f,.78f,.83f):glm::vec3(1,.12f,.17f));
+    glm::vec3 tint=f.tiger.crack?glm::vec3(.5f):f.tiger.strain>=24?glm::vec3(1,.12f,.04f):f.tiger.strain>=12?glm::vec3(1,.55f,.1f):glm::vec3(1,.87f,.34f);
+    if(tiger_plate(f)||f.tiger.strain>=12||f.tiger.crack||(f.action==Action::Special&&f.variant==3)||f.action==Action::Taunt)
+      for(int side:{-1,1}){
+        const auto q=glm::vec2(h)+glm::vec2((h.z+.07f)*side,0);
+        fight_effect_span(q+glm::vec2(-.04f*side,.14f),q+glm::vec2(.05f*side,0),.048f,1.12f,tint);
+        fight_effect_span(q+glm::vec2(.05f*side,0),q+glm::vec2(-.04f*side,-.14f),.048f,1.12f,tint);
+        if(tiger_plate(f))fight_effect_span(f.p+glm::vec2(.34f*side,1.52f),f.p+glm::vec2(.57f*side,1.37f),.055f,.79f,tint);
+      }
+    if(f.action==Action::Signature&&f.frame>=24&&f.frame<68){
+      float r=(f.frame>=64?3.2f:1.9f)+.16f*((f.frame-24)%8);
+      fight_effect_mesh("halo_ring",{f.p.x+.4f*f.facing,f.p.y+.84f,.87f},{r,r,1},0,tint);
+    }
+  }
+  for(const auto& f:s.fighters)if(s.profiles[f.profile].bee&&f.stock>0&&!f.revival){
+    const glm::vec3 cyan{.28f,.93f,1.f},gold{1,.76f,.23f},dim{.18f,.23f,.33f};
+    auto spark=[&](glm::vec2 q,float r,glm::vec3 color){
+      for(auto axis:{glm::vec2(r,0),glm::vec2(0,r)})boni_quad(q-axis,q+axis,r*.44f,color,.22f);
+    };
+    for(int n=0;n<2;n++)fight_effect_mesh("halo_diamond",{f.p.x+.22f*n-.11f,f.p.y+1.39f,.64f},{.74f,.84f,1},0,n<f.bee.pips?cyan:dim);
+    if(f.action==Action::Special&&f.variant==3)fight_effect_mesh("halo_ring",{f.p.x,f.p.y-.04f,.4f},{1.22f,.32f,1},0,cyan);
+    const auto a=f.action;
+    const int v=f.variant;
+    const bool run=a==Action::Special&&v==1;
+    if((a==Action::Tilt||a==Action::Heavy||a==Action::Air||a==Action::Dash||a==Action::Jab||run||f.pummel)&&
+       (f.pummel||(f.frame>=f.move.start-3&&f.frame<f.move.start+f.move.active))){
+      bool back=a==Action::Air&&v==2||a==Action::Heavy&&v==2&&f.frame>=20;
+      bool up=(a==Action::Tilt||a==Action::Heavy)&&v==1||a==Action::Air&&v==3;
+      bool down=a==Action::Air&&v==4;
+      float reach=f.pummel?.53f:run?.56f:f.move.reach;
+      auto from=f.p+glm::vec2(0,.33f);
+      auto to=f.p+glm::vec2(f.facing*(up?.2f:down?.06f:back?-reach:reach),up?1.28f:down?-.47f:(a==Action::Tilt||a==Action::Heavy)&&v==2?.12f:.52f);
+      if(run&&f.frame>=21)to=f.bee.goal+glm::vec2(0,.52f);
+      const bool tip=run?f.frame>=21:f.frame>=f.move.start&&f.frame<f.move.start+2;
+      fight_effect_span(from,to,.064f,.55f,{.26f,.57f,.88f});
+      fight_effect_span(from,to,.031f,.61f,{.88f,.97f,1});
+      fight_effect_mesh("halo_diamond",{to,.67f},glm::vec3(tip?1.04f:.42f),.4f,cyan);
+      if(tip)fight_effect_mesh("halo_diamond",{to,.72f},glm::vec3(.63f),.4f,{1,1,1});
+    }
+    if(f.kei.has_orb){
+      const auto pin=f.kei.orb+glm::vec2(0,.18f);
+      boni_quad(f.p+glm::vec2(0,.38f),pin,.015f,cyan,.04f);
+      spark(pin,.19f,cyan);spark(pin,.08f,gold);
+    }
+    if(f.action==Action::Special&&!f.variant&&f.frame<12)spark(f.p+glm::vec2(f.facing*(.8f+.1f*f.bee.aim),.18f),.12f,gold);
+    if(f.action==Action::Special&&f.variant==3)for(int n=1;n<=3;++n)spark(f.p-glm::vec2(0,n*.14f),.046f,cyan);
+    if(f.action==Action::Signature&&f.frame<=60)for(int n=0;n<5;++n)spark(f.bee.origin+glm::vec2(f.facing*2.5f+n-2.f,.82f),f.frame>=30+6*n?.26f:.11f,n==4?gold:cyan);
+    if(f.action==Action::Taunt&&f.variant==1&&f.frame>12&&f.frame<40)spark(f.p+glm::vec2(.3f*f.facing,1.6f),.18f,gold);
+  }
   if (s.rules.hazards) {
     const float t=s.ticks/60.f;
     if(a.hazard==2) prop("a02_carrier",5*std::sin(t*.785398f),2.4f);
     if(a.hazard==6) for(int side:{-1,1}) prop("a06_lift",side*4.6f,2.75f+side*.95f*std::sin(t*.785398f));
     if(a.hazard==8) prop("a08_moving_shelf",6*std::sin(t*.628319f),2.8f);
   }
+  draw_stock_flash(s);
+  for(int seat=0;seat<int(s.fighters.size());++seat) draw_guard_shell(s,seat);
   for (const auto& f:s.fighters) if (f.stock && !f.revival && !(f.protection && !f.stand && f.protection%10>7 && !(s.profiles[f.profile].id=="f49" && (f.action==Action::Signature || f.action==Action::Special)))) actor_draw(s,f,false);
 }
 bool draw(const Game& g,uint8_t* px,int w,int h,glm::vec2 cursor) {
@@ -5382,7 +5691,7 @@ bool draw(const Game& g,uint8_t* px,int w,int h,glm::vec2 cursor) {
   const auto& s=*g.platform_fight;
   // The fighter is always rendered within the native gameplay frame. The shell scales that frame for presentation.
   UiCanvas canvas{g,px,w,h,cursor};
-  if (s.screen==Screen::Match || s.screen==Screen::Loading) match_draw(canvas,s);
+  if (s.screen==Screen::Match || s.screen==Screen::Loading || ko_stage_hold(s)) match_draw(canvas,s);
   else menu_draw(canvas,s);
   if (s.toast_time) {
     plate(canvas,{422,447,176,28},mint,navy);

@@ -15,10 +15,47 @@ build/bin/RelWithDebInfo/OreEngine.exe --judge side ref.png ore --view 3q       
 build/bin/RelWithDebInfo/OreEngine.exe --judge sheet @creatures                   # contact sheet, each labelled
 build/bin/RelWithDebInfo/OreEngine.exe --judge sheet wolf boar goat --cols 3 --out ../library/pregen/sheets/three.png
 build/bin/RelWithDebInfo/OreEngine.exe --judge room "barn"                        # a room record from its own camera
+build/bin/RelWithDebInfo/OreEngine.exe --judge room-registered scene.json --out front.png
 build/bin/RelWithDebInfo/OreEngine.exe --judge game "walking simulator"           # a game record 5 s in (past its menu), HUD on
 build/bin/RelWithDebInfo/OreEngine.exe --judge check                              # the test: RESULT PASS / FAIL
 build/bin/RelWithDebInfo/OreEngine.exe --judge model ore --clip capoeira --at 1.2  # a body 1.2 s into any clip (default idle at 0)
 ```
+
+### Registered orthographic room capture
+
+Use a shell with the registered-capable `ore_room.exe` beside it. The explicit command requires a scene JSON and an output path.
+
+```powershell
+& $oreShell --data $dataRoot --judge room-registered $scenePath --out $pngPath
+```
+
+The scene uses the normal room environment and item records, with this camera in render-space XYZ and metres.
+
+```json
+{
+  "cam": {
+    "mode": "registered_raw",
+    "projection": "orthographic",
+    "eye": [0, 0.95, 4],
+    "target": [0, 0.95, 0],
+    "up": [0, 1, 0],
+    "frame_px": [724, 724],
+    "px_per_m": 300
+  },
+  "sky": "#383349",
+  "ambient": "#cbcbcb",
+  "sun": [-40, -35],
+  "items": [{"glb": "res://assets/props/study/model.glb", "p": [0, 0, 0]}]
+}
+```
+
+Use the reviewed pose and up vector directly. The Sentinel register specifies T/Y/N, so convert each vector to XYZ as `(-T, Y, N)` before submitting it. The actor-left camera becomes `eye: [4, 0.95, 0]` with the same target and up as front. The overhead camera is `eye: [0, 4, 0]`, `target: [0, 0, 0]`, `up: [0, 0, -1]`.
+
+The output is a top-row-first RGBA PNG at the requested framebuffer dimensions. Each axis spans its frame dimension divided by pixels per metre. The target projects to the continuous frame centre and pixel `(i, j)` samples `(i + 0.5, j + 0.5)`. The depth range is 0.05 to 4000 m from the eye. Registered frames bypass vertex snapping and panel composition.
+
+Require a zero exit code and the requested PNG dimensions before using a capture. Use a fresh output path and treat any existing image as stale on failure. The registered command fails on invalid camera fields, unsupported framebuffer dimensions or a native render error. Ordinary `--judge room` continues to use `cam.p`, `cam.look` and optional `cam.fov` for its captioned perspective preview.
+
+Run the native calibration with `python engine/tests/judge_registered_test.py <isolated-OreEngine.exe> <new-evidence-directory>`.
 
 ## What a name can be
 - a creature in `game/sandbox/creatures.json` (`wolf`, `tallerman`): its model with the tint, colours and scale the

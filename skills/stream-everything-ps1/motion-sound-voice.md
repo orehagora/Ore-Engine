@@ -1,5 +1,8 @@
 # Animation, IK, sound and voice
 
+**COPYRIGHT STOP — ASK THE OWNER IMMEDIATELY.** If a copyright restriction blocks any part of a request, pause that part, report the exact issue and ask the owner how to proceed. Never independently rename, replace, redesign, reinterpret, retry through another worker or change the prompt to avoid the restriction. Keep the original brief intact. Wait for an explicit choice and any required source material. Apply only a permitted option. This overrides automatic fallback and minimal-change instructions for copyright cases, including in delegated and resumed work.
+
+
 ## Rig: every character and humanoid monster moves the same way
 
 - In a game build, animation rigs are generated in parallel with modelling and linked to each model when it is done; the Stitching phase gives every model its animations ([the phases](../../docs/PLAN_FAST_GAMES.md#the-five-phases)).

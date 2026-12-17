@@ -11,7 +11,7 @@
 #include <string_view>
 
 namespace {
-constexpr const char* provider_names[] = {"Claude", "Codex"};
+constexpr const char* provider_names[] = {"Archived usage", "Codex"};
 constexpr const char* provider_keys[] = {"claude", "codex"};
 constexpr const char* cue = "pickup_gem";
 constexpr uint64_t cue_interval = 3200;
@@ -270,17 +270,19 @@ void UsageDisplay::draw_details() const {
   const auto remainder = (providers_[0].tokens % tokens_per_coin + providers_[1].tokens % tokens_per_coin) % tokens_per_coin;
   ImGui::TextDisabled("1 coin per 10,000 tokens  |  %llu / 10,000 toward next coin", remainder);
   if (ImGui::BeginTable("##providers", 2, ImGuiTableFlags_BordersInnerV | ImGuiTableFlags_SizingFixedFit)) {
-    for (size_t i = 0; i < providers_.size(); ++i) {
+    for (const size_t i : {size_t{1}, size_t{0}}) {
       const auto& p = providers_[i];
       ImGui::TableNextColumn();
-      ImGui::TextColored(chrome::color(live_[i] ? chrome::ready : chrome::text), "%s  %s", provider_names[i], live_[i] ? "Live" : "Idle");
+      if (i == 1)
+        ImGui::TextColored(chrome::color(live_[i] ? chrome::ready : chrome::text), "%s  %s", provider_names[i], live_[i] ? "Live" : "Idle");
+      else
+        ImGui::TextUnformatted(provider_names[i]);
       if (i == 1) ImGui::TextUnformatted("ChatGPT subscription");
-      if (i == 1 && !p.tokens) continue;
-      if (i == 1) ImGui::TextDisabled("Historical API usage");
       if (!p.available) {
         ImGui::TextDisabled("Usage unavailable");
         continue;
       }
+      if (i == 1 && p.api_seconds && *p.api_seconds > 0) ImGui::TextDisabled("Includes historical API usage");
       ImGui::Text("%llu tokens", p.tokens);
       ImGui::TextUnformatted(cost(p.usd, p.estimated, p.unknown, false).c_str());
       ImGui::Text("Provider time  %s", duration(p.elapsed(utc_now, live_[i])).c_str());

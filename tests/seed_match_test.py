@@ -50,7 +50,10 @@ try:
     room = next((r for r in after["room"].values() if r.get("match_est")), {})
     check("shell" in room.get("match", {}), "a room record gets its shell and items scored")
     unscored = [k for k in after["streamer"] if k not in answers and not any(k in v.get("_aliases", []) for v in answers.values())]
-    check(all("match" not in after["streamer"][k] for k in unscored if k != kept), "records with no judged score get no match (%d)" % len(unscored))
+    # The live library includes previously matched presets without current answer keys.
+    # Preserve those matches and check that the seeder adds none to unscored records.
+    check(all(after["streamer"][k] == data["streamer"][k] for k in unscored),
+          "records with no judged score stay unchanged (%d)" % len(unscored))
     text = open(prompts, encoding="utf-8").read()
     code, out = run("--write")
     check(code == 0 and open(prompts, encoding="utf-8").read() == text and "80-90: 0" in out, "a second --write changes nothing")

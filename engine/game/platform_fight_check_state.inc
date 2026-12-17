@@ -265,6 +265,78 @@ static int state_lim_3(State& s,const std::function<void()>& setup,std::string& 
   return 1;
 }
 
+static int state_teq_3(State& s,const std::function<void()>& setup,std::string& note){
+  setup();
+  auto& f=s.fighters[0];
+  const int want=s.on("fighter_lean_window")?1:0;
+  if(f.action!=Action::Special || f.variant!=3 || f.teq.rock!=1 || f.teq.lean!=want)return 0;
+  auto t=state_trace(s,90);
+  const int stop=state_first(t,[](const state_tick& k){return k.action!=Action::Special || k.variant!=3;});
+  const int open=state_first(t,[](const state_tick& k){return teq_window(k.caster.teq)!=0;});
+  const int gone=state_first(t,[](const state_tick& k){return k.caster.teq.lean==0;});
+  note="lean "+std::to_string(want)+" stop i"+std::to_string(stop)+" open i"+std::to_string(open)+" gone i"+std::to_string(gone);
+  if(stop<12 || stop>15)return 0;
+  if(want){
+    if(open<0 || gone<0)return 0;
+    note+=" clock "+std::to_string(t[open].caster.teq.clock)+" lean_life "+std::to_string(gone-open);
+    if(t[open].caster.teq.clock<14 || t[open].caster.teq.clock>15 || gone-open<58 || gone-open>61)return 0;
+  }else if(open>=0)return 0;
+  for(const auto& k:t){
+    if(state_struck(k.foe))return 0;
+    for(const auto& o:k.born)if(o.impact.damage>0)return 0;
+  }
+  return 1;
+}
+
+static int state_boni_3(State& s,const std::function<void()>& setup,std::string& note){
+  setup();
+  auto& f=s.fighters[0];
+  if(f.action!=Action::Special || f.variant!=3 || !f.boni.hush || f.move.total!=24)return 0;
+  auto t=state_trace(s,40);
+  const int stop=state_first(t,[](const state_tick& k){return k.action!=Action::Special || k.variant!=3;});
+  const int low=state_first(t,[](const state_tick& k){return k.caster.boni.low;});
+  note="hush stop i"+std::to_string(stop)+" low i"+std::to_string(low);
+  if(stop<22 || stop>25 || low<0 || low>4)return 0;
+  for(const auto& k:t){
+    if(state_struck(k.foe))return 0;
+    for(const auto& o:k.born)if(o.impact.damage>0)return 0;
+  }
+  return 1;
+}
+
+static int state_pvs_3(State& s,const std::function<void()>& setup,std::string& note){
+  setup();
+  auto& f=s.fighters[0];
+  if(f.action!=Action::Special || f.variant!=3 || f.pvs.down!=2 || f.move.total!=44)return 0;
+  f.pvs.stamina=8;
+  auto t=state_trace(s,50);
+  const int stop=state_first(t,[](const state_tick& k){return k.action!=Action::Special || k.variant!=3;});
+  const int fed=state_first(t,[](const state_tick& k){return k.caster.pvs.stamina>=13.9f;});
+  note="snack stop i"+std::to_string(stop)+" fed i"+std::to_string(fed);
+  if(stop<42 || stop>45 || fed<16 || fed>21)return 0;
+  for(const auto& k:t){
+    if(state_struck(k.foe))return 0;
+    for(const auto& o:k.born)if(o.impact.damage>0)return 0;
+  }
+  return 1;
+}
+
+static int state_kei_3(State& s,const std::function<void()>& setup,std::string& note){
+  setup();
+  auto& f=s.fighters[0];
+  if(f.action!=Action::Special || f.variant!=3 || f.kei.down!=1 || f.move.total!=30)return 0;
+  auto t=state_trace(s,45);
+  const int stop=state_first(t,[](const state_tick& k){return k.action!=Action::Special || k.variant!=3;});
+  const int orb=state_first(t,[](const state_tick& k){return k.caster.kei.has_orb;});
+  note="orb set i"+std::to_string(orb)+" stop i"+std::to_string(stop);
+  if(stop<28 || stop>31 || orb<10 || orb>13)return 0;
+  for(const auto& k:t){
+    if(state_struck(k.foe))return 0;
+    for(const auto& o:k.born)if(o.impact.damage>0)return 0;
+  }
+  return 1;
+}
+
 int special_state_check(State& s, int fighter, int direction, const std::function<void()>& setup, std::string& note) {
   const std::string id=s.profiles[fighter].id;
   if(id=="f13"&&direction==3)return state_f13_3(s,setup,note);
@@ -275,5 +347,23 @@ int special_state_check(State& s, int fighter, int direction, const std::functio
   if(id=="c_ctho"&&direction==0)return state_ctho_0(s,setup,note);
   if(id=="c_ctho"&&direction==3)return state_ctho_3(s,setup,note);
   if(id=="c_ladylimee"&&direction==3)return state_lim_3(s,setup,note);
+  if(id=="c_teqy"&&direction==3)return state_teq_3(s,setup,note);
+  if(id=="c_bonimonmon"&&direction==3)return state_boni_3(s,setup,note);
+  if(id=="c_pvstel_blu"&&direction==3)return state_pvs_3(s,setup,note);
+  if(id=="c_tiger_heart"&&direction==3){
+    setup();
+    for(const auto& k:state_trace(s,50))if(k.caster.tiger.mend>0){note="Mend cooldown started";return 1;}
+    return 0;
+  }
+  if(id=="c_cosmic_bee"&&(direction==0||direction==3)){
+    setup();
+    auto trace=state_trace(s,30);
+    for(const auto& k:trace){
+      if(direction==0&&k.caster.kei.has_orb&&k.caster.kei.orb_life>0){note="Star Pin placed";return 1;}
+      if(direction==3&&k.caster.bee.pips==1&&!k.caster.grounded&&k.caster.p.y>.5f){note="hover lift and pip spent";return 1;}
+    }
+    return 0;
+  }
+  if(id=="c_keitoesque"&&direction==3)return state_kei_3(s,setup,note);
   return -1;
 }

@@ -1,5 +1,8 @@
 # Room prompt -> the streamer's surroundings
 
+**COPYRIGHT STOP — ASK THE OWNER IMMEDIATELY.** If a copyright restriction blocks any part of a request, pause that part, report the exact issue and ask the owner how to proceed. Never independently rename, replace, redesign, reinterpret, retry through another worker or change the prompt to avoid the restriction. Keep the original brief intact. Wait for an explicit choice and any required source material. Apply only a permitted option. This overrides automatic fallback and minimal-change instructions for copyright cases, including in delegated and resumed work.
+
+
 The room is what the webcam sees behind and around the streamer. It is its own 3D world, always loaded beside the game.
 
 ## Rules

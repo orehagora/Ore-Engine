@@ -570,7 +570,7 @@ static void ai_checks(Boxes& scene, const std::string& scratch) {
             !json_in("no such part", taught[0].value("gear", Json::array())) && (json_in("curly", hair) || json_in("afro", hair) || json_in("mop", hair)),
         "the answer teaches the words (a noun, an unknown part dropped), nothing is saved as a preset: curly hair " + rec["swap"].dump());
   check(contains(side("head").value("face_tags", Json::array()).dump(), "beard"), "bearded face from the learned gear");
-  check(begins_with(scene.status["streamer"], "Asked the AI"), "the answer is shown in the streamer area: " + scene.status["streamer"]);
+  check(begins_with(scene.status["streamer"], "Asked Worker"), "the answer is shown in the streamer area: " + scene.status["streamer"]);
   int palettes = 0;
   for (auto& r : Lib::read(Lib::REQUESTS, Json::array()))
     palettes += r.value("gear", "") == "painter's palette" && json_in("bob ross", r.value("words", Json::array()));
@@ -1512,6 +1512,16 @@ static void stream_room_checks(const std::string& scratch) {
   bool real_shown = stream._chat_count == live0 + 1 && stream._chat_lines.back().text == "hi from twitch";
   stream.live_chat = false;
   check(made_up == 0 && real_shown, "live chat: 5 s and 20 deaths add no made-up lines (" + std::to_string(made_up) + "); a real message still shows");
+  stream._chat_line("first", "pixelpete");
+  const auto first_colour = stream._chat_lines.back().colour;
+  for (auto name : Stream::NAMES) stream._chat_line("hello", name);
+  std::set<std::string> regular_colours;
+  for (const auto& line : stream._chat_lines) if (line.text == "hello") regular_colours.insert(line.colour);
+  stream._chat_line("again", "PIXELPETE");
+  check(first_colour == stream._chat_lines.back().colour && regular_colours.size() == std::size(Stream::NAMES),
+        "regular chatters have distinct, case-insensitive stable colours");
+  stream.chat_in("tester", "hello", false, "88abff");
+  check(stream._chat_lines.back().colour == "88abff", "room displays the viewer's chosen colour");
   // the frame-rate watchdog (stream.gd _process): two seconds in a row under tune.json min_fps, after the first six
   Watchdog dog;
   int fired = 0, at = -1;
@@ -2114,7 +2124,7 @@ static void stage_one_checks(std::map<std::string, std::string>& before) {
            {" WoW! ", "world_of_warcraft"}, {"BOI", "the_binding_of_isaac_rebirth"},
            {"binding of isaac", "the_binding_of_isaac"}, {"The Binding of Isaac: Rebirth", "the_binding_of_isaac_rebirth"},
            {"Val", "valorant"}, {"VaLo", "valorant"}, {"wow", "world_of_warcraft"},
-           {"Conker's BFD", "conker_s_bad_fur_day"}, {"Pokémon Red", "pokemon_red_and_blue"}}) {
+           {"Conker's BFD", "conker_s_bad_fur_day"}, {"PokÃƒÂ©mon Red", "pokemon_red_and_blue"}}) {
     const Json resolved = Lib::resolve("game", prompt);
     std::string canonical = slug;
     std::replace(canonical.begin(), canonical.end(), '_', ' ');
@@ -2396,18 +2406,18 @@ static int checks() {
     check(fabsf(slope_floor(r, 12, 0) - 2) < 1e-4f && fabsf(slope_floor(r, 8, 0) - 3) < 1e-4f && fabsf(slope_floor(r, 10, 0.9f) - 2.5f) < 1e-4f && slope_floor(r, 10, 1.1f) < -1e8f && slope_floor(r, 7.9f, 0) < -1e8f,
           "slope_floor: a turned ramp's surface from its low end to its top, nothing beside it");
   }
-  { // core/stream_mode.h: the owner's three stream modes (Ore Studio's top bar, tune.json "stream_mode")
+  { // core/stream_mode.h: the owner's stream modes (Ore Studio's top bar, tune.json "stream_mode")
     bool round = true;
-    for (StreamMode m : {StreamMode::GameEngine, StreamMode::GamePlaying, StreamMode::HudEngine}) round &= stream_mode_parse(stream_mode_key(m)) == m;
+    for (StreamMode m : {StreamMode::GameEngine, StreamMode::GamePlaying, StreamMode::HudEngine, StreamMode::JustChilling}) round &= stream_mode_parse(stream_mode_key(m)) == m;
     check(round && std::string(stream_mode_key(StreamMode::HudEngine)) == "hud_engine",
           "stream_mode_saved_key_reads_back_as_the_same_mode");
     check(stream_mode_parse("") == StreamMode::GameEngine && stream_mode_parse("nonsense") == StreamMode::GameEngine,
           "stream_mode_missing_or_unknown_setting_is_game_engine");
     check(stream_game_may_change(StreamMode::GameEngine) && !stream_game_may_change(StreamMode::GamePlaying) &&
-              !stream_game_may_change(StreamMode::HudEngine),
+              !stream_game_may_change(StreamMode::HudEngine) && !stream_game_may_change(StreamMode::JustChilling),
           "stream_mode_game_changes_only_in_game_engine");
     check(stream_game_worker_runs(StreamMode::GameEngine) && stream_game_worker_runs(StreamMode::GamePlaying) &&
-              !stream_game_worker_runs(StreamMode::HudEngine),
+              !stream_game_worker_runs(StreamMode::HudEngine) && !stream_game_worker_runs(StreamMode::JustChilling),
           "stream_mode_hud_engine_stops_the_game_worker");
   }
   { // shell/theme_file.h: every shell theme (assets/menus/themes/README.md) has its 16 colours and right-sized art
@@ -3076,6 +3086,22 @@ static int tip_checks() {
   check(audience && audience->kind == StreamAudience::Chat && audience->viewer == "Viewer" &&
         audience->id == "message-id" && audience->user_id == "viewer-id", "normalized audience chat keeps viewer and moderation IDs");
   check(!read_stream_audience(chat, "other"), "audience chat is scoped to the connected channel");
+  ChatColours colours;
+  auto live_colour = [&] { return colours.resolve(read_stream_audience(chat, "ore").value()); };
+  auto& author = chat["data"]["author"];
+  check(live_colour().empty(), "no selected chat colour uses the stable fallback");
+  author["color"] = "#8AE020";
+  check(live_colour() == "8ae020", "chat honours the viewer's RGB colour");
+  author.erase("color");
+  author["name"] = "VIEWER";
+  check(live_colour() == "8ae020", "missing colour and a renamed viewer keep the selected colour");
+  author["color"] = "zzzzzz";
+  check(live_colour() == "8ae020", "bad chat colour does not overwrite a valid one");
+  author["color"] = "#40a0ff";
+  check(live_colour() == "40a0ff", "a new colour takes effect immediately");
+  author["id"] = "someone-else";
+  author.erase("color");
+  check(live_colour().empty(), "different accounts with the same display name do not share preferences");
   chat["data"] = {{"event", "message_deleted"}, {"message_id", "message-id"}};
   audience = read_stream_audience(chat, "ore");
   check(audience && audience->kind == StreamAudience::Delete && audience->id == "message-id", "moderation supplies the message to drop");

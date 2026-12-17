@@ -15,6 +15,9 @@ void hud_preload_menu(const nlohmann::json& record);
 // rgba: bottom row first (glReadPixels order); pointer: the mouse in the picture's pixels (hover, the cursor stack)
 void hud_draw(const Game& g, uint8_t* rgba, int w, int h, glm::vec2 pointer = glm::vec2(-1),
               HudTextLayer* text_layer = nullptr, glm::ivec2 origin = {});
+// Compare the timer's top-center region against expected glyphs over the unbound 640 x 480 HUD.
+bool hud_speedrun_glyphs_match(const std::vector<uint8_t>& unbound, const std::vector<uint8_t>& actual,
+                               const std::string& expected_time);
 void hud_present(Game& g, uint8_t* scene, PictureSize native, PictureSize output,
                  std::vector<uint8_t>& frame, glm::vec2 pointer = glm::vec2(-1));
 // A mouse button pressed at a pixel of the game's picture (top row 0; button 1 left, 2 right, 4 / 5 wheel up / down):

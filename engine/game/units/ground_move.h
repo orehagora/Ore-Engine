@@ -5,6 +5,20 @@
 
 namespace GroundMove {
 
+struct StaminaPool {
+  double stamina = 100, max = 100, rest = 0;
+  bool winded = false;
+
+  bool spend(double cost) {
+    if (cost <= 0) return true;
+    if (stamina < cost) return false;
+    stamina -= cost;
+    rest = 0;
+    if (stamina <= 1e-9) stamina = 0, winded = true;
+    return true;
+  }
+};
+
 inline float jump_height(const nlohmann::json& record, float fallback) {
   const auto rule = record.find("ground_jump");
   if (rule == record.end()) return fallback;

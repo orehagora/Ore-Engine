@@ -72,6 +72,7 @@ target_sources(ore_game PRIVATE game/swim.h game/swim.cpp game/swim_checks.cpp) 
 target_sources(ore_game PRIVATE game/melee.h game/melee.cpp game/melee_checks.cpp) # third_person_melee_combat
 target_sources(ore_game PRIVATE game/economy.h game/economy.cpp game/economy_checks.cpp) # management_economy
 target_sources(ore_game PRIVATE game/platform_fight.h game/platform_fight.cpp game/platform_fight_view.cpp)
+target_sources(ore_game PRIVATE game/procedural_moba.cpp game/pm_ui.cpp game/pm_session.cpp game/pm_scene.cpp)
 target_sources(ore_game PRIVATE game/floodworks.h game/floodworks.cpp game/floodworks_view.cpp game/floodworks_scene.cpp game/floodworks_world.cpp)
 target_sources(ore_game PRIVATE game/gridboard.h game/gridboard.cpp game/gridboard_checks.cpp) # grid_board_puzzle
 target_sources(ore_game PRIVATE game/deckrun.h game/deckrun.cpp game/deckrun_checks.cpp) # deck_run
@@ -130,7 +131,55 @@ foreach(t ore_core ore_game)
   target_precompile_headers(${t} PRIVATE <algorithm> <array> <chrono> <cmath> <filesystem> <functional> <map> <memory> <set> <string> <vector>
     <nlohmann/json.hpp> <glm/glm.hpp> <glm/gtc/matrix_transform.hpp>)
 endforeach()
+
+option(ORE_ROOF_MARKET_VERIFY "Build the isolated provisional Roof Market worker" OFF)
+if(ORE_ROOF_MARKET_VERIFY)
+  set(roof_verify "${CMAKE_CURRENT_SOURCE_DIR}/../work/ore-build-170802/native-verification")
+  cmake_path(NORMAL_PATH roof_verify)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  get_target_property(roof_shared_sources ore_game SOURCES)
+  list(REMOVE_ITEM roof_shared_sources game/main.cpp)
+  file(GLOB roof_worker_sources CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/game/roof_market/runtime/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/game/roof_market/view/*.cpp")
+  add_executable(ore_roof_market_verify EXCLUDE_FROM_ALL
+    ${roof_shared_sources} ${roof_worker_sources}
+    game/roof_market/contracts.h
+    game/roof_market/integration/campaign.cpp
+    game/roof_market/integration/session.cpp
+    game/roof_market/integration/autoplay.cpp
+    game/roof_market/integration/native.cpp
+    game/roof_market/integration/main.cpp)
+  target_include_directories(ore_roof_market_verify PRIVATE game)
+  target_compile_definitions(ore_roof_market_verify PRIVATE
+    ORE_ROOF_MARKET_VERIFY ORE_ROOF_MARKET_ARTIFACTS="${roof_verify}")
+  target_link_libraries(ore_roof_market_verify PRIVATE ore_core freetype ore_harfbuzz windowsapp ole32)
+  target_compile_options(ore_roof_market_verify PRIVATE /W3 /Z7 /MP6 /bigobj)
+  target_link_options(ore_roof_market_verify PRIVATE /DEBUG /INCREMENTAL:NO /STACK:8388608)
+  target_precompile_headers(ore_roof_market_verify PRIVATE game/game.h game/combat.h game/achievements.h
+    game/gdmath.h game/ui_kit.h game/pack.h)
+  set_target_properties(ore_roof_market_verify PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${roof_verify}/bin")
+
+  file(GLOB_RECURSE roof_binding_inputs CONFIGURE_DEPENDS
+    "${roof_verify}/../verification-plan/*.json"
+    "${roof_verify}/../lock/*.json"
+    "${roof_verify}/../final-prep/*.json"
+    "${roof_verify}/../final-prep/physical/edge-ledger.csv"
+    "${roof_verify}/../route-effective-170938-171226/*.csv"
+    "${roof_verify}/../route-effective-170938-171226/*.json")
+  set(roof_campaign "${roof_verify}/campaign/campaign.json")
+  add_custom_command(OUTPUT "${roof_campaign}"
+    COMMAND "${Python3_EXECUTABLE}" "${roof_verify}/campaign/bind_campaign.py" "${roof_campaign}"
+    DEPENDS "${roof_verify}/campaign/bind_campaign.py"
+            "${roof_verify}/../rules-approved-171226.json"
+            "${roof_verify}/../loading-batch.json"
+            "${roof_verify}/../jump-targets.csv" ${roof_binding_inputs}
+    VERBATIM)
+  add_custom_target(roof_market_campaign_data DEPENDS "${roof_campaign}")
+  add_dependencies(ore_roof_market_verify roof_market_campaign_data)
+endif()
 target_compile_options(ore_game PRIVATE /bigobj)
+target_link_options(ore_game PRIVATE /STACK:8388608)
 target_precompile_headers(ore_game PRIVATE game/game.h game/combat.h game/achievements.h game/gdmath.h game/ui_kit.h game/pack.h)
 foreach(t ore_game ore_room OreEngine ore_tests ore_core)
   target_compile_options(${t} PRIVATE /W3 /Z7 /MP6)

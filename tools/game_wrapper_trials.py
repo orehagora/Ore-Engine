@@ -454,7 +454,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("label", choices=tuple(WRAPPERS) + ("all",))
     parser.add_argument("--run", default=strftime("%Y%m%d-%H%M%S"))
-    parser.add_argument("--provider", choices=("offline", "claude"), default="offline")
+    parser.add_argument("--provider", choices=("offline", "codex"), default="offline")
     args = parser.parse_args()
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", args.run):
         parser.error("Run ID must contain only letters, digits, hyphens or underscores")

@@ -54,9 +54,10 @@ struct Stream {
 
   void puff_start(bool changed);
   bool puff_step(double dt);
+  bool chilling = false;
   void tick(double delta);   // one frame: the chat timer, then _puppet (unless the game is alone on screen)
   void _on_game(const std::string& event, const std::string& what);
-  void chat_in(const std::string& viewer, std::string text, bool real = true);
+  void chat_in(const std::string& viewer, std::string text, bool real = true, const std::string& colour = "");
   static std::string _read(const std::string& viewer, const std::string& text, const std::string& reply);
   static std::string _kind(const std::string& text);
   bool _related(const std::string& text);
@@ -78,7 +79,7 @@ struct Stream {
   void _talk(double delta);
   std::string _asker(const Json& ask);
   void _next_story();
-  int _chat_line(const std::string& text = "", const std::string& viewer = "");
+  int _chat_line(const std::string& text = "", const std::string& viewer = "", const std::string& colour = "");
   std::string chat_text() const; // _chat.text, the BBCode the monitor shows
   Json save() const;
   void load(const Json& j);

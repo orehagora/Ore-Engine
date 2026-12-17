@@ -91,14 +91,6 @@ float Stance::speed() const {
   return s * (winded ? f(cfg["winded"], "speed", 0.8f) : 1.0f);
 }
 
-bool Stance::spend(double n) {
-  if (n <= 0) return true;
-  if (stamina < n) return false;
-  stamina -= n, rest = 0;
-  if (stamina <= 1e-9) stamina = 0, winded = true;
-  return true;
-}
-
 struct StanceIn { bool sprint = false, crouch = false, prone = false, jump = false; float lean = 0; };
 
 bool Stance::step(Game& g, float dt) {

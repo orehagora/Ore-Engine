@@ -19,11 +19,10 @@
 // Events for achievements: "stance" (sprint, crouch, prone: /ev/stance/sprint), "slide", "mantle", "climb", "winded".
 #include "game.h"
 
-struct Stance {
+struct Stance : GroundMove::StaminaPool {
   nlohmann::json cfg;                // DEFAULTS with the record's "stances" merged over
   std::string now = "stand";         // stand, sprint, crouch, prone, slide
-  double stamina = 100, max = 100, rest = 0; // rest: seconds since stamina was last spent
-  bool winded = false, climbing = false;
+  bool climbing = false;
   float h = 1, lean = 0;             // the body's height now (part of standing, eased); lean -1 left .. 1 right (eased)
   float noise = 0;                   // metres a sound carries this step (0 standing still): what hearing creatures read
   float slide_t = 0, mantle_t = 0, mantle_secs = 0;
@@ -39,7 +38,6 @@ struct Stance {
   // The fixed step, before the world's own mover: picks the stance, spends and regrows stamina, starts and moves a
   // mantle. true: a mantle moved the body this step (skip the world's mover).
   bool step(Game& g, float dt);
-  bool spend(double n);              // for other bases (a dodge, a block, a heavy swing): take n if there is that much
   float speed() const;               // the stance's speed multiplier now (winded included; effects are the caller's)
   float eye(float stand_eye) const { return stand_eye * h; }
   float fov() const;                 // degrees added to the view

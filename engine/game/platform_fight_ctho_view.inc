@@ -104,9 +104,13 @@ void cth_draw(const State& s) {
     const auto& c=f.cth;
     const std::array<CthoPatch,5> shown{c.patches[0],c.patches[1],c.patches[2],c.leaving,c.leaving2};
     for (const auto& q:shown) {
-      if (!q.live || (q.blink>0 && (q.blink/2)%2) || (q.age>=240 && (q.age/4)%2)) continue;
+      if (!q.live) continue;
+      const bool flash=(q.blink>0 && (q.blink/2)%2) || (q.age>=240 && (q.age/4)%2);
+      if(flash&&!s.on("ground_zone_rim"))continue;
       const float depth=.2f*q.width/1.6f;
       cth_decal(p,std::string(q.colour?"patch_ripple":"patch_star")+(q.armed>=24 || q.blink>0?"":"_outline"),{q.at.x,q.at.y+.01f,0},q.width,depth);
+      ground_zone_draw(s,q.at,q.width,q.colour?0:1,q.colour?glm::vec3(.06f,.05f,.09f):glm::vec3(1,.86f,.08f),q.colour?glm::vec3(.8f,.72f,1):glm::vec3(.38f,.22f,0),
+                       !q.fading&&(q.armed>=24 || q.blink>0),true,flash);
       if (const Model* notch=cth_prop(p,"notch"))
         for (int k=0;k<std::clamp(q.port,1,4);++k)
           model_draw(*notch,glm::translate(glm::mat4(1),{q.at.x+q.width*.5f-.05f-.06f*k,q.at.y,depth*.5f}));

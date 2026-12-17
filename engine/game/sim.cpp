@@ -94,6 +94,8 @@
 #include "economy.h"
 #include "gridboard.h"
 #include "platform_fight.h"
+#include "pm_session.h"
+#include "platform_fight_presentation.h"
 #include "floodworks.h"
 #include "deckrun.h"
 #include "traverse.h"
@@ -901,6 +903,12 @@ static int stock_fight_capture(json record, const std::string& dir, bool rules_o
 #include "orehagora_proof.inc"
 #include "ctho_proof.inc"
 #include "ladylimee_proof.inc"
+#include "teqy_proof.inc"
+#include "boni_proof.inc"
+#include "pvs_proof.inc"
+#include "kei_proof.inc"
+#include "bee_proof.inc"
+#include "tiger_proof.inc"
 #include "fighter_pad_proof.inc"
 #include "fighter_feedback_sim.inc"
   if (!observatory && !shot("title",true)) return 2;
@@ -3264,6 +3272,8 @@ static int pic(const std::string& prompt, uint64_t seed, float seconds, const st
   return 0;
 }
 
+#include "doomer_take.inc"
+
 // Play a recorded first-person route with the same input path used by a player.
 static int relay_route(const std::string& filename, const std::string& output, const std::string& only, bool autoplay) {
   const json script = read_json(filename);
@@ -3854,6 +3864,138 @@ int box_bot(uint64_t seed, float seconds, const std::string& out, bool frames_to
 int box_mobs(uint64_t seed, const std::string& scene, float seconds, const std::string& out); // sim_box.cpp: creatures each second
 int box_fight(const std::string& script, const std::string& out);                  // sim_box.cpp: scripted fights
 
+static void speedrun_timer_checks() {
+  constexpr float dt = 1.f / 64;
+  constexpr int play_steps = 48;
+  constexpr const char* first_key = "speedrun timer check first";
+  constexpr const char* final_key = "speedrun timer check final";
+  const auto tmpl = record(TEMPLATE);
+  const json stage = {{"genre", "Walking sim"}, {"prompt", first_key}, {"title", "TIMER CHECK"},
+                      {"items", json::array()}, {"mover", tmpl.at("mover")}, {"cam", tmpl.at("cam")},
+                      {"start", {0, 0, 0}}, {"goal", {0, 0, -20}}, {"win_hold", 0.f}};
+  const json binding = {{"speedrun_timer", true}}; // The Studio binding in binding.json.
+  json off = stage, on = stage;
+  off["speedrun_timer"] = false;
+  on.update(binding);
+
+  const auto tick_to = [](Game& g, const char* state) {
+    for (int i = 0; i < 256 && g.state != state; ++i) g.physics(dt);
+    return g.state == state;
+  };
+  const auto enter = [&](Game& g, GodotRng& rng, const json& rec) {
+    quiet(g, rng);
+    g.ready();
+    g.ai = false;
+    g.test_ground = [](float x, float) { return x < 10 ? 0.f : -1e9f; };
+    g.load_record(Game::prepare(rec));
+    const bool titled = tick_to(g, "title");
+    for (int i = 0; i < 16; ++i) g.physics(dt);
+    const bool idle_clock = g.speedrun_seconds() == 0;
+    g.menu_choose(0);
+    check(titled && idle_clock && g.state == "play" && g.speedrun_seconds() == 0,
+          "speedrun timer: loading and waiting at the title consume no time");
+  };
+  const std::vector<uint8_t> background(640 * 480 * 4, 32);
+  const auto frame = [&](const Game& g) {
+    auto pixels = background;
+    hud_draw(g, pixels.data(), 640, 480);
+    return pixels;
+  };
+  std::vector<uint8_t> omitted_start, omitted_later;
+  const json* variants[] = {&stage, &off, &on};
+  for (const json* rec : variants) {
+    GodotRng rng(7);
+    Game g;
+    enter(g, rng, *rec);
+    const bool enabled = rec == &on;
+    check(g.speedrun_timer_enabled() == enabled, "speedrun timer: only true enables the clock");
+    g.load_visible = false; // Compare the HUD itself, clear of the outgoing loading fade.
+    auto start = frame(g);
+    for (int i = 0; i < play_steps; ++i) g.physics(dt);
+    auto later = frame(g);
+    check(g.speedrun_seconds() == (enabled ? .75 : 0) &&
+              g.speedrun_time_text() == (enabled ? "00:00.75" : ""),
+          "speedrun timer: clock advances only with the enabled binding");
+    if (rec == &stage) {
+      check(hud_speedrun_glyphs_match(background, start, "") && hud_speedrun_glyphs_match(background, later, ""),
+            "speedrun timer: omitted binding leaves the timer region clear on both frames");
+      omitted_start = std::move(start);
+      omitted_later = std::move(later);
+    } else if (enabled) {
+      check(hud_speedrun_glyphs_match(omitted_start, start, "00:00.00") &&
+                hud_speedrun_glyphs_match(omitted_later, later, "00:00.75"),
+            "speedrun timer: exact starting and updated glyphs appear at top center");
+    } else {
+      check(hud_speedrun_glyphs_match(omitted_start, start, "") &&
+                hud_speedrun_glyphs_match(omitted_later, later, ""),
+            "speedrun timer: false matches the omitted binding on both frames");
+    }
+    g.free_all();
+  }
+
+  // Exercise ordinary campaign progression using the sim's scratch library.
+  const Json original = Lib::read(Lib::PROMPTS, Json::object());
+  Json library = original;
+  json first = on, final = on;
+  first["next"] = final_key;
+  final["prompt"] = final_key;
+  final["results_screen"] = {{"fields", {{{"key", "speedrun_time"}, {"label", "TIME"}}}}};
+  library["game"][first_key] = Json::parse(first.dump());
+  library["game"][final_key] = Json::parse(final.dump());
+  Lib::write(Lib::PROMPTS, library);
+  const auto levels_path = user_file("levels.json");
+  const bool had_levels = std::filesystem::exists(levels_path);
+  const auto original_levels = read_text(levels_path);
+
+  GodotRng rng(7);
+  Game g;
+  enter(g, rng, first);
+  for (int i = 0; i < play_steps; ++i) g.physics(dt);
+  g.set_pause(true);
+  for (int i = 0; i < 32; ++i) g.physics(dt);
+  check(g.speedrun_seconds() == .75, "speedrun timer: paused frames consume no time");
+  g.set_pause(false);
+
+  const int falls = g.falls;
+  g.player.position = {20, -20, 0};
+  g.player.on_floor = false;
+  g.physics(dt);
+  check(g.falls == falls + 1 && g.speedrun_seconds() == .75 + dt,
+        "speedrun timer: falling and retrying the same stage preserve elapsed time");
+
+  g.player.position = {0, 0, -20};
+  g.physics(dt);
+  constexpr double split = .75 + 2 * dt;
+  const bool stage_cleared = g.state == "win" && g.speedrun_seconds() == split;
+  const bool loading_next = tick_to(g, "loading") && g.rec.value("prompt", "") == final_key;
+  check(stage_cleared && loading_next && g.speedrun_seconds() == split &&
+            tick_to(g, "play") && g.speedrun_seconds() == split,
+        "speedrun timer: linked stage carries elapsed time across the clear and load");
+  g.physics(dt);
+  check(g.speedrun_seconds() == split + dt, "speedrun timer: linked stage resumes on control");
+  g.player.position = {0, 0, -20};
+  g.physics(dt);
+  for (int i = 0; i < 32; ++i) g.physics(dt);
+  constexpr double finished = split + 2 * dt;
+  check(g.speedrun_seconds() == finished && Ui::showing_stage_results(g) &&
+            g.ui->panels.back().text == "TIME 00:00.81",
+        "speedrun timer: final goal freezes the cumulative value exposed to results");
+  if (Ui::showing_stage_results(g)) Ui::close(g);
+  g.set_flag("results_acknowledged");
+  const bool returned = tick_to(g, "title") && g.speedrun_seconds() == finished;
+  g.menu_choose(0);
+  check(returned && tick_to(g, "play") && g.rec.value("prompt", "") == first_key &&
+            g.speedrun_seconds() == 0 && g.speedrun_time_text() == "00:00.00",
+        "speedrun timer: New Game resets elapsed time when a fresh run starts");
+  g.free_all();
+  Lib::write(Lib::PROMPTS, original);
+  if (had_levels) write_atomic(levels_path, original_levels);
+  else {
+    std::error_code ec;
+    std::filesystem::remove(levels_path, ec);
+  }
+}
+
 // The main menu and a game of two levels (round 2, R3), on two records put in the scratch library for the run: a win on
 // level 1 goes on to level 2; after a restart CONTINUE comes back there; NEW GAME goes back to level 1; a record with no
 // next is played again as before; the auto-player gets past the menu by itself; the idle takeover waits on the menu.
@@ -4411,6 +4553,70 @@ static int switchyard_walk_check() {
   return g_fails ? 1 : 0;
 }
 
+#include "sim_fighter_training.inc"
+
+// Off-screen inspection of the Procedural Moba reference build. The models
+// share a metre coordinate system with Match, +X east and -Z north.
+void ps1_inspect_source_rgb(bool);
+static int pm_grid_capture(const std::string& dir) {
+  PM::Match match;
+  if (!match.setup(100,742,0,read_json(res_path(PM::root+"items.json"))) || match.lanes.size()!=29) return 2;
+  nlohmann::json survey;
+  survey["side"]=match.side;
+  for (auto& lane : match.lanes) {
+    nlohmann::json path=nlohmann::json::array();
+    for (auto p : lane.path) path.push_back({p.x,p.y});
+    survey["paths"].push_back(std::move(path));
+  }
+  auto out=std::fopen((dir+"/native-routes.json").c_str(),"wb");
+  if(!out) return 2;
+  auto data=survey.dump();
+  bool written=std::fwrite(data.data(),1,data.size(),out)==data.size();
+  std::fclose(out);
+  if(!written) return 2;
+  constexpr int size=2560;
+  auto target=target_create(size,size);
+  std::vector<uint8_t> pixels(size*size*4);
+  for (std::string name : {"blockout","mapped"}) {
+    auto model=model_read(dir+"/"+name+".glb");
+    if(model.nodes.empty())return 2;
+    for(auto& n:model.nodes){
+      n.mat.unsnapped=true;
+      n.mat.self_lit=name=="mapped"?1.f:.14f;
+      if(n.name.rfind("Lane",0)==0)n.mat.self_lit=1.f;
+    }
+    for(int pass=0; pass<(name=="mapped"?4:2); ++pass){
+      bool tilted=pass==1;
+      View v; v.w=size; v.h=size; v.snap_off=true;
+      v.ambient=glm::vec3(.46f); v.sun=glm::normalize(glm::vec3(-.7f,1,.35f));
+      v.sky={.035f,.075f,.09f};
+      float s=std::round(match.side*100.f)*.005f;
+      glm::vec3 c(s,0,-s);
+      v.view=glm::lookAt(c+(tilted?glm::vec3(0,3500,5600):glm::vec3(0,6000,0)),c,glm::vec3(0,0,-1));
+      v.proj=glm::ortho(-s,s,-s,s,1.f,12000.f);
+      glBindFramebuffer(GL_FRAMEBUFFER,target.fbo);glViewport(0,0,size,size);
+      ps1_begin(v);
+      if(pass>=2)ps1_inspect_source_rgb(true);
+      if(pass==3){
+        // The 64 terrain sections only. No cartographic labels, cities or lane strips.
+        for(auto& n:model.nodes)n.visible=n.name.size()==2&&n.name[0]>='A'&&n.name[0]<='H'&&n.name[1]>='1'&&n.name[1]<='8';
+      }
+      model_draw(model,glm::mat4(1));
+      if(pass>=2)ps1_inspect_source_rgb(false);
+      ps1_end();
+      glReadPixels(0,0,size,size,GL_RGBA,GL_UNSIGNED_BYTE,pixels.data());
+      stbi_flip_vertically_on_write(1);
+      const char* suffix[]={"-top.png","-angle.png","-unlit.png","-terrain.png"};
+      if(!stbi_write_png((dir+"/"+name+suffix[pass]).c_str(),size,size,4,pixels.data(),size*4))return 2;
+    }
+    std::printf("%s nodes=%zu side=%.3f\n",name.c_str(),model.nodes.size(),match.side);
+  }
+  return 0;
+}
+
+#include "doomer_runtime_checks.inc"
+#include "doomer_survey.inc"
+
 int sim(int argc, char** argv) {
   const char* lib = getenv("STREAM_LIBRARY");
   const char* audio = getenv("SDL_AUDIO_DRIVER");
@@ -4430,8 +4636,12 @@ int sim(int argc, char** argv) {
     }
     abort();
   });
+  const std::string headless = argc > 2 ? argv[2] : "";
+  if (headless == "fighter-smoke" || headless == "fighter-train" || headless == "fighter-eval" || headless == "fighter-markers")
+    return FighterTraining::run(headless, argc, argv);
   if (!worker_gl("sim")) return 2;
   ps1_init();
+  if (headless == "fighter-record" || headless == "fighter-victory") return FighterTraining::run(headless, argc, argv);
   std::vector<char*> args(argv, argv + argc); // "pace human" anywhere after the mode: the human pace for every record played (pace.h)
   for (size_t i = 3; i + 1 < args.size(); i++)
     if (!strcmp(args[i], "pace") && !strcmp(args[i + 1], "human")) g_human_pace = true, args.erase(args.begin() + i, args.begin() + i + 2), i--;
@@ -4439,6 +4649,17 @@ int sim(int argc, char** argv) {
   argc = (int)args.size(), argv = args.data();
   std::string mode = argc > 2 ? argv[2] : "";
   crash_install("sim", 0); // a segfault in a check leaves crashes/open/sim_*.txt with its call stack
+  if (mode == "doomer_survey") {
+    if (argc == 4) return DoomerSurvey::run(argv[3]);
+    fprintf(stderr, "usage: --sim doomer_survey <outdir>\n");
+    return 2;
+  }
+  if (mode == "doomer_take") {
+    if (argc == 5 || (argc == 6 && std::string_view(argv[5]) == "--fast"))
+      return DoomerTake::run(argv[3], argv[4], argc == 6);
+    fprintf(stderr, "usage: --sim doomer_take <script.json> <outdir> [--fast]\n");
+    return 2;
+  }
   if ((mode == "relay_route" || mode == "relay_autoplay") && (argc == 5 || argc == 6))
     return relay_route(argv[3], argv[4], argc == 6 ? argv[5] : "", mode == "relay_autoplay");
   if (mode == "switchyard_walk_check") return switchyard_walk_check();
@@ -4451,6 +4672,7 @@ int sim(int argc, char** argv) {
     }
   }
   if (mode == "trace" && (argc == 4 || argc == 5)) return trace_main(argv[3], argc == 5 ? argv[4] : "");
+  if (mode == "doomer_runtime_checks") return doomer_runtime_checks();
   if (mode == "sound_feedback_checks") return sound_feedback_checks();
   if (mode == "title_rollout" && (argc == 3 || argc == 4)) return title_rollout(argc == 4 ? argv[3] : "");
   if (mode == "title_overlays" && argc == 4) return title_overlays(argv[3]);
@@ -4591,6 +4813,12 @@ int sim(int argc, char** argv) {
   }
 #include "ctho_proof_dispatch.inc"
 #include "ladylimee_proof_dispatch.inc"
+#include "teqy_proof_dispatch.inc"
+#include "boni_proof_dispatch.inc"
+#include "pvs_proof_dispatch.inc"
+#include "kei_proof_dispatch.inc"
+#include "bee_proof_dispatch.inc"
+#include "tiger_proof_dispatch.inc"
 #include "fighter_feedback_dispatch.inc"
 #include "fighter_launch_sim.inc"
   if (mode=="fighter_pad" && argc==4) return stock_fight_capture(record("smash bros ultimate"),std::filesystem::absolute(argv[3]).generic_string(),false,"fighter_pad");
@@ -4613,6 +4841,8 @@ int sim(int argc, char** argv) {
   }
   if (mode == "smash_alias_titles" && argc == 4) return smash_alias_titles(argv[3]);
   if (mode == "smash_versus_setup" && argc == 4) return stock_fight_capture(record("smash bros ultimate"),argv[3],true);
+  if (mode == "pm_grid" && argc == 4) return pm_grid_capture(argv[3]);
+  if (mode == "pm_checks" && argc >= 4) return PM::checks(argv[3],argc>4?atoi(argv[4]):0);
   if (mode == "platform_fight_checks" && argc == 4) return PlatformFight::checks(read_json(argv[3]));
   if ((mode == "floodworks_trial" || mode == "floodworks_capture") && argc == 5) {
     json record = read_json(argv[3]);
@@ -4858,6 +5088,7 @@ int sim(int argc, char** argv) {
   if (mode == "economy_checks") return Econ::checks(), printf("RESULT %s\n", g_fails ? "FAIL" : "PASS"), g_fails ? 1 : 0;
   if (mode == "ui_pack_checks") return ui_pack_checks(), printf("RESULT %s\n", g_fails ? "FAIL" : "PASS"), g_fails ? 1 : 0;
   if (mode == "clock_checks") return Clock::checks(), printf("RESULT %s\n", g_fails ? "FAIL" : "PASS"), g_fails ? 1 : 0; // the clock base's part of checks
+  if (mode == "speedrun_timer_checks") return speedrun_timer_checks(), printf("RESULT %s\n", g_fails ? "FAIL" : "PASS"), g_fails ? 1 : 0;
   if (mode == "nav_checks") return nav_checks(record(TEMPLATE)), printf("RESULT %s\n", g_fails ? "FAIL" : "PASS"), g_fails ? 1 : 0; // creature_navigation's part of checks
   if (mode == "effect_checks") return Fx::checks(), printf("RESULT %s\n", g_fails ? "FAIL" : "PASS"), g_fails ? 1 : 0; // the status effects' part of checks
   if (mode == "exit_checks") {

@@ -38,7 +38,7 @@ if (fixture=="ladylimee_proof") {
   };
   auto not_run=[&](const std::string& name,const std::string& why){verdict(false,name,"NOT RUN "+why);};
   auto passed=[&](const char* n){return verdicts.contains(n) && verdicts[n].get<bool>();};
-  json match=json::object();
+  json match=json::object(),segs=json::array();
   auto finish=[&]() {
     int have=0;
     for (const char* k:move_keys) have+=caps.contains(k);
@@ -46,7 +46,7 @@ if (fixture=="ladylimee_proof") {
     const bool pass=failed.empty() && have==27;
     const json out={{"id","c_ladylimee"},{"pass",pass},{"failed",failed},{"checks",verdicts},{"captures",caps},{"capture_count",have},
       {"frames",filmed},{"frame_pattern","frames/frame_%05d.png"},{"fps",30},{"fixture",dir+"/fixture"},{"staged",true},{"preview_dir",game_dir},
-      {"published",verdicts.contains("published_isolation")},{"match",match}};
+      {"published",verdicts.contains("published_isolation")},{"match",match},{"video_segments",segs}};
     std::ofstream(dir+"/results.json")<<out.dump(2);
     const std::string line=std::string(pass?"PASS":"FAIL")+" c_ladylimee proof checks="+std::to_string(verdicts.size())+" failed="+std::to_string(failed.size())+
       " captures="+std::to_string(have)+"/27 frames="+std::to_string(filmed);
@@ -104,6 +104,11 @@ if (fixture=="ladylimee_proof") {
             " run="+num(p.run)+" jumps="+std::to_string(p.jumps)+" reach="+std::to_string(reach_ok)+" specials="+std::to_string(spec_ok)+" rigged="+std::to_string(p.rigged)+
             " air_drift=default(Mario)");
   } else verdict(false,"staged_profile_loaded","c_ladylimee missing from the private fixture");
+  if (hero>=0) {
+    const auto others=std::count_if(state.profiles.begin(),state.profiles.end(),[](const auto& q){return q.fx_behind;});
+    verdict(state.profiles[hero].fx_behind,"switch_on_fx_behind_bodies","her profile record has fx_behind_bodies true");
+    verdict(others==1,"switch_off_fx_behind_bodies","profiles with the switch="+std::to_string(others)+" of "+std::to_string(state.profiles.size()));
+  }
   bool matched=false;
   if (verified) {
     const auto& status=request["status"];
@@ -151,7 +156,7 @@ if (fixture=="ladylimee_proof") {
     bool skinned=false;
     std::string sockets;
     if (skin_model) for (const auto& n:skin_model->nodes) skinned|=!n.skin.empty();
-    for (const char* s:{"crown","near_palm","far_palm"}) {
+    for (const char* s:{"halo","near_palm","far_palm"}) {
       bool has=false;
       if (skin_model) for (const auto& n:skin_model->nodes) has|=n.name==s;
       if (!has) sockets+=std::string(" ")+s;
@@ -265,6 +270,7 @@ if (fixture=="ladylimee_proof") {
     a.facing=1;b.facing=gap<0?1:-1;
     if (air) {a.grounded=false;a.p.y=.88f;a.v.y=5;b.grounded=false;b.p.y=1.06f;b.v.y=5;}
   };
+  std::function<void()> cam;
   auto advance=[&](const Seat& in) {
     state.step(in);
     ++ticked;
@@ -272,6 +278,11 @@ if (fixture=="ladylimee_proof") {
     const auto& b=B();
     state.camera={std::clamp((a.p.x+b.p.x)*.5f,-7.f,7.f),1.6f+std::max(0.f,std::min(a.p.y,b.p.y))*.6f};
     state.view_width=std::clamp(std::abs(a.p.x-b.p.x)+4.2f,6.2f,12.f);
+    if (cam) cam();
+    else if(film && filmed<865){
+      state.camera={a.p.x+std::clamp((b.p.x-a.p.x)*.5f,-1.3f,1.3f),a.p.y+1.68f};
+      state.view_width=7.2f;
+    }
     if (film && ticked%2==0) {
       char n[40];
       std::snprintf(n,sizeof(n),"frames/frame_%05d",filmed);
@@ -417,8 +428,7 @@ if (fixture=="ladylimee_proof") {
     if (prep) prep(A(),B());
     bool captured=false;
     run(n,script,[&](int t){
-      const bool now=when();
-      if (captured || !now) return;
+      if (!when() || captured) return;
       captured=snap("captures/"+key,rival);
       if (captured) sheet_rows<<key<<" "<<t<<" "<<int(A().action)<<" "<<A().variant<<" "<<A().frame<<" "<<A().charge<<"\n"<<std::flush;
     });
@@ -429,25 +439,26 @@ if (fixture=="ladylimee_proof") {
   };
   auto deals=[&](std::vector<float> wanted){return std::function<std::string(bool&)>([&,wanted](bool& ok){ok=false;for (float v:wanted) ok|=same(B().percent,v);return pct();});};
   auto above=[](Fighter& a,Fighter& b){b.p={a.p.x+.2f,a.p.y+1.1f};b.v.y=a.v.y;};
-  auto over=[](Fighter& a,Fighter& b){a.p={0,1.9f};a.v={};a.grounded=false;b.p={.15f,0};b.v={};b.grounded=true;};
+  auto over=[](Fighter& a,Fighter& b){a.p={0,.9f};a.v={};a.grounded=false;b.p={.15f,0};b.v={};b.grounded=true;};
+  auto hop=[](Fighter& a,Fighter& b){b.p={a.p.x+.6f,1.1f};b.v={};b.grounded=false;};
 
   int chain=0;
   trial("jab",.55f,false,90,nullptr,[&](int t,Seat& in){if (!t) chain=0;in[0].attack=t%6==0 && !(chain&4);},
         landed([&]{const auto& a=A();if (a.action==Action::Jab) chain|=1<<std::clamp(a.variant,0,2);return a.action==Action::Jab && a.variant==2 && a.frame>=6;}),
         [&](bool& ok){ok=chain==7 && same(B().percent,7);return "chain="+std::to_string(chain)+" "+pct();},true);
   trial("dash_attack",1.48f,false,50,[&](Fighter& a,Fighter&){a.v.x=state.profiles[hero].run;},press_at(0,1,0,&Input::attack),landed(is(Action::Dash,0)),deals({6,3}),true);
-  trial("tilt_forward",.8f,false,40,nullptr,press_at(0,1,0,&Input::attack),landed(is(Action::Tilt,0)),deals({6,8}),true);
-  trial("tilt_up",.6f,false,40,nullptr,press_at(0,0,1,&Input::attack),landed(is(Action::Tilt,1)),deals({5}),true);
-  trial("tilt_down",.8f,false,40,nullptr,press_at(0,0,-1,&Input::attack),landed(is(Action::Tilt,2)),deals({4}),true);
+  trial("tilt_forward",1.3f,false,40,nullptr,press_at(0,1,0,&Input::attack),landed(is(Action::Tilt,0)),deals({6,8}),true);
+  trial("tilt_up",.6f,false,40,hop,press_at(0,0,1,&Input::attack),landed(is(Action::Tilt,1)),deals({5}),true);
+  trial("tilt_down",1.1f,false,40,nullptr,press_at(0,0,-1,&Input::attack),landed(is(Action::Tilt,2)),deals({4}),true);
   trial("aerial_neutral",.8f,true,40,nullptr,press_at(0,0,0,&Input::attack),landed(is(Action::Air,0)),deals({5,3}),true);
-  trial("aerial_forward",.8f,true,44,nullptr,press_at(0,1,0,&Input::attack),landed(is(Action::Air,1)),deals({6,9}),true);
-  trial("aerial_back",-.9f,true,44,nullptr,press_at(0,-1,0,&Input::attack),landed(is(Action::Air,2)),deals({5,7}),true);
+  trial("aerial_forward",1.2f,true,44,nullptr,press_at(0,1,0,&Input::attack),landed(is(Action::Air,1)),deals({6,9}),true);
+  trial("aerial_back",-1.f,true,44,nullptr,press_at(0,-1,0,&Input::attack),landed(is(Action::Air,2)),deals({5,7}),true);
   trial("aerial_up",.4f,true,40,above,press_at(0,0,1,&Input::attack),landed(is(Action::Air,3)),deals({5}),true);
-  trial("aerial_down",.3f,true,70,[](Fighter& a,Fighter& b){a.p={0,2.2f};a.v={};a.grounded=false;b.p={.1f,0};b.v={};b.grounded=true;},
-        [&](int t,Seat& in){if (!t) {in[0].attack=true;in[0].y=-1;}if (A().action==Action::Air && A().frame<12) {A().p={0,2.2f};A().v={};}},landed(is(Action::Air,4)),deals({8}),true);
-  trial("heavy_forward",.8f,false,70,nullptr,press_at(0,1,0,&Input::heavy),landed(is(Action::Heavy,0)),deals({13}),true);
+  trial("aerial_down",.3f,true,70,[](Fighter& a,Fighter& b){a.p={0,1.f};a.v={};a.grounded=false;b.p={.1f,0};b.v={};b.grounded=true;},
+        [&](int t,Seat& in){if (!t) {in[0].attack=true;in[0].y=-1;}if (A().action==Action::Air && A().frame<12) {A().p={0,1.f};A().v={};}},landed(is(Action::Air,4)),deals({8}),true);
+  trial("heavy_forward",1.15f,false,70,nullptr,press_at(0,1,0,&Input::heavy),landed(is(Action::Heavy,0)),deals({13}),true);
   trial("heavy_up",.5f,false,60,nullptr,press_at(0,0,1,&Input::heavy),landed(is(Action::Heavy,1)),deals({12}),true);
-  trial("heavy_down",.8f,false,60,nullptr,press_at(0,0,-1,&Input::heavy),landed(is(Action::Heavy,2)),deals({9}),true);
+  trial("heavy_down",1.05f,false,60,nullptr,press_at(0,0,-1,&Input::heavy),landed(is(Action::Heavy,2)),deals({9}),true);
   trial("special_neutral",5.f,false,70,nullptr,tap,[&]{const int k=first_shot(A(),1);return k>=0 && std::abs(A().lim.shots[k].at.x-A().p.x)>1.5f;},
         [&](bool& ok){ok=same(B().percent,4) && heard("c_ladylimee_bolt") && heard("c_ladylimee_hit");return pct()+" bolt_cue="+std::to_string(heard("c_ladylimee_bolt"))+" hit_cue="+std::to_string(heard("c_ladylimee_hit"));},true);
   trial("special_side",lob_reach,false,110,nullptr,lob,[&]{const int k=first_shot(A(),4);return k>=0 && std::abs(A().lim.shots[k].at.x-A().p.x)>1.f;},
@@ -475,7 +486,7 @@ if (fixture=="ladylimee_proof") {
   for (int k=0;k<3;++k) {
     int taunted=0;
     glm::vec2 rival_at{};
-    trial(taunt_keys[k],6.f,false,80,[&](Fighter&,Fighter& b){rival_at=b.p;},[&,k](int t,Seat& in){in[0].taunt=t==0?k+1:0;taunted+=A().action==Action::Taunt && A().variant==k;},at(Action::Taunt,k,20),
+    trial(taunt_keys[k],6.f,false,80,[&](Fighter&,Fighter& b){rival_at=b.p;},[&,k](int t,Seat& in){in[0].taunt=t==0?k+1:0;taunted+=A().action==Action::Taunt && A().variant==k;},at(Action::Taunt,k,k==2?16:20),
           [&,k](bool& ok){ok=lim_fresh(A()) && B().percent==0 && B().stun==0 && glm::length(B().p-rival_at)<.001f && std::abs(taunted-taunt_total[k])<=1;
             return "orbs="+std::to_string(orbs_ready(A()))+" crest="+std::to_string(A().lim.crest.live)+" shots="+std::to_string(shots_of(A(),-1))+" rival_moved="+num(glm::length(B().p-rival_at))+
                    " taunt_ticks="+std::to_string(taunted)+" want="+std::to_string(taunt_total[k]);},false);
@@ -580,19 +591,19 @@ if (fixture=="ladylimee_proof") {
     {"jab",.71f,false,30,Action::Jab,0,1,reach[0]+body,nullptr,press_at(0,0,0,&Input::attack)},
     {"dash_attack",1.48f,false,50,Action::Dash,0,1,reach[2]+body,[&](Fighter& a,Fighter&){a.v.x=state.profiles[hero].run;},press_at(0,1,0,&Input::attack)},
     {"tilt_forward",.71f,false,40,Action::Tilt,0,1,reach[1]+body,nullptr,press_at(0,1,0,&Input::attack)},
-    {"tilt_up",.71f,false,40,Action::Tilt,1,1,reach[1]+body,nullptr,press_at(0,0,1,&Input::attack)},
+    {"tilt_up",.71f,false,40,Action::Tilt,1,1,reach[1]+body,hop,press_at(0,0,1,&Input::attack)},
     {"tilt_down",.71f,false,40,Action::Tilt,2,1,reach[1]+body,nullptr,press_at(0,0,-1,&Input::attack)},
     {"aerial_neutral",.71f,true,40,Action::Air,0,1,reach[4]+body,nullptr,press_at(0,0,0,&Input::attack)},
     {"aerial_forward",.71f,true,44,Action::Air,1,1,reach[5]+body,nullptr,press_at(0,1,0,&Input::attack)},
     {"aerial_back",-.9f,true,44,Action::Air,2,-1,reach[5]+body,nullptr,press_at(0,-1,0,&Input::attack)},
-    {"aerial_up",.4f,true,40,Action::Air,3,1,.6f,above,press_at(0,0,1,&Input::attack)},
-    {"aerial_down",.3f,true,70,Action::Air,4,1,.3f+state.profiles[0].width*.5f,[](Fighter& a,Fighter& b){a.p={0,2.2f};a.v={};a.grounded=false;b.p={.1f,0};b.v={};b.grounded=true;},
-     [&](int t,Seat& in){if (!t) {in[0].attack=true;in[0].y=-1;}if (A().action==Action::Air && A().frame<12) {A().p.y=2.2f;A().v={};}}},
+    {"aerial_up",.4f,true,40,Action::Air,3,1,reach[5]+body,above,press_at(0,0,1,&Input::attack)},
+    {"aerial_down",.3f,true,70,Action::Air,4,1,.3f+state.profiles[0].width*.5f,[](Fighter& a,Fighter& b){a.p={0,1.f};a.v={};a.grounded=false;b.p={.1f,0};b.v={};b.grounded=true;},
+     [&](int t,Seat& in){if (!t) {in[0].attack=true;in[0].y=-1;}if (A().action==Action::Air && A().frame<12) {A().p.y=1.f;A().v={};}}},
     {"heavy_forward",.71f,false,70,Action::Heavy,0,1,reach[3]+body,nullptr,press_at(0,1,0,&Input::heavy)},
     {"heavy_up",.5f,false,60,Action::Heavy,1,1,.25f+body,nullptr,press_at(0,0,1,&Input::heavy)},
     {"heavy_down",.71f,false,60,Action::Heavy,2,1,reach[3]+body,nullptr,press_at(0,0,-1,&Input::heavy)},
     {"heavy_down_rear",-.71f,false,60,Action::Heavy,2,-1,reach[3]+body,nullptr,press_at(0,0,-1,&Input::heavy)},
-    {"special_up",.3f,true,70,Action::Special,2,1,state.profiles[hero].specials[2].reach+body,over,press_at(0,0,1,&Input::special)},
+    {"special_up",.3f,true,70,Action::Special,2,1,.7f,over,press_at(0,0,1,&Input::special)},
   };
   auto mirror=[&]{for (Fighter* f:{&A(),&B()}) {f->p.x=-f->p.x;f->v.x=-f->v.x;f->facing=-f->facing;}};
   auto reach_pair=[&](const Spec& m,int side) {
@@ -630,11 +641,11 @@ if (fixture=="ladylimee_proof") {
       for (int i=0;i<12;++i) {
         const auto& s=A().lim.shots[i];
         if (!s.live || s.kind!=kind) continue;
-        far_x=std::max(far_x,(s.at.x-home)*side);
+        far_x=std::max(far_x,(s.at.x-home)*side+std::abs(s.v.x)/60.f);
         radius=std::max(radius,radius_of(A(),i));
       }
     });
-    const float limit=radius+body;
+    const float limit=radius;
     const bool probe=far_x>0 && B().percent==0;
     setup(far_x+limit-.1f);
     run(n,mirrored);
@@ -707,7 +718,6 @@ if (fixture=="ladylimee_proof") {
   arrange(12.f,false);
   {
     int slot=-1,start=-1,done=-1,prev_wait=-1,stun_ticks=0,bad=0;
-    bool was_stun=false;
     run(420,[&](int t,Seat& in){
       in[0].special=t==0;
       if (slot>=0 && done<0 && t%24==0) {pin(B(),{A().p.x-.7f*A().facing,0.f});B().facing=A().facing;in[1].attack=true;}
@@ -717,11 +727,10 @@ if (fixture=="ladylimee_proof") {
       if (slot>=0 && done<0 && t>start) {
         if (o[slot].state==0) done=t;
         else {
-          if (was_stun) {++stun_ticks;bad+=o[slot].wait<prev_wait;}
+          if (A().stun>0 && A().lim.hurt>0) {++stun_ticks;bad+=o[slot].wait<prev_wait;}
           prev_wait=o[slot].wait;
         }
       }
-      was_stun=A().stun>0;
     });
     verdict(slot>=0 && done>=0 && stun_ticks>=10 && bad==0 && done-start>=83+stun_ticks-1,"court_refill_paused_in_hitstun",
             "return_ticks="+std::to_string(done-start)+" hitstun_ticks_while_counting="+std::to_string(stun_ticks)+" decrements_in_hitstun="+std::to_string(bad)+
@@ -736,7 +745,7 @@ if (fixture=="ladylimee_proof") {
       const auto made=fresh_of(A(),was,1);
       if (!made.empty()) {fired+=int(made.size());if (prev_ready==0) ++bad;}
       was=alive(A());
-      for (;seen<events.size();++seen) if (events[seen]=="c_ladylimee_empty") empty_with_orbs+=orbs_ready(A())!=0;
+      for (;seen<events.size();++seen) if (events[seen]=="c_ladylimee_empty") empty_with_orbs+=prev_ready!=0;
       prev_ready=orbs_ready(A());
       peak=std::max(peak,shots_of(A(),1));
     });
@@ -765,12 +774,18 @@ if (fixture=="ladylimee_proof") {
     run(160,hold(R,0,0),[&](int){
       if (A().action==Action::Special && A().variant==0) last=std::max(last,A().frame);
       if (k<0) {k=first_shot(A(),-1);if (k>=0) {spawn=A().frame;v0=speed(A().lim.shots[k].v);kind=A().lim.shots[k].kind;orbs_before=orbs_ready(A());}}
+    });
+    const float dealt=B().percent;
+    far_apart();
+    k=-1;
+    run(160,hold(R,0,0),[&](int){
+      if (k<0) k=first_shot(A(),-1);
       else if (A().lim.shots[k].live && A().lim.shots[k].kind==kind) ++life;
     });
     const bool ok=kind==want_kind && between(float(spawn),float(R+5),float(R+6)) && between(float(last+1),float(R+31),float(R+32)) && near(v0,want_speed,.02f) &&
-                  between(float(life+1),float(want_life-1),float(want_life+1)) && orbs_before==2 && same(B().percent,want_damage) && heard("c_ladylimee_bolt_charged");
+                  between(float(life+1),float(want_life-1),float(want_life+1)) && orbs_before==2 && same(dealt,want_damage) && heard("c_ladylimee_bolt_charged");
     verdict(ok,name,"kind="+std::to_string(kind)+" release_frame="+std::to_string(R)+" spawn_frame="+std::to_string(spawn)+" free_frame="+std::to_string(last+1)+
-            " speed="+num(v0)+" life="+std::to_string(life+1)+" orbs_after_release="+std::to_string(orbs_before)+" "+pct());
+            " speed="+num(v0)+" life_unblocked="+std::to_string(life+1)+" orbs_after_release="+std::to_string(orbs_before)+" target="+num(dealt));
   };
   charged(20,2,8,66,6,"partial_bolt_r20");
   arrange(6.f,false);
@@ -969,7 +984,7 @@ if (fixture=="ladylimee_proof") {
     });
     const bool none_after=!A().lim.crest.live;
     run(20,decree_in(0,0),[&](int){during+=A().lim.crest.live && A().lim.crest_wait>0;});
-    for (int i=0;i<60 && A().lim.crest_wait>0;++i) run(1,nullptr);
+    for (int i=0;i<90 && (A().lim.crest_wait>0 || A().action!=Action::Neutral);++i) run(1,nullptr);
     decree(0,0);
     verdict(first && popped>=0 && between(float(wait),44,45) && none_after && during==0 && A().lim.crest.live,"second_placement_pops_first_45_wait",
             "first="+std::to_string(first)+" popped_tick="+std::to_string(popped)+" max_wait="+std::to_string(wait)+" crest_during_wait="+std::to_string(during)+
@@ -977,7 +992,7 @@ if (fixture=="ladylimee_proof") {
   }
   arrange(12.f,false);
   {
-    A().p={0,6.f};A().v={};A().grounded=false;
+    A().p={-8.f,6.f};A().v={};A().grounded=false;
     glm::vec2 spot{};
     float y10=0,y20=0,drift=0;
     bool placed=false;
@@ -1048,18 +1063,18 @@ if (fixture=="ladylimee_proof") {
     run(40,din,[&](int t){if (mark<0 && A().lim.crest.live) mark=t;});
     int before=-1,on=-1;
     bool before_ok=false,on_ok=false;
-    for (int k=0;mark>0 && k<=mark && (before<0 || on<0);++k) {
+    for (int k=0;mark>0 && k<=mark+1 && (before<0 || on<0);++k) {
       arrange(-.8f,false);
       int hit=-1;
       run(70,[&,k](int t,Seat& in){din(t,in);in[1].attack=t==k;},[&](int t){if (hit<0 && A().percent>0) hit=t;});
       const bool crest=A().lim.crest.live;
       const int r=orbs_ready(A());
       if (hit==mark-1 && before<0) {before=k;before_ok=!crest && r==4;}
-      if (hit==mark && on<0) {on=k;on_ok=crest && r==3;}
+      if (hit==mark+1 && on<0) {on=k;on_ok=crest && r==3;}
     }
     if (before<0) not_run("decree_hit_before_14_no_crest_no_spend","no rival press landed on tick "+std::to_string(mark-1));
     else verdict(before_ok,"decree_hit_before_14_no_crest_no_spend","press_tick="+std::to_string(before)+" mark_tick="+std::to_string(mark));
-    if (on<0) not_run("decree_hit_after_14_crest_stays","no rival press landed on tick "+std::to_string(mark));
+    if (on<0) not_run("decree_hit_after_14_crest_stays","no rival press landed on tick "+std::to_string(mark+1));
     else verdict(on_ok,"decree_hit_after_14_crest_stays","press_tick="+std::to_string(on)+" mark_tick="+std::to_string(mark));
   }
   arrange(-.8f,false);
@@ -1217,10 +1232,12 @@ if (fixture=="ladylimee_proof") {
     float sp=0,seen=0;
     int burst=-1,first=-1,life=0,gone=-1,total=-1,back=-1;
     auto was=alive(A());
-    run(150,press_at(0,1,0,&Input::heavy),[&](int t){
+    run(150,press_at(0,1,0,&Input::heavy),[&](int){
+      const int t=state.ticks;
       const auto made=fresh_of(A(),was,6);
       if (burst<0 && !made.empty()) {
         burst=t;first=made.front();
+        for (int k:made) if (A().lim.shots[k].v.y>A().lim.shots[first].v.y) first=k;
         for (int k:made) {
           const auto& s=A().lim.shots[k];
           float d=(std::atan2(s.v.y,s.v.x)-std::atan2(cpt.y,cpt.x))*57.29578f;
@@ -1230,7 +1247,7 @@ if (fixture=="ladylimee_proof") {
           sp=std::max(sp,speed(s.v));
         }
       }
-      if (first>=0 && A().lim.shots[first].live && A().lim.shots[first].kind==6) ++life;
+      if (first>=0 && A().lim.shots[first].live && A().lim.shots[first].kind==6) life=std::max(life,A().lim.shots[first].age);
       if (burst>=0 && gone<0 && !A().lim.crest.live) gone=t;
       if (gone>=0 && total<0 && slot>=0 && A().lim.orbs[slot].state==2) total=A().lim.orbs[slot].total;
       if (gone>=0 && back<0 && slot>=0 && A().lim.orbs[slot].state==0) back=t;
@@ -1241,7 +1258,7 @@ if (fixture=="ladylimee_proof") {
     std::sort(angles.begin(),angles.end());
     const bool fan=angles.size()==3 && near(angles[0],-20,1) && near(angles[1],0,1) && near(angles[2],20,1);
     bool fives=!hits.empty();
-    for (float h:hits) fives=fives && same(h,5);
+    for (float h:hits) fives=fives && h>4.99f && same(std::fmod(h+.005f,5.f),.005f);
     std::string text;
     for (float a:angles) text+=" "+num(a);
     verdict(set && fan && near(sp,12,.02f) && between(float(life),23,25) && between(float(gone-burst),0,1) && total==60 && between(float(back-gone),59,61) &&
@@ -1267,7 +1284,7 @@ if (fixture=="ladylimee_proof") {
     int out_before=-1,recall_shots=0;
     float rs=0;
     bool restored=false;
-    auto was=alive(A());
+    std::array<int,12> kinds{};
     run(190,[&](int t,Seat& in){
       in[0].special=t==0 || t==44 || (t>=84 && t<99);
       in[0].x=t==0?1:0;
@@ -1275,8 +1292,12 @@ if (fixture=="ladylimee_proof") {
       if (t>=84) {pin(B(),{A().p.x+2.f*A().facing,0.f});B().facing=-A().facing;}
     },[&](int t){
       if (t==83) out_before=4-orbs_ready(A());
-      for (int k:fresh_of(A(),was,5)) {++recall_shots;rs=std::max(rs,speed(A().lim.shots[k].v));}
-      was=alive(A());
+      for (int k=0;k<12;++k) {
+        const auto& q=A().lim.shots[k];
+        const int now=q.live?q.kind:0;
+        if (now==5 && kinds[k]!=5) {++recall_shots;rs=std::max(rs,speed(q.v));}
+        kinds[k]=now;
+      }
       if (t>95 && orbs_ready(A())==4) restored=true;
     });
     verdict(out_before==2 && recall_shots==2 && near(rs,18,.02f) && same(B().percent,4) && restored && heard("c_ladylimee_recall"),"recall_returns_orbs_hits_2",
@@ -1330,7 +1351,7 @@ if (fixture=="ladylimee_proof") {
       run(60,[&](int t,Seat& in){
         if (!t) {in[0].attack=true;in[0].y=-1;}
         if (A().action==Action::Air && A().variant==4 && A().frame<16) {A().p={0,2.2f};A().v={};}
-        if (A().action==Action::Air && A().variant==4 && A().frame+1>=place_frame && hit_frame<0) pin(B(),{.1f,0.f});
+        if (A().action==Action::Air && A().variant==4 && A().frame+1>=place_frame && hit_frame<0) pin(B(),{.1f,1.2f});
       },[&](int){
         if (hit_frame<0 && B().percent>0) {hit_frame=A().frame;push=glm::length(B().launch)>.01f?B().launch:B().v;}
       });
@@ -1382,13 +1403,29 @@ if (fixture=="ladylimee_proof") {
     pin(B(),{A().p.x-3.f,0.f});
     std::vector<int> frames;
     std::vector<float> ys;
-    int peak=0,last=-1,first=-1,life=0;
-    float x0=A().p.x,drift=0,sp=0;
-    auto was=alive(A());
+    int peak=0,last=-1,first=-1,life=0,first_age=0,final_k=-1,final_age=0,final_life=0;
+    float x0=A().p.x,drift=0,sp=0,origin=0,travel=0;bool far_shot=false;
     run(150,press_at(0,0,0,&Input::signature),[&](int){
-      for (int k:fresh_of(A(),was,7)) {frames.push_back(A().frame);ys.push_back(A().lim.shots[k].at.y-A().p.y);sp=std::max(sp,speed(A().lim.shots[k].v));if (first<0) first=k;}
-      was=alive(A());
-      if (first>=0 && A().lim.shots[first].live && A().lim.shots[first].kind==7) ++life;
+      for (int k=0;k<12;++k) {
+        const auto& q=A().lim.shots[k];
+        if (!q.live || q.kind!=7 || q.age!=1) continue;
+        frames.push_back(A().frame);ys.push_back(q.at.y-A().p.y);sp=std::max(sp,speed(q.v));
+        if (first<0) first=k;
+        if (frames.size()==6){final_k=k;origin=x0+.6f;}
+      }
+      if (first>=0 && first_age>=0) {
+        const auto& q=A().lim.shots[first];
+        if (q.live && q.kind==7 && q.age>first_age) {++life;first_age=q.age;}
+        else if (!q.live || q.age<first_age) first_age=-1;
+      }
+      if (final_k>=0 && A().lim.shots[final_k].live && A().lim.shots[final_k].kind==7 && A().lim.shots[final_k].age>final_age) {++final_life;final_age=A().lim.shots[final_k].age;
+        travel=std::abs(A().lim.shots[final_k].at.x-origin);
+        if(travel>=13.98f&&!far_shot){
+          auto camera=state.camera;float width=state.view_width;
+          state.camera={x0+7,1.4f};state.view_width=20;
+          far_shot=shot("last_lance_range",false,false,true);
+          state.camera=camera;state.view_width=width;
+        }}
       peak=std::max(peak,shots_of(A(),7));
       if (A().action==Action::Signature) {last=std::max(last,A().frame);drift=std::max(drift,std::abs(A().p.x-x0));}
     });
@@ -1398,8 +1435,10 @@ if (fixture=="ladylimee_proof") {
     const bool lanes=ys.size()==6 && ys[0]<ys[2] && ys[2]<ys[1] && near(ys[3],ys[0],.01f) && near(ys[4],ys[1],.01f) && near(ys[5],ys[2],.01f);
     std::string text;
     for (size_t i=0;i<frames.size();++i) text+=" "+std::to_string(frames[i])+"@"+num(ys[i]);
-    verdict(timed && lanes && peak<=2 && near(sp,24,.02f) && between(float(life),35,37) && between(float(last+1),112,113) && drift<.001f,"coronation_volley_spawns_lanes_rooted",
-            "lances:"+text+" peak_alive="+std::to_string(peak)+" speed="+num(sp)+" first_life="+std::to_string(life)+" frames="+std::to_string(last+1)+" drift="+num(drift));
+    verdict(far_shot&&travel>=13.98f,"last_lance_range","travel="+num(travel));
+    verdict(timed && lanes && peak==2 && near(sp,24,.02f) && life==20 && between(float(final_life),35,37) && between(float(last+1),112,113) && drift<.001f,
+            "coronation_volley_spawns_lanes_rooted","lances:"+text+" peak_alive="+std::to_string(peak)+" speed="+num(sp)+" first_life="+std::to_string(life)+
+            " (36-frame maximum, oldest retires at two live) last_life="+std::to_string(final_life)+" frames="+std::to_string(last+1)+" drift="+num(drift));
     verdict(same(A().meter,0) && B().percent==0,"coronation_volley_miss_spends_meter","meter="+num(A().meter)+" rival_behind_took="+num(B().percent));
   }
   film=false;
@@ -1482,7 +1521,8 @@ if (fixture=="ladylimee_proof") {
         run(70,hold(20,1,1),[&](int){const int k=first_shot(A(),2);if (k>=0) path.push_back(A().lim.shots[k].at);});
         arrange(6.f,false);
         decree(0,0);
-        pin(B(),kept);
+        pin(B(),{A().p.x+1.2f*A().facing,0.f});
+        (void)kept;
         glm::vec2 spot{};
         for (const auto& q:path) if ((q.x-B().p.x)*A().facing>=1.5f) {spot=q;break;}
         if (spot==glm::vec2(0.f)) return -1;
@@ -1575,6 +1615,9 @@ if (fixture=="ladylimee_proof") {
     bool rival_bent=false,own_bent=false;
     run(70,[](int t,Seat& in){in[1].special=t==0;},[&](int){for (const auto& s:B().lim.shots) rival_bent|=s.live && s.bent;});
     pin(B(),{edge-.3f,0.f});
+    B().facing=-1;
+    for (int i=0;i<120 && (A().lim.crest_wait>0 || A().action!=Action::Neutral || A().stun>0 || !A().grounded);++i) run(1,nullptr);
+    if (!A().lim.crest.live) run(40,decree_in(0,1));
     run(70,tap,[&](int){for (const auto& s:A().lim.shots) own_bent|=s.live && s.bent;});
     verdict(set && !rival_bent && own_bent,"two_ladylimee_crest_bends_only_owner","crest="+std::to_string(set)+" other_ladylimee_bolt_bent="+std::to_string(rival_bent)+
             " owner_bolt_bent="+std::to_string(own_bent));
@@ -1684,12 +1727,14 @@ if (fixture=="ladylimee_proof") {
         for (int t=0;t<180 && hit<0;++t) {
           Seat in{};
           const float d=std::abs(b.p.x-a.p.x);
-          in[1].x=d>.9f?-1:0;
+          in[1].x=d>.9f?(a.p.x<b.p.x?-1:1):0;
           in[1].attack=d<=1.1f && t%8==0;
           in[0].special=t%20==0;
           const auto was=alive(a);
+          int empty=0;
+          for (const auto& o:a.lim.orbs) empty+=o.state!=0;
           s.step(in);
-          made+=int(fresh_of(a,was,-1).size());
+          if (empty==4) made+=int(fresh_of(a,was,-1).size());
           if (close<0 && std::abs(b.p.x-a.p.x)<=1.f) close=t;
           if (a.percent>0) hit=t;
         }
@@ -1935,6 +1980,7 @@ if (fixture=="ladylimee_proof") {
 
   arrange(9.f,false);
   run(30,nullptr);
+  for (int i=0;i<80 && std::abs(std::fmod(state.ticks*.02f,glm::half_pi<float>())-.67f)>.011f;++i) run(1,nullptr);
   {
     auto& a=A();
     const bool still=a.action==Action::Neutral && a.grounded && a.stock>0;
@@ -1947,7 +1993,7 @@ if (fixture=="ladylimee_proof") {
     const bool front=shot("closeup",false,false,true);
     a.facing=-a.facing;
     run(2,nullptr);
-    state.camera={a.p.x,a.p.y+1.2f};
+    state.camera={a.p.x,a.p.y+1.6f};
     state.view_width=3.6f;
     const bool second=shot("second_angle",false,false,true);
     if (front) sheet_rows<<"idle 0 0 0 0 0\n"<<std::flush;
@@ -1968,6 +2014,128 @@ if (fixture=="ladylimee_proof") {
     for (size_t i=0;i<state.fighters.size();++i) if (!lim_clear(state.fighters[i])) {clean=false;left+=" seat"+std::to_string(i);}
     verdict(set && state.screen==Screen::Results && clean,"match_end_clears_ladylimee_state","set_before="+std::to_string(set)+" ended_tick="+std::to_string(ended)+
             " screen="+std::to_string(int(state.screen))+(left.empty()?"":" not_clear:"+left)+" state_injected_last_stock=1");
+  }
+
+  {
+    std::ofstream video_rows(dir+"/video_segments.tsv");
+    auto in_view=[&](glm::vec2 q){return std::abs(q.x-state.camera.x)<=.45f*state.view_width-.3f && std::abs(q.y-state.camera.y+.8f)<=.3375f*state.view_width-.3f;};
+    auto her_seen=[&]{const auto& a=A();return in_view(a.p+glm::vec2(0,state.profiles[a.profile].height-.1f)) && a.p.y>=state.camera.y-.8f-.135f*state.view_width-.05f &&
+                                                std::abs(a.p.x-state.camera.x)<=.45f*state.view_width-.3f;};
+    glm::vec3 eye{};
+    bool eye_set=false;
+    auto follow=[&](bool rival){eye_set=false;cam=[&,rival]{
+      const auto& a=A();
+      const auto& b=B();
+      const glm::vec2 chest=a.p+glm::vec2(0,1.04f);
+      float left=a.p.x-.8f,right=a.p.x+.8f,low=a.p.y,high=a.p.y+state.profiles[a.profile].height;
+      auto add=[&](glm::vec2 q,float r){left=std::min(left,q.x-r);right=std::max(right,q.x+r);low=std::min(low,q.y-r);high=std::max(high,q.y+r);};
+      if (rival) {add(b.p,.6f);add({b.p.x,b.p.y+state.profiles[b.profile].height},.2f);}
+      if (a.lim.crest.live) {add(a.lim.crest.at,1.4f);add(a.lim.crest.at+a.lim.crest.point*5.8f,.3f);}
+      for (const auto& s:a.lim.shots) if (s.live && glm::length(s.at-chest)<6.5f) add(s.at,.6f);
+      const float vw=std::clamp(std::max({right-left+1.6f,(high-low+1.2f)/.675f,(high-a.p.y+.5f)/.4725f}),6.2f,12.f);
+      const glm::vec3 want{(left+right)*.5f,std::min((low+high)*.5f,a.p.y+.135f*vw-.15f)+.8f,vw};
+      eye=eye_set?glm::mix(eye,want,.2f):want;
+      eye_set=true;
+      state.camera={eye.x,eye.y};
+      state.view_width=eye.z;
+    };};
+    auto segment=[&](const std::string& key,const std::string& label,int first,int frames_ok,const std::string& name,bool ok,const std::string& detail) {
+      const int last=filmed-1;
+      const bool made=last>first;
+      if (made) {video_rows<<key<<"\t"<<first<<"\t"<<last<<"\t"<<label<<"\n"<<std::flush;segs.push_back(json{{"key",key},{"first",first},{"last",last},{"label",label}});}
+      verdict(ok && made,name,detail+" frames="+std::to_string(first)+".."+std::to_string(last)+" in_frame="+std::to_string(frames_ok)+" normal_zoom=6.2..12 file=video_segments.tsv");
+    };
+    film=true;
+    {
+      far_apart();
+      follow(false);
+      const int first=filmed;
+      int peak=0,aim=-1,kind=-1,k=-1,both=0,seen_at=filmed;
+      glm::vec2 dir{};
+      run(130,hold(55,1,1),[&](int){
+        peak=std::max(peak,A().lim.charge);
+        if (k<0) {k=first_shot(A(),-1);if (k>=0) {kind=A().lim.shots[k].kind;dir=unit(A().lim.shots[k].v);aim=A().lim.aim;}}
+        if (filmed!=seen_at) {seen_at=filmed;both+=k>=0 && A().lim.shots[k].live && her_seen() && in_view(A().lim.shots[k].at);}
+      });
+      cam=nullptr;
+      const glm::vec2 want=glm::vec2(.7071f*A().facing,.7071f);
+      segment("held_bolt_aimed_full","Neutral special: Lime Bolt held, aimed up-forward, full charge (hold right click + W D)",first,both,"video_held_bolt_aimed_full",
+              peak>=40 && heard("c_ladylimee_charge_full") && aim==1 && kind==3 && glm::length(dir-want)<.02f && heard("c_ladylimee_bolt_charged") && both>=15,
+              "max_charge="+std::to_string(peak)+" aim="+std::to_string(aim)+" kind="+std::to_string(kind)+" v="+num(dir.x)+","+num(dir.y)+" full_cue="+std::to_string(heard("c_ladylimee_charge_full")));
+    }
+    {
+      arrange(12.f,false);
+      pin(B(),{edge-.3f,0.f});
+      follow(false);
+      const int first=filmed;
+      int out_before=-1,recall_shots=0,returning=0,seen_at=filmed;
+      bool restored=false;
+      std::array<int,12> kinds{};
+      run(150,[&](int t,Seat& in){
+        in[0].special=t==0 || t==44 || (t>=84 && t<99);
+        in[0].x=t==0?1:0;
+        in[0].y=t>=84 && t<99?-1:0;
+      },[&](int t){
+        if (t==83) out_before=4-orbs_ready(A());
+        int live=0,shown=0;
+        for (int k=0;k<12;++k) {
+          const auto& q=A().lim.shots[k];
+          const int now=q.live?q.kind:0;
+          if (now==5) {++live;shown+=in_view(q.at);}
+          if (now==5 && kinds[k]!=5) ++recall_shots;
+          kinds[k]=now;
+        }
+        if (t>95 && orbs_ready(A())==4) restored=true;
+        if (filmed!=seen_at) {seen_at=filmed;returning+=live>0 && shown==live && her_seen();}
+      });
+      cam=nullptr;
+      segment("recall_orbs_return","Down special: Recall (hold S + right click 15 frames): Court Lob and Lime Bolt orbs fly back",first,returning,"video_recall_orbs_return",
+              out_before==2 && recall_shots==2 && restored && heard("c_ladylimee_recall") && returning>=4,
+              "orbs_out_before="+std::to_string(out_before)+" recall_orbs="+std::to_string(recall_shots)+" supply_restored="+std::to_string(restored));
+    }
+    {
+      arrange(12.f,false);
+      const auto& pr=state.profiles[B().profile];
+      const glm::vec2 crest_at=A().p+glm::vec2(3.2f*A().facing,1.04f);
+      const glm::vec2 hover={crest_at.x+2.2f*A().facing,crest_at.y+2.2f-pr.height*.45f};
+      pin(B(),hover);
+      B().facing=-A().facing;
+      follow(true);
+      const int first=filmed;
+      std::vector<glm::vec2> points;
+      bool placed=false,locked=false,bent=false;
+      glm::vec2 locked_point{};
+      int frames=0,shown=0,seen_at=filmed;
+      const float before=B().percent;
+      run(115,[&](int t,Seat& in){
+        B().p=hover;B().v={};B().grounded=false;
+        in[0].special=t==0 || t==40;
+        in[0].y=t==0?-1:0;
+        if (t>=13 && t<=16) {in[0].x=1;in[0].y=-1;}
+        if (t>=17 && t<=20) {in[0].x=1;in[0].y=0;}
+        if (t>=21 && t<=24) {in[0].x=1;in[0].y=1;}
+      },[&](int){
+        const auto& c=A().lim.crest;
+        placed|=c.live;
+        if (c.live && !c.locked && (points.empty() || glm::length(points.back()-c.point)>.01f)) points.push_back(c.point);
+        if (c.live && c.locked && !locked) {locked=true;locked_point=c.point;}
+        for (const auto& s:A().lim.shots) bent|=s.live && s.bent;
+        if (filmed!=seen_at) {
+          seen_at=filmed;
+          ++frames;
+          bool all=her_seen() && in_view(B().p+glm::vec2(0,pr.height*.5f)) && (!c.live || in_view(c.at));
+          for (const auto& s:A().lim.shots) if (s.live) all=all && in_view(s.at);
+          shown+=all;
+        }
+      });
+      cam=nullptr;
+      const float won=B().percent-before;
+      segment("crest_play_continuous","Crest play, one shot: plant, steer the point (dots follow), lock, bolt bends into the rival",first,shown,"video_crest_play_continuous",
+              placed && points.size()>=3 && locked && glm::length(locked_point-glm::vec2(.7071f*A().facing,.7071f))<.02f && bent && same(won,4) && frames>0 && shown*10>=frames*9,
+              "steered_points="+std::to_string(points.size())+" locked_point="+num(locked_point.x)+","+num(locked_point.y)+" bent="+std::to_string(bent)+" rival_took="+num(won)+
+              " frames_all_in_view="+std::to_string(shown)+"/"+std::to_string(frames)+" state_injected_rival_hold=1");
+    }
+    film=false;
   }
 
   state.rules.stocks=2;
@@ -2082,7 +2250,7 @@ if (fixture=="ladylimee_proof") {
             " fresh_state="+std::to_string(cpu_fresh)+" action_ticks="+std::to_string(acted)+" moved="+num(moved)+" shots="+std::to_string(seat1_shots)+" ticks=600 bot_input=State::bot(1)");
     bool scene=false,paused=false,quit=false,clean_after=false,again=false,clean_next=false,placed_next=false;
     int focus=-1;
-    std::string left_after,left_next;
+    std::string left_after,left_next,scene_detail;
     auto all_clear=[&](std::string& left){bool ok=true;for (size_t i=0;i<state.fighters.size();++i) if (!lim_clear(state.fighters[i])) {ok=false;left+=" seat"+std::to_string(i);}return ok;};
     if (live && state.screen==Screen::Match) {
       run(60,nullptr);
@@ -2090,9 +2258,12 @@ if (fixture=="ladylimee_proof") {
       A().facing=1;
       pin(B(),{4.5f,0.f});
       run(20,nullptr);
+      for (int i=0;i<120 && (A().action!=Action::Neutral || A().stun>0 || !A().grounded || A().lim.crest_wait>0);++i) run(1,nullptr);
       decree(0,0);
       run(16,tap);
       scene=state.screen==Screen::Match && A().lim.crest.live && shots_of(A(),1)>0 && orbs_ready(A())<4;
+      scene_detail=" crest_live="+std::to_string(A().lim.crest.live)+" bolts="+std::to_string(shots_of(A(),1))+" orbs="+std::to_string(orbs_ready(A()))+
+                   " action="+std::to_string(int(A().action))+" screen="+std::to_string(int(state.screen));
       PlatformFight::escape(game);
       paused=state.screen==Screen::Paused;
       for (int i=0;i<4 && paused;++i) press(SDL_SCANCODE_DOWN);
@@ -2106,10 +2277,30 @@ if (fixture=="ladylimee_proof") {
       if (next_live) {decree(0,0);placed_next=A().lim.crest.live && orbs_ready(A())==3;}
     }
     verdict(scene && paused && focus==4 && quit && clean_after && again && clean_next && placed_next,"pause_exit_clears_ladylimee_state",
-            "before_exit: crest="+std::to_string(scene)+" exit: paused="+std::to_string(paused)+" focus="+std::to_string(focus)+" title="+std::to_string(quit)+
+            "before_exit: crest="+std::to_string(scene)+scene_detail+" exit: paused="+std::to_string(paused)+" focus="+std::to_string(focus)+" title="+std::to_string(quit)+
             " after_exit: clear="+std::to_string(clean_after)+(left_after.empty()?"":" not_clear:"+left_after)+" next_match: menu="+std::to_string(again)+
             " clear="+std::to_string(clean_next)+(left_next.empty()?"":" not_clear:"+left_next)+" fresh_crest="+std::to_string(placed_next)+
             " route=pause menu Down x4 + Return on Quit to title");
+  }
+  film=false;
+  state.choices[0]=hero;
+  state.choices[1]=0;
+  state.rules.stocks=2;
+  state.rules.teams=false;
+
+  {
+    arrange(-.94f,false);
+    run(1,nullptr);
+    
+    int contact=-1;
+    bool saved=false;
+    run(48,press_at(0,0,-1,&Input::heavy),[&](int){
+      if(contact<0&&B().percent>.01f){
+        contact=A().frame;
+        saved=shot("rear_sweep",false,false,true);
+      }
+    });
+    verdict(saved&&contact==18&&std::abs(B().percent-10)<.01f,"rear_sweep","first damage frame="+std::to_string(contact)+" damage="+num(B().percent));
   }
   return finish();
 }

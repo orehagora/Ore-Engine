@@ -62,6 +62,7 @@ void spawn(State& s, int i, bool revive, bool tie = false) {
   const float x = (i % 2 ? 1.f : -1.f) * side * (tie ? 0.23f : 0.22f * (i / 2 + 1));
   const Fighter old = f;
   f = {};
+  if(p.fortune&&revive)f.kei.rng=old.kei.rng;
   if(p.id=="f71" && revive)f.rebellion=20;
   f.selection=old.selection;
   f.stock = old.stock;f.f26.oil=old.f26.oil;f.f26.liquid=old.f26.liquid;f.f26.previous=old.f26.previous;
@@ -122,6 +123,7 @@ bool hit(State& s, int owner, int target, Impact data, int direction, Action mea
   auto& b = s.fighters[target];
   if(meaning==Action::Grab&&s.profiles[b.profile].id=="f42"&&b.action==Action::Special&&b.variant==2&&b.frame<25)return false;
   if (!active(b) || b.stand || b.held_by >= 0) return false;
+  if(s.profiles[b.profile].companion()&&b.action==Action::Signature&&grove_guard(b.frame,b.pvs.wake_delay))return false;
   fx_touch(s,target,owner,direction);
   const bool canGain=owner>=0 && meaning!=Action::Grab && meaning!=Action::Throw;
   const bool sourceBox=owner>=0 && s.profiles[s.fighters[owner].profile].id=="f49";
@@ -163,6 +165,21 @@ bool hit(State& s, int owner, int target, Impact data, int direction, Action mea
   if(b.iron){
     if(owner>=0 && s.profiles[s.fighters[owner].profile].id=="f72" && s.fighters[owner].spell==10 && meaning==Action::Special)b.banished=true;
     else return false;
+  }
+  if(s.profiles[b.profile].tiger&&!b.shield&&meaning!=Action::Throw&&meaning!=Action::Grab&&data.damage>0){
+    auto& c=b.tiger;
+    int plate=tiger_plate(b);
+    if(c.weak){
+      c.crack=180;data.damage=std::round(data.damage*12.5f)*.1f;data.growth*=1.15f;cue(s,"shield_break");
+    }else if(plate){
+      if(b.action!=Action::Signature)c.strain=std::min(36.f,c.strain+data.damage);
+      if(c.strain>=36)c.crack=180;
+      else if(data.damage<=plate){
+        if(s.on("percent"))b.percent+=data.damage;
+        if(owner>=0){s.fighters[owner].dealt+=data.damage;++s.fighters[owner].hits;}
+        s.freeze=4;cue(s,"parry");return true;
+      }
+    }
   }
   if(b.oomph)data.damage*=1.2f;
   if(b.haste)data.growth*=1.1f;
@@ -669,6 +686,7 @@ Profile load_profile(const Json& v, const Json& branch) {
   Profile p{v.at("id"), v.at("name"), v.at("width"), v.at("height"), v.at("weight"), v.at("run"), v.at("tempo"), v.at("jumps"), v.at("reach"), {}};
   for (int j = 0; j < 4; j++) p.specials[j] = move_of(v.at("specials").at(j));
   p.moveset = v.value("moveset", "");
+  p.fx_behind = v.value("fx_behind_bodies", false);
   p.mario = p.moveset == "mario";
   if (v.contains("options")) {
     p.customizable=true;
@@ -688,7 +706,11 @@ Profile load_profile(const Json& v, const Json& branch) {
   if (v.value("moveset","")=="solar_suit") p.suit=Profile::Suit::Solar;
   if (v.value("moveset","")=="eclipse_suit") p.suit=Profile::Suit::Eclipse;
   for (const char* k : {"f09","f12","f13e","f17","f19","f21","f24","f25","f26","f28","f28e","f30","f32","f34","f36","f37","f39","f41","f42","f44","f46","f47","f49"}) p.pulse = p.pulse || p.id==k;
-  for (const char* k : {"f03","f79","f80","f81","f82","c_orehagora","c_ctho","c_ladylimee"}) p.rigged = p.rigged || p.id==k;
+  for (const char* k : {"f03","f79","f80","f81","f82","c_orehagora","c_ctho","c_ladylimee","c_teqy","c_bonimonmon","c_pvstel_blu"}) p.rigged = p.rigged || p.id==k;
+  p.rigged = p.rigged || v.value("rigged",false);
+  p.tiger = v.value("brace_break",false);
+  p.bee = v.value("pin_thread",false);
+  p.fortune = v.value("fortune_queue",false);
   if (safe_id(p.id)) {
     const auto stage="res://work/fighter-sheets/local-modeller-89/"+p.id+"/";
     if (branch.at("data")==stage+"test/runtime.json") p.preview_dir=stage+"game/";
@@ -941,6 +963,12 @@ int heavy_frame(const Profile& p,const Fighter& f){
 #include "platform_fight_orehagora.inc"
 #include "platform_fight_ctho.inc"
 #include "platform_fight_ladylimee.inc"
+#include "platform_fight_teqy.inc"
+#include "platform_fight_boni.inc"
+#include "platform_fight_pvs.inc"
+#include "platform_fight_kei.inc"
+#include "platform_fight_bee.inc"
+#include "platform_fight_tiger.inc"
 
 void backpack_drop(State& s,int seat,int type,int count=0){
   auto& f=s.fighters[seat];
@@ -2386,6 +2414,12 @@ void start_attack(State& s, Fighter& f, const Profile& p, const Input& in) {
   if(p.id=="c_orehagora"&&!ore_attack(s,f,action,m,variant,in.x))return;
   if(p.id=="c_ctho"&&!cth_attack(s,f,action,m,variant,in.x))return;
   if(p.id=="c_ladylimee"&&!lim_attack(s,f,action,m,variant,in.x))return;
+  if(p.lean_window()&&!teq_attack(s,f,action,m,variant,in.x))return;
+  if(p.scarf_pin()&&!boni_attack(s,f,action,m,variant))return;
+  if(p.companion()&&!pvs_attack(s,f,action,m,variant))return;
+  if(p.tiger&&!tiger_attack(s,f,action,m,variant))return;
+  if(p.bee&&!bee_attack(s,f,action,m,variant))return;
+  if(p.fortune&&!kei_attack(s,f,action,m,variant))return;
   begin(f, action, m, variant);
   if(p.id=="f30"&&action==Action::Jab&&variant)f.chain=f.jab=0;
   if(p.id=="f49" && action==Action::Special)f.f49.fromAir=!f.grounded;
@@ -2461,6 +2495,10 @@ void special(State& s, Fighter& f, int i) {
   if(profile.id=="c_orehagora"){if(v==1||v==2)cue(s,v==2?"jump":"launch");return;}
   if(profile.id=="c_ctho")return;
   if(profile.id=="c_ladylimee")return;
+  if(profile.lean_window())return;
+  if(profile.scarf_pin())return;
+  if(profile.companion())return;
+  if(profile.fortune||profile.bee||profile.tiger)return;
   if(profile.id=="f23"){
     if(f.action==Action::Signature)return;
     if(v==2){f.v={2.f*f.facing,13.1f};f.recovered=true;f.grounded=false;f.coyote=0;}
@@ -4208,6 +4246,20 @@ void move_fighter(State& s, int i, const Input& in, const std::vector<Surface>& 
   if(p.id=="f63" && f.action==Action::Special && f.variant==1 && f.started_air &&
       f.ejected && f.skid==1 && !f.grounded && f.frame>=f.move.start+12 &&
       fresh(in.special,f.prev.special) && in.x && !in.y)clear_move(f);
+  if(p.companion()&&f.action==Action::Special&&!f.stun&&
+     ((fresh(in.jump,f.prev.jump)&&(f.grounded||f.air_jumps>0))||(f.grounded&&fresh(in.shield,f.prev.shield)))){
+    auto& c=f.pvs;
+    if(!f.variant&&(c.nsp==1||c.nsp==2)&&f.frame<14){
+      c.lock=25;c.uncurl=9;c.hold=0;c.nsp=0;clear_move(f);
+    }else if(f.variant==3&&c.down==1&&f.frame<10){
+      c.call_lock=25;c.down=0;clear_move(f);
+    }
+  }
+  if(p.scarf_pin()&&f.action==Action::Special&&!f.variant&&f.boni.mode==1&&f.boni.pin&&f.frame>=8&&
+     fresh(in.jump,f.prev.jump)&&(f.grounded||f.air_jumps>0)){
+    boni_release(f.boni,61);
+    clear_move(f);
+  }
   if (!f.f13e.hover&&fresh(in.jump, f.prev.jump)) f.buffer = 5;
   if(p.id=="f13"){
     if(f.grounded || f.hang)f.flutter_left=0;
@@ -4237,22 +4289,30 @@ void move_fighter(State& s, int i, const Input& in, const std::vector<Surface>& 
     }
     if (!cargo && !lift && fresh(in.attack, f.prev.attack) && (!p.articulated() || !f.pummel)) {
       auto& target = s.fighters[f.caught];
-      const float tap=p.id=="c_ladylimee"?0.f:p.id=="c_ctho"?0.f:p.id=="c_orehagora"?0.f:p.id=="f48"?1.3f:p.id=="f45"?1.3f:p.id=="f43"?1.f:p.id=="f40"?1.f:p.id=="f38"?1.3f:p.id=="f35"?1.6f:p.id=="f33"?1.f:p.id=="f31" || p.id=="f29"?1.3f:p.id=="f27"?1.f:p.id=="f25e"?1.3f:p.id=="f23"?1.6f: p.id=="f21e" || p.id=="f20"?1.3f:p.id=="f18"?1.5288f: p.id=="f16" || p.id=="f15"?1.f:p.id=="f14"?1.6f:(p.id=="f13" || p.id=="f11" || p.id=="f10")?1.3f:(p.id=="f08" || p.id=="f07" || p.starfloat)?1.f:p.flutter?1.3f:p.id=="f04"?1.3f:p.kong?1.6f:p.mario?1.3f:p.id=="f78"?(f.sky.wing?1.69f:1.3f):p.id=="f77"?1.5f:p.id=="f76"?1.5f:p.id=="f75"?1.5f:p.id=="f74"?1.5f:p.id=="f73"?1.4f:p.id=="f72"?1.3f:p.id=="f71"?1.5f:p.id=="f70"?1.4f:p.id=="f69"?1.6f:p.id=="f68"?1.3f:p.id=="f67"?1.6f:p.relic()?1.3f:p.id=="f65"?1.6f:p.id=="f64"?1.3f:p.id=="f63"?.6f:(p.id=="f61" || p.id=="f62")?1.3f:p.id=="f56"?1.5f:(p.customizable || (p.id=="f60" || p.id=="f60e") || p.id=="f59" || p.id=="f58" || p.id=="f57" || p.id=="f54" || p.id=="f55")?1.3f:(p.id=="f22" || p.id=="f50")?1.f:p.id=="f81"?0.f:p.id=="f19"?1.4f:(p.id=="f30"||p.id=="f32"||p.id=="f39")?1.6f:(p.id=="f36"||p.id=="f49")?1.f:(p.id=="f79"||p.id=="f80")?1.5f:p.id=="f41"?1.3f*f.f41.power:(p.pulse||p.rigged||p.id=="f04e")?1.3f:2.f;
+      const float tap=(p.fortune||p.bee||p.tiger)?0.f:p.companion()?0.f:p.scarf_pin()?0.f:p.lean_window()?0.f:p.id=="c_ladylimee"?0.f:p.id=="c_ctho"?0.f:p.id=="c_orehagora"?0.f:p.id=="f48"?1.3f:p.id=="f45"?1.3f:p.id=="f43"?1.f:p.id=="f40"?1.f:p.id=="f38"?1.3f:p.id=="f35"?1.6f:p.id=="f33"?1.f:p.id=="f31" || p.id=="f29"?1.3f:p.id=="f27"?1.f:p.id=="f25e"?1.3f:p.id=="f23"?1.6f: p.id=="f21e" || p.id=="f20"?1.3f:p.id=="f18"?1.5288f: p.id=="f16" || p.id=="f15"?1.f:p.id=="f14"?1.6f:(p.id=="f13" || p.id=="f11" || p.id=="f10")?1.3f:(p.id=="f08" || p.id=="f07" || p.starfloat)?1.f:p.flutter?1.3f:p.id=="f04"?1.3f:p.kong?1.6f:p.mario?1.3f:p.id=="f78"?(f.sky.wing?1.69f:1.3f):p.id=="f77"?1.5f:p.id=="f76"?1.5f:p.id=="f75"?1.5f:p.id=="f74"?1.5f:p.id=="f73"?1.4f:p.id=="f72"?1.3f:p.id=="f71"?1.5f:p.id=="f70"?1.4f:p.id=="f69"?1.6f:p.id=="f68"?1.3f:p.id=="f67"?1.6f:p.relic()?1.3f:p.id=="f65"?1.6f:p.id=="f64"?1.3f:p.id=="f63"?.6f:(p.id=="f61" || p.id=="f62")?1.3f:p.id=="f56"?1.5f:(p.customizable || (p.id=="f60" || p.id=="f60e") || p.id=="f59" || p.id=="f58" || p.id=="f57" || p.id=="f54" || p.id=="f55")?1.3f:(p.id=="f22" || p.id=="f50")?1.f:p.id=="f81"?0.f:p.id=="f19"?1.4f:(p.id=="f30"||p.id=="f32"||p.id=="f39")?1.6f:(p.id=="f36"||p.id=="f49")?1.f:(p.id=="f79"||p.id=="f80")?1.5f:p.id=="f41"?1.3f*f.f41.power:(p.pulse||p.rigged||p.id=="f04e")?1.3f:2.f;
       const float marked_tap=tap*(1+std::min(.5f,target.ink_coat/120.f));
       target.percent += s.on("percent") ? marked_tap : 0.f;
       f.dealt += marked_tap;
-      if (p.articulated()) { f.pummel = p.id=="f81"?33:p.id=="f36"?16:p.id=="f49"?15:(p.id=="f03"||p.id=="f19"||p.id=="f42"||p.id=="f82")?18:p.id=="f32"?20:(p.id=="f30"||p.id=="f39")?21:p.id=="f41"?(f.f41.power<1?19:f.f41.power>1?21:20):(p.pulse||p.rigged||p.id=="f04e")?19:8; if(p.id!="f81"&&p.id!="c_orehagora"&&p.id!="c_ctho"&&p.id!="c_ladylimee")cue(s,"hit_light"); }
+      if (p.articulated()) { f.pummel = p.id=="f81"?33:p.id=="f36"?16:p.id=="f49"?15:(p.id=="f03"||p.id=="f19"||p.id=="f42"||p.id=="f82")?18:p.id=="f32"?20:(p.id=="f30"||p.id=="f39")?21:p.id=="f41"?(f.f41.power<1?19:f.f41.power>1?21:20):(p.pulse||p.rigged||p.id=="f04e")?19:8; if(p.id!="f81"&&p.id!="c_orehagora"&&p.id!="c_ctho"&&p.id!="c_ladylimee"&&p.id!="c_teqy"&&p.id!="c_bonimonmon"&&p.id!="c_pvstel_blu"&&!p.fortune)cue(s,"hit_light"); }
       if(p.id=="f03"||p.id=="f04e"||p.id=="f79"||p.id=="f80"||p.id=="f82")++f.hits;
       if(p.id=="f19"&&s.on("percent"))f.percent+=.1f;
       if(p.id=="f49")f.f49.power=std::min(100.f,f.f49.power+.3f);
       if(p.id=="c_orehagora")f.ore.pulse=1;
       if(p.id=="c_ctho")f.cth.pulse=1;
       if(p.id=="c_ladylimee")f.lim.pulse=1;
+      if(p.lean_window())f.teq.pulse=1;
+      if(p.scarf_pin())f.boni.pulse=1;
+      if(p.companion())f.pvs.pulse=1;
+      if(p.fortune||p.bee||p.tiger)f.kei.pulse=1;
     }
     if(p.id=="f81"&&f.pummel==29){float amount=f.f81.rage?3.74f:3.4f;s.fighters[f.caught].percent+=amount;f.dealt+=amount;++f.hits;cue(s,"hit_light");}
     if(p.id=="c_orehagora"&&f.ore.pulse&&f.pummel<=17){auto& target=s.fighters[f.caught];const float amount=1.2f*(1+std::min(.5f,target.ink_coat/120.f));if(s.on("percent"))target.percent+=amount;f.dealt+=amount;f.ore.pulse=0;cue(s,"hit_light");}
     if(p.id=="c_ctho")cth_pummel(s,f);
     if(p.id=="c_ladylimee")lim_pummel(s,f);
+    if(p.lean_window())teq_pummel(s,f);
+    if(p.scarf_pin())boni_pummel(s,f);
+    if(p.companion())pvs_pummel(s,f);
+    if(p.fortune||p.bee||p.tiger)kei_pummel(s,f);
     if(p.id=="f81"&&f.f81.code==16){begin(f,Action::Throw,{81,1,104,0,{1,10,13,145}},1);}
     else if(p.id=="f81"&&f.f81.rage&&!in.x&&!in.y&&f.frame>8){begin(f,Action::Special,{0,0,74,0,{}},3);f.f81.phase=1;f.f81.code=20;}
     else if (!lift &&((cargo ? fresh(in.attack,f.prev.attack) || fresh(in.grab,f.prev.grab) || in.y : in.x || in.y) || f.frame >= f.move.total - 1)) {
@@ -4292,6 +4352,12 @@ void move_fighter(State& s, int i, const Input& in, const std::vector<Surface>& 
       if(p.id=="c_orehagora"){int t[]={12,17,11,15},n[]={32,42,34,40};float val[]={7,9,6,5};f.move.start=t[d];f.move.total=n[d];f.move.impact.damage=val[d];}
       if(p.id=="c_ctho")cth_throw(f,d);
       if(p.id=="c_ladylimee")lim_throw(f,d);
+      if(p.lean_window())teq_throw(f,d);
+      if(p.scarf_pin())boni_throw_move(f,d);
+      if(p.companion())pvs_throw_move(f,d);
+      if(p.tiger)tiger_throw(f,d);
+      if(p.bee)bee_throw(f,d);
+      if(p.fortune)kei_throw_move(f,d);
       if (p.id=="f22") f.move.impact.damage=6;
       if (p.id=="f50") f.move.impact.damage=d==2?5.f:d==3?5.f:d==1?9.f:8.f;
       if (p.id=="f51") f.move.impact.damage=d==2?11.f:d==3?6.f:9.f;
@@ -4396,8 +4462,8 @@ void move_fighter(State& s, int i, const Input& in, const std::vector<Surface>& 
       begin(f, Action::Dodge, dodge);
       if(p.id=="f74")f.option=f.grounded && !in.x && in.y<0;
       struct DodgeFrames{const char* id;int t[9];};
-      static const DodgeFrames dodge_frames[]={{"f03",{25,29,34,44,84,93,68,61,73}},{"f04e",{25,29,34,44,84,93,68,61,73}},{"f13e",{25,29,34,44,84,93,68,61,73}},{"f17",{25,29,34,44,84,93,68,61,73}},{"f19",{25,29,34,44,84,93,68,61,73}},{"f24",{25,29,34,44,84,93,68,61,73}},{"f44",{25,29,34,44,84,93,68,61,73}},{"f09",{25,29,34,57,113,127,88,81,96}},{"f12",{26,30,35,63,132,158,96,85,106}},{"f21",{21,30,35,49,84,98,70,63,76}},{"f25",{21,30,35,49,84,98,70,63,76}},{"f32",{21,30,35,49,84,98,70,63,76}},{"f26",{25,29,34,52,84,98,70,63,76}},{"f28",{25,29,34,52,84,98,70,63,76}},{"f28e",{25,29,34,52,84,98,70,63,76}},{"f30",{21,30,35,50,84,98,70,63,76}},{"f34",{21,30,35,56,84,98,70,63,76}},{"f36",{24,28,33,44,86,96,68,62,74}},{"f37",{25,29,34,56,117,126,85,75,95}},{"f39",{28,32,37,43,86,96,66,58,72}},{"f41",{25,29,34,48,98,108,74,65,91}},{"f42",{25,29,34,50,100,111,75,68,83}},{"f46",{25,29,34,45,84,98,70,63,76}},{"f47",{25,29,34,57,107,124,88,80,96}},{"f79",{25,29,34,49,97,109,75,68,83}},{"f80",{31,35,38,44,85,95,66,59,73}},{"f81",{25,29,34,47,90,100,72,64,78}},{"f82",{25,29,34,54,95,105,79,74,84}},{"c_orehagora",{25,29,34,44,84,93,68,61,73}},{"c_ctho",{25,29,34,44,84,93,68,61,73}},{"c_ladylimee",{25,29,34,44,84,93,68,61,73}}};
-      for(const auto& d:dodge_frames)if(p.id==d.id){f.variant=f.grounded?(!in.x?0:in.x==f.facing?1:2):(!in.x&&!in.y?3:4);f.move.total=f.variant<4?d.t[f.variant]:in.y>0?d.t[in.x?4:5]:in.y<0?d.t[in.x?6:7]:d.t[8];}
+      static const DodgeFrames dodge_frames[]={{"f03",{25,29,34,44,84,93,68,61,73}},{"f04e",{25,29,34,44,84,93,68,61,73}},{"f13e",{25,29,34,44,84,93,68,61,73}},{"f17",{25,29,34,44,84,93,68,61,73}},{"f19",{25,29,34,44,84,93,68,61,73}},{"f24",{25,29,34,44,84,93,68,61,73}},{"f44",{25,29,34,44,84,93,68,61,73}},{"f09",{25,29,34,57,113,127,88,81,96}},{"f12",{26,30,35,63,132,158,96,85,106}},{"f21",{21,30,35,49,84,98,70,63,76}},{"f25",{21,30,35,49,84,98,70,63,76}},{"f32",{21,30,35,49,84,98,70,63,76}},{"f26",{25,29,34,52,84,98,70,63,76}},{"f28",{25,29,34,52,84,98,70,63,76}},{"f28e",{25,29,34,52,84,98,70,63,76}},{"f30",{21,30,35,50,84,98,70,63,76}},{"f34",{21,30,35,56,84,98,70,63,76}},{"f36",{24,28,33,44,86,96,68,62,74}},{"f37",{25,29,34,56,117,126,85,75,95}},{"f39",{28,32,37,43,86,96,66,58,72}},{"f41",{25,29,34,48,98,108,74,65,91}},{"f42",{25,29,34,50,100,111,75,68,83}},{"f46",{25,29,34,45,84,98,70,63,76}},{"f47",{25,29,34,57,107,124,88,80,96}},{"f79",{25,29,34,49,97,109,75,68,83}},{"f80",{31,35,38,44,85,95,66,59,73}},{"f81",{25,29,34,47,90,100,72,64,78}},{"f82",{25,29,34,54,95,105,79,74,84}},{"c_orehagora",{25,29,34,44,84,93,68,61,73}},{"c_ctho",{25,29,34,44,84,93,68,61,73}},{"c_ladylimee",{25,29,34,44,84,93,68,61,73}},{"c_teqy",{25,29,34,44,84,93,68,61,73}},{"c_bonimonmon",{25,29,34,44,84,93,68,61,73}},{"c_pvstel_blu",{25,29,34,44,84,93,68,61,73}}};
+      for(const auto& d:dodge_frames)if(p.id==d.id||((p.fortune&&std::string(d.id)=="f03")||(p.bee&&std::string(d.id)=="f12")||(p.tiger&&std::string(d.id)=="f23"))){f.variant=f.grounded?(!in.x?0:in.x==f.facing?1:2):(!in.x&&!in.y?3:4);f.move.total=f.variant<4?d.t[f.variant]:in.y>0?d.t[in.x?4:5]:in.y<0?d.t[in.x?6:7]:d.t[8];}
       if(p.id=="f49"){
         f.variant=!in.x && (f.grounded||!in.y)?2:in.x==f.facing?0:1;
         f.move.total=f.grounded?(f.variant==2?23:f.variant?32:26):(!in.x && !in.y?49:in.x?(in.y>0?81:in.y<0?64:72):in.y>0?89:62);
@@ -6590,7 +6656,7 @@ void move_fighter(State& s, int i, const Input& in, const std::vector<Surface>& 
     int lo[]={3,4,5,3,3},hi[]={17,15,16,30,21};
     if(f.frame>=lo[f.variant] && f.frame<=hi[f.variant])f.protection=std::max(1,f.protection);
   }
-  if((p.id=="f82"||p.id=="c_orehagora"||p.id=="c_ctho"||p.id=="c_ladylimee") && f.action==Action::Dodge){
+  if((p.id=="f82"||p.id=="c_orehagora"||p.id=="c_ctho"||p.id=="c_ladylimee"||p.lean_window()||p.scarf_pin()||p.companion()||p.fortune||p.bee||p.tiger) && f.action==Action::Dodge){
     int lo[]={3,4,5,3,3},hi[]={17,15,16,30,21};
     if(f.frame>=lo[f.variant] && f.frame<=hi[f.variant])f.protection=std::max(1,f.protection);
   }
@@ -7204,7 +7270,7 @@ void move_fighter(State& s, int i, const Input& in, const std::vector<Surface>& 
     if(f.action==Action::Special){
       if(v==3){
         if(t>=6&&t<=18)f.protection=1;
-        if(t==12){f.profile=3-f.profile;cue(s,"roll");}
+        if(t==12){const std::string to=sun?"f79":"f80";for(int k=0;k<int(s.profiles.size());++k)if(s.profiles[k].id==to){f.profile=k;break;}cue(s,"roll");}
       }else if(!v&&t>=(sun?5:10)){
         f.f79.tier=f.charge>=(sun?60:43)?2:f.charge>=21?1:0;
         if(sun&&((t>=7&&t<=12)||f.f79.tier==2&&(t<=12||t>=16&&t<=20)))f.protection=1;
@@ -7482,7 +7548,7 @@ void move_fighter(State& s, int i, const Input& in, const std::vector<Surface>& 
     release_grab(s, i);
     clear_move(f);
   }
-  float speed = f.slow ? p.run * .56f : p.run;if(p.id=="f09"&&!f.grounded)speed*=.71f;if(p.id=="f12"&&!f.grounded)speed*=1.2f;
+  float speed = f.slow ? p.run * .56f : p.run;if(p.id=="f09"&&!f.grounded)speed*=.71f;if(p.id=="f12"&&!f.grounded)speed*=1.2f;if(p.tiger&&!f.grounded)speed*=.75f;if(p.bee&&!f.grounded)speed*=1.1f;
   if((p.id=="f79"||p.id=="f80")&&!f.grounded)speed*=.86f;
   if(p.id=="f03"&&!f.grounded)speed*=.86f;
   if(p.id=="f04e"&&!f.grounded)speed*=.931f;
@@ -7514,7 +7580,7 @@ void move_fighter(State& s, int i, const Input& in, const std::vector<Surface>& 
     const bool fall_lock=(p.id=="f12"&&f.action==Action::Special&&(f.variant==1||(f.variant==3&&f.frame==1)))||((p.id=="f17"||p.id=="f24")&&f.action==Action::Special&&f.variant==2);
     if (!fall_lock && !aiming_down && s.on("fast_fall") && f.v.y <= 0 && in.move_y() < 0 && f.prev.move_y() >= 0) f.v.y = -15;
     const float breath=f.f47.breathing?1.16f+.04f*f.f47.freshness:1.f;
-    float fall_cap=-15.f*breath,pull=gravity*breath;
+    float fall_cap=-15.f*breath,pull=gravity*breath;if(p.tiger&&f.v.y<0){pull*=1.35f;fall_cap*=1.35f;}if(p.bee&&f.v.y<0){pull*=.8f;fall_cap*=.8f;}
     if(p.id=="f04e"){if(f.v.y>-11.f)fall_cap=-10.85f;pull*=.92f;}
     if(p.id=="f09"&&!f.stun){if(f.v.y>-10.f)fall_cap=-8.2f;if(f.v.y<0)pull=18.4f;}
     if(p.id=="f12"&&!f.stun&&f.v.y<0)pull=14.5f;
@@ -7778,6 +7844,12 @@ void move_fighter(State& s, int i, const Input& in, const std::vector<Surface>& 
   if(p.id=="c_orehagora")ore_motion(s,i,in);
   if(p.id=="c_ctho")cth_motion(s,i,in);
   if(p.id=="c_ladylimee")lim_motion(s,i,in);
+  if(p.lean_window())teq_motion(s,i,in);
+  if(p.scarf_pin())boni_motion(s,i,in);
+  if(p.companion())pvs_motion(s,i,in);
+  if(p.tiger)tiger_motion(s,i,in);
+  if(p.bee)bee_motion(s,i,in);
+  if(p.fortune)kei_motion(s,i,in);
   auto prev = f.p;
   if (f.grounded) {
     for (std::size_t k = 0; k < old_floors.size(); k++) {
@@ -8134,6 +8206,12 @@ void move_fighter(State& s, int i, const Input& in, const std::vector<Surface>& 
         if(p.id=="c_orehagora"){lag=f.action==Action::Air?(f.variant==4?22:f.variant?13:10):24;f.helpless=false;}
         if(p.id=="c_ctho"){lag=cth_landing(f);f.helpless=false;}
         if(p.id=="c_ladylimee"){lag=lim_landing(f);f.helpless=false;}
+        if(p.lean_window()){lag=teq_landing(f);f.helpless=false;}
+        if(p.scarf_pin()){lag=boni_landing(f);f.helpless=false;}
+        if(p.companion()){lag=pvs_landing(f);f.helpless=false;}
+        if(p.tiger&&f.action==Action::Air){static constexpr int times[]={10,14,13,9,20};lag=times[std::clamp(f.variant,0,4)];}
+        if(p.bee&&f.action==Action::Air){static constexpr int landing[]={8,10,12,6,16};lag=landing[std::clamp(f.variant,0,4)];}
+        if(p.fortune){lag=kei_landing(f);f.helpless=false;}
 
 
 
@@ -8283,9 +8361,17 @@ void melee(State& s, int i) {
   if(p.id=="c_orehagora"&&!ore_frame(f,data))return;
   if(p.id=="c_ctho"&&!cth_frame(s,f,data))return;
   if(p.id=="c_ladylimee"&&!lim_frame(s,f,data))return;
+  if(p.lean_window()&&!teq_frame(s,f,data))return;
+  if(p.scarf_pin()&&!boni_frame(s,f,data))return;
+  if(p.companion()&&!pvs_frame(s,f,data))return;
+  if(p.tiger&&(f.action==Action::Signature||(f.action==Action::Heavy&&f.variant==2&&f.frame>=16&&f.frame<22)))return;
+  if(p.bee&&(f.action==Action::Signature||(f.action==Action::Special&&f.variant!=2)||(f.action==Action::Heavy&&f.variant==2&&f.frame>=14&&f.frame<20)))return;
+  if(p.fortune&&!kei_frame(s,f,data))return;
   ore_struck(s,i,data);
   cth_struck(s,i,data);
   lim_struck(s,i,data);
+  pvs_struck(s,i,data);
+  kei_struck(s,i,data);
   if(p.id=="f03"){
     int t=f.frame,v=f.variant;
     if(f.action==Action::Heavy&&v==1){
@@ -9085,8 +9171,7 @@ void melee(State& s, int i) {
       auto pos=b.star_mode?b.star_pos:b.p+glm::vec2(.48f*b.facing,1.04f);
       auto g=pos-f.p;float x=g.x*direction;
       if(x>=-.3f && x<f.move.reach+.49f && std::abs(g.y-.9f)<1.2f){
-        b.star_health-=data.damage;
-        if(b.star_health<=0){b.star_wait=240;b.star_mode=0;cue(s,"hit_heavy");}
+        if(companion_depleted(b.star_health,data.damage)){b.star_wait=240;b.star_mode=0;cue(s,"hit_heavy");}
       }
     }
   }
@@ -10896,6 +10981,7 @@ void melee(State& s, int i) {
     if (!enemy(f, b) || f.touched & uint8_t(1 << j)) continue;
     const auto& q = s.profiles[b.profile];
     glm::vec2 gap = b.p - f.p;
+    if(q.lean_window()&&!(f.variant==2&&(f.action==Action::Tilt||f.action==Action::Heavy)))gap.x+=b.facing*teq_shift(b.teq);
     if(q.id=="f70" && b.action==Action::Special && b.variant==3 && b.frame>=b.move.start && b.frame<b.move.start+9){
       float ex=b.facing*b.move.reach;
       gap.x+=std::clamp(-gap.x,std::min(0.f,ex),std::max(0.f,ex));
@@ -11896,7 +11982,7 @@ void melee(State& s, int i) {
     if(p.id=="f46"&&f.action==Action::Air&&f.variant==1)data.damage=f.frame>=12?5:std::abs(gap.x)>1?8.5f:8;
     if(q.id=="f46"&&b.action==Action::Tilt&&b.variant==2&&b.frame>=3&&b.frame<=12&&gap.y>.66f)continue;
     const bool rear=(p.id=="f47" && gap.x*direction<0 && ((f.action==Action::Jab && f.variant==0)||(f.action==Action::Tilt && f.variant==0)||
-     (f.action==Action::Heavy && f.variant!=1)||(f.action==Action::Air && f.variant==1)))||(p.id=="c_orehagora" && f.action==Action::Heavy && f.variant==2 && gap.x*direction<0)||(p.id=="c_ctho"&&cth_behind(f,gap,direction))||(p.id=="c_ladylimee"&&lim_behind(f,gap,direction));
+     (f.action==Action::Heavy && f.variant!=1)||(f.action==Action::Air && f.variant==1)))||(p.id=="c_orehagora" && f.action==Action::Heavy && f.variant==2 && gap.x*direction<0)||(p.id=="c_ctho"&&cth_behind(f,gap,direction))||(p.id=="c_ladylimee"&&lim_behind(f,gap,direction))||(p.lean_window()&&teq_behind(f,gap,direction))||(p.scarf_pin()&&boni_behind(f,gap,direction))||(p.companion()&&pvs_behind(f,gap,direction))||(p.tiger&&f.action==Action::Heavy&&f.variant==2&&f.frame>=22)||(p.bee&&f.action==Action::Heavy&&f.variant==2&&f.frame>=20)||(p.fortune&&kei_behind(f,gap,direction));
     if(p.id=="f47"){
       int age=f.frame-f.move.start;
       auto x=std::abs(gap.x);
@@ -11985,10 +12071,16 @@ void melee(State& s, int i) {
     if(p.id=="c_orehagora"&&!ore_target(f,j,gap,data))continue;
     if(p.id=="c_ctho"&&!cth_target(s,f,j,gap,data))continue;
     if(p.id=="c_ladylimee"&&!lim_target(s,f,j,gap,data))continue;
+    if(p.lean_window()&&!teq_target(s,f,j,gap,data))continue;
+    if(p.scarf_pin()&&!boni_target(s,f,j,gap,data))continue;
+    if(p.companion()&&!pvs_target(s,f,j,gap,data))continue;
+    if(p.tiger&&!tiger_target(f,gap,data))continue;
+    if(p.bee&&!bee_target(s,f,j,gap,data))continue;
+    if(p.fortune&&!kei_target(s,f,j,gap,data))continue;
     if(q.id=="f82"&&((b.action==Action::Heavy&&b.variant==2&&b.frame>=7&&b.frame<=10)||(b.action==Action::Dash&&b.frame>=7&&b.frame<=18))&&f.action==Action::Tilt&&f.variant==2)continue;
     if (slap && (!b.grounded || std::abs(gap.y)>.46f)) continue;
     const bool tucked=q.armored() && b.action==Action::Special && b.variant==3 && b.frame>=6 && b.frame<30;
-    const float body = tucked?q.height*.57f:b.action==Action::Special && !q.articulated() && b.profile==2 && b.variant==1 && b.frame>=b.move.start ? q.height*.85f : q.height;
+    const float body = (q.lean_window()?teq_tall(b.teq):q.scarf_pin()?boni_tall(b.boni):1.f)*( tucked?q.height*.57f:b.action==Action::Special && !q.articulated() && b.profile==2 && b.variant==1 && b.frame>=b.move.start ? q.height*.85f : q.height);
     const bool radial=p.custom() && (f.action==Action::Special || f.action==Action::Signature) && p.technique[f.action==Action::Signature?4:f.variant].radius;
     const bool circular = (f.action==Action::Heavy&&f.variant==2&&(p.id=="f12"||p.id=="f13e"||p.id=="f19"||p.id=="f26"||p.id=="f30"||p.id=="f34"||p.id=="f39"||p.id=="f41"||p.id=="f42"||p.id=="f46"||p.id=="f82")) || (f.action==Action::Special&&((p.id=="f17"&&!f.variant)||((p.id=="f36"||p.id=="f37")&&f.variant==2)||(p.id=="f42"&&f.variant==1)||(p.id=="f79"&&!f.variant)||(p.pulse&&f.variant==3))) || (p.id=="f27" && f.action==Action::Special && (!f.variant || f.variant==3)) || (p.id=="f25e" && f.action==Action::Signature && beat>0) || (p.id=="f18" && f.action==Action::Special && f.variant==3) || ((p.id=="f48" || p.id=="f45" || p.id=="f43" || p.id=="f40" || p.id=="f38" || p.id=="f35" || p.id=="f33" || p.id=="f31" || p.id=="f29" || p.id=="f27" || p.id=="f25e" || p.id=="f23" || p.id=="f21e" || p.id=="f20" || p.id=="f18" || p.id=="f16" || p.id=="f15" || p.id=="f14" || p.id=="f13" || p.id=="f11" || p.id=="f10" || p.id=="f08" || p.id=="f07" || p.starfloat) && f.action==Action::Heavy && f.variant==2) || (p.id=="f04" && f.action==Action::Signature) || (p.kong && f.action==Action::Heavy && f.variant==2) || (p.mario && f.action==Action::Heavy && f.variant>0) || (builder && f.action==Action::Heavy && f.variant==2) || (springs && (f.action==Action::Heavy && f.variant==2 || f.action==Action::Special && !f.variant)) || (crest && ((f.action==Action::Heavy && f.variant==2) || (f.action==Action::Special && f.variant==3 && beat==4))) || (pair && f.action==Action::Heavy && f.variant==2) || (hero && ((f.action==Action::Heavy && f.variant==2) || (f.action==Action::Special && f.variant>=2 && (f.variant==2 || f.spell>=11 || f.spell==9)))) || (plant && ((f.action==Action::Heavy && f.variant==2) || (f.action==Action::Jab && f.variant==4))) || (tiger && (f.action==Action::Special || (f.action==Action::Signature && beat==86) || (f.action==Action::Heavy && f.variant==2))) || (town && f.action==Action::Heavy && f.variant==2) || (regal && f.action==Action::Heavy && f.variant==2) || (relic && f.action==Action::Heavy && f.variant==2) || (wyrm && f.action==Action::Heavy && f.variant==2) || (tide && ((f.action==Action::Heavy && f.variant>0) || (f.action==Action::Special && f.variant==1 && f.option==3 && f.frame-f.slope<3))) || (cloud && f.action==Action::Heavy && f.variant==2) || (ken && f.action==Action::Signature && f.finisher_kind==2) || (duel && f.action==Action::Special && f.variant==1) || (buggy && (f.skid || f.action==Action::Dash)) || (orchard && f.action==Action::Dash && std::abs(gap.x)<.6f) || ((halo || orchard || arts || buggy || flock || duel) && f.action==Action::Heavy && f.variant==2) || radial || (frog && (f.action==Action::Taunt || (f.action==Action::Heavy && f.variant==2))) || ((p.kong || p.armored() || p.flutter || p.starfloat) && f.action==Action::Special && f.variant==3) || f.action == Action::Air && f.variant != 1 && f.variant != 2 && f.variant!=5 ||
                           f.action == Action::Special && f.variant == 2 || f.variant == 1 && (f.action == Action::Tilt || f.action == Action::Heavy);
@@ -12201,6 +12293,8 @@ void melee(State& s, int i) {
       if(p.id=="c_orehagora")ore_landed(s,i,j);
       if(p.id=="c_ctho")cth_landed(s,i,j);
       if(p.id=="c_ladylimee")lim_landed(s,i,j);
+      if(p.lean_window())teq_landed(s,i,j);
+      if(p.scarf_pin())boni_landed(s,i,j);
       if(p.id=="f03"&&!b.shield&&!b.parry_pose){
         if(f.action==Action::Air&&f.variant==4){f.f03.bounce=f.frame;f.v.y=8.65f;f.grounded=false;}
         if(f.action!=Action::Grab&&data.base==0){
@@ -13769,8 +13863,27 @@ void objects_step(State& s, const std::vector<Surface>& floors) {
       auto& f = s.fighters[i];
       if((o.prop==1||o.prop==4)&&o.age<o.nextHit[i]&&from_kit(s,o,"f46"))continue;
       if (!active(f) || o.touched & uint8_t(1 << i) || (o.owner >= 0 && f.team == s.fighters[o.owner].team)) continue;
+      if(s.profiles[f.profile].companion()&&s.on("fighter_companion")&&f.pvs.placed&&o.impact.damage>0&&
+         (f.pvs.mode<5||f.pvs.mode==8)&&f.action!=Action::Signature&&
+         glm::length(o.p-f.pvs.at-glm::vec2(0,.31f))<=.31f+o.radius*.5f){
+        pvs_damage(s,i,o.impact.damage,o.v.x<0?-1:1);
+        o.touched|=uint8_t(1<<i);o.life=0;break;
+      }
+      if(s.profiles[f.profile].tiger&&o.impact.damage>0&&!f.shield){
+        auto h=tiger_heart(f);
+        if(glm::length(o.p-glm::vec2(h))<=h.z+o.radius*.5f){
+          f.tiger.weak=true;
+          bool landed=hit(s,o.owner,i,o.impact,o.v.x<0?-1:1,Action::Special);
+          f.tiger.weak=false;
+          if(landed){o.touched|=uint8_t(1<<i);o.life=0;break;}
+        }
+      }
       if(s.profiles[f.profile].id=="f39"&&regal_guard(f,o.p.y-f.p.y))continue;
       glm::vec2 gap = f.p + glm::vec2(0, s.profiles[f.profile].height * .45f) - o.p;
+      if(s.profiles[f.profile].lean_window()&&teq_shown(f.teq)){
+        if(o.p.y>f.p.y+.8f)gap.x+=f.facing*teq_shift(f.teq);
+        if(o.p.y>f.p.y+s.profiles[f.profile].height*teq_tall(f.teq))continue;
+      }
       if(s.profiles[f.profile].id=="f13e"&&f.action==Action::Special&&!f.variant&&f.frame>=9&&f.frame<=34&&std::abs(gap.x-.0f)<1.15f&&gap.x*f.facing<0&&std::abs(gap.y)<1.13f){
         hit(s,o.owner,i,o.impact,o.target,Action::Special);o.life=0;break;
       }
@@ -14420,6 +14533,10 @@ void State::step(const std::array<Input, 8>& inputs) {
   for(int i=0;i<int(fighters.size());++i)if(profiles[fighters[i].profile].id=="c_orehagora")ore_after(*this,i,floors,previous);
   for(int i=0;i<int(fighters.size());++i)if(profiles[fighters[i].profile].id=="c_ctho")cth_after(*this,i,floors,previous);
   for(int i=0;i<int(fighters.size());++i)if(profiles[fighters[i].profile].id=="c_ladylimee")lim_after(*this,i,floors,previous);
+  for(int i=0;i<int(fighters.size());++i)if(profiles[fighters[i].profile].lean_window())teq_after(*this,i);
+  for(int i=0;i<int(fighters.size());++i)if(profiles[fighters[i].profile].scarf_pin())boni_after(*this,i);
+  for(int i=0;i<int(fighters.size());++i)if(profiles[fighters[i].profile].companion())pvs_after(*this,i);
+  for(int i=0;i<int(fighters.size());++i)if(profiles[fighters[i].profile].fortune)kei_after(*this,i);else if(profiles[fighters[i].profile].bee)bee_after(*this,i);else if(profiles[fighters[i].profile].tiger)tiger_after(*this,i);
   if (rules.hazards && on("hazards") && (a.hazard == 5 || a.hazard == 9) && sudden < 0) hazards(*this);
   if (rules.items && on("pickups") && sudden < 0) {
     if (ticks % 1800 == 0) {
@@ -14466,6 +14583,12 @@ void State::step(const std::array<Input, 8>& inputs) {
     if (sudden >= 0 && f.protection > 0 && sudden < 120) continue;
     release_grab(*this, i);
     if(profiles[f.profile].id=="c_ladylimee")lim_reset(*this,i);
+    if(profiles[f.profile].lean_window())teq_reset(*this,i);
+    if(profiles[f.profile].scarf_pin())boni_reset(*this,i);
+    if(profiles[f.profile].companion())pvs_reset(*this,i);
+    if(profiles[f.profile].tiger){f.tiger={};f.pvs={};f.kei={};}
+    if(profiles[f.profile].bee){f.bee={};f.kei={};}
+    if(profiles[f.profile].fortune)kei_reset(*this,i);
     if (!on("stock")) {
       spawn(*this,i,false);
       continue;
@@ -14508,6 +14631,10 @@ void State::step(const std::array<Input, 8>& inputs) {
   }
   if(screen==Screen::Results||screen==Screen::Title)cth_end(*this);
   if(screen==Screen::Results||screen==Screen::Title)lim_end(*this);
+  if(screen==Screen::Results||screen==Screen::Title)teq_end(*this);
+  if(screen==Screen::Results||screen==Screen::Title)boni_end(*this);
+  if(screen==Screen::Results||screen==Screen::Title)pvs_end(*this);
+  if(screen==Screen::Results||screen==Screen::Title)kei_end(*this);
 }
 
 Input State::bot(int seat) {
@@ -14525,8 +14652,34 @@ Input State::bot(int seat) {
   if(profile.id=="c_orehagora"){Input back;if(ore_recover(*this,seat,back))return back;}
   if(profile.id=="c_ctho"){Input back;if(cth_recover(*this,seat,back))return back;}
   if(profile.id=="c_ladylimee"){Input back;if(lim_recover(*this,seat,back))return back;}
+  if(profile.lean_window()){Input back;if(teq_recover(*this,seat,back))return back;}
+  if(profile.scarf_pin()){Input back;if(boni_recover(*this,seat,back))return back;}
+  if(profile.companion()){Input back;if(pvs_recover(*this,seat,back))return back;}
+  if(profile.fortune||profile.bee||profile.tiger){Input back;if(kei_recover(*this,seat,back))return back;}
   if (near_edge || f.p.y < -.65f || f.hang) {
     Input in;
+    // Two grounded opponents can both enter the lip guard and dash against
+    // one another forever. Contest that space without steering offstage.
+    // Leave aerial recovery and empty-ledged returns alone.
+    if (near_edge && f.grounded && !f.hang && f.action==Action::Neutral &&
+        !f.stun && f.held_by<0 && f.p.y>=-.65f) {
+      for (const auto& other : fighters) {
+        if (!enemy(f,other) || other.stand || !other.grounded ||
+            std::abs(other.p.y-f.p.y)>.6f || std::abs(other.p.x-f.p.x)>1.35f) continue;
+        const float dx=other.p.x-f.p.x;
+        if (dx*f.facing<-.08f) {
+          in.x=dx<0?-1:1;
+          in.walk=true;
+        } else if (other.shield && std::abs(dx)<1.f) {
+          in.grab=!f.prev.grab;
+        } else if (other.percent>=75 || std::abs(dx)>1.f) {
+          in.heavy=!f.prev.heavy;
+        } else {
+          in.attack=!f.prev.attack;
+        }
+        return in;
+      }
+    }
     in.x = f.p.x > 0 ? -1 : 1;
     if (arena_def.id=="sunbell" && std::abs(f.p.x)<edge*.5f)
       in.x=f.hang?-f.hang:(f.p.x>=0?1:-1);
@@ -14580,6 +14733,12 @@ Input State::bot(int seat) {
   if(profile.id=="c_orehagora"&&ore_bot(*this,seat,target,roll,decision))return decision;
   if(profile.id=="c_ctho"&&cth_bot(*this,seat,target,roll,decision))return decision;
   if(profile.id=="c_ladylimee"&&lim_bot(*this,seat,target,roll,decision))return decision;
+  if(profile.lean_window()&&teq_bot(*this,seat,target,roll,decision))return decision;
+  if(profile.scarf_pin()&&boni_bot(*this,seat,target,roll,decision))return decision;
+  if(profile.companion()&&pvs_bot(*this,seat,target,roll,decision))return decision;
+  if(profile.tiger&&tiger_bot(*this,seat,target,roll,decision))return decision;
+  if(profile.bee&&bee_bot(*this,seat,target,roll,decision))return decision;
+  if(profile.fortune&&kei_bot(*this,seat,target,roll,decision))return decision;
   if (decision.y > 0 && !f.prev.jump && (f.grounded || f.air_jumps && f.v.y < .5f)) decision.jump = true;
   if (decision.y < 0 && f.grounded && f.p.y > .7f) decision.jump = true;
   if (b.action != Action::Neutral && b.frame > 0 && b.frame < b.move.start + b.move.active &&
@@ -14633,6 +14792,7 @@ Input State::bot(int seat) {
 }
 
 namespace PlatformFight {
+void pvs_hurt(State& s,int k,float dmg,int dir){pvs_damage(s,k,dmg,dir);}
 namespace {
 #include "platform_fight_check_timing.inc"
 #include "platform_fight_check_state.inc"

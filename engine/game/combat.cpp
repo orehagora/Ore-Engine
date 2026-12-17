@@ -79,6 +79,7 @@ void Arena::setup(Game& g) {
 
 MobP Arena::place(const json& p) {
   MobP c = mobs.spawn(p.value("kind", p.value("spawn", "")), v3(p["at"]));
+  if(c && p.contains("studio_ai")) c->studio_ai=Json::parse(p["studio_ai"].dump());
   if (c && p.value("model", "") != "") mobs.dress(*c, Json::parse(p.dump()));
   return c;
 }
@@ -790,6 +791,22 @@ void combat_checks(const json& tmpl) {
               off.ui->panels.back().title == "GAME OVER",
           "no-fail state: switching the rule off restores damage and terminal loss");
     off.free_all();
+  }
+  {
+    auto guard=put("skeleton_warrior",{0,.1,-5});
+    guard["studio_ai"]={{"id","guard"},{"enemy",true},{"melee",true},{"home",guard["at"]}};
+    auto ally=put("skeleton_warrior",{-1,.1,0});
+    ally["studio_ai"]={{"id","friend"},{"enemy",false},{"home",ally["at"]}};
+    auto rec=demo(mover,cam,{{"place",{guard,ally}}});
+    rec["triggers"]=json::array({{{"id","wake"},{"when",{{"enter",{0,0,0}},{"r",2}}},{"do",json::array({{{"set","guard/chase"}}})}}});
+    Game g;
+    GodotRng trial(17);
+    play(g,trial,rec,false);
+    for(int f=0;f<360 && g.arena && g.arena->life.hp==20;++f) step(g,1.f/60);
+    check(g.arena && g.flag("guard/chase") && g.arena->life.hp<20 && g.arena->mobs.live.size()==2 &&
+          !g.arena->mobs.hostile(*g.arena->mobs.live[1]) && glm::distance(g.arena->mobs.live[0]->p,g.player.position)<2.5f,
+          "Studio: enter trigger wakes a melee guard while a second skeleton stays friendly");
+    g.free_all();
   }
   { // a dusk walker placed 6 m off walks over and hits; the hit knocks back; at 0 the player is knocked out and wakes at the start
     Game g;

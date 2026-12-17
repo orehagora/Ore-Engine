@@ -1,4 +1,4 @@
-"""Fresh Worker Sol assignments and Picture Maker reference sheets for Ore's AI workers."""
+"""Run signed-in Worker assignments, local Local Modeller modeling, and Picture Maker game art."""
 import argparse
 import json
 import math
@@ -12,10 +12,15 @@ import tempfile
 import time
 from urllib.error import HTTPError
 
-from ore_picture import generate
 from ore_usage import track_call
 from ore_background import background_console
 from roles import role
+
+
+def generate(*args, **kwargs):
+    """Only Picture Maker jobs require the image worker's WebSocket dependencies."""
+    from ore_picture import generate as picture_generate
+    return picture_generate(*args, **kwargs)
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MODEL = role("worker")
@@ -207,13 +212,18 @@ def run_worker(command, *, model="unknown", log=None, timeout, input=None, stdin
         options["env"] = subscription_environment(command[:index])
         command = command[:index] + ["-c", 'model_provider="openai"'] + command[index:]
     # Independent offsets let us tail JSONL live and retain partial output after killing a timed-out child.
-    with tempfile.TemporaryDirectory() as directory, tempfile.TemporaryFile() as prompt:
+    # A Windows descendant can retain the inherited stdout handle after the CLI exits.
+    # Let Windows remove the spool on last close. Reopening for reading needs delete
+    # sharing as well as a separate file offset.
+    def open_spool(path, flags):
+        return os.open(path, flags | getattr(os, "O_TEMPORARY", 0))
+
+    with tempfile.NamedTemporaryFile(mode="wb") as writer, tempfile.TemporaryFile() as prompt:
         if input is not None:
             prompt.write(input)
             prompt.seek(0)
             stdin = prompt
-        events = Path(directory) / "events.jsonl"
-        with events.open("wb") as writer, events.open("rb") as reader, track_call("codex", model) as call:
+        with open(writer.name, "rb", opener=open_spool) as reader, track_call("codex", model) as call:
             with subprocess.Popen(command, stdin=stdin, stdout=writer, stderr=log, **options) as process:
                 lines = _worker_lines(reader, process, command, timeout)
                 exhausted = _worker_events(lines, log, log if log is not None else sys.stderr, call, model, on_thread)
@@ -225,7 +235,8 @@ def run_worker(command, *, model="unknown", log=None, timeout, input=None, stdin
 
 def subscription_environment(command):
     env = os.environ.copy()
-    for name in ("OPENAI_API_KEY", "CODEX_API_KEY", "ANTHROPIC_API_KEY"):
+    for name in (*[key for key in env if key.startswith("ANTHROPIC_")],
+                 "OPENAI_API_KEY", "CODEX_API_KEY", "CLAUDE_CODE_OAUTH_TOKEN"):
         env.pop(name, None)
     for name in ("CODEX_ACCESS_TOKEN", "OPENAI_ACCESS_TOKEN", "OPENAI_BASE_URL"):
         env.pop(name, None)
@@ -237,12 +248,7 @@ def subscription_environment(command):
     return env
 
 
-def dispatch(mode, prompt, reference, model=DEFAULT_MODEL, effort="medium", *, directory=ROOT, output=None, on_thread=None, log=None):
-    if mode == "image":
-        if output is None:
-            raise ValueError("Image jobs require an explicit PNG output. Use tools/ore_picture.py image --out PATH.")
-        generate(prompt, output, reference, log=log)
-        return 0
+def cli_command():
     js = Path(os.getenv("APPDATA", "")) / "npm/node_modules/@openai/codex/bin/codex.js"
     executable = shutil.which("codex.exe") or (shutil.which("codex") if os.name != "nt" else None)
     if executable:
@@ -251,39 +257,47 @@ def dispatch(mode, prompt, reference, model=DEFAULT_MODEL, effort="medium", *, d
         command = ["node", str(js)]
     else:
         raise RuntimeError("Worker CLI was not found")
-    sandbox = "read-only" if mode == "research" else "workspace-write"
+    return command
+
+
+def dispatch(mode, prompt, reference, model=DEFAULT_MODEL, effort="medium", *, directory=ROOT,
+             output=None, on_thread=None, log=None, timeout=1800, schema=None):
+    if mode == "image":
+        if output is None:
+            raise ValueError("Image jobs require an explicit PNG output. Use tools/ore_picture.py image --out PATH.")
+        generate(prompt, output, reference, log=log)
+        return 0
+    if mode == "model":
+        from ore_model_fallback import model_local
+        return model_local(reference, prompt, log=log, output=output)
+    command = cli_command()
+    sandbox = "read-only" if mode in ("research", "review", "reply") else "workspace-write"
     args = ["-a", "never", "exec", "--json", "--ephemeral", *(["-m", model] if model else []),
                 "-c", "model_reasoning_effort=" + json.dumps(effort),
-                "-s", sandbox, "-C", str(directory), "-c", 'web_search="live"',
+                "-s", sandbox, "-C", str(directory), "-c", 'web_search="live"' if mode == "research" else 'web_search="disabled"',
                 "-c", 'shell_environment_policy.exclude=["OPENAI_API_KEY","CODEX_API_KEY","ANTHROPIC_API_KEY"]']
-    if reference:
-        args += ["--image", str(reference)]
+    if mode == "reply":
+        args += ["--ignore-user-config", "--disable", "shell_tool", "--disable", "hooks",
+                 "--disable", "multi_agent", "--disable", "multi_agent_v2"]
+    images = reference if isinstance(reference, (list, tuple)) else [reference] if reference else []
+    for image_path in images:
+        args += ["--image", str(image_path)]
+    if schema:
+        args += ["--output-schema", str(schema)]
     if directory != ROOT:
         args.append("--skip-git-repo-check")
     if output:
         args += ["--output-last-message", str(output)]
     env = subscription_environment(command)
-    options = dict(model=model or "unknown", input=prompt.encode("utf-8"), cwd=ROOT, timeout=1800, log=log)
+    options = dict(model=model or "unknown", input=prompt.encode("utf-8"), cwd=ROOT, timeout=timeout, log=log)
     invocation = command + ["-c", 'model_provider="openai"'] + args + ["-"]
-    if mode != "model" or reference is None:
-        return run_worker(invocation, env=env, on_thread=on_thread, **options)
-    from ore_model_fallback import blocker, handoff
-    with tempfile.TemporaryFile(mode="w+", encoding="utf-8") as diagnostics:
-        options["log"] = diagnostics
-        status = run_worker(invocation, env=env, on_thread=on_thread, **options)
-        diagnostics.seek(0)
-        report = diagnostics.read()
-    print(report, file=log, end="", flush=True)
-    reason = blocker(report)
-    if reason:
-        return handoff("codex", reason, reference, prompt, log=log, output=output)
-    return status
+    return run_worker(invocation, env=env, on_thread=on_thread, **options)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("mode", choices=("research", "image", "model", "ui"))
-    parser.add_argument("--model", choices=(DEFAULT_MODEL,) if DEFAULT_MODEL else None, help="Worker worker model for Judge assignments")
+    parser.add_argument("mode", choices=("research", "image", "model", "ui", "worker", "review"))
+    parser.add_argument("--model", choices=tuple(filter(None, {DEFAULT_MODEL, role("judge")})), help="Worker model for this assignment")
     parser.add_argument("--effort", choices=("low", "medium", "high", "xhigh", "max", "ultra"),
                         help="Worker reasoning effort for this assignment (default: medium)")
     parser.add_argument("--prompt-file", type=Path, help="UTF-8 assignment, or pipe it on stdin")
@@ -307,15 +321,15 @@ def main():
             parser.error("choose a new PNG path in the workspace")
         image(prompt, output, args.image)
         return 0
-    reference = args.image.resolve() if args.mode in ("model", "ui") and args.image else None
-    return dispatch(args.mode, prompt, reference, args.model or DEFAULT_MODEL, args.effort or "medium")
+    reference = args.image.resolve() if args.mode in ("model", "ui", "review") and args.image else None
+    return dispatch(args.mode, prompt, reference, args.model or (role("judge") if args.mode == "review" else DEFAULT_MODEL), args.effort or "medium")
 
 
 if __name__ == "__main__":
     try:
         sys.exit(main())
     except HTTPError as error:
-        sys.exit("OpenAI Images API returned HTTP %d" % error.code)
+        sys.exit("Local Picture Maker returned HTTP %d" % error.code)
     except (OSError, RuntimeError, ValueError, KeyError, IndexError, subprocess.TimeoutExpired) as error:
         if isinstance(error, subprocess.TimeoutExpired):
             sys.exit("Worker assignment timed out")

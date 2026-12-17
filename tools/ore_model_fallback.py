@@ -20,13 +20,11 @@ def blocker(message):
         return "copyright_refusal"
     return None
 
-def handoff(worker, reason, reference, task, log=None, output=None):
-    if worker not in {"claude", "codex"} or reason not in {"weekly_limit", "copyright_refusal"}:
-        raise ValueError("Unsupported modeling handoff")
+def model_local(reference, task, log=None, output=None, *, handoff=None):
     ref = Path(reference).resolve(strict=True)
     if not ref.is_relative_to(ROOT) or not task.strip():
         raise ValueError("A workspace reference and the original modeling task are required")
-    print(f"Ore modelling handoff: {worker} -> Local Modeller ({reason})", file=log, flush=True)
+    print("Starting local Local Modeller modeling.", file=log, flush=True)
     venv = ROOT / "work/local-ai/venv/Scripts/python.exe"
     env = {k:v for k,v in os.environ.items() if k not in {"OPENAI_API_KEY","CODEX_API_KEY","CLAUDE_CODE_OAUTH_TOKEN"} and not k.startswith("ANTHROPIC_")}
     with tempfile.TemporaryDirectory() as tmp:
@@ -37,16 +35,21 @@ def handoff(worker, reason, reference, task, log=None, output=None):
         if rc:
             return rc
         result = json.loads(result_file.read_text("utf-8"))
-        result.update(primary=worker, reason=reason)
-        (Path(result["results"]).parent / "handoff.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
+        if handoff:
+            result.update(handoff)
+            (Path(result["results"]).parent / "handoff.json").write_text(json.dumps(result, indent=2), encoding="utf-8")
         if output:
             Path(output).write_text(json.dumps(result), encoding="utf-8")
         print(json.dumps(result), file=log, flush=True)
         return 0
 
+def handoff(worker, reason, reference, task, log=None, output=None):
+    return model_local(reference, task, log, output, handoff={"primary": worker, "reason": reason})
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--worker", choices=("claude", "codex"), required=True)
+    p.add_argument("--worker", choices=("codex",), required=True)
     p.add_argument("--reason", choices=("weekly_limit", "copyright_refusal"), required=True)
     p.add_argument("--reference", type=Path, required=True)
     p.add_argument("--prompt-file", type=Path, required=True)

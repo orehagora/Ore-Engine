@@ -151,49 +151,55 @@ class ProviderUsageTest(unittest.TestCase):
             run.assert_called_once()
             key.assert_not_called()
 
-    def test_judge_prefers_subscription_then_uses_tokens(self):
-        status = {"loggedIn": True, "authMethod": "claude.ai", "apiProvider": "firstParty"}
-        auth = SimpleNamespace(returncode=0, stdout=json.dumps(status).encode())
-        with (patch.dict(os.environ, ANTHROPIC_API_KEY="api-key", CLAUDE_CODE_EFFORT_LEVEL="high"),
-              patch.object(ore_judge.shutil, "which", return_value="claude"),
-              patch.object(ore_judge.subprocess, "run", return_value=auth),
-              patch.object(ore_judge, "run_session", return_value=0) as run):
-            for repair in (False, True):
-                self.assertEqual(ore_judge.launch("test", log=StringIO(), repair=repair), 0)
-                self.assertNotIn("ANTHROPIC_API_KEY", run.call_args.args[2])
-                self.assertNotIn("CLAUDE_CODE_EFFORT_LEVEL", run.call_args.args[2])
-                self.assertIn("medium", run.call_args.args[0])
-            auth.stdout = b'{"loggedIn": false}'
-            run.reset_mock()
-            with patch.object(ore_judge, "coordinate", return_value=0) as paid:
-                self.assertEqual(ore_judge.launch("test", log=StringIO()), 0)
-                run.assert_not_called()
-                self.assertEqual(paid.call_args.args[2]["ANTHROPIC_API_KEY"], "api-key")
-                auth.stdout = json.dumps(status).encode()
-                run.return_value = ore_judge.JUDGE_START_UNAVAILABLE
-                self.assertEqual(ore_judge.launch("test", log=StringIO()), 0)
-                self.assertNotIn("ANTHROPIC_API_KEY", run.call_args.args[2])
-                self.assertEqual(paid.call_count, 2)
+    def test_coordinator_preserves_progress_and_dispatches_repair_through_astra(self):
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            directory = root / "work/auto-generation"
+            directory.mkdir(parents=True)
+            with patch.object(ore_judge, "ROOT", root), patch.object(ore_judge, "coordinate", return_value=0) as run:
+                self.assertEqual(ore_judge.launch("Ore", log=StringIO(), run_id="42-7", repair=True), 0)
+            self.assertIn("Sol", run.call_args.args[1])
+            self.assertEqual(run.call_args.kwargs["phase"].read_text(encoding="utf-8"), "planning\n")
+            marker = json.loads((directory / "active-judge.json").read_text(encoding="utf-8"))
+            self.assertEqual(marker["route"], "Worker subscription")
+            self.assertEqual(marker["journal"], "42-7.events.jsonl")
 
-    def test_paid_judge_has_no_tools_and_delegates_to_separate_sol(self):
+    def test_astra_delegates_to_sol_and_local_modeller_and_records_their_results(self):
         import ore_judge_dispatch as broker
         decisions = [
-            {"status": "delegate", "assignments": [{"description": "Review part", "prompt": "Review"}]},
+            {"status": "delegate", "phase": "production", "assignments": [
+                {"description": "Code movement", "prompt": "Implement approved movement"},
+                {"description": "Model prop", "prompt": "Model reference", "kind": "model", "reference": "ref.png"},
+            ]},
             {"status": "complete", "summary": "Reviewed"},
         ]
-        def fable(command, root, env, prompt, log, journal, report_out):
-            self.assertEqual(command[command.index("--model") + 1], "judge-model")
-            self.assertEqual(command[command.index("--tools") + 1], "")
-            self.assertIn("--strict-mcp-config", command)
-            self.assertIn("--bare", command)
-            report_out["result"] = json.dumps(decisions.pop(0))
-            return 0
-        with patch.object(broker, "run_session", side_effect=fable), patch.object(broker, "dispatch", return_value=0) as sol, \
-                patch.dict(os.environ, {"ORE_ROLE_JUDGE": "judge-model"}):
-            self.assertEqual(broker.coordinate("claude", ore_judge.ROOT, {"ANTHROPIC_API_KEY": "test"},
-                                               "test", StringIO(), None), 0)
-            self.assertEqual(sol.call_count, 1)
-            self.assertNotIn("env", sol.call_args.kwargs)
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            journal = root / "events.jsonl"
+            phase = root / "game.phase"
+            ref = root / "ref.png"
+            ref.touch()
+
+            def dispatch(mode, prompt, reference, model, *, output, **kwargs):
+                if mode == "review":
+                    self.assertEqual(model, "judge-model")
+                    output.write_text(json.dumps(decisions.pop(0)), encoding="utf-8")
+                elif mode == "worker":
+                    self.assertEqual(model, "sol-model")
+                    output.write_text("Verified movement", encoding="utf-8")
+                else:
+                    self.assertEqual((mode, reference), ("model", ref))
+                    output.write_text("Captured model", encoding="utf-8")
+                return 0
+
+            with patch.object(broker, "dispatch", side_effect=dispatch), patch.dict(os.environ, {
+                    "ORE_ROLE_JUDGE": "judge-model", "ORE_ROLE_GAME_PROGRAMMER": "sol-model"}):
+                self.assertEqual(broker.coordinate(root, "test", StringIO(), journal, phase=phase), 0)
+            events = [json.loads(line) for line in journal.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual({row["worker"] for row in events if row["event"] == "worker_dispatched"},
+                             {"ore-game-programmer", "ore-local_modeller"})
+            self.assertEqual(events[-1]["event"], "coordinator_exited")
+            self.assertEqual(phase.read_text(encoding="utf-8"), "production\n")
 
     def test_legacy_image_entry_uses_local_picture(self):
         with tempfile.TemporaryDirectory() as scratch:
@@ -202,27 +208,26 @@ class ProviderUsageTest(unittest.TestCase):
                 ore_worker.image("fixture", path)
             flux.assert_called_once_with("fixture", path, None, width=1536, height=1024)
 
-    def test_ai_usage_survives_refusal_and_skips_local_mock(self):
-        response = SimpleNamespace(stop_reason="refusal", content=[], usage=SimpleNamespace(
-            input_tokens=50, output_tokens=150, cache_read_input_tokens=227, cache_creation_input_tokens=400,
-        ))
-        create = Mock(return_value=response)
-        sdk = SimpleNamespace(Anthropic=Mock(return_value=SimpleNamespace(messages=SimpleNamespace(create=create))))
-        with patch.dict(sys.modules, anthropic=sdk), patch.dict(os.environ, STREAM_ASK_LIVE="1"), \
-                patch.object(ai_ask, "track_call", side_effect=self.track), patch.object(ai_ask, "_record"):
-            for url in ("https://api.anthropic.com", "http://127.0.0.1:8000"):
-                with patch.dict(os.environ, ANTHROPIC_BASE_URL=url):
-                    with self.assertRaises(ai_ask.NoAnswer):
-                        ai_ask._create("talk", "system", "prompt", {}, kind="talk")
-        self.assertEqual(create.call_count, 2)
-        self.assertEqual(len(self.tracked), 1)
-        provider, model, usage = self.tracked[0]
-        self.assertEqual((provider, model), ("claude", ai_ask.MODEL))
-        logged = usage.record.call_args.kwargs
-        cost = logged.pop("cost_usd")
-        self.assertAlmostEqual(cost, (50 * 4 + 150 * 20 + 227 * 0.2 + 400 * 5) / 1_000_000)
-        self.assertEqual(logged, {"input_tokens": 50, "output_tokens": 150, "cache_read_tokens": 227,
-                                  "cache_write_tokens": 400, "estimated": True})
+    def test_structured_reply_requires_live_marker_and_has_no_provider_key(self):
+        with patch.dict(os.environ, STREAM_ASK_LIVE=""), patch.object(ai_ask, "dispatch") as dispatch:
+            with self.assertRaisesRegex(RuntimeError, "active Ore session"):
+                ai_ask._create("talk", "system", "prompt", {}, kind="talk")
+            dispatch.assert_not_called()
+
+        def send(mode, prompt, reference, model, effort, *, directory, output, schema, **kwargs):
+            self.assertEqual((mode, reference, effort), ("reply", None, "low"))
+            self.assertIn("prompt", prompt)
+            self.assertEqual(schema.parent, directory)
+            self.assertEqual(json.loads(schema.read_text(encoding="utf-8")), {"type": "object"})
+            output.write_text('{"lines":[]}', encoding="utf-8")
+            return 0
+
+        with (patch.dict(os.environ, STREAM_ASK_LIVE="1"),
+              patch.object(ai_ask, "dispatch", side_effect=send),
+              patch.object(ai_ask, "_record") as meter):
+            reply = ai_ask._create("talk", "system", "prompt", {"type": "object"}, kind="talk")
+        self.assertEqual(json.loads(reply), {"lines": []})
+        meter.assert_called_once_with("talk", "talk")
 
 
 if __name__ == "__main__":

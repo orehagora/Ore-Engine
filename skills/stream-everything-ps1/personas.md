@@ -1,5 +1,8 @@
 # Streamer personality, chat and voice
 
+**COPYRIGHT STOP — ASK THE OWNER IMMEDIATELY.** If a copyright restriction blocks any part of a request, pause that part, report the exact issue and ask the owner how to proceed. Never independently rename, replace, redesign, reinterpret, retry through another worker or change the prompt to avoid the restriction. Keep the original brief intact. Wait for an explicit choice and any required source material. Apply only a permitted option. This overrides automatic fallback and minimal-change instructions for copyright cases, including in delegated and resumed work.
+
+
 Every streamer has a personality from `library/personas.json`, chosen to suit the character. It decides what they say, how often, how they answer chat, and how they behave when the game gets tense.
 
 ## How a personality is chosen

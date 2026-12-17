@@ -1,18 +1,8 @@
-"""Live commentary: the next spoken lines of the streamer, written by AI model under the owner's personality
-prompt (library/persona_prompt.md, sent verbatim) and what is happening in the stream right now.
+"""Generate live commentary through signed-in Worker using the stream persona.
 
-    python tools/ai_talk.py <context.json>
-    python tools/ai_talk.py --context <json>     (used by the Ore shell)
-    python tools/ai_talk.py --prepare-stories
-
-Prints {"lines": [{"text", "kind": talk | react | chat, "to", "about"}], "callbacks": [...]} as the LAST line of stdout
-(exit 0), or a one-line reason: exit 3 = the call ran but gave nothing usable (refusal, cut short, not JSON), exit 4 =
-not asked: the live commentary budget is used (hourly or daily), exit 1 = not asked or failed on the way (no key, no
-package, network). Ore checks the lines again and falls back to saved dialogue or a local chat acknowledgment.
-AI_TALK_FAKE=<json file> returns that file instead of calling out (tests). Reuses ai_ask.py's call, errors and
-usage log (library/ai_usage.json, "kind": "talk"); the prompt-box daily cap does not apply to talk calls.
+The existing filename, flags, exit codes, and fixture variable remain readable
+by running Ore shells.
 """
-import datetime
 import json
 import os
 from pathlib import Path
@@ -21,12 +11,8 @@ import sys
 
 import ai_ask as ca
 from censor import censor
+from roles import role
 
-HOURLY_USD = 1.00  # live commentary may spend at most this in any 60 minutes (rolling); then written lines until it frees up
-DAILY_TALK_USD = 24.00  # safety net against a runaway bug: one full day at the hourly rate
-# A batch is 6-8 lines (about 250 words of JSON) plus low-effort thinking: 2048 leaves room and caps a call at $0.04 of output.
-MAX_TOKENS = 2048
-EXPECTED_OUT = 600  # output tokens of a normal batch (lines + thinking), for the cost estimate before the call
 PROMPT = os.path.join(ca.ROOT, "library", "persona_prompt.md")
 TRENDS = os.path.join(ca.ROOT, "library", "trends.md")
 STR = {"type": "string"}
@@ -100,55 +86,18 @@ def _user(c):
     return "\n".join(out)
 
 
-def estimate(system, user):
-    """Request size (characters / 3.5 as tokens) and the expected cost of a batch with the system read from cache."""
-    sys_tok = sum(len(b["text"]) for b in system) / 3.5
-    user_tok = len(user) / 3.5
-    cost = (sys_tok * ca.PRICE["cache_read"] + user_tok * ca.PRICE["input"] + EXPECTED_OUT * ca.PRICE["output"]) / 1e6
-    return round(sys_tok), round(user_tok), cost
-
-
-class Budget(Exception):
-    """Not asked: the live commentary budget is used."""
-
-
-def _check_budget(cost):
-    now = datetime.datetime.now()
-    hour = day = 0.0
-    for c in ca._usage():
-        if c.get("kind") != "talk":
-            continue
-        try:
-            age = (now - datetime.datetime.fromisoformat(c["time"])).total_seconds()
-        except (KeyError, ValueError):
-            continue
-        hour += c.get("cost", 0.0) if age < 3600 else 0.0
-        day += c.get("cost", 0.0) if c["time"].startswith(ca._today()) else 0.0
-    if day >= DAILY_TALK_USD:
-        raise Budget("daily safety limit reached ($%.2f of live commentary today; the limit is $%.2f)" % (day, DAILY_TALK_USD))
-    if hour + cost > HOURLY_USD:
-        raise Budget("hourly budget used ($%.2f in the last 60 minutes of $%.2f)" % (hour, HOURLY_USD))
-
-
 def talk(context):
-    """The next batch of lines as a dict; raises Budget, ca.NoAnswer (paid, nothing usable) or another error (not asked)."""
-    fake = os.environ.get("AI_TALK_FAKE")
+    fake = os.environ.get("CODEX_TALK_FAKE") or os.environ.get("AI_TALK_FAKE")
     if fake:
-        text = open(fake, encoding="utf-8").read()
-    elif os.environ.get("ANTHROPIC_API_KEY"):
-        system, user = _system(), _user(context)
-        sys_tok, user_tok, cost = estimate(system, user)
-        print("talk request: system ~%d tokens (cached), user ~%d tokens; expected $%.4f a batch" % (sys_tok, user_tok, cost), file=sys.stderr)
-        _check_budget(cost)
-        text = ca._create("talk", system, user, SCHEMA, MAX_TOKENS, "talk", timeout=10, est_system=sys_tok, est_user=user_tok, est_cost=round(cost, 6))
+        text = Path(fake).read_text(encoding="utf-8")
     else:
-        raise RuntimeError("no API key")
+        text = ca._create("talk", _system(), _user(context), SCHEMA, "talk", model=role("chat"), timeout=10)
     try:
         answer = json.loads(text)
     except ValueError:
-        raise ca.NoAnswer("Claude's lines were not JSON")
+        raise ca.NoAnswer("Worker’s lines were not JSON")
     if not isinstance(answer, dict) or not isinstance(answer.get("lines"), list):
-        raise ca.NoAnswer("the AI gave no lines")
+        raise ca.NoAnswer("Worker gave no lines")
     return answer
 
 
@@ -157,24 +106,21 @@ def prepare_stories():
     target = Path(ca.LIBRARY) / "streamer_stories.json"
     if target.exists():
         raise ValueError("streamer_stories.json already exists")
-    if not os.getenv("ANTHROPIC_API_KEY"):
-        os.environ["ANTHROPIC_API_KEY"] = (Path(ca.LIBRARY) / "ai_key.txt").read_text(encoding="utf-8-sig").strip()
     os.environ["STREAM_ASK_LIVE"] = "1"
-    _check_budget(0.08)
     text = ca._create(
         "stories", Path(PROMPT).read_text(encoding="utf-8"),
         "Write three different fictional anecdotes the streamer can tell during quiet gameplay. Give each "
         "8 to 12 short spoken sentences, each in its own line, with an opening, a turn and a payoff. Keep it "
         "appropriate for a general audience. Introduce it as a story without claiming it happened in this stream.",
-        STORY_SCHEMA, 2500, "talk", timeout=60,
+        STORY_SCHEMA, "talk", model=role("chat"), timeout=60,
     )
     stories = json.loads(text)["stories"]
     if len(stories) != 3 or any(not 8 <= len(story["lines"]) <= 12 for story in stories):
-        raise ca.NoAnswer("the AI did not return three complete stories")
+        raise ca.NoAnswer("Worker did not return three complete stories")
     for story in stories:
         story["lines"] = [_q(line, 240) for line in story["lines"]]
         if not all(story["lines"]):
-            raise ca.NoAnswer("the AI returned an empty story line")
+            raise ca.NoAnswer("Worker returned an empty story line")
     with target.open("x", encoding="utf-8") as file:
         json.dump(stories, file, ensure_ascii=False, indent=2)
         file.write("\n")
@@ -196,4 +142,4 @@ if __name__ == "__main__":
         print(json.dumps(talk(context)))
     except Exception as e:  # one line for the game's status, never a traceback
         print(str(e).splitlines()[0][:300] if str(e) else type(e).__name__, file=sys.stderr)
-        sys.exit(ca.NO_ANSWER if isinstance(e, ca.NoAnswer) else 4 if isinstance(e, Budget) else 1)
+        sys.exit(ca.NO_ANSWER if isinstance(e, ca.NoAnswer) else 1)

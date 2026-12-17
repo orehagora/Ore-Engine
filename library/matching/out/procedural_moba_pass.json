@@ -1,0 +1,1295 @@
+{
+  "title": "Procedural Moba",
+  "mechanics": [
+    {
+      "id": "team-match",
+      "weight": 3,
+      "why": "One human plus bots versus bots, equal teams up to 200 a side."
+    },
+    {
+      "id": "bot-opponents",
+      "weight": 3,
+      "why": "Fill all opposing seats with autonomous heroes."
+    },
+    {
+      "id": "team-play",
+      "weight": 3,
+      "why": "Allied bots cover other lanes and rotate to defend their core."
+    },
+    {
+      "id": "bot-pathfinding",
+      "weight": 2,
+      "why": "Repath around blocked junctions and rejoin the assigned front after respawn."
+    },
+    {
+      "id": "bot-combat",
+      "weight": 2,
+      "why": "Alternate farming, harassing, peeling and disengaging based on local strength."
+    },
+    {
+      "id": "team-command-chat",
+      "weight": 2,
+      "why": "Allies acknowledge and execute push, defend and regroup calls."
+    },
+    {
+      "id": "bot-callouts",
+      "weight": 2,
+      "why": "Bots report threats they can actually see."
+    },
+    {
+      "id": "ping-markers",
+      "weight": 2,
+      "why": "Mark locations for allies from the map."
+    },
+    {
+      "id": "isometric",
+      "weight": 3,
+      "why": "Read formations in an angled overhead view."
+    },
+    {
+      "id": "camera-zoom",
+      "weight": 2,
+      "why": "Adjust the view for local fights or route choices."
+    },
+    {
+      "id": "click-to-move",
+      "weight": 3,
+      "why": "Right click ground to route around obstacles."
+    },
+    {
+      "id": "new:hero-auto-attack",
+      "weight": 3,
+      "why": "Right click an enemy to chase and repeat basic attacks within range until interrupted."
+    },
+    {
+      "id": "lanes",
+      "weight": 3,
+      "why": "Opposing waves meet along distinct roads between bases."
+    },
+    {
+      "id": "creep-paths",
+      "weight": 3,
+      "why": "Send minions past successive defensive towers toward the opposing core."
+    },
+    {
+      "id": "new:seeded-fronts",
+      "weight": 3,
+      "why": "Generate connected balanced roads and cross paths from the seed. One southwest base faces one northeast base. For N players per side, L=max(3,ceil((2N+3)/7)) varied lanes enclose L-1 large jungle sections. Cap assignments per team at two per lane and budget 1.5 per jungle section in aggregate. Five gets three lanes, 100 gets 29 lanes and 28 jungles, 200 gets 58 lanes and 57 jungles."
+    },
+    {
+      "id": "new:jungle-camps",
+      "weight": 3,
+      "why": "Clear neutral camps for income between waves, then return after their respawn."
+    },
+    {
+      "id": "new:core-siege",
+      "weight": 3,
+      "why": "Break the defending tower line and destroy the exposed core to win. Target 25 to 35 minutes without a time limit."
+    },
+    {
+      "id": "new:tower-aggro",
+      "weight": 3,
+      "why": "Towers prioritize hostile waves and punish heroes attacking their defenders in range."
+    },
+    {
+      "id": "fog-of-war",
+      "weight": 2,
+      "why": "Share allied vision and hide unseen enemies."
+    },
+    {
+      "id": "character-select",
+      "weight": 3,
+      "why": "Pick one of six heroes and fill remaining seats automatically."
+    },
+    {
+      "id": "hit-points",
+      "weight": 3,
+      "why": "Damage depletes health and kills at zero."
+    },
+    {
+      "id": "new:hero-respawn",
+      "weight": 2,
+      "why": "Return dead heroes to their own base after a delay with purchases intact."
+    },
+    {
+      "id": "damage-types",
+      "weight": 3,
+      "why": "Resolve physical, arcane and pure hits separately."
+    },
+    {
+      "id": "damage-types-resist",
+      "weight": 2,
+      "why": "Apply armour to physical and resistance to arcane while pure bypasses both."
+    },
+    {
+      "id": "xp-levels",
+      "weight": 3,
+      "why": "Gain experience near enemy deaths to increase combat power."
+    },
+    {
+      "id": "new:hero-casting",
+      "weight": 3,
+      "why": "Target skills and enforce their resource costs and individual cooldowns."
+    },
+    {
+      "id": "currency",
+      "weight": 3,
+      "why": "Earn gold from last hits and objectives."
+    },
+    {
+      "id": "shops",
+      "weight": 3,
+      "why": "Offer 96 items with readable costs and effects."
+    },
+    {
+      "id": "inventory",
+      "weight": 3,
+      "why": "Enforce six equipped slots and recalculate effects after trades."
+    },
+    {
+      "id": "health-bar",
+      "weight": 2,
+      "why": "Show current health over units."
+    },
+    {
+      "id": "minimap",
+      "weight": 2,
+      "why": "Show fronts, visible enemies and objectives."
+    },
+    {
+      "id": "map-screen",
+      "weight": 2,
+      "why": "Inspect the generated lanes and jungles."
+    },
+    {
+      "id": "hit-feedback",
+      "weight": 2,
+      "why": "Signal valid impacts and defeated targets immediately."
+    },
+    {
+      "id": "title-menu",
+      "weight": 2,
+      "why": "Start solo play and configure the match."
+    },
+    {
+      "id": "results-screen",
+      "weight": 2,
+      "why": "Report the winning team, stats and replay choice."
+    },
+    {
+      "id": "pause-menu",
+      "weight": 1,
+      "why": "Suspend the local simulation and return to play."
+    },
+    {
+      "id": "music-ambience",
+      "weight": 2,
+      "why": "Layer forest sounds beneath the battle score."
+    },
+    {
+      "id": "teleport",
+      "weight": 2,
+      "why": "Six second recall, four second outbound dispatch to a safe friendly entrance. Interrupt on damage, movement or control."
+    },
+    {
+      "id": "settings-menu",
+      "weight": 2,
+      "why": "Remapping, reduced motion and audio controls."
+    },
+    {
+      "id": "achievements",
+      "weight": 2,
+      "why": "Track match milestones separately for players and bots."
+    },
+    {
+      "id": "enemy-waves",
+      "weight": 2,
+      "why": "Every 30 seconds send three frontliners and one ranged minion, with increasing heavy frequency."
+    },
+    {
+      "id": "economy",
+      "weight": 2,
+      "why": "Open with 600 gold and trade at home."
+    }
+  ],
+  "level": {
+    "level_structure": "match_rounds",
+    "difficulty_curve": "opponent_skill",
+    "layout": "competitive_map_lanes",
+    "theme": "PS1 forest valley with rival citadels",
+    "layout_notes": "One southwest base faces one northeast base. For N players per side, L=max(3,ceil((2N+3)/7)) varied lanes enclose L-1 large jungle sections. Cap assignments per team at two per lane and budget 1.5 per jungle section in aggregate. Five gets three lanes, 100 gets 29 lanes and 28 jungles, 200 gets 58 lanes and 57 jungles."
+  },
+  "screens": {
+    "menu": {
+      "elements": [
+        "title",
+        "mode_select",
+        "play_button"
+      ],
+      "code_art": "+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                       PROCEDURAL MOBA                                        |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+\n+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                         MODE SELECT                                          |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+\n+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                             PLAY                                             |\n|                                                                                              |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+",
+      "worker_prompt": "Local ComfyUI FLUX only. Follow the wireframe in a 640 by 480 safe area. PS1 mossy stone, gold inlay and clear teal focus edging. Leave labels, numbers, icons and live views empty for Ore. Focus team size and seed controls above Play."
+    },
+    "character_select": {
+      "elements": [
+        "character_grid",
+        "character_preview",
+        "ability_preview",
+        "team_picks",
+        "confirm_pick_button"
+      ],
+      "code_art": "+----------------------------------------------++----------------------------------------------+\n|                                              ||                                              |\n|                                              ||                                              |\n|                                              ||                                              |\n|                                              ||                                              |\n|                                              ||                                              |\n|                CHARACTER GRID                ||              CHARACTER PREVIEW               |\n|                                              ||                                              |\n|                                              ||                                              |\n|                                              ||                                              |\n|                                              ||                                              |\n+----------------------------------------------++----------------------------------------------+\n+----------------------------------------------++----------------------------------------------+\n|                                              ||                                              |\n|                                              ||                                              |\n|                                              ||                                              |\n|               ABILITY PREVIEW                ||                  TEAM PICKS                  |\n|                                              ||                                              |\n|                                              ||                                              |\n|                                              ||                                              |\n+----------------------------------------------++----------------------------------------------+\n+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|                                                                                              |\n|                                         CONFIRM PICK                                         |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+",
+      "worker_prompt": "Local ComfyUI FLUX only. Follow the wireframe in a 640 by 480 safe area. PS1 mossy stone, gold inlay and clear teal focus edging. Leave labels, numbers, icons and live views empty for Ore. Six candidates, guardian highlighted beside an empty 3D preview."
+    },
+    "stage_select": {
+      "elements": [
+        "stage_name",
+        "stage_preview",
+        "random_button"
+      ],
+      "code_art": "+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|                                          STAGE NAME                                          |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+\n+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                        STAGE PREVIEW                                         |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+\n+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|                                            RANDOM                                            |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+",
+      "worker_prompt": "Local ComfyUI FLUX only. Follow the wireframe in a 640 by 480 safe area. PS1 mossy stone, gold inlay and clear teal focus edging. Leave labels, numbers, icons and live views empty for Ore. Leave space for live seeded terrain and a reroll control."
+    },
+    "hud": {
+      "elements": [
+        "team_status",
+        "timer",
+        "kill_feed",
+        "health_bar",
+        "level",
+        "currency",
+        "minimap",
+        "ability_icons",
+        "chat_box"
+      ],
+      "code_art": "+------------------------------++------------------------------++------------------------------+\n|         TEAM STATUS          ||            TIMER             ||          KILL FEED           |\n+------------------------------++------------------------------++------------------------------+\n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n                                                                                                \n+------------------------------++------------------------------++------------------------------+\n|                              ||                              ||                              |\n|          HEALTH BAR          ||            LEVEL             ||           CURRENCY           |\n+------------------------------++------------------------------++------------------------------+\n+------------------------------++------------------------------++------------------------------+\n|                              ||                              ||                              |\n|           MINIMAP            ||        ABILITY ICONS         ||             CHAT             |\n|                              ||                              ||                              |\n+------------------------------++------------------------------++------------------------------+",
+      "worker_prompt": "Local ComfyUI FLUX only. Follow the wireframe in a 640 by 480 safe area. PS1 mossy stone, gold inlay and clear teal focus edging. Leave labels, numbers, icons and live views empty for Ore. Keep the middle clear for live battle and leave the live map empty.",
+      "empty_boxes": [
+        "minimap"
+      ]
+    },
+    "buy_menu": {
+      "elements": [
+        "currency",
+        "weapon_grid",
+        "team_loadouts"
+      ],
+      "code_art": "+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|                                           CURRENCY                                           |\n+----------------------------------------------------------------------------------------------+\n+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                         WEAPON GRID                                          |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+\n+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|                                        TEAM LOADOUTS                                         |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+",
+      "worker_prompt": "Local ComfyUI FLUX only. Follow the wireframe in a 640 by 480 safe area. PS1 mossy stone, gold inlay and clear teal focus edging. Leave labels, numbers, icons and live views empty for Ore. Page the item catalogue, highlight one item, reserve six equipped sockets below."
+    },
+    "game_over": {
+      "elements": [
+        "match_result_banner",
+        "scoreboard_table",
+        "play_again_button",
+        "menu_button"
+      ],
+      "code_art": "+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|                                                                                              |\n|                                     MATCH RESULT BANNER                                      |\n|                                                                                              |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+\n+----------------------------------------------------------------------------------------------+\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                       SCOREBOARD TABLE                                       |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n|                                                                                              |\n+----------------------------------------------------------------------------------------------+\n+----------------------------------------------++----------------------------------------------+\n|                                              ||                                              |\n|                                              ||                                              |\n|                  PLAY AGAIN                  ||                     MENU                     |\n|                                              ||                                              |\n+----------------------------------------------++----------------------------------------------+",
+      "worker_prompt": "Local ComfyUI FLUX only. Follow the wireframe in a 640 by 480 safe area. PS1 mossy stone, gold inlay and clear teal focus edging. Leave labels, numbers, icons and live views empty for Ore. Focus replay under a paginated scoreboard."
+    }
+  },
+  "assets": {
+    "models": [
+      {
+        "kind": "creature",
+        "name": "neutral golem",
+        "prompt": "Custom PS1 low polygon 3D neutral golem with distinct contour, carved stone facets, bronze seams and animated battle states."
+      },
+      {
+        "kind": "building",
+        "name": "tower",
+        "prompt": "Custom PS1 low polygon 3D tower with distinct contour, carved stone facets, bronze seams and animated battle states."
+      },
+      {
+        "kind": "building",
+        "name": "core",
+        "prompt": "Custom PS1 low polygon 3D core with distinct contour, carved stone facets, bronze seams and animated battle states."
+      },
+      {
+        "kind": "building",
+        "name": "base platform",
+        "prompt": "Custom PS1 low polygon 3D base platform with distinct contour, carved stone facets, bronze seams and animated battle states."
+      },
+      {
+        "kind": "creature",
+        "name": "frontliner",
+        "prompt": "Rig the frontliner variant with distinct silhouette, contrasting team trim, walk, attack and fall clips."
+      },
+      {
+        "kind": "creature",
+        "name": "ranged minion",
+        "prompt": "Rig the ranged minion variant with distinct silhouette, contrasting team trim, walk, attack and fall clips."
+      },
+      {
+        "kind": "creature",
+        "name": "heavy minion",
+        "prompt": "Rig the heavy minion variant with distinct silhouette, contrasting team trim, walk, attack and fall clips."
+      }
+    ],
+    "sheet_rule": "Use local ComfyUI FLUX sheets with individual padded regions for every rig and surface. Keep team trim legible at 640 by 480.",
+    "texture_sheets": [
+      {
+        "id": "lane-minion",
+        "description": "256x256 tiling slate blue lane minion stone with bronze veins, light bevels and shaded edges.",
+        "for": "prop:lane minion"
+      },
+      {
+        "id": "neutral-golem",
+        "description": "256x256 tiling slate blue neutral golem stone with bronze veins, light bevels and shaded edges.",
+        "for": "prop:neutral golem"
+      },
+      {
+        "id": "tower",
+        "description": "256x256 tiling slate blue tower stone with bronze veins, light bevels and shaded edges.",
+        "for": "prop:tower"
+      },
+      {
+        "id": "core",
+        "description": "256x256 tiling slate blue core stone with bronze veins, light bevels and shaded edges.",
+        "for": "prop:core"
+      },
+      {
+        "id": "base-platform",
+        "description": "256x256 tiling slate blue base platform stone with bronze veins, light bevels and shaded edges.",
+        "for": "prop:base platform"
+      }
+    ]
+  },
+  "characters": [
+    {
+      "name": "Guardian",
+      "role": "role_tank",
+      "theme": "bronze plated broad shoulders",
+      "prompt": "PS1 low polygon Guardian with bronze plated broad shoulders, strong tapered limbs and distinct head contour, planted ready stance, contrasting team trim on the back and clear animated casting hands.",
+      "abilities": [
+        {
+          "name": "Shield sweep",
+          "slot": "basic",
+          "mechanic": "melee-attack",
+          "does": "Q releases after the indicated mana cost, cooldown seconds and warning frames. 35/6/14 shield sweep forward half ring r3, 85* + .6A"
+        },
+        {
+          "name": "Brace",
+          "slot": "basic",
+          "mechanic": "status-shield",
+          "does": "W releases after the indicated mana cost, cooldown seconds and warning frames. 50/12/10 brace, shield allies r5 for 105 + .4P for 3 s"
+        },
+        {
+          "name": "Rush",
+          "slot": "basic",
+          "mechanic": "charge-tackle",
+          "does": "E releases after the indicated mana cost, cooldown seconds and warning frames. 45/10/12 rush 5 m, first hero stops rush, 65* + .5A and stun .6 s"
+        },
+        {
+          "name": "Stamp",
+          "slot": "ultimate",
+          "mechanic": "concuss-stun",
+          "does": "R releases after the indicated mana cost, cooldown seconds and warning frames. 90/75/42 stamp r5, 190* + A and stun 1 s"
+        }
+      ],
+      "mechanics": [
+        "melee-attack",
+        "status-shield",
+        "charge-tackle",
+        "concuss-stun"
+      ],
+      "assets": [
+        {
+          "kind": "ability_icon",
+          "name": "Shield sweep",
+          "prompt": "Local FLUX PS1 high contrast Shield sweep emblem with bronze plated broad shoulders colours, dark inset and bright silhouette for the Guardian."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Brace",
+          "prompt": "Local FLUX PS1 high contrast Brace emblem with bronze plated broad shoulders colours, dark inset and bright silhouette for the Guardian."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Rush",
+          "prompt": "Local FLUX PS1 high contrast Rush emblem with bronze plated broad shoulders colours, dark inset and bright silhouette for the Guardian."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Stamp",
+          "prompt": "Local FLUX PS1 high contrast Stamp emblem with bronze plated broad shoulders colours, dark inset and bright silhouette for the Guardian."
+        },
+        {
+          "kind": "body_model",
+          "name": "Guardian body_model",
+          "prompt": "Guardian bronze plated broad shoulders PS1 low polygon Guardian with bronze plated broad shoulders, strong tapered limbs and distinct head contour, planted ready stance, contrasting team trim on the back and clear animated casting hands."
+        },
+        {
+          "kind": "texture_sheet",
+          "name": "Guardian texture_sheet",
+          "prompt": "Guardian bronze plated broad shoulders 256x256 tiling bronze plated broad shoulders palette with painted folds, shadowed seams and lit bevels."
+        },
+        {
+          "kind": "hands_model",
+          "name": "Guardian hands_model",
+          "prompt": "Guardian bronze plated broad shoulders Rig articulated casting hands integrated into the existing body for the overhead gameplay camera."
+        },
+        {
+          "kind": "portrait_icon",
+          "name": "Guardian portrait_icon",
+          "prompt": "Guardian bronze plated broad shoulders Local FLUX angled head portrait with bright rim, dark inset and expressive eyes."
+        },
+        {
+          "kind": "animation_set",
+          "name": "Guardian animation_set",
+          "prompt": "Guardian bronze plated broad shoulders Key idle, run, attack, all four casts, hit, death and respawn on the body rig."
+        },
+        {
+          "kind": "ability_effect",
+          "name": "Guardian ability_effect",
+          "prompt": "Guardian bronze plated broad shoulders Model four distinct warning and release effects matching the gestures and regions for Shield sweep, Brace, Rush, Stamp."
+        },
+        {
+          "kind": "voice_set",
+          "name": "Guardian voice_set",
+          "prompt": "Guardian bronze plated broad shoulders Record distinct short acknowledgements, pain reactions and urgent calls for each ultimate release."
+        }
+      ]
+    },
+    {
+      "name": "Ember mage",
+      "role": "role_ranged",
+      "theme": "ember red split cloak",
+      "prompt": "PS1 low polygon Ember mage with ember red split cloak, strong tapered limbs and distinct head contour, planted ready stance, contrasting team trim on the back and clear animated casting hands.",
+      "abilities": [
+        {
+          "name": "Fire bolt",
+          "slot": "basic",
+          "mechanic": "projectiles",
+          "does": "Q releases after the indicated mana cost, cooldown seconds and warning frames. 40/5/12 fire bolt 12 m, 95 + .6P"
+        },
+        {
+          "name": "Kindle",
+          "slot": "basic",
+          "mechanic": "status-fire-burn",
+          "does": "W releases after the indicated mana cost, cooldown seconds and warning frames. 60/10/32 kindle r3, 60 + .4P then 60 over 3 s"
+        },
+        {
+          "name": "Flare",
+          "slot": "basic",
+          "mechanic": "knockback",
+          "does": "E releases after the indicated mana cost, cooldown seconds and warning frames. 45/12/10 flare ring r4, 65 + .3P and push 2 m outward"
+        },
+        {
+          "name": "Meteor",
+          "slot": "ultimate",
+          "mechanic": "area-strike",
+          "does": "R releases after the indicated mana cost, cooldown seconds and warning frames. 100/70/60 meteor r4, 260 + .9P"
+        }
+      ],
+      "mechanics": [
+        "projectiles",
+        "status-fire-burn",
+        "knockback",
+        "area-strike"
+      ],
+      "assets": [
+        {
+          "kind": "ability_icon",
+          "name": "Fire bolt",
+          "prompt": "Local FLUX PS1 high contrast Fire bolt emblem with ember red split cloak colours, dark inset and bright silhouette for the Ember mage."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Kindle",
+          "prompt": "Local FLUX PS1 high contrast Kindle emblem with ember red split cloak colours, dark inset and bright silhouette for the Ember mage."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Flare",
+          "prompt": "Local FLUX PS1 high contrast Flare emblem with ember red split cloak colours, dark inset and bright silhouette for the Ember mage."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Meteor",
+          "prompt": "Local FLUX PS1 high contrast Meteor emblem with ember red split cloak colours, dark inset and bright silhouette for the Ember mage."
+        },
+        {
+          "kind": "body_model",
+          "name": "Ember mage body_model",
+          "prompt": "Ember mage ember red split cloak PS1 low polygon Ember mage with ember red split cloak, strong tapered limbs and distinct head contour, planted ready stance, contrasting team trim on the back and clear animated casting hands."
+        },
+        {
+          "kind": "texture_sheet",
+          "name": "Ember mage texture_sheet",
+          "prompt": "Ember mage ember red split cloak 256x256 tiling ember red split cloak palette with painted folds, shadowed seams and lit bevels."
+        },
+        {
+          "kind": "hands_model",
+          "name": "Ember mage hands_model",
+          "prompt": "Ember mage ember red split cloak Rig articulated casting hands integrated into the existing body for the overhead gameplay camera."
+        },
+        {
+          "kind": "portrait_icon",
+          "name": "Ember mage portrait_icon",
+          "prompt": "Ember mage ember red split cloak Local FLUX angled head portrait with bright rim, dark inset and expressive eyes."
+        },
+        {
+          "kind": "animation_set",
+          "name": "Ember mage animation_set",
+          "prompt": "Ember mage ember red split cloak Key idle, run, attack, all four casts, hit, death and respawn on the body rig."
+        },
+        {
+          "kind": "ability_effect",
+          "name": "Ember mage ability_effect",
+          "prompt": "Ember mage ember red split cloak Model four distinct warning and release effects matching the gestures and regions for Fire bolt, Kindle, Flare, Meteor."
+        },
+        {
+          "kind": "voice_set",
+          "name": "Ember mage voice_set",
+          "prompt": "Ember mage ember red split cloak Record distinct short acknowledgements, pain reactions and urgent calls for each ultimate release."
+        }
+      ]
+    },
+    {
+      "name": "Mobile scout",
+      "role": "role_recon",
+      "theme": "slim ochre hooded runner",
+      "prompt": "PS1 low polygon Mobile scout with slim ochre hooded runner, strong tapered limbs and distinct head contour, planted ready stance, contrasting team trim on the back and clear animated casting hands.",
+      "abilities": [
+        {
+          "name": "Lunge shot",
+          "slot": "basic",
+          "mechanic": "projectiles",
+          "does": "Q releases after the indicated mana cost, cooldown seconds and warning frames. 30/5/10 lunge shot bolt 13 m, 80* + .9A"
+        },
+        {
+          "name": "Reveal",
+          "slot": "basic",
+          "mechanic": "recon-reveal",
+          "does": "W releases after the indicated mana cost, cooldown seconds and warning frames. 35/12/8 point reveal r7 for 5 s, ordinary fog"
+        },
+        {
+          "name": "Sidestep",
+          "slot": "basic",
+          "mechanic": "dash",
+          "does": "E releases after the indicated mana cost, cooldown seconds and warning frames. 45/11/6 sidestep 5 m"
+        },
+        {
+          "name": "Volley",
+          "slot": "ultimate",
+          "mechanic": "area-strike",
+          "does": "R releases after the indicated mana cost, cooldown seconds and warning frames. 80/65/36 volley forward 12 × 2 m strip, 205* + 1.4A once per target"
+        }
+      ],
+      "mechanics": [
+        "projectiles",
+        "recon-reveal",
+        "dash",
+        "area-strike"
+      ],
+      "assets": [
+        {
+          "kind": "ability_icon",
+          "name": "Lunge shot",
+          "prompt": "Local FLUX PS1 high contrast Lunge shot emblem with slim ochre hooded runner colours, dark inset and bright silhouette for the Mobile scout."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Reveal",
+          "prompt": "Local FLUX PS1 high contrast Reveal emblem with slim ochre hooded runner colours, dark inset and bright silhouette for the Mobile scout."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Sidestep",
+          "prompt": "Local FLUX PS1 high contrast Sidestep emblem with slim ochre hooded runner colours, dark inset and bright silhouette for the Mobile scout."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Volley",
+          "prompt": "Local FLUX PS1 high contrast Volley emblem with slim ochre hooded runner colours, dark inset and bright silhouette for the Mobile scout."
+        },
+        {
+          "kind": "body_model",
+          "name": "Mobile scout body_model",
+          "prompt": "Mobile scout slim ochre hooded runner PS1 low polygon Mobile scout with slim ochre hooded runner, strong tapered limbs and distinct head contour, planted ready stance, contrasting team trim on the back and clear animated casting hands."
+        },
+        {
+          "kind": "texture_sheet",
+          "name": "Mobile scout texture_sheet",
+          "prompt": "Mobile scout slim ochre hooded runner 256x256 tiling slim ochre hooded runner palette with painted folds, shadowed seams and lit bevels."
+        },
+        {
+          "kind": "hands_model",
+          "name": "Mobile scout hands_model",
+          "prompt": "Mobile scout slim ochre hooded runner Rig articulated casting hands integrated into the existing body for the overhead gameplay camera."
+        },
+        {
+          "kind": "portrait_icon",
+          "name": "Mobile scout portrait_icon",
+          "prompt": "Mobile scout slim ochre hooded runner Local FLUX angled head portrait with bright rim, dark inset and expressive eyes."
+        },
+        {
+          "kind": "animation_set",
+          "name": "Mobile scout animation_set",
+          "prompt": "Mobile scout slim ochre hooded runner Key idle, run, attack, all four casts, hit, death and respawn on the body rig."
+        },
+        {
+          "kind": "ability_effect",
+          "name": "Mobile scout ability_effect",
+          "prompt": "Mobile scout slim ochre hooded runner Model four distinct warning and release effects matching the gestures and regions for Lunge shot, Reveal, Sidestep, Volley."
+        },
+        {
+          "kind": "voice_set",
+          "name": "Mobile scout voice_set",
+          "prompt": "Mobile scout slim ochre hooded runner Record distinct short acknowledgements, pain reactions and urgent calls for each ultimate release."
+        }
+      ]
+    },
+    {
+      "name": "Nature support",
+      "role": "role_support_healer",
+      "theme": "green layered petal mantle",
+      "prompt": "PS1 low polygon Nature support with green layered petal mantle, strong tapered limbs and distinct head contour, planted ready stance, contrasting team trim on the back and clear animated casting hands.",
+      "abilities": [
+        {
+          "name": "Thorn bolt",
+          "slot": "basic",
+          "mechanic": "projectiles",
+          "does": "Q releases after the indicated mana cost, cooldown seconds and warning frames. 45/6/14 thorn bolt 11 m, 75 + .5P"
+        },
+        {
+          "name": "Heal",
+          "slot": "basic",
+          "mechanic": "ability-heal",
+          "does": "W releases after the indicated mana cost, cooldown seconds and warning frames. 55/9/12 heal friendly hero within 8 m including self, 105 + .55P"
+        },
+        {
+          "name": "Vines",
+          "slot": "basic",
+          "mechanic": "status-web-hold",
+          "does": "E releases after the indicated mana cost, cooldown seconds and warning frames. 55/13/30 vines r3, 55 + .3P and root 1 s"
+        },
+        {
+          "name": "Bloom",
+          "slot": "ultimate",
+          "mechanic": "new:pulsed-healing",
+          "does": "R releases after the indicated mana cost, cooldown seconds and warning frames. 110/80/24 bloom r5, four pulses 1 s apart healing 55 + .2P each"
+        }
+      ],
+      "mechanics": [
+        "projectiles",
+        "ability-heal",
+        "status-web-hold",
+        "new:pulsed-healing"
+      ],
+      "assets": [
+        {
+          "kind": "ability_icon",
+          "name": "Thorn bolt",
+          "prompt": "Local FLUX PS1 high contrast Thorn bolt emblem with green layered petal mantle colours, dark inset and bright silhouette for the Nature support."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Heal",
+          "prompt": "Local FLUX PS1 high contrast Heal emblem with green layered petal mantle colours, dark inset and bright silhouette for the Nature support."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Vines",
+          "prompt": "Local FLUX PS1 high contrast Vines emblem with green layered petal mantle colours, dark inset and bright silhouette for the Nature support."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Bloom",
+          "prompt": "Local FLUX PS1 high contrast Bloom emblem with green layered petal mantle colours, dark inset and bright silhouette for the Nature support."
+        },
+        {
+          "kind": "body_model",
+          "name": "Nature support body_model",
+          "prompt": "Nature support green layered petal mantle PS1 low polygon Nature support with green layered petal mantle, strong tapered limbs and distinct head contour, planted ready stance, contrasting team trim on the back and clear animated casting hands."
+        },
+        {
+          "kind": "texture_sheet",
+          "name": "Nature support texture_sheet",
+          "prompt": "Nature support green layered petal mantle 256x256 tiling green layered petal mantle palette with painted folds, shadowed seams and lit bevels."
+        },
+        {
+          "kind": "hands_model",
+          "name": "Nature support hands_model",
+          "prompt": "Nature support green layered petal mantle Rig articulated casting hands integrated into the existing body for the overhead gameplay camera."
+        },
+        {
+          "kind": "portrait_icon",
+          "name": "Nature support portrait_icon",
+          "prompt": "Nature support green layered petal mantle Local FLUX angled head portrait with bright rim, dark inset and expressive eyes."
+        },
+        {
+          "kind": "animation_set",
+          "name": "Nature support animation_set",
+          "prompt": "Nature support green layered petal mantle Key idle, run, attack, all four casts, hit, death and respawn on the body rig."
+        },
+        {
+          "kind": "ability_effect",
+          "name": "Nature support ability_effect",
+          "prompt": "Nature support green layered petal mantle Model four distinct warning and release effects matching the gestures and regions for Thorn bolt, Heal, Vines, Bloom."
+        },
+        {
+          "kind": "voice_set",
+          "name": "Nature support voice_set",
+          "prompt": "Nature support green layered petal mantle Record distinct short acknowledgements, pain reactions and urgent calls for each ultimate release."
+        }
+      ]
+    },
+    {
+      "name": "Ice controller",
+      "role": "role_anchor",
+      "theme": "pale blue jagged collar",
+      "prompt": "PS1 low polygon Ice controller with pale blue jagged collar, strong tapered limbs and distinct head contour, planted ready stance, contrasting team trim on the back and clear animated casting hands.",
+      "abilities": [
+        {
+          "name": "Frost bolt",
+          "slot": "basic",
+          "mechanic": "new:slow-on-hit",
+          "does": "Q releases after the indicated mana cost, cooldown seconds and warning frames. 40/6/15 frost bolt 12 m, 85 + .5P and 20% slow 2 s"
+        },
+        {
+          "name": "Frost trap",
+          "slot": "basic",
+          "mechanic": "status-web-hold",
+          "does": "W releases after the indicated mana cost, cooldown seconds and warning frames. 55/11/30 ground r3, 80 + .4P and root .9 s"
+        },
+        {
+          "name": "Ice shell",
+          "slot": "basic",
+          "mechanic": "status-shield",
+          "does": "E releases after the indicated mana cost, cooldown seconds and warning frames. 50/12/12 ice shell on self, 130 + .5P shield 3 s"
+        },
+        {
+          "name": "Blizzard",
+          "slot": "ultimate",
+          "mechanic": "slow-field",
+          "does": "R releases after the indicated mana cost, cooldown seconds and warning frames. 100/75/48 blizzard r4, four pulses 1 s apart dealing 55 + .2P and slowing 30% for 1 s"
+        }
+      ],
+      "mechanics": [
+        "new:slow-on-hit",
+        "status-web-hold",
+        "status-shield",
+        "slow-field"
+      ],
+      "assets": [
+        {
+          "kind": "ability_icon",
+          "name": "Frost bolt",
+          "prompt": "Local FLUX PS1 high contrast Frost bolt emblem with pale blue jagged collar colours, dark inset and bright silhouette for the Ice controller."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Frost trap",
+          "prompt": "Local FLUX PS1 high contrast Frost trap emblem with pale blue jagged collar colours, dark inset and bright silhouette for the Ice controller."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Ice shell",
+          "prompt": "Local FLUX PS1 high contrast Ice shell emblem with pale blue jagged collar colours, dark inset and bright silhouette for the Ice controller."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Blizzard",
+          "prompt": "Local FLUX PS1 high contrast Blizzard emblem with pale blue jagged collar colours, dark inset and bright silhouette for the Ice controller."
+        },
+        {
+          "kind": "body_model",
+          "name": "Ice controller body_model",
+          "prompt": "Ice controller pale blue jagged collar PS1 low polygon Ice controller with pale blue jagged collar, strong tapered limbs and distinct head contour, planted ready stance, contrasting team trim on the back and clear animated casting hands."
+        },
+        {
+          "kind": "texture_sheet",
+          "name": "Ice controller texture_sheet",
+          "prompt": "Ice controller pale blue jagged collar 256x256 tiling pale blue jagged collar palette with painted folds, shadowed seams and lit bevels."
+        },
+        {
+          "kind": "hands_model",
+          "name": "Ice controller hands_model",
+          "prompt": "Ice controller pale blue jagged collar Rig articulated casting hands integrated into the existing body for the overhead gameplay camera."
+        },
+        {
+          "kind": "portrait_icon",
+          "name": "Ice controller portrait_icon",
+          "prompt": "Ice controller pale blue jagged collar Local FLUX angled head portrait with bright rim, dark inset and expressive eyes."
+        },
+        {
+          "kind": "animation_set",
+          "name": "Ice controller animation_set",
+          "prompt": "Ice controller pale blue jagged collar Key idle, run, attack, all four casts, hit, death and respawn on the body rig."
+        },
+        {
+          "kind": "ability_effect",
+          "name": "Ice controller ability_effect",
+          "prompt": "Ice controller pale blue jagged collar Model four distinct warning and release effects matching the gestures and regions for Frost bolt, Frost trap, Ice shell, Blizzard."
+        },
+        {
+          "kind": "voice_set",
+          "name": "Ice controller voice_set",
+          "prompt": "Ice controller pale blue jagged collar Record distinct short acknowledgements, pain reactions and urgent calls for each ultimate release."
+        }
+      ]
+    },
+    {
+      "name": "Melee bruiser",
+      "role": "role_melee",
+      "theme": "stocky vermilion leather armour",
+      "prompt": "PS1 low polygon Melee bruiser with stocky vermilion leather armour, strong tapered limbs and distinct head contour, planted ready stance, contrasting team trim on the back and clear animated casting hands.",
+      "abilities": [
+        {
+          "name": "Sweep",
+          "slot": "basic",
+          "mechanic": "melee-attack",
+          "does": "Q releases after the indicated mana cost, cooldown seconds and warning frames. 30/5/15 sweep r3, 90* + .8A"
+        },
+        {
+          "name": "Guard",
+          "slot": "basic",
+          "mechanic": "new:temporary-resists",
+          "does": "W releases after the indicated mana cost, cooldown seconds and warning frames. 40/12/9 guard, gain 40 armor and resistance for 3 s"
+        },
+        {
+          "name": "Charge",
+          "slot": "basic",
+          "mechanic": "charge-tackle",
+          "does": "E releases after the indicated mana cost, cooldown seconds and warning frames. 45/10/12 charge 4 m then r2, 70* + .5A"
+        },
+        {
+          "name": "Overhead blow",
+          "slot": "ultimate",
+          "mechanic": "new:draining-hit",
+          "does": "R releases after the indicated mana cost, cooldown seconds and warning frames. 90/70/36 overhead blow forward half ring r4, 230* + 1.3A, heal 20% of hero health lost to hit"
+        }
+      ],
+      "mechanics": [
+        "melee-attack",
+        "new:temporary-resists",
+        "charge-tackle",
+        "new:draining-hit"
+      ],
+      "assets": [
+        {
+          "kind": "ability_icon",
+          "name": "Sweep",
+          "prompt": "Local FLUX PS1 high contrast Sweep emblem with stocky vermilion leather armour colours, dark inset and bright silhouette for the Melee bruiser."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Guard",
+          "prompt": "Local FLUX PS1 high contrast Guard emblem with stocky vermilion leather armour colours, dark inset and bright silhouette for the Melee bruiser."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Charge",
+          "prompt": "Local FLUX PS1 high contrast Charge emblem with stocky vermilion leather armour colours, dark inset and bright silhouette for the Melee bruiser."
+        },
+        {
+          "kind": "ability_icon",
+          "name": "Overhead blow",
+          "prompt": "Local FLUX PS1 high contrast Overhead blow emblem with stocky vermilion leather armour colours, dark inset and bright silhouette for the Melee bruiser."
+        },
+        {
+          "kind": "body_model",
+          "name": "Melee bruiser body_model",
+          "prompt": "Melee bruiser stocky vermilion leather armour PS1 low polygon Melee bruiser with stocky vermilion leather armour, strong tapered limbs and distinct head contour, planted ready stance, contrasting team trim on the back and clear animated casting hands."
+        },
+        {
+          "kind": "texture_sheet",
+          "name": "Melee bruiser texture_sheet",
+          "prompt": "Melee bruiser stocky vermilion leather armour 256x256 tiling stocky vermilion leather armour palette with painted folds, shadowed seams and lit bevels."
+        },
+        {
+          "kind": "hands_model",
+          "name": "Melee bruiser hands_model",
+          "prompt": "Melee bruiser stocky vermilion leather armour Rig articulated casting hands integrated into the existing body for the overhead gameplay camera."
+        },
+        {
+          "kind": "portrait_icon",
+          "name": "Melee bruiser portrait_icon",
+          "prompt": "Melee bruiser stocky vermilion leather armour Local FLUX angled head portrait with bright rim, dark inset and expressive eyes."
+        },
+        {
+          "kind": "animation_set",
+          "name": "Melee bruiser animation_set",
+          "prompt": "Melee bruiser stocky vermilion leather armour Key idle, run, attack, all four casts, hit, death and respawn on the body rig."
+        },
+        {
+          "kind": "ability_effect",
+          "name": "Melee bruiser ability_effect",
+          "prompt": "Melee bruiser stocky vermilion leather armour Model four distinct warning and release effects matching the gestures and regions for Sweep, Guard, Charge, Overhead blow."
+        },
+        {
+          "kind": "voice_set",
+          "name": "Melee bruiser voice_set",
+          "prompt": "Melee bruiser stocky vermilion leather armour Record distinct short acknowledgements, pain reactions and urgent calls for each ultimate release."
+        }
+      ]
+    }
+  ],
+  "levels": [],
+  "sound": {
+    "style": "ps1_synth",
+    "cues": [
+      {
+        "id": "bgm_menu",
+        "kind": "music",
+        "weight": 2,
+        "loop": true,
+        "positional": false,
+        "seconds": 64,
+        "plays_when": "setup and hero pick",
+        "prompt": "PS1 sampled soft reed melody, ascending, 64 seconds for setup and hero pick. 75 BPM, seamless loop."
+      },
+      {
+        "id": "bgm_main",
+        "kind": "music",
+        "weight": 2,
+        "loop": true,
+        "positional": false,
+        "seconds": 48,
+        "plays_when": "normal farming and rotations",
+        "prompt": "PS1 sampled steady plucked ostinato, ascending, 48 seconds for normal farming and rotations. 100 BPM, seamless loop."
+      },
+      {
+        "id": "bgm_danger",
+        "kind": "music",
+        "weight": 2,
+        "loop": true,
+        "positional": false,
+        "seconds": 32,
+        "plays_when": "core siege",
+        "prompt": "PS1 sampled urgent rising brass, ascending, 32 seconds for core siege. 120 BPM, seamless loop."
+      },
+      {
+        "id": "ambience_area",
+        "kind": "ambience",
+        "weight": 2,
+        "loop": true,
+        "positional": true,
+        "seconds": 20,
+        "plays_when": "jungle nearby",
+        "prompt": "PS1 sampled filtered wind and birds, ascending, 20 seconds for jungle nearby. "
+      },
+      {
+        "id": "menu_select",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.44,
+        "plays_when": "confirm",
+        "prompt": "PS1 sampled bell, ascending, 0.44 seconds for confirm. "
+      },
+      {
+        "id": "menu_move",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.52,
+        "plays_when": "change focus",
+        "prompt": "PS1 sampled wood tick, ascending, 0.52 seconds for change focus. "
+      },
+      {
+        "id": "menu_back",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.6,
+        "plays_when": "back",
+        "prompt": "PS1 sampled muted bell, descending, 0.6 seconds for back. "
+      },
+      {
+        "id": "pause",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.12,
+        "plays_when": "freeze",
+        "prompt": "PS1 sampled soft chime, descending, 0.12 seconds for freeze. "
+      },
+      {
+        "id": "resume",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.2,
+        "plays_when": "unfreeze",
+        "prompt": "PS1 sampled bright chime, ascending, 0.2 seconds for unfreeze. "
+      },
+      {
+        "id": "ui_buy",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.28,
+        "plays_when": "purchase",
+        "prompt": "PS1 sampled coin clinks, ascending, 0.28 seconds for purchase. "
+      },
+      {
+        "id": "ui_error",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.36,
+        "plays_when": "rejected purchase",
+        "prompt": "PS1 sampled low rasp, descending, 0.36 seconds for rejected purchase. "
+      },
+      {
+        "id": "chat_message",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.44,
+        "plays_when": "ally call",
+        "prompt": "PS1 sampled hollow tap, ascending, 0.44 seconds for ally call. "
+      },
+      {
+        "id": "ping_marker",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": true,
+        "seconds": 0.52,
+        "plays_when": "map call",
+        "prompt": "PS1 sampled glass pulse, ascending, 0.52 seconds for map call. "
+      },
+      {
+        "id": "footstep",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": true,
+        "seconds": 0.6,
+        "plays_when": "running",
+        "prompt": "PS1 sampled leaf crunch, ascending, 0.6 seconds for running. "
+      },
+      {
+        "id": "melee_hit",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": true,
+        "seconds": 0.12,
+        "plays_when": "attack connects",
+        "prompt": "PS1 sampled stone crack, ascending, 0.12 seconds for attack connects. "
+      },
+      {
+        "id": "ability_cast",
+        "kind": "sfx",
+        "weight": 3,
+        "loop": false,
+        "positional": true,
+        "seconds": 0.2,
+        "plays_when": "skill fired",
+        "prompt": "PS1 sampled shimmer, ascending, 0.2 seconds for skill fired. "
+      },
+      {
+        "id": "ability_ready",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.28,
+        "plays_when": "cooldown ends",
+        "prompt": "PS1 sampled high bell, ascending, 0.28 seconds for cooldown ends. "
+      },
+      {
+        "id": "ability_denied",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.36,
+        "plays_when": "cast fails",
+        "prompt": "PS1 sampled short buzz, descending, 0.36 seconds for cast fails. "
+      },
+      {
+        "id": "ultimate_ready",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.44,
+        "plays_when": "ultimate available",
+        "prompt": "PS1 sampled brass swell, ascending, 0.44 seconds for ultimate available. "
+      },
+      {
+        "id": "ultimate_cast",
+        "kind": "sfx",
+        "weight": 3,
+        "loop": false,
+        "positional": true,
+        "seconds": 0.52,
+        "plays_when": "ultimate starts",
+        "prompt": "PS1 sampled thunder, ascending, 0.52 seconds for ultimate starts. "
+      },
+      {
+        "id": "death",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": true,
+        "seconds": 0.6,
+        "plays_when": "hero falls",
+        "prompt": "PS1 sampled low gong, descending, 0.6 seconds for hero falls. "
+      },
+      {
+        "id": "heal",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": true,
+        "seconds": 0.12,
+        "plays_when": "health restored",
+        "prompt": "PS1 sampled harp, ascending, 0.12 seconds for health restored. "
+      },
+      {
+        "id": "level_up",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.2,
+        "plays_when": "gain level",
+        "prompt": "PS1 sampled triad, ascending, 0.2 seconds for gain level. "
+      },
+      {
+        "id": "pickup",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.28,
+        "plays_when": "last hit gold",
+        "prompt": "PS1 sampled coin, ascending, 0.28 seconds for last hit gold. "
+      },
+      {
+        "id": "hurt",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": true,
+        "seconds": 0.36,
+        "plays_when": "take damage",
+        "prompt": "PS1 sampled muted thump, descending, 0.36 seconds for take damage. "
+      },
+      {
+        "id": "kill_confirm",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 0.44,
+        "plays_when": "hero kill",
+        "prompt": "PS1 sampled sharp ring, ascending, 0.44 seconds for hero kill. "
+      },
+      {
+        "id": "new:tower_fall",
+        "kind": "sfx",
+        "weight": 3,
+        "loop": false,
+        "positional": true,
+        "seconds": 0.52,
+        "plays_when": "tower breaks",
+        "prompt": "PS1 sampled rubble, descending, 0.52 seconds for tower breaks. "
+      },
+      {
+        "id": "new:respawn",
+        "kind": "sfx",
+        "weight": 2,
+        "loop": false,
+        "positional": true,
+        "seconds": 0.6,
+        "plays_when": "hero returns",
+        "prompt": "PS1 sampled flute, ascending, 0.6 seconds for hero returns. "
+      },
+      {
+        "id": "jingle_victory",
+        "kind": "jingle",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 3,
+        "plays_when": "enemy core falls",
+        "prompt": "PS1 sampled triumphant brass, ascending, 3 seconds for enemy core falls. "
+      },
+      {
+        "id": "jingle_defeat",
+        "kind": "jingle",
+        "weight": 2,
+        "loop": false,
+        "positional": false,
+        "seconds": 3,
+        "plays_when": "own core falls",
+        "prompt": "PS1 sampled somber strings, descending, 3 seconds for own core falls. "
+      }
+    ]
+  },
+  "fun": [
+    {
+      "tag": "team_coordination",
+      "weight": 3,
+      "rule": "B01",
+      "how": "Rotate to defend a tower at the cost of farm on your assigned front."
+    },
+    {
+      "tag": "risk_reward_choice",
+      "weight": 3,
+      "rule": "B01",
+      "how": "Invade a camp for faster gold while exposing a flank."
+    },
+    {
+      "tag": "build_creativity",
+      "weight": 3,
+      "rule": "B03",
+      "how": "Fit six purchases to enemy damage mix and hero role."
+    },
+    {
+      "tag": "character_growth",
+      "weight": 2,
+      "rule": "B03",
+      "how": "Turn early experience into stronger late fights."
+    },
+    {
+      "tag": "big_moment_payoff",
+      "weight": 2,
+      "rule": "B02",
+      "how": "Release pressure after a successful defence with a wave-led counterpush."
+    },
+    {
+      "tag": "combat_mastery",
+      "weight": 2,
+      "rule": "B01",
+      "how": "Save a disable to interrupt a dive or spend it to secure a kill."
+    },
+    {
+      "tag": "roster_variety",
+      "weight": 2,
+      "rule": "B03",
+      "how": "Switch between protecting allies, pursuing targets and controlling routes."
+    }
+  ],
+  "missing": [
+    "new:hero-auto-attack Right click an enemy to chase and repeat basic attacks within range until interrupted.",
+    "new:seeded-fronts Generate connected balanced roads and cross paths from the seed. One southwest base faces one northeast base. For N players per side, L=max(3,ceil((2N+3)/7)) varied lanes enclose L-1 large jungle sections. Cap assignments per team at two per lane and budget 1.5 per jungle section in aggregate. Five gets three lanes, 100 gets 29 lanes and 28 jungles, 200 gets 58 lanes and 57 jungles.",
+    "new:jungle-camps Clear neutral camps for income between waves, then return after their respawn.",
+    "new:core-siege Break the defending tower line and destroy the exposed core to win. Target 25 to 35 minutes without a time limit.",
+    "new:tower-aggro Towers prioritize hostile waves and punish heroes attacking their defenders in range.",
+    "new:hero-respawn Return dead heroes to their own base after a delay with purchases intact.",
+    "new:hero-casting Target skills and enforce their resource costs and individual cooldowns.",
+    "Extend existing shop and inventory for the full item table and six live slots.",
+    "Scale bot navigation, vision, wave simulation and map presentation for 400 heroes.",
+    "Adapt existing status effects to real time durations and hero targeting.",
+    "new:pulsed-healing R releases after the indicated mana cost, cooldown seconds and warning frames. 110/80/24 bloom r5, four pulses 1 s apart healing 55 + .2P each",
+    "new:slow-on-hit Q releases after the indicated mana cost, cooldown seconds and warning frames. 40/6/15 frost bolt 12 m, 85 + .5P and 20% slow 2 s",
+    "new:temporary-resists W releases after the indicated mana cost, cooldown seconds and warning frames. 40/12/9 guard, gain 40 armor and resistance for 3 s",
+    "new:draining-hit R releases after the indicated mana cost, cooldown seconds and warning frames. 90/70/36 overhead blow forward half ring r4, 230* + 1.3A, heal 20% of hero health lost to hit"
+  ]
+}

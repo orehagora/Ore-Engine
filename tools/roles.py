@@ -1,6 +1,6 @@
 """Which model or program fills each generation role on this machine.
 
-    python tools/roles.py             show the roles and write them into the agent files
+    python tools/roles.py             show the configured roles
     python tools/roles.py --detect    look again at what is installed and running here
     python tools/roles.py --ask       choose each role again
 
@@ -10,7 +10,6 @@ with what was found on this machine as the answer Enter keeps ("-" blanks it); e
 """
 import json
 import os
-import re
 import sys
 import urllib.request
 
@@ -18,20 +17,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from local_paths import local_path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AGENTS = {"judge": "ore-judge", "planner": "ore-planner", "modeller": "ore-modeller",
-          "game_programmer": "ore-game-programmer", "sound": "ore-sound"}
-NAMES = (*AGENTS, "ask", "chat", "worker", "picture_maker", "picture_maker_url", "local_modeller",
-         "local_modeller_url", "voice_tool")
-MODEL_LINE = re.compile(r"^model:[ \t]*(.*)\n", re.M)
+DEFAULTS = {'judge': 'gpt-6.3-astra', 'planner': 'gpt-6.2-sol', 'modeller': 'mellum2.1-12b-a2.5b-instruct', 'game_programmer': 'gpt-6.2-sol', 'sound': 'gpt-6.2-sol', 'ask': 'gpt-6.2-sol', 'chat': 'gpt-6.2-sol', 'worker': 'gpt-6.2-sol', 'local_modeller': 'mellum2.1-12b-a2.5b-instruct'}
+NAMES = (*DEFAULTS, "picture_maker", "picture_maker_url", "local_modeller_url", "voice_tool")
 _roles = None
 
 
 def _file():
     return os.environ.get("ORE_ROLES_FILE") or os.path.join(ROOT, "roles.json")
-
-
-def _agent(name):
-    return os.path.join(os.environ.get("ORE_ROLES_AGENTS") or os.path.join(ROOT, ".claude", "agents"), AGENTS[name] + ".md")
 
 
 def _get(url, headers=None):
@@ -43,18 +35,7 @@ def _get(url, headers=None):
 
 
 def detect():
-    found = dict.fromkeys(NAMES, "")
-    for name in AGENTS:
-        try:
-            line = MODEL_LINE.search(open(_agent(name), encoding="utf-8").read())
-        except OSError:
-            line = None
-        found[name] = line.group(1).strip() if line else ""
-    key = os.environ.get("ANTHROPIC_API_KEY")
-    base = os.environ.get("ANTHROPIC_BASE_URL") or "https://api.anthropic.com"
-    listed = _get(base + "/v1/models", {"x-api-key": key, "anthropic-version": "2023-06-01"}) if key else None
-    if listed and listed.get("data"):
-        found["ask"] = found["chat"] = listed["data"][0]["id"]
+    found = {**dict.fromkeys(NAMES, ""), **DEFAULTS}
     for url in ("http://127.0.0.1:8188", "http://127.0.0.1:8189"):
         nodes = _get(url + "/object_info/UNETLoader")
         if nodes:
@@ -114,20 +95,7 @@ def model_flag(name, flag="--model"):
     return [flag, role(name)] if role(name) else []
 
 
-def apply():
-    for name in AGENTS:
-        try:
-            text = open(_agent(name), encoding="utf-8").read()
-        except OSError:
-            continue
-        line = "model: " + role(name) + "\n" if role(name) else ""
-        new = MODEL_LINE.sub(lambda m: line, text, 1) if MODEL_LINE.search(text) else text.replace("\n---\n", "\n" + line + "---\n", 1)
-        if new != text:
-            open(_agent(name), "w", encoding="utf-8", newline="").write(new)
-
-
 if __name__ == "__main__":
     roles("--detect" in sys.argv, "--ask" in sys.argv)
-    apply()
     for name in NAMES:
         print("%-20s %s" % (name, role(name) or "-"))

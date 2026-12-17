@@ -21,7 +21,7 @@ static constexpr const char* worker_names[] = {
 static_assert(std::size(worker_names) == Sim::max_agents);
 
 static std::string task_label(const std::string& description) {
-  // Older Judge journals include comma-separated 16-digit desk IDs in the label.
+  // Older journals include comma-separated 16-digit desk IDs in the label.
   unsigned ids = 0;
   for (size_t i = 0; i < description.size();) {
     size_t end = description.find_first_not_of("0123456789abcdefABCDEF", i);
@@ -77,12 +77,14 @@ std::vector<JobRow> parse_journal(std::istream& journal) {
   return rows;
 }
 
-bool is_worker(const std::string& worker) { return worker.find("codex") != std::string::npos; }
+bool is_worker(const std::string& worker) {
+  return worker == "ore-game-programmer" || worker == "ore-astra" || worker.find("codex") != std::string::npos;
+}
 
-// The one place a job picks its work station: Worker only makes pictures, so it always draws; an AI job's words
-// pick the station (keys match at a word start, first match wins).
+// The dedicated image worker draws. Other jobs use their role or the wording of their assignment.
 Station station_for(const std::string& worker, const std::string& description, Phase phase, bool repair) {
-  if (is_worker(worker)) return Station::Draw;
+  if (worker == "ore-picture" || worker == "ore-picture-image") return Station::Draw;
+  if (worker == "ore-astra") return Station::PrePlan;
   if (repair) return Station::Bug;
   static const struct { const char* key; Station station; } table[] = {
       {"stitch", Station::Stitching}, {"integrat", Station::Stitching}, {"merg", Station::Stitching}, {"wiring", Station::Stitching},
@@ -289,7 +291,7 @@ void draw(ImDrawList* dl, float x0, float y0, float w, float h, const Sim& sim, 
     const int size = in.waiting <= 2 ? 0 : in.waiting <= 6 ? 1 : in.waiting <= 15 ? 2 : 3;
     prop(size, 0, ox + 28, oy + FLOOR + 1, 48, in.tried ? IM_COL32(120, 112, 124, 150) : IM_COL32_WHITE); // grey: nothing to hand out
   }
-  // Judge on the throne
+  // Astra on the throne
   {
     static constexpr float dur[] = {1, VERDICT, VERDICT, HAND_OUT};
     const int frame = sim.judge == Sim::Idle ? (int)(sim.time * 3) % 4 : std::min(3, (int)(sim.judge_t / dur[sim.judge] * 4));
@@ -408,7 +410,7 @@ void draw(ImDrawList* dl, float x0, float y0, float w, float h, const Sim& sim, 
       }
       break;
     case Fx::Fly: break; // drawn after the strip's clip: it leaves the court for the webcam
-    case Fx::Score: { // Judge's score over the throne
+    case Fx::Score: { // Astra's score over the throne
       const ImVec2 size = ImGui::CalcTextSize(f.id.c_str()), c{ox + f.x - size.x / 2, oy + f.y - 4 * std::min(1.f, f.t * 4)};
       const int alpha = p > .8f ? (int)(255 * (1 - p) / .2f) : 255;
       dl->AddRectFilled({c.x - 3, c.y - 1}, {c.x + size.x + 3, c.y + size.y + 1}, IM_COL32(20, 12, 24, alpha * 3 / 4), 3);
@@ -447,7 +449,7 @@ void draw(ImDrawList* dl, float x0, float y0, float w, float h, const Sim& sim, 
     else if (hovered->has_job) ImGui::SetTooltip("%s\n%s", worker_names[hovered->slot], hovered->job.description.c_str());
     else ImGui::SetTooltip("%s\nAsleep, no job", worker_names[hovered->slot]);
   } else if (mouse.x >= ox + 34 && mouse.x < ox + 98) {
-    ImGui::SetTooltip("King Alden (coordinator)\n%s", in.judge_task.empty() ? "Idle" : in.judge_task.c_str());
+    ImGui::SetTooltip("King Alden (Astra review)\n%s", in.judge_task.empty() ? "Idle" : in.judge_task.c_str());
   } else if (mouse.x >= ox + 4 && mouse.x < ox + 34 && in.waiting + in.making > 0) {
     ImGui::SetTooltip("%d part%s waiting, %d being made%s", in.waiting, in.waiting == 1 ? "" : "s", in.making,
                       in.tried ? "\nKing Alden already tried these and kept them pending (work/auto-generation/parts.log)" : "");
@@ -541,7 +543,7 @@ void fake_jobs(Inputs& in, unsigned long long now_ms, const std::string& scene) 
     job.state = c % 48 < 40 ? JobState::Live : i % 3 == 1 ? JobState::Error : JobState::Ok;
     in.jobs.push_back(job);
   }
-  in.judge_task = "Building portal 2 (the AI subscription)", in.phase = Phase::Building, in.waiting = 9, in.making = 2;
+  in.judge_task = "Building portal 2 (Worker subscription)", in.phase = Phase::Building, in.waiting = 9, in.making = 2;
 }
 
 // ---------- window-free checks (OreEngine --selftest agent-status) ----------
@@ -586,7 +588,7 @@ int selftest() {
     ok &= parse_journal(done)[0].state == JobState::Ok;
     check(ok, "journal rows (dispatch, return, error, background, task notification)");
   }
-  { // the station table, with real Judge wording
+  { // the station table, with real Astra wording
     const struct { const char* text; Phase phase; bool repair; Station want; const char* worker = "ore-modeller"; } cases[] = {
         {"Valorant source study B", Phase::Planning, false, Station::Research},
         {"Game appeal research", Phase::Planning, false, Station::Research},
@@ -608,6 +610,9 @@ int selftest() {
         {"Fixing bug #1", Phase::Building, true, Station::Draw, "ore-picture"}, // Worker draws, whatever the words say
         {"New streamer picture", Phase::Idle, false, Station::Draw, "ore-picture"},
         {"Valorant source study B", Phase::Planning, false, Station::Draw, "ore-picture"},
+        {"Check build readiness", Phase::Building, true, Station::PrePlan, "ore-astra"},
+        {"Coding the grapple hook", Phase::Building, false, Station::Coding, "ore-game-programmer"},
+        {"Model the room", Phase::Building, false, Station::Room, "ore-local_modeller"},
     };
     bool ok = true;
     for (const auto& c : cases)
@@ -662,9 +667,9 @@ int selftest() {
     in.jobs.push_back({"j1", "ore-game-programmer", "Coding the grapple hook"});
     run(s, in, 20, [](const Sim&) {});
     const auto it = std::find_if(s.agents.begin(), s.agents.end(), [](const Agent& a) { return a.has_job; });
-    bool ok = it != s.agents.end() && !it->codex && it->act == Agent::Work && it->station == Station::Coding &&
+    bool ok = it != s.agents.end() && it->codex && it->act == Agent::Work && it->station == Station::Coding &&
               std::abs(it->x - s.station_x(*it)) < 1;
-    if (!error) check(ok, "the AI coding job: orange agent works at the type station");
+    if (!error) check(ok, "Worker programming job: blue agent works at the type station");
     in.jobs[0].state = error ? JobState::Error : JobState::Ok;
     bool verdict = false, shook = false;
     run(s, in, 30, [&](const Sim& sim) {
@@ -735,7 +740,7 @@ int selftest() {
     const Agent* after = holder(s);
     const bool ok = carried && !judged_early && waiting && verdict_at >= 0 && landed_at >= verdict_at + FLY - .1f && went_at == landed_at && !after;
     if (!ok) printf("  carried %d judged_early %d waiting %d verdict %.2f landed %.2f went %.2f\n", carried, judged_early, waiting, verdict_at, landed_at, went_at);
-    check(ok, "a handed-in model is carried to the throne, waits for Judge, and the approved streamer goes on when it lands");
+    check(ok, "a handed-in model is carried to the throne, waits for Astra, and the approved streamer goes on when it lands");
   }
   { // (a) denied: the model breaks apart, no swap, the worker goes back to modelling; a new hand-in is carried again
     Sim s;
@@ -775,7 +780,7 @@ int selftest() {
     in.jobs[0].state = JobState::Error;
     run(s, in, 10, [&](const Sim& sim) { for (const auto& f : sim.fx) stamped |= f.kind == Fx::Stamp || f.kind == Fx::Cross; });
     const bool home = !holder(s);
-    // a denied one shows Judge's score over the throne
+    // a denied one shows Astra's score over the throne
     Sim d;
     Inputs din;
     din.jobs.push_back({"webcam-room", "ore-picture", "New room picture"});

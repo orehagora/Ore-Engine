@@ -32,6 +32,6 @@
     auto& branch=gallery["versus"]["platform"];
     branch["data"]=out+"/fixture/runtime.json";
     branch["roster"]=out+"/fixture/roster.json";
-    for (const char* k:{"fighter_orb_supply","fighter_redirect_marker","fighter_aimed_charge","fighter_bank_shot","fighter_recall"}) branch["features"][k]=true;
+    for (const char* k:{"fighter_orb_supply","fighter_redirect_marker","fighter_aimed_charge","fighter_bank_shot","fighter_recall","ground_zone_rim"}) branch["features"][k]=true;
     return stock_fight_capture(gallery,out,false,"ladylimee_proof");
   }

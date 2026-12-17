@@ -38,7 +38,8 @@ if(profile.id=="f36"&&f.action==Action::Taunt&&f.variant==1&&f.frame>=12&&f.fram
 if(f.held_by>=0&&f.held_by<int(s.fighters.size())&&s.profiles[s.fighters[f.held_by].profile].id=="f24"&&s.fighters[f.held_by].action==Action::Special){
   auto pivot=glm::translate(transform,glm::vec3(0,.84f,0));float phase=std::clamp((s.fighters[f.held_by].frame-10)/29.f,0.f,1.f);
   model_draw(*model,glm::translate(glm::rotate(pivot,phase*6.283f,{0,0,1}),glm::vec3(0,-.84f,0)),&local);
-}else if(profile.id!="f26"||winner||f.action!=Action::Signature)model_draw(*model,transform,&local);
+}else if(profile.id!="f26"||winner||f.action!=Action::Signature)
+  draw_fighter_smear(s,f,*model,transform,local,!winner && pose_frame<0);
 if(!winner&&(profile.pulse||profile.suit==Profile::Suit::Eclipse)){
   if(f.shield||f.parry_pose>0){
     const float width=f.parry_pose>0?1.12f:1.f;

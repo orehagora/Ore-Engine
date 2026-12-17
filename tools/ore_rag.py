@@ -28,7 +28,7 @@ def mechanic_files():
             + sorted((NEEDS / "asbuilt").glob("*.json")))
 
 
-def mechanic_chunks(files):
+def mechanic_chunks(files, *, studio=False):
     table = defaultdict(lambda: {"what": [], "group": set(), "same_as": set(), "games": set(), "built": [], "status": ""})
 
     def add(mid, what=None, group=None, same=None, game=None):
@@ -61,6 +61,12 @@ def mechanic_chunks(files):
                 add(a["id"], a.get("what"))["built"].append(data.get("file", path.stem))
     out = []
     for mid, row in table.items():
+        coded = bool(row["built"] or row["status"].startswith("catalogue done;"))
+        if studio:
+            out.append(dict(id=mid, coded=coded, groups=sorted(row["group"]),
+                            aliases=sorted(row["same_as"]), games=sorted(row["games"]),
+                            sources=sorted(set(row["built"])), notes=" / ".join(row["what"])))
+            continue
         state = row["status"] or ("built in " + ", ".join(row["built"]) if row["built"] else "researched, not built")
         if row["built"] and row["status"]:
             state += "; built in " + ", ".join(row["built"])
@@ -70,7 +76,7 @@ def mechanic_chunks(files):
                 + (f" | same as: {', '.join(sorted(row['same_as']))}" if row["same_as"] else "")
                 + (f" | used by {len(games)} games: {', '.join(games[:12])}" if games else ""))
         out.append({"source": "mechanics", "heading": mid, "title": None, "kind": "mechanic", "mechanic": mid,
-                    "built": bool(row["built"] or "done" in row["status"]), "text": text})
+                    "built": coded, "text": text})
     return out
 
 
@@ -186,7 +192,7 @@ def load_index(rebuild=False):
     if path.is_file() and not rebuild:
         with open(path, "rb") as f:
             index = pickle.load(f)
-        if index["sig"] == signature(files):
+        if index["sig"] == signature(files) and path.stat().st_mtime_ns >= Path(__file__).stat().st_mtime_ns:
             return index
     return build(files)
 
@@ -224,8 +230,9 @@ def ore_matcher(prompt):
             "closest_titles": [], "closest_keys": [], "mechanics": [], "not_assessed": why}
 
 
-def retrieve(prompt, top=16, blind=False, rebuild=False, matcher=None):
-    index = load_index(rebuild)
+def retrieve(prompt, top=16, blind=False, rebuild=False, matcher=None, *, index=None):
+    if index is None or rebuild:
+        index = load_index(rebuild)
     m = matcher if matcher is not None else ore_matcher(prompt)
     known = m.get("known_title")
     near = {r["title"]: r["score"] for r in m.get("closest_titles", []) + m.get("closest_keys", [])}
@@ -305,6 +312,7 @@ def main():
     ap.add_argument("--top", type=int, default=16)
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--blind", action="store_true")
+    ap.add_argument("--vector-out", type=Path, help="Save the same matcher result beside the research pack")
     ap.add_argument("--rebuild", action="store_true")
     ap.add_argument("--hook", action="store_true")
     a = ap.parse_args()
@@ -314,7 +322,14 @@ def main():
         index = load_index(a.rebuild)
         print(f"ore rag index: {len(index['chunks'])} chunks, {index['mechanic_total']} mechanics, from {len(index['sig'])} files")
         return
-    r = retrieve(" ".join(a.prompt), a.top, a.blind, a.rebuild)
+    prompt = " ".join(a.prompt)
+    vector = ore_matcher(prompt) if a.vector_out else None
+    if vector is not None and vector.get("not_assessed"):
+        ap.error(vector["not_assessed"])
+    r = retrieve(prompt, a.top, a.blind, a.rebuild, matcher=vector)
+    if a.vector_out:
+        with a.vector_out.open("x", encoding="utf-8") as target:
+            json.dump(vector, target, indent=1, ensure_ascii=False)
     print(json.dumps(r, indent=1, ensure_ascii=False) if a.json else pack(r))
 
 

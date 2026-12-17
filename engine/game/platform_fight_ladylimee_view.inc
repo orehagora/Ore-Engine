@@ -84,30 +84,49 @@ void lim_body(const State& s,const Fighter& f,const Model& model,const glm::mat4
       if (model.nodes[i].name==parent) { out=glm::translate(joint[i],offset); return true; }
     return false;
   };
-  glm::mat4 palm(1),crown(1);
+  glm::mat4 palm(1),crown(1),hand(1);
+  const bool gather=f.action==Action::Signature;
+  const bool crowned=socket("halo","head",{0,.38f,0},crown);
+  const bool juggle=f.action==Action::Taunt && f.variant==2 && socket("far_palm","far_hand",{0,-.08f,0},hand);
   if (socket("near_palm","near_hand",{0,-.08f,0},palm)) {
     if (const Model* m=lim_prop(p,"sceptre")) model_draw(*m,palm);
     if (!winner && s.on("fighter_orb_supply")) {
-      const glm::vec3 gem(palm*glm::vec4(0,.6f,0,1));
+      const glm::vec3 gem(palm*glm::vec4(0,.6f,0,1)),top(crown[3]),cup(hand[3]);
       const Model* orb=lim_prop(p,"orb");
       const Model* ring=lim_prop(p,"orb_ring");
       const Model* seg=lim_prop(p,"ring_seg");
       const float glint=L.chime>0?1+.35f*std::abs(std::sin(L.chime*.5f)):1.f;
+      const float pull=std::clamp(f.frame/22.f,0.f,1.f);
+      static constexpr int toss[]={10,22,34,46,52};
+      int tossed=0;
       for (int k=0;k<4;++k) {
         const auto& o=L.orbs[k];
         const float a=s.ticks*.02f+k*glm::half_pi<float>();
-        const glm::vec3 at=gem+glm::vec3(std::cos(a)*.26f,std::sin(a)*.26f,.04f);
-        if (o.state==0) { lim_put(orb,at,lim_orb_size*glint); continue; }
-        lim_put(ring,at,lim_orb_size);
+        glm::vec3 at=gem+glm::vec3(std::cos(a)*.26f,std::sin(a)*.26f,.04f);
+        float size=lim_orb_size;
+        if (gather && crowned) {
+          if (pull>=1) continue;
+          at=glm::mix(at,top,pull);
+          size*=1-.6f*pull;
+        }
+        if (juggle && o.state==0 && tossed<2) {
+          const int j=tossed++,t=f.frame;
+          float lift=0;
+          for (int n=j;n<4;n+=2)
+            if (t>=toss[n] && t<toss[n+1]) { const float q=float(t-toss[n])/(toss[n+1]-toss[n]); lift=3.2f*q*(1-q)*(toss[n+1]-toss[n])/12.f; }
+          const float w=std::clamp(std::min(t/6.f,(59-t)/7.f),0.f,1.f);
+          at=glm::mix(at,cup+glm::vec3(j?.12f:-.12f,.15f+lift,.3f),w);
+        }
+        if (o.state==0) { lim_put(orb,at,size*glint); continue; }
+        lim_put(ring,at,size);
         if (o.state!=2 || !seg) continue;
         const int fill=std::clamp(int(std::floor(8*(1-float(o.wait)/std::max(1,o.total)))),0,8);
-        for (int j=0;j<fill;++j) lim_put(seg,at,lim_orb_size,-j*glm::quarter_pi<float>());
+        for (int j=0;j<fill;++j) lim_put(seg,at,size,-j*glm::quarter_pi<float>());
       }
     }
   }
-  const bool gather=f.action==Action::Signature && f.frame<=22;
-  if ((winner || gather) && socket("crown","head",{0,.38f,0},crown))
-    if (const Model* m=lim_prop(p,"crown")) model_draw(*m,glm::scale(crown,glm::vec3(winner?1.f:std::max(.1f,f.frame/22.f))));
+  if ((winner || gather) && crowned)
+    if (const Model* m=lim_prop(p,"crown")) model_draw(*m,glm::scale(crown,glm::vec3(winner?1.f:std::clamp(f.frame/22.f,.1f,1.f))));
 }
 void lim_draw(const State& s) {
   struct Seen { glm::vec2 at{}; bool live=false; };
@@ -128,8 +147,10 @@ void lim_draw(const State& s) {
       burst(f.p+glm::vec2(0,-.15f),1.4f+.3f*(f.frame-f.move.start));
     if (L.fizzle>0) burst(f.p+glm::vec2(f.facing*.45f,1.15f),.9f);
     if (f.action==Action::Heavy && f.variant==1 && f.frame>=f.move.start && f.frame<f.move.start+f.move.active)
-      if (const Model* m=lim_prop(p,"pillar"))
+      if (const Model* m=lim_prop(p,"pillar")) {
         model_draw(*m,glm::scale(glm::translate(glm::mat4(1),{f.p.x,f.p.y+1.45f,0}),{1,std::min(1.f,(f.frame-f.move.start+1)/2.f),1}));
+        ground_zone_draw(s,f.p,1.1f,2,{.55f,.95f,.2f},{1,.95f,.55f},true);
+      }
     if (!court) continue;
     const auto& c=L.crest;
     if (c.live) {
@@ -153,9 +174,9 @@ void lim_draw(const State& s) {
     for (const auto& q:L.shots) {
       if (!q.live) continue;
       static const char* parts[8]={"","bolt","bolt_charged","bolt_charged","orb","orb","shard","lance"};
-      static const float sizes[8]={0,1,.8f,1,1.5f*lim_orb_size,lim_orb_size,1,1};
+      static const float sizes[8]={0,1,.8f,1,1.5f*lim_orb_size,lim_orb_size,1,1.6f};
       if (q.kind<1 || q.kind>7) continue;
-      lim_put(lim_prop(p,parts[q.kind]),{q.at.x,q.at.y,0},sizes[q.kind],std::atan2(q.v.y,q.v.x));
+      lim_put(lim_prop(p,parts[q.kind]),{q.at.x,q.at.y,.45f},sizes[q.kind],std::atan2(q.v.y,q.v.x));
     }
     for (const auto& o:s.objects)
       if (o.kind==Object::Kind::Pulse && o.life>0 && o.source_profile==f.profile && o.maker==i && o.pose==0)

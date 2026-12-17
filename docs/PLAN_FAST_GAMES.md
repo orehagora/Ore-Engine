@@ -1,13 +1,117 @@
 # Plan: generate whole games quickly
 
+**COPYRIGHT STOP — ASK THE OWNER IMMEDIATELY.** If a copyright restriction blocks any part of a request, pause that part, report the exact issue and ask the owner how to proceed. Never independently rename, replace, redesign, reinterpret, retry through another worker or change the prompt to avoid the restriction. Keep the original brief intact. Wait for an explicit choice and any required source material. Apply only a permitted option. This overrides automatic fallback and minimal-change instructions for copyright cases, including in delegated and resumed work.
+
+**Planning owns the complete 1:1 handoff.** For each model, including every roster entry, supply approved full-resolution views, dimensions, camera poses, precise contours, material and UV boundaries, occluded surfaces, scale, rig and attachment points, placement, collision and verification frames. Planning resolves missing information. Modelling reproduces the package exactly, checks the blockout first, then matches pixels without making new design decisions. Return incomplete packages to planning.
+
+
 The method for one level is `skills/stream-everything-ps1/levels.md`; this plan is about making whole games fast.
-The gameplay viewport (640 × 480, 4:3) and the HD text layer follow [AGENTS.md](../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art).
+
+### Timing a known game in Ore
+
+Keep prompt preparation, initial implementation, repeat assembly and campaign verification on separate clocks. Log the active task, blocker and next improvement every ten minutes. Retain failed trials. A quick assembly never clears an outstanding review.
+
+* During planning, project the planned contact surfaces, rewards and rig landmarks into the same camera first. Check distances and coincident points before requesting additional views. A different zoom cannot separate two points with the same horizontal coordinate in a side-on orthographic view. Record owner decisions for disagreements once and attach them to the precise geometry and reference set.
+* During play, collect the camera matrices, simulation tick, actor poses and screenshots in one pass. Keep each room's three views on the same tick. Compare the hashes of the new images against the last accepted baseline and investigate every changed image. After selecting the verified build, run `python work/ore-build-170802/native-verification/register_rooms.py` to refresh the opening comparison and projected positions. A byte match establishes repeatability only.
+
+* Reuse the approved match and judgement only for unchanged inputs. Check the stored prompt, source fingerprints and thresholds before reuse. Measure fresh matching and judgement separately when testing those budgets.
+* Bind all approved rooms, encounters, routes and rewards together. Check the actual cell and edge IDs before compiling. Reuse the compatible shared engine build and compile the game sources together in an empty output folder.
+* Replay previously successful keyboard traces first. Run prediction only where a trace fails or ends. Assert stage, lives and event order as well as process exit. Keep full input traversal, camera comparisons and human observation separate.
+* For the courier verification workspace the no-argument trial is the old compile and opening test. For a complete repeat run, start a wall clock before Python and run the following from the repository root with the prepared MSVC engine available.
+
+```powershell
+$clock = [System.Diagnostics.Stopwatch]::StartNew()
+& work/local-ai/venv/Scripts/python.exe -u work/ore-build-170802/native-verification/trial.py "a 2d platformer made in the ore engine inspired by mario bros 1" --extended --parallel --all-awards
+$result = $LASTEXITCODE
+$clock.Stop()
+Write-Output $clock.Elapsed.TotalSeconds
+if ($result -ne 0) { throw "Generation or verification failed" }
+```
+
+For the extended regression run, add `--extended` after the quoted prompt. It uses separate profiles for a complete normal and harder replay, sixteen timing probes in the first stage and a sound bank audit. It reads the previous verified output only for the final byte comparison. Use this mode when the rendered game and data are expected to stay identical. Inspect intentional differences before changing the baseline. Keep the extended clock running through the comparison. Do not select the new build on failure.
+
+Use the local matcher environment so the model loads directly while the research index opens. Keep the fresh Astra decision. Check the exact bytes of research.md, vector.json and match.json when changing environments. Picture Maker dependencies load only for requests that invoke image generation.
+
+For repeat generation use `--extended --parallel`. After the live audio check, run the main route, harder replay and timing probes with separate inputs, logs and profiles. Start the optional routes and screen checks together after the main route. Keep the optional routes sequential because they share a save. Wait for every result before reporting success. Compare all 393 files, including the full event log, to the selected baseline. Machine load affects both matching and verification. Record the complete run even if one phase misses its target.
+
+For a deliberate renderer change use `--renderer-review`. It retains the full replay, sound and input checks, then pairs all 303 views by camera and pose for inspection. Use both review modes when a comparison gallery and byte equality are needed together. Preserve the previous baseline until the evidence is reviewed. Update `verified.txt` only after a pass, then run `review_grid.py` and `register_rooms.py` in native-verification. Capture the far edge separately when a room exceeds the gameplay camera width.
+
+Record wall time from before Python startup. Record first title return, all room checks and extended checks separately. Keep model preparation, approval and extra achievement attempts in a separate dated log. At every 600 s record the last finished phase, the active work and the next optimization. Avoid concurrent image and review jobs during timing when possible. Retain the research fingerprint checks and a fresh judge. Export each approved screen once, synthesize the bank in one batch, bind every placement in the same pass and rebuild game sources with shared engine objects. Preserve isolated save files for each independent probe.
+
+Include `--all-awards` with an extended or renderer run. Start the collection and combat inputs and the warp series alongside the independent campaign checks after live playback. Generate the detour inputs from the same function as the camera tests. Keep the nine warp visits sequential on one profile, with the first and last destination repeated. Require the seventh unique exit to pay exactly once. After all workers return, verify the 21 gameplay events against the corresponding saved awards and receipts, including a deathless ending with 100 discs and ten lives. Retain award-review.json. To recheck those records without running the game use `route/complete_awards.py TRIAL --verify-only` with Python under native-verification. Keep this flag out of generation runs.
+
+The run creates an empty generated directory. Match the prompt and obtain a fresh Astra reuse decision. Check each source image digest, export approved screen art, synthesize WAVs, build each stage from approved records, and generate the C++ level links from the matched sequence. Bind all surface and actor placements together. Compile from the known modules with no previous campaign executable or game object files. The runtime reads the separate stage files. Missing links, duplicates, absent assets or incorrect order fail the run.
+
+Verify the new executable with a real-time audio and input check, an accelerated keyboard run through all ordered exits, the ending, first-clear and no-shortcut awards and return to title. Capture each room once per camera on that pass. Test the four optional branches separately and include those times. Run the screen checks. Inspect timing.jsonl, audio.log, the event logs and the comparison triplets before selecting a new verified.txt and running review_grid.py. Keep the prior working version available until the new checks pass.
+
+Report the reusable inputs alongside the time. The existing mechanics, rendering and session modules, prepared engine objects, authored map handoffs, approved art, score definitions, match registry and successful test inputs are prerequisites. Include their creation when reporting first-time development. An exact match review covers the stored schedule. Track model calibration, source alignment, human playtesting and final approval separately. A repeat run alone cannot establish those outcomes.
+The gameplay viewport (640 × 480, 4:3) and the HD text layer follow [AGENTS.md](../AGENTS.md#local-flux-image-generation-for-all-2d-art).
 
 **The target** is to build, verify, and submit the full playable game within the first hour, with every planned
 achievement earnable. This applies to every kind of game. Generate each title on demand, including
 the code, levels, models, textures, characters, and animations it needs. Use Ore's editor and custom-authored meshes, with cubes or voxels for block geometry in games specifically designed around them. Follow the modeling rule in AGENTS.md from blockout through export. Generate missing mechanics during the run so new genres
 can use the same workflow. The schedule includes writing and compiling missing code and creating missing
 content. Plan, build, time, and verify the complete game and its full achievement route as one delivery.
+
+## Ten-minute platformer trials
+
+Start the clock at intake. Keep the complete campaign, approval gates and verification scope fixed across trials.
+Use [the trial log](../tools/ore_trial.py) with a fresh path per attempt. Run
+`python tools/ore_trial.py <journal.jsonl> start "<prompt>"`, then replace start and its detail with each
+phase and its current dependency or evidence. Run with the journal alone to inspect elapsed time.
+At every 600-second boundary record completed work, the longest outstanding dependency, its cause and one
+change to try. Keep measuring across retries and owner review. Report cold creation, approved-input rebuild
+and saved-game load separately. Only mark verified with a link to the complete evidence after cleanup.
+
+For a known-elements trial, keep the intake journal running and open a separate assembly journal
+immediately before dispatch into an empty output directory. Inventory the permitted inputs by digest
+and record the initial absence of a level set, generated meshes, executable game package and save.
+Include all stitching, building, launch, repairs and accelerated verification in the assembly interval.
+Record the first controllable frame, verified ending and cleanup separately. A saved game, a change
+to a few constants, or a replay of an earlier decision cannot establish time to generate a game.
+
+Before detailed asset work, price each room in seconds using distances, input actions, encounters,
+observations and transfers. Compare novice and experienced estimates with the approved budget. Separate
+retry allowances and transitions. Flag unsupported time immediately and resolve the missing play before
+locking the layout. Never pad the route with waits or assume that assigning a duration establishes it.
+
+Before dispatch, replay the pickup ledger in room order from the initial inventory. Check each source
+once, stage budgets, rollover rewards, ordinary exits, branch returns and reset rules together. Bind
+all placement tables and review diagrams to that revision. If any source changes, invalidate dependent
+checks before review. Group local image jobs by reference and output size. Record enqueue, execution
+and receipt times separately when available. Overlapping queue waits count once in elapsed time.
+For judging, submit the evidence index with changed files and retain the full comparison set for
+independent review. Report automated checks and signed review latency separately, including retries.
+
+| Step | Reduce repeated work | Check before moving on |
+|---|---|---|
+| Intake | Resolve the saved prompt once. Use [timed matching](#timed-matching-and-judging) to retrieve blind research and the vector together. Read the pack first. Start the fun monitor with matching. | Check named inspiration against its breakdown. Reject unrelated moves from nearby keys. |
+| Pre plan | Extract the sourced main-mode time in one line. Send it directly to Astra after the match passes. | Keep the duration of play separate from generation time. |
+| Planning | Use one ordered table for stage IDs, default successor, secrets, first encounters, time and visual family. Derive the route diagram, then item dependencies, then cell sheets. Queue complete Picture Maker screens and model views together once their briefs are settled. | Compare first-use sets in both directions. Check default traversal without skips, recovery, visual handoff, owner screen decisions and Astra approval. |
+| Production | Bind approved mechanic IDs to existing Ore modules first. Compile only missing behavior. Expand all approved cells together into instances with collision and material IDs. After geometry lock, resolve the atlas once and bind all instances in one sweep. | Reject missing materials, divergent collision and stale approvals. Keep interactive blocks individually addressable. |
+| Stitching | Generate links from the same table. Batch the engine build and checks. Capture native frames during traversal. | Exercise all joins with real input, including respawn and bonus returns. Verify camera bounds and player movement together. Inspect a second angle. |
+| Fun and cleanup | Run accelerated input, trigger jitter, achievement and ending checks together. Reuse recordings for review. | Record simulated time and actual elapsed time. Delete only trial-created models listed in the creation log. Verify removal and retest loading if a playable package remains. |
+
+On Windows, pass a path to the worker instead of embedding the full mechanic catalogue or stage matrix
+in a PowerShell command. Write large payloads with a file patch, then run the short script by path.
+Keep one row per mechanic ID and reference it from stage rows. Record only additions and exceptions.
+Validate the saved rows before requesting review so a failed command cannot count as a finished handoff.
+
+The first platformer trial reached 600 seconds during matching. Its initial worker spent 292 seconds
+preparing a proposal before review found unresolved timing and count questions. On the next attempt,
+attach the reference ledger and first-appearance evidence to the initial blind research packet.
+Separate first possible use, first mandatory use, conditional triggers, menu and post-clear entries.
+Flag rows without a source, count variants once under a stable ID and report conflicting duration
+estimates by play category. Check the successor chain and first-use index before review. Send only
+the disputed IDs back for correction, keeping the full file available for independent inspection.
+
+At 1,200 seconds the first trial was in Planning. For a repeat with unchanged approved inputs,
+verify source hashes and reuse the signed-off match and Pre plan. Keep the visual requests running
+alongside stage dependency work. Specify one reachable landing across a visible gap and the full HUD
+counter set on the first gameplay sheet. Review the resulting composition at 640 × 480.
+
+For the next attempt change the measured bottleneck first. Preserve successful outputs that the owner
+allows retaining. Never count waiting on an unchanged dependency as a fresh attempt.
 
 ## The five phases
 
@@ -18,8 +122,8 @@ passes its gate. The game is playable only after Stitching and Fun and clean up.
 | Phase | What it produces | Gate to the next phase | Sections of this file |
 |---|---|---|---|
 | 1. Pre plan | The run length of the main mode, and nothing else. The prompt is the title; one game; one mode (the single-player campaign unless the prompt asks for more). A skill-based endless run (Tetris) is `skill-based, not planned`. | The title, main mode and run length are written down with their source. | [Game prompt intake](#game-prompt-intake), [Pre plan: run length](#pre-plan-run-length) |
-| 2. Planning | The exact plan of the whole game, written from the passed matcher output and its answer key (the fact base). Every asset gets a labelled PS1-style reference sheet, generated with Picture Maker from the key and the plan. Where the key knows a whole set but names only part of it (500 items, 20 named), the plan generates the rest from the same pattern. It sets rules for each chunk of an open world, when and where a procedural world makes each area, each level's layout, and which mechanic each level introduces, at the same point as the original. It also fixes the menu flow and a layout guide per menu, all narration, cutscenes, dialogue and text, every achievement and its requirements, rules for making new items, characters, levels and areas, every character's animations, every level's length, and every item's effect and uses. | Judge passes the plan, and the fun monitor has scored it against the guide book. | [Pre-production](#pre-production) and every section under it, from [Use the supplied game title and its saved main menu](#use-the-supplied-game-title-and-its-saved-main-menu) to [Estimate the elapsed time](#estimate-the-elapsed-time-to-a-complete-playable-game) |
-| 3. Modelling, HUD, Coding, Animation | Exactly what the plan gives, and nothing more. Coding writes the missing mechanics. ore-picture makes the HUD art from the plan with Picture Maker. Modellers build every asset, character and layout from the plan's reference sheets. Animation rigs are generated in parallel with modelling and linked to each model when it is done. | Every planned part passes the judge at 8/10 (Ore at 9/10). | [Schedule parallel work](#schedule-parallel-work-for-any-game), [Generate assets, textures, and levels in order](#generate-assets-textures-and-levels-in-order), [Generate from images in fresh contexts](#generate-from-images-in-fresh-contexts), [Design menu and HUD art](#design-menu-and-hud-art-before-implementation), [Delegate and approve generation](#delegate-and-approve-generation) |
+| 2. Planning | The exact plan of the whole game, written from the passed matcher output and its answer key (the fact base). Every asset gets a labelled PS1-style reference sheet, generated with Picture Maker from the key and the plan. Where the key knows a whole set but names only part of it (500 items, 20 named), the plan generates the rest from the same pattern. It sets rules for each chunk of an open world, when and where a procedural world makes each area, each level's layout, and which mechanic each level introduces, at the same point as the original. It also fixes the menu flow and a layout guide per menu, all narration, cutscenes, dialogue and text, every achievement and its requirements, rules for making new items, characters, levels and areas, every character's animations, every level's length, and every item's effect and uses. | Astra passes the plan, and the fun monitor has scored it against the guide book. | [Pre-production](#pre-production) and every section under it, from [Use the supplied game title and its saved main menu](#use-the-supplied-game-title-and-its-saved-main-menu) to [Estimate the elapsed time](#estimate-the-elapsed-time-to-a-complete-playable-game) |
+| 3. Modelling, HUD, Coding, Animation | Exactly what the plan gives, and nothing more. Sol writes the missing mechanics and implements the HUD from the approved art. Local Picture Maker generates game art. Local Modeller builds the 3D assets and characters from the plan's reference sheets. Animation rigs are generated in parallel with modelling and linked to each model when it is done. | Every planned part passes the Astra judge at 8/10 (Ore at 9/10). | [Schedule parallel work](#schedule-parallel-work-for-any-game), [Generate assets, textures, and levels in order](#generate-assets-textures-and-levels-in-order), [Generate from images in fresh contexts](#generate-from-images-in-fresh-contexts), [Design menu and HUD art](#design-menu-and-hud-art-before-implementation), [Delegate and approve generation](#delegate-and-approve-generation) |
 | 4. Stitching | Everything linked in the right place: animations to the models that need them, HUD buttons to what they do, mechanics and AI to characters, mechanics to levels, the player's and the AI player's mechanics, physics and collisions to items. | The game runs from the menu to its ending, and the fun monitor has scored it against the guide book. | [Finish the game from start to finish](#finish-the-game-from-start-to-finish), [Verify chamber transfers, equipment, and opening scenes](#verify-chamber-transfers-equipment-and-opening-scenes) |
 | 5. Fun and clean up | A sped-up AI player run that finds bugs. Triggers and level-end gates that still fire when the AI player's position is jittered a little: pixel-perfect jumps stay possible, but no gate is one tiny spot. A game a human can play, not only the AI. Visual and audio feedback, squash and stretch where the game needs it, screen shake, hit stun and pauses, using the guide book. | Every achievement is earned on its route and the human playability checks pass. | [The fun monitor](#the-fun-monitor) |
 
@@ -29,21 +133,84 @@ Phase 3 is four kinds of work that run side by side.
 written from the owner's YouTube playlist: 663 rules in 15 chapters, each rule with Planning and Stitching lines, a
 yes/no check and screenshots. The plan writer follows each rule's Planning line and the coding owner its Stitching
 line. One extra agent, the [fun monitor](#the-fun-monitor), watches the Planning and
-Stitching phases and scores how fun the game will be against it. The judge checks work with it. Fun and clean up
+Stitching phases and scores how fun the game will be against it. The Astra judge checks work with it. Fun and clean up
 uses it for game feel. Where the book and the original game disagree, accuracy to the original wins.
 
 ## Game prompt intake
+
+### Timed matching and judging
+
+After saved-game resolution, the standard launcher runs [ore_schedule.py](../tools/ore_schedule.py)
+on fresh prompts. Existing resume, explicit refresh, repair and parts jobs keep their own paths.
+Run just matching and review in a new output directory with the same exact prompt each time.
+
+```powershell
+python tools/ore_schedule.py "a 2d platformer made in the ore engine inspired by mario bros 1" --out work/ore-replay-next --judge
+python -m unittest discover -s tools -p "test_ore*.py"
+```
+
+1. Retrieve blind research and save one live matcher vector. A different prompt goes through ordinary
+   matching. For a new proposal copy the nearest available research configuration into `proposal.json`.
+   Sol checks the source against the brief, resolves missing IDs, exclusions, uncertain timings and requested
+   differences, then submits the changes for Astra. Preserve blind scoring for known games. No inferred
+   resemblance creates an alias or transfers approval.
+2. Use `python tools/ore_schedule.py --index --out work/schedule-index.json` to inspect available research.
+   The catalogue covers all breakdowns and requirement records. Missing first-use evidence stays unknown.
+   Keep reviewed schedules in [the registry](../library/matching/schedules). Store the complete approved
+   match, stage order and environments, variant ledger, Pre plan, decision and evidence with each prompt.
+   Record fingerprints of the source files, blind pack and original vector at approval. Never replace
+   fingerprints to clear a failed check. Reconcile the change and get a fresh decision.
+3. Reuse requires exactly one matching prompt, unchanged evidence, matching IDs and counts, consistent
+   first appearances, consecutive default links, terminal exit and the approved duration. Compare every
+   field of the saved output to the reviewed JSON. Check conditional introductions separately from pre-run
+   and post-clear events. Ambiguity, drift and mismatches reopen review.
+4. Send Astra the comparison, confidence breakdown and counts including off-stage entries. Require a
+   fresh signed-in REUSE decision for the timing benchmark. A request for evidence, failed dispatch or
+   missing approval cannot pass. Retain the prior approval's scope and open questions. Review of an
+   unchanged match cannot authorize production.
+
+Measure elapsed time inside the intake process. Matching includes live inference, retrieval, validation
+and writing the output. Judging includes preparing the summary, signed-in CLI startup and waiting for
+the decision. Require **under 15 seconds** and **under 30 seconds** respectively. Retain `timing.json`,
+`review.json`, the response and any misses. Report new matching separately from exact replay.
+
+On 17 December 2026 the platformer replay took **5.336 s** for matching and **6.886 s** for fresh
+review. The earlier review requested the missing explanation for variant 35. The corrected summary
+accounts for 34 stage variants and one post-clear variant. These timings cover reuse of the reviewed
+schedule only. No game build or historical play test ran.
+
+#### New prompts with a reviewed reference
+
+For a new unseen prompt, Ore loads the research index while its local matcher runs. The closest
+research record supplies a draft. A fast review is available when the prompt explicitly names that
+inspiration, the source has one intact reviewed schedule and the requested stage count matches it.
+Currently supported adjustments are starting lives, points per coin, the timer threshold for faster
+music and points for the highest finish. Use explicit integer values. Unbound changes, ambiguous
+requests and conflicting values stay in the ordinary matching workflow.
+
+Sol compares the blind research, exact prompt and proposed differences. Require agreement on every
+value. Copy the reviewed mechanics and stage schedule with the requested parameters into a new
+candidate. Astra checks the new prompt, changes, first uses, exclusions and variants. Only a fresh
+MATCH decision advances to Pre plan. The source's playtime estimate, project link, visual decisions
+and production permissions do not transfer. Check `sol.txt`, `review.json`, `astra.txt` and
+`timing.json` in the run directory. A proposal alone never meets the time target.
+
+On 17 December 2026 the first unseen trial returned a draft after 17.06 seconds without judging.
+After the changes, 5 starting lives took 9.20 seconds to match and 5.72 to judge. A second new
+prompt with 4 starting lives and 75 points per coin took 8.83 and 5.96 seconds respectively.
+Both used the same 32-stage reference and retained the original confidence labels. These numbers
+do not measure a new schedule researched from scratch.
 
 ### The matching workflow comes first (owner, 14 Dec 2026)
 
 This is the required way every new game starts. No Pre plan, planning or build begins before it.
 
-0. **Ore research pack first.** `python tools/ore_rag.py "<prompt>"` retrieves what we already know: the 446 game breakdowns, the per-title mechanic lists, rosters, areas, play times, achievement plans, answer keys, passed matches, built Ore games and every researched mechanic (about 21,600: the catalogue, library/mechanic_needs games, new ids and as-built atoms) with its status, code location and the games that use it. `tools/ore_judge.py` puts the pack in front of every game prompt and the `UserPromptSubmit` hook adds it to chat `game_prompt:` messages. Read it before Ore Matcher's output, reuse the mechanics it lists, and pass it to the blind matcher (`--blind` drops the title's own key and passed match). The index rebuilds itself when a source file changes.
+0. **Ore research pack first.** `python tools/ore_rag.py "<prompt>"` retrieves what we already know: the 446 game breakdowns, the per-title mechanic lists, rosters, areas, play times, achievement plans, answer keys, passed matches, built Ore games and every researched mechanic (about 21,600: the catalogue, library/mechanic_needs games, new ids and as-built atoms) with its status, code location and the games that use it. `tools/ore_judge.py` puts the pack in front of every game prompt and agents handling a chat `game_prompt:` retrieve the same pack before matching. Read it before Ore Matcher's output, reuse the mechanics it lists, and pass it to the blind matcher (`--blind` drops the title's own key and passed match). The index rebuilds itself when a source file changes.
 1. **Ore Matcher routes the prompt.** Ore Matcher is our own local AI (`tools/ore_matcher/`, weights in
    `work/local-ai/ore-matcher/`), a small model we made and trained ourselves on the answer keys and the per-title
    mechanic breakdowns. `match.py "<prompt>"` returns the route (known or unseen), the weighted mechanic vector,
    the closest answer keys and the closest titles.
-2. **Known prompt** (the title or an alias is in our lists): Judge writes or reuses the answer key
+2. **Known prompt** (the title or an alias is in our lists): Astra writes or reuses the answer key
    `library/matching/keys/<title>.json` from facts about the original. A fresh blind matcher writes
    `library/matching/out/<title>.json` without seeing the key, and `library/matching/score.py <title>` scores it.
    Every section must reach 100 (fun 80). Misses become lines in `library/matching/LESSONS.md` and the matcher runs again.
@@ -75,15 +242,15 @@ Portal 2 already has a playable Ore campaign. Open the saved campaign on normal 
 
 ### Reading agent usage in Ore
 
-AI and Picture Maker share one Ore coin counter. Every 10,000 tokens spends one coin, including usage split across providers or calls. The footer shows the total and the usage panel shows progress toward the next coin. The coin animation groups large reports into a burst of at most 1.5 seconds and labels it with the whole amount. Opening Ore loads the previous balance silently.
+Ore keeps one coin counter. Every 10,000 metered tokens spends one coin, including usage split across calls. The footer shows the total and the usage panel shows progress toward the next coin. Ore loads the previous balance silently. Historical usage remains in the saved totals.
 
-The AI and Picture Maker counters beneath the game pane show tokens, USD and elapsed time for AI work launched by Ore. Click either counter for input, output, cache reads, cache writes and the most recent call's duration. The provider clock advances while any of its workers are busy. Parallel workers from the same provider share one clock. The detail view also shows provider-reported API time when available. A new token report lights the counter and plays a pickup sound at the shell's volume. Several reports arriving together share a sound.
+The Picture Maker counter beneath the game pane shows metered tokens, cost when reported, and elapsed time. The provider clock advances while any Picture Maker worker is busy. The detail view shows input, output, cache reads, cache writes and provider-reported API time where available. Signed-in Picture Maker jobs use the subscription route. Local Picture Maker and Local Modeller use the local GPU.
 
-Totals persist in the active Ore data folder under `work/auto-generation`. Direct AI requests, Judge coordination and its delegated AI usage feed the meter alongside historical Picture Maker image calls. New Picture Maker renders use the local GPU. Show provider-reported USD when available. Label estimates derived from token counts, and mark missing prices or usage as unavailable. Picture Maker CLI estimates use standard short-context token rates when its cumulative report omits request-level billing details. Processing tiers, tool charges, long-context use and account-specific pricing can affect the invoice. [another AI provider pricing](https://developers.openai.com/api/docs/pricing) · [the AI pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+Totals persist in the active Ore data folder under `work/auto-generation`. Show reported cost when available and label any estimates. Missing price or usage information is marked unavailable.
 
 ### Agent billing and live engine checks
 
-The image rule (Picture Maker for every generated image) and the Judge delegation and billing rule live in [AGENTS.md](../AGENTS.md#local-picture-maker-image-generation-for-all-2d-art).
+The [image routing rules](../AGENTS.md#image-generation-for-ore-and-games) use Picture Maker for game art and webcam references and Picture Maker image generation for Ore Engine and Studio interfaces.
 
 ### Timed planning rehearsal
 
@@ -110,7 +277,7 @@ runs, use the title or folder from the conversation to identify the intended run
 
 **Park what keeps tripping you up (owner, 8 Dec 2026).** When the same fault or the same area survives two correction rounds (it fails again, or its fix breaks something else), stop working on it. Write it into a `Parked for the owner` list in the title's plan with what was tried, the evidence and the failing check line, finish everything else, and bring the list to the owner at the end so he can help fix it. A parked item does not block approval of the rest; the report names it as open, and its check stays failing and visible, never removed or loosened. First case: the valorant bots (teleporter routing, one-sided matches), parked 8 Dec 2026.
 
-**Batch, then test once (owner, 7 Dec 2026).** In Stitching, in Fun and clean up and in every correction job, the builder first makes every change the job needs (its own fixes, Judge's corrections, the fun items that touch the same files), then builds once and runs every check and capture in a single pass. It rebuilds again only when that pass fails, and batches every fix again. Judge reviews interim captures early and sends one consolidated list. One fix per rebuild is not allowed: an engine rebuild costs minutes each time.
+**Batch, then test once (owner, 7 Dec 2026).** In Stitching, in Fun and clean up and in every correction job, the builder first makes every change the job needs (its own fixes, Astra's corrections, the fun items that touch the same files), then builds once and runs every check and capture in a single pass. It rebuilds again only when that pass fails, and batches every fix again. Astra reviews interim captures early and sends one consolidated list. One fix per rebuild is not allowed: an engine rebuild costs minutes each time.
 
 
 Start the one-hour timer when work on the game plan begins. A time checkpoint reports progress through the current phase. Follow this order, which is the [five phases](#the-five-phases) from Planning on.
@@ -185,7 +352,7 @@ title's plan, built from the answer key, the matcher output's `fun` section and 
 This agent is also the **fun monitor**. It scores how fun the game will be against the
 [guide book](../library/titles/GUIDE_BOOK.md) twice, using the scoring method on the book's front page:
 
-1. **Planning score.** When the game plan is ready for Judge, answer every check in the Fun-score checklists of
+1. **Planning score.** When the game plan is ready for Astra, answer every check in the Fun-score checklists of
    chapters B, C, D, N, J and I, plus any other chapter's check that applies to this game, against the written plan.
 2. **Stitching score.** When Stitching is done, answer the checklists of chapters G, H, F, J, I, K and B against the
    build as it plays in Ore (play it or watch the auto-player; cite the capture or log for each answer).
@@ -194,7 +361,7 @@ Each check is yes = 1, partly = 0.5, no = 0, or n/a with a reason (the mechanic 
 accuracy to the original overrides the rule: name what the original does). Write a **Guide book score** section in the
 title's plan: a table of chapter, applicable checks, points and percentage, the overall percentage, and every **no**
 or **partly** with its rule code, where it shows, and a one-line fix. A score passes at **80%** overall with no
-unfixed **no** in chapter B; below that, send the list to Judge, who routes each fix to its owner and has the
+unfixed **no** in chapter B; below that, send the list to Astra, who routes each fix to its owner and has the
 monitor re-score the changed checks. Also use the book's rules when writing the Fun mechanics list below; cite rule
 codes for entries that come from it.
 
@@ -262,7 +429,7 @@ The Pre plan records one thing: the **run length** of the main mode, with its so
 | Runs until the player fails and speeds up with skill (Tetris, endless arcade) | `skill-based, not planned`. Nothing is budgeted from it. |
 
 Write it to `library/build_plans/games/<title>_preplan.md`: the title, the main mode and the run length with its
-source. Judge approves it and Planning starts. Everything else (mechanics, size, art direction, input) is decided
+source. Astra approves it and Planning starts. Everything else (mechanics, size, art direction, input) is decided
 in Planning, from the passed matcher output and its answer key.
 
 ### Controller or keyboard
@@ -279,20 +446,28 @@ Every game stays fully playable on the keyboard (the fixed play keys). Controlle
 controller map in [engine/judging/KEYS.md](../engine/judging/KEYS.md) drives the same keys, so a game does not have to
 be tuned for it. When play starts, Ore tells the player which input suits the game from this field.
 
+### Review the illustrated plan
+
+In Phase 2, present the [illustrated plan](../library/titles/PRODUCTION_PLANNING_WORKFLOW.md#show-the-illustrated-plan-to-the-owner) to the owner. Show the scenes in play, then the model views and complete interface states that the modeling and HUD teams will work from. Include the actual images inline and link the full gallery. Track corrections and approvals by image revision. Keep the production handoff pending until the owner has reviewed the plan, the required views are present and the applicable approvals are recorded.
+
 ### Hand the plan to production
+
+For games with playable maps, follow the [map planning order](../library/titles/PRODUCTION_PLANNING_WORKFLOW.md#map-planning-order) during Phase 2. Link the overall map, collection and unlock routes, area maps, and individual room plans in the brief. Record Astra's approval of the reviewed revision before dispatching any playable map work. Apply the same check to resumed, queued and repair jobs. If coverage is missing or stale, return to Planning before changing the affected layout.
+
+Every map and level requires a [clickable grid review](../library/titles/PRODUCTION_PLANNING_WORKFLOW.md#clickable-grid-review). Publish it with the plan and update it through blockout, modelling and Stitching. Each cell opens its matching planning and Ore frames together. Keep missing evidence visible and include the report link in the delivery.
 
 For a full build, pass the completed Ore brief into the generation input before coding, building maps or
 modelling. Complete the full-game time estimate before production starts.
 
 ### Use the supplied game title and its saved main menu
 
-Assign **in-game HUD and menu implementation to an AI UI worker in PS1 style**. The worker owns typography,
+Assign **in-game HUD and menu implementation to Sol in PS1 style**. The worker owns typography,
 layout, screen states, input and navigation code for every mode and integrates the artwork and icons Ore requests. Include title and secondary menus, pause,
 settings, HUD indicators, prompts, captions and achievement overlays. Use the saved title screen where available.
 Carry its visual language through the interface with pixel-aligned art, a consistent palette, visible focus and
 text that reads at the smallest supported viewport. Give the UI worker each screen's reference, state IDs and gameplay
 events. The gameplay programmer supplies state and connects the completed screens to gameplay during stitching.
-Judge checks the rendered states and exercises the controls using the [per-screen review](#review-each-menu-in-ore).
+Astra checks the rendered states and exercises the controls using the [per-screen review](#review-each-menu-in-ore).
 
 Use the title exactly as the user wrote it in the prompt, including spelling, casing, spacing and punctuation.
 If the prompt gives a separate explicit title, use that title. Wherever the game is named, use this single title
@@ -305,10 +480,7 @@ source numbering where shown. For unnamed sections, use internal IDs for routing
 
 For every other in-game name, including characters, levels, places, modes, abilities, equipment, items and
 achievements, use the user-specified spelling when supplied, otherwise the exact original spelling. Try it
-first. Only if rejected, try variants until one is accepted, each exactly one character insertion, deletion or
-substitution from that spelling. For example, `Jett` permits `Jettz`, `Jet` or `Gett`. Measure each attempt
-against the original spelling to prevent successive edits from drifting. If no such variant works, flag the
-name for review. Record any accepted variant beside its source spelling and use it consistently in the build.
+first. If rejected, preserve the spelling, report the reason and ask the owner before changing it.
 At handoff and in the rendered game, check the exact prompt title, all displayed names and unnamed level transitions.
 
 Look up the title in the Ore catalogue and check its saved main menu before generating title-screen assets.
@@ -322,6 +494,10 @@ enough width, line height, and separation to read and select them. Use the same 
 input. Keep key instructions in **Pause → Keys**, where supported actions can be remapped and tested. Keep
 gameplay HUD text for state and dialogue. Deliver achievement unlocks as a short bottom-right notification
 with an icon, clear of the crosshair and dialogue.
+
+#### Minimal in-game text
+
+For all games, default to no extra text. Use only the words, labels, captions and values the owner specifies or explicitly approves. Keep approved copy brief and preserve supplied wording. Communicate other information through composition, symbols, focus, movement or sound. Keep review annotations in the planning documents. During Planning, identify the source of every visible string or dynamic value in each state. Carry that list into art generation, implementation and review. Check both lettering embedded in artwork and live overlays. Remove unrequested text and preserve blank space on revisions.
 
 #### Design menu and HUD art before implementation
 
@@ -341,7 +517,7 @@ game's own interface, use its approved visual direction and saved menu artwork.
    and the densest requested state. Honor intentionally empty portrait slots. Check contrast, type and safe-area fit.
    Wait for explicit visual approval of this screen version. Record the image path and the owner's approval together
    in the UI brief. If a change is requested, revise the full mockup and show it again before releasing element work.
-   A requirements decision, an earlier version, a different screen or Judge's review cannot stand in for this approval.
+   A requirements decision, an earlier version, a different screen or Astra's review cannot stand in for this approval.
 3. **Individual elements.** After the recorded approval, give the image itself to the asset worker.
    Use one [batch manifest](../tools/PICTURE_MENU_BATCH.md) for all approved-screen crops and group missing states on reference-conditioned Picture Maker sheets. Review the exports together.
    Use Picture Maker for the icons, borders, panel and button skins, focus states, and other modular artwork needed for
@@ -366,7 +542,7 @@ indicator states, when control returns, and the arrival view. Track
 differences between chapters, modes, launch from the menu and transfers within a single map. When the
 reference keeps the player in the world, carry that passage through Ore without inserting a results card or
 loading plate. Measure recorded load time separately from the time Ore needs to prepare the destination.
-The AI UI worker builds these screens with the rest of the UI. Judge reviews captures from the actual transition at departure,
+Sol builds these screens with the rest of the UI. Astra reviews captures from the actual transition at departure,
 mid-load and arrival before accepting it. The shell's generation notepad and wrench describe a separate process.
 
 Read every displayed word at the **smallest supported internal play viewport**, including text baked into art,
@@ -377,7 +553,7 @@ Fail the screen when a player has to enlarge the window to read a required actio
 
 Show spoken subtitles one short phrase at a time. Aim for two or three words and cap each cue at three visible words, counting any speaker label. Keep punctuation with its phrase and show every spoken word in order over the measured voice clip. In Ore scenes, mark each voiced `say` action with `"subtitle": true` and set `for` to the measured clip length. Keep interaction instructions independently readable for as long as the player needs them.
 
-Center each cue near the bottom and fit its high-contrast backing to the text. Including padding, the subtitle must fit within half the play viewport's width and half its height. Prefer one line. Use a smaller readable font when needed, then shorten the phrase before reducing type further. Judge checks the first, middle and final cues over actual gameplay at the smallest supported viewport, including a long line and a speaker change.
+Center each cue near the bottom and fit its high-contrast backing to the text. Including padding, the subtitle must fit within half the play viewport's width and half its height. Prefer one line. Use a smaller readable font when needed, then shorten the phrase before reducing type further. Astra checks the first, middle and final cues over actual gameplay at the smallest supported viewport, including a long line and a speaker change.
 
 Carry the exact display title from the game prompt into the game record, title manifest and visible lettering. For this project the prompt `portal 2` displays as **portal 2**. Inspect the rendered logo and any background art containing words. If a generated sheet invents a name, record the discrepancy and replace that artwork in production using the saved title menu or a correctly lettered layer. Launch using the prompt to verify the result.
 
@@ -518,10 +694,12 @@ For a reference title, use the scene's narrative beats and communicative purpose
 Ordinary words and short phrases may overlap. Write dialogue for the Ore game's own setting and characters
 with original exchanges and phrasing. Use a voice appropriate to the new speaker.
 
-After planning approval, the sound agent writes the full original script and captions, produces the voices, music and effects, and submits playable files to Judge. Check delivery, pronunciation, audibility, and timing
+After planning approval, the sound agent writes the full original script and captions, produces the voices, music and effects, and submits playable files to Astra. Check delivery, pronunciation, audibility, and timing
 against the scene. Save the working audio files with their matching captions and measure clip lengths before
 locking the cue sheet. Include the script, audio paths, and timing in the written plan for the coding agent to
 wire into Ore.
+
+**Ore's default voice (owner, 17 December 2026).** Ore uses Voice Tool with the owner's dry recording, the registered reference `truth-voice.wav` from the `truth voice` entry. Use `voice_say.ore(model, text, out)` or the CLI alias `ore` for Ore speaking, hosting, narrating and commentating. The `truth voice` preset applies a layered effect and `truth pure` uses a different recording. Keep both separate from Ore. Preserve natural comma and sentence pauses, record complete lines, and use a dedicated Ore cache.
 
 Render game dialogue with Voice Tool (`$VOICE_TOOL_DIR/venv/Scripts/python`, see `tools/portal2/render_dialogue.py`). Pick every voice from `$VOICE_TOOL_DIR/voices/voices.json`, the one voice list (the four old Voice Studio presets truth voice, truth clip voice, truth pure and sora voice, plus the designed voices, each with a description to choose by; names: `tools/voice_say.py --list`). Speak any of them with `tools/voice_say.py`. When no listed voice fits a speaker, add an entry with a `description` to that file and run `tools/voice_say.py --design`; the new recording is saved beside the others.
 Voice Studio and Kokoro are obsolete for Ore game dialogue. Audition one in-context sample for each speaker before the batch. Use distinct original
@@ -559,6 +737,8 @@ On a partial blocker, complete independent work and record the pending step, aff
 error, evidence and conditions for resuming.
 
 ### Inventory assets and create visual references before modeling
+
+Use the [one-to-one modelling handoff](../library/titles/PRODUCTION_PLANNING_WORKFLOW.md#one-to-one-modelling-handoff) for every planning image. Preserve camera, scale and source pixels. Grid the entire level, verify the exact 3D blockout first, then match pixels in Ore across all cells before deriving procedural variations.
 
 Before creating or modeling game content, list every distinct asset the full game needs. Include the main character,
 including any first-person hands or gear, plus other characters, weapons, tools, pickups, puzzle props, obstacles,
@@ -641,9 +821,9 @@ The [playable Portal 2 build and replay procedure](../tools/portal2/README.md) s
 
 ### Generate from images in fresh contexts
 
-For each 3D mesh, follow [reference colours on 3D meshes](../AGENTS.md#reference-colours-on-3d-meshes). On an AI or Picture Maker modelling copyright refusal or weekly limit, hand the original reference, task and blocker reason to the local Local Modeller fallback with `tools/ore_model_fallback.py`. Keep the accepted shape for texture-only corrections.
+For each 3D mesh, follow [reference colours on 3D meshes](../AGENTS.md#reference-colours-on-3d-meshes). Assign Local Modeller the original full-resolution reference sheets, the model task and the approved scale and placement. Keep the accepted shape for texture-only corrections.
 
-For Judge-led builds, use the [image handoff sequence and exact modeling prompt](../.claude/agents/ore-judge.md#image-handoffs-for-ore-models). It covers direct attachments, readable screenshots, the requested distinct PS1 production image and the user handoff when an asset is blocked. Judge keeps the review criteria and technical delivery details in the coordinator's records.
+Astra keeps the review criteria, delivery paths and comparison captures in the coordinator's records. Send an incomplete reference or blocked assignment back for resolution before dispatching it. Use the exact category prompts below when preparing each fresh context.
 
 #### Screenshot prompt for a distinct PS1 production image
 
@@ -651,7 +831,7 @@ When the user selects this method, open the grouped pack in an image viewer, cap
 
 > make this screenshot and these characters in a new distinct ps1 style
 
-For the UI, level and asset packs, replace only “these characters” with “these interface elements”, “these levels” or “these objects”. Save each generated image alongside its input screenshot in the production folder. Give the generated image to a fresh modeling context to build the pictured Ore UI elements, room shells or models. Compare an Ore preview to the generated image and record which pictured elements were built. [Portal 2 trial results](../library/refs/portal_2_clean/CHECKPOINTS.md#screenshot-packs-in-a-distinct-ps1-style)
+For the UI, level and asset packs, replace only “these characters” with “these interface elements”, “these levels” or “these objects”. Save each generated image alongside its input screenshot in the production folder. Give approved interface references to Sol and approved room or model references to a fresh Local Modeller assignment. Compare an Ore preview to the generated image and record which pictured elements were built. [Portal 2 trial results](../library/refs/portal_2_clean/CHECKPOINTS.md#screenshot-packs-in-a-distinct-ps1-style)
 
 Send that creative prompt verbatim to the image generator. Keep file paths, save destinations and Ore implementation notes outside the creative prompt. Record the prompt actually sent and any generator changes to the title, depicted subjects or pack coverage. Resolve those differences before treating the generated image as a production target.
 
@@ -667,7 +847,7 @@ Keep the user's game prompt, the original game title, the answer key and the wri
 the main generation context. The fresh context gets the title and the sheet as its entire brief. Create the pictured object,
 character, or room geometry, apply its visual materials, and save the standalone model or room shell. Any code
 or scripts written by a modeling agent are for asset creation and export only. Use Ore to inspect the visual
-result. Give the AI UI worker the menu flows and navigation, including co-op setup. Give the gameplay coding owner the mechanics and gameplay connections.
+result. Give Sol the menu flows and navigation, including co-op setup, along with the mechanics and gameplay connections.
 The coding agent implements and tests those systems in parallel, then hooks them up to the finished assets
 during Stitching.
 
@@ -722,21 +902,15 @@ For every asset scoring below **80/100**, add a separate pink **X-shaped** objec
 the asset, with the visible X within its displayed bounds. Make it visible from normal player viewpoints and give
 it no collision or gameplay behavior. Record the asset, score, and marker in the build guide. Check the marker in
 Ore and remove it when a replacement or revised asset scores at least 80. Marked assets remain open quality items
-until they pass. The 80/100 line is the judge's 8/10 pass bar (Ore, the owner's main character, needs 9/10).
+until they pass. The 80/100 line is the Astra judge's 8/10 pass bar (Ore, the owner's main character, needs 9/10).
 
 ### Delegate and approve generation
 
-Start the [Judge coordinator](../.claude/agents/ore-judge.md) in the coding agent for a full generation request. Judge
-pairs AI workers for planning and cross-review and scores every planning return for accuracy and detail.
-Every required assignment needs at least 90/100 on both measures before production. For engine-launched builds, Judge signals production approval through the run-specific phase file. Ore replaces the animated notepad with the animated wrench and displays **Building game** through production and final stitching. The coding owner starts core
-mechanics and the sound agent starts scripts, voices, music and effects while Judge prepares category sheets for fresh
-modeling workers. Judge directs Stitching after sign-off on the models, rooms, core mechanics and audio, then
-Fun and clean up. Bind character animations and apply the reviewed Fun mechanics list during these passes. Judge
-judges work with the [guide book](../library/titles/GUIDE_BOOK.md), citing rule codes, and accuracy to the original
-wins where they disagree. Judge sends work back with evidence
-when a check fails and folds validated fixes and successful techniques into the relevant workflow Markdown.
+Launch the full generation request from Ore or with `python tools/ore_judge.py --game "<exact prompt>"`. The signed-in Picture Maker CLI starts Astra as coordinator and independent judge alongside the owner. Astra assigns planning and implementation to Sol and asset creation to Local Modeller. Every required planning assignment needs at least 90/100 for both accuracy and detail before production. For an engine-launched job, the coordinator signals that approval through the run-specific phase file, and Ore shows **Building game** during production and final Stitching.
 
-Judge records separate decisions on accuracy to the answer key and coverage of the user's request in the title's plan.
+After Astra approves the plan and the owner approves the required visual references, Sol starts the core mechanics, the sound role begins scripts, voices, music and effects, and Local Modeller receives the approved model sheets. Astra directs Stitching after reviewing the models, rooms, mechanics and audio, then reviews Fun and clean up. Bind character animations and apply the reviewed Fun mechanics during these passes. Astra uses the [guide book](../library/titles/GUIDE_BOOK.md) and cites rule codes. Where the guide and approved answer key disagree, follow the answer key. When a check fails, Astra sends back the evidence and records the validated correction in the workflow.
+
+Astra records separate decisions on accuracy to the answer key and coverage of the user's request in the title's plan.
 Apply the [minimum-change review rule](../AGENTS.md#3d-gameplay-and-2d-artwork) to each rejected design detail. Record the rejection, the one small proposed adjustment and its result. Carry forward the accepted version and keep the original brief as the reference for every retry.
 At plan review it checks the plan against the answer key and the matcher output and traces each requested element to
 its assignment. At final review it traces each requirement and accepted Fun mechanics entry to the delivered
@@ -766,7 +940,7 @@ infinite world, verify the complete achievement route and sample reproducible se
 
 ### Hand off the finished plan in a new chat
 
-When the user requests a separate build chat, use the [final planning handoff](../library/titles/PRODUCTION_PLANNING_WORKFLOW.md#send-the-build-brief-in-a-new-coding-agent-session) after the entire written plan is saved. Start the new coding agent session with the inserted game prompt, the plan path, and the build deadline.
+When the user requests a separate build chat, use the [final planning handoff](../library/titles/PRODUCTION_PLANNING_WORKFLOW.md) after the entire written plan is saved. Start the new signed-in Picture Maker session with the inserted game prompt, the plan path, and the build deadline.
 
 ## Prompt wrapper trials
 
@@ -794,5 +968,5 @@ Where the seven gaps of 30 Nov 2026 stand (checked 14 Dec 2026):
 | 3. Picture to level | `--sim pic "<prompt>" 1 1 top top.png 2048 2048` draws a whole fixed level straight down; `tools/grid_map_editor.py`, `tools/level_layout.py`, `tools/layout_to_level.py`. | A plan-sheet overlay in the level editor and a tool that reads zones and symbols from a sheet. Until then, place pieces on the picture; never build a level from the box script alone. |
 | 4. A wide kit per kind of place | Level kit pieces in `assets/level/`, the lookup `library/catalog/sheet_things.json`, the generated lists in `library/catalog/`. | A ranked list of place kinds and their kits, each judged at 80. |
 | 5. An auto-player that plays any level | `--sim walk ... until goal` and `pace human`; the shared path layer (`engine/game/paths.*`); soak runs for the fighter (`--sim mario_soak`, `kong_soak`). | Level lint before play; stuck reports written into the level record; a nightly soak over every library level. |
-| 6. A driver for production and Stitching jobs | Game jobs in `library/work/in/` and answers as record patches (`tools/desk.py`, `Lib::work_answer`); Judge dispatch (`tools/ore_judge.py`, `tools/ore_judge_dispatch.py`). | The stop rule is the [start-to-finish completion rule](#finish-the-game-from-start-to-finish); remaining assets below 80 keep their pink X. |
+| 6. A driver for production and Stitching jobs | Game jobs in `library/work/in/` and answers as record patches (`tools/desk.py`, `Lib::work_answer`); Astra dispatch (`tools/ore_judge.py`, `tools/ore_judge_dispatch.py`). | The stop rule is the [start-to-finish completion rule](#finish-the-game-from-start-to-finish); remaining assets below 80 keep their pink X. |
 | 7. Automatic judging against the sheet | The top view above; `OreEngine.exe --judge <model\|side\|sheet\|room\|game>` ([JUDGING_SHOT.md](../engine/judging/JUDGING_SHOT.md)). | A tool that lays a level's top view over its plan and scores overlap, distances and counts. |

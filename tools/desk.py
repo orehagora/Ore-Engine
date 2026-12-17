@@ -1,4 +1,4 @@
-"""The desk: a coding agent session answers the game's prompt boxes when there is no ANTHROPIC_API_KEY.
+"""The desk: saved requests and the background asset queue for Ore.
 
 The answering agent runs this loop (from the project folder):
     1. python tools/desk.py wait            blocks up to 540 s, keeping library/desk/alive fresh; prints the pending
@@ -10,7 +10,7 @@ The answering agent runs this loop (from the project folder):
        (the game gives up after 240 s: answer quickly, one request at a time)
     3. go to 1. Prompts typed before the desk was up: python tools/desk.py sweep lists them; answer those with the
        bulk path (stream/library.gd from_ai), not with `answer`.
-The game (tools/ai_ask.py) only uses the desk while `alive` is under 90 s old. Stdlib only.
+The legacy prompt inbox is available for reviewing already-saved requests. Stdlib only.
 
 Background work (library/work/): the engine writes in/<id>.json = {id, area, prompt, part, old: {value, score}, prio}
 and reads out/<id>.json (a re-queued part's job also has try: 2 or 3, passed on to out/). An agent: `jobs` (high, new, low; oldest first), `take <id>` (in -> taken),

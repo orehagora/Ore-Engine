@@ -15,12 +15,10 @@ Result:   assets/voice/cache/<id>.wav   where id = first 16 hex of sha1(instruct
 import hashlib, json, os, re, sys, time
 from pathlib import Path
 
-from local_paths import local_path
 from censor import censor  # tools/censor.py: the game's slur filter (library/censor.json)
 
 ROOT = Path(__file__).resolve().parent.parent
-VELVET = Path(local_path("VOICE_TOOL_DIR", "velvetvoice"))
-REFERENCE = VELVET / "voices" / "truth-voice.wav"  # the owner's own recording (the "truth voice" preset, kept dry)
+DEFAULT_ORE_VOICE = "ore"
 
 QUEUE, CACHE, VOICED = ROOT / "library" / "voice_queue", ROOT / "assets" / "voice" / "cache", ROOT / "assets" / "voice" / "voices"
 QUEUE.mkdir(parents=True, exist_ok=True)
@@ -79,7 +77,7 @@ while True:
             start = time.time()
             tmp = target.with_suffix(".part.wav")
             text = re.sub(r"\*+", "bleep", req["text"])
-            voice_say.say(velvet, name, text, tmp) if name else voice_say.gen(velvet, text, REFERENCE, tmp)
+            voice_say.say(velvet, name or DEFAULT_ORE_VOICE, text, tmp)
             os.replace(tmp, target)  # the game only ever sees finished files
             print("%.1fs  %s  %s" % (time.time() - start, name or "owner", req["text"]), flush=True)
     except Exception as exc:

@@ -7,8 +7,11 @@
 #include "log.h"
 #include "worker.h"
 #include "../game/motion.h"
+#include <cmath>
 #include <filesystem>
+#include <limits>
 #include <set>
+#include <stdexcept>
 #include <glm/gtc/matrix_transform.hpp>
 #define STB_IMAGE_WRITE_IMPLEMENTATION
 #include <stb_image.h>
@@ -209,12 +212,13 @@ static void bounds(const Model& m, const glm::mat4& at, glm::vec3& lo, glm::vec3
   }
 }
 
-static Image read_back(int w, int h) {
+static Image read_back(int w, int h, bool opaque = true) {
   Image im(w, h);
   std::vector<uint8_t> raw(w * h * 4);
   glReadPixels(0, 0, w, h, GL_RGBA, GL_UNSIGNED_BYTE, raw.data());
   for (int y = 0; y < h; y++) memcpy(&im.px[y * w * 4], &raw[(h - 1 - y) * w * 4], w * 4); // GL's rows are bottom first
-  for (int i = 0; i < w * h; i++) im.px[i * 4 + 3] = 255;
+  if (opaque)
+    for (int i = 0; i < w * h; i++) im.px[i * 4 + 3] = 255;
   return im;
 }
 
@@ -264,18 +268,89 @@ static Image render_model(const Subject& s, float yaw, int w, int h, float* heig
   return im;
 }
 
-static Image render_room(const json& rec, int w, int h) { // from the record's own camera, as the webcam shows it
+struct RegisteredCamera {
+  glm::mat4 view, proj;
+  int w, h;
+};
+
+static glm::dvec3 registered_vector(const json& cam, const char* key) {
+  const json& vec = cam.at(key);
+  if (vec.is_array() && vec.size() == 3 && vec[0].is_number() && vec[1].is_number() && vec[2].is_number()) {
+    glm::dvec3 value(vec[0].get<double>(), vec[1].get<double>(), vec[2].get<double>());
+    if (std::isfinite(value.x) && std::isfinite(value.y) && std::isfinite(value.z)) return value;
+  }
+  throw std::runtime_error(std::string("registered camera requires a finite XYZ vector for ") + key);
+}
+
+static RegisteredCamera registered_camera(const json& cam) {
+  if (!cam.is_object() || cam.value("mode", "") != "registered_raw" || cam.value("projection", "") != "orthographic")
+    throw std::runtime_error("room-registered requires cam.mode=registered_raw and cam.projection=orthographic");
+
+  const json& frame = cam.at("frame_px");
+  GLint max_texture = 0, max_renderbuffer = 0, max_viewport[2] = {};
+  glGetIntegerv(GL_MAX_TEXTURE_SIZE, &max_texture);
+  glGetIntegerv(GL_MAX_RENDERBUFFER_SIZE, &max_renderbuffer);
+  glGetIntegerv(GL_MAX_VIEWPORT_DIMS, max_viewport);
+  const int max_target = std::min(max_texture, max_renderbuffer);
+  if (!frame.is_array() || frame.size() != 2 || !frame[0].is_number_integer() || !frame[1].is_number_integer() ||
+      frame[0] < 1 || frame[1] < 1 || frame[0] > std::min(max_target, max_viewport[0]) ||
+      frame[1] > std::min(max_target, max_viewport[1]))
+    throw std::runtime_error("registered frame_px must be two positive integer dimensions supported by the framebuffer");
+  const int w = frame[0].get<int>(), h = frame[1].get<int>();
+  if (w > std::numeric_limits<int>::max() / 4 / h)
+    throw std::runtime_error("registered frame exceeds readback size");
+
+  const json& scale = cam.at("px_per_m");
+  const double ppm = scale.is_number() ? scale.get<double>() : 0;
+  if (!std::isfinite(ppm) || ppm <= 0 || !std::isnormal(float(2 * ppm / w)) || !std::isnormal(float(2 * ppm / h)))
+    throw std::runtime_error("registered px_per_m must be positive, finite and representable by the projection");
+
+  const glm::dvec3 eye = registered_vector(cam, "eye"), target = registered_vector(cam, "target");
+  const glm::dvec3 up = registered_vector(cam, "up");
+  const double distance = glm::length(target - eye), up_length = glm::length(up);
+  if (!std::isfinite(distance) || distance <= 0 || !std::isfinite(up_length) || up_length <= 0 ||
+      glm::length(glm::cross((target - eye) / distance, up / up_length)) <= 1e-8)
+    throw std::runtime_error("registered camera requires distinct eye/target and independent up");
+
+  glm::mat4 view(glm::lookAt(eye, target, up / up_length));
+  for (int col = 0; col < 4; col++)
+    for (int row = 0; row < 4; row++)
+      if (!std::isfinite(view[col][row])) throw std::runtime_error("registered view matrix is not representable");
+
+  // Registration uses continuous pixel coordinates. GL samples at (i + 0.5, j + 0.5).
+  // Keep the signed origin at the frame centre, with no half-texel camera shift.
+  const double half_w = 0.5 * w / ppm, half_h = 0.5 * h / ppm;
+  return {view, glm::mat4(glm::ortho(-half_w, half_w, -half_h, half_h, 0.05, 4000.0)), w, h};
+}
+
+static Image render_room(const json& rec, int w, int h, const RegisteredCamera* registered = nullptr) {
+  const json& cam = rec.at("cam");
+  View v;
+  if (!registered && (cam.value("mode", "") == "registered_raw" || cam.value("projection", "") == "orthographic"))
+    throw std::runtime_error("registered orthographic camera requires --judge room-registered");
   World room = world_build(rec);
-  View v = room.env;
-  v.view = glm::lookAt(v3(rec["cam"]["p"]), v3(rec["cam"]["look"]), {0, 1, 0});
-  v.proj = glm::perspective(glm::radians(rec["cam"].value("fov", 50.0f)), (float)w / h, 0.05f, 4000.0f);
+  v = room.env;
+  if (registered) {
+    v.view = registered->view;
+    v.proj = registered->proj;
+    v.snap_off = true;
+  } else { // the record's perspective camera, as the webcam shows it
+    v.view = glm::lookAt(v3(cam.at("p")), v3(cam.at("look")), {0, 1, 0});
+    v.proj = glm::perspective(glm::radians(cam.value("fov", 50.0f)), (float)w / h, 0.05f, 4000.0f);
+  }
   v.w = w, v.h = h;
   bind_target(w, h);
+  if (registered && glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) {
+    world_free(room);
+    throw std::runtime_error("registered framebuffer is incomplete");
+  }
   ps1_begin(v);
   world_draw(room);
   ps1_end();
-  Image im = read_back(w, h);
+  Image im = read_back(w, h, !registered);
   world_free(room);
+  if (registered && glGetError() != GL_NO_ERROR)
+    throw std::runtime_error("registered framebuffer rendering or readback failed");
   return im;
 }
 
@@ -323,6 +398,11 @@ static float view_yaw(const std::string& v) { return v == "side" ? 90.0f : v == 
 static int run(const std::vector<std::string>& args, const std::string& out, const std::string& view, int cols) {
   std::string cmd = args[0];
   std::string note;
+  if (cmd == "room-registered") {
+    const json scene = read_json(args[1]);
+    const RegisteredCamera camera = registered_camera(scene.at("cam"));
+    return save(render_room(scene, camera.w, camera.h, &camera), out) ? 0 : 1;
+  }
   if (cmd == "model") { // front, three-quarter, side
     Subject s = subject(args[1]);
     if (!s.error.empty()) printf("ERROR %s: %s\n", args[1].c_str(), s.error.c_str());
@@ -412,22 +492,25 @@ int judge(int argc, char** argv) {
   setvbuf(stdout, nullptr, _IONBF, 0);
   std::vector<std::string> args;
   std::string out, view = "front";
+  bool preview_flags = false;
   int cols = 8;
   for (int i = 2; i < argc; i++) {
     if (!strcmp(argv[i], "--out") && i + 1 < argc) out = argv[++i];
-    else if (!strcmp(argv[i], "--view") && i + 1 < argc) view = argv[++i];
-    else if (!strcmp(argv[i], "--cols") && i + 1 < argc) cols = std::max(1, atoi(argv[++i]));
-    else if (!strcmp(argv[i], "--clip") && i + 1 < argc) g_clip = argv[++i];
-    else if (!strcmp(argv[i], "--at") && i + 1 < argc) g_clip_at = (float)atof(argv[++i]);
+    else if (!strcmp(argv[i], "--view") && i + 1 < argc) preview_flags = true, view = argv[++i];
+    else if (!strcmp(argv[i], "--cols") && i + 1 < argc) preview_flags = true, cols = std::max(1, atoi(argv[++i]));
+    else if (!strcmp(argv[i], "--clip") && i + 1 < argc) preview_flags = true, g_clip = argv[++i];
+    else if (!strcmp(argv[i], "--at") && i + 1 < argc) preview_flags = true, g_clip_at = (float)atof(argv[++i]);
     else args.push_back(argv[i]);
   }
   auto usage = [] {
     fprintf(stderr, "usage: OreEngine --judge model <name> | side <reference.png> <name> | sheet <name|@group>... | room <prompt|record.json>\n"
-                    "       | game <prompt> | check   [--out file.png] [--view front|3q|side|back] [--cols n] [--clip name] [--at s]   (engine/judging/JUDGING_SHOT.md)\n");
+                    "       | game <prompt> | check   [--out file.png] [--view front|3q|side|back] [--cols n] [--clip name] [--at s]\n"
+                    "       OreEngine --judge room-registered <record.json> --out file.png   (engine/judging/JUDGING_SHOT.md)\n");
     return 2;
   };
   std::string cmd = args.empty() ? "" : args[0];
   bool known = cmd == "check" || (cmd == "model" || cmd == "room" || cmd == "sheet") && args.size() >= 2 || cmd == "side" && args.size() >= 3;
+  if (cmd == "room-registered") known = args.size() == 2 && !out.empty() && !preview_flags;
   if (!known) return usage();
   if (!worker_gl("judge")) return 2;
   ps1_init();

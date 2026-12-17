@@ -475,7 +475,7 @@ void Mobs::update(float delta_f) {
     }
     float far_ = glm::length(glm::vec2(c->p.x - me.x, c->p.z - me.z));
     if (c->tame && far_ > 30.0f) c->p = me + glm::vec3(1, 0, 1); // a pet left behind catches up
-    else if (c->seat < 0 && !c->brain && !(has(c->k(), "at") && in(beh(*c), {"walker", "turret", "flier"})) &&
+    else if (c->studio_ai.is_null() && c->seat < 0 && !c->brain && !(has(c->k(), "at") && in(beh(*c), {"walker", "turret", "flier"})) &&
              (far_ > FAR_ || (day && jb(c->k(), "leaves_at_dawn") && far_ > 20.0f))) { // a match seat or a bot stays however far
       _remove(i);
       continue;
@@ -542,6 +542,7 @@ bool Mobs::_cleared(Mob& c, double delta) {
 void Mobs::_remove(size_t i) { live.erase(live.begin() + i); }
 
 bool Mobs::hostile(const Mob& c) const {
+  if(c.studio_ai.is_object()) return jb(c.studio_ai,"enemy");
   if (c.team >= 0) return c.team != my_team;
   const std::string behavior = beh(c);
   if (behavior == "turret") {
@@ -570,6 +571,44 @@ void Mobs::_provoked(Mob& c, double delta, float dist) {
 
 // What it wants to do: sets c.dir, c.face, and acts (hits, shoots).
 void Mobs::_think(MobP& cp, double delta, glm::vec3 me, bool day) {
+  if(cp->studio_ai.is_object()) {
+    auto& actor=*cp;
+    const auto& ai=actor.studio_ai;
+    auto enabled=[&](const std::string& key) {
+      return jb(ai,key.c_str()) || _g().flag(js(ai,"id")+"/"+key);
+    };
+    auto offset=me-actor.p;
+    offset.y=0;
+    const float distance=glm::length(offset);
+    const bool enemy=hostile(actor);
+    const bool nearPlayer=distance<16 && fabsf(me.y-actor.p.y)<3;
+    actor.cool-=delta;
+    actor.mode="wander";
+    actor.dir=glm::vec3(0);
+    actor.goal=glm::vec3(1e30f);
+    if(nearPlayer && ((enemy && enabled("chase")) || (!enemy && enabled("follow")))) {
+      if(distance>(enemy?1.25f:2.5f)) {
+        actor.goal=me;
+        actor.dir=normalized(offset);
+      }
+    } else if(enabled("roam")) {
+      actor.t-=delta;
+      if(actor.t<=0) {actor.t=2.5;actor.ang+=2.4;}
+      auto wander=glm::vec3(ai["home"][0].get<float>(),ai["home"][1].get<float>(),ai["home"][2].get<float>())-actor.p;
+      wander.y=0;
+      actor.dir=glm::length(wander)>jf(ai,"radius",4)?normalized(wander):forward_at((float)actor.ang);
+    }
+    if(actor.dir!=glm::vec3(0)) actor.face=actor.dir;
+    if(enemy && nearPlayer && !_life().dead && actor.cool<=0 && _reach(actor)) {
+      if(enabled("melee") && distance<1.7f && fabsf(me.y-actor.p.y)<1.6f) {
+        actor.cool=1;actor.mode="strike";
+        _life().hurt((int)jf(actor.k(),"damage",2),actor.p,Fx::type_of(*this,actor,nullptr));
+      } else if(enabled("spells") && distance<12) {
+        actor.cool=2.4;actor.mode="strike";_shoot(actor,_eye());
+      }
+    }
+    return;
+  }
   Mob& c = *cp;
   const Json& k = c.k();
   c.t -= delta, c.cool -= delta, c.angry -= delta;
@@ -1626,6 +1665,7 @@ Json Mobs::save() const {
                    {"b", {c.floor, c.tame, c.seen, c.hit, c.glow, c.glow_made}}, {"fed", c.fed}, {"target", target},
                    {"home", {c.home.set, c3j(c.home.spot), c3j(c.home.door), c3j(c.home.side), v3j(c.home.center)}}, {"pending", c.pending}, {"cd", cd},
                    {"anim", Json::parse(c.anim.save().dump())}});
+    if(c.studio_ai.is_object()) out.back()["studio_ai"]=c.studio_ai;
     if (!c.fx.empty()) out.back()["fx"] = c.fx.save(); // only while one is on
     if (!c.look.is_null()) out.back()["look"] = c.look;
     if (c.fight) out.back()["boss"] = Boss::save(*this, c);
@@ -1658,6 +1698,7 @@ void Mobs::load(const Json& j) {
     c->pending = s["pending"];
     for (auto& [k, x] : s["cd"].items()) c->cd[k] = x;
     c->anim.load(json::parse(s["anim"].dump()));
+    if(s.contains("studio_ai")) c->studio_ai=s["studio_ai"];
     if (s.contains("fx")) Fx::own(*this, *c), c->fx.load(s["fx"]);
     targets.push_back(s["target"]);
   }

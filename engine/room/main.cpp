@@ -11,6 +11,7 @@
 #include <thread>
 #include <glm/gtc/matrix_transform.hpp>
 #include <SDL3/SDL_timer.h>
+#include <SDL3/SDL_scancode.h>
 using nlohmann::json;
 
 constexpr int kWidth0 = 360, kHeight0 = 246; // stream.gd's webcam SubViewport (its 362 x 247 container / stretch_shrink 3)
@@ -24,6 +25,143 @@ static View g_view;
 static float g_clock;
 static Sfx g_sfx;
 static Stream g_stream;
+
+// The shot stays anchored to the room, even when manual movement leaves the pacing lane.
+static glm::vec2 room_move(const ShmInput& in, const ShmHeader& h) {
+  if (h.typing || !h.focused) return {};
+  glm::vec2 move(in.keys[SDL_SCANCODE_D] - in.keys[SDL_SCANCODE_A],
+                 in.keys[SDL_SCANCODE_S] - in.keys[SDL_SCANCODE_W]);
+  return glm::length(move) > 1.f ? glm::normalize(move) : move;
+}
+
+struct Chilling {
+  glm::vec3 centre{0};
+  std::vector<Bounds> obstacles;
+  std::vector<size_t> foreground_seats;
+  float rear = 0, left = 0, right = 0;
+  float x = 0, z = 0, direction = 1, yaw = 0, rest = 0, gesture = 0, idle = 5;
+  bool paused = false, spontaneous = false, restart = false;
+  std::string action;
+
+  bool clear(float px, float pz) const {
+    if (px < left || px > right || pz < rear) return false;
+    for (const auto& b : obstacles) {
+      if (b.high.y <= centre.y + .06f || b.low.y >= centre.y + 1.85f) continue;
+      if (px < b.low.x - .30f || px > b.high.x + .30f) continue;
+      if (pz >= b.low.z - .29f && pz <= b.high.z + .29f) return false;
+    }
+    return true;
+  }
+
+  void place(const World& room, glm::vec3 seat) {
+    *this = Chilling{};
+    centre = seat + glm::vec3(0, 0, -1.9f);
+    for (size_t index = 0; index < room.items.size(); ++index) {
+      const auto& item = room.items[index];
+      const auto& box = item.model->placed_bounds;
+      if (!box.valid) continue;
+      Bounds b;
+      for (float i : {box.low.x, box.high.x})
+        for (float j : {box.low.y, box.high.y})
+          for (float k : {box.low.z, box.high.z})
+            b.include(glm::vec3(item.at * glm::vec4(i, j, k, 1)));
+      // Omit the desk seat from this camera only. Leave the saved room and
+      // its collision intact so the normal webcam and editor still show it.
+      if (item.visible && b.low.x <= seat.x && b.high.x >= seat.x &&
+          b.low.z < seat.z + .15f && b.high.z > seat.z - .55f &&
+          b.high.y > seat.y + .7f && b.high.y < seat.y + 2.2f &&
+          (item.glb.find("chair") != std::string::npos || item.glb.find("seat") != std::string::npos))
+        foreground_seats.push_back(index);
+      obstacles.push_back(b);
+    }
+    // Reject points beyond walls even if the strip on their far side is empty.
+    rear = seat.z - 3.f, left = seat.x - 2.3f, right = seat.x + 2.3f;
+    for (const auto& s : room.solids) {
+      if (s.size.y > 1.9f && s.size.x > 1.5f && s.centre.z < seat.z)
+        rear = std::max(rear, s.centre.z + s.size.z * .5f + .34f);
+      if (s.size.y > 1.9f && s.size.z > 1.5f) {
+        if (s.centre.x < seat.x) left = std::max(left, s.centre.x + s.size.x * .5f + .34f);
+        else right = std::min(right, s.centre.x - s.size.x * .5f - .34f);
+      }
+      const auto half = glm::abs(glm::mat3(glm::rotate(glm::mat4(1), s.yaw, {0,1,0}))[0]) * s.size.x * .5f
+                      + glm::abs(glm::mat3(glm::rotate(glm::mat4(1), s.yaw, {0,1,0}))[2]) * s.size.z * .5f
+                      + glm::vec3(0, s.size.y * .5f, 0);
+      obstacles.push_back({s.centre - half, s.centre + half, true});
+    }
+    float best = -100;
+    for (int row = 0; row <= 16; ++row) {
+      float z = seat.z - 1.3f - row * .1f;
+      if (z < rear) break;
+      int start = -23;
+      for (int col = -23; col <= 24; ++col) {
+        float px = seat.x + col * .1f;
+        if (col != 24 && clear(px, z)) continue;
+        if (col > start) {
+          float middle = (start + col - 1) * .05f;
+          float radius = std::min(1.18f, (col - start - 1) * .05f);
+          float score = radius - .12f * fabsf(middle) - .03f * abs(row - 4);
+          if (score > best) {
+            best = score;
+            centre = {seat.x + middle, seat.y, z};
+          }
+        }
+        start = col + 1;
+      }
+    }
+  }
+
+  // Stay within the fixed camera frustum as well as the furniture and walls.
+  bool open(float dx, float dz) const {
+    return dz >= -.9f && dz <= .93f && fabsf(dx) <= 1.65f - .65f * dz &&
+           clear(centre.x + dx, centre.z + dz);
+  }
+
+  void play(const std::string& name, bool random = false) {
+    gesture = actor_clip_seconds(name);
+    if (gesture <= 0) return;
+    action = name;
+    spontaneous = random;
+    restart = true;
+    idle = 6.f + 6.f * float(g_stream.rng.global_randf());
+  }
+
+  void step(Actor& actor, float dt, glm::vec2 move) {
+    dt = std::min(dt, .05f);
+    gesture = std::max(0.f, gesture - dt);
+    rest = std::max(0.f, rest - dt);
+    const bool manual = glm::length(move) > 0;
+    if (manual) {
+      paused = true;
+      rest = gesture = 0;
+      idle = 5;
+    }
+    if (!manual && !gesture && (paused || rest > 0) && (idle -= dt) <= 0) {
+      static const char* choices[] = {"looking_around", "neck_stretching", "agreeing", "happy_idle",
+                                      "standing_idle_02", "acknowledging", "arm_stretching"};
+      size_t pick = g_stream.rng.next() % std::size(choices);
+      if (action == choices[pick]) pick = (pick + 1) % std::size(choices);
+      play(choices[pick], true);
+    }
+    if (!paused && !gesture && !rest) move.x = direction;
+    const float old_x = x, old_z = z;
+    if (open(x + move.x * dt * 1.15f, z)) x += move.x * dt * 1.15f;
+    if (open(x, z + move.y * dt * 1.15f)) z += move.y * dt * 1.15f;
+    const bool walking = old_x != x || old_z != z;
+    if (!paused && !walking && !gesture && !rest) {
+      direction *= -1;
+      rest = 1.25f;
+    }
+    const float target = walking ? atan2f(x - old_x, z - old_z) : 0.f;
+    yaw += std::clamp(remainderf(target - yaw, 6.2831853f), -9.f * dt, 9.f * dt);
+    actor.ik.clear();
+    actor.looking = false;
+    actor.play(gesture ? action : walking ? "walk" : "idle");
+    if (restart && gesture) actor.time = 0;
+    restart = false;
+    actor.at = glm::rotate(glm::translate(glm::mat4(1), centre + glm::vec3(x,0,z)), yaw, {0,1,0});
+  }
+};
+static Chilling chill;
 static std::string g_prompt_label;
 static bool g_mouse_look; // the game worker captured the mouse (stream.gd mouse_look: the label under the TV says so)
 static bool g_box, g_box_open; // the game is a block sandbox, its bag screen open (what the label says while the human plays)
@@ -163,6 +301,7 @@ static void commit() {
   if (g_staged_room) {
     world_free(g_room);
     g_room = g_next_room, g_rec = g_next_rec, g_next_room = World{};
+    chill.place(g_room, v3(g_rec.value("seat", json{0,0,0})));
     g_view = g_room.env;
     g_view.proj = glm::perspective(glm::radians(g_rec["cam"]["fov"].get<float>()), (float)kWidth / kHeight, 0.05f, 4000.0f);
     g_view.w = kWidth, g_view.h = kHeight;
@@ -249,6 +388,23 @@ static bool ed_event(const std::string& name, const std::string& what) {
 }
 
 static void event(const std::string& name, const std::string& what) {
+  if (name == "chilling") {
+    g_stream.chilling = what == "1";
+    if (g_stream.chilling) {
+      g_stream.set_game_only(false);
+      chill.paused = false;
+      chill.gesture = 0;
+    }
+    return;
+  }
+  if (name == "chill_action" && g_stream.chilling) {
+    if (what == "pace" || what == "stop") {
+      chill.paused = what == "stop" || !chill.paused;
+      chill.gesture = chill.rest = 0;
+      chill.idle = 5;
+    } else chill.play(what);
+    return;
+  }
   if (name.rfind("ed_", 0) == 0 && ed_event(name, what)) return;
   if (name == "stream_current") {
     g_current_reply = what;
@@ -293,9 +449,11 @@ static void event(const std::string& name, const std::string& what) {
     if (!g_stream.ai && !worker_busy()) worker_boxes().ask_chat(what);
   }
   else if (name == "live_chat") g_stream.live_chat = what[0] == '1'; // the shell's Twitch chat connection
-  else if (name == "viewer_chat") {
-    const auto tab = what.find('\t');
-    if (tab != std::string::npos) g_stream.chat_in(what.substr(0, tab), what.substr(tab + 1));
+  else if (name == "viewer_chat" || name == "viewer_rgb") {
+    const size_t prefix = name == "viewer_rgb" ? 6 : 0; // optional RRGGBB before the viewer name
+    const auto tab = what.find('\t', prefix);
+    if (tab != std::string::npos)
+      g_stream.chat_in(what.substr(prefix, tab - prefix), what.substr(tab + 1), true, what.substr(0, prefix));
   }
   else if (name == "voice_load") std::thread([path = what] { g_sfx.preload_file(path); }).detach();
   else if (name == "say") g_sfx.say_file(what);
@@ -381,8 +539,9 @@ static void frame(float dt, const ShmInput& in) {
   if (g_pose == "") {
     g_stream.tick(dt); // _puppet, the sounds, the chat timer
     if (!worker_busy())
-      if (std::string reply = worker_boxes().take_chat_reply(); !reply.empty()) g_stream._chat_line(reply, "Claude");
-    seat(visible_actor, g_stream.lean);
+      if (std::string reply = worker_boxes().take_chat_reply(); !reply.empty()) g_stream._chat_line(reply, "Codex");
+    if (g_stream.chilling && !g_ed.on) chill.step(visible_actor, dt, room_move(in, h));
+    else seat(visible_actor, g_stream.lean);
     visible_actor.update(dt);
   } else if (g_pose_t >= 0 && !g_actor.model.nodes.empty()) pose(), g_pose_t = -1;
   ShmScreen& sc = h.screen;
@@ -397,6 +556,12 @@ static void frame(float dt, const ShmInput& in) {
   copy_to(sc.mode, sizeof sc.mode, g_stream.ai ? "AUTO-PLAYER  (+ to take over)"
                                    : g_mouse_look ? (g_box ? "Mouse look on: hold left mine, right place, wheel or 1-9 pick, E bag; + gives the mouse back" : "Mouse look on: press + to get the mouse back")
                                    : g_box_open ? "YOU ARE PLAYING  (bag open: click to make or pick, E closes)" : "YOU ARE PLAYING  (WASD, space, Enter; + hands back)");
+  if (g_stream.chilling) {
+    std::string mode = chill.paused ? "Manual" : "Auto pace";
+    if (chill.gesture) mode += (chill.spontaneous ? "  /  Idle  /  " : "  /  ") + chill.action;
+    std::replace(mode.begin(), mode.end(), '_', ' ');
+    copy_to(sc.mode, sizeof sc.mode, mode);
+  }
   copy_to(sc.prompt_label, sizeof sc.prompt_label, g_prompt_label);
   sc.game_only = g_stream.game_only;
 
@@ -405,7 +570,7 @@ static void frame(float dt, const ShmInput& in) {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     return;
   }
-  seat(g_actor, g_stream.lean);
+  if (!g_stream.chilling || g_ed.on) seat(g_actor, g_stream.lean);
   FrameTime draw(FP_DRAW);
   if (g_ed.on) { // the level editor's view: the free camera, the markers and the selection over everything
     static float cam_t;
@@ -422,8 +587,16 @@ static void frame(float dt, const ShmInput& in) {
   }
   glm::vec3 p = v3(g_rec["cam"]["p"]) + g_stream.cam_shift; // _room_shake moves the camera, not where it looks
   g_view.view = glm::lookAt(p, v3(g_rec["cam"]["look"]) + g_stream.cam_shift, {0, 1, 0});
-  ps1_begin(g_view);
+  View shot = g_view;
+  if (g_stream.chilling) {
+    shot.view = glm::lookAt(chill.centre + glm::vec3(0,1.94f,2.55f), chill.centre + glm::vec3(0,.94f,.24f), {0,1,0});
+    // Clip the foreground desk out of the fixed shot.
+    shot.proj = glm::perspective(glm::radians(63.f), (float)kWidth / kHeight, 1.18f, 4000.f);
+  }
+  ps1_begin(shot);
+  if (g_stream.chilling) for (size_t i : chill.foreground_seats) g_room.items[i].visible = false;
   world_draw(g_room);
+  if (g_stream.chilling) for (size_t i : chill.foreground_seats) g_room.items[i].visible = true;
   visible_actor.draw();
   if (g_stream.puff >= 0 && &visible_actor == &g_actor) draw_puff();
   ps1_end();
@@ -436,7 +609,7 @@ static json save() {
 }
 
 static void load(const json& j) { // the motion carries on where the old build left it, with no cross-fade
-  for (const char* area : {"room", "streamer"}) // what was on screen (also a closest match or an AI answer, not only `current`)
+  for (const char* area : {"room", "streamer"}) // what was on screen (also a closest match or a Worker answer, not only `current`)
     if (j.contains(area) && j[area].is_object() && j[area] != (area == std::string("room") ? g_rec : g_streamer)) show(area, Json::parse(j[area].dump()));
   commit();
   if (j.contains("stream")) g_stream.load(Json::parse(j["stream"].dump()));
@@ -447,6 +620,11 @@ static void load(const json& j) { // the motion carries on where the old build l
 }
 
 static void status(char* out, size_t n) {
+  if (g_stream.chilling) {
+    snprintf(out, n, "clip=%s x=%.3f z=%.3f manual=%d random=%d", g_actor.clip.c_str(), chill.x, chill.z,
+             int(chill.paused), int(chill.gesture > 0 && chill.spontaneous));
+    return;
+  }
   snprintf(out, n, "clip=%s time=%.2f clock=%.2f chat=%d react=%s ai=%d look=%.3f,%.3f,%.3f,%.3f mouse_at=%.5f,%.5f ed=%d,%zu,%d", g_actor.clip.c_str(), g_actor.time, g_clock, g_stream._chat_count,
            g_stream._react.c_str(), (int)g_stream.ai, g_actor.look.x, g_actor.look.y, g_actor.look.z, g_actor.look.w, g_stream._mouse_at.x, g_stream._mouse_at.z,
            (int)g_ed.on, g_rec.is_object() && g_rec.contains("items") ? g_rec["items"].size() : 0, g_ed.sel);

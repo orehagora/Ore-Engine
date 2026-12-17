@@ -68,7 +68,7 @@ extern ORE_API bool dry;                                                      //
 std::string status_text(const std::string& area, const Json& res);    // a prompt box's status line for resolve()'s result
 bool would_ask(const std::string& area, const std::string& prompt, const Json& res); // the box would ask the AI
 Json explain(const std::string& area, const std::string& prompt);     // resolve() run dry, and why: lines, words, rec
-std::string save_record(const std::string& area, const std::string& key, const Json& rec, bool create_only = false); // "" ok, else why not
+std::string save_record(const std::string& area, const std::string& key, const Json& rec, bool create_only = false, const Json* expected = nullptr);
 std::string save_word(const std::string& area, const std::string& word, const Json& meaning);
 std::string inline_json(const Json& j);                               // one line, Godot's ", " and ": " spacing
 

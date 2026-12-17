@@ -60,6 +60,7 @@ struct Mob {                                // one creature (creature_ai.gd's Di
   int fed = 0;
   std::shared_ptr<Mob> target;
   struct Home { glm::ivec3 spot{0}, door{0}, side{0}; glm::vec3 center{0}; bool set = false; } home;
+  Json studio_ai; // Optional per-placement behaviour, separate from the shared kind.
   Json pending = Json::object();
   std::map<std::string, double> cd;        // an attack's wait (by its kind, or "#i" for a data attack)
   Effects fx;                              // status effects on it (effects.h; empty unless data gives some)

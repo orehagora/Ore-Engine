@@ -67,7 +67,7 @@ def run_worker(session, worker, messages, schema):
             subprocess.run([str(cli), "unload", active], check=True, capture_output=True, timeout=90, env=worker_environment(), creationflags=FLAGS)
 
 def export(folder, name, task):
-    blender = os.getenv("ORE_BLENDER") or shutil.which("blender") or "blender"
+    blender = os.getenv("ORE_BLENDER") or shutil.which("blender") or role("blender_path") or "blender"
     with (folder / "export.log").open("wb") as log:
         subprocess.run([blender, "-b", "--factory-startup", "--disable-autoexec", "--python-exit-code", "1", "-P",
                         str(HERE / "export_contours.py"), "--", str(folder)], check=True, stdout=log, stderr=subprocess.STDOUT, env=worker_environment(), timeout=120)

@@ -144,8 +144,8 @@ void lim_motion(State& s,int i,const Input& in){
   if(f.action!=Action::Special)return;
   if(v==0){
     if(!c.hold){
-      if(!in.special)c.held_all=false;
       if(t==10&&c.held_all&&s.on("fighter_aimed_charge")&&lim_count(c,0)>=2&&lim_alive(c,2,3)<1){c.hold=true;c.fire_at=0;f.move.total=999;}
+      if(!in.special)c.held_all=false;
     }
     if(c.hold&&!c.tier){
       if(in.special&&t<58){c.aim=lim_aim(in.x,in.y,f.facing);c.charge=std::max(1,t-10);if(t-10==40)cue(s,"c_ladylimee_charge_full");}
@@ -166,7 +166,7 @@ void lim_motion(State& s,int i,const Input& in){
     if(c.held_all&&s.on("fighter_recall")){
       bool out=c.crest.live;
       for(const auto& h:c.shots)out=out||(h.live&&h.kind>=1&&h.kind<=4&&h.slot>=0);
-      c.mode=out?2:3;f.move.total=out?42:22;
+      c.mode=out?2:3;f.move.total=out?42:22;f.move.start=out?12:-1;f.move.active=out?4:0;
     }else if(!s.on("fighter_redirect_marker")){c.mode=0;f.move.total=t;}
   }
 }
@@ -328,9 +328,9 @@ void lim_after(State& s,int i,const std::vector<Surface>& floors,const std::vect
     if(c.mode==3&&t==12)c.fizzle=10;
     if(c.mode==1&&t==14){
       const int slot=s.on("fighter_redirect_marker")?lim_ready(c):-1;
-      if(slot<0||c.crest_wait)cue(s,"c_ladylimee_empty");
+      if(r.live)lim_crest_end(s,i,30,false,"c_ladylimee_crest_fade");
+      else if(slot<0||c.crest_wait)cue(s,"c_ladylimee_empty");
       else{
-        if(r.live)lim_crest_end(s,i,30,false,"c_ladylimee_crest_fade");
         r=LimCrest{};
         r.at=f.p+glm::vec2(3.2f*f.facing,1.04f);r.point=lim_point(c.sx,c.sy,f.facing);
         r.port=i%4+1;r.slot=lim_take(c);r.live=true;c.placed=true;
@@ -349,9 +349,12 @@ void lim_after(State& s,int i,const std::vector<Surface>& floors,const std::vect
     static constexpr float lane[]={.3f,1.6f,.9f,.3f,1.6f,.9f};
     for(int n=0;n<6;++n){
       if(t!=beat[n])continue;
-      int old=-1,alive=0;
-      for(int k=0;k<12;++k){const auto& h=c.shots[k];if(!h.live||h.kind!=7)continue;++alive;if(old<0||h.age>c.shots[old].age)old=k;}
-      if(alive>=2)lim_finish(s,i,old,0);
+      int oldest=-1,live=0;
+      for(int k=0;k<12;++k)if(c.shots[k].live&&c.shots[k].kind==7){
+        ++live;
+        if(oldest<0||c.shots[k].age>c.shots[oldest].age)oldest=k;
+      }
+      if(live>=2)lim_finish(s,i,oldest,0);
       lim_shot(s,i,7,f.p+glm::vec2(.6f*f.facing,lane[n]),{24.f*f.facing,0.f},36,.45f,n<5?Impact{3,2,0,40}:Impact{8,8,8,40},true);
       cue(s,"c_ladylimee_lance");
     }
@@ -388,7 +391,6 @@ void lim_after(State& s,int i,const std::vector<Surface>& floors,const std::vect
       continue;
     }
     const glm::vec2 was=h.at;
-    if(h.kind==4&&!h.bent)h.v.y-=14.f*dt;
     h.at+=h.v*dt;
     bool gone=h.at.y<a.bottom||std::abs(h.at.x)>a.horizontal;
     if(!gone&&h.kind<=4){
@@ -396,7 +398,7 @@ void lim_after(State& s,int i,const std::vector<Surface>& floors,const std::vect
         if(!over(g,h.at.x))continue;
         const float y=floor_at(g,h.at.x);
         if(was.y<y||h.at.y>=y)continue;
-        if(h.kind==4&&!h.bent&&h.bounces<2){h.at.y=y;h.v.y=std::max(3.f,-h.v.y*.6f);++h.bounces;cue(s,"c_ladylimee_bounce");}
+        if(h.kind==4&&!h.bent&&h.bounces<2){h.at.y=y;h.v.y=std::max(3.f,-h.v.y*.45f);++h.bounces;cue(s,"c_ladylimee_bounce");}
         else if(h.kind<4&&bank&&!h.bounces){h.at.y=2*y-h.at.y;h.v.y=-h.v.y;h.v*=.85f;++h.bounces;cue(s,"c_ladylimee_bounce");}
         else gone=true;
         break;
@@ -410,10 +412,12 @@ void lim_after(State& s,int i,const std::vector<Surface>& floors,const std::vect
       }
     }
     if(gone){lim_finish(s,i,k,84);cue(s,"c_ladylimee_miss");continue;}
-    if(h.kind<=4&&!h.bent&&r.live&&r.locked&&glm::length(h.at-r.at)<=.7f){
+    static constexpr float size[]={0,.22f,.3f,.36f,.3f};
+    if(h.kind<=4&&!h.bent&&r.live&&r.locked&&glm::length(h.at-r.at)<=.7f+size[h.kind]){
       h.v=r.point*glm::length(h.v);h.at=r.at;h.bent=true;
       c.bend=12;c.bend_at=r.at;cue(s,"c_ladylimee_crest_bend");
     }
+    if(h.kind==4&&!h.bent)h.v.y-=14.f*dt;
     const int n=lim_object(s,i,k);
     h.object=n;
     if(n>=0){auto& o=s.objects[n];o.p=h.at;o.v=h.v;o.life=h.life-h.age+2;}
@@ -460,7 +464,7 @@ bool lim_bot(State& s,int seat,int target,int roll,Input& d){
   const glm::vec2 gap=b.p-f.p;const float dist=glm::length(gap);const int side=gap.x<0?-1:1;
   const bool facing=gap.x*f.facing>0;
   auto press=[&](int x,int y,int plan,int px,int py,int pt){
-    if(f.prev.special)return false;
+    if(f.prev.special){d={};c.plan=0;return true;}
     d={};d.x=x;d.y=y;d.special=true;c.plan=plan;c.plan_x=px;c.plan_y=py;c.plan_t=pt;return true;
   };
   auto stick=[](glm::vec2 to,int& x,int& y){
@@ -480,18 +484,19 @@ bool lim_bot(State& s,int seat,int target,int roll,Input& d){
   const int spare=lim_count(c,0)-(b.percent>100?0:1);
   const auto& r=c.crest;
   const float edge=s.arenas[s.arena].ground.back().right;
-  if(s.on("fighter_redirect_marker")&&!r.live&&!c.crest_wait&&spare>=1&&facing&&roll<40){
+  if(s.on("fighter_redirect_marker")&&!r.live&&!c.crest_wait&&spare>=1&&facing&&roll<60){
     const glm::vec2 at=f.p+glm::vec2(3.2f*f.facing,1.04f);
     const bool ledge=std::abs(std::abs(at.x)-edge)<1.5f&&std::abs(b.p.x)>edge&&b.p.x*at.x>0;
     const bool shelf=std::abs(gap.y)>1.2f&&std::abs(gap.x)<6.f;
-    if(ledge||shelf){
+    const bool lane=std::abs(gap.y)<1.2f&&std::abs(gap.x)>=4.f&&std::abs(gap.x)<=10.f;
+    if(ledge||shelf||lane){
       int x,y;stick(b.p+glm::vec2(0,.9f)-at,x,y);
       if(press(0,-1,3,x,y,25))return true;
     }
   }
-  if(r.live&&r.locked&&dist>=5.f&&dist<=9.f&&spare>=1){
+  if(r.live&&r.locked&&dist>=3.f&&dist<=10.f&&spare>=1){
     const glm::vec2 aim=b.p+glm::vec2(0,.9f)-r.at;
-    if(glm::length(aim)>.01f&&glm::dot(r.point,glm::normalize(aim))>.7f){
+    if(glm::length(aim)>.01f&&glm::dot(r.point,glm::normalize(aim))>.5f){
       const glm::vec2 to=r.at-(f.p+glm::vec2(0,1.04f));
       int x,y;stick(to,x,y);
       if(x||y){

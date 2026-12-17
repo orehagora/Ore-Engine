@@ -64,10 +64,12 @@ const Model* feedback_flash(const State& s,const Fighter& f,const Model* model) 
   const int age=s.ticks-m.flash_tick;
   const int length=s.reduce_motion?std::max(2,m.flash_length/2):m.flash_length;
   if (age<0 || age>=length) return model;
-  const int level=s.reduce_motion?0:age*2<m.flash_length?2:1;
-  static const glm::vec3 tone[3]={{.95f,.86f,.62f},{1,.88f,.55f},{1,.95f,.72f}};
-  static const float gain[3]={1.15f,1.3f,1.65f};
-  static std::map<const Model*,std::array<std::unique_ptr<Model>,3>> cache;
+  const bool white=!s.reduce_motion && !tournament_name(s.profiles[f.profile].id).empty() &&
+      age==0 && s.freeze>=(m.flash_length>=9 ? 5 : 2);
+  const int level=white?3:s.reduce_motion||(f.attacker>=0&&f.attacker<int(s.fighters.size())&&contact_kit(s.profiles[s.fighters[f.attacker].profile]))?0:age*2<m.flash_length?2:1;
+  static const glm::vec3 tone[4]={{.95f,.86f,.62f},{1,.88f,.55f},{1,.95f,.72f},{1,1,1}};
+  static const float gain[4]={1.15f,1.3f,1.65f,1.26f};
+  static std::map<const Model*,std::array<std::unique_ptr<Model>,4>> cache;
   auto& slot=cache[model][level];
   if (!slot) slot=std::make_unique<Model>(feedback_flat(*model,tone[level],gain[level]));
   return slot.get();
@@ -119,11 +121,12 @@ void feedback_trail(const State& s,const Fighter& f) {
   const float scale=std::clamp(.4f*h*size,.25f,1.2f);
   const glm::vec2 world=f.p+glm::vec2(at.x*side,at.y);
   const float lean=side>0?angle:glm::pi<float>()-angle;
-  glm::mat4 m=feedback_at(world,.55f,lean,{scale*stretch,scale,scale});
+  const float z=p.fx_behind?-.5f:.55f;
+  glm::mat4 m=feedback_at(world,z,lean,{scale*stretch,scale,scale});
   if (id.family==FxRingFitMesh) m=glm::scale(glm::rotate(m,glm::half_pi<float>(),{1,0,0}),{1.f,1.f,.45f});
   model_draw(*mesh,m);
   if (f.action==Action::Heavy && age>=0 && age<f.move.active)
-    if (const Model* accent=feedback_tinted(FxFlashFitMesh,id.hue)) model_draw(*accent,feedback_at(world,.6f,lean,glm::vec3(scale*.45f)));
+    if (const Model* accent=feedback_tinted(FxFlashFitMesh,id.hue)) model_draw(*accent,feedback_at(world,z+.05f,lean,glm::vec3(scale*.45f)));
 }
 void feedback_draw(const State& s) {
   const bool flash=s.on("hit_flash"), smoke=s.on("dash_smoke"), trails=s.on("attack_trails");
@@ -144,15 +147,19 @@ void feedback_draw(const State& s) {
     const float angle=std::atan2(e.dir.y,e.dir.x);
     switch (e.kind) {
       case Fx::Hit: {
-        const float r=(.26f+.2f*e.power)*(still?.6f:1.25f-.6f*k)*fade;
+        const bool rear=e.source>=0 && e.source<int(s.fighters.size()) && e.seat<int(s.fighters.size()) && s.profiles[s.fighters[e.source].profile].fx_behind;
+        const glm::vec2 at=rear?s.fighters[e.seat].p+glm::vec2(0,s.profiles[s.fighters[e.seat].profile].height*.55f):e.at;
+        const float z=rear?-2.15f:0.f;
+        const bool compact=e.source>=0&&e.source<int(s.fighters.size())&&contact_kit(s.profiles[s.fighters[e.source].profile]);
+        const float r=(compact?.29f:1.f)*(.26f+.2f*e.power)*(still?.6f:1.25f-.6f*k)*fade;
         if (const Model* m=feedback_tinted(FxFlashFitMesh,2))
-          model_draw(*m,feedback_at(e.at,1.6f,angle,glm::vec3(r)));
+          model_draw(*m,feedback_at(at,z+1.6f,angle,glm::vec3(r)));
         if (!still)
           if (const Model* m=feedback_tinted(FxSparkMesh,10))
-            model_draw(*m,feedback_at(e.at,1.65f,angle,glm::vec3(1.f+.5f*e.power,.8f,1)*(r*1.6f)));
-        if (e.strong && k<.6f && !still)
+            model_draw(*m,feedback_at(at,z+1.65f,angle,glm::vec3(1.f+.5f*e.power,.8f,1)*(r*1.6f)));
+        if (!compact && e.strong && k<.6f && !still)
           if (const Model* m=feedback_tinted(FxEmberMesh,1))
-            model_draw(*m,feedback_at(e.at,1.55f,angle,glm::vec3(.42f*e.power*grow)));
+            model_draw(*m,feedback_at(at,z+1.55f,angle,glm::vec3(.42f*e.power*grow)));
         break;
       }
       case Fx::Shield:

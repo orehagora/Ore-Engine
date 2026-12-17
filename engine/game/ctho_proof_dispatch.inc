@@ -32,6 +32,6 @@
     auto& branch=gallery["versus"]["platform"];
     branch["data"]=out+"/fixture/runtime.json";
     branch["roster"]=out+"/fixture/roster.json";
-    for (const char* k:{"fighter_polarity","floor_patch_zones","patch_detonation","status_drag","air_ink_drop","ledge_pull"}) branch["features"][k]=true;
+    for (const char* k:{"fighter_polarity","floor_patch_zones","patch_detonation","status_drag","air_ink_drop","ledge_pull","ground_zone_rim"}) branch["features"][k]=true;
     return stock_fight_capture(gallery,out,false,"ctho_proof");
   }

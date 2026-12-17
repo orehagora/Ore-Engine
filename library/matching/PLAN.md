@@ -1,5 +1,11 @@
 # Matching agent: plan
 
+Use the [timed matching and judging process](../../docs/PLAN_FAST_GAMES.md#timed-matching-and-judging)
+for exact replays and to prepare nearest-game proposals. Only reviewed schedules with unchanged
+evidence qualify for reuse. Keep unverified first-use dates open for Sol and Astra.
+For [new parameter requests](../../docs/PLAN_FAST_GAMES.md#new-prompts-with-a-reviewed-reference)
+check an independent MATCH decision before Pre plan. A source's earlier approval covers only the source.
+
 Goal: one word in ("tetris"), one JSON out with every mechanic, level system, screen layout (code art + image prompt), 3D model and texture prompt, and fun system the game needs. Then the build agents only assemble.
 
 **This is the required workflow for every new game** (owner, 14 Dec 2026). Every prompt first goes to **Ore Matcher**, our own local AI (`tools/ore_matcher/`, weights in `work/local-ai/ore-matcher/`, how-to in `tools/ore_matcher/README.md`). It routes the prompt as known or unseen and returns the weighted mechanic vector, the closest answer keys and the closest titles. Known titles follow the per-title loop below. Unseen prompts get the closest keys as worked examples. After each game passes, run Ore Matcher's retrain so the new key and passed output train it.

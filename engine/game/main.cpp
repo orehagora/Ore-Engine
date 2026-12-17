@@ -19,6 +19,7 @@
 #include "boxes.h"
 #include "tactical.h"
 #include "platform_fight.h"
+#include "pm_session.h"
 #include "floodworks.h"
 #include "ui_kit.h"
 #include "pieces.h"
@@ -52,6 +53,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <set>
 using nlohmann::json;
+#include "doomer_audio.inc"
 
 constexpr float kCubeColour[3] = {0.90f, 0.45f, 0.15f};
 static constexpr int kWidth = game_resolution.w, kHeight = game_resolution.h;
@@ -62,6 +64,7 @@ static Mesh g_cube;
 static bool g_paused; // the frame-rate watchdog stopped the game for good (game.process_mode = DISABLED)
 static float g_sync;
 static Sfx g_sfx;
+static Doomer::Audio g_doomer_audio;
 static TipVoice npc_voice;
 static GodotRng g_rng{0};
 static bool g_mouse_look, g_start_capture, g_game_only, g_focused = true, g_typing;
@@ -110,6 +113,7 @@ static std::string show(const std::string&, const Json& r) {
 
 // Step 2, on the render thread: the staged game goes on screen with its music (stream.gd _show, game.load_record).
 static void ed_after_commit();
+static void mouse(bool on);
 static void set_ai(bool on);
 static void watch_reset();
 static std::string g_music; // the music loop playing now (the record's "music_by" changes it with the moment)
@@ -117,8 +121,17 @@ static void commit() {
   if (!g_staged) return;
   g_staged = false;
   npc_voice.stop();
+  g_doomer_audio.close();
   g_game.load_record(std::move(g_next));
-  if (worker_boxes().live && g_game.platform_fight) {
+  if (g_game.doomer_hud()) {
+    set_ai(false);
+    g_game.accept = false;
+    watch_reset();
+    const auto cues = read_json(res_path("res://assets/games/doomer_shooter/audio/sounds.json"));
+    g_doomer_audio.open(cues);
+    mouse(g_game.state == "play");
+  }
+  if (worker_boxes().live && (g_game.platform_fight || g_game.moba)) {
     const char* sc = getenv("ORE_START_CONTROL");
     if (!(sc && !strcmp(sc, "auto"))) set_ai(false), g_game.accept = false, watch_reset();
   }
@@ -126,8 +139,10 @@ static void commit() {
   g_next = Game::Level{};
   ed_after_commit();
   worker_title = g_game.rec.value("title", "");
-  g_sfx.loop("music", g_music = g_game.rec.value("music", ""), -24.0f); // quiet under the voice
-  g_sfx.loop("ambience", g_game.rec.value("ambience", ""), -20.0f);
+  const bool doomer = g_game.doomer_hud() != nullptr;
+  g_sfx.loop("music", g_music = doomer ? "" : g_game.rec.value("music", ""), -24.0f); // quiet under the voice
+  g_sfx.loop("ambience", doomer ? "" : g_game.rec.value("ambience", ""), -20.0f);
+  if (doomer) g_doomer_audio.sync(g_game);
 }
 
 static void applied(const std::string& area, const std::string& status) { // stream.gd apply, not quiet
@@ -318,7 +333,9 @@ int ed_test(Sandbox& b, const std::string& step, const std::vector<glm::ivec3>& 
   return -1;
 }
 
+#include "builder_preview.inc"
 static bool ed_event(const std::string& name, const std::string& what) {
+  if (name.starts_with("ed_builder")) return builder_preview.event(name, what);
   Sandbox* b = g_game.box.get();
   if (name == "ed_on") {
     g_ed.on = true, g_ed.sel = -1, g_ed.fov = 70;
@@ -534,6 +551,17 @@ static void event(const std::string& name, const std::string& what) {
     int64_t code = 0;
     int typing = 0, scancode = 0;
     sscanf(what.c_str(), "%lld %d %d", &code, &typing, &scancode);
+    if (const auto* shooter = g_game.doomer_hud()) {
+      if (!typing && g_focused && code == KEY_ESCAPE) {
+        if (shooter->activity == Doomer::Activity::Loading) g_game.doomer_pause(true);
+        else g_game.doomer_pause(!g_game.pause_on);
+      } else if (!typing && g_focused && shooter->screen != Doomer::Screen::Gameplay &&
+                 (code == KEY_ENTER || code == KEY_KP_ENTER || code == KEY_SPACE)) {
+        g_game.accept = true;
+      }
+      return;
+    }
+    if (g_game.moba && !typing && code != KEY_KP_ADD && code != KEY_PLUS && code != KEY_EQUAL) return;
     if (!typing && PlatformFight::key_event(g_game, scancode)) return;
     if (!typing && Talk::chat_key(g_game, scancode)) return;
     if (!typing && g_game.capture_relay_key(code == KEY_ESCAPE ? SDL_SCANCODE_ESCAPE : scancode)) return;
@@ -555,6 +583,8 @@ static void event(const std::string& name, const std::string& what) {
     } else if (!typing && (code == KEY_ENTER || code == KEY_KP_ENTER || (code == KEY_SPACE && Relay::look(g_game.rec) != "portal"))) {
       g_game.accept = true; // ui_accept
     }
+  } else if (name == "wheel" && g_game.moba && !g_game.ai && !g_typing) {
+    PM::wheel(g_game,what=="-1"?-1:1);
   } else if (name == "game_only") { // stream.gd set_game_only: the game alone at the window's shape
     g_game_only = what == "1";
     if (g_game_only) {
@@ -651,6 +681,15 @@ static void hook_signals(Game& g) {
   g.rng = &g_rng;
   g.sfx = [&g](const std::string& id) {
     const size_t at = id.find('#'); // "id#db,pan": a placed sound (Game::sfx_at, positional_audio)
+    const auto raw = id.substr(0, at);
+    if (g.doomer_hud() && raw.starts_with("doomer_")) {
+      const size_t owner = raw.find(':');
+      const auto key = raw.substr(0, owner);
+      float db = 0, pan = 0;
+      if (at != std::string::npos) sscanf(id.c_str() + at + 1, "%f,%f", &db, &pan);
+      g_doomer_audio.event(key, db, pan, owner == std::string::npos ? "" : raw.substr(owner + 1));
+      return;
+    }
     const auto cue = SoundFeedback::cue(g.rec, id.substr(0, at));
     float db = 0, pan = 0;
     if (at != std::string::npos) sscanf(id.c_str() + at + 1, "%f,%f", &db, &pan);
@@ -690,8 +729,12 @@ static void init() {
 
 // The camera as game.gd places it: first person at eye height (yaw then pitch, never roll), else the follow camera.
 glm::mat4 camera(const Game& g) {
+  if (g.doomer_hud()) {
+    const auto eye = glm::translate(glm::mat4(1),g.player.position+glm::vec3(0,Game::EYE,0));
+    return glm::rotate(glm::rotate(eye,g.yaw,{0,1,0}),g.pitch,{1,0,0});
+  }
   // Custom scenes supply their own camera and need no generic camera record.
-  if (View view; Floodworks::scene(g, view) || PlatformFight::scene(g, view)) return glm::inverse(view.view);
+  if (View view; PM::scene(g,view) || Floodworks::scene(g, view) || PlatformFight::scene(g, view)) return glm::inverse(view.view);
   if (g.state == "win" && g.rec.contains("win_camera")) {
     const auto& shot = g.rec["win_camera"];
     const glm::vec3 eye = v3(shot.at("from")), look = v3(shot.at("look"));
@@ -721,6 +764,9 @@ glm::mat4 camera(const Game& g) {
 }
 
 static bool hud_frame() {
+  if (builder_preview.active) return false;
+  if (const auto* shooter = g_game.doomer_hud(); shooter && !g_ed.on)
+    return shooter->screen != Doomer::Screen::Gameplay;
   return !g_ed.on && g_game.tac &&
          (g_game.state == "loading" || g_game.state == "title" ||
           (g_game.state == "play" && g_game.tac->phase == "queue")); // the agent select draws: its preview is a 3D pass (Tac::look_view)
@@ -730,9 +776,17 @@ static void draw_scene(const ShmHeader& h, const glm::mat4& cam) {
   FrameTime draw(FP_DRAW);
   View v = g_game.level.env;
   v.w = kWidth; v.h = kHeight;
+  if (const auto* shooter = g_game.doomer_hud(); shooter && shooter->activity == Doomer::Activity::Loading &&
+      shooter->screen == Doomer::Screen::Gameplay && !v.lights.empty()) v.lights[0].colour *= 3.f;
   if (Floodworks::scene(g_game, v)) {
     ps1_begin(v);
     Floodworks::render(g_game);
+    ps1_end();
+    return;
+  }
+  if (PM::scene(g_game,v)) {
+    ps1_begin(v);
+    PM::render(g_game);
     ps1_end();
     return;
   }
@@ -748,10 +802,10 @@ static void draw_scene(const ShmHeader& h, const glm::mat4& cam) {
   v.view = glm::inverse(cam);
   const CameraView* ride_view = g_game.rides && g_game.rides->riding >= 0 ? g_game.rides->view() : nullptr;
   const float court_fov = CourtCamera::fov(g_game);
-  const float fov = ride_view && ride_view->fov > 0 ? ride_view->fov :
+  const float fov = g_game.doomer_hud() ? Doomer::VerticalFov : ride_view && ride_view->fov > 0 ? ride_view->fov :
                     court_fov > 0 ? court_fov : g_game.top ? g_game.top->fov : g_game.orbit ? g_game.orbit->fov_now() : g_game.fp ? 70.0f : 50.0f;
   v.proj = glm::perspective(glm::radians(fov + (g_game.stance ? g_game.stance->fov() : 0.0f)),
-                            (float)kWidth / kHeight, 0.2f, 120.0f); // game.gd's camera
+                            (float)kWidth / kHeight, g_game.doomer_hud() ? .045f : .2f, 120.0f); // game.gd's camera
   v.w = kWidth, v.h = kHeight;
   if (g_game.xh) g_game.xh->view(g_game, v); // extras_h: the sights' zoom, the single screen
   if (g_game.xi) g_game.xi->view(g_game, v); // extras_i: the camera shake
@@ -778,6 +832,7 @@ static void draw_scene(const ShmHeader& h, const glm::mat4& cam) {
 }
 
 static PictureSize presentation(int w, int h) {
+  if (builder_preview.active) return {w,h};
   if (PlatformFight::owns(g_game)) return game_resolution;
   if (g_game.floodworks) return game_resolution;
   const auto look = g_ed.on ? std::string{} : Relay::look(g_game.rec);
@@ -787,10 +842,27 @@ static PictureSize presentation(int w, int h) {
 }
 
 static void frame(float dt, const ShmInput& in) {
+  if (builder_preview.active) return builder_preview.draw();
   ShmHeader& h = worker_shm();
   h.free = g_game.state != "play" || g_game.pause_on || g_paused; // loading, title or menu, win screen, paused: the shell's held build or changed record goes in
   if ((g_sync += dt) > 2.0f) g_sync = 0, worker_post("ai", g_game.ai ? "1 sync" : "0 sync"), worker_post("volume", std::to_string(Sfx::master)); // a restarted room worker catches up
   { FrameTime t(FP_AUDIO); g_sfx.process(dt); }
+  if (g_game.moba) {
+    static bool loaded=false;
+    if (!loaded) {
+      auto cues=read_json(res_path(PM::root+"audio/sounds.json"));
+      if(cues.is_object()){g_sfx._sounds.update(cues);loaded=true;}
+    }
+    auto& ui=g_game.moba->ui;
+    auto& match=g_game.moba->match;
+    bool danger=!match.units.empty()&&match.units[0].hp<match.units[0].maxHp*.33f;
+    std::string bed=ui.music&&ui.master?(ui.screen<3?"pm_bed":danger?"pm_danger":"pm_lane"):"";
+    static int lastVolume=-1;
+    if(g_music!=bed||lastVolume!=ui.music*ui.master){
+      lastVolume=ui.music*ui.master;
+      g_sfx.loop("music",g_music=bed,-21.f+20.f*std::log10(std::max(1,lastVolume)*.0001f));
+    }
+  }
   if (g_game.platform_fight) {
     static bool loaded_audio = false;
     if (!loaded_audio) {
@@ -822,15 +894,24 @@ static void frame(float dt, const ShmInput& in) {
         "floodworks_district_"+std::string(district<10?"0":"")+std::to_string(district);
     if (g_music != bed) g_sfx.loop("music",g_music=bed,-23);
   }
-  if (g_game.rec.contains("music_by")) // "music_by": the title, a danger, a match's moment (Game::music_now) swap the loop
+  if (!g_game.doomer_hud() && g_game.rec.contains("music_by")) // "music_by": the title, a danger, a match's moment (Game::music_now) swap the loop
     if (std::string m = g_game.music_now(); m != g_music) g_sfx.loop("music", g_music = m, -24.0f);
   if (float v = g_game.options.value("volume", 1.0f); v != Sfx::master) g_sfx.set_master(v), worker_post("volume", std::to_string(v)); // the pause menu's VOLUME: this worker's sounds and the room's
-  watch(dt, in, h);
+  if (!g_game.doomer_hud()) watch(dt, in, h);
   if (g_ed.on) return ed_frame(dt, in); // the level editor: the game stands still
   bool focused = h.focused, typing = h.typing;
   if (g_mouse_look && ((!focused && g_focused) || (typing && !g_typing))) mouse(false); // the window lost focus, a prompt box took the cursor
   if (g_game.box && focused && !g_focused) g_game.box->_mouse_sync(true); // sandbox.gd: alt-tab back into the window
+  if (g_game.doomer_hud() && ((!focused && g_focused) || (typing && !g_typing)))
+    g_game.doomer_pause(true);
   g_focused = focused, g_typing = typing;
+  if (g_game.doomer_hud() && focused && !typing) {
+    const auto down = [&](int key) { return in.keys[key] ? 1.f : 0.f; };
+    g_game.doomer_input({down(SDL_SCANCODE_D)-down(SDL_SCANCODE_A),
+                         down(SDL_SCANCODE_W)-down(SDL_SCANCODE_S)},
+                        in.keys[SDL_SCANCODE_SPACE], (in.mouse_buttons & 1) != 0,
+                        in.keys[SDL_SCANCODE_R]);
+  }
   static uint32_t held; // the sandbox's mine and use buttons, pressed and let go (SDL: left 1, right 4)
   if (g_game.box && !g_game.ai && !typing)
     for (auto [bit, button] : {std::pair{1u, 1}, std::pair{4u, 2}})
@@ -841,6 +922,7 @@ static void frame(float dt, const ShmInput& in) {
   if (g_game.orbit) g_game.orbit->buttons = in.mouse_buttons; // aim (right) and lock-on (middle), orbit.h
   if (g_game.top) g_game.top->pointer = {in.mouse_x, in.mouse_y}, g_game.top->buttons = in.mouse_buttons, g_game.top->w = kWidth, g_game.top->h = kHeight; // mouse aim, click-to-move (top_down.h)
   g_game.typing = typing, g_game.keys = in.keys, g_game.pad = h.pad;
+  if (g_game.moba) PM::pointer(g_game,in,focused && !typing,dt);
   PlatformFight::pointer(g_game, in, focused && !typing);
   Floodworks::pointer(g_game, in, focused && !typing);
   // the input notice, once a load, for a human player; here, not in physics(), so sims and check pictures never show it
@@ -862,7 +944,12 @@ static void frame(float dt, const ShmInput& in) {
     for (int steps = 0; g_acc >= 1.0f / 60 && steps < 8; steps++) { // Godot's physics: 60 fixed steps a second
       g_acc -= 1.0f / 60;
       glm::vec3 was = stepped_from = g_game.player.position;
+      const auto* shooter = g_game.doomer_hud();
+      const bool doomer = shooter && shooter->screen == Doomer::Screen::Gameplay &&
+                          shooter->activity != Doomer::Activity::Loading;
+      if (doomer) g_doomer_audio.begin_step();
       g_game.physics(1.0f / 60);
+      if (doomer) g_doomer_audio.end_step();
       float d = glm::length(glm::vec2(g_game.player.position.x - was.x, g_game.player.position.z - was.z));
       if (g_game.state == "play" && d < 5.0f) g_walked += d; // a hand-back jump is not walking
     }
@@ -888,6 +975,13 @@ static void frame(float dt, const ShmInput& in) {
   static uint32_t buttons;
   const glm::vec2 previous_pointer = g_pointer;
   g_pointer = {in.mouse_x, in.mouse_y}; // worker.cpp has already mapped the pointer back into the native picture
+  if (g_game.doomer_hud()) {
+    Ui::approved_title_pointer(g_game,g_pointer,kWidth,kHeight,(in.mouse_buttons & 1) != 0,
+                               (buttons & 1) != 0,g_pointer != previous_pointer,focused && !typing);
+    g_doomer_audio.sync(g_game);
+    buttons = in.mouse_buttons;
+    return;
+  }
   const bool approved_title = Ui::approved_title_pointer(g_game, g_pointer, kWidth, kHeight, (in.mouse_buttons & 1) != 0,
                                                          (buttons & 1) != 0, g_pointer != previous_pointer, focused && !typing && !g_ed.on);
   bool shift = in.keys[SDL_SCANCODE_LSHIFT] || in.keys[SDL_SCANCODE_RSHIFT];
@@ -900,6 +994,7 @@ static void frame(float dt, const ShmInput& in) {
 }
 
 static void post(uint8_t* px, int w, int h) {
+  if (builder_preview.active) return;
   if (hud_frame()) return hud_draw(g_game, px, w, h, g_pointer);
   if (!g_ed.on) return g_game.seats ? Seats::hud(g_game, px, w, h, g_pointer, w != kWidth || h != kHeight) : hud_draw(g_game, px, w, h, g_pointer); // seats: each one's share
   for (int d = -6; d <= 6; d++) // the editor: a cross in the middle (the spawn button's aim), no HUD

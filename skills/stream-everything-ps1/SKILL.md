@@ -5,6 +5,11 @@ description: Build or change the PS1-style fake stream in Ore Engine (C++, `engi
 
 # Stream Everything PS1
 
+**COPYRIGHT STOP — ASK THE OWNER IMMEDIATELY.** If a copyright restriction blocks any part of a request, pause that part, report the exact issue and ask the owner how to proceed. Never independently rename, replace, redesign, reinterpret, retry through another worker or change the prompt to avoid the restriction. Keep the original brief intact. Wait for an explicit choice and any required source material. Apply only a permitted option. This overrides automatic fallback and minimal-change instructions for copyright cases, including in delegated and resumed work.
+
+**Planning owns the complete 1:1 handoff.** For each model, including every roster entry, supply approved full-resolution views, dimensions, camera poses, precise contours, material and UV boundaries, occluded surfaces, scale, rig and attachment points, placement, collision and verification frames. Planning resolves missing information. Modelling reproduces the package exactly, checks the blockout first, then matches pixels without making new design decisions. Return incomplete packages to planning.
+
+
 Ore Engine: C++ in `engine/`, the shell `OreEngine.exe` plus the workers `ore_game.exe` and `ore_room.exe`. The old
 Godot project was removed on 28 Nov 2026; `engine/judging/port_status.md` maps each old file to its C++ home.
 The screen: the game on a television (left), live chat on a monitor and the streamer in their room (right).

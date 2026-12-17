@@ -1,12 +1,11 @@
-"""Read the coding agent's streaming output and keep a compact, live Ore progress journal."""
+"""Write Ore progress journals and decode historical usage records."""
 from datetime import datetime, timezone
 import json
-import subprocess
-from ore_usage import COUNTS, track_call
-from ore_background import background_console
+import threading
+from ore_usage import COUNTS
 
 
-JUDGE_START_UNAVAILABLE = 78
+_journal_append_lock = threading.Lock()
 
 
 def message_counts(usage):
@@ -89,83 +88,5 @@ class SessionUsage:
 def record_event(journal, event, **fields):
     if journal:
         row = {"time": datetime.now(timezone.utc).isoformat(timespec="seconds"), "event": event, **fields}
-        with journal.open("a", encoding="utf-8") as stream:
+        with _journal_append_lock, journal.open("a", encoding="utf-8") as stream:
             stream.write(json.dumps(row, ensure_ascii=False) + "\n")
-
-
-def run_session(command, directory, env, prompt, log, journal, agent="ore-judge", report_out=None):
-    with track_call("claude", agent, root=directory) as meter:
-        meter.subscription = "ANTHROPIC_API_KEY" not in env
-        return _run(command, directory, env, prompt, log, journal, SessionUsage(meter), report_out)
-
-
-def _run(command, directory, env, prompt, log, journal, usage, report_out=None):
-    workers = {}
-    report = None
-    acted = False
-    unavailable = False
-
-    def record(event, **fields):
-        record_event(journal, event, **fields)
-
-    record("launch")
-    with subprocess.Popen(command, cwd=directory, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                          stderr=log, **background_console()) as process:
-        try:
-            process.stdin.write(prompt.encode("utf-8"))
-        except BrokenPipeError:
-            pass
-        finally:
-            try:
-                process.stdin.close()
-            except BrokenPipeError:
-                pass
-        for line in process.stdout:
-            try:
-                data = json.loads(line)
-            except ValueError:
-                print(line.decode("utf-8", "replace").strip(), file=log, flush=True)
-                continue
-            if not isinstance(data, dict):
-                continue
-            usage.observe(data)
-            kind = data.get("type")
-            if kind == "assistant":
-                error = data.get("error")
-                unavailable |= error in ("authentication_failed", "rate_limit", "billing_error")
-                acted |= not error and any(b.get("type") in ("text", "tool_use") for b in (data.get("message") or {}).get("content", []) if isinstance(b, dict))
-            if kind == "rate_limit_event":
-                unavailable |= (data.get("rate_limit_info") or {}).get("status") == "rejected"
-            if kind == "system" and data.get("subtype") == "init":
-                record("coordinator_started", model=data.get("model"))
-            elif kind == "system" and data.get("subtype") in ("task_started", "task_notification"):
-                record(data["subtype"], task=data.get("task_id"), tool=data.get("tool_use_id"),
-                       status=data.get("status"))
-            elif kind == "result" or (kind is None and "is_error" in data):
-                report = data
-                if report_out is not None:
-                    report_out.update(data)
-                print(json.dumps(data, ensure_ascii=False), file=log, flush=True)
-            elif kind in ("assistant", "user"):
-                content = data.get("message", {}).get("content", [])
-                for block in content if isinstance(content, list) else ():
-                    if not isinstance(block, dict):
-                        continue
-                    if block.get("type") == "tool_use" and block.get("name") in ("Agent", "Task"):
-                        assignment = block.get("input") or {}
-                        worker = assignment.get("subagent_type", "agent")
-                        workers[block.get("id")] = worker
-                        record("worker_dispatched", worker=worker, id=block.get("id"),
-                               description=assignment.get("description") or worker,
-                               background=bool(assignment.get("run_in_background")))
-                    elif block.get("type") == "tool_result" and block.get("tool_use_id") in workers:
-                        worker = workers.pop(block["tool_use_id"])
-                        record("worker_tool_returned", worker=worker, id=block["tool_use_id"],
-                               error=bool(block.get("is_error")))
-        code = process.wait()
-    failed = report is None or report.get("is_error", True) or bool(report.get("permission_denials"))
-    status = code or int(bool(failed))
-    if status and unavailable and not acted:
-        status = JUDGE_START_UNAVAILABLE
-    record("coordinator_exited", code=status)
-    return status

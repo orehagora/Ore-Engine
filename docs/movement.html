@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ore authoring · Movement tree</title>
+<style>
+body{max-width:62rem;margin:4vh auto;padding:0 1rem;background:#122029;color:#eef6fc;font:17px/1.5 system-ui}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:2rem}
+h1,h2{line-height:1.15} h2{font-size:1.2rem}a,small,output{color:#8ee6cd}
+fieldset{border:0;border-left:2px solid #54737b;margin:.4rem 0 .4rem 1rem;padding:0 0 0 1rem}
+fieldset:disabled{opacity:.6}label{display:block;padding:.25rem 0}input{accent-color:#80ebce}
+textarea{box-sizing:border-box;width:100%;background:#08151d;color:#defaff;padding:.8rem;font:15px/1.5 monospace}
+button{background:#8ee6cd;color:#122029;padding:.55rem 1rem;border:none;border-radius:.25rem;font-weight:bold;cursor:pointer}
+</style>
+<small>ORE ENGINE / HAND AUTHORING</small>
+<h1>Movement tree</h1>
+<p>Choose moves for a Walking sim record. Switch off Dash to see its branch go inactive.
+The choices return when you switch it back on. This local example writes nothing to your project.</p>
+<main>
+<section id="tree">
+<h2>Walking</h2>
+<label><input type="checkbox" id="dash" checked> Dash</label>
+<fieldset id="branch" aria-label="Dash options">
+<label><input type="checkbox" id="dash_aim"> Aim the dash</label>
+<label><input type="checkbox" id="dash_freeze" checked> Freeze for 0.05 seconds</label>
+<label><input type="checkbox" id="refills"> Refill crystals</label>
+<label><input type="checkbox" id="dream_blocks"> Dream blocks</label>
+</fieldset>
+<label><input type="checkbox" id="grip"> Climb walls</label>
+<label><input type="checkbox" id="bumpers"> Bumpers</label>
+<label><input type="checkbox" id="feather"> Feather flight</label>
+<label><input type="checkbox" id="wind"> Wind zones</label>
+<h2>Pieces to place in Level</h2>
+<output id="pieces"></output>
+</section>
+<section>
+<h2>Game record fields</h2>
+<textarea aria-label="JSON preview" id="preview" readonly rows="15"></textarea>
+<button id="copy">Copy JSON</button> <output id="status"></output>
+<p>Merge the <code>platformer</code> member into your record. Copy only the fields you want to change if you already tuned movement. Keep your existing level data.</p>
+</section>
+</main>
+<p>In Studio, use <b>Prompts → game → Edit record → Save record</b>. Load the saved title again, then use <b>Level → Edit the game</b>. See the <a href="AUTHORING.md">authoring guide</a> for a first record and linked levels.</p>
+<script>
+const byId = id => document.getElementById(id);
+const kinds = {refills:'refill_crystal', dream_blocks:'dream_block', bumpers:'bumper', feather:'feather', wind:'wind_zone'};
+function update() {
+  byId('branch').disabled = !byId('dash').checked;
+  const platformer = {};
+  for (const box of document.querySelectorAll('#tree input')) {
+    const active = box.checked && !box.matches(':disabled');
+    platformer[box.id] = box.id === 'dash_freeze' ? (active ? 0.05 : 0) : active;
+  }
+  byId('preview').value = JSON.stringify({platformer}, null, 2);
+  byId('pieces').textContent = Object.keys(kinds).filter(key => platformer[key]).map(key => kinds[key]).join(', ') || 'No special pieces needed.';
+  byId('status').textContent = '';
+}
+byId('tree').onchange = update;
+byId('copy').onclick = async () => {
+  const preview = byId('preview');
+  try {
+    await navigator.clipboard.writeText(preview.value);
+    byId('status').textContent = 'Copied';
+  } catch {
+    preview.select();
+    byId('status').textContent = 'Press Ctrl+C to copy';
+  }
+};
+update();
+</script>
+</html>

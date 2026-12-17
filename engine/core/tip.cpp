@@ -11,6 +11,13 @@ static std::string field(const Json& obj, const char* key) {
   return it != obj.end() && it->is_string() ? it->get<std::string>() : std::string{};
 }
 
+std::string ChatColours::resolve(const StreamAudience& chat) {
+  const auto identity = chat.provider + ":" + (chat.user_id.empty() ? "name:" + to_lower(chat.viewer) : "id:" + chat.user_id);
+  if (!chat.colour.empty()) return selected[identity] = chat.colour;
+  auto found = selected.find(identity);
+  return found == selected.end() ? std::string{} : found->second;
+}
+
 std::optional<StreamAudience> read_stream_audience(const Json& message, const std::string& room) {
   if (room.empty() || field(message, "type") != "message") return {};
   const auto data = message.find("data");
@@ -27,6 +34,11 @@ std::optional<StreamAudience> read_stream_audience(const Json& message, const st
       if (role == "bot") return {};
     StreamAudience chat{StreamAudience::Chat, field(*data, "id"), field(author, "name"), field(*data, "text"), field(author, "id")};
     if (chat.viewer.empty()) chat.viewer = field(author, "login");
+    chat.provider = field(*data, "provider");
+    auto rgb = field(author, "color");
+    if (rgb.starts_with('#')) rgb.erase(0, 1);
+    if (rgb.size() == 6 && rgb.find_first_not_of("0123456789abcdefABCDEF") == std::string::npos)
+      chat.colour = to_lower(rgb);
     if (!chat.id.empty() && !chat.viewer.empty() && !chat.text.empty()) return chat;
   } else if (topic == "channel.activities" && field(*data, "channel") == room && field(*data, "type") == "subscriber") {
     const Json details = json_get(*data, "data");

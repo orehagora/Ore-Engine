@@ -1,5 +1,8 @@
 # Fixes and lessons (newest first)
 
+**COPYRIGHT STOP — ASK THE OWNER IMMEDIATELY.** If a copyright restriction blocks any part of a request, pause that part, report the exact issue and ask the owner how to proceed. Never independently rename, replace, redesign, reinterpret, retry through another worker or change the prompt to avoid the restriction. Keep the original brief intact. Wait for an explicit choice and any required source material. Apply only a permitted option. This overrides automatic fallback and minimal-change instructions for copyright cases, including in delegated and resumed work.
+
+
 Add an entry in the same turn as the fix: what went wrong, the cause, the change, and the rule for next time.
 
 ## 8 Dec 2026 — a real judge for streamer and room models

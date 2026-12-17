@@ -1,5 +1,6 @@
 """Speak text in any saved voice with Voice Tool. The voices (Voice Studio's four presets, moved over) are listed in
 $VOICE_TOOL_DIR/voices/voices.json; a voice with an "effect" gets tools/truth_effect.py applied after the clone.
+For Ore, pass the alias "ore" to use the owner's dry reference without the layered effect.
 
     $VOICE_TOOL_DIR/venv/Scripts/python tools/voice_say.py "<voice>" "<text>" <out.wav>
     $VOICE_TOOL_DIR/venv/Scripts/python tools/voice_say.py --list
@@ -39,7 +40,14 @@ def gen(velvet, text, voice, out):
     return out
 
 
+def ore(velvet, text, out):
+    """Ore uses the original recording directly, without the Truth effect."""
+    return gen(velvet, text, VOICES / registry["truth voice"]["reference"], out)
+
+
 def say(velvet, voice, text, out):
+    if voice == "ore":
+        return ore(velvet, text, out)
     v = registry[voice]
     out = Path(out)
     dry = out.with_suffix(".dry.wav") if v.get("effect") else out

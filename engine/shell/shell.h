@@ -106,6 +106,7 @@ bool note_set_text(const std::string& text);                       // the open n
 std::vector<std::string> notes_list(const char* folder);           // "open" / "fixed"
 bool note_fixed(const std::string& path);
 extern bool g_auto_generation;
+extern std::string g_studio_mechanic;
 inline constexpr int agent_stopped_code = 0x53544f50;
 HANDLE start_agent(const char* const* args);
 bool agent_finished(HANDLE process, int& code);

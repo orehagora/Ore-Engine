@@ -29,6 +29,7 @@
 #include "roads.h"
 #include "gd.h"
 #include <cctype>
+#include <cstdio>
 #include "library.h"
 #include "mechanic_overlays.h"
 #include "units/air_jump.h"
@@ -86,18 +87,43 @@
 #include "cams.h"
 #include "versus.h"
 #include "platform_fight.h"
+#include "pm_session.h"
 #include "floodworks.h"
 #include <SDL3/SDL_scancode.h>
 #include <SDL3/SDL_keyboard.h>
 #include <cmath>
 #include <climits>
 #include "seats.h"
+
+#ifdef ORE_ROOF_MARKET_VERIFY
+#include "roof_market/integration/campaign.h"
+
+roof_market::ActionMask roof_market::keyboard_action(SDL_Scancode key) {
+  using roof_market::Action;
+  switch (key) {
+  case SDL_SCANCODE_A: return bit(Action::Left);
+  case SDL_SCANCODE_D: return bit(Action::Right);
+  case SDL_SCANCODE_LSHIFT: case SDL_SCANCODE_RSHIFT: return bit(Action::Run);
+  case SDL_SCANCODE_SPACE: return bit(Action::Jump);
+  case SDL_SCANCODE_W: return bit(Action::Climb);
+  case SDL_SCANCODE_S: return bit(Action::Consent);
+  case SDL_SCANCODE_LCTRL: case SDL_SCANCODE_RCTRL: return bit(Action::Crouch);
+  case SDL_SCANCODE_Q: return bit(Action::Fire);
+  case SDL_SCANCODE_ESCAPE: return bit(Action::Back);
+  case SDL_SCANCODE_F12: return bit(Action::Keys);
+  case SDL_SCANCODE_RETURN: case SDL_SCANCODE_KP_ENTER: return bit(Action::Accept);
+  default: return 0;
+  }
+}
+#endif
 #include "extras_e.h"
 #include "pace.h"
 #include <ctime>
 #include <filesystem>
 #include <glm/gtc/matrix_transform.hpp>
+#include <utility>
 using nlohmann::json;
+#include "doomer_sim.inc"
 
 static const char* BOT_LOG = "res://library/bot_log.json";
 static const char* FIXES[] = {"jump", "left", "right", "back"};
@@ -186,6 +212,10 @@ static json with_level_file(json r) {
 Game::Level Game::prepare(const json& r, const Json* keep) {
   ORE_HOOK("prepare");
   Level l;
+  if (r.contains("doomer_shooter")) {
+    l.rec = r;
+    return l; // This opt-in consumes the authored survey directly.
+  }
   json authored = with_level_file(r);
   const bool has_overlays = authored.contains("mechanic_overlays");
   if (has_overlays) {
@@ -248,6 +278,7 @@ void Game::save_options() const { write_atomic(user_file("sandbox_options.json")
 
 void Game::free_all() {
   ORE_HOOK("free");
+  doomer.reset();
   if (relay) relay->release();
   relay.reset();
   air_jump.reset();
@@ -266,6 +297,7 @@ void Game::free_all() {
   adv = nullptr;
   stalker = nullptr;
   versus = nullptr;
+  moba.reset();
   platform_fight.reset();
   floodworks.reset();
   phys = nullptr;
@@ -689,12 +721,65 @@ void Game::reset_relay_keys() {
 void Game::load_record(Level&& l) {
   ORE_HOOK("setup");
   const bool continuing_load = _go == 1 || _go == 3;
+  const double carried_time = _go == 1 && _carry_speedrun_timer ? _speedrun_seconds : 0;
+  _carry_speedrun_timer = false;
   const float prior_load_time = continuing_load && state == "loading" ? load_t : 0.f;
   if (!continuing_load) transfer_screen = Relay::look(l.rec) == "portal2" ? "entry" : "";
   set_pause(false);
   Progress::save_before_leaving(*this); // use the old record before replacing it
   free_all();
   rec = l.rec;
+  if (rec.contains("doomer_shooter")) {
+    doomer = std::make_shared<Doomer::Runtime>();
+    fp = true;
+    has_gen = false;
+    stance.reset();
+    orbit.reset();
+    cams.reset();
+    cursor.reset();
+    top.reset();
+    side.reset();
+    ui.reset();
+    seats.reset();
+    map.reset();
+    rides.reset();
+    clk.reset();
+    trig.reset();
+    talk.reset();
+    prog.reset();
+    xi.reset();
+    xg.reset();
+    xf.reset();
+    xh.reset();
+    approved_play_armed = approved_pointer_mode = false;
+    happened.list.clear();
+    _go = 0;
+    _want = nullptr;
+    _speedrun_seconds = 0;
+    hud.clear();
+    hud_visible = true;
+    if (doomer->configure(rec,true)) {
+      level.env = doomer->world.env;
+      _speedrun_timer = doomer->hud.timer_enabled;
+      doomer->spawn(*this);
+      if (doomer->stage.number == 1) {
+        doomer->hud.screen = Doomer::Screen::Title;
+        doomer->hud.activity = Doomer::Activity::Ready;
+        state = "title";
+      }
+    } else {
+      _speedrun_timer = false;
+      doomer->hud.activity = Doomer::Activity::LoadFailed;
+      state = "title";
+      if (status) status("doomer shooter: invalid authored stage");
+    }
+    pause_on = false;
+    if (sfx) sfx("new_game_loaded");
+    if (mouse) mouse(state == "play");
+    return;
+  }
+  _speedrun_timer = rec.value("genre", "Walking sim") == "Walking sim" && rec.value("speedrun_timer", json()) == true;
+  _speedrun_seconds = _speedrun_timer ? carried_time : 0;
   input_noted = false, input_note_t = 0;
   relay = Relay::make(rec);
   keymap = key_table(rec), use_near.clear();
@@ -732,6 +817,8 @@ void Game::load_record(Level&& l) {
   plat = Plat::make(rec); // platformer_movement: null without "platformer"
   pace = Pace::make(rec); // pace.h: the auto-player's human pace and the built_until edge (null: neither)
   stance = rec.contains("stances") && rec["stances"].is_object() ? std::make_shared<Stance>(rec["stances"], rec) : nullptr, stand = 1; // movement_stances_stamina
+  jump_stamina_cost = !box && !plat && rec.value("genre", "Walking sim") == "Walking sim"
+    ? std::max(0.0f, num(rec, "jump_stamina", 0)) : 0;
   if (orbit) fp = true; // its controls are first person's (W walks where the camera looks); the camera and the body are its own
   side = rec.contains("side") && rec["side"].is_object() && !box ? std::make_shared<Side>(rec) : nullptr; // side_view_mode
   if (side) fp = false;
@@ -803,6 +890,7 @@ void Game::load_record(Level&& l) {
   load_t = prior_load_time;
   platform_fight = PlatformFight::make(rec);
   PlatformFight::attach(*this);
+  PM::attach(*this);
   floodworks = Floodworks::make(rec);
   Floodworks::attach(*this);
 }
@@ -849,6 +937,7 @@ void Game::_reset() {
   _t = _stuck_t = _fix_t = 0;
   _tries = 0;
   if (air_jump) air_jump->load(json::object());
+  jump_stamina = {};
   _linger = 0;
   _dest = _glance = _grid_at = glm::vec3(INF);
   player.position = v3(rec.value("start", json{0, 0, 0}));
@@ -879,6 +968,8 @@ static json record_of(const std::string& key) { // a game record of the library 
   const Json& lib = Lib::read_ref(Lib::PROMPTS, Json::object());
   return lib.contains("game") && lib["game"].contains(key) && lib["game"][key].is_object() ? json::parse(lib["game"][key].dump()) : json();
 }
+
+#include "doomer_session.inc"
 
 static std::string saved_stage_for(const json& stages, const std::string& chain, const json& record) {
   const auto checkpoint = stages.find(chain);
@@ -943,6 +1034,7 @@ void Game::_menu_hud() { // the game's name, a blank line, one item a line (the 
 }
 
 void Game::_start() {
+  if (_go != 2) _speedrun_seconds = 0; // Menu start. A queued load already chose whether to carry the clock.
   state = "play", human_s = bot_s = 0;
   set_flag("results_open", false);
   set_flag("results_acknowledged", false);
@@ -950,6 +1042,14 @@ void Game::_start() {
   if (box) box->_ui_dirty = true; // the hotbar and crosshair appear
   if (Relay::look(rec).empty()) sfx("game_start");
   happened("start", "");
+}
+
+std::string Game::speedrun_time_text() const {
+  if (!_speedrun_timer) return {};
+  const auto centis = static_cast<long long>(std::min(_speedrun_seconds * 100, 1e15));
+  char time[32];
+  std::snprintf(time, sizeof time, "%02lld:%02lld.%02lld", centis / 6000, centis / 100 % 60, centis % 100);
+  return time;
 }
 
 // Up / down (W / S, arrows) and Enter / Space for the human; the auto-player takes the last item (CONTINUE if there,
@@ -1046,6 +1146,7 @@ bool Game::relay_result(float delta) {
 }
 
 void Game::menu_choose(int i) {
+  if (doomer) { if (i == 0) doomer_action(Doomer::HudAction::Activate); return; }
   if (state != "title" || !_want.is_null() || worker_busy()) return; // a prompt is building: it owns the library
   if (tactical_hub() && tac->results_up) { // the results picture: MENU (1) closes it, PLAY AGAIN (0) queues again
     tac->results_up = false;
@@ -1249,6 +1350,8 @@ void Game::_notice(float delta) {
 
 void Game::physics(float delta) {
   ORE_HOOK("physics");
+  if (doomer) { doomer_tick(); return; }
+  if (moba) return PM::tick(*this);
   if (platform_fight) return PlatformFight::tick(*this);
   if (floodworks) return Floodworks::tick(*this);
   if (rec.is_null()) return;
@@ -1256,6 +1359,7 @@ void Game::physics(float delta) {
     Game& game;
     ~EndOfStep() { Progress::flush_autosave_event(game); }
   } end_of_step{*this};
+  const double elapsed_step = delta;
   if (xg) delta = xg->scale(delta); // extras_g hit_feedback: the step slowed for a moment after a hit
   if (tac) delta = tac->scale(delta);
   Ach::tick(*this, delta); // live play only (ach is null in sims and checks)
@@ -1319,6 +1423,7 @@ void Game::physics(float delta) {
   if (!_want.is_null() && !worker_busy()) { // a level asked for (Continue, New game, the next one): behind the loading screen
     json r = std::move(_want);
     _want = nullptr;
+    if (state == "play" && _speedrun_timer && key_of(rec) == key_of(r)) _carry_speedrun_timer = true;
     transfer_screen.clear();
     if (Relay::look(r) == "portal2") {
       const auto source_map = [](const json& record) {
@@ -1380,6 +1485,7 @@ void Game::physics(float delta) {
         json p = levels();
         p[chain] = next; // Continue comes back here
         write_atomic(user_file("levels.json"), p.dump(1));
+        _carry_speedrun_timer = _speedrun_timer;
         _want = r;
       }
     }
@@ -1391,6 +1497,7 @@ void Game::physics(float delta) {
       accept = false;
       return;
     }
+    if (_speedrun_timer && !pause_on && !(xj && xj->paused)) _speedrun_seconds += elapsed_step;
     if (map) (ORE_HOOK("physics.map"), Map::tick(*this, delta)); // maps_radar_fog: explored cells, area names, the map screen (its keys: the body stands), pictures
     if (orbit) (ORE_HOOK("physics.orbit"), orbit->tick(*this, delta)); // third_person_camera_and_aim: aim mode, lock-on, the camera's distance
     if (shot && box && !pause_on) shot->tick(*this, delta); // aim_power_shot (shot.h)
@@ -1573,6 +1680,10 @@ void Game::_aim(float delta) {
 
 // Mouse look (the human, first person): applied at once, no smoothing; pitch stops short of straight up or down.
 void Game::look(glm::vec2 rel) {
+  if (doomer) {
+    if (doomer->hud.activity == Doomer::Activity::Playing) doomer->input.look += rel;
+    return;
+  }
   if (Pieces::drag_door(*this, rel.x)) return;
   if (state == "loading" || state == "title") return; // the main menu: the view stays put
   yaw = wrapf(yaw - rel.x * look_speed, -PI, PI);
@@ -1586,6 +1697,7 @@ void Game::set_ai(bool on) {
 }
 
 void Game::set_pause(bool v) { // pause.gd set_on (the non-sandbox panel)
+  if (doomer) { doomer_pause(v); return; }
   if (v == pause_on) return;
   pause_on = v;
   page = 0, said = "";
@@ -1805,6 +1917,12 @@ static bool ladder_velocity(const Game& g, float delta, glm::vec3& velocity) {
 
 void Game::_move(float delta) {
   ORE_HOOK("move");
+  const bool charge_jump = jump_stamina_cost > 0 && state == "play";
+  if (charge_jump && !stance) {
+    jump_stamina.rest += delta;
+    if (jump_stamina.rest >= 1.0)
+      jump_stamina.stamina = std::min(jump_stamina.max, jump_stamina.stamina + 20.0 * delta);
+  }
   glm::vec3 ladder;
   if (ladder_velocity(*this, delta, ladder)) {
     if (player.on_floor && ladder.y > 0) happened("climb", "");
@@ -1840,7 +1958,7 @@ void Game::_move(float delta) {
   if (stance && stance->climbing) v.y = stance->climb_speed(); // a box marked "climb"
   if (!afloat && want.y > 0 && player.on_floor && gravity > 0) { // (no lift from zero gravity: extras_i pushes off itself)
     const float jump = GroundMove::jump_height(rec, num(m, "jump", 1));
-    if (jump > 0) {
+    if (jump > 0 && (!charge_jump || (stance ? stance->spend(jump_stamina_cost) : jump_stamina.spend(jump_stamina_cost)))) {
       v.y = sqrtf(2.0f * gravity * jump);
       sfx("jump");
     }
@@ -1880,13 +1998,17 @@ void Game::_move(float delta) {
 void Game::sfx_at(const std::string& id, glm::vec3 at) {
   if (xi) xi->jolt(id, glm::distance(player.position, at)); // a blast near: the camera shakes (extras_i camera_shake "blasts")
   if (!sfx) return;
-  const auto pa = rec.find("positional_audio");
-  if (pa == rec.end() || !pa->is_object()) return sfx(id);
+  json doomer_audio{{"range",26},{"per_doubling",4},{"wall_db",8}};
+  const auto settings = rec.find("positional_audio");
+  const auto* pa = settings != rec.end() && settings->is_object() ? &*settings :
+                   doomer ? &doomer_audio : nullptr;
+  if (!pa) return sfx(id);
   const glm::vec3 ear = player.position + glm::vec3(0, EYE, 0), to = at - ear;
   const float range = pa->value("range", 40.0f), d = glm::length(to);
   if (d > range) return; // too far to hear
   float db = pa->contains("per_doubling") ? -pa->value("per_doubling", 6.0f) * log2f(std::max(1.0f, d)) : -pa->value("fall_db", 24.0f) * d / std::max(1.0f, range), pan = 0;
-  if (guns && !guns->clear(ear, at)) db -= pa->value("wall_db", 8.0f); // through a wall: duller
+  if ((guns && !guns->clear(ear, at)) || (doomer && doomer->world_cast(ear,at-ear,0,false).t < .999f))
+    db -= pa->value("wall_db", 8.0f); // through a wall: duller
   if (tac && match) // deafened (an ability's "deaf"): the world's placed sounds all but gone for the player
     for (int i = 0; i < (int)match->seats.size(); i++)
       if (match->seats[i].player && tac->has(i, "deafened")) db -= pa->value("deaf_db", 24.0f);
@@ -2159,6 +2281,7 @@ void Game::_creatures(World& w, Chunk c) {
 }
 
 void Game::process(float delta, glm::vec3 cam) {
+  if (doomer) return;
   ORE_HOOK("frame");
   body.at = glm::rotate(glm::translate(glm::mat4(1), player.position), body_yaw, {0, 1, 0});
   if (orbit) (ORE_HOOK("frame.orbit"), orbit->pose(*this, delta)); // the body faces the aim; its clip in the sandbox
@@ -2194,8 +2317,9 @@ void Game::process(float delta, glm::vec3 cam) {
   if (life) (ORE_HOOK("frame.life"), Life::frame(*this, delta)); // the residents' walk and idle clips
 }
 
-void Game::draw(const glm::mat4&) const {
+void Game::draw(const glm::mat4& view) const {
   ORE_HOOK("draw");
+  if (doomer) { doomer->draw(*this,view); return; }
   if (ui && ui->screen && GridBoard::render(*this)) return; // a grid board's 3D blocks ("blocks") are the whole picture
   world_draw(level);
   if (relay) relay->draw();
@@ -2275,6 +2399,7 @@ json Game::save() const {
           {"roam", vec(_roam)}, {"dest", vec(_dest)}, {"dest_kind", _dest_kind}, {"glance", vec(_glance)}, {"fix", _fix}, {"fix_key", _fix_key},
           {"biome", _biome}, {"tries", _tries}, {"air", _air}, {"seen", seen}, {"found", found}, {"noticed", noticed}, {"creatures", k},
           {"turns", t}, {"boss_tries", boss_tries}, {"tune", tune}, {"clip", body.clip}, {"chain", chain}, {"menu", menu_sel}};
+  if (_speedrun_timer) out["speedrun_seconds"] = _speedrun_seconds;
   if (arena) (ORE_HOOK("save.arena"), out["arena"] = arena->save());
   if (phys) (ORE_HOOK("save.phys"), out["phys"] = phys->save());
   if (prog) (ORE_HOOK("save.prog"), out["prog"] = Progress::dump(*this));
@@ -2319,6 +2444,11 @@ json Game::save() const {
 
 void Game::load(const json& j) {
   ORE_HOOK("load");
+  if (_speedrun_timer) {
+    const auto elapsed = j.find("speedrun_seconds");
+    const double seconds = elapsed != j.end() && elapsed->is_number() ? elapsed->get<double>() : 0;
+    _speedrun_seconds = std::isfinite(seconds) && seconds >= 0 ? seconds : 0;
+  }
   if (!(worker_boxes().live && platform_fight)) ai = j.value("ai", ai);
   state = j.value("state", state), wins = j.value("wins", 0), stuck_waits = j.value("stuck_waits", 0);
   discoveries = j.value("discoveries", 0), yaw = j.value("yaw", 0.0f), pitch = j.value("pitch", 0.0f), body_yaw = j.value("body_yaw", 0.0f);
@@ -2406,6 +2536,7 @@ std::string Game::plan() {
   if (xe) if (std::string s = xe->plan(*this); !s.empty()) return s; // extras_e.h: its errand
   if (std::string s = Talk::plan(*this); !s.empty()) return CharBuild::note(*this, s); // a conversation: its goal and the choice it takes
   if (std::string s = Ui::plan(*this); !s.empty()) return CharBuild::note(*this, s + Abl::plan(*this)); // screen mode or a panel: the ui's goal and plan (and the effects it simulated)
+  if (moba) return rec.value("prompt", "Procedural Moba");
   if (platform_fight) return PlatformFight::plan(*this);
   if (floodworks) return Floodworks::plan(*this);
   if (versus) return CharBuild::note(*this, versus->plan(*this)); // versus_fighting_core: the bout and the move it makes

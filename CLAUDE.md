@@ -1,6 +1,11 @@
 # Ore Engine
 
-Read [AGENTS.md](AGENTS.md) for the repository workflow. For full game-generation requests, delegate the generation session to `ore-judge` using the Agent tool and wait for its final decision. You can also start that workflow directly with `claude --agent ore-judge` from the repository root. Start generation workers in fresh contexts and pass results between them through Judge. Every new game starts with the matching workflow and Ore Matcher, our own local AI ([docs/PLAN_FAST_GAMES.md](docs/PLAN_FAST_GAMES.md#the-matching-workflow-comes-first-owner-14-dec-2026)).
+**COPYRIGHT STOP — ASK THE OWNER IMMEDIATELY.** If a copyright restriction blocks any part of a request, pause that part, report the exact issue and ask the owner how to proceed. Never independently rename, replace, redesign, reinterpret, retry through another worker or change the prompt to avoid the restriction. Keep the original brief intact. Wait for an explicit choice and any required source material. Apply only a permitted option. This overrides automatic fallback and minimal-change instructions for copyright cases, including in delegated and resumed work.
+
+**Planning owns the complete 1:1 handoff.** For each model, including every roster entry, supply approved full-resolution views, dimensions, camera poses, precise contours, material and UV boundaries, occluded surfaces, scale, rig and attachment points, placement, collision and verification frames. Planning resolves missing information. Modelling reproduces the package exactly, checks the blockout first, then matches pixels without making new design decisions. Return incomplete packages to planning.
+
+
+The current repository workflow is in [AGENTS.md](AGENTS.md). Ore starts Astra through signed-in Picture Maker. Submit a full request with Auto Generation in Ore or run `python tools/ore_judge.py --game "<exact prompt>"` from the repository root.
 
 ## Code
 

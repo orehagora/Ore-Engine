@@ -1,5 +1,10 @@
 # Plan the complete game before production
 
+**COPYRIGHT STOP — ASK THE OWNER IMMEDIATELY.** If a copyright restriction blocks any part of a request, pause that part, report the exact issue and ask the owner how to proceed. Never independently rename, replace, redesign, reinterpret, retry through another worker or change the prompt to avoid the restriction. Keep the original brief intact. Wait for an explicit choice and any required source material. Apply only a permitted option. This overrides automatic fallback and minimal-change instructions for copyright cases, including in delegated and resumed work.
+
+**Planning owns the complete 1:1 handoff.** For each model, including every roster entry, supply approved full-resolution views, dimensions, camera poses, precise contours, material and UV boundaries, occluded surfaces, scale, rig and attachment points, placement, collision and verification frames. Planning resolves missing information. Modelling reproduces the package exactly, checks the blockout first, then matches pixels without making new design decisions. Return incomplete packages to planning.
+
+
 The production brief resolves the creative and technical decisions that coding, modeling, animation, audio and level assembly depend on. Keep one ordered record for the entire game and use stable IDs throughout. A chapter title, feature list, duration or visual mood is an outline. The production handoff requires actual player actions, state changes, solved routes, shot sequences and asset specifications. This is the **Planning** phase of the [five phases](../../docs/PLAN_FAST_GAMES.md#the-five-phases). Its fact base is the passed matcher output (`library/matching/out/<title>.json`) and its answer key (`library/matching/keys/<title>.json`). Where the key names only part of a set, such as 20 of 500 items, generate the rest from the same pattern and label them as generated. The [fun monitor](../../docs/PLAN_FAST_GAMES.md#the-fun-monitor) scores the plan against the [guide book](GUIDE_BOOK.md) checklists, and the plan writer follows each applicable rule's Planning line (chapters B, C, D, N, J, I). Where the book and the original disagree, accuracy to the original wins.
 
 ## 1. Start from the answer key
@@ -8,11 +13,42 @@ Read the passed matcher output and its answer key. Index each distinct map and r
 
 Plan only the main mode unless the prompt asks for more, and fit the section budgets to the Pre plan's [run length](../../docs/PLAN_FAST_GAMES.md#pre-plan-run-length).
 
-Plan one room at a time. Record what the player can see at entry, what decision is required, which rules change state, the result visible to the player, and how play recovers from a mistake.
-
 ## 2. Lock whole-game scope and make a row for every room
 
 Start with the [timing workflow](PLAYTIME_WORKFLOW.md), [achievement workflow](ACHIEVEMENT_WORKFLOW.md) and [actor roster](ACTOR_ROSTER_WORKFLOW.md). Fix the complete ordered route per mode, first-clear and all-achievement time budgets, control scheme, save points, endings, and any optional paths. Enumerate every room or other playable unit, even within a single map file. Assign a stable `level_id` and links to its entrance, exits and full walkthrough. For a catalogued title, `python tools/game_plan.py requirements <slug>` lists its audited mechanic needs (`library/title_mechanic_requirements.json`); `library/titles/MECHANICS_LEFT.md` (`python tools/mechanics_left.py`) lists the mechanics still not built.
+
+### Map planning order
+
+Complete these steps in order during Phase 2. Use diagrams and written records to plan the game. Wait for approval of the complete plan before creating playable maps, including temporary blockouts, test rooms, generated layouts, collision geometry and scripted placements.
+
+1. **Draw the overall map.** Show the starting point, every area, connections between areas, one-way passages, gates, shortcuts, checkpoints, return paths and endings. Distinguish required routes from optional branches. Give each area and connection a stable ID.
+2. **Place everything the player can collect.** List each item, ability, key, upgrade, collectible and reward. Record its source, area, room ID, location, acquisition conditions, earliest possible visit, persistence or consumption, and what it unlocks. Include shops, drops, quest rewards and optional pickups. For variable placements, specify the eligible locations and rules that guarantee required access. Mark rooms with no pickups explicitly.
+3. **Draw each area map.** Expand the overall map into connected rooms. Match each entrance to its destination and mark the pickups, gates, shortcuts, checkpoints and revisits from the collection plan. Reconcile every boundary with the neighboring area.
+4. **Plan each room from its area map.** Link the room's `level_id` to its area, connections and collection entries. Record the entry view, available actions, intended decision, changes to inventory and world state, visible feedback and recovery after a mistake. Complete the room checklist below for every room before production starts.
+
+For procedural games, apply the same order to the world structure, placement rules, area connections and room or chunk templates. Explain how each permitted arrangement preserves required routes before implementing the generator.
+
+### Clickable grid review
+
+For a continuous world, establish one seamless world-space plan before taking cell views. Use one terrain registration, one origin, one scale and one set of paths. Treat grid lines as a removable review overlay. Zoom and pan across boundaries without changing images. A cell must show the part of the master plan within its bounds, including every route through it. Never assemble a continuous level from independently composed cell illustrations. Keep isolated camera studies separate from the world map.
+
+Trace each route between its endpoints in both directions. Derive the cell list from the actual intersections, including exact grid-corner transitions. Verify matching coordinates, tangents, surface detail and collision on both sides of every seam. Compare overlapping native views at the same scale. A single centre frame cannot establish cell coverage.
+
+In Phase 2 publish a complete selectable grid for each map or level, including interiors and procedural layouts. Assign each cell a stable ID, coordinates, world bounds, scale, camera pose, neighbours and shared edge records. Save the original plan at full resolution. Record the seed and revision for generated layouts. Preserve earlier revisions for video and review.
+
+Use `python tools/ore_map_review.py path/to/manifest.json` and open the local report from Ore Studio with **Ctrl+Shift+G**. Link the report directly in the owner review. During Planning mark each absent game view pending. On each blockout, painted and stitched pass, select every cell and verify that the correct planning and native Ore frames open side by side at matching scale and pose. Retain the original images, synchronized magnification and full-size links. Include a separate playable camera view when different. Identify mockups, maquettes, fixtures and overlays explicitly. Never fill a missing capture with the reference or another cell.
+
+Verify every shared edge in both directions, including height, collision and route continuity. Record missing frames, unmatched pixels and disagreements. Keep visual sign-off pending for incomplete coverage. The map diagram, a minimap and a successful traversal each provide separate evidence.
+
+### One-to-one modelling handoff
+
+The approved planning images define the modelling target. Preserve the original pixels, version, image dimensions, camera projection and pose, world bounds, scale, anchors and overlay layers. Supply enough views to resolve depth. Mark inferred surfaces and missing views. For a level, divide the entire reference into indexed cells with shared world and image boundaries. Include the perimeter, empty cells and both sides of every seam.
+
+1. Reproduce the exact blockout first. Capture the actual geometry in Ore from the planned camera and a second angle. Verify footprints, heights, contacts, openings, walkable widths, routes and seam alignment. Resolve shape differences before locking geometry.
+2. Match surface pixels 1:1 on the locked model. Capture at the original dimensions with the same framing. Measure exact RGB agreement, mean absolute channel error and maximum channel error by cell. Preserve both full frames, difference views, source mappings and a separate account of labels, HUD, lighting and other overlays. Report any exclusions. Never substitute the planning frame for the render.
+3. Iterate on each discrepancy and retain the closest verified version. Only an all-pixel match is pixel-exact. Keep remaining differences open. Check gameplay scale and a second angle for depth and collision. For procedural levels, verify the complete reference layout before deriving growth rules, then retest its seed and neighboring sizes.
+
+### Room checklist
 
 For each level, include the following before producing it.
 
@@ -55,6 +91,21 @@ Give each sheet front, side, rear and three-quarter views as well as the relevan
 
 For example, a handheld spatial tool brief would show the pale protective housing, exposed dark mechanism, illuminated channel indicator, front aperture and the amount visible at the player's normal field of view. For a close recreation, check that the modeled housing wraps around the core as pictured, that the gaps remain visible, and that the aperture reads from the pickup and held angles. A solid box with a painted dot fails even if its overall size and palette match. Review the held pose, pickup view, both channel states and firing response. Once a representative asset passes, use its measured palette and rendering settings across the related family. This asset review belongs to the full-game plan.
 
+### In-game text
+
+Follow the [minimal in-game text rule](../../docs/PLAN_FAST_GAMES.md#minimal-in-game-text) for every game. List only owner-specified or explicitly approved text and values per state. An empty list means no text. Keep production labels, diagram legends and review captions outside the playable presentation. Check generated lettering and live text against the list before handoff.
+
+### Show the illustrated plan to the owner
+
+During Phase 2, show a visual walkthrough before handing work to modeling or HUD production. Use Picture Maker for the images. Present several distinct images for each complex area so the owner can judge how it looks and the workers can build it without guessing. A prompt list, a single overview or a text inventory leaves this step pending.
+
+1. Start with the whole environment and the normal gameplay camera. Show routes, entrances, focal interactions and exits in order. For variable layouts, compare small and large cases and show how a repeated section connects to its neighbors.
+2. Show the actors, props and structures in context and on separate multi-view sheets. Caption the scale, materials, moving parts and identity cues the modeler must preserve. Flag conflicting angles for correction.
+3. Walk through complete menu and HUD images at the target resolution, including navigation, selection, representative values and important state changes. Identify which interaction leads to the next view. Follow the [screen approval sequence](../../docs/PLAN_FAST_GAMES.md#design-menu-and-hud-art-before-implementation) before producing individual elements.
+4. Embed representative images in the review and link every full-resolution image in an indexed gallery. Record its plan entry, intended worker, generation source, workflow, job ID, revision and approval status. Label concepts and native captures separately. Keep missing or unreadable views pending and request review of corrected versions.
+
+Record the owner's review before production. Pass the same reviewed images and captions to the relevant workers. A gallery-level decision does not approve individual interface images.
+
 ### Reference sheets per category
 
 Plan a sheet for every asset in scope. Every view has a stable ID and names the asset, state and angle it shows.
@@ -92,6 +143,10 @@ For every asset, record how the player, other actors, movable props and relevant
 For a portal puzzler, typical rules are whether a rail stops the player, whether a held prop clears a doorway, and whether a dropped prop falls, passes through a portal or activates a plate. For a Hollow Knight-style platformer, plan foreground plants, background architecture, ledge tops and undersides, breakable scenery and hazard overlaps separately.
 
 ## 6. Run readiness checks and prepare the two handoffs
+
+**Map approval before dispatch.** Judge traces the planned route from the initial inventory to each ending and separately checks the collection route for all optional rewards. At every gate, show where the player obtained each prerequisite and whether it is still available. Check one-way travel, return visits, spent keys, death and checkpoint reloads. Resolve circular dependencies, inaccessible pickups, mismatched exits and missing room plans. For example, a key behind its own locked door fails review unless the plan proves another accessible route to it.
+
+Record the reviewed revision, links to the maps, collection list, room plans and route checks, and Judge's decision in the production brief. A passing checker alone does not establish approval. Each map assignment must cite the approved revision and its room IDs. On resume, refresh or repair, verify those links before dispatch. If a route, placement or room changes, update the affected plans and recheck dependent routes before Judge approves the revision. Keep unaffected approved work.
 
 Before dispatch, review the approved physics scope against the [collision and physics records](#collision-and-physics-per-asset). Record in the brief which systems the game uses, including controller and static collision, overlap events and hitboxes, scripted movers, dynamic rigid bodies, breakables and ragdolls as applicable. For each placement use its existing `collision` record to specify the intended contact by state or link to that decision. Record what can block, pass through, trigger or deal damage, and to which actor, prop or projectile. Give repeated placements a shared rule and document exceptions. Specify the intended collider footprint or absence. Include gravity, carrying and release, impact behavior, or reset rules when those affect play.
 

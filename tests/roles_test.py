@@ -15,10 +15,8 @@ class RolesTest(unittest.TestCase):
     def setUp(self):
         self.scratch = tempfile.TemporaryDirectory()
         self.addCleanup(self.scratch.cleanup)
-        self.agent = Path(self.scratch.name) / "ore-judge.md"
-        self.agent.write_text("---\nname: ore-judge\ntools: Read\n---\n\nBrief\n", encoding="utf-8")
-        env = {"ORE_ROLES_FILE": str(Path(self.scratch.name) / "roles.json"), "ORE_ROLES_AGENTS": self.scratch.name,
-               "ANTHROPIC_API_KEY": "", "ORE_MAIN_CHECKOUT": "", "VOICE_TOOL_DIR": ""}
+        env = {"ORE_ROLES_FILE": str(Path(self.scratch.name) / "roles.json"),
+               "ORE_MAIN_CHECKOUT": "", "VOICE_TOOL_DIR": ""}
         patcher = patch.dict(os.environ, env)
         patcher.start()
         self.addCleanup(patcher.stop)
@@ -36,8 +34,8 @@ class RolesTest(unittest.TestCase):
         self.assertEqual(saved["local_modeller_url"], "http://127.0.0.1:11434")
         self.assertEqual(saved["local_modeller"], "local-one")
         self.assertEqual(saved["voice_tool"], "windows")
-        self.assertEqual(saved["judge"], "")
-        self.assertEqual(roles.model_flag("judge"), [])
+        self.assertEqual(saved["judge"], "gpt-6.3-astra")
+        self.assertEqual(roles.model_flag("judge"), ["--model", "gpt-6.3-astra"])
 
     def test_asking_keeps_enter_takes_answers_and_blanks_a_dash(self):
         Path(os.environ["ORE_ROLES_FILE"]).write_text(json.dumps({"judge": "old", "planner": "plan", "modeller": "shape"}), encoding="utf-8")
@@ -46,19 +44,14 @@ class RolesTest(unittest.TestCase):
         saved = json.loads(Path(os.environ["ORE_ROLES_FILE"]).read_text(encoding="utf-8"))
         self.assertEqual((saved["judge"], saved["planner"], saved["modeller"]), ("old", "my-planner", ""))
 
-    def test_saved_file_and_environment_win_and_reach_the_agent_file(self):
+    def test_saved_file_and_environment_supply_the_cli_model(self):
         Path(os.environ["ORE_ROLES_FILE"]).write_text(json.dumps({"judge": "mine"}), encoding="utf-8")
         with patch.object(roles, "_get", side_effect=AssertionError("no detection when the file exists")):
             self.assertEqual(roles.model_flag("judge"), ["--model", "mine"])
-            roles.apply()
-            self.assertIn("\nmodel: mine\n---\n", self.agent.read_text(encoding="utf-8"))
             with patch.dict(os.environ, {"ORE_ROLE_JUDGE": "other"}):
-                self.assertEqual(roles.role("judge"), "other")
-                roles.apply()
-            self.assertIn("\nmodel: other\n---\n", self.agent.read_text(encoding="utf-8"))
+                self.assertEqual(roles.model_flag("judge"), ["--model", "other"])
             roles._roles = {"judge": ""}
-            roles.apply()
-            self.assertNotIn("model:", self.agent.read_text(encoding="utf-8"))
+            self.assertEqual(roles.model_flag("judge"), [])
 
 
 if __name__ == "__main__":

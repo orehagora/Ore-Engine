@@ -1,4 +1,4 @@
-"""The desk path of tools/ai_ask.py with tools/desk.py, in a scratch library (STREAM_LIBRARY), no network.
+"""Ore’s saved-request and background-work queues in a scratch library, without network calls.
 
     py -3.9 tests/desk_test.py          (prints ok/FAIL lines and RESULT PASS / FAIL)
 
@@ -11,16 +11,13 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import threading
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-import ai_ask  # noqa: E402  (for the exact system prompt the API path would send)
 import desk as desk_py  # noqa: E402
 
-HELPER, DESK_PY = os.path.join(ROOT, "tools", "ai_ask.py"), os.path.join(ROOT, "tools", "desk.py")
-ANSWER = {"rewrite": "friendly man, curly mop hair, beard, blue shirt, blue jeans", "missing": []}
+DESK_PY = os.path.join(ROOT, "tools", "desk.py")
 fails = 0
 
 
@@ -31,8 +28,7 @@ def check(ok, what):
 
 
 lib = tempfile.mkdtemp(prefix="desk_test_")
-desk = os.path.join(lib, "desk")
-env = {k: v for k, v in os.environ.items() if k not in ("AI_ASK_FAKE", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "DESK_WAIT_TEST")}
+env = os.environ.copy()
 env["STREAM_LIBRARY"] = lib
 
 
@@ -42,48 +38,7 @@ def run(*args, **extra):
     return p.returncode, p.stdout.strip(), p.stderr.strip(), time.time() - t
 
 
-def files():
-    return [n for d in ("in", "out") for n in (os.listdir(os.path.join(desk, d)) if os.path.isdir(os.path.join(desk, d)) else [])]
-
-
-def answerer(seen):
-    """The agent's side: desk.py wait, then answer after 1 s."""
-    code, out, err, _ = run(DESK_PY, "wait", "20")
-    seen["pending"] = json.loads(out) if code == 0 else err
-    req = json.load(open(os.path.join(desk, "in", seen["pending"][0]["id"] + ".json"), encoding="utf-8"))
-    seen["request"] = req
-    time.sleep(1.0)
-    path = os.path.join(lib, "answer.json")
-    json.dump(ANSWER, open(path, "w", encoding="utf-8"))
-    seen["answered"] = run(DESK_PY, "answer", req["id"], path)[0]
-
-
 try:
-    os.makedirs(desk)
-    open(os.path.join(desk, "alive"), "w").close()  # fresh (desk.py wait touches it too)
-    seen = {}
-    t = threading.Thread(target=answerer, args=(seen,))
-    t.start()
-    code, out, err, took = run(HELPER, "streamer", "Old <b>pirate</b> captain")
-    t.join()
-    pend, req = seen.get("pending"), seen.get("request", {})
-    check(code == 0 and json.loads(out) == dict(ANSWER, by="desk") and took >= 1.0, "a live desk answers after 1 s: passed through, marked by desk (%s %s, %.1f s)" % (code, err, took))
-    check(files() == [], "both request and answer files are removed: %s" % files())
-    check(isinstance(pend, list) and len(pend) == 1 and pend[0]["area"] == "streamer" and open(pend[0]["rules"], encoding="utf-8").read().startswith(ai_ask._system("streamer")),
-          "desk.py wait lists the request with a rules file holding the system prompt: %s" % pend)
-    check(req.get("system") == ai_ask._system("streamer") and req.get("schema") == ai_ask.SCHEMAS["streamer"] and req.get("prompt") == "Old (b)pirate(/b) captain"
-          and set(req) == {"id", "area", "prompt", "system", "schema", "time"} and seen.get("answered") == 0, "the request holds the API's system text, schema and the prompt as sent: %r" % req.get("prompt"))
-    check(not os.path.exists(os.path.join(lib, "ai_usage.json")), "a desk answer is not logged as a paid call")
-    stale = time.time() - 100
-    os.utime(os.path.join(desk, "alive"), (stale, stale))
-    code, out, err, took = run(HELPER, "streamer", "astronaut")
-    check(code == 1 and "not set up" in err and files() == [] and took < 10, "a stale desk: exit 1 at once, no request written: " + err)
-    os.utime(os.path.join(desk, "alive"))
-    code, out, err, took = run(HELPER, "streamer", "astronaut", DESK_WAIT_TEST="2")
-    check(code == 1 and err == "the desk did not answer in time" and files() == [] and 2.0 <= took < 10, "no answer: exit 1 after the limit, request removed (%.1f s): %s" % (took, err))
-    code, out, err, took = run(HELPER, "streamer", "astronaut", ANTHROPIC_API_KEY="test", ANTHROPIC_BASE_URL="http://127.0.0.1:9")
-    check(code == 1 and files() == [] and "desk" not in err, "a key always wins over a live desk (here: an unreachable mock): " + err)
-    check(run(DESK_PY, "answer", "nope", os.path.join(lib, "answer.json"))[0] != 0 and files() == [], "answering a request that is gone is refused")
     json.dump({"streamer": {"bob ross": {}}}, open(os.path.join(lib, "prompts.json"), "w"))
     json.dump([{"area": "streamer", "prompt": "Bob  Ross"}, {"area": "room", "prompt": "a cave"}, {"area": "room", "prompt": "A cave"}],
               open(os.path.join(lib, "requests.json"), "w"))

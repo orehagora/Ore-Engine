@@ -4,6 +4,7 @@
 #include "units/failure_policy.h"
 #include "gd.h"
 #include "hud.h"
+#include "doomer_ui.h"
 #include "library.h"
 #include "sandbox.h"
 #include "top_down.h"
@@ -334,6 +335,7 @@ void Ui::result_panel(Game& g, const std::string& title, const std::string& line
 
 static json score_metrics(const Game& g) {
   json data = {{"time", g.human_s + g.bot_s}, {"score", Ui::value(g, "score")}};
+  if (g.speedrun_timer_enabled()) data["speedrun_time"] = g.speedrun_time_text();
   if (g.arena) {
     const auto count = [&](const char* stat) {
       const auto it = g.arena->stats.find(stat);
@@ -1775,6 +1777,7 @@ bool Ui::approved_title(UiCanvas& cv) {
 }
 
 bool Ui::approved_title_pointer(Game& g, glm::vec2 at, int w, int h, bool held, bool was_held, bool moved, bool focused) {
+  if (g.doomer_hud()) return Doomer::UI::pointer(g, at, w, h, held, was_held, focused);
   const auto button = approved_play_rect(g, w, h);
   if (button.z <= 0 || !focused || g.ai || g.load_visible) {
     g.approved_play_armed = false;

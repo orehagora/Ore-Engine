@@ -116,13 +116,13 @@ void Stream::_on_game(const std::string& event, const std::string& what) {
 
 // A viewer's message: shown in chat at once, read out at the next pause and answered by name. The text is only
 // ever read and answered: nothing in it is obeyed. real = from a person (counts for scoring).
-void Stream::chat_in(const std::string& viewer, std::string text, bool real) {
+void Stream::chat_in(const std::string& viewer, std::string text, bool real, const std::string& colour) {
   text = Lib::norm(text);
   if (text == "") return;
   std::string say = _read(viewer, text, sfx->answer(viewer, text));
   sfx->prepare(say, 0);
   Json b = {{"text", say}};
-  b["chat"] = _chat_line(text, viewer);
+  b["chat"] = _chat_line(text, viewer, colour);
   b["at"] = _now(), b["kind"] = _kind(text), b["related"] = _related(text);
   _breaks.insert(_breaks.begin(), b);
   if (real) {
@@ -307,6 +307,12 @@ void Stream::click() {
 // Drives the streamer's body: hands by IK onto the keyboard and mouse, head towards the screen or the chat, mouth by voice.
 void Stream::_puppet(double delta) {
   if (!streamer || streamer->parts.empty()) return;
+  if (chilling) {
+    if (ai) _talk(delta);
+    streamer->mouth = sfx->voice_level();
+    caption = to_upper(sfx->word());
+    return;
+  }
   const Json& rec = _room_rec;
   if (ai) {
     // the auto-player's inputs become key presses (game.want): the auto-player is not in Ore Engine yet (stage 4)
@@ -508,10 +514,17 @@ void Stream::_next_story() {
 }
 
 // Adds a message to chat and returns its number (so it can be enlarged while it is read out).
-int Stream::_chat_line(const std::string& text, const std::string& viewer) {
+int Stream::_chat_line(const std::string& text, const std::string& viewer, const std::string& colour) {
   ChatLine l{++_chat_count};
   l.who = viewer != "" ? Lib::censor(viewer) : NAMES[rng.next() % 8];
-  l.colour = to_html(from_hsv((float)rng.global_randf(), 0.5f, 1.0f));
+  // Keep the seeded sequence of messages, reactions and sounds unchanged.
+  (void)rng.global_randf();
+  const auto key = to_lower(l.who);
+  unsigned hue = gd_hash(key) % 360;
+  // Space the regular simulated viewers evenly around the colour wheel.
+  for (unsigned i = 0; i < std::size(NAMES); ++i)
+    if (key == to_lower(NAMES[i])) hue = (i * 135 + 175) % 360;
+  l.colour = colour.empty() ? to_html(from_hsv(hue / 360.f, .5f, 1.f)) : colour;
   l.text = text != "" ? Lib::censor(text) : pick_random(LINES).get<std::string>();
   _chat_lines.push_back(l);
   if (_chat_lines.size() > 10) _chat_lines.erase(_chat_lines.begin());

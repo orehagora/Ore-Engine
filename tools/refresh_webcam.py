@@ -16,10 +16,23 @@ from uuid import uuid4
 from PIL import Image
 import chatters
 from ore_picture import generate
-from roles import model_flag
+from ore_worker import dispatch
+from roles import role
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT/"engine/build/bin/RelWithDebInfo/OreEngine.exe"
+ROOM_REFERENCE_PROMPT = """Room description: insert prompt here
+
+Create a single 4:3 reference image for building the streaming room described above. Use the room description to determine the setting, architecture or terrain, materials, colors, and lighting. Make the room’s layout and the placement of the streaming equipment easy to reproduce in 3D.
+
+Show the exact view from the streamer's facecam, positioned at seated eye level near the front-left edge of the desk and aimed diagonally at the empty seat. Center the seat, show the room or environment behind it, and keep the top of the desk visible across the lower foreground. The streamer and the facecam are out of frame.
+
+Show exactly three peripherals on the desk and no computer monitor or screen. Put a full-size keyboard with distinct rows of keys across the lower center and a separate wired two-button mouse on the seated person's right (the left side of the webcam image). Aim both peripherals away from the chair toward the camera. The keyboard's long spacebar and the mouse's rounded palm rest are closest to the chair. The function-key row and the mouse buttons, scroll wheel and cable exit are closest to the camera, along the bottom of the image. The key legends read upright from the chair and upside down from the camera. The numeric keypad is on the same side as the mouse. Add a small microphone on a boom arm near the edge of the shot.
+
+Build the desk, chair, keyboard, mouse, and microphone arm from materials and shapes that belong in the described setting. Keep each piece recognizable. Preserve enough visible floor, walls or terrain, and background landmarks to guide the room build from this camera angle.
+
+Render the entire scene as a direct capture from a late-1990s PlayStation 1 game. Use a 320×240 look with nearest-neighbor scaling, low-poly geometry, jagged silhouettes, low-resolution textures, subtle affine texture distortion, 15-bit color dithering, and simple vertex lighting. Apply the same PS1 treatment to the room and every object. No people, hands, HUD, text overlays, or modern post-processing."""
+
 # The judge's rubric: SKILL.md "Scoring" and scoring-lessons.md (8 Dec 2026), in short.
 RUBRIC = ("Score out of 10 how well the right half (the Ore Engine model) matches the left half (the reference) for the "
           "prompt {subject}. Shape first, colour never: colours are free and never cost points. For a streamer measure "
@@ -54,7 +67,7 @@ def reference_directory(job):
 
 
 def worker(mode, prompt, reference, *, directory=ROOT, output=None, on_thread=None, **rest):
-    """Picture Maker generates references. the AI matches and judges appearances."""
+    """Picture Maker generates references. Astra matches and judges appearances."""
     if mode == "local_modeller":
         task = json.loads(prompt)
         return model_new(task["area"],task["title"],reference,task["fixes"],directory,output)
@@ -68,23 +81,8 @@ def worker(mode, prompt, reference, *, directory=ROOT, output=None, on_thread=No
         return 0
     if mode != "research":
         raise ValueError(f"Unknown webcam assignment: {mode}")
-    native = ROOT/"engine/build/ore-agent-tools/node_modules/@anthropic-ai/claude-code/bin/claude.exe"
-    cli = shutil.which("claude.exe") or (str(native) if native.is_file() else shutil.which("claude"))
-    if not cli:
-        raise RuntimeError("the coding agent is not installed")
-    picture = Path(directory)/Path(reference).name
-    if not picture.exists():
-        shutil.copyfile(reference, picture)
-    done = subprocess.run([cli, "--setting-sources", "", "--strict-mcp-config", "--tools", "Read", *model_flag("modeller"),
-                           "--effort", "medium", "--no-session-persistence", "--print", "--output-format", "json"],
-                          input=f"Read the picture {Path(reference).name} in this folder with the Read tool first. {prompt}",
-                          cwd=directory, capture_output=True, text=True, encoding="utf-8", timeout=900,
-                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    if done.returncode:
-        return done.returncode
-    answer = json.loads(done.stdout)["result"]
-    Path(output).write_text(answer[answer.find("{"):answer.rfind("}") + 1], encoding="utf-8")
-    return 0
+    return dispatch("review", prompt, reference, role("judge"), directory=directory,
+                    output=output, on_thread=on_thread, timeout=900)
 
 
 def colour(value):
@@ -258,7 +256,7 @@ def model_new(area, title, reference, fixes, directory, output):
     python = ROOT/"work/local-ai/venv/Scripts/python.exe"
     if not python.is_file():
         raise RuntimeError("Missing local-ai Python environment for Local Modeller")
-    (job/"phase.txt").write_text("Judge is measuring the reference",encoding="utf8")
+    (job/"phase.txt").write_text("Astra is measuring the reference",encoding="utf8")
     data = brief(area,title,reference,fixes)
     previous = job/"retry.json"
     if previous.is_file():
@@ -348,8 +346,7 @@ def build(request, job, assign=worker, shoot=judging_shot):
         subject = json.dumps(title, ensure_ascii=False)
         prompt = f"PS1-style 3D webcam reference for {subject}. {framing} No captions."
         if area == "room":
-            sheet = (ROOT/"skills/stream-everything-ps1/room.md").read_text(encoding="utf-8")
-            prompt = sheet.split("```text")[1].split("```")[0].strip().replace("insert prompt here", title)
+            prompt = ROOM_REFERENCE_PROMPT.replace("insert prompt here", title)
         # A streamer prompt that names a chatter is guided by that viewer's profile picture.
         guide = chatters.guide(title) if area == "streamer" else None
         if guide:
@@ -404,7 +401,7 @@ def build(request, job, assign=worker, shoot=judging_shot):
         if assign("research",match,ref,directory=temp,output=output,on_thread=remember):
             raise RuntimeError("the AI could not match the reference")
         visual = json.loads(output.read_text(encoding="utf-8-sig"))
-        rec = {**base, **appearance(area,visual,assets), "by":"claude","customised":True,"prompt":title}
+        rec = {**base, **appearance(area,visual,assets), "by":"codex","customised":True,"prompt":title}
         for key in ("ref","match","match_est","seen","missed","rewrite"):
             rec.pop(key,None)
         last.write_text(json.dumps(rec,ensure_ascii=False),encoding="utf-8")

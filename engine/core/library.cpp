@@ -184,7 +184,7 @@ static std::string update_prompts(Edit edit) {
   return write_checked(PROMPTS, std::move(lib)) ? "" : "could not write prompts.json";
 }
 
-std::string save_record(const std::string& area, const std::string& key, const Json& rec, bool create_only) {
+std::string save_record(const std::string& area, const std::string& key, const Json& rec, bool create_only, const Json* expected) {
   if (area != "streamer" && area != "room" && area != "game") return "no area \"" + area + "\"";
   if (norm(key) == "" || norm(key) != key) return "the record's key must be a prompt as the box reads it (\"" + norm(key) + "\")";
   if (!rec.is_object() || rec.empty()) return "a record is a JSON object";
@@ -192,6 +192,8 @@ std::string save_record(const std::string& area, const std::string& key, const J
     Json& records = lib[area];
     if (!records.is_object()) records = Json::object();
     if (create_only && records.contains(key)) return "A preset already uses that name. Enter a different name.";
+    if (expected && (!records.contains(key) || !json_eq(records.at(key), *expected)))
+      return "This game changed on disk. Save under a new name to keep both versions.";
     if (get(get(records, key), "customised") == true && get(rec, "customised") != true) return "this is a manually customised preset";
     records[key] = rec;
     return "";
@@ -966,7 +968,7 @@ bool understood(const std::string& area, const std::string& key) {
   return true;
 }
 
-// ---------- the AI's answers: untrusted data ----------
+// ---------- Worker's answers: untrusted data ----------
 static Json _part_tints(const Json& entry, const std::string& colour) {
   Json tints = Json::object();
   if (colour != "")
@@ -1226,7 +1228,7 @@ Json from_ai(const std::string& area, std::string prompt, const Json& answer) {
   calm(rec);
   rec["prompt"] = left(prompt, 150);
   if (area == "streamer") rec["rewrite"] = a["rewrite"];
-  rec["by"] = by; // desk: answered by a coding agent session (tools/desk.py), kept for review
+  rec["by"] = by; // desk: answered by a Worker session (tools/desk.py), kept for review
   if (std::string error = save_record(area, norm(prompt), rec); !error.empty()) {
     log_line("cannot save answer: %s", error.c_str());
     return Json::object();
@@ -1324,7 +1326,7 @@ void mark_no_answer(const std::string& area, const std::string& prompt) {
 std::string _text(const Json& v, size_t most) {
   std::u32string out = u32(left(str(v), most));
   for (auto& c : out) c = c >= 32 && c != 127 ? c : U' ';
-  return censor(join(split(u8(out), " "), " ")); // every string of the AI's answer (titles, rewrite, missing...)
+  return censor(join(split(u8(out), " "), " ")); // every string of Worker's answer (titles, rewrite, missing...)
 }
 
 double _num(const Json& v, double lo, double hi) { return v.is_number() ? std::clamp(v.get<double>(), lo, hi) : (lo + hi) * 0.5; }

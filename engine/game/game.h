@@ -3,9 +3,12 @@
 // Everything that differs between games is a value in the record or in library/tune.json, not code. The block sandbox
 // (stage 4b) plugs in where game.gd has `box`. Function names are game.gd's.
 #include "actor.h"
+#include "doomer_state.h"
+namespace Doomer { struct Runtime; }
 #include "motion.h"
 #include "gd.h"
 #include "worldgen.h"
+#include "units/ground_move.h"
 #include <functional>
 #include <memory>
 #include <map>
@@ -77,9 +80,16 @@ struct Ears {
 };
 
 namespace PlatformFight { struct State; }
+namespace PM { struct Session; }
 namespace Floodworks { struct State; }
 
 struct Game {
+  std::shared_ptr<Doomer::Runtime> doomer;
+  const Doomer::HudState* doomer_hud() const;
+  bool doomer_action(Doomer::HudAction action);
+  void doomer_input(glm::vec2 movement, bool jump, bool fire, bool reload);
+  void doomer_pause(bool on);
+  void doomer_tick();
   static constexpr float EYE = 1.6f, TURN = 2.0f, LOAD_MIN = 1.6f;
   static constexpr int MAP = 96;
   struct Level { nlohmann::json rec; World level; WorldGen gen; bool has_gen = false; Actor body; std::shared_ptr<Sandbox> box; std::shared_ptr<Arena> arena; std::shared_ptr<Rides> rides; std::shared_ptr<Physics> phys; std::shared_ptr<struct Swim> swim; std::shared_ptr<struct Roads> roads; std::shared_ptr<struct Race> race; std::shared_ptr<struct Versus> versus; std::shared_ptr<struct Sections> sect; };
@@ -117,6 +127,9 @@ struct Game {
   std::string hud;   // _hud.text
   bool hud_visible = true;
   float hud_t = 0;
+  bool speedrun_timer_enabled() const { return _speedrun_timer; }
+  double speedrun_seconds() const { return _speedrun_seconds; }
+  std::string speedrun_time_text() const;
   bool load_visible = false;
   float load_alpha = 0, load_t = 0;
   std::string transfer_screen; // active campaign loading presentation; "passage" stays in the room view
@@ -191,6 +204,8 @@ struct Game {
   std::shared_ptr<Pieces> pieces;  // pieces.h: a level's items with "kind" (null: none)
   std::shared_ptr<Orbit> orbit;    // orbit.h: the third-person orbit camera (null: the record has no "orbit")
   std::shared_ptr<struct Stance> stance; // stance.h: sprint, crouch, prone, stamina (null: the record has no "stances")
+  GroundMove::StaminaPool jump_stamina; // used only when jump_stamina_cost is positive and there is no stance pool
+  double jump_stamina_cost = 0;
   float stand = 1;                 // the body's height now as a part of standing (stance.h; 1 without one)
   std::shared_ptr<Guns> guns;      // guns.h: weapons (null: the record has no "guns")
   std::shared_ptr<ClockState> clk; // clock.h
@@ -203,6 +218,7 @@ struct Game {
   std::shared_ptr<struct Trav> trav; // traverse.h: the record's "traverse" (double jump, glide, falls, rails; null: none)
   std::shared_ptr<struct Side> side; // side.h: the 2D side view on one plane (null: the record has no "side")
   std::shared_ptr<PlatformFight::State> platform_fight;
+  std::shared_ptr<PM::Session> moba;
   std::shared_ptr<Floodworks::State> floodworks;
   std::shared_ptr<struct Versus> versus; // versus.h: the record's "versus" (a one-on-one bout); null without one
   std::shared_ptr<TopDown> top;    // top_down.h: the top-down camera and ground-plane walk (null: no "top_down")
@@ -308,6 +324,9 @@ private:
   void tactical_menu_choose(const std::string& item);
   bool _cont = false, _confirm = false, _up = false, _down = false;
   int _go = 0; // 1: a level asked for is being made; 2: it is on screen, play starts when the loading screen ends
+  bool _speedrun_timer = false;
+  bool _carry_speedrun_timer = false;
+  double _speedrun_seconds = 0;
   nlohmann::json _want; // the level asked for, loaded at the next step (never inside the sandbox's own tick)
   bool _has_progress() const;
   void _menu();

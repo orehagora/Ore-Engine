@@ -55,6 +55,26 @@ static bool has_clip(const std::string& name) {
 
 bool clip_ready(const std::string& name) { load_clips(); return has_clip(name); } // at loading: a library clip read before play needs it
 
+// Enumerate the bundled clips and only the filenames of the lazy-loaded library.
+std::vector<std::string> actor_clip_names() {
+  load_clips();
+  std::vector<std::string> names;
+  for (const auto& [name, clip] : g_clips) names.push_back(name);
+  std::error_code ec;
+  for (const auto& e : std::filesystem::directory_iterator(res_path("res://assets/anims/mixamo"), ec))
+    if (e.path().extension() == ".json" && e.path().filename() != "index.json")
+      names.push_back(e.path().stem().string());
+  std::sort(names.begin(), names.end());
+  names.erase(std::unique(names.begin(), names.end()), names.end());
+  return names;
+}
+
+float actor_clip_seconds(const std::string& name) {
+  if (!clip_ready(name)) return 0;
+  const auto& clip = g_clips.at(name);
+  return clip.frames / clip.fps;
+}
+
 static const char* kHeadOwn[] = {"ears", "mouth", "jaw", "nose", "teeth_up", "teeth_low", "beard", "moustache", "brows", "glow_eye_L", "glow_eye_R"};
 static const char* kGone = "\x01"; // a dropped piece's name: hidden, never found again
 bool head_own(const std::string& n) {

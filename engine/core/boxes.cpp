@@ -3,7 +3,6 @@
 #include <windows.h>
 #include <cstdlib>
 #include <filesystem>
-#include <mutex>
 
 namespace Lib {
 bool wants_game_draft(const std::string& prompt);
@@ -14,6 +13,9 @@ static const char* TUNE = "res://library/tune.json";
 static std::string env(const char* name) {
   const char* v = getenv(name);
   return v ? v : "";
+}
+static bool fake_ask() {
+  return !env("CODEX_ASK_FAKE").empty() || !env("AI_ASK_FAKE").empty();
 }
 static void set_env(const char* name, const char* value) { // both the CRT's copy (getenv) and the one children inherit
   _putenv_s(name, value ? value : "");
@@ -35,12 +37,11 @@ std::string Boxes::apply(const std::string& area, const std::string& prompt, boo
   status[area] = Lib::status_text(area, res); // the keyword engine says what it built from which words
   if (st == "retired" || st == "ambiguous") return st;
   wanted[area] = Lib::norm(prompt);
-  Lib::plan(area, prompt, res); // create the stage-one plan before sending it to the AI
+  Lib::plan(area, prompt, res); // create the stage-one plan before requesting a draft
   Json tune = Lib::read(TUNE, Json::object());
   bool agent_game = area == "game" && json_get(tune, "auto_generation") == true;
   if (area == "game" && !agent_game && json_get(tune, "ai_game_plans") == true) {
-    if (!quiet && st != "exact" && Lib::wants_game_draft(prompt) &&
-        (env("ANTHROPIC_API_KEY") != "" || env("AI_ASK_FAKE") != ""))
+    if (!quiet && st != "exact" && Lib::wants_game_draft(prompt) && _can_ask())
       _ask_ai("game_plan", prompt);
   } else if (!agent_game && Lib::would_ask(area, prompt, res)) {
     _ask_ai(area, prompt);
@@ -64,7 +65,7 @@ void Boxes::ask_switch(bool on) {
 bool Boxes::_live() { return ask_on() && live; }
 
 bool Boxes::_can_ask() {
-  return env("AI_ASK_FAKE") != "" || (_live() && (env("ANTHROPIC_API_KEY") != "" || Lib::desk_alive()));
+  return fake_ask() || _live();
 }
 
 int run_process(const std::string& cmdline, std::string* out) {
@@ -93,18 +94,7 @@ int run_process(const std::string& cmdline, std::string* out) {
   return (int)code;
 }
 
-// The Python that can import the anthropic package, found once (the first that can, else plain "python").
-std::string ai_python() {
-  static std::string py;
-  static std::mutex m;
-  std::lock_guard lock(m);
-  if (py.empty()) {
-    py = "python";
-    for (const char* cand : {"python", "py -3.13"})
-      if (run_process(std::string(cand) + " -c \"import anthropic\"", nullptr) == 0) { py = cand; break; }
-  }
-  return py;
-}
+std::string ai_python() { return "python"; }
 
 // Quote one argument for the Windows C runtime, including quotes after backslashes.
 std::string quote_arg(const std::string& arg) {
@@ -139,24 +129,23 @@ void Boxes::_ask_ai(const std::string& area, const std::string& prompt) {
   std::string key = area + "|" + Lib::norm(prompt);
   if (asking_.count(key) || (!plan && Lib::no_answer(area, prompt))) return;
   if (!_can_ask()) {
-    if (!headless) status[box] += _live() ? "; the AI prompt helper unavailable" : "; using local prompt matching";
+    if (!headless) status[box] += "; using local prompt matching";
     return;
   }
-  if (env("AI_ASK_FAKE") == "") set_env("STREAM_ASK_LIVE", "1");
+  if (!fake_ask()) set_env("STREAM_ASK_LIVE", "1");
   auto a = start_ask(area, plan ? Lib::censor(left(prompt, 150)) : Lib::ask_text(area, prompt));
   a->area = area;
   a->prompt = prompt;
-  a->api = env("AI_ASK_FAKE") != "" || env("ANTHROPIC_API_KEY") != "";
+  a->api = true;
   asking_[key] = std::move(a);
-  bool desk = env("AI_ASK_FAKE") == "" && env("ANTHROPIC_API_KEY") == "";
-  status[box] += plan ? "; the AI is drafting the game plan..." : desk ? "; Sent to the desk: waiting for an answer..." : "; asking the AI...";
-  log_line("asking the AI about %s '%s'", area.c_str(), Lib::norm(prompt).c_str());
+  status[box] += plan ? "; Worker is drafting the game plan..." : "; asking Worker...";
+  log_line("asking Worker about %s '%s'", area.c_str(), Lib::norm(prompt).c_str());
 }
 
 void Boxes::ask_chat(const std::string& message) {
-  if (!live || chat_ || env("ANTHROPIC_API_KEY").empty()) return;
+  if (!_live() || chat_) return;
   const uint64_t now = GetTickCount64();
-  if ((chat_started_ && now - chat_started_ < 20000) || !ask_on() ||
+  if ((chat_started_ && now - chat_started_ < 20000) ||
       json_get(Lib::read(TUNE, Json::object()), "ai_live_chat") != true) return;
   std::string text = Lib::_text(message, 150);
   if (strip_edges(text).empty()) return;
@@ -170,7 +159,7 @@ std::string Boxes::take_chat_reply() {
   auto a = std::move(chat_);
   a->thread.join();
   if (a->code != 0) {
-    if (a->code != 4) log_line("the AI chat: %s", left(a->out, 200).c_str());
+    if (a->code != 4) log_line("Worker chat: %s", left(a->out, 200).c_str());
     return "";
   }
   if (!ask_on() || json_get(Lib::read(TUNE, Json::object()), "ai_live_chat") != true) return "";
@@ -197,8 +186,7 @@ bool Boxes::_work_look() {
     if (e.path().extension() == ".json" && json_has(json_parse(read_text(e.path().string())), "judged_by")) work_ready_.push_back(e.path().string());
   active_game_build_.clear();
   auto current = wanted.find("game");
-  const char* key = getenv("ANTHROPIC_API_KEY");
-  if (current != wanted.end() && !current->second.empty() && live && key && *key && ask_on()) {
+  if (current != wanted.end() && !current->second.empty() && _live()) {
     for (auto& e : std::filesystem::directory_iterator(Lib::work_dir("taken"), ec)) {
       if (e.path().extension() != ".json") continue;
       Json job = json_parse(read_text(e.path().string()));
@@ -248,8 +236,8 @@ void Boxes::_ai_answered(const std::string&, const std::string& area, const std:
   if (area == "game_plan") {
     bool saved = code == 0 && Lib::save_game_draft(prompt, answer);
     if (wanted["game"] == Lib::norm(prompt)) {
-      status["game"] = saved ? "the AI drafted the game plan. Build work is queued." :
-                              "the AI game plan was not saved. " + (code == 1 ? left(strip_edges(text), 160) : std::string("The draft was unusable or the plan changed."));
+      status["game"] = saved ? "Worker drafted the game plan. Build work is queued." :
+                              "Worker game plan was not saved. " + (code == 1 ? left(strip_edges(text), 160) : std::string("The draft was unusable or the plan changed."));
     }
     return;
   }
@@ -257,17 +245,17 @@ void Boxes::_ai_answered(const std::string&, const std::string& area, const std:
   if (rec.empty()) {
     if (code == 0 || code == 3) {
       Lib::mark_no_answer(area, prompt);
-      status[area] = "the AI gave no usable answer for this " + area + ": kept what was there, it will not be asked again";
+      status[area] = "Worker gave no usable answer for this " + area + ": kept what was there, it will not be asked again";
     } else {
       std::string t = strip_edges(text);
-      status[area] = "No answer from the AI (try again later): " + t.substr(0, t.find('\n'));
+      status[area] = "No answer from Worker (try again later): " + t.substr(0, t.find('\n'));
     }
     return;
   }
   if (wanted[area] != Lib::norm(prompt)) return; // the box has moved on: keep the record for next time, show nothing
   Lib::set_current(area, prompt);
   std::string note = show ? show(area, rec) : "";
-  status[area] = std::string(rec.value("by", "") == "desk" ? "The desk answered: built " : "Asked the AI: built ") + area + " from its description" + note;
+  status[area] = "Asked Worker: built " + area + " from its description" + note;
 }
 
 void Boxes::withdraw() {
@@ -276,11 +264,6 @@ void Boxes::withdraw() {
     chat_->thread.detach();
     chat_.reset();
   }
-  bool key = env("ANTHROPIC_API_KEY") != "";
-  for (auto& [k, a] : asking_) {
-    if (key) { a->thread.detach(); continue; } // a paid call (up to 45 s) is left to finish on its own, as in Godot
-    while (!a->done) Lib::desk_withdraw(), Sleep(100); // a helper that only just started writes its request after the first sweep
-    a->thread.join();
-  }
+  for (auto& [k, a] : asking_) a->thread.detach();
   asking_.clear();
 }

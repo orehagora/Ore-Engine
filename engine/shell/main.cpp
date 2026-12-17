@@ -1,5 +1,6 @@
 // OreEngine.exe: the only visible window. Composites the two workers, supervises them, rebuilds them live.
 #include "shell.h"
+#include "actor.h"
 #include "chrome.h"
 #include "theme_file.h"
 #include "crash.h"
@@ -171,6 +172,49 @@ static bool g_automated;      // --selftest / --shot: hidden window, a scratch l
 static bool g_shot_menus;
 static std::string g_library; // the library folder the workers write (STREAM_LIBRARY), read here only to list prompts
 bool g_auto_generation;
+std::string g_studio_mechanic;
+// Opt-in tutorial takes drive the real editor via ImGui input. Keep input
+// local to the recording window so the desktop cursor stays with the owner.
+static void tutorial_input() {
+  if(g_studio_mechanic!="@tutorial") return;
+  static auto path=fs::path(ore_path("run"))/("take-"+std::to_string(GetCurrentProcessId())+".txt");
+  static float x=32,y=32;
+  static bool down=false;
+  static ULONGLONG poll=0;
+  auto& io=ImGui::GetIO();
+  io.MouseDrawCursor=true;
+  auto now=GetTickCount64();
+  if(now>=poll) {
+    poll=now+25;
+    std::ifstream f(path);
+    if(f) {
+      std::string line;
+      std::getline(f,line);
+      f.close();
+      std::error_code ec;
+      fs::remove(path,ec);
+      if(!ec) {
+        float wheel=0;
+        int button=0;
+        if(line.starts_with("type ")) io.AddInputCharactersUTF8(line.c_str()+5);
+        else if(line=="select") {
+          io.AddKeyEvent(ImGuiMod_Ctrl,true);
+          io.AddKeyEvent(ImGuiKey_A,true);
+          io.AddKeyEvent(ImGuiKey_A,false);
+          io.AddKeyEvent(ImGuiMod_Ctrl,false);
+        } else if(line=="clear") {
+          io.AddKeyEvent(ImGuiKey_Backspace,true);
+          io.AddKeyEvent(ImGuiKey_Backspace,false);
+        } else if(sscanf(line.c_str(),"%f %f %d %f",&x,&y,&button,&wheel)>=3) {
+          down=button!=0;
+          if(wheel) io.AddMouseWheelEvent(0,wheel);
+        }
+      }
+    }
+  }
+  io.AddMousePosEvent(x,y);
+  io.AddMouseButtonEvent(0,down);
+}
 static bool g_made_up_chat;
 static HANDLE g_agent_job;
 static HANDLE g_generation_session;
@@ -178,7 +222,7 @@ static HANDLE g_parts_session;
 static std::string g_generation_phase_file;
 static GameGenerationPhase g_judge_phase = GameGenerationPhase::Idle;
 static std::string g_generation_title, g_generation_status, g_asset_request;
-static std::vector<court::JobRow> g_session_jobs, g_shared_jobs; // Judge journals: this engine's session; any live Judge
+static std::vector<court::JobRow> g_session_jobs, g_shared_jobs; // Astra journals: this engine's session; any live Astra
 static std::string g_shared_task;
 static std::deque<std::string> g_generation_queue;
 static ULONGLONG g_generation_retry_at;
@@ -192,6 +236,7 @@ struct GameRefresh {
 };
 static GameRefresh g_refresh;
 static bool game_refreshing() { return g_refresh.phase != RefreshPhase::Idle; }
+static bool g_clean_room = false, g_open_clips = false;
 StreamMode g_stream_mode = StreamMode::GameEngine;
 static void refresh_failed(const char* reason) {
   g_refresh.phase = RefreshPhase::Failed;
@@ -255,7 +300,7 @@ const char* worker_state_text(const Worker& w) {
   if (w.swapping || w.loading) return "loading";
   if (w.down) return "crashed: being fixed";
   if (w.build_failed) return "build failed";
-  if (!w.proc) return "stopped (Hud engine)"; // the only way a worker is off without being down
+  if (!w.proc) return g_stream_mode == StreamMode::JustChilling ? "stopped (Just Chilling)" : "stopped (Hud engine)";
   return "running";
 }
 
@@ -351,6 +396,8 @@ static void spawn(Worker& w, const std::string& restore) {
 // A folder per copy keeps the pdb's file name, so dbghelp finds it next to the exe.
 static std::string build_path(const Worker& w) { return ore_path("build/bin/RelWithDebInfo/") + w.target; }
 static fs::path worker_copy_root() {
+  if (g_studio_mechanic=="@tutorial")
+    return fs::path(ore_path("run")) / ("take-workers-"+std::to_string(GetCurrentProcessId()));
   return g_automated ? fs::path(g_library) : fs::path(ore_path("run"));
 }
 
@@ -363,6 +410,12 @@ static std::string copy_build(Worker& w) {
     log_line("game: ORE_HOT_RELOAD is set but %s is missing: the normal ore_game build runs instead (no hot reload)", live_worker_path().c_str());
   }
   std::string bin = build_path(w);
+  if(&w==&g_workers[0]) {
+    std::error_code ec1,ec2;
+    auto staged=fs::last_write_time(bin+".next.exe",ec1);
+    auto standard=fs::last_write_time(bin+".exe",ec2);
+    if(!ec1 && (ec2 || staged>standard)) bin+=".next";
+  }
   fs::path dir = worker_copy_root() / (std::string(w.target) + "_" + std::to_string(w.build + 1));
   std::error_code ec;
   fs::remove_all(dir, ec);
@@ -413,7 +466,7 @@ static void supervise(Worker& w) {
     } else if (&w == &g_workers[0] && !stream_game_worker_runs(g_stream_mode)) {
       if (!w.pending.empty()) w.exe = w.pending, w.pending.clear(); // Hud engine: saved and stopped, comes back from its save
       w.loading = w.swapping = w.terminating = false, w.fps = 0;
-      log_line("game: stopped for Hud engine (exit code 0x%08lX)", code);
+      log_line("game: stopped for %s (exit code 0x%08lX)", stream_mode_label(g_stream_mode), code);
     } else if (w.swapping) {
       w.swapping = false;
       w.exe = w.pending, w.pending.clear();
@@ -494,6 +547,15 @@ static void swap_in(Worker& w, const std::string& exe) {
   }
 }
 
+void studio_worker_ready() {
+  if(g_studio_mechanic.empty()) return; // Ordinary sessions use the source watcher.
+  auto& w=g_workers[0];
+  auto next=copy_build(w);
+  if(!next.empty()) {
+    w.held=next;w.held_tick=GetTickCount64();
+    if(g_editor && !w.swapping) swap_in(w,next);
+  }
+}
 static void poll_build() {
   if (g_build_proc && WaitForSingleObject(g_build_proc, 0) == WAIT_OBJECT_0) {
     DWORD code = 1;
@@ -551,7 +613,7 @@ static void watch_sources() {
     std::error_code ec;
     for (auto& e : fs::recursive_directory_iterator(ore_path(dir), ec)) {
       auto ext = e.path().extension();
-      if (ext != ".cpp" && ext != ".h") continue;
+      if (ext != ".cpp" && ext != ".h" && !(mask==1 && (ext==".inc" || ext==".inl"))) continue;
       auto t = fs::last_write_time(e.path(), ec);
       auto& old = stamps[e.path().string()];
       if (old != t) {
@@ -1136,7 +1198,7 @@ static void request_game_refresh(bool active_only) {
   g_generation_queue.erase(std::remove_if(g_generation_queue.begin(), g_generation_queue.end(),
       [&](const std::string& queued) { return Lib::norm(queued) == key; }), g_generation_queue.end());
   stop_game_for_refresh();
-  log_line("Refresh game '%s': waiting for Judge", key.c_str());
+  log_line("Refresh game '%s': waiting for Astra", key.c_str());
 }
 
 static void tick_generation() {
@@ -1217,7 +1279,7 @@ static void tick_generation() {
     else if (code == agent_stopped_code) g_generation_status = "Generation cancelled";
     else if (code == 75) g_generation_status = "King Alden is busy in another engine";
     else g_generation_status = "Session failed (see log)";
-    log_line("Auto Generation: Judge exited %d for '%s'", code, g_generation_title.c_str());
+    log_line("Auto Generation: Astra exited %d for '%s'", code, g_generation_title.c_str());
     if (code == 0 && !refreshing) { // a new title: show it on the television the way a typed saved title loads
       Lib::background_prompts = false;
       const bool generated = !Lib::saved_game_key(g_generation_title).empty();
@@ -1457,14 +1519,19 @@ static void pump_tips() {
     if (!tip.area.empty() && !(tip.area == "streamer" && ask_nickname(tip.prompt, &tip))) paid_prompt_in(tip);
     g_tip_alerts.push_back(std::move(tip));
   }
+  static ChatColours colours;
   for (auto& event : g_tip_feed.drain_audience()) {
     if (event.kind == StreamAudience::Subscription) {
       if (!g_seen_tips.insert("sub:" + event.id).second) continue;
       g_commentary.interrupt(now);
       g_subscriptions.push_back(std::move(event));
     } else {
-      if (event.kind == StreamAudience::Chat && g_workers[1].proc)
-        post(g_workers[1], "viewer_chat", Lib::_text(event.viewer, 30) + "\t" + Lib::_text(event.text, 150));
+      if (event.kind == StreamAudience::Chat) {
+        const auto rgb = colours.resolve(event);
+        if (g_workers[1].proc)
+          post(g_workers[1], rgb.empty() ? "viewer_chat" : "viewer_rgb",
+               rgb + Lib::_text(event.viewer, 30) + "\t" + Lib::_text(event.text, 150));
+      }
       g_commentary.chat(std::move(event), now);
     }
   }
@@ -1637,6 +1704,7 @@ static void watch_record() {
 
 void set_stream_mode(StreamMode mode) {
   if (mode == g_stream_mode) return;
+  g_clean_room = g_open_clips = false;
   g_stream_mode = mode;
   auto settings = read_library("tune.json");
   if (settings.is_null()) settings = nlohmann::json::object();
@@ -1677,6 +1745,15 @@ std::vector<std::pair<std::string, std::string>> theme_list() {
 
 // Hud engine: the game worker saves and stops; back in a game mode it starts again from that save (once a frame).
 static void apply_stream_mode() {
+  Worker& room = g_workers[1];
+  static int sent_spawn = -1;
+  static bool sent_mode = false;
+  const bool chilling = g_stream_mode == StreamMode::JustChilling;
+  if (room.proc && room.shm->h.state == WS_RUNNING && (sent_spawn != room.spawns || sent_mode != chilling)) {
+    post(room, "chilling", chilling ? "1" : "0");
+    sent_spawn = room.spawns;
+    sent_mode = chilling;
+  }
   Worker& w = g_workers[0];
   if (!stream_game_worker_runs(g_stream_mode)) {
     if (!w.proc || w.swapping || w.terminating || g_refresh.stop_tick) return;
@@ -1913,7 +1990,7 @@ static void tick_webcam_refresh() {
     std::string reason;
     std::getline(error,reason);
     error.close();
-    // The verdict is Judge's (verdict.json from the helper's judge), never the exit code: approved, denied or not assessed.
+    // The verdict is Astra's (verdict.json from the helper's judge), never the exit code: approved, denied or not assessed.
     nlohmann::json verdict = nlohmann::json::parse(read_text((job.directory/"verdict.json").string()), nullptr, false);
     if (!verdict.is_object()) verdict = nlohmann::json::object();
     const std::string said = verdict.value("verdict", "");
@@ -2039,7 +2116,7 @@ static void draw_area(int i, Rect r) {
   ShmHeader& h = w.shm->h;
   ImDrawList* dl = ImGui::GetWindowDrawList();
   // Fit the game's picture and use the same rect for pointer hit testing.
-  if (i == 0 && g_lvl.worker < 0 && h.width && h.height) {
+  if ((i == 0 || g_stream_mode == StreamMode::JustChilling) && g_lvl.worker < 0 && h.width && h.height) {
     const float scale = std::min(r.w / h.width, r.h / h.height);
     const float width = h.width * scale, height = h.height * scale;
     dl->AddRectFilled(r.min(), r.max(), IM_COL32_BLACK);
@@ -2059,7 +2136,7 @@ static void draw_area(int i, Rect r) {
     const std::string detail = g_refresh.phase == RefreshPhase::Failed ? g_refresh.status + ". Use Retry beside the Game prompt." :
                                g_refresh.phase == RefreshPhase::Published ? "Preparing the published game" :
                                g_refresh.phase == RefreshPhase::Loading ? g_refresh.title :
-                               g_refresh.title + "  •  " + g_generation_status;
+                               g_refresh.title + "  ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢  " + g_generation_status;
     const auto detail_size = g_chrome_font->CalcTextSizeA(15, FLT_MAX, r.w - 40, detail.c_str());
     dl->PushClipRect(r.min(), r.max(), true);
     dl->AddText(g_chrome_font, 15, {mid.x - detail_size.x / 2, mid.y + s / 2 + 28},
@@ -2106,7 +2183,7 @@ static void draw_area(int i, Rect r) {
     dl->AddRectFilled(ImVec2(r.x + 6, r.y + r.h - ts.y - 14), ImVec2(r.x + ts.x + 16, r.y + r.h - 6), IM_COL32(40, 90, 160, 230), 4);
     dl->AddText(ImVec2(r.x + 11, r.y + r.h - ts.y - 10), IM_COL32(255, 255, 255, 255), t);
   }
-  if (g_debug) {
+  if (g_debug && !g_clean_room) {
     ImGui::PushID(i);
     ImGui::SetCursorScreenPos(ImVec2(r.x + 6, r.y + r.h - 26));
     if (ImGui::SmallButton("Crash") && w.proc) send_command(w, CMD_DEBUG_CRASH);
@@ -2119,19 +2196,24 @@ static void draw_area(int i, Rect r) {
 
   ImVec2 m = ImGui::GetIO().MousePos;
   bool inside = m.x >= r.x && m.x < r.x + r.w && m.y >= r.y && m.y < r.y + r.h;
-  if (ImGui::IsMouseClicked(0) && !ImGui::IsAnyItemHovered()) {
+  if (ImGui::IsMouseClicked(0) && !ImGui::IsAnyItemHovered() && !ImGui::IsPopupOpen("Animations")) {
     if (inside) g_focus = i, ImGui::ClearActiveID(); // clicking a screen takes the cursor out of a prompt box
     else if (g_focus == i) g_focus = -1;
   }
   ShmInput& in = h.input;
   if (ImGui::GetIO().WantTextInput && g_focus == i) g_focus = -1; // typing in a prompt box never reaches the game
   // game.gd reads the keys wherever the pointer is (Input.is_physical_key_pressed) unless a box has the cursor
+  const bool controlling_room = i == 1 && g_stream_mode == StreamMode::JustChilling && g_lvl.worker < 0;
+  if (controlling_room && (g_editor || g_open_clips || ImGui::IsPopupOpen(nullptr, ImGuiPopupFlags_AnyPopup))) {
+    in = {};
+    return;
+  }
   if (!streamer_customiser_active() && (!g_editor || g_automated || SDL_GetKeyboardFocus() == SDL_GetWindowFromID(g_play_window_id)) &&
-      (g_focus == i || ((i == 0 || g_lvl.worker == i) && !ImGui::GetIO().WantTextInput))) { // the area being edited flies its camera
+      (g_focus == i || ((i == 0 || controlling_room || g_lvl.worker == i) && !ImGui::GetIO().WantTextInput))) { // the area being edited flies its camera
     int n = 0;
     const bool* keys = SDL_GetKeyboardState(&n);
     const bool fighter = i == 0 && uses_platform_fight_pad(h);
-    for (int k = 0; k < 512; k++) in.keys[k] = (k < n && keys[k]) || (i == 0 && !fighter && g_pad_keys[k]) || (i == 0 && g_test_keys[k]);
+    for (int k = 0; k < 512; k++) in.keys[k] = (k < n && keys[k]) || (i == 0 && !fighter && g_pad_keys[k]) || ((i == 0 || controlling_room) && g_test_keys[k]);
     if (fighter) for (int k = 0; k < int(std::size(g_raw_pad)); k++) in.keys[490 + k] = g_raw_pad[k];
     in.mouse_x = (m.x - r.x) / r.w * h.width;
     in.mouse_y = (m.y - r.y) / r.h * h.height;
@@ -2154,8 +2236,29 @@ static void draw_chat(ImDrawList* dl, const ShmScreen& sc, Rect r) {
   };
   std::vector<Line> visible;
   float height = 0;
-  for (uint32_t i = 0; i < std::min(sc.chat_rows, 10u); i++) {
-    const ShmChatRow& row = sc.chat[i];
+  // The worker publishes the last ten messages. Keep older rows in the tall
+  // chat without changing the shared memory format used by running workers.
+  static std::deque<ShmChatRow> history;
+  static int last_spawn = -1;
+  const size_t count = std::min<size_t>(sc.chat_rows, std::size(sc.chat));
+  if (last_spawn != g_workers[1].spawns || count < std::size(sc.chat)) history.clear();
+  last_spawn = g_workers[1].spawns;
+  auto same = [](const ShmChatRow& a, const ShmChatRow& b) {
+    return !strcmp(a.who, b.who) && !strcmp(a.colour, b.colour) && !strcmp(a.text, b.text);
+  };
+  size_t overlap = std::min(count, history.size());
+  while (overlap && !std::equal(history.end() - overlap, history.end(), sc.chat, same)) --overlap;
+  if (overlap == count) {
+    for (size_t i = 0; i < count; ++i) history[history.size() - count + i].reading = sc.chat[i].reading;
+  } else {
+    history.resize(history.size() - overlap);
+    for (auto& older : history) older.reading = 0;
+    history.insert(history.end(), sc.chat, sc.chat + count);
+    while (history.size() > 32) history.pop_front();
+  }
+  const size_t start = g_stream_mode == StreamMode::JustChilling ? 0 : history.size() - count;
+  for (size_t i = start; i < history.size(); ++i) {
+    const ShmChatRow& row = history[i];
     float size = row.reading ? 21.0f : 16.0f;
     std::vector<std::pair<std::string, ImU32>> chars; // one UTF-8 character and its colour
     auto add = [&](const std::string& t, ImU32 c) {
@@ -2433,6 +2536,59 @@ void draw_meme_page() {
   ImGui::PopStyleVar();
 }
 
+static void chilling_controls(ImDrawList* dl, float x, float y, float height) {
+  ImGui::SetCursorScreenPos({x, y});
+  if (chrome::button("Animations", {126, height}) || g_open_clips) {
+    g_open_clips = false;
+    ImGui::OpenPopup("Animations");
+  }
+  ImGui::SetItemTooltip("Search all animations (L)");
+  shell_text(dl, 14, x + 136, y + 5, chrome::text,
+             "WASD  Walk    P  Auto / pause    Space  Wave    C  Cheer    X  Stop    -  Clean view");
+  // Cover the chat temporarily so the avatar stays visible during selection.
+  ImGui::SetNextWindowPos({888, 48});
+  ImGui::SetNextWindowSize({380, 472});
+  if (!ImGui::BeginPopup("Animations")) return;
+  static const auto names = actor_clip_names();
+  static char query[96]{};
+  static std::vector<size_t> results;
+  const bool opened = ImGui::IsWindowAppearing();
+  ImGui::TextUnformatted("Play an animation");
+  ImGui::SameLine(284);
+  if (chrome::button("Close", {72, 23})) ImGui::CloseCurrentPopup();
+  if (opened) ImGui::SetKeyboardFocusHere();
+  ImGui::SetNextItemWidth(-1);
+  const bool enter = ImGui::InputTextWithHint("##filter", "Search by name", query, sizeof query, ImGuiInputTextFlags_EnterReturnsTrue);
+  const bool changed = ImGui::IsItemEdited() || opened;
+  if (changed) {
+    std::string match = query;
+    std::replace(match.begin(), match.end(), ' ', '_');
+    results.clear();
+    for (size_t i = 0; i < names.size(); ++i)
+      if (match.empty() || ImStristr(names[i].c_str(), nullptr, match.c_str(), nullptr)) results.push_back(i);
+  }
+  ImGui::Text("%d of %d clips", int(results.size()), int(names.size()));
+  ImGui::Separator();
+  int selected = enter && !results.empty() ? int(results.front()) : -1;
+  if (ImGui::BeginChild("##clips", {0, 0})) {
+    if (changed) ImGui::SetScrollY(0);
+    if (results.empty()) ImGui::TextUnformatted("No matches. Try a shorter name.");
+    ImGuiListClipper rows;
+    rows.Begin(int(results.size()));
+    while (rows.Step()) for (int i = rows.DisplayStart; i < rows.DisplayEnd; ++i) {
+      std::string label = names[results[i]];
+      std::replace(label.begin(), label.end(), '_', ' ');
+      if (ImGui::Selectable(label.c_str())) selected = int(results[i]);
+    }
+  }
+  ImGui::EndChild();
+  if (selected >= 0) {
+    post(g_workers[1], "chill_action", names[selected]);
+    ImGui::CloseCurrentPopup();
+  }
+  ImGui::EndPopup();
+}
+
 static void draw_ui() {
   ImGuiViewport* vp = ImGui::GetMainViewport();
   ImGui::SetNextWindowPos(vp->Pos);
@@ -2468,7 +2624,9 @@ static void draw_ui() {
     if (h.width && h.height && ImGui::IsWindowHovered() && !ImGui::IsAnyItemHovered() && ImGui::IsMouseClicked(0) &&
         m.x >= r.x && m.y >= r.y && m.x < r.x + r.w && m.y < r.y + r.h)
       lvl_plan_click((m.x - r.x) / r.w * h.width, (m.y - r.y) / r.h * h.height, h.width, h.height);
-  } else if (sc.game_only && g_workers[1].proc && g_stream_mode != StreamMode::HudEngine) { // numpad -: the game alone over the whole window
+  } else if (g_clean_room && g_stream_mode == StreamMode::JustChilling) {
+    draw_area(1, {0, 0, 1280, 720});
+  } else if (sc.game_only && g_workers[1].proc && stream_game_worker_runs(g_stream_mode)) { // numpad -: the game alone over the whole window
     draw_area(0, {0, 0, 1280, 720});
     goal_line(dl, {0, 0, 1280, 720});
   } else {
@@ -2483,7 +2641,7 @@ static void draw_ui() {
     { // the stream mode tabs seated in the TV frame's top band, 4 apart, clear of the corner (Studio's top bar switch too)
       ImGui::PushFont(g_chrome_font, 12);
       float x = game_view.x + game_view.w - 6;
-      for (StreamMode m : {StreamMode::HudEngine, StreamMode::GamePlaying, StreamMode::GameEngine}) {
+      for (StreamMode m : {StreamMode::JustChilling, StreamMode::HudEngine, StreamMode::GamePlaying, StreamMode::GameEngine}) {
         const float w = ImGui::CalcTextSize(stream_mode_label(m)).x + 18;
         x -= w;
         ImGui::SetCursorScreenPos({x, tv.y + 2});
@@ -2492,7 +2650,10 @@ static void draw_ui() {
       }
       ImGui::PopFont();
     }
-    if (hud) { // OBS keys this pure green out and shows the owner's own game under it: nothing else drawn inside
+    const bool chilling = g_stream_mode == StreamMode::JustChilling;
+    if (chilling) {
+      draw_area(1, game_view);
+    } else if (hud) { // OBS keys this pure green out and shows the owner's own game under it: nothing else drawn inside
       dl->AddRectFilled(game_view.min(), game_view.max(), IM_COL32(0, 255, 0, 255));
     } else { // the goal line has its own strip at the top; the game's picture is fitted below it
       constexpr float goal_h = 25; // one goal_line row
@@ -2514,6 +2675,8 @@ static void draw_ui() {
       ImGui::EndDisabled();
       ImGui::SetItemTooltip("%s the typed or current game with King Alden (F5)",
                             g_refresh.phase == RefreshPhase::Failed ? "Retry regenerating" : "Regenerate");
+    } else if (chilling) {
+      chilling_controls(dl, left_x, row_y, row_h);
     } else {
       const float locked_w = g_chrome_font->CalcTextSizeA(15, FLT_MAX, 0, "Game locked").x;
       if (chrome::art.button != ImTextureID_Invalid) // the prompt box's shape, empty: the row keeps one input shape
@@ -2531,12 +2694,12 @@ static void draw_ui() {
     const ShmHeader& latest = game.screen_status_at > room.screen_status_at ? game : room;
     {
       const char* mode = hud ? "" : sc.mode;
-      const char* status = hud ? room.screen_status : latest.screen_status;
+      const char* status = (hud || chilling) ? room.screen_status : latest.screen_status;
       const bool on_game = &latest == &game; // an unseen prompt: "making" only while its generator really runs
       if (!strcmp(status, Boxes::NEW_SAVED) && (on_game ? g_generation_session && !game_refreshing() :
                                                 webcam_jobs["streamer"].process || webcam_jobs["room"].process))
         status = on_game ? Boxes::NEW_MAKING_GAME : Boxes::NEW_MAKING;
-      if (!hud && GetTickCount64() < g_verdict_note_until) status = g_verdict_note.c_str();
+      if (!hud && !chilling && GetTickCount64() < g_verdict_note_until) status = g_verdict_note.c_str();
       const float mode_w = g_chrome_font->CalcTextSizeA(13, FLT_MAX, 0, mode).x;
       const float status_w = g_chrome_font->CalcTextSizeA(13, FLT_MAX, 0, status).x;
       const float status_x = std::max(left_r - status_w, left_x + std::min(mode_w, 300.0f) + 12);
@@ -2594,10 +2757,10 @@ static void draw_ui() {
       parts_attempted = parts_code == agent_stopped_code || parts_code == 75 || waiting + making < parts_attempted ? -1 : waiting + making;
       parts_retry = GetTickCount64() + 10000;
       parts_stall = GetTickCount64() + 600000;
-      log_line("Background parts: Judge exited %d (see parts.log)", parts_code);
+      log_line("Background parts: Astra exited %d (see parts.log)", parts_code);
     }
     if (!(waiting + making) || !g_auto_generation) parts_attempted = -1;
-    if (!g_automated && g_auto_generation && waiting + making > 0 && (waiting + making != parts_attempted || GetTickCount64() >= parts_stall) &&
+    if (g_studio_mechanic.empty() && !g_automated && g_auto_generation && waiting + making > 0 && (waiting + making != parts_attempted || GetTickCount64() >= parts_stall) &&
         !g_parts_session && !g_generation_session && g_generation_queue.empty() && !game_refreshing() &&
         !note_repair_active() && GetTickCount64() >= parts_retry) {
       const auto script = res_path("res://tools/ore_judge.py");
@@ -2606,7 +2769,7 @@ static void draw_ui() {
       g_parts_session = start_agent(args);
       if (!g_parts_session) log_line("Could not start the background parts coordinator (error %lu)", GetLastError());
     }
-    // the agent court: Judge, the workers and the background pile, fed once a second
+    // the agent court: Astra, the workers and the background pile, fed once a second
     static court::Sim court_sim;
     static court::Inputs court_in;
     static ULONGLONG court_next = 0, court_last = 0;
@@ -2624,7 +2787,7 @@ static void draw_ui() {
       court_in.repair = note_repair_active();
       court_in.parts = g_parts_session != nullptr;
       court_in.waiting = waiting, court_in.making = making;
-      court_in.tried = !g_parts_session && waiting + making == parts_attempted; // Judge looked at these and kept them pending
+      court_in.tried = !g_parts_session && waiting + making == parts_attempted; // Astra looked at these and kept them pending
       if (!g_shared_task.empty()) court_in.judge_task = g_shared_task, court_in.jobs = g_shared_jobs;
       else {
         court_in.jobs = g_session_jobs;
@@ -2633,7 +2796,7 @@ static void draw_ui() {
         else if (court_in.repair) court_in.judge_task = "Starting repair " + active_repair_note();
         else if (g_parts_session) court_in.judge_task = "Checking background parts";
         else if (waiting_for_planner) court_in.judge_task = "Plan queued";
-        else if (g_auto_generation && g_usage_display.ai_live()) court_in.judge_task = "AI session active / awaiting task details";
+        else if (g_auto_generation && g_usage_display.worker_live()) court_in.judge_task = "Worker session active / awaiting task details";
       }
       bool worker_job = false;
       for (const auto& [area, job] : webcam_jobs) { // Worker streamer and room pictures
@@ -2653,7 +2816,7 @@ static void draw_ui() {
       for (const auto& j : court_in.jobs) worker_job |= court::is_worker(j.worker) && j.state == court::JobState::Live;
       if (g_auto_generation && !worker_job && g_usage_display.worker_live())
         court_in.jobs.push_back({"picture-live", "ore-picture", "Creating artwork"});
-      court_in.cam_x = 1078 - left_x, court_in.cam_y = cam_mid - court_y;
+      court_in.cam_x = (chilling ? 444 : 1078) - left_x, court_in.cam_y = (chilling ? 300 : cam_mid) - court_y;
       if (court_fake) court::fake_jobs(court_in, court_now, court_scene);
     }
     const bool scene = court_scene == "carry" || court_scene == "deny";
@@ -2667,13 +2830,13 @@ static void draw_ui() {
     court::draw(dl, left_x, court_y, left_r - left_x, court_h, court_sim, court_in, g_court_sheets);
     draw_nickname_ask(left_x + 20, court_y + 4);
     draw_king_verdicts(left_x + 34, court_y, court_h);
-    g_usage_display.draw_coins(g_chrome_font, g_coin_icon, 124, court_y + 3); // beside Judge's throne, before the sleepers
+    g_usage_display.draw_coins(g_chrome_font, g_coin_icon, 124, court_y + 3); // beside Astra's throne, before the sleepers
     // right column (x 888..1268), laid out from the bottom up, 4 apart: the room row, the streamer row, the prompt
     // label, the switch, the webcam, the chat input, the chat box; the chat box takes what is left
     constexpr float right_band = 9;
     const float label_h = g_chrome_font->CalcTextSizeA(13, FLT_MAX, 380, sc.prompt_label).y;
     const float y_room = 708 - row_h, y_box = y_room - gap - row_h, y_label = y_box - gap - label_h, y_switch = y_label - gap - row_h,
-                y_cam = y_switch - gap - 265, y_say = y_cam - gap - row_h;
+                y_cam = y_switch - gap - 265, y_say = (chilling ? y_switch : y_cam) - gap - row_h;
     const float mon_h = y_say - gap - 12;
     viewport_frame(dl, {888, 12, 380, mon_h}, {888 + right_band, 12 + right_band, 380 - 2 * right_band, mon_h - 2 * right_band}, false);
     if (!chrome::icon(dl, chrome::Glyph::Eye, {906, 30}, 16))
@@ -2719,11 +2882,13 @@ static void draw_ui() {
       }
       say[0] = 0;
     }
-    const Rect webcam{888 + right_band, y_cam + right_band, 380 - 2 * right_band, 247};
-    cam_mid = webcam.y + webcam.h / 2;
-    viewport_frame(dl, {888, y_cam, 380, 265}, webcam, g_focus == 1);
-    draw_area(1, webcam);
-    chrome::icon(dl, chrome::Glyph::Eye, {1258, y_cam + 257}, 17);
+    const Rect webcam = chilling ? game_view : Rect{888 + right_band, y_cam + right_band, 380 - 2 * right_band, 247};
+    if (!chilling) {
+      cam_mid = webcam.y + webcam.h / 2;
+      viewport_frame(dl, {888, y_cam, 380, 265}, webcam, g_focus == 1);
+      draw_area(1, webcam);
+      chrome::icon(dl, chrome::Glyph::Eye, {1258, y_cam + 257}, 17);
+    }
     if (g_workers[1].proc && !g_workers[1].down) {
       float y = webcam.y + 6;
       for (const auto& job : room.prompts) {
@@ -2740,10 +2905,10 @@ static void draw_ui() {
     }
     auto speech_caption = g_automated ? std::string() : g_commentary.caption();
     if (!speech_caption.empty() || sc.caption[0]) {
-      std::vector<std::string> lines = wrap(g_russo, 34, speech_caption.empty() ? sc.caption : speech_caption, 362);
-      float y = y_cam + 9 + 247 - lines.size() * 42.0f;
+      std::vector<std::string> lines = wrap(g_russo, 34, speech_caption.empty() ? sc.caption : speech_caption, webcam.w);
+      float y = webcam.y + webcam.h - lines.size() * 42.0f;
       for (auto& l : lines) {
-        float x = 897 + (362 - text_w(g_russo, 34, l)) / 2;
+        float x = webcam.x + (webcam.w - text_w(g_russo, 34, l)) / 2;
         for (int a = 0; a < 16; a++) text_at(dl, g_russo, 34, x + 5 * cosf(a * 0.3927f), y + 5 * sinf(a * 0.3927f), IM_COL32_BLACK, l);
         text_at(dl, g_russo, 34, x, y, IM_COL32_WHITE, l);
         y += 42;
@@ -2765,7 +2930,7 @@ static void draw_ui() {
       chrome::window_bezel(3);
       auto settings = read_library("tune.json");
       bool helper = json_get(settings, "ask_ai") == true;
-      if (ImGui::Checkbox("Ask AI for prompt help (uses API or desk)", &helper) && settings.is_object()) {
+      if (ImGui::Checkbox("Ask Worker for prompt help", &helper) && settings.is_object()) {
         settings["ask_ai"] = helper;
         if (!write_atomic(g_library + "/tune.json", settings.dump(2))) g_generation_status = "Could not save setting";
       }
@@ -2805,8 +2970,8 @@ static void draw_ui() {
     prompt_box("room", "Room prompt", {888, y_room, prompt_w, row_h}, true);
   }
   streamer_customiser(customise);
-  if (!g_automated) draw_tip_alert();
-  if (g_debug) { // F1: what the stage 1 screen showed
+  if (!g_automated && !g_clean_room) draw_tip_alert();
+  if (g_debug && !g_clean_room) { // F1: what the stage 1 screen showed
     ImGui::PushFont(g_plain, 13);
     std::string line;
     for (int i = 0; i < 2; i++) {
@@ -2864,6 +3029,16 @@ void inject_look(float dx, float dy) { g_look[0] += dx, g_look[1] += dy; } // as
 void inject_event(const std::string& name, const std::string& what) { if (g_workers[0].proc) post(g_workers[0], name, what); }
 
 void inject_key(int code, bool typing, int scancode) { // a key press to both workers (also the self-test's keys)
+  if (g_stream_mode == StreamMode::JustChilling) {
+    if (typing || g_editor) return;
+    if (code == '-' || code == godot_key(SDLK_KP_MINUS)) g_clean_room = !g_clean_room;
+    else if (code == godot_key(SDLK_ESCAPE)) g_clean_room = false;
+    else if (code == 'L' && !g_clean_room) g_open_clips = true;
+    else if (code == 'P') post(g_workers[1], "chill_action", "pace");
+    else if (code == 'X') post(g_workers[1], "chill_action", "stop");
+    else if (code == 'C' || code == ' ') post(g_workers[1], "chill_action", code == 'C' ? "cheer" : "wave");
+    return;
+  }
   std::string what = std::to_string(code) + (typing ? " 1 " : " 0 ") + std::to_string(scancode);
   for (auto& w : g_workers)
     if (w.proc) post(w, "key", what);
@@ -3184,7 +3359,9 @@ int main(int argc, char** argv) {
   }
   if (selftest && argc == 3 && !strcmp(argv[2], "agent-status")) return court::selftest(); // the agent court, window-free
   std::string shot_dir = argc > 2 && !strcmp(argv[1], "--shot") ? argv[2] : "";
-  bool shot_studio = !shot_dir.empty() && argc > 3 && !strcmp(argv[3], "studio");
+  bool shot_builder = !shot_dir.empty() && argc > 3 && !strcmp(argv[3], "builder");
+  bool shot_studio = shot_builder || (!shot_dir.empty() && argc > 3 && !strcmp(argv[3], "studio"));
+  if (shot_builder) SetEnvironmentVariableA("ORE_BUILDER_SHOT", "1");
   bool shot_usage = !shot_dir.empty() && argc > 3 && !strcmp(argv[3], "usage");
   bool shot_portal = !shot_dir.empty() && argc > 3 && !strcmp(argv[3], "portal-ui");
   const bool shot_menu_min = !shot_dir.empty() && argc > 3 && !strcmp(argv[3], "menus-min");
@@ -3194,7 +3371,9 @@ int main(int argc, char** argv) {
   bool judge = argc > 2 && !strcmp(argv[1], "--judge"); // the judging shot (engine/judging/JUDGING_SHOT.md): run as --sim is
   bool sim = (argc > 2 && !strcmp(argv[1], "--sim")) || judge;
   bool automated = selftest || !shot_dir.empty() || sim; // hidden window, no sound, a scratch library
-  if (argc > 1 && !automated) { // a mistyped test argument must never fall through to a real play with sound
+  if(argc==3 && !strcmp(argv[1],"--studio-mechanic")) g_studio_mechanic=argv[2];
+  if(argc==2 && !strcmp(argv[1],"--studio-tutorial")) g_studio_mechanic="@tutorial";
+  if (argc > 1 && !automated && g_studio_mechanic.empty()) { // a mistyped test argument must never fall through to a real play with sound
     fprintf(stderr, "usage: OreEngine [--selftest [editor|reload|usage] | --shot <folder> [studio|usage|menus-min|menus-hd|tips|stream-modes] | --sim <walk|feel|pic> ... | --judge <model|side|sheet|room|game> ...]\n");
     return 2;
   }
@@ -3229,12 +3408,6 @@ int main(int argc, char** argv) {
     SetEnvironmentVariableA("STREAM_LIBRARY", scratch.c_str());
     SetEnvironmentVariableA("AI_ASK_FAKE", nullptr);   // no canned answers and
     SetEnvironmentVariableA("ANTHROPIC_API_KEY", nullptr); // no API money from a test run
-  } else if (const char* k = getenv("ANTHROPIC_API_KEY"); !k || !*k) { // the owner's git-ignored key file; the Windows variable wins
-    std::ifstream f(g_library + "/ai_key.txt");
-    std::string key;
-    f >> key;
-    if (key.rfind("\xEF\xBB\xBF", 0) == 0) key.erase(0, 3); // Notepad's UTF-8 mark
-    if (!key.empty()) _putenv_s("ANTHROPIC_API_KEY", key.c_str()); // the workers and the Python helper inherit it
   }
   if (sim) { // ore_game.exe --sim on this scratch library with the silent driver (its GL window stays hidden)
     SetEnvironmentVariableA("SDL_AUDIO_DRIVER", "dummy");
@@ -3351,7 +3524,8 @@ int main(int argc, char** argv) {
                       json_get(generation_settings, "workers_stopped") != true;
   if (!automated && !g_auto_generation) cancel_previous_coordinator();
   g_made_up_chat = json_get(read_library("tune.json"), "made_up_chat") == true;
-  if (!automated) log_unfinished_work(), title_jobs(true);
+  if (!automated && g_studio_mechanic.empty()) log_unfinished_work(), title_jobs(true);
+  if(!g_studio_mechanic.empty()) {g_editor=true;g_editor_focus="Game Builder";}
   if (selftest) selftest_start(argc > 2 && !strcmp(argv[2], "editor"), argc > 2 && !strcmp(argv[2], "reload"));
   live_webcam_test = !shot_dir.empty() && argc > 3 && !strcmp(argv[3], "webcam-refresh-live");
   if (!shot_dir.empty()) shot_start(shot_dir, shot_studio, shot_usage, shot_portal, argc > 3 && !strcmp(argv[3], "customise"),
@@ -3375,8 +3549,8 @@ int main(int argc, char** argv) {
     }
     if (g_editor != editor_was) {
       if (g_editor && !editor) {
-        const int editor_width = shot_menu_min ? 640 : shot_menu_hd ? kCanvasWidth : kEditorW;
-        const int editor_height = shot_menu_min ? 480 : shot_menu_hd ? kCanvasHeight : kEditorH;
+        const int editor_width = shot_menu_min ? 640 : shot_menu_hd ? kCanvasWidth : (shot_builder || !g_studio_mechanic.empty()) ? 1440 : kEditorW;
+        const int editor_height = shot_menu_min ? 480 : shot_menu_hd ? kCanvasHeight : (shot_builder || !g_studio_mechanic.empty()) ? 900 : kEditorH;
         editor = SDL_CreateWindow("Ore Studio", editor_width, editor_height, SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIDDEN);
         if (editor && SDL_GL_MakeCurrent(editor, ctx)) {
           set_window_icon(editor);
@@ -3478,27 +3652,29 @@ int main(int argc, char** argv) {
       for (auto& w : g_workers) supervise(w);
       apply_stream_mode();
       poll_build();
-      watch_sources();
+      if(g_studio_mechanic.empty()) watch_sources();
       watch_record();
       if (!automated) pump_tips();
       pump_prompts();
-      tick_platform_fighter_titles();
-      tick_webcam_refresh();
+      if(g_studio_mechanic.empty()) {tick_platform_fighter_titles();tick_webcam_refresh();}
       route_events();
       g_usage_display.tick(GetTickCount64(), !automated);
       if (!automated) {
         auto& room = g_workers[1];
         bool active = g_streamer_speech && g_autoplay_speech && room.proc && !room.shm->h.screen.game_only;
-        const char* key = getenv("ANTHROPIC_API_KEY");
         bool alert = g_tip_voice.speaking() || g_subscription_voice.speaking() || g_truth_voice.speaking(GetTickCount64()) ||
                      !g_subscriptions.empty() || !g_tip_alerts.empty() || GetTickCount64() < g_tip_until;
-        g_commentary.tick(GetTickCount64(), active, key && *key && ask_ai_on(), alert,
+        g_commentary.tick(GetTickCount64(), active, ask_ai_on(), alert,
                           g_workers[0].shm->h.prompts[0].current);
       }
       if (!automated) {
-        tick_generation();
-        tick_note_repair(g_auto_generation && !g_generation_session && !game_refreshing());
-        tick_game_refresh();
+        extern void studio_mechanic_tick();
+        studio_mechanic_tick();
+        if(g_studio_mechanic.empty()) {
+          tick_generation();
+          tick_note_repair(g_auto_generation && !g_generation_session && !game_refreshing());
+          tick_game_refresh();
+        }
       }
       draw_ui();
       editor_stream_tick();
@@ -3522,6 +3698,7 @@ int main(int argc, char** argv) {
       ImGui::SetCurrentContext(editor_ui);
       ImGui_ImplOpenGL3_NewFrame();
       ImGui_ImplSDL3_NewFrame();
+      tutorial_input();
       ImGui::NewFrame();
       { std::lock_guard lock(g_lock); editor_draw(); }
       ImGui::Render();

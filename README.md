@@ -31,6 +31,16 @@ Use the dropdowns below the game and streamer to try different combinations. **F
 
 Ore scales its 1280 × 720 play view to fit the window and adds black bars where needed.
 
+For game authoring, see the [Studio guide](docs/AUTHORING.md) and open the [interactive movement tree](docs/movement.html) locally.
+
+## Ore Translator
+
+Double-click [Ore Translator](scripts/Ore%20Translator.cmd) and describe an engine issue. Include the exact input if you know it. For example, “Typing ‘fps platformer’ gives me a side view. I expected first person.” The default output is a detailed repair prompt for a coding agent with no 150-character limit. Use `/copy` to copy it, type corrections to revise it or use `/new` for another issue. For multiple lines enter `/paste`, then finish with `/end` on its own line. Use `/quit` to exit.
+
+The signed-in coding agent receives your report, previous draft and relevant local guide and catalogue excerpts through the configured `ask` role. Remove secrets from logs before pasting. Run `python tools/ore_translator.py --local` for a local repair template, also used if the coding agent fails. Suggested mappings need runtime verification. The writer never applies fixes or submits prompts to Ore.
+
+Optional in-game prompts still use 150 characters. Prefix an idea with `/game`, `/room` or `/streamer`, or launch with `--target auto` for mixed in-game prompts. Use `--guide` for instructions or `--offline` for local search only.
+
 ## Prompts
 
 Three prompt boxes build the streamer, the room and the game. **Enter** or the saved-preset dropdown loads a saved prompt straight away; the saved ones live in `library/prompts.json`.

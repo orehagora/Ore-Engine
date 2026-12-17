@@ -6,6 +6,8 @@
 #include <map>
 
 bool clip_ready(const std::string& name); // a clip (assets/anims, or the Mixamo library) loaded now, at a loading moment
+std::vector<std::string> actor_clip_names();
+float actor_clip_seconds(const std::string& name);
 bool head_own(const std::string& part); // ears, mouth and the like: they come with the head model
 
 struct Actor {

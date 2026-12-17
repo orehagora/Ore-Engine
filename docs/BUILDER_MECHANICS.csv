@@ -1,0 +1,723 @@
+﻿Category,Mechanic,ID,Builder status,Reason,Needs
+camera,first person,first-person,configured,,mouse-look
+camera,third person,third-person,configured,,
+camera,over-the-shoulder camera,over-the-shoulder,configured,,aiming
+camera,top-down camera,top-down,configured,,
+camera,side view (2D on a plane),side-scroller,configured,,
+camera,isometric camera,isometric,configured,,
+camera,fixed camera angles,fixed-camera,configured,,
+camera,vehicle chase camera,chase-camera,configured,,driving
+camera,cockpit view,cockpit-view,configured,,driving
+camera,free-pan strategy camera,free-pan,configured,,no-avatar
+camera,mouse look,mouse-look,configured,,first-person
+hud,show live ground speed or airspeed in the vehicle HUD,hud-speedometer,configured,,
+camera,switch camera views,camera-view-toggle,configured,,
+camera,orbit the camera round the player,camera-orbit,configured,,third-person
+camera,camera zoom,camera-zoom,configured,,
+camera,split screen (bots),split-screen,configured,,
+camera,local multiplayer (couch seats),local-multiplayer,configured,,
+camera,shared camera (all players on one screen),shared-camera,configured,,
+camera,hot seat turns,hot-seat,configured,,
+camera,camera shake,camera-shake,configured,,hit-feedback
+camera,photo mode,photo-mode,configured,,camera-orbit
+movement,walking (on foot),walking,built in,,
+movement,vehicle-only movement,vehicle-only,configured,,driving
+movement,flight-only movement,flight-only,configured,,planes
+movement,underwater movement,underwater,configured,,swimming
+movement,on-rails movement,on-rails,configured,,
+movement,grid steps,grid-step,configured,,
+movement,auto-run forward,auto-run,configured,,
+movement,click to move,click-to-move,configured,,
+movement,rolling ball,ball-rolling,configured,,
+movement,no avatar (cursor only),no-avatar,configured,,
+movement,ground running,ground-running,configured,,walking
+movement,sprint,sprint,configured,,"walking, stamina"
+movement,disable fall damage,no-fall-damage,configured,,
+movement,fall damage,fall-damage,configured,,
+movement,air control,air-control,configured,,jumping
+movement,jump buffer,jump-buffer,configured,,jumping
+movement,wall slide,wall-slide,configured,,jumping
+movement,jumping,jumping,configured,,walking
+movement,double jump,double-jump,configured,,jumping
+movement,variable jump height,variable-jump,configured,,jumping
+movement,coyote time and jump buffer,coyote-time,configured,,jumping
+movement,wall jump,wall-jump,configured,,jumping
+movement,prone stance,prone,configured,,walking
+movement,lean to peek,lean-peek,configured,,walking
+movement,crouch,crouch,configured,,walking
+movement,slide,slide,configured,,sprint
+movement,ladder climbing,ladder-climb,configured,,walking
+movement,climbing (ladders and walls),climbing,configured,,walking
+movement,ledge grab and mantle,ledge-grab,configured,,climbing
+movement,swimming,swimming,configured,,"walking, texture:water_ripple"
+movement,diving with a breath meter,diving,configured,,swimming
+movement,dash,dash,configured,,walking
+movement,wall run,wall-run,configured,,sprint
+movement,grappling hook,grappling-hook,configured,,"aiming, asset:grappling-hook"
+movement,gliding,gliding,configured,,jumping
+movement,jetpack,jetpack,configured,,asset:jetpack
+movement,"flying (on foot, creative fly)",flying,configured,,walking
+movement,ground pound,ground-pound,configured,,jumping
+movement,skateboarding,skateboarding,configured,,asset:skateboard
+movement,skiing and snowboarding,skiing,configured,,"texture:snow, asset:skis"
+movement,parkour vaults,parkour,configured,,climbing
+movement,zip lines,zip-lines,configured,,asset:zip-line
+movement,rope and web swinging,swinging,configured,,grappling-hook
+movement,teleport or blink,teleport,configured,,
+movement,zero gravity,zero-gravity,configured,,
+movement,low gravity,low-gravity,configured,,jumping
+movement,put back after falling out of the world,fall-respawn,configured,,walking
+movement,stamina,stamina,configured,,
+movement,riding animals,mounts,configured,,"walking, creature:horse"
+combat,melee attacks,melee-attack,configured,,"hit-points, asset:melee-weapon"
+combat,combo strings,combos,configured,,melee-attack
+combat,shooting,shooting,configured,,"aiming, ammo, hit-points, asset:gun"
+combat,aiming,aiming,configured,,
+combat,aim down sights,aim-down-sights,configured,,shooting
+combat,lock-on targeting,lock-on,configured,,enemy-ai
+combat,auto-aim,auto-aim,configured,,shooting
+combat,"arrows, rockets and spells",projectiles,configured,,shooting
+combat,throwing grenades and objects,throwing,configured,,asset:grenade
+combat,explosions,explosives,configured,,asset:bomb
+combat,unlimited spare ammo,ammo-unlimited,configured,,shooting
+combat,enemy body contact damage,contact-damage,configured,,
+combat,timed reload input,reload-timing,configured,,ammo-clip-reload
+combat,magazine reload,ammo-clip-reload,configured,,shooting
+combat,ammo and reloading,ammo,configured,,asset:ammo-box
+combat,weapon slots and switching,weapon-switching,configured,,shooting
+combat,taking cover,cover,configured,,third-person
+combat,blocking,blocking,configured,,melee-attack
+combat,parry and counter,parry,configured,,blocking
+combat,dodge roll,dodge-roll,configured,,walking
+combat,sneaking unseen,stealth,configured,,"crouch, vision-cones"
+combat,takedown from behind,stealth-takedown,configured,,stealth
+combat,guard sight cones,vision-cones,configured,,"enemy-ai, creature:guard"
+combat,enemies hear noise,noise-detection,configured,,enemy-ai
+combat,disguises,disguises,configured,,stealth
+combat,hit points,hit-points,configured,,
+combat,one hit and you are out,one-hit-death,configured,,
+combat,percent damage and knock-off,percent-damage,configured,,knockback
+combat,health regenerates,health-regen,pending,No standalone configuration,hit-points
+combat,healing items,healing-items,configured,,"hit-points, asset:medkit"
+combat,armour,armour,pending,No standalone configuration,hit-points
+combat,energy shield,energy-shield,configured,,hit-points
+combat,"damage types (fire, ice, poison)",damage-types,configured,,hit-points
+combat,status effects,status-effects,configured,,damage-types
+combat,critical hits,critical-hits,configured,,hit-points
+combat,knockback,knockback,configured,,
+combat,"hit flash, hit-stop and sounds",hit-feedback,configured,,
+combat,flying enemy attack and movement,enemy-flier-swoop,configured,,
+combat,enemy walker patrol,enemy-walker-patrol,configured,,
+combat,fixed enemy turret,enemy-turret,configured,,
+combat,ranged enemy spacing,enemy-ranged-keep-distance,configured,,enemy-ai
+combat,enemy defeat feedback,enemy-death-effect,configured,,
+combat,enemies split on death,enemy-split-on-death,configured,,
+combat,ranged enemy shooter,enemy-ranged-shooter,configured,,enemy-ai
+combat,enemies that chase and attack,enemy-ai,configured,,"creature-animation, creature:enemy"
+combat,enemy patrol routes,patrol-ai,configured,,enemy-ai
+combat,creatures that find their way and spread out,creature-pathfinding,configured,,enemy-ai
+combat,enemy waves and spawners,enemy-waves,configured,,enemy-ai
+combat,boss arena lock,boss-arena-lock,configured,,bosses
+combat,boss health bar,boss-health-bar,configured,,bosses
+combat,boss fights,bosses,configured,,"enemy-ai, creature:boss"
+combat,boss phases,boss-phases,configured,,bosses
+combat,special abilities with cooldowns,special-abilities,configured,,
+combat,magic spells and mana,magic-spells,configured,,special-abilities
+combat,summoned helpers,summons,configured,,special-abilities
+combat,slow-motion aiming,bullet-time,configured,,shooting
+combat,artillery aim and power,artillery-aim,configured,,aiming
+combat,bullet-hell patterns,bullet-patterns,configured,,projectiles
+combat,move and aim separately,twin-stick-aim,configured,,aiming
+combat,auto-fire at the nearest enemy,auto-fire,configured,,shooting
+vehicles,get in and out of vehicles,enter-vehicle,configured,,asset:car
+vehicles,stealing cars,car-stealing,configured,,"enter-vehicle, driving, asset:car, creature:pedestrian"
+vehicles,driving,driving,configured,,asset:car
+vehicles,boats,boats,configured,,"driving, swimming, asset:boat"
+vehicles,planes and flying craft,planes,configured,,asset:plane
+vehicles,helicopters,helicopters,configured,,asset:helicopter
+vehicles,motorbikes,motorbikes,configured,,"driving, asset:motorbike"
+vehicles,spaceships,spaceflight,configured,,"planes, asset:spaceship"
+vehicles,piloting a mech,mechs,configured,,"enter-vehicle, asset:mech"
+vehicles,race laps and lap gates,racing-laps,configured,,"driving, asset:checkpoint-flag"
+vehicles,drifting,drifting,configured,,driving
+vehicles,boost and nitro,boost,configured,,driving
+vehicles,vehicle damage,vehicle-damage,configured,,driving
+vehicles,weapons on vehicles,vehicle-combat,configured,,"driving, shooting"
+vehicles,kart item boxes,kart-items,configured,,"racing-laps, asset:item-crate"
+vehicles,traffic,traffic,configured,,asset:car
+vehicles,roads and junctions,road-network,configured,,driving
+vehicles,bot racers,race-ai,configured,,racing-laps
+vehicles,time trial,time-trial,configured,,racing-laps
+vehicles,arcade handling,arcade-handling,configured,,driving
+vehicles,building vehicles from parts,vehicle-building,pending,No standalone configuration,block-placing
+vehicles,simulation handling,sim-handling,configured,,driving
+world,endless generated world,endless-world,pending,No standalone configuration,
+world,open world,open-world,configured,,
+world,levels,level-based,pending,No standalone configuration,
+world,block world,voxel-world,pending,No standalone configuration,
+world,closed arena,arena,configured,,
+world,single screen,single-screen,configured,,
+world,hub world with level doors,hub-world,configured,,
+world,connected rooms (dungeon),room-graph,configured,,
+world,overworld map,overworld-map,configured,,
+world,one connected map with ability gates,interconnected-map,configured,,
+world,race track,race-track,configured,,texture:asphalt
+world,game board,board-world,configured,,
+world,biomes that blend,biomes,pending,No standalone configuration,endless-world
+world,day and night,day-night,configured,,
+world,"weather (rain, snow, fog)",weather,configured,,
+world,calendar of dated events,calendar-events,configured,,day-night
+world,time speed controls,time-speed,configured,,day-night
+world,time-away catch-up,time-away,configured,,"day-night, save-load"
+world,seasons,seasons,configured,,day-night
+world,missions,missions,configured,,objective-marker
+world,quest log,quest-log,configured,,quests
+world,quests and a quest log,quests,configured,,"missions, dialogue"
+world,map screen,map-screen,configured,,
+world,fast travel,fast-travel,configured,,map-screen
+world,wanted level and police,wanted-level,configured,,"enemy-ai, creature:police-officer, asset:car_police"
+world,people on the streets,npc-crowds,configured,,creature:pedestrian
+world,shops,shops,configured,,"economy, creature:shopkeeper"
+world,owning a house,housing,configured,,interiors
+world,buildings you can enter,interiors,configured,,
+world,breakable props,destructible-props,configured,,
+world,things worth a look,things-worth-a-look,pending,No standalone configuration,endless-world
+world,"use things (doors, lids, levers)",interact-use,built in,,
+world,pickups,pickups,built in,,
+world,collectibles to count,collectibles,configured,,pickups
+world,chests with loot,loot-containers,pending,No standalone configuration,"interact-use, loot-drops"
+world,gates in an endless world,goal-gates,pending,No standalone configuration,endless-world
+world,reach the goal,reach-goal,built in,,
+world,factions and reputation,factions,configured,,
+world,random world events,random-events,configured,,
+meta,game timer display,timer-hud,configured,,
+world,time limit,time-limit,configured,,
+world,score,score,configured,,
+world,harmless wildlife,ambient-wildlife,configured,,creature-animation
+world,treasure maps,treasure-maps,configured,,map-screen
+world,deliveries and passengers,delivery,configured,,driving
+death,lives,lives,configured,,
+death,permadeath,permadeath,configured,,
+death,instant retry,instant-retry,configured,,
+death,checkpoints,checkpoints,configured,,
+meta,things done stay done in a level,level-flags,configured,,checkpoints
+meta,save slots and save rules,save-slots,configured,,checkpoints
+meta,results screen,results-screen,configured,,
+death,recoverable play without game over,no-fail-state,configured,,
+death,game over screen,game-over,configured,,
+death,level clear screen,level-clear,built in,,reach-goal
+progression,experience and levels,xp-levels,configured,,
+progression,skill tree,skill-tree,configured,,xp-levels
+progression,character stats,stats,configured,,
+progression,loot drops,loot-drops,configured,,
+progression,loot rarity tiers,loot-rarity,configured,,loot-drops
+progression,inventory,inventory,configured,,
+progression,hotbar,hotbar,pending,No standalone configuration,inventory
+progression,equipment slots,equipment,configured,,inventory
+progression,crafting,crafting,pending,No standalone configuration,inventory
+progression,crafting stations,crafting-stations,pending,No standalone configuration,crafting
+progression,tool tiers,tool-tiers,pending,No standalone configuration,mining
+progression,smelting,smelting,pending,No standalone configuration,crafting-stations
+progression,mining blocks,mining,pending,No standalone configuration,voxel-world
+progression,placing blocks,block-placing,pending,No standalone configuration,voxel-world
+progression,"building pieces (walls, ramps)",building,pending,No standalone configuration,
+progression,farming,farming,pending,No standalone configuration,"asset:crop, asset:hoe, texture:tilled_soil"
+progression,fishing,fishing,configured,,
+progression,cooking,cooking,pending,No standalone configuration,asset:stove
+progression,trading and bartering,trading,configured,,economy
+progression,wallet currency,currency,configured,,
+meta,currency counter,hud-currency-counter,configured,,
+progression,money,economy,configured,,
+progression,upgrades,upgrades,configured,,economy
+progression,unlockables,unlockables,configured,,
+progression,achievement list,achievements-list,configured,,achievements
+progression,achievements,achievements,configured,,
+progression,progress kept between runs,meta-progression,configured,,save-load
+progression,taming animals,taming,pending,No standalone configuration,creature:wild-animal
+progression,tool durability,durability,pending,No standalone configuration,tool-tiers
+progression,torches and light,torches-light,pending,No standalone configuration,block-placing
+progression,click for resources,clicker,configured,,economy
+progression,idle income,idle-income,configured,,economy
+progression,farm animals,farm-animals,configured,,"creature:cow, creature:chicken, creature:pig, creature:sheep"
+puzzle,switches and levers,switches,configured,,interact-use
+feedback,gameplay sound feedback,sfx-feedback,configured,,
+world,interactable doors,door-open,configured,,
+puzzle,keys and locked doors,keys-and-doors,configured,,"asset:key, asset:door"
+puzzle,looking at and reading things,inspect-items,configured,,
+puzzle,using an item on a target,use-item-on,configured,,
+puzzle,combining two items,combine-items,configured,,
+puzzle,presenting evidence,present-evidence,configured,,
+puzzle,pushing blocks,pushing-blocks,configured,,
+puzzle,pressure plates,pressure-plates,configured,,asset:pressure_plate
+puzzle,physics objects to carry and throw,physics-objects,configured,,
+puzzle,match three,match-3,configured,,
+puzzle,falling blocks and line clears,falling-blocks,configured,,
+puzzle,playing well,well-grid,configured,,falling-blocks
+puzzle,falling piece set,piece-shapes,configured,,falling-blocks
+puzzle,pieces spawn at the top,piece-spawn-top,configured,,falling-blocks
+puzzle,piece slide with held repeat,piece-slide-repeat,configured,,falling-blocks
+puzzle,piece turning,piece-rotate,built in,,falling-blocks
+puzzle,wall kicks,rotate-wall-kick,configured,,piece-rotate
+puzzle,soft drop,soft-drop,configured,,falling-blocks
+puzzle,hard drop,hard-drop,configured,,falling-blocks
+puzzle,lock delay,lock-delay,configured,,falling-blocks
+puzzle,fall speed by level,gravity-by-level,configured,,falling-blocks
+puzzle,line clears,line-clear,configured,,falling-blocks
+puzzle,line clear scoring,score-by-lines,configured,,"falling-blocks, score"
+puzzle,level up by lines,level-up-by-lines,configured,,falling-blocks
+puzzle,entry delay,line-clear-entry-delay,configured,,falling-blocks
+puzzle,random pieces with a reroll,randomiser-reroll,pending,Unimplemented,falling-blocks
+puzzle,bag randomiser,randomiser-bag-seven,configured,,falling-blocks
+puzzle,next piece preview,next-piece-preview,configured,,falling-blocks
+puzzle,hold piece,hold-piece-swap,configured,,falling-blocks
+puzzle,ghost piece,ghost-landing-outline,configured,,falling-blocks
+puzzle,top out,top-out-game-over,pending,No standalone configuration,"falling-blocks, game-over"
+puzzle,portals,portals,pending,No standalone configuration,
+puzzle,time rewind,time-rewind,configured,,
+puzzle,gravity flip,gravity-flip,configured,,
+puzzle,light beams and mirrors,light-beams,configured,,
+puzzle,code locks,code-locks,configured,,
+puzzle,word puzzles,word-puzzle,configured,,
+puzzle,slingshot launches,launch-physics,configured,,physics-objects
+platforming,moving platforms,moving-platforms,configured,,"jumping, asset:platform_floating"
+puzzle,"level pieces: doors, keys, levers, lifts",level-pieces,configured,,
+platforming,falling platforms,falling-platforms,configured,,jumping
+platforming,spikes and hazards,hazards,pending,No standalone configuration,"hit-points, asset:spike_trap"
+platforming,bounce pads,bounce-pads,configured,,"jumping, asset:spring_pad"
+platforming,stomp on enemies,stomp-enemies,configured,,"jumping, enemy-ai"
+platforming,power-ups,power-ups,configured,,pickups
+platforming,blocks you hit from below,breakable-blocks,configured,,jumping
+platforming,lane switching,lane-switching,configured,,auto-run
+platforming,tap to flap,flapping,configured,,
+strategy,selecting units,unit-selection,configured,,no-avatar
+strategy,unit orders,unit-commands,configured,,unit-selection
+strategy,base building,base-building,configured,,no-avatar
+strategy,grid build mode,grid-build,configured,,no-avatar
+strategy,gathered resources,resources,configured,,economy
+strategy,fog of war,fog-of-war,configured,,
+strategy,tech tree,tech-tree,configured,,resources
+strategy,unit production,unit-production,configured,,unit-commands
+strategy,placing towers,tower-placement,configured,,"economy, asset:tower"
+strategy,enemies along a path,creep-paths,configured,,enemy-waves
+strategy,rival strategy AI,strategy-ai,configured,,unit-commands
+strategy,lanes (MOBA),lanes,configured,,creep-paths
+strategy,city zoning,city-zoning,configured,,no-avatar
+strategy,population needs and happiness,population-needs,configured,,
+strategy,production chains,production-chains,configured,,resources
+strategy,conveyor belts,conveyors,configured,,production-chains
+strategy,diplomacy,diplomacy,configured,,
+strategy,territory control,territory,configured,,
+strategy,commanding a squad,squad-command,configured,,companions
+sports,ball physics,ball-physics,configured,,asset:ball
+sports,bot team-mates,team-play,configured,,
+sports,scoring goals,goals-scoring,configured,,"ball-physics, asset:goal_frame"
+sports,match clock and periods,match-clock,configured,,
+sports,golf swing power meter,golf-swing,configured,,"ball-physics, asset:golf-club"
+sports,trick scoring,tricks,configured,,
+sports,notes to the beat,rhythm-notes,configured,,
+sports,fighting rounds,fighting-rounds,configured,,hit-points
+sports,special move inputs,special-moves,configured,,melee-attack
+sports,ring out,ring-out,configured,,knockback
+sports,character select,character-select,configured,,
+social,dialogue,dialogue,configured,,creature:villager
+social,dialogue choices,dialogue-choices,configured,,dialogue
+social,relationships,relationships,configured,,dialogue
+social,pets,pets,configured,,"creature:dog, creature:cat"
+social,caring for a pet,virtual-pet,configured,,pets
+social,monster collecting,monster-collecting,configured,,creature:tameable-monster
+social,monster battles,monster-battles,configured,,"monster-collecting, turn-based"
+social,party members,party-members,configured,,companions
+social,companions that follow,companions,configured,,
+social,people with daily routines,npc-schedules,configured,,
+social,"life needs (sleep, food, fun)",life-needs,configured,,
+social,decorating a home,decorating,configured,,housing
+social,taking and serving orders,order-serving,pending,No standalone configuration,cooking
+meta,cleaning,cleaning,configured,,
+social,evidence and testimony,detective-evidence,configured,,dialogue
+social,checking papers,document-checking,configured,,
+social,taking pictures,photography,configured,,
+social,quiz questions,trivia,configured,,
+social,streamer and chat react to the game,streamer-reactions,pending,No standalone configuration,
+survival,hunger,hunger,pending,No standalone configuration,
+survival,thirst,thirst,configured,,
+survival,temperature,temperature,configured,,
+survival,oxygen,oxygen,configured,,
+survival,sleeping through the night,sleep,pending,No standalone configuration,day-night
+survival,monsters at night,night-monsters,pending,No standalone configuration,"day-night, enemy-ai, creature:night-monster"
+survival,base defence,base-defence,pending,No standalone configuration,"enemy-waves, block-placing"
+horror,limited light (torch battery),limited-light,configured,,asset:flashlight
+horror,hiding in lockers and wardrobes,hiding,pending,No standalone configuration,asset:locker_row
+horror,chases,chase-sequences,configured,,enemy-ai
+horror,watching security cameras,security-cameras,configured,,asset:security-camera
+horror,jump scares,jump-scares,configured,,
+horror,sanity,sanity,configured,,
+horror,ghost hunting tools,ghost-hunting,configured,,asset:ghost-detector
+horror,one stalker you cannot kill,stalker,configured,,enemy-ai
+card-board,deck building,deck-building,configured,,card-hand
+card-board,cards in hand,card-hand,configured,,asset:card
+card-board,dice rolls,dice,configured,,asset:dice
+card-board,moving round a board,board-movement,configured,,board-world
+time,real time,real-time,built in,,
+time,turn-based,turn-based,configured,,
+strategy,hold a key to number pending enemy attacks on the board,attack-order-view,configured,,"enemy-phase-in-order, enemy-telegraph-tiles"
+strategy,grid weapon push with direction feedback,push-one-tile,configured,,grid-tactics
+strategy,undo a tactical move before acting while its origin is still safe,undo-move,configured,,move-then-act
+strategy,restore the start of the tactical player phase once per battle,reset-turn-once,configured,,player-phase-any-order
+strategy,choose freely among allies with actions left in the player phase,player-phase-any-order,configured,,grid-tactics
+strategy,confirm before giving up remaining allied actions and ending the player phase,end-turn-confirm,configured,,player-phase-any-order
+strategy,carry one chosen surviving pilot's experience into the next run after defeat,pilot-carry-time-travel,configured,,"pilot-passive-skill, pilot-xp-levels"
+strategy,assign tactical pilots with passive unit bonuses,pilot-passive-skill,configured,,grid-tactics
+strategy,credit tactical kills and unlock pilot skills at experience levels,pilot-xp-levels,configured,,pilot-passive-skill
+strategy,restore disabled tactical units between missions with possible pilot loss,unit-disabled-not-dead,configured,,grid-tactics
+strategy,give tactical units one or two weapon slots,grid-weapon-slots,configured,,grid-tactics
+strategy,armoured tactical units take one less damage per hit,status-armour,configured,,grid-tactics
+strategy,resolve tactical weapon effects on their announced targets,no-random-combat,configured,,grid-tactics
+strategy,"assign reactor cores to unit power, health and movement",reactor-core-power,configured,,grid-tactics
+strategy,spend reactor cores to upgrade a unit weapon,weapon-upgrade-power,configured,,reactor-core-power
+strategy,restore allied health between tactical missions,full-repair-between,configured,,grid-tactics
+strategy,award reputation for completed tactical objectives,reputation-reward,configured,,mission-objectives-bonus
+strategy,expire unspent reputation when leaving a secured island,reputation-no-carry,configured,,reputation-reward
+strategy,"buy weapons, cores and grid repairs after securing an island",shop-after-island,configured,,reputation-reward
+strategy,total civilians saved across won grid missions,civilians-saved-count,configured,,building-civilian-tile
+strategy,track a main tactical mission objective and up to two bonuses,mission-objectives-bonus,configured,,grid-tactics
+strategy,carry shared grid charge across tactical missions and lose at zero,power-grid-shared,configured,,grid-tactics
+strategy,civilian buildings lose a light and grid charge per hit,building-civilian-tile,configured,,power-grid-shared
+strategy,a building can resist an attack and preserve grid charge,building-defend-chance,configured,,building-civilian-tile
+strategy,show individual health pips for small tactical health pools,unit-health-small,configured,,grid-tactics
+strategy,set tactical base weapon damage bounds,weapon-damage-small,configured,,grid-tactics
+strategy,a tactical shield absorbs one hit,status-shield,configured,,grid-tactics
+strategy,ice immobilizes a unit until a hit breaks it,status-frozen,configured,,grid-tactics
+strategy,a living web source blocks movement until the victim is pushed free,status-web-hold,configured,,grid-tactics
+strategy,flames ignite tiles and burning deals damage each turn,status-fire-burn,configured,,grid-tactics
+strategy,acid doubles weapon damage until repair or washing,status-acid-double,configured,,grid-tactics
+strategy,smoke blocks attacks and repairs while allowing movement,status-smoke-cancel,configured,,grid-tactics
+strategy,an impact or flame ignites forest tiles,terrain-forest-burns,configured,,status-fire-burn
+strategy,impacts convert sand into smoke tiles,terrain-sand-smoke,configured,,status-smoke-cancel
+strategy,acid pools apply acid to entering units,terrain-acid-pool,configured,,status-acid-double
+strategy,spend a battle action to repair one health,idle-repair,configured,,grid-tactics
+strategy,mountains block routes and shots until hit twice,terrain-mountain-block,configured,,grid-tactics
+strategy,ice cracks and becomes deep water after two hits,terrain-ice-tile,configured,,"grid-tactics, push-into-water-drown"
+strategy,deep water drowns pushed ground units,push-into-water-drown,configured,,push-one-tile
+strategy,a push into a chasm defeats non-flying units,push-into-chasm-kill,configured,,push-one-tile
+strategy,damage a pushed unit and the unit or obstacle it hits,push-collision-damage,configured,,push-one-tile
+strategy,warn of reinforcements and block the spawn by occupying its tile,emerge-tiles-telegraph,configured,,grid-tactics
+strategy,warn before enemies strike grid cells,enemy-telegraph-tiles,configured,,grid-tactics
+strategy,move attack warnings with the attacker,enemy-attack-relative-aim,configured,,enemy-telegraph-tiles
+strategy,number and run enemy turns after the player phase,enemy-phase-in-order,configured,,grid-tactics
+strategy,warned enemy strikes also hit allies,enemy-friendly-fire,configured,,enemy-telegraph-tiles
+strategy,eight by eight tactics board,board-8x8,configured,,grid-tactics
+strategy,"move once, then perform one action",move-then-act,configured,,grid-tactics
+strategy,walking obstacles and flying routes,move-path-blockers,configured,,grid-tactics
+strategy,win by surviving a set number of tactical rounds,turn-limit-battle,configured,,grid-tactics
+strategy,grid tactics,grid-tactics,configured,,turn-based
+time,active time battles,active-time,configured,,
+time,real time with pause,real-time-pause,configured,,
+roguelike,a new world every run,procedural-runs,pending,No standalone configuration,endless-world
+roguelike,pick one of three upgrades,run-upgrades,configured,,
+roguelike,item synergies,item-synergies,configured,,run-upgrades
+multiplayer,bot opponents,bot-opponents,configured,,
+multiplayer,deathmatch against bots,pvp-arena,configured,,"bot-opponents, shooting"
+multiplayer,leaderboards,leaderboards,configured,,score
+multiplayer,parachute drop at the start,drop-in,configured,,
+multiplayer,co-op partner bot,co-op-bot,configured,,companions
+multiplayer,find the impostor,social-deduction,configured,,bot-opponents
+multiplayer,match scoreboard,scoreboard,configured,,team-match
+multiplayer,capture the flag and points,objective-modes,configured,,bot-opponents
+multiplayer,tactical buy phase,buy-phase,pending,No standalone configuration,team-match
+multiplayer,plant and defuse the carried objective,plant-defuse,pending,No standalone configuration,team-match
+multiplayer,"team match: teams, rounds, respawn waves, lobby",team-match,configured,,bot-opponents
+meta,title menu,title-menu,built in,,
+meta,pause menu,pause-menu,configured,,
+meta,autosave on progress events,milestone-autosave,configured,,
+meta,rotating autosave history,rotating-autosave,configured,,
+meta,manual saves only,manual-save-only,configured,,save-load
+meta,periodic autosave,periodic-autosave,configured,,
+meta,save and load,save-load,configured,,
+meta,loading screen,loading-screen,built in,,
+meta,game-only mode,game-only-mode,pending,No standalone configuration,
+meta,level select,level-select,pending,No standalone configuration,level-based
+meta,skip cutscenes,cutscene-skip,configured,,cutscenes
+meta,cutscenes,cutscenes,configured,,
+meta,triggers and scripted events,scripted-triggers,configured,,
+meta,quick-time events,quick-time-events,configured,,scripted-triggers
+meta,tutorial prompts,tutorial-prompts,configured,,
+meta,settings menu,settings-menu,configured,,
+meta,difficulty levels,difficulty,configured,,
+meta,crosshair,crosshair,pending,No standalone configuration,first-person
+meta,minimap,minimap,configured,,
+meta,health bar,health-bar,configured,,hit-points
+meta,ammo counter,ammo-counter,configured,,ammo
+meta,objective marker,objective-marker,configured,,
+meta,radar,radar,configured,,
+meta,compass strip,compass,configured,,
+meta,player-set waypoint,waypoint,configured,,map-screen
+world,area names on entering,area-names,configured,,
+meta,score counter,score-counter,configured,,score
+meta,damage numbers,damage-numbers,configured,,hit-points
+meta,music and ambience,music-ambience,configured,,
+meta,footstep sounds,footsteps,built in,,walking
+meta,title font by genre,genre-fonts,pending,No standalone configuration,
+meta,calm rule (no enemies in a walking sim),calm-mode,pending,No standalone configuration,
+meta,hand over between auto-player and human,takeover,pending,No standalone configuration,
+meta,frame-rate watchdog,frame-rate-watchdog,pending,No standalone configuration,
+meta,hacking minigame,hacking,configured,,asset:computer_console
+meta,lockpicking,lockpicking,configured,,keys-and-doors
+meta,time loop,time-loop,configured,,save-load
+autoplayer,auto-player path-finding,bot-pathfinding,pending,No standalone configuration,walking
+autoplayer,auto-player explores,bot-explorer,pending,No standalone configuration,endless-world
+autoplayer,auto-player gets unstuck,bot-stuck-recovery,pending,No standalone configuration,bot-pathfinding
+autoplayer,auto-player presses through menus,bot-menus,pending,No standalone configuration,title-menu
+autoplayer,auto-player for the block sandbox,bot-sandbox,pending,No standalone configuration,"mining, crafting, block-placing"
+autoplayer,auto-player fights,bot-combat,pending,No standalone configuration,enemy-ai
+autoplayer,auto-player drives,bot-driving,configured,,driving
+creatures,creature animation sets,creature-animation,built in,,
+combat,walking sim combat,walking-sim-combat,configured,,"enemy-ai, hit-points"
+camera,cursor picking of the 3D world,cursor-picking,configured,,
+progression,prestige resets,prestige,configured,,economy
+progression,loans and bankruptcy,loans,configured,,economy
+progression,"supply, demand and prices",market-prices,configured,,economy
+progression,progress while away,offline-progress,configured,,"economy, save-load"
+progression,"income, upkeep and a ledger",budget-ledger,configured,,economy
+card-board,effects written as data,effect-interpreter,configured,,
+combat,downed state and revive,downed-revive,configured,,companions
+social,gifts to people,gifts,configured,,relationships
+social,people moving in and out,move-in-out,configured,,life-needs
+sports,"aimed power shot: heading, loft, power gauge, arc preview",aim-power-shot,configured,,ball-physics
+sports,broadcast sideline camera,camera-broadcast-side,configured,,ball-sport-team
+sports,shot clock,shot-clock,configured,,ball-sport-team
+sports,switch controlled teammate,control-switch-teammate,configured,,ball-sport-team
+sports,timed quarters,match-quarters,configured,,ball-sport-team
+sports,play extra periods on a tie,overtime,configured,,ball-sport-team
+sports,decide the winner by points at full time,win-by-points,configured,,ball-sport-team
+sports,two players per team,two-vs-two,configured,,ball-sport-team
+sports,pass toward a teammate,pass-to-teammate,configured,,ball-sport-team
+sports,"chest, bounce and lob passes",pass-types,configured,,ball-sport-team
+sports,receiver icons and direct pass keys,pass-icon-receiver,configured,,ball-sport-team
+sports,two and three point arc,three-point-line,configured,,ball-sport-team
+sports,street scoring arc,score-one-two-arc,configured,,ball-sport-team
+sports,timed free throws,free-throws,configured,,ball-sport-team
+sports,player and team fouls,fouls-personal-team,configured,,"ball-sport-team, free-throws"
+sports,court scoreboard with clocks and fouls,sport-scoreboard-hud,configured,,ball-sport-team
+sports,side camera that tracks the half court,camera-court-side-follow,configured,,ball-sport-team
+sports,shared basket on a half court,three-vs-three-half-court,configured,,ball-sport-team
+sports,clear the arc after possession changes,possession-reset-clear,configured,,ball-sport-team
+sports,untimed court with live edges,no-shot-clock-no-fouls,configured,,ball-sport-team
+sports,win by two above a target score,win-first-to-target-by-two,configured,,ball-sport-team
+sports,"ball sport: team players, roles, passing, offside, fouls, shot clock",ball-sport-team,configured,,ball-physics
+sports,"board tricks: ramps, flips, spins, rail grinds, balance, combo score",board-tricks,configured,,
+progression,"snap-piece building (floors, walls, ramps with stability)",snap-pieces,configured,,
+strategy,factory machines on belts with power,factory-belts,configured,,economy
+survival,carry weight,carry-weight,configured,,
+game,replay ghost,replay-ghost,configured,,
+menu,character customiser,character-customiser,configured,,
+game,board and dice,board-movement-dice,configured,,
+combat,damage types and resist,damage-types-resist,configured,,
+creatures,breeding,breeding-family,configured,,
+game,ping markers,ping-markers,configured,,
+ui,subtitles and language,subtitles-language,configured,,
+creatures,transform and evolve,transform-evolve,configured,,
+game,slot machine and gacha,slot-machine-gacha,configured,,
+character,wearable cosmetics,wearable-cosmetics,configured,,
+game,tournament bracket,tournament-bracket,configured,,
+visual,screen filters,screen-filters,configured,,
+meta,cheat codes,cheat-codes,configured,,
+meta,grow and shrink,grow-shrink,configured,,
+meta,surface grip,surface-grip,configured,,
+meta,darkness hurts,darkness-hazard,configured,,
+meta,scanner pulse,scanner-pulse,configured,,
+meta,rescue and escort,escort-rescue,configured,,
+meta,reroll offers,reroll-offers,configured,,
+meta,vehicle tuning,vehicle-tuning,configured,,
+meta,accessibility toggles,accessibility-toggles,configured,,
+meta,elite enemies,elite-variants,configured,,
+meta,cargo delivery,cargo-delivery,configured,,
+meta,blood and gore,blood-gore-effects,configured,,
+meta,taunt and aggro,taunt-aggro,configured,,
+meta,tag,tag-mode,configured,,
+multiplayer,spectate after death,spectator-camera,configured,,
+crafting,brewing and enchanting,enchanting-brewing,configured,,
+multiplayer,vote a player out,voting-round,configured,,
+progression,"feed, clean and play with a pet",virtual-pet-care,configured,,
+combat,weapon overheat,overheat-lockout,configured,,
+puzzle,quiz questions,quiz-questions,configured,,
+combat,power-up suits,power-up-suits,configured,,
+interaction,sit on seats,sit-on-seat,configured,,
+interaction,bribe guards,bribery,configured,,
+interaction,play an instrument and songs,playable-instrument,configured,,
+combat,a weapon in each hand,dual-wield,configured,,
+level,generated mazes,maze-generator,configured,,
+visual,screen warp filter,screen-warp-effect,configured,,
+vehicle,vehicle ramming,vehicle-ram,configured,,
+combat,charge tackle,charge-tackle,configured,,
+world,wrap-around world,wrap-around-world,configured,,
+vehicle,docking,docking,configured,,
+vehicle,hyperspace jump,hyperspace-jump,configured,,
+survival,torch with a battery,torch-battery,configured,,
+combat,hold to charge an attack,hold-to-charge,configured,,
+vehicle,slipstream drafting,slipstream,configured,,
+progression,card draft,card-draft,configured,,
+combat,extra action,extra-action,configured,,
+combat,double damage power-up,double-damage-powerup,configured,,
+death,arrest and jail,arrest-jail,configured,,
+meta,high score table,high-score-stats,configured,,
+puzzle,cage trap,cage-trap,configured,,
+strategy,trade routes,trade-routes,configured,,
+survival,body temperature,body-temperature,configured,,
+combat,jammer,jamming,configured,,
+social,karma,reputation-karma,configured,,
+progression,starting kit,starting-loadout,configured,,
+puzzle,gel surfaces,surface-gels,configured,,
+combat,boomerang,boomerang,configured,,
+combat,faction infighting,faction-infighting,configured,,
+combat,killstreaks,killstreaks,configured,,
+social,emotes,emotes-gestures,configured,,
+combat,practice mode with passive bots,practice-dummies,configured,,
+world,a bonus stage on a timer,bonus-stage-room,configured,,
+progression,end of level bonus count,level-bonus-tally,configured,,
+puzzle,a lock opened by a code found elsewhere,code-lock-panel,configured,,
+puzzle,beams bounced by turnable mirrors,light-beam-mirrors,configured,,
+puzzle,plates held down by weight,pressure-plates-held,configured,,
+combat,steer the knock back after a hit,directional-influence-knock,configured,,
+puzzle,a short hacking puzzle at a terminal,hacking-terminal,configured,,
+puzzle,a lockpicking timing game,lockpick-pins,configured,,
+puzzle,a mini game opened from the level,nested-mini-game,configured,,
+puzzle,tilt the board to roll a ball,tilt-board-maze,configured,,
+vehicles,a craft that floats over the ground,hover-craft-ride,configured,,
+sports,pinball flippers and bumpers,pinball-flippers-bumpers,configured,,
+combat,pull back and release to fire,slingshot-pull-release,configured,,
+multiplayer,shrinking ring,shrinking-zone,configured,,
+puzzle,t-spin scoring,t-spin-scoring,configured,,line-clear
+puzzle,back-to-back bonus,back-to-back-bonus,configured,,line-clear
+puzzle,combo chain bonus,combo-chain-bonus,configured,,line-clear
+puzzle,perfect clear bonus,perfect-clear-bonus,configured,,line-clear
+movement,quiet walk,quiet-walk,pending,No standalone configuration,"walking, footsteps"
+combat,moving shots are inaccurate,movement-inaccuracy,pending,No standalone configuration,shooting
+combat,fixed learnable spray pattern,recoil-spray-pattern,pending,No standalone configuration,shooting
+combat,per-weapon head shot damage,headshot-multiplier,pending,No standalone configuration,shooting
+multiplayer,attack and defend sides that swap,attack-defend-side-swap,pending,No standalone configuration,"team-match, plant-defuse"
+progression,round credit economy,round-credit-economy,pending,No standalone configuration,"currency, buy-phase, team-match"
+combat,hero kit with bought charges,ability-charges-bought,pending,No standalone configuration,"special-abilities, buy-phase, round-credit-economy"
+combat,ultimate charged by points,ultimate-charge-points,pending,No standalone configuration,special-abilities
+hud,kill feed,kill-feed,configured,,team-match
+combat,drop and pick up weapons,weapon-drop-pickup,pending,No standalone configuration,"shooting, weapon-switching"
+meta,positional sound by direction and distance,positional-audio,configured,,footsteps
+multiplayer,team command chat that AI team mates obey,team-command-chat,pending,No standalone configuration,team-play
+multiplayer,AI team-mate call-outs,bot-callouts,pending,No standalone configuration,team-play
+combat,smoke that blocks vision,smoke-vision-block,pending,No standalone configuration,special-abilities
+combat,flash or blind,flash-blind,pending,No standalone configuration,special-abilities
+combat,recon reveal,recon-reveal,pending,No standalone configuration,special-abilities
+combat,piloted recon drone or camera,recon-drone,pending,No standalone configuration,special-abilities
+combat,deployable wall,deployable-wall,pending,No standalone configuration,special-abilities
+combat,healing ability,ability-heal,pending,No standalone configuration,"special-abilities, hit-points"
+combat,bring a dead team mate back,revive-dead-ally,pending,No standalone configuration,"special-abilities, team-match"
+combat,area denial zone,area-denial-fire,pending,No standalone configuration,special-abilities
+combat,trap or tripwire,tripwire-trap,pending,No standalone configuration,special-abilities
+combat,deployable turret,deployable-turret,pending,No standalone configuration,special-abilities
+combat,slow field,slow-field,pending,No standalone configuration,special-abilities
+combat,concuss or stun,concuss-stun,pending,No standalone configuration,special-abilities
+combat,decoy clone,decoy-clone,pending,No standalone configuration,special-abilities
+combat,suppress abilities,suppress-abilities,pending,No standalone configuration,special-abilities
+combat,jam weapons,jam-weapons,pending,No standalone configuration,special-abilities
+combat,detain (hold in place),detain,pending,No standalone configuration,special-abilities
+combat,kill orb resource,kill-orb-resource,pending,No standalone configuration,special-abilities
+combat,destroy thrown abilities,destroy-thrown-abilities,pending,No standalone configuration,special-abilities
+combat,pull or hold in place,pull-gravity,pending,No standalone configuration,special-abilities
+combat,vertical boost,vertical-boost,pending,No standalone configuration,special-abilities
+combat,self or team buff,self-buff,pending,No standalone configuration,special-abilities
+combat,seeker that hunts enemies,seeker-bot,pending,No standalone configuration,special-abilities
+combat,phase out of reach,phase-intangible,pending,No standalone configuration,special-abilities
+combat,weaken or decay,vulnerable-debuff,pending,No standalone configuration,special-abilities
+combat,ability weapon,ability-weapon,pending,No standalone configuration,special-abilities
+combat,called strike on an area,area-strike,pending,No standalone configuration,special-abilities
+combat,come back after death,self-revive-return,pending,No standalone configuration,special-abilities
+combat,isolated duel,duel-isolate,pending,No standalone configuration,special-abilities
+world,rotating door,rotating-door,pending,No standalone configuration,door-open
+world,one-way map teleporter,map-teleporter,pending,No standalone configuration,
+world,falling off the map kills,fall-off-map-death,pending,No standalone configuration,fall-damage
+world,attackers come from both sides,split-attacker-spawn,pending,No standalone configuration,attack-defend-side-swap
+world,silent drop,silent-drop,pending,No standalone configuration,footsteps
+meta,danger warning,danger-warning,pending,No standalone configuration,
+puzzle,quick turn (double tap flip),quick-turn,pending,No standalone configuration,falling-blocks
+puzzle,split pair drop,split-pair-drop,pending,No standalone configuration,falling-blocks
+puzzle,connected group pop,connected-group-pop,pending,No standalone configuration,falling-blocks
+puzzle,chain cascade,chain-cascade,pending,No standalone configuration,falling-blocks
+puzzle,chain power score,chain-power-score,pending,No standalone configuration,falling-blocks
+puzzle,garbage sending,garbage-sending,pending,No standalone configuration,falling-blocks
+puzzle,garbage offset,garbage-offset,pending,No standalone configuration,falling-blocks
+puzzle,incoming garbage tray,incoming-garbage-tray,pending,No standalone configuration,falling-blocks
+puzzle,versus opponent well,versus-opponent-well,pending,No standalone configuration,falling-blocks
+puzzle,puzzle opponent AI,puzzle-opponent-ai,pending,No standalone configuration,falling-blocks
+puzzle,opponent ladder,opponent-ladder,pending,No standalone configuration,falling-blocks
+puzzle,chain callout,chain-callout,pending,No standalone configuration,falling-blocks
+combat,wall penetration,wall-penetration,pending,No standalone configuration,
+combat,decoy grenade noise,decoy-grenade-noise,pending,No standalone configuration,
+combat,team damage,team-damage,configured,,
+objective,"defuse kit, faster defuse",defuse-kit-faster-defuse,pending,No standalone configuration,
+ui,round end summary,round-end-summary,configured,,
+ui,round MVP,round-mvp,configured,,
+puzzle,fired linked portal pair on light panels,portal-pair-fired,pending,Requires an authored relay campaign,"first-person, mouse-look"
+puzzle,momentum through portals,portal-momentum,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,portal clearing field,portal-clearing-field,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,energy ball and catcher,energy-ball-catcher,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,incinerator goal,incinerator-goal,pending,Requires an authored relay campaign,"portal-pair-fired, physics-objects"
+world,triggered countdown fail (gas),gas-countdown,pending,No standalone configuration,"time-limit, scripted-triggers"
+movement,refill crystal,refill-crystal,configured,,dash
+movement,wind zone,wind-zone,configured,,walking
+movement,bumper,bumper,configured,,walking
+movement,crush block,crush-block,configured,,moving-platforms
+movement,dream block,dream-block,configured,,dash
+death,room by room respawn,room-respawn,configured,,checkpoints
+camera,one room per screen camera,room-camera,configured,,side-scroller
+movement,dash start freeze,dash-freeze,configured,,dash
+movement,feather flight,feather-flight,configured,,walking
+puzzle,hot and cold room toggle,room-state-toggle,configured,,level-pieces
+ui,skip the round end,round-end-skip,configured,,round-end-summary
+combat,visible blast burst,blast-burst,pending,No standalone configuration,"explosives, camera-shake"
+world,wall tops in their own sheet,wall-top-caps,pending,No standalone configuration,
+world,level kit pieces in the map's floor sheet,kit-floor-sheet,pending,No standalone configuration,
+puzzle,relay campaign presentation (look),relay-look,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,relay HUD line switches,relay-hud-lines,pending,Requires an authored relay campaign,portal-pair-fired
+combat,relay health with regeneration,relay-health,pending,Requires an authored relay campaign,portal-pair-fired
+combat,relay sentry with spot delay and bullet bursts (turrat),relay-sentry-bullets,pending,Requires an authored relay campaign,"portal-pair-fired, relay-optics"
+combat,relay rocket launcher redirected through portals,relay-rockets,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,breakable glass pane,relay-glass,pending,Requires an authored relay campaign,relay-rockets
+puzzle,incinerator fed several parts in turn,incinerator-parts,pending,Requires an authored relay campaign,incinerator-goal
+world,countdown that kills at zero and restarts,timer-zero-death,pending,No standalone configuration,gas-countdown
+puzzle,moving platform back and forth,scaffold-ping-pong,pending,Requires an authored relay campaign,relay-scaffold
+puzzle,pedestal switch that clears after N seconds,timed-chamber-switch,pending,Requires an authored relay campaign,relay-chamber-switches
+world,lethal floor zone (toxic water),hazard-zone,pending,Requires an authored relay campaign,portal-pair-fired
+ai,auto-player route action timeout,guide-action-timeout,pending,Requires an authored relay campaign,relay-guide
+ui,record-bound pause key in play,relay-pause-key,pending,No standalone configuration,"portal-pair-fired, pause-menu"
+ui,campaign chamber select page,chamber-select,pending,Requires an authored relay campaign,"portal-pair-fired, title-menu"
+ui,campaign result panel with play again and menu,relay-result,pending,Requires an authored relay campaign,"portal-pair-fired, game-over"
+puzzle,hard light bridge from an emitter,relay-light-bridge,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,flow funnel carrying player and cube,relay-flow-funnel,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,"relay speed, bounce and coating gels",relay-gels,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,"laser emitter, receivers and sequence",relay-laser,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,"mobile reflectors, sensors and sentries",relay-optics,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,aerial faith plate launch,relay-catapult,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,relay moving platform,relay-scaffold,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,portal pedestals aiming a fixed gate,relay-pedestals,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,co-op partner cube handoff,relay-partner-handoff,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,laser curtain that kills and blocks cargo,relay-laser-curtain,pending,Requires an authored relay campaign,portal-pair-fired
+puzzle,latching wall and ceiling switches,relay-chamber-switches,pending,Requires an authored relay campaign,portal-pair-fired
+ai,relay auto-player route,relay-guide,pending,Requires an authored relay campaign,portal-pair-fired
+visual,streamer mouth follows the voice,streamer-talk-mouth,pending,Streamer preset only,
+visual,streamer eases between poses,streamer-pose-tween,pending,Streamer preset only,
+combat,fighter polarity (yellow and black stance),fighter-polarity,pending,Requires an authored fighter,
+combat,floor patch zones that push or pull,floor-patch-zones,pending,Requires an authored fighter,
+combat,raised ground zone markers readable side-on,ground-zone-rim,pending,Requires an authored fighter,
+combat,patch detonation (geyser and implosion),patch-detonation,pending,Requires an authored fighter,"floor-patch-zones, fighter-polarity"
+combat,Drag slow status,status-drag,pending,Requires an authored fighter,fighter-polarity
+combat,air ink drop that lands as a patch,air-ink-drop,pending,Requires an authored fighter,floor-patch-zones
+movement,ledge pull on the up special,ledge-pull,pending,Requires an authored fighter,fighter-polarity
+combat,fighter lean window that changes the next attack,fighter-lean-window,pending,Requires an authored fighter,
+combat,"fighter scarf pin with reel, snap and hoist",fighter-scarf-pin,pending,Requires an authored fighter,
+combat,fighter companion body placed on the stage,fighter-companion,pending,Requires an authored fighter,
+combat,fortune card queue with a placed orb,fortune-queue,pending,Requires an authored fighter,
+combat,fighter orb supply with timed refill,fighter-orb-supply,pending,Requires an authored fighter,
+combat,redirect marker that bends the owner's shots,fighter-redirect-marker,pending,Requires an authored fighter,fighter-orb-supply
+combat,eight-direction aimed charge shot,fighter-aimed-charge,pending,Requires an authored fighter,fighter-orb-supply
+combat,bank shot off floor or wall,fighter-bank-shot,pending,Requires an authored fighter,fighter-orb-supply
+combat,hit spark and attack trail drawn behind the bodies,fx-behind-bodies,pending,Requires an authored fighter,
+combat,recall of the fighter's spent orbs,fighter-recall,pending,Requires an authored fighter,fighter-orb-supply

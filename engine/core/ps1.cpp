@@ -1,4 +1,5 @@
 #include "ps1.h"
+#include "ps1_smear.h"
 #include "log.h"
 #include <algorithm>
 #include <chrono>
@@ -93,6 +94,8 @@ uniform sampler2D blend_tex;
 uniform float blend_strength, blend_tile_ratio;
 uniform vec3 tint;
 uniform float gain, self_lit, glow;
+uniform bool inspect_source_rgb;
+uniform bool prelit_surface;
 uniform bool plain, scissor;
 uniform vec4 mouth_rect;
 uniform vec2 mouth_shift;
@@ -103,12 +106,18 @@ void main() {
   if (uv.x >= mouth_rect.x && uv.y >= mouth_rect.y && uv.x < mouth_rect.x + mouth_rect.z && uv.y < mouth_rect.y + mouth_rect.w)
     uv += mouth_shift;
   vec4 t4 = textureGrad(tex, uv, dFdx(v_uv), dFdy(v_uv)); // unshifted gradients: no dark mip seam round the mouth
+  if (inspect_source_rgb) { frag = vec4(t4.rgb, 1.0); return; }
   if (scissor && t4.a < 0.5) discard; // alpha scissor (a held item's picture)
   vec3 t = t4.rgb;
   if (blend_strength > 0.0)
     t = mix(t, texture(blend_tex, uv * blend_tile_ratio).rgb, clamp(v_uv2.x * blend_strength, 0.0, 1.0));
   t = plain ? vec3(dot(t, vec3(0.2126, 0.7152, 0.0722))) : t;
   vec3 c = t * v_col.rgb * tint * gain;
+  // Fully prelit, unsnapped materials are authored in display RGB. Preserve
+  // their colour without round-tripping through the approximate lighting curve.
+  if (prelit_surface) {
+    frag = vec4(c, t4.a); return;
+  }
   if (mask_tint.x >= 0.0 && v_uv.x >= mask_rect.x && v_uv.y >= mask_rect.y && v_uv.x < mask_rect.x + mask_rect.z &&
       v_uv.y < mask_rect.y + mask_rect.w && t.b > t.r + 0.04)
     c = mask_tint * v_col.rgb * clamp(dot(t, vec3(0.2126, 0.7152, 0.0722)) / 0.22, 0.6, 1.4); // the paint's shading kept
@@ -119,12 +128,33 @@ void main() {
 // p_glass.gdshader: a smoky see-through visor with two reflection streaks drawn in the part's own space.
 static const char* kGlass = R"(
 uniform vec3 tint;
+uniform bool energy_shell;
+uniform mat4 view;
 void main() {
+  // Emissive glass uses the curved surface normals instead of visor streaks.
+  if (energy_shell) {
+    if (!gl_FrontFacing) discard;
+    vec3 n = normalize(mat3(view) * v_nrm);
+    float rim = pow(1.0 - clamp(n.z, 0.0, 1.0), 1.7);
+    float glint = pow(max(0.0, dot(n, normalize(vec3(-0.46,0.65,0.60)))), 60.0);
+    vec3 c = mix(tint, vec3(1.0), clamp(rim * 0.84 + glint, 0.0, 1.0));
+    frag = finish(dec(c), min(0.94, 0.19 + 1.15 * rim + 0.66 * glint));
+    return;
+  }
   float d = v_local.x + v_local.y;
   float s1 = (1.0 - smoothstep(0.004, 0.012, abs(d - 0.11))) * step(0.05, v_local.y);
   float s2 = (1.0 - smoothstep(0.003, 0.008, abs(d + 0.1))) * step(v_local.y, -0.03);
   float shine = max(s1, s2 * 0.8);
   frag = finish(dec(mix(tint * 0.12, vec3(1.0), shine)), mix(0.4, 0.85, shine)); // unshaded
+})";
+
+static const char* kSmear = R"(
+uniform vec3 tint;
+uniform float smear_opacity;
+void main() {
+  vec3 n = normalize(v_nrm);
+  float light = 0.72 + 0.28 * abs(n.z);
+  frag = finish(dec(tint * light), smear_opacity);
 })";
 
 static const char* kOutline = R"(
@@ -170,11 +200,14 @@ void main() {
   frag = finish(lit(c, c * 0.06), 1.0);
 })";
 
-enum { P_TINT, P_GLASS, P_OUTLINE, P_VOXEL, P_PS1, P_COUNT };
+enum { P_TINT, P_GLASS, P_OUTLINE, P_VOXEL, P_PS1, P_SMEAR, P_COUNT };
 static GLuint g_prog[P_COUNT];
 static View g_view;
 static glm::mat4 g_clip_from_world;
 static int g_draws, g_tris;
+static glm::vec3 g_smear_tint, g_smear_offset;
+static float g_smear_opacity;
+static int g_smear_copies;
 
 // Off the render thread (a prompt being built) GL objects are only promised: a name with the top bit set stands in
 // until the render thread makes the real one in gl_upload's time slices.
@@ -195,8 +228,8 @@ static GLuint promise(Upload u) {
   g_up.push_back(std::move(u));
   return g_up.back().id;
 }
-struct Pane { Mesh m; Material mat; glm::mat4 model; float depth; };
-static std::vector<Pane> g_panes;
+struct Pane { Mesh m; Material mat; glm::mat4 model; float depth; float smear_opacity=0; };
+static std::vector<Pane> g_panes, g_smears;
 
 static GLuint compile(GLenum type, const char* a, const char* b = "") {
   GLuint s = glCreateShader(type);
@@ -211,7 +244,7 @@ static GLuint compile(GLenum type, const char* a, const char* b = "") {
 
 void ps1_init() {
   g_gl_thread = std::this_thread::get_id();
-  const char* frags[P_COUNT] = {kTint, kGlass, kOutline, kVoxel, kPs1};
+  const char* frags[P_COUNT] = {kTint, kGlass, kOutline, kVoxel, kPs1, kSmear};
   for (int i = 0; i < P_COUNT; i++) {
     GLuint p = g_prog[i] = glCreateProgram();
     glAttachShader(p, compile(GL_VERTEX_SHADER, i == P_OUTLINE ? kOutlineVertex : kVertex));
@@ -236,7 +269,21 @@ static void use(GLuint p) {
   if (p != g_used) glUseProgram(p), g_used = p;
 }
 
+// Only for reference inspection after ps1_begin. Never change gameplay lighting.
+void ps1_inspect_source_rgb(bool enabled) {
+  GLuint p = g_prog[P_TINT];
+  use(p);
+  glUniform1i(at(p, "inspect_source_rgb"), enabled);
+}
+
+void ps1_prelit_surface(bool enabled) {
+  GLuint p = g_prog[P_TINT];
+  use(p);
+  glUniform1i(at(p, "prelit_surface"), enabled);
+}
+
 void ps1_begin(const View& v) {
+  ps1_inspect_source_rgb(false);
   g_view = v;
   g_clip_from_world = v.proj * v.view;
   g_draws = g_tris = 0;
@@ -272,6 +319,10 @@ static void draw_with(GLuint p, const Mesh& m, const Material& mat, const glm::m
   use(p);
   glUniformMatrix4fv(at(p, "model"), 1, GL_FALSE, glm::value_ptr(model));
   glUniform3fv(at(p, "tint"), 1, &mat.tint.x);
+  if (p == g_prog[P_GLASS]) {
+    glUniform1i(at(p, "energy_shell"), mat.plain && mat.glow >= 1.f);
+    glUniform1i(at(p, "unsnapped"), mat.unsnapped);
+  }
   if (p == g_prog[P_TINT]) {
     glBindTexture(GL_TEXTURE_2D, real(mat.tex));
     glUniform1i(at(p, "blend_tex"), 1);
@@ -324,7 +375,43 @@ bool ps1_visible(const Bounds& bounds, const glm::mat4& model) {
   return true;
 }
 
+void ps1_smear_begin(glm::vec3 tint, glm::vec3 offset, float opacity, int copies) {
+  g_smears.clear();
+  g_smear_tint=tint;
+  g_smear_offset=offset;
+  g_smear_opacity=std::clamp(opacity,0.f,1.f);
+  g_smear_copies=std::clamp(copies,0,2);
+}
+
+void ps1_smear_end() {
+  g_smear_copies=0;
+  if (g_smears.empty()) return;
+  std::sort(g_smears.begin(),g_smears.end(),[](const Pane& a,const Pane& b) { return a.depth<b.depth; });
+  glEnable(GL_BLEND);
+  glBlendFunc(GL_SRC_ALPHA,GL_ONE_MINUS_SRC_ALPHA);
+  glDepthMask(GL_FALSE);
+  glEnable(GL_CULL_FACE);
+  glCullFace(GL_BACK);
+  const GLuint program=g_prog[P_SMEAR];
+  use(program);
+  for (const auto& smear : g_smears) {
+    glUniform1f(at(program,"smear_opacity"),smear.smear_opacity);
+    draw_with(program,smear.m,smear.mat,smear.model);
+  }
+  glDisable(GL_CULL_FACE);
+  glDepthMask(GL_TRUE);
+  glDisable(GL_BLEND);
+  g_smears.clear();
+}
+
 void ps1_draw(const Mesh& m, const Material& mat, const glm::mat4& model) {
+  for (int i=1; i<=g_smear_copies; ++i) {
+    Material silhouette;
+    silhouette.tint=g_smear_tint;
+    auto echo=model;
+    echo[3]+=glm::vec4(g_smear_offset*float(i),0);
+    g_smears.push_back({m,silhouette,echo,(g_view.view*echo)[3].z,g_smear_opacity/float(i)});
+  }
   if (mat.glass) { // blend_mix, depth_draw_never: drawn last
     g_panes.push_back({m, mat, model, (g_view.view * model)[3].z});
     return;
@@ -358,7 +445,7 @@ void ps1_end() {
   glEnable(GL_BLEND);
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
   glDepthMask(GL_FALSE);
-  for (auto& p : g_panes) draw_with(g_prog[P_GLASS], p.m, p.mat, p.model);
+  for (const auto& pane : g_panes) draw_with(g_prog[P_GLASS],pane.m,pane.mat,pane.model);
   glDepthMask(GL_TRUE);
   glDisable(GL_BLEND);
   g_panes.clear();

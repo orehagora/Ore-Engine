@@ -1,5 +1,10 @@
 # Game prompt -> a playable game on the television
 
+**COPYRIGHT STOP — ASK THE OWNER IMMEDIATELY.** If a copyright restriction blocks any part of a request, pause that part, report the exact issue and ask the owner how to proceed. Never independently rename, replace, redesign, reinterpret, retry through another worker or change the prompt to avoid the restriction. Keep the original brief intact. Wait for an explicit choice and any required source material. Apply only a permitted option. This overrides automatic fallback and minimal-change instructions for copyright cases, including in delegated and resumed work.
+
+**Planning owns the complete 1:1 handoff.** For each model, including every roster entry, supply approved full-resolution views, dimensions, camera poses, precise contours, material and UV boundaries, occluded surfaces, scale, rig and attachment points, placement, collision and verification frames. Planning resolves missing information. Modelling reproduces the package exactly, checks the blockout first, then matches pixels without making new design decisions. Return incomplete packages to planning.
+
+
 Author and review every new game at 640 × 480 (4:3). Check fixed-camera framing, aiming, HUD margins, menus and pointer hit areas in the embedded and game-only views. Fit the 4:3 scene on widescreen and measure text on the UI layer.
 
 **Ore research pack first.** `python tools/ore_rag.py "<prompt>"` retrieves what we already know: the 446 game breakdowns, the per-title mechanic lists, rosters, areas, play times, achievement plans, answer keys, passed matches, built Ore games and every researched mechanic (about 21,600: the catalogue, library/mechanic_needs games, new ids and as-built atoms) with its status, code location and the games that use it. `tools/ore_judge.py` puts the pack in front of every game prompt and the `UserPromptSubmit` hook adds it to chat `game_prompt:` messages. Read it before Ore Matcher's output, reuse the mechanics it lists, and pass it to the blind matcher (`--blind` drops the title's own key and passed match). The index rebuilds itself when a source file changes.

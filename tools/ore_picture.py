@@ -25,10 +25,14 @@ def node(kind, **inputs):
     return {"class_type": kind, "inputs": inputs}
 
 
-def generate(prompt, output, reference=None, *, width=960, height=640, log=None):
+def generate(prompt, output, reference=None, *, width=960, height=640, log=None,
+             native_references=()):
     output = Path(output)
     if not prompt.strip() or any(n < 16 or n % 16 for n in (width, height)):
         raise ValueError("Provide a prompt and dimensions in multiples of 16.")
+    if reference and native_references:
+        raise ValueError("Choose either a single reference or native reference crops.")
+    references = (reference,) if reference else tuple(native_references)
     ident = uuid4()
     graph = {
         "1": node("UNETLoader", unet_name=MODEL, weight_dtype="default"),
@@ -48,7 +52,7 @@ def generate(prompt, output, reference=None, *, width=960, height=640, log=None)
     capabilities.raise_for_status()
     disk = "SaveImageWebsocket" not in capabilities.json()
     folder = nullcontext()
-    if reference or disk:
+    if references or disk:
         stats = requests.get(URL + "/system_stats", timeout=10)
         stats.raise_for_status()
         argv = stats.json()["system"]["argv"]
@@ -58,20 +62,22 @@ def generate(prompt, output, reference=None, *, width=960, height=640, log=None)
         spool = Path(argv[argv.index("--output-directory") + 1])
         prefix = "ore_" + ident.hex
         graph["9"] = node("SaveImage", images=["8", 0], filename_prefix=prefix)
-    if reference:
+    if references:
         if "--input-directory" not in argv:
             raise RuntimeError("Local Picture Maker must expose its input directory for reference jobs.")
         folder = tempfile.TemporaryDirectory(prefix="ore-flux-", dir=argv[argv.index("--input-directory") + 1])
     with folder as temp:
-        if reference:
-            ref = Path(temp) / "reference.png"
-            with Image.open(reference) as image:
-                image.thumbnail((960, 960), Image.Resampling.LANCZOS)
+        for index, source in enumerate(references):
+            ref = Path(temp) / ("reference.png" if reference else f"reference-{index + 1}.png")
+            with Image.open(source) as image:
+                if reference:
+                    image.thumbnail((960, 960), Image.Resampling.LANCZOS)
                 image.convert("RGB").save(ref)
-            graph["10"] = node("LoadImage", image=f"{ref.parent.name}/{ref.name}")
-            graph["11"] = node("VAEEncode", pixels=["10", 0], vae=["3", 0])
-            for number, kind in (("12", "positive"), ("13", "negative")):
-                graph[number] = node("ReferenceLatent", conditioning=graph["7"]["inputs"][kind], latent=["11", 0])
+            load, encode, positive, negative = (str(10 + index * 4 + offset) for offset in range(4))
+            graph[load] = node("LoadImage", image=f"{ref.parent.name}/{ref.name}")
+            graph[encode] = node("VAEEncode", pixels=[load, 0], vae=["3", 0])
+            for number, kind in ((positive, "positive"), (negative, "negative")):
+                graph[number] = node("ReferenceLatent", conditioning=graph["7"]["inputs"][kind], latent=[encode, 0])
                 graph["7"]["inputs"][kind] = [number, 0]
         with closing(websocket.create_connection(URL.replace("http:", "ws:") + "/ws?clientId=" + ident.hex,
                                                  timeout=15, suppress_origin=True)) as sock:

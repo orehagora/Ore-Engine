@@ -41,7 +41,10 @@ struct Profile {
   int windup=-1;
   bool customizable=false;
   std::array<std::array<Move,2>,4> options{};
-  bool pulse=false, rigged=false;
+  bool pulse=false, rigged=false, fx_behind=false, fortune=false, bee=false, tiger=false;
+  bool lean_window() const { return id=="c_teqy"; }
+  bool scarf_pin() const { return id=="c_bonimonmon"; }
+  bool companion() const { return id=="c_pvstel_blu"; }
   bool relic() const { return id=="f66" || id=="f66e"; }
   bool custom() const { return finisher.total>0; }
   bool pulse_kit() const { return pulse || armored(); }
@@ -203,10 +206,28 @@ struct OrehagoraState {
 };
 #include "platform_fight_ctho_state.inc"
 #include "platform_fight_ladylimee_state.inc"
+#include "platform_fight_teqy_state.inc"
+#include "platform_fight_boni_state.inc"
+#include "platform_fight_pvs_state.inc"
+#include "platform_fight_kei_state.inc"
 struct Fighter {
   OrehagoraState ore{};
   CthoState cth{};
   LimState lim{};
+  TeqState teq{};
+  BoniState boni{};
+  PvsState pvs{};
+  KeiState kei{};
+  struct TigerState {
+    float strain=0;
+    int crack=0,decay=0,mend=0,hold=0,mask=0,carried=0,exposed=0;
+    bool air=false,weak=false;
+  } tiger{};
+  struct BeeState {
+    int aim=0,pips=2,mask=0,repeat[8]={};
+    bool lift=false,used=false,body=false;
+    glm::vec2 goal{},origin{};
+  } bee{};
   F03State f03{}; F04EState f04e{}; F09State f09{}; F12State f12{}; F13EState f13e{}; F17State f17{}; F19State f19{}; F21State f21{}; F24State f24{}; F25State f25{}; F26State f26{}; F28State f28{}; F28EState f28e{}; F30State f30{}; F32State f32{}; F34State f34{}; F36State f36{}; F37State f37{}; F39State f39{}; F41State f41{}; F42State f42{}; F44State f44{}; F46State f46{}; F47State f47{}; F49State f49{}; F79State f79{}; F81State f81{}; F82State f82{};
   bool helpless=false, startedAir=false;
   ClimbingTeam duo{};
@@ -274,6 +295,32 @@ inline float cage_height(int age){
   if(age<=74)return 1.21f*u*(2-u);
   float v=(age-74)/6.f;
   return 1.21f*(1-v*v);
+}
+inline int tiger_plate(const Fighter& f){
+  int t=f.frame,v=f.variant;
+  if(f.tiger.crack||f.stun||f.held_by>=0)return 0;
+  auto w=[&](int a,int b,int r){return t>=a&&t<b?r:0;};
+  if(f.action==Action::Dash)return w(5,17,10);
+  if(f.action==Action::Tilt&&!v)return w(6,12,8);
+  if(f.action==Action::Air)return v==1?w(8,14,8):v==4?w(10,20,10):0;
+  if(f.action==Action::Heavy)return f.prev.heavy&&t<f.move.start?0:v==0?w(6,24,14):v==1?w(8,22,12):w(9,17,10);
+  if(f.action==Action::Signature)return w(20,68,18);
+  if(f.action==Action::Special)return !v?w(10,14,12):v==1?w(6,22,10):v==2?w(4,12,8):0;
+  return 0;
+}
+inline glm::vec3 tiger_heart(const Fighter& f){
+  auto a=f.action;int v=f.variant,t=f.frame;
+  glm::vec3 h(.62f,1.45f,.30f);
+  if(!f.grounded||f.stun)h={.6f,1.4f,.30f};
+  else if(std::abs(f.v.x)>3||a==Action::Dash)h={.8f,1.4f,.30f};
+  else if((a==Action::Neutral&&f.prev.y<0)||(a==Action::Tilt&&v==2)||(a==Action::Taunt&&v==2))h={.55f,.95f,.28f};
+  if(f.tiger.exposed||(a==Action::Dash&&t>=17)||(a==Action::Air&&v==4&&t>=20)||(a==Action::Special&&(v==3||(v==1&&t>=22)||(v==2&&t>=12)||(!v&&t>=23)))||(a==Action::Heavy&&t>=f.move.start+f.move.active)||(a==Action::Signature&&t>=68))h={.85f,1.45f,.34f};
+  if((a==Action::Heavy&&f.prev.heavy&&t<f.move.start)||(a==Action::Signature&&t<20))h={.7f,1.45f,.36f};
+  if(tiger_plate(f)||(a==Action::Special&&!v&&t>=6&&t<23))h={.30f,1.40f,.18f};
+  if(a==Action::Signature&&t<68)h={.7f,1.45f,.36f};
+  if(f.tiger.crack)h.z=.34f;
+  if(f.shield)h.x=.2f;
+  return {f.p.x+h.x*f.facing,f.p.y+h.y,h.z};
 }
 struct Object {
   glm::vec2 p{}, v{};
@@ -351,6 +398,7 @@ struct State {
   std::string toast;
   std::function<void(const std::string&)> sound;
   struct CueGate { std::array<int,8> swing{}, strike{}, dash{}, rapid{}, frame{}; int tick = -1, count = 0; } cue_gate;
+  mutable int ground_zones = 0;
   bool on(const char* feature) const;
   void start();
   void step(const std::array<Input, 8>& inputs);
@@ -363,6 +411,7 @@ void attach(Game& game);
 bool key_event(Game& game, int key);
 void tick(Game& game);
 bool escape(Game& game);
+void pvs_hurt(State& s,int k,float dmg,int dir);
 void pointer(Game& game, const ShmInput& in, bool focused);
 bool creator_text(Game& game, const std::string& text);
 bool scene(const Game& game, View& view, bool inspection = false);

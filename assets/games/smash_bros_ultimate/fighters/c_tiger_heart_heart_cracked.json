@@ -1,0 +1,47 @@
+{
+  "name": "tiger heart heart cracked",
+  "kind": "effect",
+  "describe": "Tiger heart floating faceted ruby heart, white fracture lines as a separate glow strip mesh; hand-authored heart contour lofted through five cross-sections, flat facets, 16 x 16 nearest ruby palette",
+  "path": "c_tiger_heart_heart_cracked.glb",
+  "size": [
+    0.17599999904632568,
+    0.36121779680252075,
+    0.4000000059604645
+  ],
+  "parts": {
+    "glow_tiger_heart_heart": "#bcbcbc",
+    "glow_tiger_heart_crack": "#bcbcbc"
+  },
+  "triangle_count": 256,
+  "source": "work/custom-fighters/tiger_heart/model-3",
+  "pivot": "centre",
+  "anchor": "`heart` socket on chest (bind world 0.62, 1.45, 0)",
+  "facing": "+X",
+  "radius_at_scale_1": 0.2,
+  "hurtbox_radius_at_scale_1": 0.3,
+  "scale_rule": "uniform scale = hurtbox radius / 0.30 (tucked 0.18 = 0.6, idle 0.30 = 1.0, extended and cracked 0.34 = 1.133, smash charge 0.36 = 1.2); the visual gem is two thirds of the hurtbox radius (0.20 at idle)",
+  "states": {
+    "idle": [
+      0.62,
+      1.45,
+      0.3
+    ],
+    "tucked": [
+      0.3,
+      1.4,
+      0.18
+    ],
+    "extended": [
+      0.85,
+      1.45,
+      0.34
+    ],
+    "charge": [
+      0.7,
+      1.45,
+      0.36
+    ],
+    "cracked": "state position, radius 0.34, swap to c_tiger_heart_heart_cracked.glb"
+  },
+  "tint_note": "Colour lives in the embedded 16 x 16 nearest palette; #bcbcbc is the loader's neutral multiplier at gain 2"
+}

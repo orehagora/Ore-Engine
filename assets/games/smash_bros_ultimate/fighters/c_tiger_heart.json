@@ -1,0 +1,70 @@
+{
+  "name": "tiger heart",
+  "kind": "fighter",
+  "describe": "Tiger heart c_tiger_heart model-3: orange striped tiger guardian in layered gunmetal plate, smooth-shaded skinned meshes from contours and cross-sections traced off the revision-4 sheet; body, gold trim and seam meshes share one 19-joint skin and one embedded 1024 x 512 nearest atlas",
+  "path": "c_tiger_heart.glb",
+  "size": [
+    0.7194957733154297,
+    2.0587635040283203,
+    1.4296034574508667
+  ],
+  "parts": {
+    "c_tiger_heart_body": "#969696",
+    "c_tiger_heart_trim": "#deaf46",
+    "glow_tiger_heart_seam": "#4a3614"
+  },
+  "triangle_count": 4514,
+  "source": "work/custom-fighters/tiger_heart/model-3",
+  "skinned": true,
+  "joints": [
+    "root",
+    "hips",
+    "chest",
+    "head",
+    "near_arm",
+    "near_forearm",
+    "near_hand",
+    "far_arm",
+    "far_forearm",
+    "far_hand",
+    "near_leg",
+    "near_shin",
+    "near_foot",
+    "far_leg",
+    "far_shin",
+    "far_foot",
+    "tail_1",
+    "tail_2",
+    "tail_3"
+  ],
+  "sockets": {
+    "near_palm": "near_hand",
+    "far_palm": "far_hand",
+    "heart": "chest"
+  },
+  "heart": {
+    "socket": "heart",
+    "idle": "c_tiger_heart_heart.glb",
+    "cracked": "c_tiger_heart_heart_cracked.glb",
+    "radius_at_scale_1": 0.2,
+    "hurtbox_radius_at_scale_1": 0.3
+  },
+  "tint_parts": {
+    "c_tiger_heart_trim": {
+      "what": "gold plate edges (breastplate collar edge, pauldron and yoke lame edges)",
+      "default": "#deaf46",
+      "armor_flash": "#ffd86a",
+      "cracked": "#7c7c7c"
+    },
+    "glow_tiger_heart_seam": {
+      "what": "the stepped undersides between layered plates (glow node, self-lit)",
+      "strain_0_11": "#4a3614",
+      "strain_12_23": "#ff9a1a",
+      "strain_24_35": "#ff2a12",
+      "cracked": "#3a3a3a"
+    },
+    "rule": "both meshes sample a mid-grey (128) atlas cell, so the node's part colour is the on-screen colour at the loader's gain 2"
+  },
+  "sheet": "work/custom-fighters/six-20261214/revision-4/sheets/tiger_heart/sheet.png",
+  "sheet_sha256": "21dc28e250abc33a1a36dc59fe399e585f288cebe3c103fb7a9bfb824a3ef806"
+}

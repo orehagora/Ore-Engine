@@ -1,4 +1,4 @@
-"""Execute the reference, author, Ore capture and Judge correction loop for one local prop."""
+"""Execute the reference, author, Ore capture and Astra correction loop for one local prop."""
 import argparse
 import json
 import os
@@ -11,8 +11,8 @@ from model_prop import HERE, ROOT, OUTPUT, MODELS, model_prop, export
 from prop_paint import bake
 from paint_feedback import calibrate
 
-def ask_judge(reference, task, destination, render=None, map_paint=False, texture_only=False, previous_paint=None):
-    # Project Python supplies Judge's normal launcher dependencies.
+def ask_astra(reference, task, destination, render=None, map_paint=False, texture_only=False, previous_paint=None):
+    # Project Python supplies Astra's normal launcher dependencies.
     command = [os.getenv("ORE_JUDGE_PYTHON", "py"), "-3"] if not os.getenv("ORE_JUDGE_PYTHON") else [os.environ["ORE_JUDGE_PYTHON"]]
     command += [str(HERE / "prop_review.py"), str(reference), str(destination), "--task", task]
     if render:
@@ -32,7 +32,7 @@ def reviewed_prop(reference, task, worker="local_modeller", brief_file=None, fir
         raise ValueError("Choose a reference image inside the Ore workspace")
     book = OUTPUT / ("review-" + uuid.uuid4().hex[:12])
     book.mkdir(parents=True)
-    brief = json.loads(Path(brief_file).read_text("utf-8")) if brief_file else ask_judge(ref, task, book / "brief.json")
+    brief = json.loads(Path(brief_file).read_text("utf-8")) if brief_file else ask_astra(ref, task, book / "brief.json")
     (book / "brief.json").write_text(json.dumps(brief, indent=2), encoding="utf-8")
     history = []
     best = None
@@ -58,7 +58,7 @@ def reviewed_prop(reference, task, worker="local_modeller", brief_file=None, fir
                 correction += "\nAlso address unresolved issues from the last attempt; preserve the retained geometry where already correct: " + history[-1]["feedback"]
             folder = Path(model_prop(str(ref), task, brief["result"], worker,
                                      best["job"] if best else "", correction))
-        verdict = ask_judge(ref, task, folder / "judge.json", folder / "ore.png")
+        verdict = ask_astra(ref, task, folder / "judge.json", folder / "ore.png")
         candidate = dict(job=folder.name, **verdict)
         history.append(candidate)
         if not best or candidate["score"] > best["score"]:
@@ -100,7 +100,7 @@ def paint_retained_prop(ref, task, book, best, summary):
         if not (painted / "ore.png").exists():
             brief_file = painted / "paint-brief.json"
             plan = (json.loads(brief_file.read_text("utf-8")) if brief_file.exists() else
-                    ask_judge(ref, task, brief_file, solid / "ore.png", map_paint=True,
+                    ask_astra(ref, task, brief_file, solid / "ore.png", map_paint=True,
                               previous_paint=OUTPUT / best_paint["job"] if best_paint else None))
             if set(plan["patches"]) != names:
                 raise ValueError(f"Paint plan must cover the retained mesh parts. Saved solid model in {solid}")
@@ -118,7 +118,7 @@ def paint_retained_prop(ref, task, book, best, summary):
             if adjusted:
                 export(painted, painted.name, task)
             (painted / "calibration-complete.json").write_text(json.dumps({"measured_regions":len(adjusted)}))
-        verdict = ask_judge(ref, task, painted / "judge.json", painted / "ore.png", texture_only=True)
+        verdict = ask_astra(ref, task, painted / "judge.json", painted / "ore.png", texture_only=True)
         candidate = dict(job=painted.name, **verdict)
         summary.pop("pending_paint", None)
         summary["paint_history"].append(candidate)

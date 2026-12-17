@@ -1,4 +1,5 @@
 #include "sfx.h"
+#include "sfx_pcm.h"
 #include "library.h"
 #include "log.h"
 #include <windows.h>
@@ -52,6 +53,16 @@ static const Wav& wav(const std::string& path) {
     if (SDL_LoadWAV(res_path(path).c_str(), &w.spec, &buf, &len)) w.data.assign(buf, buf + len), SDL_free(buf);
   }
   return g_wavs[path];
+}
+
+std::span<const unsigned char> sfx_pcm48_mono(const std::string& path) {
+  const auto& w = wav(path);
+  if (w.spec.freq != 48000 || w.spec.channels != 1 || w.spec.format != SDL_AUDIO_S16LE) return {};
+  return w.data;
+}
+
+bool sfx_bind_stream(SDL_AudioStream* stream) {
+  return g_dev && SDL_BindAudioStream(g_dev, stream);
 }
 
 std::string format(std::string text, const Json& fill) {

@@ -1490,9 +1490,20 @@ if (fixture=="ctho_proof") {
     B().p.x=right+1.5f;
     state.camera={(left+right)*.5f,1.4f};
     state.view_width=std::max(5.f,right-left+3.f);
+    state.ground_zones=0;
     const bool pic=yellow>0 && black>0 && shot("gimmick",false,false,true);
+    const int rim_on=state.ground_zones;
     if (pic) sheet_rows<<"gimmick 0 0 0 0 0\n"<<std::flush;
     verdict(pic,"gimmick_both_polarities_on_screen","armed_yellow="+std::to_string(yellow)+" armed_black="+std::to_string(black)+" polarity="+std::to_string(A().cth.polarity));
+    verdict(pic && state.on("ground_zone_rim") && rim_on>=yellow+black,"switch ground_zone_rim on",
+            "gimmick.png drew "+std::to_string(rim_on)+" raised ground zones for "+std::to_string(yellow+black)+" armed patches with the record switch on");
+    const auto rim_flags=state.flags;
+    state.flags["ground_zone_rim"]=false;
+    state.ground_zones=0;
+    const bool flat=shot("gimmick_rim_off",false,false,true);
+    verdict(flat && state.ground_zones==0 && yellow+black>0 && !state.on("ground_zone_rim"),"switch ground_zone_rim off",
+            "gimmick_rim_off.png drew "+std::to_string(state.ground_zones)+" raised zones; patches keep their flat decals");
+    state.flags=rim_flags;
   }
 
   auto ctho_clear=[&](std::string& left) {

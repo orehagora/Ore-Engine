@@ -1,48 +1,19 @@
-"""Launch Ore's Judge coordinator from this checkout."""
+"""Launch Ore’s signed-in Astra coordinator from this checkout."""
 import argparse
 import hashlib
 import json
 import os
 import re
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
-from ore_judge_events import JUDGE_START_UNAVAILABLE, run_session
 from ore_usage import data_root
+from ore_worker import cli_command, subscription_environment, ROOT as CHECKOUT
 from ore_judge_dispatch import coordinate
 from roles import model_flag
 
 ROOT = data_root()
-
-
-class AiSubscriptionUnavailable(RuntimeError):
-    pass
-
-
-def clean_ai_environment(env):
-    local_env = env.copy()
-    for name in (
-        "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_BASE_URL", "CLAUDE_CODE_OAUTH_TOKEN",
-        "CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY",
-    ):
-        local_env.pop(name, None)
-    return local_env
-
-
-def local_ai_environment(cli, env):
-    local_env = clean_ai_environment(env)
-    auth = subprocess.run([cli, "auth", "status", "--json"], cwd=ROOT, env=local_env,
-                          capture_output=True, timeout=15, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-    try:
-        status = json.loads(auth.stdout)
-    except ValueError:
-        status = None
-    if (auth.returncode or not isinstance(status, dict) or status.get("loggedIn") is not True
-            or status.get("apiProvider") != "firstParty" or status.get("authMethod") != "claude.ai"):
-        raise AiSubscriptionUnavailable("Sign in through the coding agent to run Judge on your subscription.")
-    return local_env
 
 
 def research_pack(game, log=None):
@@ -55,73 +26,49 @@ def research_pack(game, log=None):
 
 
 def launch(game, log=None, run_id=None, refresh_prompt=None, repair=False):
-    local = Path(__file__).resolve().parents[1] / "engine/build/ore-agent-tools/node_modules/.bin" / (
-        "claude.cmd" if os.name == "nt" else "claude"
-    )
-    native = local.parent.parent / "@anthropic-ai/claude-code/bin/claude.exe"
-    cli = shutil.which("claude.exe") or (str(native) if native.is_file() else shutil.which("claude"))
-    if not cli and local.is_file():
-        cli = str(local)
-    env = os.environ.copy()
-    env.pop("CLAUDE_CODE_EFFORT_LEVEL", None)
-    prompt = refresh_prompt or ("game_prompt: " + json.dumps(game, ensure_ascii=False))
-    if isinstance(game, str) and not repair:
-        prompt = research_pack(game, log) + "\n\n" + prompt
-    if not cli:
-        raise RuntimeError("the coding agent is required to start Judge.")
-    original_env = env
-    def token_route():
-        key = original_env.get("ANTHROPIC_API_KEY", "").strip()
-        path = ROOT / "library/ai_key.txt"
-        if not key and path.is_file():
-            key = path.read_text(encoding="utf-8-sig").strip()
-        if not key:
-            raise RuntimeError("Judge is unavailable through the coding agent and no Anthropic API key is configured.")
-        print("Starting Judge with Anthropic API tokens.", file=log, flush=True)
-        return dict(clean_ai_environment(original_env), ANTHROPIC_API_KEY=key)
-
-    try:
-        env = local_ai_environment(cli, env)
-        print("Starting Judge through your the coding agent sign-in.", file=log, flush=True)
-    except AiSubscriptionUnavailable:
-        env = token_route()
-    agent = "ore-judge"
-    if repair:
-        prompt = "Delegate this repair to ore-game-programmer and review its verification.\n" + prompt
-    command = [cli, "--agent", agent, *model_flag("judge"), "--effort", "medium"]
+    # Windows redirects the coordinator's pipe through the local code page.
+    # Keep reports lossless before any worker threads start sharing stdout.
+    if (log is None or log is sys.stdout) and hasattr(sys.stdout, "reconfigure"):
+        if not sys.stdout.isatty() and sys.stdout.encoding.lower() != "utf-8":
+            sys.stdout.reconfigure(encoding="utf-8")
     if game is None:
-        if "ANTHROPIC_API_KEY" in env:
-            raise RuntimeError("Interactive Judge requires the coding agent sign-in. Submit a task for token-funded delegation.")
-        return subprocess.call(command, cwd=ROOT, env=env)
-    command.extend(["--print", "--output-format", "stream-json", "--verbose", "--permission-mode", "acceptEdits"])
+        command = cli_command()
+        return subprocess.call(command + ["-c", 'model_provider="openai"', *model_flag("judge"),
+                                          "-c", 'model_reasoning_effort="medium"', "-s", "read-only"],
+                               cwd=CHECKOUT, env=subscription_environment(command))
+    prompt = refresh_prompt or ("game_prompt: " + json.dumps(game, ensure_ascii=False))
+    if isinstance(game, str) and not repair and game != "background parts":
+        if refresh_prompt is None:
+            from ore_schedule import handoff
+            try:
+                context = handoff(game, ROOT, log)
+            except (ImportError, OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
+                print("Schedule reuse unavailable:", error, file=log, flush=True)
+                context = research_pack(game, log) + "\nUse full matching and review. No reuse decision."
+        else:
+            context = research_pack(game, log)
+        prompt = context + "\n\n" + prompt
+    if repair:
+        prompt = "Assign this repair to Sol and review its verification.\n" + prompt
+    phase = journal = None
     if run_id:
-        phase = Path("work/auto-generation") / (run_id + ".phase")
-        (ROOT / phase).write_text("planning\n", encoding="utf-8")
-        command.extend(["--append-system-prompt",
-                        f"Your run id is {run_id}: mark each assignment row IN PROGRESS ({run_id}) before dispatching "
-                        f"its worker. Ore is displaying the planning animation for this run. After every required planning "
-                        f"assignment passes both 90/100 review gates and the build brief is approved, write "
-                        f"the single word production to {phase.as_posix()} with Write before dispatching production."])
-    journal = ROOT / "work/auto-generation" / (run_id + ".events.jsonl") if run_id else None
-    if journal:
+        phase = ROOT / "work/auto-generation" / (run_id + ".phase")
+        phase.write_text("planning\n", encoding="utf-8")
+        prompt += (f"\nRun ID {run_id}. Each worker must mark its assignment IN PROGRESS ({run_id}) "
+                   "in the plan before starting. When you have approved all planning and the build brief, "
+                   "include phase=production in your decision. Keep the existing owner approval gates.")
+        journal = phase.with_suffix(".events.jsonl")
         print("Progress:", journal, file=log, flush=True)
-    if run_id is None and log and getattr(log, "name", None):
+    elif log and getattr(log, "name", None):
         journal = ROOT / "work/auto-generation" / f"repair-{os.getpid()}.events.jsonl"
-    def show_route(route):
-        if journal:
-            status_file = journal.parent / "active-judge.json"
-            temp = status_file.with_suffix(".tmp")
-            temp.write_text(json.dumps({"pid": os.getpid(), "journal": journal.name,
-                            "task": "Repairing " + game if repair else game, "route": route}), encoding="utf-8")
-            temp.replace(status_file)
-    if "ANTHROPIC_API_KEY" not in env:
-        show_route("the AI subscription")
-        status = run_session(command, ROOT, env, prompt, log, journal, agent)
-        if status != JUDGE_START_UNAVAILABLE:
-            return status
-        env = token_route()
-    show_route("API tokens")
-    return coordinate(cli, ROOT, env, prompt, log, journal)
+    if journal:
+        # The running shell reads this filename until its next restart.
+        status_file = journal.parent / "active-judge.json"
+        temp = status_file.with_suffix(".tmp")
+        temp.write_text(json.dumps({"pid": os.getpid(), "journal": journal.name,
+                        "task": "Repairing " + game if repair else game, "route": "Worker subscription"}), encoding="utf-8")
+        temp.replace(status_file)
+    return coordinate(CHECKOUT, prompt, log, journal, phase=phase)
 
 
 def resume_prompt(game):
@@ -135,7 +82,7 @@ def resume_prompt(game):
             "table first and apply the resume rule in docs/PLAN_FAST_GAMES.md#schedule-parallel-work-for-any-game: keep a "
             "COMPLETE row only after checking its output file exists (reopen it if missing); redo a row that is IN "
             "PROGRESS under an earlier run id (its worker was interrupted); retry every BLOCKED row whose blocker was "
-            "a denied tool (WebFetch, WebSearch and Bash are allowed now), so it is not final; proceed with the rest.")
+            "a denied tool if the signed-in worker route supports it; proceed with the rest.")
 
 
 def campaign_records(library, key):
@@ -248,7 +195,7 @@ def refresh_game(game, key, library, directory, run_id, log):
     prompt = (
         "game_prompt: " + json.dumps(game, ensure_ascii=False) + "\n\n"
         "The owner selected Refresh Game in their running Ore session. Review the existing game and correct "
-        "gaps through the required Judge workflow. Publish the full playable revision to the exact game key "
+        "gaps through the required Astra workflow. Publish the full playable revision to the exact game key "
         f"{json.dumps(key, ensure_ascii=False)} in {(library / 'prompts.json').as_posix()}. "
         "Keep the engine session, library current selections, room, streamer, and other game records intact. "
         "Use a separate verification session and verify the actual published revision in Ore. "
@@ -323,7 +270,7 @@ def main():
             return 75  # Another engine instance is already running the coordinator.
         log_path = directory / ("parts.log" if args.parts else "repair.log" if args.fix_note else "latest.log")
         with log_path.open("w", encoding="utf-8") as log:
-            print("Judge request:", args.fix_note or args.game or "background parts", file=log, flush=True)
+            print("Astra request:", args.fix_note or args.game or "background parts", file=log, flush=True)
             try:
                 if args.parts:
                     import desk
@@ -334,8 +281,8 @@ def main():
                     if not pending and not judge:
                         return 0
                     batch = pending[:4]
-                    prompt = ("You are the Judge delegation agent for Ore's background parts queue. "
-                              "Give pending desk jobs to non-Fable AI workers or GPT-6.2 Sol workers. "
+                    prompt = ("You are Astra, the coordinator for Ore's background parts queue. "
+                              "Assign coding and setup to Sol, modeling and asset creation to Local Modeller, and independent verification to Astra. "
                               "Use tools/desk.py jobs, take, made and judged as documented in its module header. "
                               "Assign each job to one maker and a different reviewer. Have the maker claim the job "
                               "when starting. For empty-part room/streamer jobs evaluate each actual named part. "

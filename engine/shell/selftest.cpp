@@ -1883,6 +1883,101 @@ void shot_start(const std::string& dir, bool studio, bool usage, bool portal_ui,
         stayed = !game.proc && g_pending.count("game") == 1 && running(room);
       }
       shot_to(dir + "/hud_engine.png");
+      { std::lock_guard lock(g_lock); set_stream_mode(StreamMode::JustChilling); }
+      auto clip_seen = [](const char* clip) {
+        return wait_for([&] { return !game.proc && strstr(room.shm->h.status, clip); }, 4000);
+      };
+      bool paced = clip_seen("clip=walk ");
+      pause(500);
+      shot_to(dir + "/just_chilling.png");
+      { std::lock_guard lock(g_lock); inject_key('P'); inject_key('-'); }
+      bool idle = clip_seen("clip=idle ");
+      pause(400);
+      shot_to(dir + "/chilling_clean.png");
+      { std::lock_guard lock(g_lock); inject_key(' '); }
+      bool wave = clip_seen("clip=wave ");
+      { std::lock_guard lock(g_lock); inject_key('C'); }
+      bool cheer = clip_seen("clip=cheer ");
+      { std::lock_guard lock(g_lock); inject_key('P'); }
+      bool resumed = clip_seen("clip=walk ");
+      pause(550);
+      shot_to(dir + "/chilling_walk.png");
+      { std::lock_guard lock(g_lock); inject_key('-'); }
+      { std::lock_guard lock(g_lock); inject_key('X'); g_test_focus = 1; }
+      bool stopped_clip = clip_seen("clip=idle ");
+      auto position = [] {
+        std::lock_guard lock(g_lock);
+        float x = 0, z = 0;
+        if (auto p = strstr(room.shm->h.status, " x=")) sscanf(p, " x=%f z=%f", &x, &z);
+        return std::pair{x,z};
+      };
+      auto hold = [](int key, int ms) {
+        { std::lock_guard lock(g_lock); g_test_keys[key] = 1; }
+        pause(ms);
+        { std::lock_guard lock(g_lock); g_test_keys[key] = 0; }
+        frames(5);
+      };
+      // Pacing may have stopped at either wall. Walk towards the lane centre
+      // before testing individual directions and typing suppression.
+      const float offset = position().first;
+      if (fabsf(offset) > .03f) hold(offset < 0 ? SDL_SCANCODE_D : SDL_SCANCODE_A, int(fabsf(offset) * 870));
+      const auto before = position();
+      { std::lock_guard lock(g_lock); g_test_typing = true; }
+      frames(4);
+      hold(SDL_SCANCODE_A, 180);
+      bool typing_safe = position() == before;
+      { std::lock_guard lock(g_lock); g_test_typing = false; }
+      frames(4);
+      hold(SDL_SCANCODE_A, 230);
+      const auto a = position();
+      hold(SDL_SCANCODE_D, 170);
+      const auto d = position();
+      hold(SDL_SCANCODE_S, 190);
+      const auto s = position();
+      hold(SDL_SCANCODE_W, 160);
+      const auto w = position();
+      bool moved = a.first < before.first && d.first > a.first && s.second > d.second && w.second < s.second;
+      { std::lock_guard lock(g_lock); inject_key('L'); }
+      frames(12);
+      shot_to(dir + "/animations.png");
+      push_text("neck stretch");
+      frames(8);
+      shot_to(dir + "/animations_search.png");
+      push_key(SDLK_RETURN, SDL_SCANCODE_RETURN);
+      bool picked = clip_seen("clip=neck_stretching ");
+      pause(650);
+      shot_to(dir + "/chilling_manual.png");
+      { // Exercise the live RGB payload separately from the simulated chat.
+        std::lock_guard lock(g_lock);
+        post_event(room, "viewer_rgb", "80deffSky\thello");
+        post_event(room, "viewer_rgb", "80deffSky\tnice room");
+        post_event(room, "viewer_rgb", "ffa080Sky\tchanged my colour");
+      }
+      bool chat_rgb = wait_for([] {
+        const auto& sc = room.shm->h.screen;
+        int blue = 0, orange = 0;
+        for (unsigned i = 0; i < std::min<unsigned>(sc.chat_rows, std::size(sc.chat)); ++i) {
+          const auto& line = sc.chat[i];
+          if (strcmp(line.who, "Sky")) continue;
+          blue += !strcmp(line.colour, "80deff");
+          orange += !strcmp(line.colour, "ffa080");
+        }
+        return blue == 2 && orange == 1;
+      }, 2000);
+      ok &= chat_rgb;
+      text += chat_rgb ? "Live chat colours passed\n" : "Live chat colours failed\n";
+      shot_to(dir + "/chat_colours.png");
+      hold(SDL_SCANCODE_A, 160);
+      bool interrupted = clip_seen("clip=idle ");
+      bool natural = wait_for([] { return strstr(room.shm->h.status, "random=1") != nullptr; }, 8500);
+      { std::lock_guard lock(g_lock); inject_key('P'); g_test_focus = -1; }
+      bool auto_again = clip_seen("clip=walk ");
+      char control_report[300];
+      snprintf(control_report, sizeof control_report, "stop %d typing %d WASD %d (x %.2f %.2f %.2f z %.2f %.2f %.2f) search %d interrupt %d random %d pace %d\n",
+               stopped_clip, typing_safe, moved, before.first, a.first, d.first, d.second, s.second, w.second, picked, interrupted, natural, auto_again);
+      text += control_report;
+      ok &= paced && idle && wave && cheer && resumed && stopped_clip && typing_safe && moved && picked && interrupted && natural && auto_again;
+      text += ok ? "Just Chilling pacing, idle, wave, cheer and resume passed\n" : "Just Chilling failed\n";
       { std::lock_guard lock(g_lock); g_editor = true; }
       bool studio_open = wait_for([] { return g_editor_window_id.load() != 0; }, 5000);
       frames(5);
@@ -1956,7 +2051,8 @@ void shot_start(const std::string& dir, bool studio, bool usage, bool portal_ui,
       shot_to(dir + "/usage.png");
       ok &= fs::is_regular_file(dir + "/usage.png");
     }
-    if (studio) {
+    const bool builderShot=studio && GetEnvironmentVariableA("ORE_BUILDER_SHOT",nullptr,0);
+    if (studio && !builderShot) {
       for (const char* area : {"room", "streamer"}) {
         const bool painting = !strcmp(area, "streamer");
         { std::lock_guard lock(g_lock); box_enter(area, painting ? "old captain with a red coat" : "a small wooden room"); }
@@ -1968,7 +2064,7 @@ void shot_start(const std::string& dir, bool studio, bool usage, bool portal_ui,
     if (studio || menus) {
       {
         std::lock_guard lock(g_lock);
-        if (studio) {
+        if (studio && !builderShot) {
           note_start("game");
           note_set_text("A door stays closed after reaching its switch.");
         }
@@ -1980,6 +2076,28 @@ void shot_start(const std::string& dir, bool studio, bool usage, bool portal_ui,
         opened = in_frame([] { g_editor_focus = "Prompts"; });
         frames(3);
         shot_to(dir + "/studio.png");
+        if (builderShot) {
+          extern bool builder_check(std::string&,const std::string&);
+          extern bool builder_shot_state(int);
+          std::string reason;
+          std::atomic<bool> checked=false,finished=false;
+          opened &= in_frame([&] { checked=builder_check(reason,dir); g_editor_focus="Game Builder"; finished=true; });
+          if(!wait_for([&] {return finished.load();},10000)) ok=false;
+          text += checked ? "Builder checks passed\n" : "Builder failure: "+reason+"\n";
+          ok &= checked;
+          int step=0;
+          for(const char* name:{"builder","edited","regenerated","floors","infinite","puzzle","levels","open","reopened"}) {
+            bool changed=false;
+            {std::lock_guard lock(g_lock); changed=builder_shot_state(step++);}
+            const bool ready=changed && wait_for([] {return builder_shot_state(-1);},15000);
+            text+=std::string(name)+(ready?" acknowledged\n":" failed\n");
+            ok &= ready;
+            frames(6);
+            shot_to(dir+"/"+name+".png");
+            if(!ready) break;
+          }
+          opened &= in_frame([] { g_editor_focus="Code"; });
+        }
         bool source_opened = false;
         {
           std::lock_guard lock(g_lock);
@@ -1999,6 +2117,14 @@ void shot_start(const std::string& dir, bool studio, bool usage, bool portal_ui,
         }
       }
       ok &= opened && fs::is_regular_file(dir + "/studio.png") && fs::is_regular_file(dir + "/studio-code.png");
+        if(builderShot && ok) {
+          extern bool builder_shot_state(int);
+          {std::lock_guard lock(g_lock); builder_shot_state(9); g_editor=false;}
+          const bool loaded=wait_for([] {return strstr(game.shm->h.status,"level=Studio preview ")!=nullptr;},20000);
+          text+=loaded?"Builder game loaded in play\n":"Builder play failed\n";
+          ok &= loaded;
+          if(loaded) {frames(15);shot_to(dir+"/play.png");}
+        }
     }
     write_file(dir + "/status.txt", text);
     printf("%sSHOT %s\n", text.c_str(), ok ? "DONE" : "FAILED: capture incomplete");

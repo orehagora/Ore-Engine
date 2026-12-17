@@ -57,6 +57,44 @@ static void play_box(Game& g, GodotRng& rng, json rec, bool ai) { // the block s
 void stance_checks(const json& tmpl) {
   GodotRng rng(31);
   using SC = SDL_Scancode;
+  for (const bool enabled : {false, true}) {
+    json rec = demo(tmpl);
+    rec.erase("stances");
+    rec["mover"] = {{"jump", 0.65}, {"gravity", 22}};
+    if (enabled) rec.update(json{{"jump_stamina", 10}}); // binding.json
+    Game g;
+    uint8_t keys[SDL_SCANCODE_COUNT] = {};
+    play(g, rng, rec, false);
+    g.keys = keys;
+    int jumps = 0;
+    g.sfx = [&](const std::string& sound) { if (sound == "jump") ++jumps; };
+    for (int frame = 0; frame < 20; ++frame) step(g, DT);
+    const auto tap_jump = [&] {
+      keys[g.key("jump")] = 1;
+      step(g, DT);
+      keys[g.key("jump")] = 0;
+    };
+    bool took_off = g.state == "play" && g.player.on_floor;
+    for (int attempt = 0; attempt < 10; ++attempt) {
+      tap_jump();
+      took_off &= !g.player.on_floor && g.player.velocity.y > 0;
+      if (attempt == 0) tap_jump(); // pressing again in midair must not spend
+      for (int frame = 0; frame < 60 && !g.player.on_floor; ++frame) step(g, DT);
+      took_off &= g.player.on_floor;
+    }
+    check(took_off && jumps == 10 && !g.stance && g.jump_stamina.stamina == (enabled ? 0 : 100),
+          enabled ? "jump stamina: each ground takeoff spends exactly 10, with no charge for an airborne press"
+                  : "jump stamina absent: ground jumps leave stamina untouched");
+    tap_jump();
+    check(enabled ? jumps == 10 && g.player.on_floor : jumps == 11 && !g.player.on_floor,
+          enabled ? "jump stamina: an empty pool blocks takeoff" : "jump stamina absent: the eleventh jump still launches");
+    if (enabled) {
+      for (int frame = 0; frame < 95; ++frame) step(g, DT);
+      tap_jump();
+      check(jumps == 11 && !g.player.on_floor, "jump stamina: recovery allows another ground jump");
+    }
+    g.free_all();
+  }
   { // absent: nothing changes
     Game g;
     play(g, rng, tmpl, false);

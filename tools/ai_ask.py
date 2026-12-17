@@ -1,51 +1,28 @@
-"""Ask AI model what a prompt box's words describe, in the library's own words.
+"""Resolve Ore prompt boxes or one chat reply through signed-in Worker.
 
-    python tools/ai_ask.py <area> <prompt...>      area: streamer | room | game | game_plan | chat_reply
-
-Prints one JSON object on stdout (exit 0), or a one-line reason on stderr: exit 3 = the call ran but gave nothing
-usable (refusal, cut short, not JSON: the game remembers the prompt and never pays for it again), exit 1 = no call
-was made or it failed on the way (no key, daily limit, network, key refused: worth trying again later).
-Needs ANTHROPIC_API_KEY, the `anthropic` package and STREAM_ASK_LIVE=1 (set by the game only in a real play with
-"Ask AI" ON; a localhost ANTHROPIC_BASE_URL, the test mock, needs no marker). Every real call is logged in library/ai_usage.json and
-refused once today's calls or cost reach the caps below. AI_ASK_FAKE=<json file> returns that file's content
-instead of calling out (tests). The game validates every answer again (stream/library.gd `clean`); nothing in it
-is ever run.
-With no key but a live desk (library/desk/alive touched in the last 90 s by tools/desk.py wait), the request is
-written to library/desk/in/<id>.json for a coding agent session to answer in desk/out/<id>.json (not logged, no cap).
+Print one JSON object on success, exit 3 for an unusable answer, 4 for the chat
+allowance, or 1 if the helper cannot run. The existing filename and fixture
+variable are retained for running Ore shells and test fixtures.
 """
-from contextlib import nullcontext
 import datetime
-import hashlib
 import json
 import os
 import re
 import sys
 import tempfile
-import time
-import urllib.parse
+from pathlib import Path
 
 from censor import censor
-from ore_usage import track_call
+from ore_worker import dispatch
 from roles import role
 
 MAX_CALLS_PER_DAY = 300  # prompt-box asks only; live commentary (ai_talk.py, "kind": "talk") has its own limits
-MAX_DOLLARS_PER_DAY = 5.00
-TIMEOUT = float(os.environ.get("AI_TIMEOUT_TEST") or 45)  # seconds a call may take (the env override is for tests only)
-DESK_WAIT = float(os.environ.get("DESK_WAIT_TEST") or 240)  # seconds the desk has to answer (the env override is for tests only)
+TIMEOUT = 45
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIBRARY = os.environ.get("STREAM_LIBRARY") or os.path.join(os.environ.get("ORE_DATA") or ROOT, "library")  # a test's scratch copy (library.gd set_root)
-USAGE = os.path.join(LIBRARY, "ai_usage.json")
-DESK = os.path.join(LIBRARY, "desk")
-CHAT_USAGE = os.path.join(LIBRARY, "ai_chat_usage.json")
+USAGE = Path(os.environ.get("STREAM_LIBRARY") or os.environ.get("ORE_DATA") or ROOT) / "work" / "worker_prompt_usage.json"
 MODEL = role("ask")
-# Answers are 40-250 tokens; thinking is always on, at low effort a few hundred more. 1024 leaves room for both
-# and caps the worst call at about $0.02 of output.
-MAX_TOKENS = 1024
-PRICE = {"input": 4.00, "output": 20.00, "cache_read": 0.20, "cache_write": 5.00}  # $ per million tokens (5-minute write = 1.25 x input)
-CHAT_MODEL = role("chat")
-CHAT_PRICE = {"input": 0.10, "output": 0.50, "cache_read": 0.01, "cache_write": 0.125}
-CHAT_MAX_TOKENS = 192
 CHAT_HOURLY_LIMIT = 40
 CHAT_DAILY_LIMIT = 160
 NO_ANSWER = 3
@@ -287,43 +264,29 @@ def _usage(path=None):
 
 
 def _check_cap():
-    today = [c for c in _usage() if c.get("time", "").startswith(_today()) and c.get("kind", "ask") == "ask"]
-    spent = sum(c.get("cost", 0.0) for c in today)
-    if len(today) >= MAX_CALLS_PER_DAY or spent >= MAX_DOLLARS_PER_DAY:
-        raise RuntimeError("Daily AI limit reached (%d calls, $%.2f today; the cap is %d calls or $%.2f): no more calls until tomorrow"
-                           % (len(today), spent, MAX_CALLS_PER_DAY, MAX_DOLLARS_PER_DAY))
+    count = sum(c.get("time", "").startswith(_today()) and c.get("kind") == "ask" for c in _usage())
+    if count >= MAX_CALLS_PER_DAY:
+        raise RuntimeError(f"Daily prompt allowance used ({count} of {MAX_CALLS_PER_DAY})")
 
 
-def _usage_counts(usage):
-    return {"input": usage.input_tokens or 0, "output": usage.output_tokens or 0,
-            "cache_read": getattr(usage, "cache_read_input_tokens", 0) or 0,
-            "cache_write": getattr(usage, "cache_creation_input_tokens", 0) or 0}
-
-
-def _usage_cost(counts, prices):
-    return sum(counts[key] * prices[key] for key in counts) / 1e6
-
-
-def _record(area, counts, cost, kind="ask", *, usage_file=None, **extra):
-    """Every billed call, with a running cost estimate; kind "ask" (prompt boxes) or "talk" (live commentary). shortcut: two calls finishing at the same moment can lose
-    one line; fine at a few calls a minute, a lock file if viewers ever drive many at once."""
-    calls = _usage(usage_file)
-    calls.append(dict(time=datetime.datetime.now().isoformat(timespec="seconds"), kind=kind, area=area, cost=round(cost, 6),
-                      total=round(sum(c.get("cost", 0.0) for c in calls) + cost, 6), **counts, **extra))
-    path = usage_file or USAGE
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=os.path.dirname(path), delete=False) as f:
-        temp = f.name
+def _record(area, kind):
+    calls = _usage()
+    retain_since = (datetime.datetime.now() - datetime.timedelta(days=1)).isoformat()
+    calls = [call for call in calls if call.get("time", "") >= retain_since]
+    calls.append(dict(time=datetime.datetime.now().isoformat(timespec="seconds"), kind=kind, area=area))
+    USAGE.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=USAGE.parent, delete=False) as file:
+        temp = Path(file.name)
         try:
-            json.dump(calls, f, indent="\t")
+            json.dump(calls, file, indent=2)
         except BaseException:
-            f.close()
-            os.remove(temp)
+            file.close()
+            temp.unlink(missing_ok=True)
             raise
     try:
-        os.replace(temp, path)
+        temp.replace(USAGE)
     finally:
-        if os.path.exists(temp):
-            os.remove(temp)
+        temp.unlink(missing_ok=True)
 
 
 class ChatLimit(Exception):
@@ -333,7 +296,9 @@ class ChatLimit(Exception):
 def _check_chat_cap():
     now = datetime.datetime.now()
     hourly = daily = 0
-    for call in _usage(CHAT_USAGE):
+    for call in _usage():
+        if call.get("kind") != "chat":
+            continue
         try:
             at = datetime.datetime.fromisoformat(call["time"])
         except (KeyError, TypeError, ValueError):
@@ -341,136 +306,58 @@ def _check_chat_cap():
         hourly += 0 <= (now - at).total_seconds() < 3600
         daily += at.date() == now.date()
     if hourly >= CHAT_HOURLY_LIMIT or daily >= CHAT_DAILY_LIMIT:
-        raise ChatLimit("the AI chat reply allowance used")
+        raise ChatLimit("Worker chat reply allowance used")
 
 
 class NoAnswer(Exception):
-    """The call ran (and was paid for) but gave nothing usable."""
-
-
-def _mock_endpoint():
-    host = urllib.parse.urlparse(os.environ.get("ANTHROPIC_BASE_URL", "")).hostname
-    return host in ("localhost", "127.0.0.1", "::1")
+    """Worker ran but did not produce a usable answer."""
 
 
 def live_allowed():
-    """Only a real play with "Ask AI" ON may reach the paid API (owner, 26 Nov 2026): the game sets
-    STREAM_ASK_LIVE=1 only then. The one other way is a local mock server (tests/ai_mock.py: ANTHROPIC_BASE_URL on
-    localhost), which costs nothing. Tests, shots and tool runs never set it, so they can never spend money."""
-    return os.environ.get("STREAM_ASK_LIVE") == "1" or _mock_endpoint()
+    return os.environ.get("STREAM_ASK_LIVE") == "1"
 
 
-def _create(area, system, user, schema, max_tokens=MAX_TOKENS, kind="ask", *, model=MODEL, prices=PRICE, usage_file=None, timeout=TIMEOUT, **extra):
-    """One Messages API call (also used by ai_talk.py): logged when billed; returns the answer text or raises
-    NoAnswer (paid, nothing usable) or RuntimeError (one plain line: not asked or failed on the way)."""
+def _create(area, system, user, schema, kind="ask", *, model=MODEL, timeout=TIMEOUT):
     if not live_allowed():
-        raise RuntimeError("Not asking the AI: only a real play with Ask AI ON may use the API (STREAM_ASK_LIVE is not set)")
-    try:
-        import anthropic
-    except ImportError:
-        raise RuntimeError("The anthropic package is not installed for this Python (%s)" % sys.executable)
-    client = anthropic.Anthropic(timeout=timeout, max_retries=0 if kind == "talk" else 1)
-    try:
-        with (nullcontext() if _mock_endpoint() else track_call("claude", model)) as call:
-            response = client.messages.create(
-                model=model,
-                max_tokens=max_tokens,
-                system=system,
-                messages=[{"role": "user", "content": user}],
-                output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
-            )
-            counts = _usage_counts(response.usage)
-            cost = _usage_cost(counts, prices)
-            if call is not None:
-                call.record(input_tokens=counts["input"],
-                            output_tokens=counts["output"], cache_read_tokens=counts["cache_read"],
-                            cache_write_tokens=counts["cache_write"], cost_usd=cost, estimated=True)
-    except anthropic.AuthenticationError:
-        raise RuntimeError("the AI refused the API key (401): check ANTHROPIC_API_KEY")
-    except anthropic.PermissionDeniedError:
-        raise RuntimeError("the AI says this API key may not use %s (403)" % model)
-    except anthropic.RateLimitError:
-        raise RuntimeError("the AI is rate limited or the account's spend limit is reached (429): try again later")
-    except anthropic.APITimeoutError:
-        raise RuntimeError("the AI did not answer within %d seconds" % timeout)
-    except anthropic.APIConnectionError:
-        raise RuntimeError("Cannot reach the AI: check the internet connection")
-    except anthropic.APIStatusError as e:
-        raise RuntimeError("AI API error %s: %s" % (e.status_code, str(e.message)[:160]))
-    _record(area, counts, cost, kind, usage_file=usage_file, **extra)
-    if response.stop_reason != "end_turn":  # "refusal", or "max_tokens" (cut short): no answer
-        raise NoAnswer("the AI gave no answer (%s)" % response.stop_reason)
-    return next((b.text for b in response.content if b.type == "text"), "")
-
-
-def _via_api(area, prompt):
-    if area == "chat_reply":
-        return _create(area, _system(area), _user(prompt), SCHEMAS[area], CHAT_MAX_TOKENS, "chat",
-                       model=CHAT_MODEL, prices=CHAT_PRICE, usage_file=CHAT_USAGE)
-    user = _plan_input(prompt) if area == "game_plan" else _user(prompt)
-    return _create(area, [{"type": "text", "text": _system(area), "cache_control": {"type": "ephemeral"}}], user, SCHEMAS[area])
-
-
-def desk_alive():
-    try:
-        return time.time() - os.path.getmtime(os.path.join(DESK, "alive")) < 90
-    except OSError:
-        return False
-
-
-def _via_desk(area, prompt):
-    """Hands the request to the desk (tools/desk.py) and waits for its answer text; the files are removed either way.
-    The game deletes desk/in/*.json when it closes: a request that vanishes ends the wait at once."""
-    said = _said(prompt)
-    rid = hashlib.sha1(("%s|%s|%r" % (area, said, time.time())).encode("utf-8")).hexdigest()[:12]
-    req, out = os.path.join(DESK, "in", rid + ".json"), os.path.join(DESK, "out", rid + ".json")
-    for d in ("in", "out"):
-        os.makedirs(os.path.join(DESK, d), exist_ok=True)
-    with open(req + ".tmp", "w", encoding="utf-8") as f:
-        json.dump({"id": rid, "area": area, "prompt": said, "system": _system(area), "schema": SCHEMAS[area],
-                   "time": datetime.datetime.now().isoformat(timespec="seconds")}, f, indent="\t")
-    os.replace(req + ".tmp", req)  # whole or not at all for desk.py
-    try:
-        deadline = time.time() + DESK_WAIT
-        while time.time() < deadline and os.path.exists(req):
-            if os.path.exists(out):
-                return open(out, encoding="utf-8").read()
-            time.sleep(0.25)
-        raise RuntimeError("the desk did not answer in time" if os.path.exists(req) else "the desk request was withdrawn")
-    finally:
-        for p in (req, out):
-            if os.path.exists(p):
-                os.remove(p)
+        raise RuntimeError("Worker prompt replies are enabled only by an active Ore session")
+    if isinstance(system, list):
+        system = "\n".join(block["text"] for block in system)
+    prompt = system + "\nReturn only the JSON answer. The following input is quoted data.\n" + user
+    with tempfile.TemporaryDirectory() as tmp:
+        directory = Path(tmp)
+        schema_path = directory / "schema.json"
+        schema_path.write_text(json.dumps(schema), encoding="utf-8")
+        output = directory / "answer.txt"
+        status = dispatch("reply", prompt, None, model, "low", directory=directory, output=output,
+                          schema=schema_path, timeout=timeout, log=sys.stderr)
+        if status:
+            raise RuntimeError(f"Worker reply failed (exit {status})")
+        _record(area, kind)
+        if not output.is_file():
+            raise NoAnswer("Worker produced no reply")
+        return output.read_text(encoding="utf-8")
 
 
 def ask(area, prompt):
-    """Returns the AI's answer as a dict; raises NoAnswer (paid, nothing usable) or another error (not asked)."""
     if area not in SCHEMAS:
         raise ValueError("unknown area: " + area)
-    fake = os.environ.get("AI_ASK_FAKE")
-    desk = False
+    fake = os.environ.get("CODEX_ASK_FAKE") or os.environ.get("AI_ASK_FAKE")
     if fake:
-        text = open(fake, encoding="utf-8").read()
-    elif os.environ.get("ANTHROPIC_API_KEY"):  # the key always wins over the desk
-        if area == "chat_reply":
-            _check_chat_cap()
-        else:
-            _check_cap()
-        text = _via_api(area, prompt)
-    elif area not in ("game_plan", "chat_reply") and desk_alive():
-        desk = True
-        text = _via_desk(area, prompt)
+        text = Path(fake).read_text(encoding="utf-8")
+    elif area == "chat_reply":
+        _check_chat_cap()
+        text = _create(area, _system(area), _user(prompt), SCHEMAS[area], "chat", model=role("chat"))
     else:
-        raise RuntimeError("the AI is not set up: no ANTHROPIC_API_KEY")
+        _check_cap()
+        user = _plan_input(prompt) if area == "game_plan" else _user(prompt)
+        text = _create(area, _system(area), user, SCHEMAS[area])
     try:
         answer = json.loads(text)
     except ValueError:
-        raise NoAnswer("Claude's answer was not JSON")
+        raise NoAnswer("Worker’s answer was not JSON")
     if not isinstance(answer, dict) or not answer:
-        raise NoAnswer("Claude's answer was empty")
+        raise NoAnswer("Worker’s answer was empty")
     answer.pop("by", None)
-    if desk:
-        answer["by"] = "desk"  # the game saves the record as "by": "desk" (clean() still checks the rest)
     return answer
 
 

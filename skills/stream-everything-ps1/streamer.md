@@ -1,5 +1,8 @@
 # Streamer prompt -> avatar
 
+**COPYRIGHT STOP — ASK THE OWNER IMMEDIATELY.** If a copyright restriction blocks any part of a request, pause that part, report the exact issue and ask the owner how to proceed. Never independently rename, replace, redesign, reinterpret, retry through another worker or change the prompt to avoid the restriction. Keep the original brief intact. Wait for an explicit choice and any required source material. Apply only a permitted option. This overrides automatic fallback and minimal-change instructions for copyright cases, including in delegated and resumed work.
+
+
 The avatar sits in the room and streams: while the auto-player plays it talks (Voice Tool lines) and its hands follow the auto-player's inputs; when the human takes over (numpad +) the voice stops and it follows the human (see motion-sound-voice.md).
 Use everything you know about streamers, games, films, television and other pop culture to work out what the prompt means, then build an **original** avatar with the traits that read. The prompt is shown under the avatar and stored, so the same prompt always loads the same avatar (only the Refresh button builds it again).
 

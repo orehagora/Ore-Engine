@@ -1,5 +1,10 @@
 # Levels, menus and models
 
+**COPYRIGHT STOP — ASK THE OWNER IMMEDIATELY.** If a copyright restriction blocks any part of a request, pause that part, report the exact issue and ask the owner how to proceed. Never independently rename, replace, redesign, reinterpret, retry through another worker or change the prompt to avoid the restriction. Keep the original brief intact. Wait for an explicit choice and any required source material. Apply only a permitted option. This overrides automatic fallback and minimal-change instructions for copyright cases, including in delegated and resumed work.
+
+**Planning owns the complete 1:1 handoff.** For each model, including every roster entry, supply approved full-resolution views, dimensions, camera poses, precise contours, material and UV boundaries, occluded surfaces, scale, rig and attachment points, placement, collision and verification frames. Planning resolves missing information. Modelling reproduces the package exactly, checks the blockout first, then matches pixels without making new design decisions. Return incomplete packages to planning.
+
+
 Everything is PS1 style (FF8 class), whatever the prompt says. The modelling recipe is `$VIDEOHUB_WORK\PS1-CHARACTERS.md`, section "Monsters, props, levels"; the kit is `$VIDEOHUB_WORK\ps1kit`. Blender: `blender`, run headless, or the `blender` MCP server when it is connected.
 
 ## Steps for a level

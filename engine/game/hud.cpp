@@ -1,6 +1,8 @@
 #include "extras_a.h"
 #include "achievements.h"
 #include "hud.h"
+#include "doomer_state.h"
+#include "doomer_ui.h"
 #include "relay.h"
 #include "units/failure_policy.h"
 #include "progress.h"
@@ -25,6 +27,7 @@
 #include "cursor.h"
 #include "versus.h"
 #include "platform_fight.h"
+#include "pm_session.h"
 #include "floodworks.h"
 #include "build.h"
 #include "waves.h"
@@ -504,6 +507,8 @@ static void menu_sprite(Canvas& cv, const MenuPlate& plate, glm::vec4 rect, glm:
     }
 }
 
+#include "doomer_ui.inc"
+
 bool hud_ember_court(const Game& g) {
   return g.tactical_hub() && (json_get(g.rec, "prompt", "") == "valorant" || (g.rec.contains("screen_art") && g.rec["screen_art"].contains("hud")));
 }
@@ -615,6 +620,12 @@ static MenuLayers title_layers(const Game& g) {
 }
 
 void hud_preload_menu(const json& record) {
+  if (record.contains("doomer_shooter")) {
+    for (const char* filename : {"title-background.png", "logo.png", "start.png", "results-background.png",
+                                 "results-time-backing.png", "retry.png", "heart.png", "ammo.png", "crosshair.png"})
+      Doomer::UI::art(filename);
+    return;
+  }
   const auto& manifest = menu_art();
   if (auto entry = manifest.find(menu_art_title(record)); entry != manifest.end() && !title_layers(*entry).button) {
     if (const auto file = entry->value("file", ""); !file.empty()) menu_plate("res://assets/menus/" + file);
@@ -900,6 +911,11 @@ static void title_menu(const Game& g, Canvas& cv, glm::vec2 pointer) {
 }
 
 std::vector<glm::vec4> hud_menu_rows(const Game& g, int w, int h) {
+  if (const auto* doomer = g.doomer_hud()) {
+    const auto row = Doomer::UI::action_rect(g, w, h);
+    return doomer->screen == Doomer::Screen::Title && row.z > 0 ? std::vector<glm::vec4>{row}
+                                                               : std::vector<glm::vec4>{};
+  }
   if (!menu_shown(g)) return {};
   if (glm::vec4 play = Ui::approved_play_rect(g, w, h); play.z > 0) return {play};
   if (g.tactical_hub() && g.tac->results_up) return {Ui::art_rect(g, "game_over", "@0", w, h), Ui::art_rect(g, "game_over", "@1", w, h)}; // PLAY AGAIN, MENU
@@ -1142,7 +1158,29 @@ static void draw_subtitle(Canvas& cv, const Game& g) {
   text(cv, font, size, x + 5, y + 2, {.98f,.96f,.90f,1}, phrase, 0, true);
 }
 
+bool hud_speedrun_glyphs_match(const std::vector<uint8_t>& unbound, const std::vector<uint8_t>& actual,
+                               const std::string& expected_time) {
+  constexpr int w = 640, h = 480, size = 16;
+  auto region_equal = [](const auto& a, const auto& b) {
+    for (int y = 0; y < 32; ++y) {
+      const int offset = 4 * ((h - 1 - y) * w + w / 2 - 64);
+      if (!std::equal(a.begin() + offset, a.begin() + offset + 128 * 4, b.begin() + offset)) return false;
+    }
+    return true;
+  };
+  if (expected_time.empty()) return region_equal(unbound, actual);
+  Font* font = default_font();
+  if (!font) return false;
+  auto expected = unbound;
+  Canvas cv{expected.data(), w, h};
+  raster_text(cv, font, size, floorf((w - width(font, size, expected_time)) / 2), 5,
+              glm::vec4(1), expected_time, 2, true, 0);
+  return !region_equal(unbound, expected) && region_equal(expected, actual);
+}
+
 void hud_draw(const Game& g, uint8_t* px, int w, int h, glm::vec2 pointer, HudTextLayer* text_layer, glm::ivec2 origin) {
+  if (Doomer::UI::draw(g, px, w, h, pointer, text_layer, origin)) return;
+  if (g.moba) return PM::hud(g,px,w,h);
   if (PlatformFight::draw(g, px, w, h, pointer)) return;
   if (Floodworks::draw(g, px, w, h, pointer)) return;
   Canvas cv{px, w, h, text_layer, origin};
@@ -1259,6 +1297,12 @@ void hud_draw(const Game& g, uint8_t* px, int w, int h, glm::vec2 pointer, HudTe
   if (std::string c = g.state == "play" ? Clock::line(g) : ""; !c.empty()) { // the clock base: top right (the sandbox: under its compass)
     static Font* s = lib_font("silkscreen");
     text(cv, s, 8, floorf(w - width(s, 8, c) - 4), g.box ? 14.0f : 3.0f, glm::vec4(1), c, 3);
+  }
+  if (g.speedrun_timer_enabled() && (g.state == "play" || g.state == "win")) {
+    const int size = std::clamp(h / 30, 10, 24);
+    const std::string time = g.speedrun_time_text();
+    Font* font = default_font();
+    text(cv, font, size, floorf((w - width(font, size, time)) / 2), 5, glm::vec4(1), time, 2, true);
   }
   if (g.cursor && g.state == "play" && !g.pause_on) cursor_ui(g, cv);
   if (g.map && !result_art && !(tactical_skin && g.ui && !g.ui->panels.empty())) {
@@ -1565,6 +1609,7 @@ static void pause_menu(Game& g, Canvas* cv, glm::vec2 at, int w, int h, const st
 }
 
 bool hud_click(Game& g, glm::vec2 at, int w, int h, const std::function<void(const std::string&)>& act, int button, bool shift) {
+  if (g.doomer_hud()) return Doomer::UI::click(g, at, w, h, button) || g.pause_on;
   if (g.state == "title") {
     if (button != 1) return false;
     auto rows = hud_menu_rows(g, w, h);
@@ -2098,6 +2143,16 @@ void hud_put_rgba(uint8_t* px, int w, int h, const uint8_t* rgba, int pw, int ph
 float hud_text_w(int size, const std::string& t) { return width(silk(), size, t); }
 int hud_text_h(int size) { return height(silk(), size); }
 static Font* named_hud_font(const std::string& font) {
+  if (font == "system_arial_bold") {
+    static Font* arial = []() -> Font* {
+#ifdef _WIN32
+      if (const char* windows = std::getenv("WINDIR"))
+        return font_file((std::filesystem::path(windows) / "Fonts" / "arialbd.ttf").string());
+#endif
+      return nullptr;
+    }();
+    return arial ? arial : lib_font("russo");
+  }
   if (font != "system_cjk") return lib_font(font);
   static Font* cjk = []() -> Font* {
 #ifdef _WIN32
